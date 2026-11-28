@@ -764,11 +764,19 @@ CLI及整个WP-302仍待验。下一ready项为WP-303本地控制入口，不需
 控制进程串起完整命令流，重复启动只写一次、检查点幂等；额度变化、非法配置及
 断连等反例均实测。作者运行，独立复核待补；真实模型调用0。
 
-有限项worker-control-entry标done，已登记三项均交付；不把整个WP-303/Alpha
-标完成，不续增ready项或预算来取得新投递。当前安全检查点为提交精确SHA复核，
-保留监督器初始化、保全集成和本入口的独立评审状态。生产受信绑定、真实CLI、
-全部写者停止与未知效果对账、安全接管至一次交付仍待验，既有OD-09范围不需
-重复开工裁定。本脉冲只完成已登记有限项，未扩大到部署/Web/Enterprise。
+有限项worker-control-entry标done，不把整个WP-303/Alpha标完成。发布前读到两条
+新评审：Advisor7245429896限定GO关闭原SHA d9b321d上的监督初始化整改，非作者
+执行仍待补；Advisor7245430626对原SHA f3dd670的保全并发影响提出REVISE。
+源码核对确认采集和幂等重读的耗时文件工作均在项目授权锁内；监督有效期2秒，
+慢锁影响其他运行中Worker是待复现风险，不能把此前“保全后再启动独立任务退出0”
+当作并发无影响的证明。本轮134入口/回归测试没有覆盖这个新情形。
+
+因此重开原runtime-checkpoint-integration项，下一有限动作是复现慢采集/重读对
+同Store已运行独立Worker的影响，再按证据修复锁范围并验证真实撤权仍及时生效。
+这是新评审引出的实质未决工作，不新增工作包、续增预算或自报问题关闭；当前
+入口checkpoint沿用该有待修订的依赖。本次脉冲只完成已投递入口项及评审对账。
+生产受信绑定、真实CLI、全部写者停止与未知效果对账、安全接管至一次交付仍待验。
+既有OD-09范围不需重复开工裁定，未扩大到部署/Web/Enterprise。
 
 <!-- v4-continuation-ready:v1 -->
 ```json
@@ -797,12 +805,13 @@ CLI及整个WP-302仍待验。下一ready项为WP-303本地控制入口，不需
     {
       "id": "runtime-checkpoint-integration",
       "wp_id": "WP-302",
-      "status": "done",
+      "status": "ready",
       "depends_on": [],
       "progress": {
-        "checkpoint": "e49125008a6d3ef2cea683f25bc4fa784b7c057d",
-        "milestone": "Provisional invocation checkpoint integrated with exact Store launch identity, atomic assignment fencing/task pause, pinned artifacts and idempotent receipts. Author final125=11new+114,9canaries,41inputs; initial7 consistency errors retained. Unknown writer/effects block handoff; full native takeover and independent review pending.",
+        "checkpoint": "f3dd6702792855d06f7ce8467df1710fa5a4b32c",
+        "milestone": "Reopened for Advisor7245430626 REVISE: slow snapshot capture/replay holds shared Store authority lock, may stop another already-running Worker after 2s guard expiry. Static lock scope verified, concurrent failure not yet reproduced. Reproduce both paths in same Store, fix expensive work outside short revalidated commit if confirmed, preserve unknown/conflict fencing and timely real revocation. Existing OD09 item/budgets only; native/Alpha unaccepted.",
         "evidence_refs": [
+          "https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7245430626",
           "docs/v4/evidence/invocation-preservation/README.md",
           "framework/adapters/preservation.py"
         ]
@@ -818,7 +827,7 @@ CLI及整个WP-302仍待验。下一ready项为WP-303本地控制入口，不需
       ],
       "progress": {
         "checkpoint": "6f0037a49db75aba4c9b2e771270722e1e18380b",
-        "milestone": "Bound local JSON-lines control entry integrates fixed factory, dry-run/current authority, start/status/stop/result and provisional checkpoint. Author134=9new+125,9canaries,43inputs; actual fixed process once, EOF/budget/disconnect stop. Default unconfigured, native deployment/full takeover/Alpha and independent review pending. Finite batch has no further ready item; no budget renewal.",
+        "milestone": "Bound local JSON-lines control entry integrates fixed factory, dry-run/current authority, start/status/stop/result and provisional checkpoint. Author134=9new+125,9canaries,43inputs; actual fixed process once, EOF/budget/disconnect stop. Default unconfigured, native deployment/full takeover/Alpha and independent review pending. Upstream preservation reopened for new concurrency REVISE7245430626; no new item or budget renewal.",
         "evidence_refs": [
           "docs/v4/evidence/control-entry/README.md",
           "framework/adapters/control.py"
