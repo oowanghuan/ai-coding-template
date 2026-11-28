@@ -73,14 +73,17 @@ class RuntimeControlTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.claim('c',wp='WP-A')
 
     def test_stuck_authority_check_does_not_block_owned_stop_deadline(self):
-        job=self.long_job();release=threading.Event();entered=threading.Event()
-        def stuck(record):entered.set();release.wait(8);return True
+        job=self.long_job();release=threading.Event();entered=threading.Event();started=[]
+        def stuck(record):
+            started.append(time.monotonic());entered.set();release.wait(8);return True
         job['executor'].runtime_guard=stuck
         try:
-            started=time.monotonic();record=self.start(job);self.assertTrue(entered.wait(2))
+            record=self.start(job);self.assertTrue(entered.wait(2))
             done=self.finish(job,record)
             self.assertEqual(done['state'],'stopped');self.assertEqual(done['stop_reason'],'authority_check_timeout')
-            self.assertLess(time.monotonic()-started,5)
+            # Stop latency starts at the real blocked runtime check, after the
+            # separately required prelaunch authorization/Git preparation.
+            self.assertLess(time.monotonic()-started[0],5)
         finally:release.set()
 
     def test_runtime_check_error_fails_closed(self):

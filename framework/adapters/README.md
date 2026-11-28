@@ -223,6 +223,31 @@ workspace changes require a new operation/snapshot, preserving the old artifact.
 An artifact published before a failed Store commit may remain orphaned; retry
 does not overwrite or delete it, and it grants no authority.
 
+Invocation preservation takes a short locked metadata snapshot, then performs
+Git reads, file capture, manifest loading and workspace verification outside the
+project authority lock. A second lock revalidates the original launch, relevant
+project/assignment/contract/resource metadata, workspace record and receipt. It
+merges only that invocation's checkpoint/fencing delta into the latest Store.
+Other Workers' heartbeats, operations and checkpoints are retained. Unrelated
+revision increments alone do not invalidate preservation; relevant changes fail
+closed, leave the existing unknown workspace and any orphan artifact intact,
+and require reconciliation before retry. Concurrent identical requests can
+conflict; only one commits, and an explicit replay retrieves that receipt.
+
+Replay also verifies files outside the lock and rechecks metadata before returning
+the old receipt. The file verification is still an observation, not an atomic
+filesystem snapshot or full-writer-stop proof. This change is scoped to invocation
+preservation; the original manual checkpoint/restore functions retain their
+existing locking and are not covered by this concurrency claim. Runtime guard
+freshness remains 2 seconds; no timeout, permission or isolation is relaxed.
+
+Protocol validation reuses at most four compiled schema definitions, keyed by
+their exact canonical content. It still reads and strictly parses the schema,
+validates every current snapshot and evaluates temporal authorization on every
+call. Schema edits recompile; invalid schemas remain errors. No task, lease,
+authorization result or observed availability is cached. This removes repeated
+schema compilation from the shared-lock path without extending guard freshness.
+
 The unresolved operation is retained in both checkpoint context and original run.
 Existing checked-checkpoint admission rejects it. `recovery_ready=false`,
 `writer_stop_confirmed=false` and `engineering_accepted=false` are mandatory.
@@ -277,6 +302,12 @@ not release an Assignment, clear unknown operations or accept delivery. Reconcil
 a lost response with the original operation ID and protected journal; do not
 automatically retry it under a new ID. A controller restart cannot reconstruct
 owned process handles or turn unknown work into stopped work.
+
+Output failure here means an error observed while writing a response. Between
+commands the controller blocks reading input: closing only the output reader
+while keeping input open is not guaranteed to be noticed immediately. The test
+injects `BrokenPipeError` when writing the start response; it does not establish
+a continuous disconnect monitor or an idle-output-close detection deadline.
 
 The real fixed-Python entry test exercises inspect, dry-run, start, status,
 base64 result and provisional checkpoint, including idempotent replays. It also

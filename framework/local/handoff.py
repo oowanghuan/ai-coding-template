@@ -60,7 +60,11 @@ def checkpoint(root, credentials, actor, *, completed=(), remaining=(), evidence
 
 
 def capture_checkpoint_state(store, state, credentials, actor, *, completed=(), remaining=(), evidence_refs=()):
-    """Internal transaction helper: caller holds Store lock and commits state.
+    """Build a checkpoint into caller-owned state; this helper does not commit.
+
+    The original checkpoint caller holds the Store lock. Invocation preservation
+    instead passes a detached state, does file work outside the lock, and must
+    compare relevant authority metadata before merging its delta into fresh state.
 
     Published snapshot artifacts may survive a failed state commit; never delete
     or overwrite them on retry. A snapshot is not stopped-writer proof.
