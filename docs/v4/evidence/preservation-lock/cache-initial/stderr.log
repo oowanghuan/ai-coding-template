@@ -1,0 +1,29 @@
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-La1k7oqC' (errno=Operation not permitted)
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-eMXomULa' (errno=Operation not permitted)
+test_content_change_recompiles_and_invalid_schema_still_rejected (test_validation_cache.ValidationCacheTests) ... ok
+test_reuses_schema_but_validates_each_distinct_snapshot (test_validation_cache.ValidationCacheTests) ... ok
+test_schema_cache_is_bounded_and_lease_expiry_is_fresh (test_validation_cache.ValidationCacheTests) ... FAIL
+test_concurrent_other_worker_update_is_retained (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+test_concurrent_same_operation_commits_one_receipt_and_retains_both_artifacts (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+test_contract_change_during_capture_keeps_artifact_without_stale_commit (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+test_late_workspace_change_after_capture_does_not_publish_stale_pin (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+test_real_revocation_remains_timely_during_capture (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+test_real_revocation_remains_timely_during_replay (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+test_replay_rechecks_owner_disable_after_file_verification (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+test_slow_capture_does_not_stop_already_running_independent_worker (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+test_slow_replay_does_not_stop_already_running_independent_worker (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+
+======================================================================
+FAIL: test_schema_cache_is_bounded_and_lease_expiry_is_fresh (test_validation_cache.ValidationCacheTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/ISOLATED_RUN/T/source/tests/adapters/test_validation_cache.py", line 50, in test_schema_cache_is_bounded_and_lease_expiry_is_fresh
+    self.assertTrue(any('expir' in x for x in expired),expired)
+AssertionError: False is not true : ['inactive-lease:assignment-demo', 'not-authorized:WP-DEMO']
+
+----------------------------------------------------------------------
+Ran 12 tests in 249.833s
+
+FAILED (failures=1)

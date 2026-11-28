@@ -1,0 +1,63 @@
+"""Same-Store live Worker during slow preservation; no model calls."""
+import json
+import time
+import unittest
+from unittest.mock import patch
+
+import test_preservation as helpers
+from framework.local import handoff
+
+
+class PreservationConcurrencyTests(unittest.TestCase):
+    setUp=helpers.PreservationTests.setUp
+    initial=helpers.PreservationTests.initial
+    state=helpers.PreservationTests.state
+    change=helpers.PreservationTests.change
+    result=helpers.PreservationTests.result
+    enable=helpers.PreservationTests.enable
+    event=helpers.PreservationTests.event
+    claim=helpers.PreservationTests.claim
+    stop_owned=helpers.PreservationTests.stop_owned
+    bound=helpers.PreservationTests.bound
+    start=helpers.PreservationTests.start
+    finish=helpers.PreservationTests.finish
+    prepare_factory=helpers.PreservationTests.prepare_factory
+    bind=helpers.PreservationTests.bind
+    job=helpers.PreservationTests.job
+    preserve=helpers.PreservationTests.preserve
+    finished=helpers.PreservationTests.finished
+
+    def running_independent(self):
+        job=self.bound('c',program="from pathlib import Path;import time;Path('ready').touch();time.sleep(30)")
+        job['request']['timeout_seconds']=30
+        record=self.start(job)
+        deadline=time.monotonic()+3
+        while not (job['cwd']/'ready').exists() and time.monotonic()<deadline:time.sleep(.01)
+        self.assertTrue((job['cwd']/'ready').exists())
+        return job,record
+
+    def slow_preservation(self,replay):
+        job,record=self.finished()
+        if replay:self.preserve(job,record)
+        other,active=self.running_independent()
+        name='check_workspace_snapshot' if replay else 'create_snapshot'
+        original=getattr(handoff,name)
+        def slow(*args,**kwargs):
+            time.sleep(3.2)  # Exceeds the unchanged 2-second runtime guard freshness.
+            return original(*args,**kwargs)
+        try:
+            with patch.object(handoff,name,side_effect=slow):result=self.preserve(job,record)
+            observed=other['registry'].status('synthetic',active['invocation_id'])
+            print(json.dumps({'preservation_concurrency':dict(path='replay' if replay else 'capture',
+                delay_seconds=3.2,independent_state=observed['state'],stop_reason=observed.get('stop_reason'),
+                checkpoint_preserved=result['provisional'],native_model_calls=0)}),flush=True)
+            self.assertEqual(observed['state'],'running')
+            self.assertFalse(result['recovery_ready'])
+        finally:
+            other['registry'].stop('synthetic',active['invocation_id']);self.finish(other,active)
+
+    def test_slow_capture_does_not_stop_already_running_independent_worker(self):
+        self.slow_preservation(False)
+
+    def test_slow_replay_does_not_stop_already_running_independent_worker(self):
+        self.slow_preservation(True)

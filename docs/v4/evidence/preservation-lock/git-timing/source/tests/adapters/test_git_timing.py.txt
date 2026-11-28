@@ -1,0 +1,20 @@
+"""Temporary isolated Git launcher diagnostic; not product acceptance."""
+import json
+import subprocess
+import time
+import unittest
+
+
+class GitTimingTests(unittest.TestCase):
+    def test_fixed_git_launchers(self):
+        base={'PATH':'/usr/bin:/bin','HOME':'/nonexistent','GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':'/dev/null'}
+        for label,binary,extra in [
+            ('system','/usr/bin/git',{}),
+            ('explicit-developer','/usr/bin/git',{'DEVELOPER_DIR':'/Library/Developer/CommandLineTools'}),
+            ('direct-clt','/Library/Developer/CommandLineTools/usr/bin/git',{})]:
+            samples=[]
+            for _ in range(3):
+                start=time.monotonic();p=subprocess.run([binary,'--version'],env=dict(base,**extra),capture_output=True,timeout=10)
+                samples.append(dict(seconds=time.monotonic()-start,exit_code=p.returncode,stdout=p.stdout.decode(),stderr=p.stderr.decode()))
+            print(json.dumps({'git_timing':dict(launcher=label,samples=samples)}),flush=True)
+            self.assertTrue(all(x['exit_code']==0 for x in samples))

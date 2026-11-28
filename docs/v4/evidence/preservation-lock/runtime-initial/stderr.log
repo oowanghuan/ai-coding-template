@@ -1,0 +1,34 @@
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-AVj3hF7q' (errno=Operation not permitted)
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-8esrLeh3' (errno=Operation not permitted)
+test_boundary_revoked_after_binding_rejects_before_launch (test_factory.FactoryTests) ... ok
+test_boundary_revoked_while_running_stops_owned_process (test_factory.FactoryTests) ... ok
+test_detached_configuration_and_boundary_manifest (test_factory.FactoryTests) ... ok
+test_factory_registration_does_not_launch_or_write_authority (test_factory.FactoryTests) ... ok
+test_missing_false_unknown_or_throwing_boundary_never_registers (test_factory.FactoryTests) ... ok
+test_model_or_registry_selection_cannot_override_fixed_resource (test_factory.FactoryTests) ... ok
+test_native_factory_binds_selection_model_without_assuming_provider (test_factory.FactoryTests) ... ok
+test_native_recipes_are_nonexecuting_fixed_arguments (test_factory.FactoryTests) ... ok
+test_pinned_config_changed_after_binding_blocks_start (test_factory.FactoryTests) ... ok
+test_third_tool_fixed_process_roundtrip_and_replay (test_factory.FactoryTests) ... ok
+test_valid_boundary_does_not_override_store_quota (test_factory.FactoryTests) ... ok
+test_busy_store_lock_cannot_hold_the_owned_process_alive (test_runtime_control.RuntimeControlTests) ... ok
+test_late_successful_guard_cannot_restore_freshness (test_runtime_control.RuntimeControlTests) ... ok
+test_output_tamper_cannot_be_recorded_as_store_result (test_runtime_control.RuntimeControlTests) ... ok
+test_post_final_guard_revocation_observed_after_real_spawn (test_runtime_control.RuntimeControlTests) ... ok
+test_running_quota_loss_stops_owned_process_preserves_dirty_and_other_group (test_runtime_control.RuntimeControlTests) ... ok
+test_runtime_check_error_fails_closed (test_runtime_control.RuntimeControlTests) ... ok
+test_runtime_lease_expiry_stops_without_pmo (test_runtime_control.RuntimeControlTests) ... ok
+test_stuck_authority_check_does_not_block_owned_stop_deadline (test_runtime_control.RuntimeControlTests) ... FAIL
+test_terminal_observation_replay_does_not_release_or_increment_revision (test_runtime_control.RuntimeControlTests) ... ok
+test_terminal_store_commit_lost_receipt_replays_without_new_process (test_runtime_control.RuntimeControlTests) ... ok
+test_expired_lease_and_heartbeat_rechecked_at_launch (test_store_binding.StoreBindingTests) ... ok
+test_live_quota_fences_one_group_and_independent_worker_continues (test_store_binding.StoreBindingTests) ... ok
+test_new_controller_cannot_replay_an_already_launched_workspace (test_store_binding.StoreBindingTests) ... ok
+test_owner_budget_pause_contract_and_auth_changes_block_existing_binding (test_store_binding.StoreBindingTests) ... ok
+test_revoke_between_reservation_and_final_guard_prevents_spawn (test_store_binding.StoreBindingTests) ... ok
+test_store_commit_lost_response_is_not_retried (test_store_binding.StoreBindingTests) ... ok
+test_store_commit_then_shared_fence_failure_blocks_replacement (test_store_binding.StoreBindingTests) ... ok
+test_store_intent_precedes_spawn_and_exit_does_not_release_authority (test_store_binding.StoreBindingTests) ... ok
+test_store_write_failure_before_commit_has_no_partial_launch (test_store_binding.StoreBindingTests) ... 

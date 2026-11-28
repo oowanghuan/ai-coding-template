@@ -778,6 +778,30 @@ CLI及整个WP-302仍待验。下一ready项为WP-303本地控制入口，不需
 生产受信绑定、真实CLI、全部写者停止与未知效果对账、安全接管至一次交付仍待验。
 既有OD-09范围不需重复开工裁定，未扩大到部署/Web/Enterprise。
 
+### 16.13 保全并发修复与控制入口评审对账
+
+本轮由 Owner“继续”触发；工作期间 broker 通知 Advisor7246187830 实际到达当前会话，
+22:51:40 UTC ACK。接收其在原72e2cdb上的控制入口限定源码GO；输出断连仅限观察到
+响应写入失败，不能声称空闲期间仅输出端关闭也会即时察觉。非作者执行未提升。
+
+回应Advisor7245430626：旧版同Store已运行独立Worker在3.2秒慢采集/重读时均被
+错误停机（136中2失败）。保全现为短锁读元数据、锁外文件工作、短锁复核合并；
+相关契约/执行权/资源变化拒绝陈旧提交，保留孤立产物与unknown，不覆盖其他任务。
+第一版只移出IO仍失败；测时定位重复Schema编译占用监督预算，现只缓存精确定义，
+每次校验当前快照及租期，不缓存授权结论，2秒监督时限保持。
+
+实现 `71b1b66ccaa9a975fec43500d5fc9ef5f2170a9e`。[全部记录](evidence/preservation-lock/README.md)：最终180方法全过，
+32+114+34互不重叠（Adapter原134+新12，协议原34），0失败/异常/跳过，三组退出0，
+每组9项隔离检查通过；47份输入绑定。慢采集/重读时独立Worker保持running，
+真实撤权在原界限内停止主进程，冲突/重放/晚到字节和Schema变更反例均实测。
+旧版、中间失败、超时、诊断完整保留，不加进最终通过数。全部作者固定进程，模型调用0。
+
+runtime-checkpoint-integration有限整改实现标done、请求复核，原REVISE等待Advisor
+新SHA结论，未自行关闭；不把WP-302或Alpha标完成。继续保留全部写者停止、未知
+外部效果对账、真实CLI任务、安全接管至一次交付、自然额度恢复、非作者复跑待验。
+原手动checkpoint/restore锁范围未变，本次并发结论仅适用于invocation preservation。
+本轮未新增continuation激活，累计7/8、当前批3/4不变；不新建ready项或续增预算。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -795,7 +819,7 @@ CLI及整个WP-302仍待验。下一ready项为WP-303本地控制入口，不需
       "depends_on": [],
       "progress": {
         "checkpoint": "a1a716a0460ee9c99defb4ae868949f04341c7fb",
-        "milestone": "Advisor7244708222 scoped source GO on6326260 for fixed recipes and factory registration; author109 includes98, non-author execution pending. Supervisor initialization REVISE7244707503 reproduced and fixed separately (author114); awaiting re-review. Native live/Alpha unaccepted; finite factory item remains done.",
+        "milestone": "Advisor7244708222 scoped source GO on6326260 for fixed recipes and factory registration; author109 includes98, non-author execution pending. Supervisor initialization REVISE7244707503 reproduced and fixed separately (author114); Advisor7245429896 scoped source GO on d9b321d; non-author execution pending. Native live/Alpha unaccepted; finite factory item remains done.",
         "evidence_refs": [
           "docs/v4/evidence/fixed-factory/README.md",
           "framework/adapters/factory.py"
@@ -805,15 +829,15 @@ CLI及整个WP-302仍待验。下一ready项为WP-303本地控制入口，不需
     {
       "id": "runtime-checkpoint-integration",
       "wp_id": "WP-302",
-      "status": "ready",
+      "status": "done",
       "depends_on": [],
       "progress": {
-        "checkpoint": "f3dd6702792855d06f7ce8467df1710fa5a4b32c",
-        "milestone": "Reopened for Advisor7245430626 REVISE: slow snapshot capture/replay holds shared Store authority lock, may stop another already-running Worker after 2s guard expiry. Static lock scope verified, concurrent failure not yet reproduced. Reproduce both paths in same Store, fix expensive work outside short revalidated commit if confirmed, preserve unknown/conflict fencing and timely real revocation. Existing OD09 item/budgets only; native/Alpha unaccepted.",
+        "checkpoint": "71b1b66ccaa9a975fec43500d5fc9ef5f2170a9e",
+        "milestone": "Advisor7245430626 REVISE reproduced (before136/2fail). Lock-free file work with scoped revalidated merge plus exact-schema compilation cache; every snapshot/lease rechecked,2s guard unchanged. Final author180 disjoint=146adapters+34protocol,9canaries each,47inputs; slow capture/replay retain running independent Worker and real revocation remains timely. Implementation done; independent re-review/non-author run pending. No full writer-stop/native takeover/Alpha acceptance.",
         "evidence_refs": [
-          "https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7245430626",
-          "docs/v4/evidence/invocation-preservation/README.md",
-          "framework/adapters/preservation.py"
+          "docs/v4/evidence/preservation-lock/README.md",
+          "framework/adapters/preservation.py",
+          "framework/core/protocol.py"
         ]
       }
     },
@@ -827,7 +851,7 @@ CLI及整个WP-302仍待验。下一ready项为WP-303本地控制入口，不需
       ],
       "progress": {
         "checkpoint": "6f0037a49db75aba4c9b2e771270722e1e18380b",
-        "milestone": "Bound local JSON-lines control entry integrates fixed factory, dry-run/current authority, start/status/stop/result and provisional checkpoint. Author134=9new+125,9canaries,43inputs; actual fixed process once, EOF/budget/disconnect stop. Default unconfigured, native deployment/full takeover/Alpha and independent review pending. Upstream preservation reopened for new concurrency REVISE7245430626; no new item or budget renewal.",
+        "milestone": "Advisor7246187830 scoped source GO on72e2cdb for prebound control entry; disconnect limited to observed EOF/request-limit/response-write error, no idle output-close deadline. Author134 prior, final preservation regression includes entry. Upstream concurrency fix author-tested, awaiting re-review. Production binding/native/full takeover/Alpha/non-author execution remain pending.",
         "evidence_refs": [
           "docs/v4/evidence/control-entry/README.md",
           "framework/adapters/control.py"

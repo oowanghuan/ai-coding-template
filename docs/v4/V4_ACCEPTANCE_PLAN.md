@@ -63,8 +63,8 @@ WP-303 保存实际输入、界面/CLI 交互记录、必填字段与确认次�
 | S06-Stop-Precedence / WP-301/302/303，跨机扩展 403 | 分别在恢复前设置 Owner 暂停、撤销/过期授权、项目预算耗尽；另测上下文容量耗尽但供应商额度仍有 | 前三种保持暂停，不被账号额度恢复覆盖；上下文限制走检查点/新 Session 路径，不把整个额度组判为耗尽。分别保留状态、阻断原因和“没有新增执行/交付”的事件证据 |
 | S06-Launch-Revoke-Window / WP-301/302/303 | 最后授权检查后、Popen前注入额度限制，以及运行中撤权/租约过期/共享额度限制/Store锁阻塞；固定真实进程观察停止和终态对账 | **部分验证（作者）**：[运行证据](evidence/runtime-control/README.md)，最终98方法通过。窗口实测启动1次、0.263803秒停止（声明测试上限5秒）；dirty成果保留，unknown阻止冲突接管，终态回执丢失重读幂等。不能宣称原子阻止启动或全部写者停止。独立复跑、后代写者停止证明、最终检查点接管至一次交付、真实CLI仍待验证 |
 | S06-Supervisor-Init / WP-301/302 | 在真实固定子进程写出ready后注入选择器创建、管道非阻塞/注册、监督线程构造/启动失败 | **原SHA源码限定GO，非作者复跑待补**：Advisor7245429896关闭原整改，[证据](evidence/supervisor-initialization/README.md)。旧版两个用例主进程仍存活；修复后五个故障点均主进程退出-9、unknown、拒绝重启/释放。最终114方法通过，不累加旧失败轮；不是全部后代写者停止或真实供应商验收 |
-| S06-Invocation-Preservation / WP-302 | 调用退出/未知后绑定真实文件保全，注入回执丢失、晚到字节、篡改及契约变化 | **REVISE，并发缺口待复现修订**：[证据](evidence/invocation-preservation/README.md)，原125方法通过；Advisor7245430626指出慢采集/重读持锁可能阻塞其他已运行Worker。暂停当前任务并撤销旧执行权，保存未知操作，dirty/untracked仅恢复至验证目录；独立任务仅在保全后启动，非并发证明。全部写者停止与实际接管至一次交付未验收 |
-| S01-Local-Control-Entry / WP-303 | 受信固定绑定的JSON-lines入口，实际inspect/dry-run/start/status/result/checkpoint及重放；额度改变、断连、请求上限、非法配置反例 | **作者实测，待复核**：[证据](evidence/control-entry/README.md)，134通过含原125；固定进程只执行一次、保全仍provisional。默认入口未配置并拒绝启动；未部署生产绑定，无真实模型会话，上游保全并发REVISE待修订，不能替代S01-Join-Alpha或完整接管验收 |
+| S06-Invocation-Preservation / WP-302 | 调用保全及同Store已运行独立Worker的慢采集/重读；实际撤权、元数据冲突、幂等及晚到字节 | **整改作者实测，待复核**：[原保全](evidence/invocation-preservation/README.md) / [并发修复](evidence/preservation-lock/README.md)。旧136中2失败；最终180互不重叠全过（146 Adapter +34协议），慢路径独立Worker保持running、真实撤权及时生效，2秒期限不变。原REVISE7245430626未自行关闭；临时快照不授予接管，全部写者停止及一次交付未验收 |
+| S01-Local-Control-Entry / WP-303 | 预绑定JSON-lines入口及重放、额度变化、输入EOF/请求上限/实际响应写入失败 | **限定源码GO，运行验收仍待补**：[证据](evidence/control-entry/README.md)，Advisor7246187830对72e2cdb限定GO；作者134原测，保全修复回归另列。默认未配置拒绝启动；仅关闭输出读端不能保证即时察觉。无真实CLI、生产绑定、完整接管或Alpha验收，非作者复跑待补 |
 | S06-Unknown-Outcome / WP-302/303，真实共享写入故障 403 | 合成外部动作已发生但 receipt 丢失，再触发额度恢复/重启；另设无法查明远端结果的分支 | 先读回 operation key 对账，确认后续做；未查明保持 blocked，不重复外部动作。断言动作计数=1，或未确认分支没有新调用；合成动作不冒充真实云故障 |
 
 ### 持续协调的实际验收补充
