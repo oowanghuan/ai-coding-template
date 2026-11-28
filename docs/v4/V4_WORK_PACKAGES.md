@@ -749,6 +749,27 @@ unknown并阻止重新启动/释放；9项隔离检查通过、39份输入绑定
 已交付。完整写者停止、未知外部效果对账、真正重新分配与恢复至一次交付、真实
 CLI及整个WP-302仍待验。下一ready项为WP-303本地控制入口，不需要重复开工审批。
 
+### 16.12 本地 Worker 控制入口
+
+20:25 UTC 自然轮询读取81条评论、pending=0，投递WP-303有限项；
+20:25:38 UTC当前会话实际ACK。累计第7次、当前批第3次，未新增预算或会话。
+
+实现 `6f0037a49db75aba4c9b2e771270722e1e18380b`：受信程序预绑定工厂/Store/请求，
+提供inspect、dry-run、start、status、stop、result、checkpoint统一JSON-lines入口。
+请求不能选择执行配置或授予权限，start重新检查当前授权与额度；默认未绑定
+入口拒绝启动。EOF/请求预算结束/输出断连停止owned主进程，不自动释放或接管。
+
+[实测证据](evidence/control-entry/README.md)：134全过（9新增+原125），
+0失败/异常/跳过、退出0；9项隔离检查通过、43份输入逐blob绑定。实际固定Python
+控制进程串起完整命令流，重复启动只写一次、检查点幂等；额度变化、非法配置及
+断连等反例均实测。作者运行，独立复核待补；真实模型调用0。
+
+有限项worker-control-entry标done，已登记三项均交付；不把整个WP-303/Alpha
+标完成，不续增ready项或预算来取得新投递。当前安全检查点为提交精确SHA复核，
+保留监督器初始化、保全集成和本入口的独立评审状态。生产受信绑定、真实CLI、
+全部写者停止与未知效果对账、安全接管至一次交付仍待验，既有OD-09范围不需
+重复开工裁定。本脉冲只完成已登记有限项，未扩大到部署/Web/Enterprise。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -790,17 +811,17 @@ CLI及整个WP-302仍待验。下一ready项为WP-303本地控制入口，不需
     {
       "id": "worker-control-entry",
       "wp_id": "WP-303",
-      "status": "ready",
+      "status": "done",
       "depends_on": [
         "native-factory-binding",
         "runtime-checkpoint-integration"
       ],
       "progress": {
-        "checkpoint": "d740ee44158f3e12e9ddbc7f4e5ca5be5956992f",
-        "milestone": "Wire normal local start/status/result flow to the fixed factory and recovery contracts, with dry-run and fail-closed authority checks. Test isolated fixtures; no Web GUI, Enterprise expansion, deployment or model session.",
+        "checkpoint": "6f0037a49db75aba4c9b2e771270722e1e18380b",
+        "milestone": "Bound local JSON-lines control entry integrates fixed factory, dry-run/current authority, start/status/stop/result and provisional checkpoint. Author134=9new+125,9canaries,43inputs; actual fixed process once, EOF/budget/disconnect stop. Default unconfigured, native deployment/full takeover/Alpha and independent review pending. Finite batch has no further ready item; no budget renewal.",
         "evidence_refs": [
-          "docs/v4/evidence/runtime-control/README.md",
-          "framework/adapters/README.md"
+          "docs/v4/evidence/control-entry/README.md",
+          "framework/adapters/control.py"
         ]
       }
     }

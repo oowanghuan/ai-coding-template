@@ -1,0 +1,436 @@
+[
+  {
+    "command": {
+      "action": "inspect"
+    },
+    "response": {
+      "ok": true,
+      "result": {
+        "format": "worker-control/1",
+        "configuration": "bound",
+        "bindings": [
+          {
+            "id": "task-a",
+            "adapter": {
+              "format": "adapter-descriptor/1",
+              "adapter_id": "synthetic",
+              "agent_tool": "fixture-tool",
+              "model_provider": "fixture-model",
+              "model": null,
+              "credential_ref": "opaque-reference",
+              "quota_group": "Q1",
+              "capabilities": {
+                "auth": "unknown",
+                "availability": "unknown",
+                "start": "supported",
+                "status": "supported",
+                "stop": "supported",
+                "result": "supported",
+                "quota": "unknown",
+                "recovery": "unknown",
+                "checkpoint": "supported",
+                "native_resume": "unsupported",
+                "logs": "unknown",
+                "evidence": "unsupported"
+              },
+              "validation_level": "synthetic_fixture"
+            },
+            "work_package_id": "WP-A",
+            "assignment_id": "assignment-89dc77cbc89a4b048fdd87cd0cccea58"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "command": {
+      "action": "dry-run",
+      "binding": "task-a"
+    },
+    "response": {
+      "ok": true,
+      "result": {
+        "format": "worker-control-preflight/1",
+        "binding": "task-a",
+        "selection": {
+          "adapter_id": "synthetic",
+          "agent_tool": "fixture-tool",
+          "model_provider": "fixture-model",
+          "model": null,
+          "credential_ref": "opaque-reference",
+          "quota_group": "Q1"
+        },
+        "work_package_id": "WP-A",
+        "baseline_sha": "07a6ce21912a83affe75e626914f7e2f76862c89",
+        "stdin_sha256": "10f1a46eb04dca0e5ac603c5d9258271a7dd88ea41d43a2d11f16d3301091cab",
+        "admissible_now": true,
+        "execution_authorized": false,
+        "process_started": false,
+        "reason": null
+      }
+    }
+  },
+  {
+    "command": {
+      "action": "start",
+      "binding": "task-a",
+      "operation_id": "entry-run"
+    },
+    "response": {
+      "ok": true,
+      "result": {
+        "format": "provider-invocation/1",
+        "invocation_id": "inv-8f2f935abd4c9103229183f7aece29a8ebd2d9ab93f435337fe0fdbc5994a52c",
+        "selection": {
+          "adapter_id": "synthetic",
+          "agent_tool": "fixture-tool",
+          "model_provider": "fixture-model",
+          "model": null,
+          "credential_ref": "opaque-reference",
+          "quota_group": "Q1"
+        },
+        "binding_sha256": "3a3e3942382453e15c51b3a1fd7fe3a2b07a58c56157d74171a0c30296f982ad",
+        "intent_sha256": "abdebe6e9d1efebc2dfeb983f7fb3c3e6e032f9917a8d44a7fcbf6484449379d",
+        "work_package_id": "WP-A",
+        "baseline_sha": "07a6ce21912a83affe75e626914f7e2f76862c89",
+        "stdin_sha256": "10f1a46eb04dca0e5ac603c5d9258271a7dd88ea41d43a2d11f16d3301091cab",
+        "timeout_seconds": 3,
+        "max_output_bytes": 1024,
+        "state": "running",
+        "authority": {
+          "assignment_id": "assignment-89dc77cbc89a4b048fdd87cd0cccea58",
+          "workspace_id": "workspace-75edb3960ac64e58ae0210160cdd2493",
+          "epoch": 1,
+          "token": 1
+        },
+        "exit_code": null,
+        "engineering_accepted": false,
+        "writer_stop_confirmed": false,
+        "evidence_level": "untrusted_stdout",
+        "stdout_sha256": null,
+        "stderr_sha256": null
+      }
+    }
+  },
+  {
+    "command": {
+      "action": "status",
+      "binding": "task-a",
+      "invocation_id": "inv-8f2f935abd4c9103229183f7aece29a8ebd2d9ab93f435337fe0fdbc5994a52c"
+    },
+    "response": {
+      "ok": true,
+      "result": {
+        "authority": {
+          "assignment_id": "assignment-89dc77cbc89a4b048fdd87cd0cccea58",
+          "epoch": 1,
+          "token": 1,
+          "workspace_id": "workspace-75edb3960ac64e58ae0210160cdd2493"
+        },
+        "baseline_sha": "07a6ce21912a83affe75e626914f7e2f76862c89",
+        "binding_sha256": "3a3e3942382453e15c51b3a1fd7fe3a2b07a58c56157d74171a0c30296f982ad",
+        "engineering_accepted": false,
+        "evidence_level": "untrusted_stdout",
+        "exit_code": null,
+        "format": "provider-invocation/1",
+        "intent_sha256": "abdebe6e9d1efebc2dfeb983f7fb3c3e6e032f9917a8d44a7fcbf6484449379d",
+        "invocation_id": "inv-8f2f935abd4c9103229183f7aece29a8ebd2d9ab93f435337fe0fdbc5994a52c",
+        "max_output_bytes": 1024,
+        "selection": {
+          "adapter_id": "synthetic",
+          "agent_tool": "fixture-tool",
+          "credential_ref": "opaque-reference",
+          "model": null,
+          "model_provider": "fixture-model",
+          "quota_group": "Q1"
+        },
+        "state": "running",
+        "stderr_sha256": null,
+        "stdin_sha256": "10f1a46eb04dca0e5ac603c5d9258271a7dd88ea41d43a2d11f16d3301091cab",
+        "stdout_sha256": null,
+        "timeout_seconds": 3,
+        "work_package_id": "WP-A",
+        "writer_stop_confirmed": false
+      }
+    }
+  },
+  {
+    "command": {
+      "action": "status",
+      "binding": "task-a",
+      "invocation_id": "inv-8f2f935abd4c9103229183f7aece29a8ebd2d9ab93f435337fe0fdbc5994a52c"
+    },
+    "response": {
+      "ok": true,
+      "result": {
+        "authority": {
+          "assignment_id": "assignment-89dc77cbc89a4b048fdd87cd0cccea58",
+          "epoch": 1,
+          "token": 1,
+          "workspace_id": "workspace-75edb3960ac64e58ae0210160cdd2493"
+        },
+        "baseline_sha": "07a6ce21912a83affe75e626914f7e2f76862c89",
+        "binding_sha256": "3a3e3942382453e15c51b3a1fd7fe3a2b07a58c56157d74171a0c30296f982ad",
+        "engineering_accepted": false,
+        "evidence_level": "untrusted_stdout",
+        "exit_code": null,
+        "format": "provider-invocation/1",
+        "intent_sha256": "abdebe6e9d1efebc2dfeb983f7fb3c3e6e032f9917a8d44a7fcbf6484449379d",
+        "invocation_id": "inv-8f2f935abd4c9103229183f7aece29a8ebd2d9ab93f435337fe0fdbc5994a52c",
+        "max_output_bytes": 1024,
+        "selection": {
+          "adapter_id": "synthetic",
+          "agent_tool": "fixture-tool",
+          "credential_ref": "opaque-reference",
+          "model": null,
+          "model_provider": "fixture-model",
+          "quota_group": "Q1"
+        },
+        "state": "running",
+        "stderr_sha256": null,
+        "stdin_sha256": "10f1a46eb04dca0e5ac603c5d9258271a7dd88ea41d43a2d11f16d3301091cab",
+        "stdout_sha256": null,
+        "timeout_seconds": 3,
+        "work_package_id": "WP-A",
+        "writer_stop_confirmed": false
+      }
+    }
+  },
+  {
+    "command": {
+      "action": "status",
+      "binding": "task-a",
+      "invocation_id": "inv-8f2f935abd4c9103229183f7aece29a8ebd2d9ab93f435337fe0fdbc5994a52c"
+    },
+    "response": {
+      "ok": true,
+      "result": {
+        "authority": {
+          "assignment_id": "assignment-89dc77cbc89a4b048fdd87cd0cccea58",
+          "epoch": 1,
+          "token": 1,
+          "workspace_id": "workspace-75edb3960ac64e58ae0210160cdd2493"
+        },
+        "authority_watch": {
+          "checks": 0,
+          "failure": null,
+          "interval_seconds": 0.25,
+          "last_result": "pending",
+          "max_stale_seconds": 2.0,
+          "supported": true
+        },
+        "baseline_sha": "07a6ce21912a83affe75e626914f7e2f76862c89",
+        "binding_sha256": "3a3e3942382453e15c51b3a1fd7fe3a2b07a58c56157d74171a0c30296f982ad",
+        "engineering_accepted": false,
+        "evidence_level": "untrusted_stdout",
+        "exit_code": 0,
+        "format": "provider-invocation/1",
+        "intent_sha256": "abdebe6e9d1efebc2dfeb983f7fb3c3e6e032f9917a8d44a7fcbf6484449379d",
+        "invocation_id": "inv-8f2f935abd4c9103229183f7aece29a8ebd2d9ab93f435337fe0fdbc5994a52c",
+        "max_output_bytes": 1024,
+        "selection": {
+          "adapter_id": "synthetic",
+          "agent_tool": "fixture-tool",
+          "credential_ref": "opaque-reference",
+          "model": null,
+          "model_provider": "fixture-model",
+          "quota_group": "Q1"
+        },
+        "state": "exited",
+        "stderr_sha256": "bc340076d041c8fcea6e7904cd3e27fe5347000dae84e1a867372bc361addd59",
+        "stdin_sha256": "10f1a46eb04dca0e5ac603c5d9258271a7dd88ea41d43a2d11f16d3301091cab",
+        "stdout_sha256": "9fe4c5ee96b5f69a24b028a0e0f7b521ac2dd4854f0ba80d8e2e2d65aa8054e2",
+        "timeout_seconds": 3,
+        "work_package_id": "WP-A",
+        "writer_stop_confirmed": false
+      }
+    }
+  },
+  {
+    "command": {
+      "action": "result",
+      "binding": "task-a",
+      "invocation_id": "inv-8f2f935abd4c9103229183f7aece29a8ebd2d9ab93f435337fe0fdbc5994a52c"
+    },
+    "response": {
+      "ok": true,
+      "result": {
+        "authority": {
+          "assignment_id": "assignment-89dc77cbc89a4b048fdd87cd0cccea58",
+          "epoch": 1,
+          "token": 1,
+          "workspace_id": "workspace-75edb3960ac64e58ae0210160cdd2493"
+        },
+        "authority_watch": {
+          "checks": 0,
+          "failure": null,
+          "interval_seconds": 0.25,
+          "last_result": "pending",
+          "max_stale_seconds": 2.0,
+          "supported": true
+        },
+        "baseline_sha": "07a6ce21912a83affe75e626914f7e2f76862c89",
+        "binding_sha256": "3a3e3942382453e15c51b3a1fd7fe3a2b07a58c56157d74171a0c30296f982ad",
+        "engineering_accepted": false,
+        "evidence_level": "untrusted_stdout",
+        "exit_code": 0,
+        "format": "provider-invocation/1",
+        "intent_sha256": "abdebe6e9d1efebc2dfeb983f7fb3c3e6e032f9917a8d44a7fcbf6484449379d",
+        "invocation_id": "inv-8f2f935abd4c9103229183f7aece29a8ebd2d9ab93f435337fe0fdbc5994a52c",
+        "max_output_bytes": 1024,
+        "selection": {
+          "adapter_id": "synthetic",
+          "agent_tool": "fixture-tool",
+          "credential_ref": "opaque-reference",
+          "model": null,
+          "model_provider": "fixture-model",
+          "quota_group": "Q1"
+        },
+        "state": "exited",
+        "stderr_sha256": "bc340076d041c8fcea6e7904cd3e27fe5347000dae84e1a867372bc361addd59",
+        "stdin_sha256": "10f1a46eb04dca0e5ac603c5d9258271a7dd88ea41d43a2d11f16d3301091cab",
+        "stdout_sha256": "9fe4c5ee96b5f69a24b028a0e0f7b521ac2dd4854f0ba80d8e2e2d65aa8054e2",
+        "timeout_seconds": 3,
+        "work_package_id": "WP-A",
+        "writer_stop_confirmed": false,
+        "stdout": {
+          "encoding": "base64",
+          "data": "G1szMW1maXh0dXJl"
+        },
+        "stderr": {
+          "encoding": "base64",
+          "data": "cHl0aG9uMzogd2FybmluZzogY29uZnN0cigpIGZhaWxlZCB3aXRoIGNvZGUgNTogY291bGRuJ3QgZ2V0IHBhdGggb2YgREFSV0lOX1VTRVJfVEVNUF9ESVI7IHVzaW5nIC90bXAgaW5zdGVhZApweXRob24zOiBlcnJvcjogY291bGRuJ3QgY3JlYXRlIGNhY2hlIGZpbGUgJy90bXAveGNydW5fZGIteWkxekxORUonIChlcnJubz1PcGVyYXRpb24gbm90IHBlcm1pdHRlZCkKcHl0aG9uMzogd2FybmluZzogY29uZnN0cigpIGZhaWxlZCB3aXRoIGNvZGUgNTogY291bGRuJ3QgZ2V0IHBhdGggb2YgREFSV0lOX1VTRVJfVEVNUF9ESVI7IHVzaW5nIC90bXAgaW5zdGVhZApweXRob24zOiBlcnJvcjogY291bGRuJ3QgY3JlYXRlIGNhY2hlIGZpbGUgJy90bXAveGNydW5fZGItcTFVcjJNRkcnIChlcnJubz1PcGVyYXRpb24gbm90IHBlcm1pdHRlZCkK"
+        },
+        "store_observation": {
+          "invocation_id": "inv-8f2f935abd4c9103229183f7aece29a8ebd2d9ab93f435337fe0fdbc5994a52c",
+          "observed": true,
+          "writer_stop_confirmed": false,
+          "engineering_accepted": false,
+          "workspace_state": "unknown"
+        }
+      }
+    }
+  },
+  {
+    "command": {
+      "action": "start",
+      "binding": "task-a",
+      "operation_id": "entry-run"
+    },
+    "response": {
+      "ok": true,
+      "result": {
+        "authority": {
+          "assignment_id": "assignment-89dc77cbc89a4b048fdd87cd0cccea58",
+          "epoch": 1,
+          "token": 1,
+          "workspace_id": "workspace-75edb3960ac64e58ae0210160cdd2493"
+        },
+        "authority_watch": {
+          "checks": 0,
+          "failure": null,
+          "interval_seconds": 0.25,
+          "last_result": "pending",
+          "max_stale_seconds": 2.0,
+          "supported": true
+        },
+        "baseline_sha": "07a6ce21912a83affe75e626914f7e2f76862c89",
+        "binding_sha256": "3a3e3942382453e15c51b3a1fd7fe3a2b07a58c56157d74171a0c30296f982ad",
+        "engineering_accepted": false,
+        "evidence_level": "untrusted_stdout",
+        "exit_code": 0,
+        "format": "provider-invocation/1",
+        "intent_sha256": "abdebe6e9d1efebc2dfeb983f7fb3c3e6e032f9917a8d44a7fcbf6484449379d",
+        "invocation_id": "inv-8f2f935abd4c9103229183f7aece29a8ebd2d9ab93f435337fe0fdbc5994a52c",
+        "max_output_bytes": 1024,
+        "selection": {
+          "adapter_id": "synthetic",
+          "agent_tool": "fixture-tool",
+          "credential_ref": "opaque-reference",
+          "model": null,
+          "model_provider": "fixture-model",
+          "quota_group": "Q1"
+        },
+        "state": "exited",
+        "stderr_sha256": "bc340076d041c8fcea6e7904cd3e27fe5347000dae84e1a867372bc361addd59",
+        "stdin_sha256": "10f1a46eb04dca0e5ac603c5d9258271a7dd88ea41d43a2d11f16d3301091cab",
+        "stdout_sha256": "9fe4c5ee96b5f69a24b028a0e0f7b521ac2dd4854f0ba80d8e2e2d65aa8054e2",
+        "timeout_seconds": 3,
+        "work_package_id": "WP-A",
+        "writer_stop_confirmed": false
+      }
+    }
+  },
+  {
+    "command": {
+      "action": "checkpoint",
+      "binding": "task-a",
+      "invocation_id": "inv-8f2f935abd4c9103229183f7aece29a8ebd2d9ab93f435337fe0fdbc5994a52c",
+      "operation_id": "entry-checkpoint",
+      "remaining": [
+        "review"
+      ]
+    },
+    "response": {
+      "ok": true,
+      "result": {
+        "format": "provider-preservation/1",
+        "selection": {
+          "adapter_id": "synthetic",
+          "agent_tool": "fixture-tool",
+          "credential_ref": "opaque-reference",
+          "model": null,
+          "model_provider": "fixture-model",
+          "quota_group": "Q1"
+        },
+        "invocation_id": "inv-8f2f935abd4c9103229183f7aece29a8ebd2d9ab93f435337fe0fdbc5994a52c",
+        "operation_id": "entry-checkpoint",
+        "checkpoint_id": "checkpoint-ab81ac699cd245eda55ac2e50fc7bc68",
+        "path": ".ai-org/checkpoints/checkpoint-ab81ac699cd245eda55ac2e50fc7bc68",
+        "manifest_sha256": "baae974ccbac3415a929acafc10b847a8507213fb4bdc608f77643926092f77b",
+        "binding": "b9d4bea294c944b5355a62c02d94121a92e42577ce805340ee00050c6215cdfb",
+        "unknown_digest": "dfd97a4f9ad7e4353e07a6729fa557e4bb302e65854d7f66ffb6f67ac1b7cf6f",
+        "provisional": true,
+        "writer_stop_confirmed": false,
+        "recovery_ready": false,
+        "engineering_accepted": false
+      }
+    }
+  },
+  {
+    "command": {
+      "action": "checkpoint",
+      "binding": "task-a",
+      "invocation_id": "inv-8f2f935abd4c9103229183f7aece29a8ebd2d9ab93f435337fe0fdbc5994a52c",
+      "operation_id": "entry-checkpoint",
+      "remaining": [
+        "review"
+      ]
+    },
+    "response": {
+      "ok": true,
+      "result": {
+        "binding": "b9d4bea294c944b5355a62c02d94121a92e42577ce805340ee00050c6215cdfb",
+        "checkpoint_id": "checkpoint-ab81ac699cd245eda55ac2e50fc7bc68",
+        "engineering_accepted": false,
+        "format": "provider-preservation/1",
+        "invocation_id": "inv-8f2f935abd4c9103229183f7aece29a8ebd2d9ab93f435337fe0fdbc5994a52c",
+        "manifest_sha256": "baae974ccbac3415a929acafc10b847a8507213fb4bdc608f77643926092f77b",
+        "operation_id": "entry-checkpoint",
+        "path": ".ai-org/checkpoints/checkpoint-ab81ac699cd245eda55ac2e50fc7bc68",
+        "provisional": true,
+        "recovery_ready": false,
+        "selection": {
+          "adapter_id": "synthetic",
+          "agent_tool": "fixture-tool",
+          "credential_ref": "opaque-reference",
+          "model": null,
+          "model_provider": "fixture-model",
+          "quota_group": "Q1"
+        },
+        "unknown_digest": "dfd97a4f9ad7e4353e07a6729fa557e4bb302e65854d7f66ffb6f67ac1b7cf6f",
+        "writer_stop_confirmed": false
+      }
+    }
+  }
+]

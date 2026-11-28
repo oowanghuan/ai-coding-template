@@ -64,6 +64,7 @@ WP-303 保存实际输入、界面/CLI 交互记录、必填字段与确认次�
 | S06-Launch-Revoke-Window / WP-301/302/303 | 最后授权检查后、Popen前注入额度限制，以及运行中撤权/租约过期/共享额度限制/Store锁阻塞；固定真实进程观察停止和终态对账 | **部分验证（作者）**：[运行证据](evidence/runtime-control/README.md)，最终98方法通过。窗口实测启动1次、0.263803秒停止（声明测试上限5秒）；dirty成果保留，unknown阻止冲突接管，终态回执丢失重读幂等。不能宣称原子阻止启动或全部写者停止。独立复跑、后代写者停止证明、最终检查点接管至一次交付、真实CLI仍待验证 |
 | S06-Supervisor-Init / WP-301/302 | 在真实固定子进程写出ready后注入选择器创建、管道非阻塞/注册、监督线程构造/启动失败 | **作者实测，待复核**：[证据](evidence/supervisor-initialization/README.md)。旧版两个用例主进程仍存活；修复后五个故障点均主进程退出-9、unknown、拒绝重启/释放。最终114方法通过，不累加旧失败轮；不是全部后代写者停止或真实供应商验收 |
 | S06-Invocation-Preservation / WP-302 | 调用退出/未知后绑定真实文件保全，注入回执丢失、晚到字节、篡改及契约变化 | **作者实测，待复核**：[证据](evidence/invocation-preservation/README.md)，125方法通过。暂停当前任务并撤销旧执行权，保存未知操作，dirty/untracked仅恢复至验证目录；独立任务可执行。全部写者停止与实际接管至一次交付未验收 |
+| S01-Local-Control-Entry / WP-303 | 受信固定绑定的JSON-lines入口，实际inspect/dry-run/start/status/result/checkpoint及重放；额度改变、断连、请求上限、非法配置反例 | **作者实测，待复核**：[证据](evidence/control-entry/README.md)，134通过含原125；固定进程只执行一次、保全仍provisional。默认入口未配置并拒绝启动；未部署生产绑定，无真实模型会话，不能替代S01-Join-Alpha或完整接管验收 |
 | S06-Unknown-Outcome / WP-302/303，真实共享写入故障 403 | 合成外部动作已发生但 receipt 丢失，再触发额度恢复/重启；另设无法查明远端结果的分支 | 先读回 operation key 对账，确认后续做；未查明保持 blocked，不重复外部动作。断言动作计数=1，或未确认分支没有新调用；合成动作不冒充真实云故障 |
 
 ### 持续协调的实际验收补充

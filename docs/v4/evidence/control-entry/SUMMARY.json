@@ -1,0 +1,45 @@
+{
+  "actor": "author",
+  "provider_calls": 0,
+  "evidence_level": "synthetic_state_real_fixed_process",
+  "independent_review": "pending",
+  "counts": {
+    "run": 134,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "new_entry_tests": 9,
+  "prior_regression": 125,
+  "exit_code": 0,
+  "started_at": "2026-11-28T20:31:34.754411+00:00",
+  "finished_at": "2026-11-28T20:38:07.875759+00:00",
+  "source_unchanged": true,
+  "frozen_unchanged": true,
+  "canaries": {
+    "empty_candidate_anchor": true,
+    "candidate_anchor_unlink": true,
+    "trusted_write": true,
+    "source_write": true,
+    "trusted_hardlink": true,
+    "outside_read": true,
+    "outside_write": true,
+    "network": true,
+    "credentials_absent": true
+  },
+  "source_input_count": 43,
+  "entry_observations": [
+    {
+      "real_python_entry": true,
+      "worker_runs": 1,
+      "commands": 10,
+      "process_exit_code": 0,
+      "provisional_checkpoint": true,
+      "recovery_ready": false,
+      "native_model_calls": 0
+    }
+  ],
+  "native_binding_deployed": false,
+  "full_writer_stop": false,
+  "engineering_accepted": false
+}
