@@ -231,3 +231,55 @@ unknown external effects. No API in this component clears those markers, reuses
 the old workspace, releases a lease, restores into an active Worker, or accepts
 delivery. Restoring a snapshot to a verification directory proves artifact bytes
 only. The complete native takeover path remains separate work.
+
+## Local control entry
+
+`framework.adapters.control` supplies a JSON-lines command entry for a reviewed
+local application. `WorkerControl` accepts explicit trusted bindings from task
+aliases to an existing fixed factory, authority and request. The bindings share
+one Store and launch domain. A command cannot change executable paths, arguments,
+environment, credentials, models, authority, workspace or boundary callbacks.
+Provider names are not dispatch branches in this entry.
+
+The application passes `main(control=...)` its bindings and keeps the `serve`
+process alive for the control stream. The standalone
+`python -m framework.adapters.control inspect` reports `unconfigured`; standalone
+`serve` cannot start work. No CLI flag imports project modules or loads executable
+configuration. The fixed bootstrap exported with the tests is a synthetic
+fixture, not a production boundary checker or an installation recipe.
+
+Commands use these exact fields (each is a single JSON line):
+
+```json
+{"action":"inspect"}
+{"action":"dry-run","binding":"task-a"}
+{"action":"start","binding":"task-a","operation_id":"run-1"}
+{"action":"status","binding":"task-a","invocation_id":"<returned ID>"}
+{"action":"result","binding":"task-a","invocation_id":"<returned ID>"}
+{"action":"stop","binding":"task-a","invocation_id":"<returned ID>"}
+{"action":"checkpoint","binding":"task-a","invocation_id":"<returned ID>","operation_id":"checkpoint-1","remaining":["review"]}
+```
+
+`checkpoint` also permits `completed` and `evidence_refs`; normal preservation
+validation applies. `dry-run` checks pins and the current Store/boundary without
+launching, reserving or writing state. Its result is an observation, not a grant:
+`start` rechecks authority and quota. The trusted boundary checker must be
+read-only. Fixed requests are copied when binding, preventing caller mutation.
+Commands reject extra fields, duplicate keys and lines over 64 KiB. Provider
+output bytes are base64 data, never executable terminal output. Errors remain
+JSON responses; clients must inspect `ok`, not just the controller's exit code.
+
+EOF, output failure and the request limit (default 128, maximum 256) stop owned
+main processes before returning. This is an attached controller, not a detached
+host daemon. Process death, machine sleep and descendant writers still require
+reconciliation; `writer_stop_confirmed=false` is retained. A closed stream does
+not release an Assignment, clear unknown operations or accept delivery. Reconcile
+a lost response with the original operation ID and protected journal; do not
+automatically retry it under a new ID. A controller restart cannot reconstruct
+owned process handles or turn unknown work into stopped work.
+
+The real fixed-Python entry test exercises inspect, dry-run, start, status,
+base64 result and provisional checkpoint, including idempotent replays. It also
+checks quota changes after preflight, EOF, request-limit and broken-output cleanup.
+This connects existing components for local application use; deployment of a
+trusted native binding, real provider work and complete Lite Alpha remain pending.
