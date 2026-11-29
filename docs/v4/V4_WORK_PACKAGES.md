@@ -1,6 +1,6 @@
 # V4 工作包与当前检查点
 
-版本：0.8，2026-11-28 UTC。此账本是本项目当前唯一人工维护任务状态源；新状态控制器仍在组件验证，尚未接管本项目调度。Issue #3 是授权/评审事件台账，Draft PR 是交付载体。历史章节保留当时状态；当前状态以 §0 与 §16 为准。
+版本：0.9，2026-11-29 UTC。此账本是本项目当前唯一人工维护任务状态源；新状态控制器仍在组件验证，尚未接管本项目调度。Issue #3 是授权/评审事件台账，Draft PR 是交付载体。历史章节保留当时状态；当前状态以 §0 与 §16 为准。
 
 ## 0. 交付目标、关键路径与当前动作
 
@@ -18,7 +18,11 @@
 
 这是依赖路径，不是按人工作日串行排工。接口稳定、范围独立且资源已登记时可以并行。历史 `v4/runner-completion` 批次按文件范围并行：Project Lead 集成 external 客户端/CLI；Runner 执行上下文负责固定启动器及其单元测试；接入执行上下文负责 WP-103 指引与跨版本 CLI 验证；独立复核上下文检查权限边界并复跑。固定源码后再并行执行不同临时目录的真实场景和证据整理。各线没有同时修改同一文件，没有扩大后续工作包范围。原 PR #7 的 `f95b03ab733fd45ed480aba162fee1943ea58c43` 保持不动。
 
-当前动作：Owner 明确批准 OD-09，Project Lead 从 `v4/alpha-plan` 的
+当前恢复状态：2026-11-29 Owner 触发真实重启恢复；当前分支 `v4/coordination-design`，
+原受审 HEAD `f3a9408`。恢复证据与后续准入条件见 §16.16。OD-09 开发范围继续有效；
+原有限 Ready Set 三项均 done，自动续做预算已到期，不因恢复重置。
+
+历史开工动作：Owner 明确批准 OD-09，Project Lead 从 `v4/alpha-plan` 的
 `83f9e445a8bc60c645794f8a1d48ef91f6970331` 建立 `v4/worker-onboarding`。
 Adapter、Recovery、确定性调度/集成三线并行实施，独立上下文审核权限和关键反例；
 产品 PR #10 的已审基线保持不变。已授权工作不再等待重复放行。
@@ -838,6 +842,34 @@ broker事件7251353967真实到达既有会话，05:40:23 UTC ACK；回应c40a52
 变化、main合入、发布或新continuation激活。真实浏览器、实时控制桥、原生CLI
 及完整Alpha仍未验收；本轮没有续增自动执行预算或创建新后台任务。
 
+## 16.16 2026-11-29 真实重启恢复（Owner 手动启动）
+
+本次沿用现有仓库、Broker、检查点、ACK 与操作 Journal。OS 启动时间为
+08:43 UTC；launchd 已自动恢复读取，但旧 Session 未加载，不能据退出码 0
+宣称模型收到。Owner 手动恢复指令建立新的有效上下文；核验旧会话 notLoaded、
+当前会话 active 且 cwd 匹配后，在原 poll.lock 下保留旧绑定并重新绑定。
+人工及自然探针分别记录，详见 [恢复证据](evidence/reboot-recovery/README.md)。
+
+恢复基线：PR #12 `c2c8a4a`，PR #13 `f3a9408`；只有一个 worktree，初始干净，
+无 stash、无未推送追踪分支。Issue #3 全分页读取 93 条（读取时数量，非上限），
+最新 Advisor7251919671 与回执7252011693已闭环；不重开两项前端整改。
+累计 7/8 次激活，截止 2026-11-29T08:00:00Z 已过；有效剩余为 0。
+三个有限 Ready 项保持 done；WP-301/302/303 仍 in_progress，未全体验收。
+
+三个交付 ZIP 保留且 SHA256 匹配。原检查点引用的两个临时取证路径已消失，
+保留原引用作为历史；持久目录与公开 Store-binding 清单 16 项仍匹配。
+新增根 AGENTS.md 恢复入口；没有另建项目状态系统。尚无本项目生产 Worker
+Registry/活动 Lease，测试夹具不能算在线 Worker；未部署远端不能据重启推定停机。
+
+继续推进 P0 的只读准备发现 Codex 已从历史 0.169.0 升到 0.172.0，Claude
+为 2.1.332。版本/help 读取未调用模型；旧隔离证明不覆盖新版本。
+下一执行条件是当前精确版本的受信入口、实际工具/配置边界及独立评审，随后
+按既有 OD-09 接真实首任务；不能以泛化 factory 或只读页面代替供应商接入。
+
+最短交付路径及第二台机器的具体依赖见恢复证据。当前没有可直接消费的原 Ready
+任务；不制造激活、不重试历史失败调用、不等待重复批准 OD-09。新增自动续做
+必须有有效预算/截止裁定；真实调用须先满足原 A01 边界，跨机部署仍需相应授权。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -869,7 +901,7 @@ broker事件7251353967真实到达既有会话，05:40:23 UTC ACK；回应c40a52
       "depends_on": [],
       "progress": {
         "checkpoint": "71b1b66ccaa9a975fec43500d5fc9ef5f2170a9e",
-        "milestone": "Advisor7245430626 REVISE reproduced (before136/2fail). Lock-free file work with scoped revalidated merge plus exact-schema compilation cache; every snapshot/lease rechecked,2s guard unchanged. Final author180 disjoint=146adapters+34protocol,9canaries each,47inputs; slow capture/replay retain running independent Worker and real revocation remains timely. Implementation done; independent re-review/non-author run pending. No full writer-stop/native takeover/Alpha acceptance.",
+        "milestone": "Advisor7245430626 REVISE reproduced (before136/2fail). Lock-free file work with scoped revalidated merge plus exact-schema compilation cache; every snapshot/lease rechecked,2s guard unchanged. Final author180 disjoint=146adapters+34protocol,9canaries each,47inputs; slow capture/replay retain running independent Worker and real revocation remains timely. Advisor7248197513 scoped source GO on30646eb; non-author run pending. No full writer-stop/native takeover/Alpha acceptance.",
         "evidence_refs": [
           "docs/v4/evidence/preservation-lock/README.md",
           "framework/adapters/preservation.py",
@@ -887,7 +919,7 @@ broker事件7251353967真实到达既有会话，05:40:23 UTC ACK；回应c40a52
       ],
       "progress": {
         "checkpoint": "6f0037a49db75aba4c9b2e771270722e1e18380b",
-        "milestone": "Advisor7246187830 scoped source GO on72e2cdb for prebound control entry; disconnect limited to observed EOF/request-limit/response-write error, no idle output-close deadline. Author134 prior, final preservation regression includes entry. Upstream concurrency fix author-tested, awaiting re-review. Production binding/native/full takeover/Alpha/non-author execution remain pending.",
+        "milestone": "Advisor7246187830 scoped source GO on72e2cdb for prebound control entry; disconnect limited to observed EOF/request-limit/response-write error, no idle output-close deadline. Author134 prior, final preservation regression includes entry. Upstream concurrency fix has Advisor7248197513 scoped source GO on30646eb; non-author rerun pending. Production binding/native/full takeover/Alpha/non-author execution remain pending.",
         "evidence_refs": [
           "docs/v4/evidence/control-entry/README.md",
           "framework/adapters/control.py"

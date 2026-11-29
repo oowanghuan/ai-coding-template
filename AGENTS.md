@@ -1,0 +1,52 @@
+# V4 project recovery entry
+
+This checkout continues AI Coding Template V4. Do not initialize another project,
+delete Git history, or follow the V3 template's new-project initialization recipe.
+The product is a Multi-provider, Model-agnostic Engineering Resource Pool.
+
+Read `docs/v4/V4_CHARTER.md`, `docs/v4/OWNER_DECISIONS.md`, and
+`docs/v4/V4_WORK_PACKAGES.md` §0 and **all of §16, including later increments**.
+Use `docs/v4/V4_ARCHITECTURE.md` and `docs/v4/V4_ACCEPTANCE_PLAN.md` for boundaries.
+The work-package document is this project's task ledger; Issue #3 is its event
+ledger. A template project's `.ai-org/state.json` is not this checkout's PMO state.
+Do not create a replacement state store when recovering the Project Lead.
+
+For the original local installation, discover the existing broker from
+`~/Library/LaunchAgents/com.ai-coding-template.v4.project-lead.plist`. Its working
+directory contains `ongoing-work-checkpoint.json`, `session-binding.json`,
+`continuation-config.json`, `notifications/`, `continuations/`, `operation-*.json`,
+`publication-*.json`, and `runs/`. These are private machine records, not files to
+commit. Missing configuration is a discovery problem, not permission to create
+a second LaunchAgent or copy credentials.
+
+Before taking Project Lead write responsibility:
+
+1. Inspect Git status, remotes, all worktrees, stash, PR heads, current processes,
+   checkpoints and unknown operations. Fetch every page of Issue #3 comments.
+2. Verify the current native session identity, working directory and loaded state.
+   Rebinding needs an authorized recovery instruction and confirmation that the
+   previous writer is stopped/unloaded or fenced. Use the existing broker lock,
+   preserve the previous binding and all journal/ACK bytes, and record the change.
+   A different `CODEX_THREAD_ID` must not silently inherit Project Lead ownership.
+3. Check authorization scope, activation count and expiry separately. A reboot,
+   new session, new batch ID or GO never replenishes continuation budget. Ordinary
+   OD-09 work does not require repeated approval; live provider execution still
+   requires the independently reviewed exact launcher boundary.
+4. Treat transport acceptance, actual model ACK, handling and delivery as separate
+   observations. ACK only a notification actually received in model input. Label
+   manual tests and natural scheduled runs separately. Do not replay closed
+   feedback to manufacture a test or reuse an unknown operation with a new ID.
+5. Save checkpoints in the established persistent directory. Temporary test paths
+   cannot be the only copy of evidence. Record CLI version/configuration drift;
+   historical authentication or sandbox evidence is not current live admission.
+
+Candidate execution must retain A01 isolation: no host credentials, publishing
+rights or unreviewed host execution. Use fixed reviewed launchers or isolated
+fixtures. Do not import candidate modules into the credentialed broker.
+
+Do not merge main, release, add fees, deploy another host, change permissions, or
+take over unrelated projects without the corresponding authorization. Keep
+historical scoped GO conclusions tied to their original SHA; component checks,
+snapshot UI and this machine's notification recovery are not complete Alpha.
+
+See `docs/v4/evidence/reboot-recovery/README.md` for the real 2026-11-29 reboot case.
