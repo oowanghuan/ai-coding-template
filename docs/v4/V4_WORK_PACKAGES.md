@@ -802,6 +802,25 @@ runtime-checkpoint-integration有限整改实现标done、请求复核，原REVI
 原手动checkpoint/restore锁范围未变，本次并发结论仅适用于invocation preservation。
 本轮未新增continuation激活，累计7/8、当前批3/4不变；不新建ready项或续增预算。
 
+### 16.14 Owner 直接要求推进前端：本地资源池页面
+
+Owner指出尚无可用前端并要求推进，本轮据此在原WP-303加入有限只读页面交付，
+不是新的broker脉冲授权。`apps/resource-console/index.html` 提供资源/额度组、
+工作包、检查点视图，支持快照导入、搜索/状态筛选及详情。直接投影既有Store格式，
+不新增任务权威源、服务或部署；演示明确标合成，初始为空，未知状态不推测为可用。
+
+实现/测试 `cbf9a9f41d9d7482b330dbf94f7064de62b52b9f`。
+[实测](evidence/resource-console/README.md)：3个Python测试全过，其中含19项实际JS
+检查；真正初始化的Store经过共享额度事件后，两Worker受限、另一保持可用，
+JS投影准确且原文件未改。9项隔离检查全过、55份输入绑定；失败启动/编译记录保留。
+DOM夹具不算浏览器布局或文件选择器验收；真实浏览器、在线刷新/执行控制、非作者
+复跑和完整Alpha待验。页面组件实现done、请独立复核，不提升产品整体完成度。
+
+原保全并发整改已获Advisor7248197513对30646eb的限定源码GO并关闭；本页无核心
+协议/调度/恢复变更。后续产品关键路径仍为受信实时读取/控制桥及真实CLI接活，
+不能用快照看板替代执行闭环。本轮没有新增continuation激活、续增预算或注册新
+后台服务；既有已完成有限项的历史状态保留。无需Owner重复批准已授权实现。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {

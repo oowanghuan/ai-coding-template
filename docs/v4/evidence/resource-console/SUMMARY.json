@@ -1,0 +1,264 @@
+{
+  "implementation": "cbf9a9f41d9d7482b330dbf94f7064de62b52b9f",
+  "actor": "author",
+  "final_python_tests": 3,
+  "final_javascript_checks": 19,
+  "javascript_checks_nested_in_python_test": true,
+  "final_failures": 0,
+  "final_skipped": 0,
+  "browser_layout_verified": false,
+  "real_store_projection_verified": true,
+  "native_worker_control": false,
+  "model_calls": 0,
+  "read_only": true,
+  "runs": {
+    "jsc-default": {
+      "exit_code": 1,
+      "outcome": "observed_exit",
+      "started_at": "2026-11-29T04:59:23.639286+00:00",
+      "finished_at": "2026-11-29T04:59:24.040256+00:00",
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "observations": [
+        {
+          "sandbox_canaries": {
+            "empty_candidate_anchor": true,
+            "candidate_anchor_unlink": true,
+            "trusted_write": true,
+            "source_write": true,
+            "trusted_hardlink": true,
+            "outside_read": true,
+            "outside_write": true,
+            "network": true,
+            "credentials_absent": true
+          }
+        },
+        {
+          "run": 2,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "jsc-no-jit": {
+      "exit_code": 1,
+      "outcome": "observed_exit",
+      "started_at": "2026-11-29T04:59:58.778011+00:00",
+      "finished_at": "2026-11-29T04:59:59.180099+00:00",
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "observations": [
+        {
+          "sandbox_canaries": {
+            "empty_candidate_anchor": true,
+            "candidate_anchor_unlink": true,
+            "trusted_write": true,
+            "source_write": true,
+            "trusted_hardlink": true,
+            "outside_read": true,
+            "outside_write": true,
+            "network": true,
+            "credentials_absent": true
+          }
+        },
+        {
+          "run": 2,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "node-config": {
+      "exit_code": 1,
+      "outcome": "observed_exit",
+      "started_at": "2026-11-29T05:01:21.308737+00:00",
+      "finished_at": "2026-11-29T05:01:27.680269+00:00",
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "observations": [
+        {
+          "sandbox_canaries": {
+            "empty_candidate_anchor": true,
+            "candidate_anchor_unlink": true,
+            "trusted_write": true,
+            "source_write": true,
+            "trusted_hardlink": true,
+            "outside_read": true,
+            "outside_write": true,
+            "network": true,
+            "credentials_absent": true
+          }
+        },
+        {
+          "run": 2,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "node-allocator": {
+      "exit_code": 1,
+      "outcome": "observed_exit",
+      "started_at": "2026-11-29T05:01:41.939147+00:00",
+      "finished_at": "2026-11-29T05:01:48.472059+00:00",
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "observations": [
+        {
+          "sandbox_canaries": {
+            "empty_candidate_anchor": true,
+            "candidate_anchor_unlink": true,
+            "trusted_write": true,
+            "source_write": true,
+            "trusted_hardlink": true,
+            "outside_read": true,
+            "outside_write": true,
+            "network": true,
+            "credentials_absent": true
+          }
+        },
+        {
+          "run": 2,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "quickjs-linker": {
+      "exit_code": 4,
+      "outcome": "observed_exit",
+      "started_at": "2026-11-29T05:04:41.683750+00:00",
+      "finished_at": "2026-11-29T05:04:49.840134+00:00",
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "observations": [
+        {
+          "sandbox_canaries": {
+            "empty_candidate_anchor": true,
+            "candidate_anchor_unlink": true,
+            "trusted_write": true,
+            "source_write": true,
+            "trusted_hardlink": true,
+            "outside_read": true,
+            "outside_write": true,
+            "network": true,
+            "credentials_absent": true
+          }
+        },
+        {
+          "quickjs_build_exit": 2
+        }
+      ]
+    },
+    "ui-initial": {
+      "exit_code": 0,
+      "outcome": "observed_exit",
+      "started_at": "2026-11-29T05:05:30.155078+00:00",
+      "finished_at": "2026-11-29T05:05:39.927802+00:00",
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "observations": [
+        {
+          "sandbox_canaries": {
+            "empty_candidate_anchor": true,
+            "candidate_anchor_unlink": true,
+            "trusted_write": true,
+            "source_write": true,
+            "trusted_hardlink": true,
+            "outside_read": true,
+            "outside_write": true,
+            "network": true,
+            "credentials_absent": true
+          }
+        },
+        {
+          "quickjs_build_exit": 0
+        },
+        {
+          "console_checks": 19,
+          "failed": 0,
+          "engine": "QuickJS",
+          "dom": "deterministic_fixture",
+          "browser_layout_verified": false,
+          "network_calls": 0
+        },
+        {
+          "run": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "final": {
+      "exit_code": 0,
+      "outcome": "observed_exit",
+      "started_at": "2026-11-29T05:08:20.823203+00:00",
+      "finished_at": "2026-11-29T05:08:32.158793+00:00",
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "observations": [
+        {
+          "sandbox_canaries": {
+            "empty_candidate_anchor": true,
+            "candidate_anchor_unlink": true,
+            "trusted_write": true,
+            "source_write": true,
+            "trusted_hardlink": true,
+            "outside_read": true,
+            "outside_write": true,
+            "network": true,
+            "credentials_absent": true
+          }
+        },
+        {
+          "quickjs_build_exit": 0
+        },
+        {
+          "console_checks": 19,
+          "failed": 0,
+          "engine": "QuickJS",
+          "dom": "deterministic_fixture",
+          "browser_layout_verified": false,
+          "network_calls": 0
+        },
+        {
+          "actual_store_projection": true,
+          "workers": 3,
+          "groups": 2,
+          "limited_workers": 2,
+          "independent_worker": "available",
+          "model_calls": 0
+        },
+        {
+          "run": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    }
+  },
+  "prelaunch_setup_failures": [
+    {
+      "directory": "9q5pkh3d",
+      "reason": "unresolved @rpath dependency",
+      "candidate_started": false,
+      "result_file_created": false
+    },
+    {
+      "directory": "5lp4w650",
+      "reason": "unhandled @loader_path dependency",
+      "candidate_started": false,
+      "result_file_created": false
+    }
+  ],
+  "unknowns": [
+    "System JSC exit -9 cause not established",
+    "Node allocator abort exact root cause not established"
+  ]
+}

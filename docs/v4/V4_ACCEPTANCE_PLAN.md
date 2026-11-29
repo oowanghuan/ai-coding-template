@@ -65,6 +65,7 @@ WP-303 保存实际输入、界面/CLI 交互记录、必填字段与确认次�
 | S06-Supervisor-Init / WP-301/302 | 在真实固定子进程写出ready后注入选择器创建、管道非阻塞/注册、监督线程构造/启动失败 | **原SHA源码限定GO，非作者复跑待补**：Advisor7245429896关闭原整改，[证据](evidence/supervisor-initialization/README.md)。旧版两个用例主进程仍存活；修复后五个故障点均主进程退出-9、unknown、拒绝重启/释放。最终114方法通过，不累加旧失败轮；不是全部后代写者停止或真实供应商验收 |
 | S06-Invocation-Preservation / WP-302 | 调用保全及同Store已运行独立Worker的慢采集/重读；实际撤权、元数据冲突、幂等及晚到字节 | **整改作者实测，待复核**：[原保全](evidence/invocation-preservation/README.md) / [并发修复](evidence/preservation-lock/README.md)。旧136中2失败；最终180互不重叠全过（146 Adapter +34协议），慢路径独立Worker保持running、真实撤权及时生效，2秒期限不变。原REVISE7245430626未自行关闭；临时快照不授予接管，全部写者停止及一次交付未验收 |
 | S01-Local-Control-Entry / WP-303 | 预绑定JSON-lines入口及重放、额度变化、输入EOF/请求上限/实际响应写入失败 | **限定源码GO，运行验收仍待补**：[证据](evidence/control-entry/README.md)，Advisor7246187830对72e2cdb限定GO；作者134原测，保全修复回归另列。默认未配置拒绝启动；仅关闭输出读端不能保证即时察觉。无真实CLI、生产绑定、完整接管或Alpha验收，非作者复跑待补 |
+| S01-Resource-Console / WP-303 | 本地快照前端：导入、资源与额度组、工作包/证据、检查点、筛选与详情 | **作者实测，待独立复核/浏览器验收**：[证据](evidence/resource-console/README.md)。3个Python测试包含19项JS检查及真实Store额度事件投影；无权威写入。DOM夹具不是浏览器布局验证；不支持实时连接/执行操作，不替代真实CLI或完整Alpha |
 | S06-Unknown-Outcome / WP-302/303，真实共享写入故障 403 | 合成外部动作已发生但 receipt 丢失，再触发额度恢复/重启；另设无法查明远端结果的分支 | 先读回 operation key 对账，确认后续做；未查明保持 blocked，不重复外部动作。断言动作计数=1，或未确认分支没有新调用；合成动作不冒充真实云故障 |
 
 ### 持续协调的实际验收补充
