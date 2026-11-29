@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import tempfile
 import unittest
 from html.parser import HTMLParser
 
@@ -10,6 +11,26 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class ConsoleTests(unittest.TestCase):
+    def test_real_store_inspection_before_and_after_shared_quota_event(self):
+        import test_lifecycle as fixtures
+        fixture=fixtures.LifecycleTests('runTest')
+        try:
+            fixture.setUp(); fixture.initial(); fixture.enable(resource={'agent_tool':'custom-tool','model_provider':'custom-provider'})
+            before=fixture.store.inspect(at=fixtures.AT)
+            fixture.event('a','quota_limited')
+            after=fixture.store.inspect(at=fixtures.AT)
+            original=fixture.store.path.read_bytes()
+            with tempfile.TemporaryDirectory() as directory:
+                path=Path(directory)/'observations.json';path.write_text(json.dumps({'before':before,'after':after}))
+                result=subprocess.run([os.environ['V4_TEST_JS'],'--std',str(ROOT/'tests/console/store_checks.js'),
+                    str(ROOT/'apps/resource-console'),str(path)],capture_output=True,text=True,timeout=30)
+            print(result.stdout,end='',flush=True)
+            self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            self.assertTrue(json.loads(result.stdout)['actual_store_projection'])
+            self.assertEqual(fixture.store.path.read_bytes(),original)
+        finally:
+            fixture.doCleanups()
+
     def test_actual_javascript_model_and_interaction_handlers(self):
         self.assertEqual(os.environ.get('V4_OUTER_SEATBELT'), '1')
         result = subprocess.run([os.environ['V4_TEST_JS'], '--std',
