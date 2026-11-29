@@ -1,0 +1,46 @@
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-3EjCL4v8' (errno=Operation not permitted)
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-qqm8UUkX' (errno=Operation not permitted)
+test_actual_javascript_model_and_interaction_handlers (test_console.ConsoleTests) ... FAIL
+test_local_assets_csp_and_accessible_unique_elements (test_console.ConsoleTests) ... ok
+test_real_store_inspection_before_and_after_shared_quota_event (test_console.ConsoleTests) ... ok
+
+======================================================================
+FAIL: test_actual_javascript_model_and_interaction_handlers (test_console.ConsoleTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/ISOLATED_RUN/T/source/tests/console/test_console.py", line 40, in test_actual_javascript_model_and_interaction_handlers
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : PASS N providers and shared quota remain distinct
+PASS unknown runtime never becomes available
+PASS unknown reset time is preserved
+PASS raw Store does not invent observation time
+PASS invalid format missing lists and duplicate identity rejected
+PASS display does not mutate authoritative input
+PASS unfamiliar adapter selected by capabilities
+PASS credential identities never enter display projection
+PASS milestones remain separate from submission
+PASS unknown worker state and prototype-like keys fail closed
+FAIL non-string lifecycle statuses consistently become unknown: malformed status accepted: ["available"]
+PASS initial page is empty rather than fabricated live data
+PASS demo renders resource and quota cards with explicit synthetic label
+PASS search and status filters change visible resources
+PASS details open and close through actual handlers
+PASS task and recovery navigation shows separate sections
+FAIL first success read exposes visible cancel action: cancel hidden during first read
+FAIL cancelled first success result cannot alter empty page: late result replaced empty page
+FAIL first error read exposes visible cancel action: cancel hidden during first read
+FAIL cancelled first error result cannot alter empty page: late error displayed
+FAIL malformed status agrees across row detail totals and filters: row claims available
+PASS file import uses text sinks and unknown timestamp
+PASS bad JSON reports failure without replacing previous snapshot
+PASS oversized files rejected before reading
+PASS clear cancels in-flight file result and removes displayed data
+{"console_checks":25,"passed":19,"failed":6,"engine":"QuickJS","dom":"deterministic_fixture","browser_layout_verified":false,"network_calls":0}
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.025s
+
+FAILED (failures=1)
