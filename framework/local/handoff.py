@@ -51,20 +51,63 @@ def assigned(state, credentials, actor):
 
 
 def checkpoint(root, credentials, actor, *, completed=(), remaining=(), evidence_refs=()):
+    """Capture outside the authority lock, then publish only a revalidated pin.
+
+    This can observe a running workspace; it does not stop/fence its writers or
+    authorize handoff. A conflict retains the snapshot artifact for reconciliation
+    without replacing current state. As before, this API has no replay key.
+    """
     store = Store(root)
     with authority_lock(store.root):
         state = store._read()
-        receipt = capture_checkpoint_state(store, state, credentials, actor, completed=completed,
-                                           remaining=remaining, evidence_refs=evidence_refs)
-        return commit(store, state, 'checkpoint', receipt)
+        targets = assigned(state, credentials, actor)
+        version = checkpoint_version(state, targets)
+
+    receipt = capture_checkpoint_state(store, state, credentials, actor, completed=completed,
+                                       remaining=remaining, evidence_refs=evidence_refs)
+    with authority_lock(store.root):
+        latest = store._read()
+        current = assigned(latest, credentials, actor)
+        if checkpoint_version(latest, current) != version:
+            raise ValueError('checkpoint state changed during file work; reconcile before retry')
+        assignment, _, wp, workspace = current
+        # Capture changes only these pins and adds one checkpoint. Never replace
+        # the detached Store, unrelated Worker heartbeats, operations or receipts.
+        workspace['checkpoint'] = copy.deepcopy(targets[3]['checkpoint'])
+        assignment['last_checkpoint'] = receipt['checkpoint_id']
+        wp['checkpoint_ref'] = receipt['checkpoint_id']
+        latest['snapshot']['checkpoints'].append(copy.deepcopy(
+            find(state['snapshot']['checkpoints'], receipt['checkpoint_id'])))
+        return commit(store, latest, 'checkpoint', receipt)
+
+
+def checkpoint_version(state, targets):
+    """Relevant metadata for capture, excluding unrelated task revisions.
+
+    Revisions are not authorization caches: commit still validates current time
+    and every snapshot. Same-task changes (including heartbeat/lease renewal)
+    conservatively conflict. File bytes remain a provisional observation.
+    """
+    assignment, worker, wp, workspace = targets
+    snapshot = state['snapshot']; project = dict(snapshot['project']); project.pop('revision')
+    runtime = state.get('worker_runtime')
+    member = None if runtime is None else runtime['workers'][worker['id']]
+    return fingerprint(dict(store_id=state['store_id'], format=state['format'], project=project,
+        assignment=assignment, worker=worker, work_package=wp, workspace=workspace,
+        definitions={k: snapshot[k] for k in ('roles', 'providers', 'hosts', 'authorizations')},
+        session=find(snapshot['sessions'], assignment['session_ref']),
+        checkpoints=[c for c in snapshot['checkpoints'] if c['wp_ref'] == wp['id']],
+        token=state['tokens'].get(wp['id']), delivery=state['deliveries'].get(wp['id']),
+        runtime=None if member is None else dict(worker=member, policy=runtime['policy'],
+            group=runtime['groups'][member['quota_group']])))
 
 
 def capture_checkpoint_state(store, state, credentials, actor, *, completed=(), remaining=(), evidence_refs=()):
     """Build a checkpoint into caller-owned state; this helper does not commit.
 
-    The original checkpoint caller holds the Store lock. Invocation preservation
-    instead passes a detached state, does file work outside the lock, and must
-    compare relevant authority metadata before merging its delta into fresh state.
+    Manual checkpoint and invocation preservation both pass detached state, do
+    file work outside the lock, and must compare relevant authority metadata
+    before merging only their respective deltas into fresh state.
 
     Published snapshot artifacts may survive a failed state commit; never delete
     or overwrite them on retry. A snapshot is not stopped-writer proof.

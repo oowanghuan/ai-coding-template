@@ -237,8 +237,17 @@ conflict; only one commits, and an explicit replay retrieves that receipt.
 Replay also verifies files outside the lock and rechecks metadata before returning
 the old receipt. The file verification is still an observation, not an atomic
 filesystem snapshot or full-writer-stop proof. This change is scoped to invocation
-preservation; the original manual checkpoint/restore functions retain their
-existing locking and are not covered by this concurrency claim. Runtime guard
+preservation. Manual checkpoint capture now also uses a detached state and
+revalidates relevant metadata before merging only the workspace/assignment/task
+checkpoint pins and the new checkpoint record. Unrelated Worker updates survive;
+same-task changes, competing checkpoint pins, changed contracts or launch intents
+reject the stale commit and leave captured artifacts for reconciliation. Commit
+still validates current time. Manual checkpoint remains a provisional observation
+of a potentially running workspace, has no replay key, and neither fences nor
+stops writers. Its snapshot may precede later file edits; handoff still requires
+the existing stopped-writer and current-byte checks. Restore, stop confirmation
+and claim-time file verification retain their existing locking and are not
+covered by this concurrency claim. Runtime guard
 freshness remains 2 seconds; no timeout, permission or isolation is relaxed.
 
 Protocol validation reuses at most four compiled schema definitions, keyed by
