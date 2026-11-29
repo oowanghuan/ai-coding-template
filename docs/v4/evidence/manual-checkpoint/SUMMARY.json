@@ -1,0 +1,41 @@
+{
+  "implementation_commit": "1165d1eb10c3fc813ff153517d7bcfa8562107a8",
+  "run_by": "author",
+  "independent_execution": false,
+  "engineering_accepted": false,
+  "before": {
+    "run": 1,
+    "failures": 1,
+    "errors": 0,
+    "exit_code": 1,
+    "reason": "authority_check_timeout stops independent Worker"
+  },
+  "intermediate": {
+    "initial_passed": 6,
+    "fixture_interrupted": true,
+    "reason": "test fixture nested lock; corrected; not counted in final totals"
+  },
+  "final": {
+    "targeted": 9,
+    "regression": 75,
+    "total_disjoint": 84,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "sandbox_canaries_per_run": 9,
+    "distinct_inputs_bound": 49,
+    "source_and_frozen_inputs_unchanged": true
+  },
+  "runtime_guard_seconds": 2,
+  "observed_revocation_seconds": 0.6186590420000044,
+  "revocation_test_limit_seconds": 5,
+  "provider_model_calls": 0,
+  "automatic_activations": 0,
+  "full_writer_stop_accepted": false,
+  "live_cli_accepted": false,
+  "restore_lock_optimized": false
+}

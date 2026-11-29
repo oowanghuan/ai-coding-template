@@ -1,0 +1,17 @@
+test_slow_manual_checkpoint_keeps_independent_worker_running (test_manual_checkpoint_concurrency.ManualCheckpointConcurrencyTests) ... FAIL
+
+======================================================================
+FAIL: test_slow_manual_checkpoint_keeps_independent_worker_running (test_manual_checkpoint_concurrency.ManualCheckpointConcurrencyTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<ISOLATED-RUN>/T/source/tests/adapters/test_manual_checkpoint_concurrency.py", line 39, in test_slow_manual_checkpoint_keeps_independent_worker_running
+    self.assertEqual(observed['state'], 'running')
+AssertionError: 'stopped' != 'running'
+- stopped
++ running
+
+
+----------------------------------------------------------------------
+Ran 1 test in 11.160s
+
+FAILED (failures=1)
