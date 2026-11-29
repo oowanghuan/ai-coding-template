@@ -36,7 +36,7 @@
     const workerViews = workers.map(w => {
       const member = own(runtime.workers,w.id) || {}, resource = object(member.resource) ? member.resource : {};
       const provider = providers.get(w.provider_ref) || {};
-      const status = own(states,member.status) ? member.status : 'unknown';
+      const status = typeof member.status==='string' && own(states,member.status) ? member.status : 'unknown';
       const group = own(runtime.groups,member.quota_group) || {};
       return {id:w.id,status,label:states[status],tool:text(resource.agent_tool || provider.adapter),
         provider:text(resource.model_provider),providerRef:text(w.provider_ref),model:text(resource.model),host:text(w.host_ref),

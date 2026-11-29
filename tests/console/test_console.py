@@ -39,7 +39,7 @@ class ConsoleTests(unittest.TestCase):
         print(result.stdout, end='', flush=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         receipt = json.loads(result.stdout.splitlines()[-1])
-        self.assertEqual(receipt['console_checks'], 19)
+        self.assertEqual(receipt['console_checks'], 25)
         self.assertEqual(receipt['failed'], 0)
 
     def test_local_assets_csp_and_accessible_unique_elements(self):

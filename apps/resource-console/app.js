@@ -48,7 +48,7 @@
     $('page-title').textContent={workers:'研发资源池',tasks:'工作包',recovery:'检查点与恢复',about:'项目接入'}[tab];
   }
   function render(next,mode,filename) {
-    view=next;$('project-name').textContent=view.project;$('clear-button').hidden=false;
+    view=next;$('project-name').textContent=view.project;$('clear-button').hidden=false;$('clear-button').textContent='清除数据';
     $('source-badge').textContent=mode==='demo'?'演示数据 · 合成场景':'已导入 · 只读快照';
     $('source-badge').className='chip '+(mode==='demo'?'warn':'neutral');
     const errors=view.consistencyErrors;
@@ -96,7 +96,7 @@
   $('demo-button').addEventListener('click',demo);$('empty-demo').addEventListener('click',demo);
   $('close-detail').addEventListener('click',()=>$('detail').close());
   $('clear-button').addEventListener('click',()=>{
-    generation++;view=null;$('snapshot-file').value='';$('clear-button').hidden=true;$('project-name').textContent='未连接项目';
+    generation++;view=null;$('snapshot-file').value='';$('clear-button').hidden=true;$('clear-button').textContent='清除数据';$('project-name').textContent='未连接项目';
     $('source-badge').textContent='未加载数据';$('source-badge').className='chip neutral';$('source-text').textContent='数据已清除，请重新导入或查看演示。';
     ['worker-rows','quota-groups','task-cards','checkpoint-cards','detail-body'].forEach(id=>$(id).replaceChildren());$('detail-title').textContent='资源详情';
     if($('detail').open)$('detail').close();$('message').hidden=true;showTab('workers');
@@ -105,12 +105,15 @@
     const file=event.target.files[0];if(!file)return;const current=++generation;
     try {
       if(file.size>2*1024*1024)throw Error('文件不能超过 2 MiB');
+      $('clear-button').hidden=false;$('clear-button').textContent=view?'取消导入并清除':'取消导入';
       const input=JSON.parse(await file.text());if(current!==generation)return;
       const next=V4View.project(input);render(next,'import',file.name);
     } catch(error) {
       if(current!==generation)return;
       $('message').textContent='导入失败：'+(error instanceof SyntaxError?'不是有效 JSON':String(error.message).slice(0,180))+(view?'。仍显示上一份快照。':'');$('message').hidden=false;
-    } finally {if(current===generation)$('snapshot-file').value='';}
+    } finally {
+      if(current===generation){$('snapshot-file').value='';$('clear-button').hidden=!view;$('clear-button').textContent='清除数据';}
+    }
   });
   showTab('workers');
 })();
