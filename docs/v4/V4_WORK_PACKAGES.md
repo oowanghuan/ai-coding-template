@@ -18,8 +18,8 @@
 
 这是依赖路径，不是按人工作日串行排工。接口稳定、范围独立且资源已登记时可以并行。历史 `v4/runner-completion` 批次按文件范围并行：Project Lead 集成 external 客户端/CLI；Runner 执行上下文负责固定启动器及其单元测试；接入执行上下文负责 WP-103 指引与跨版本 CLI 验证；独立复核上下文检查权限边界并复跑。固定源码后再并行执行不同临时目录的真实场景和证据整理。各线没有同时修改同一文件，没有扩大后续工作包范围。原 PR #7 的 `f95b03ab733fd45ed480aba162fee1943ea58c43` 保持不动。
 
-当前恢复状态：2026-11-29 Owner 触发真实重启恢复；当前分支 `v4/coordination-design`，
-原受审 HEAD `f3a9408`。恢复证据见 §16.16，Owner 后续继续指令下的 P0 修复见 §16.17。OD-09 开发范围继续有效；
+当前恢复状态：2026-11-30 Owner 再次触发重启恢复；当前分支 `v4/coordination-design`，
+本轮恢复基线 `ce3b02d`。原恢复与 P0 修复见 §16.16–17，本轮会话重绑定与遗漏评审处理见 §16.18。OD-09 开发范围继续有效；
 原有限 Ready Set 三项均 done，自动续做预算已到期，不因恢复重置。
 
 历史开工动作：Owner 明确批准 OD-09，Project Lead 从 `v4/alpha-plan` 的
@@ -882,13 +882,40 @@ WP-302 的普通 handoff.checkpoint 仍持 Store 锁做慢文件工作，实测�
 Worker 因 authority_check_timeout 停止。实现 `1165d1eb10c3fc813ff153517d7bcfa8562107a8`
 将采集移到锁外，重新核对相关元数据后只合并当前检查点引用。9项新增加75项
 已有恢复/接管回归共84项通过、49份不同输入绑定；具体输入指纹见 [本轮证据](evidence/manual-checkpoint/README.md)。
-独立技术评审与非作者执行仍待补；不重开旧并发保全的限定GO，不推广为全部恢复
+Advisor7259067856 对 `ce3b02d048f3b3313f4e6e42f027e137e8ada9fd` 给出普通采集共享锁修复的限定源码 GO；非作者执行仍待补。不重开旧并发保全的限定GO，不推广为全部恢复
 路径无阻塞。restore/confirm_stopped/claim验证的锁行为、持续采集调度、完整
 writer-stop、真实CLI及一次交付仍是后续具体缺口。
 
 原自动 Ready Set 三项 done 和期限不变；本轮修复另按本节登记，不向过期批次
 填入自动工作。Author只提交真实代码/证据，并按OD-05向现有Advisor请求该新SHA
 有限复核；既有OD-09不重复请批，跨机、费用、main和发布边界不变。
+
+## 16.18 再次重启后的会话恢复与遗漏评审（2026-11-30）
+
+Owner 指出重启后连接再次中断。本轮核对唯一干净 worktree、无 stash、PR #4–13
+的准确 HEAD、全部 96 条 Issue #3 评论及原 Broker 操作记录。旧 Lead 原生状态
+notLoaded、末轮已完成，当前会话 active 且 cwd 一致；在原 poll.lock 下保留旧绑定、
+检查点及全部 journal/ACK 字节后，将现有绑定接到当前会话。未创建第二个调度器。
+
+原 LaunchAgent 已加载；此前实际运行有 GitHub TLS/连接失败。本次前台运行原
+poll.py 已完成身份、完整评论、远端引用及操作对账，唯一等待原因是原续做登记到期。
+手工触发的真实 Advisor7259067856 通知于 08:41:23 UTC 实际进入模型并 ACK；
+不是自然定时投递或自动 Session 恢复证明。[本轮证据](evidence/reboot-recovery-20261130/README.md)。
+
+请审7258407522在角色前缀之前放置 HTML 标记，原轮询器的 startswith 分类未识别
+该请求，导致关联 GO 漏选。本次前台完整补读处理，不修改旧评论或重放闭环事件。
+后续评论保持角色前缀在首位，标记随后；根恢复入口补充此格式和补读核对规则。
+生产 broker 源码保持原字节，尚未实现对前置标记的通用兼容。
+
+接受 [Advisor7259067856](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7259067856)
+对 `ce3b02d048f3b3313f4e6e42f027e137e8ada9fd` 的限定 GO，关闭普通检查点采集
+长时间占锁的问题。结论依据源码和作者84项记录，非作者复跑、其他恢复路径锁等待、
+完整 writer-stop、真实 CLI/自然额度恢复至一次交付及 Alpha 仍待验证。
+
+自动激活仍累计7/8、原期限2026-11-29T08:00:00Z已过，有效剩余0，三个有限项
+保持done。当前恢复没有续期；OD-09普通开发授权与自动激活期限分别保留。
+Codex0.172.0、Claude2.1.332未发生新的版本变化；未重验认证或准入、未调用供应商。
+下次新会话仍需核实旧写者和显式恢复，不能把本次重绑定当通用自动接管能力。
 
 <!-- v4-continuation-ready:v1 -->
 ```json

@@ -40,6 +40,12 @@ Before taking Project Lead write responsibility:
    cannot be the only copy of evidence. Record CLI version/configuration drift;
    historical authentication or sandbox evidence is not current live admission.
 
+Issue #3 broker classification requires the role prefix at the start of a comment.
+Put idempotency HTML markers after that prefix, never before it. During recovery,
+compare the complete comments with the checkpoint and pending selector; zero
+selected events does not prove every review was handled. Preserve old comments
+and journals; record any missed review through the foreground handling path.
+
 Candidate execution must retain A01 isolation: no host credentials, publishing
 rights or unreviewed host execution. Use fixed reviewed launchers or isolated
 fixtures. Do not import candidate modules into the credentialed broker.
@@ -50,3 +56,5 @@ historical scoped GO conclusions tied to their original SHA; component checks,
 snapshot UI and this machine's notification recovery are not complete Alpha.
 
 See `docs/v4/evidence/reboot-recovery/README.md` for the real 2026-11-29 reboot case.
+The 2026-11-30 recovery and comment-format mismatch are recorded in
+`docs/v4/evidence/reboot-recovery-20261130/README.md`.
