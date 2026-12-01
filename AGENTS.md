@@ -58,3 +58,7 @@ snapshot UI and this machine's notification recovery are not complete Alpha.
 See `docs/v4/evidence/reboot-recovery/README.md` for the real 2026-11-29 reboot case.
 The 2026-11-30 recovery and comment-format mismatch are recorded in
 `docs/v4/evidence/reboot-recovery-20261130/README.md`.
+The 2026-12-01 parser/audit and recovery-protection candidate is recorded in
+work packages §16.19 and `docs/v4/evidence/broker-recovery-20261201/README.md`.
+Do not assume that candidate has been promoted into the credentialed broker;
+verify installed hashes and exact review/deployment records first.

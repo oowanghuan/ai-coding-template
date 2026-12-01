@@ -1,0 +1,211 @@
+test_ack_wrong_session_client_or_content_refused (test_continuation.PulseTests) ... ok
+test_active_never_steers_or_queues (test_continuation.PulseTests) ... ok
+test_advisor_or_unknown_broker_operation_has_priority (test_continuation.PulseTests) ... ok
+test_branch_advance_before_delivery_refuses (test_continuation.PulseTests) ... ok
+test_done_all_no_ready_and_blocked_dependency (test_continuation.PulseTests) ... ok
+test_duplicate_public_authority_keys_never_dispatch (test_continuation.PulseTests) ... ok
+test_git_sha_alone_does_not_reset_stall (test_continuation.PulseTests) ... ok
+test_idle_ready_add_start_and_model_ack_is_not_done (test_continuation.PulseTests) ... ok
+test_idle_to_active_race_keeps_queue_without_start (test_continuation.PulseTests) ... ok
+test_known_queued_race_can_start_once_when_idle_without_second_add (test_continuation.PulseTests) ... ok
+test_new_batch_cannot_recharge_same_progress_or_local_total_budget (test_continuation.PulseTests) ... ok
+test_nonstandard_owner_comment_add_edit_delete_requires_foreground_read_cache (test_continuation.PulseTests) ... ok
+test_out_of_scope_or_unbounded_authority_rejected (test_continuation.PulseTests) ... ok
+test_owner_pause_public_pause_expiry_and_disabled_stop (test_continuation.PulseTests) ... ok
+test_persistent_cooldown_and_restart (test_continuation.PulseTests) ... ok
+test_public_progress_resets_slots_but_total_budget_caps (test_continuation.PulseTests) ... ok
+test_two_acknowledged_pulses_without_progress_then_stalled (test_continuation.PulseTests) ... ok
+test_unacked_acceptance_never_requeues (test_continuation.PulseTests) ... ok
+test_unknown_add_and_start_never_repeat_even_new_progress (test_continuation.PulseTests) ... ok
+test_unloaded_never_creates_or_resumes (test_continuation.PulseTests) ... ok
+test_user_queue_takes_precedence (test_continuation.PulseTests) ... ok
+test_wrong_thread_cwd_rejected (test_continuation.PulseTests) ... ok
+test_fixed_read_paths_do_not_expand_writes (test_poll_continuation.PollTests) ... ok
+test_single_instance_busy_never_runs_api_or_continuation (test_poll_continuation.PollTests) ... ok
+test_zero_advisor_round_reaches_continuation_under_same_lock (test_poll_continuation.PollTests) ... ok
+test_expired_budget_is_reported_before_missing_socket (test_recovery.OperationalTests) ... FAIL
+test_failed_get_exhausts_three_attempts (test_recovery.OperationalTests) ... ERROR
+test_nontransient_read_and_failed_post_are_not_retried (test_recovery.OperationalTests) ... ok
+test_paginated_orphan_blocks_continuation_and_is_visible (test_recovery.OperationalTests) ... ERROR
+test_paused_budget_does_not_connect (test_recovery.OperationalTests) ... FAIL
+test_post_timeout_is_never_retried (test_recovery.OperationalTests) ... ok
+test_transient_get_retries_are_bounded (test_recovery.OperationalTests) ... ERROR
+test_ambiguous_linked_review_remains_one_unbound_investigation (test_recovery.SelectionTests) ... ok
+test_duplicate_ids_fail_closed_before_selection (test_recovery.SelectionTests) ... test_foreground_receipt_closes_orphan_audit_only_for_exact_object (test_recovery.SelectionTests) ... ERROR
+test_foreign_author_marker_cannot_create_request_or_receipt (test_recovery.SelectionTests) ... ok
+test_incidental_citation_and_wrong_id_do_not_match (test_recovery.SelectionTests) ... ok
+test_known_leading_marker_and_whitespace_preserve_exact_event (test_recovery.SelectionTests) ... FAIL
+test_marked_reply_closes_same_event_without_replay (test_recovery.SelectionTests) ... FAIL
+test_orphan_review_is_audited_not_automatically_authorized (test_recovery.SelectionTests) ... ERROR
+test_prose_with_role_is_only_audit_warning_not_a_pending_event (test_recovery.SelectionTests) ... ERROR
+test_review_target_must_match_request_target_not_incidental_hash (test_recovery.SelectionTests) ... FAIL
+test_unknown_author_not_added_to_operational_audit (test_recovery.SelectionTests) ... ERROR
+test_unknown_marker_or_embedded_role_does_not_become_command (test_recovery.SelectionTests) ... ok
+test_ack_idempotency_and_real_ack_required (test_session_delivery.DeliveryTests) ... ok
+test_ack_rejects_other_session_client_and_existing_mismatch (test_session_delivery.DeliveryTests) ... ok
+test_active_acceptance_waits_for_ack_and_never_resteers (test_session_delivery.DeliveryTests) ... ok
+test_changed_body_requires_foreground_reconciliation (test_session_delivery.DeliveryTests) ... ok
+test_identity_and_cwd_mismatch_fail_without_write (test_session_delivery.DeliveryTests) ... ok
+test_idle_unique_queue_starts_only_specific_id (test_session_delivery.DeliveryTests) ... ok
+test_other_queue_entry_blocks_both_orderings (test_session_delivery.DeliveryTests) ... ok
+test_queue_add_unknown_reconciles_without_second_add (test_session_delivery.DeliveryTests) ... ok
+test_queue_add_unknown_without_visible_receipt_never_resends (test_session_delivery.DeliveryTests) ... ok
+test_queued_input_mismatch_refuses_start (test_session_delivery.DeliveryTests) ... ok
+test_steer_unknown_never_resends_and_history_can_confirm (test_session_delivery.DeliveryTests) ... ok
+test_unknown_start_absent_queue_never_retries (test_session_delivery.DeliveryTests) ... ok
+test_unknown_start_history_still_requires_model_ack (test_session_delivery.DeliveryTests) ... ok
+test_unknown_start_model_ack_resolves_without_write (test_session_delivery.DeliveryTests) ... ok
+test_unknown_start_visible_queue_never_retries (test_session_delivery.DeliveryTests) ... ok
+test_unloaded_session_and_changed_turn_do_not_start (test_session_delivery.DeliveryTests) ... ok
+
+======================================================================
+ERROR: test_failed_get_exhausts_three_attempts (test_recovery.OperationalTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T/source/tests/project_lead/test_recovery.py", line 150, in test_failed_get_exhausts_three_attempts
+    with patch.object(poll.subprocess, 'run', return_value=failed) as run, patch.object(poll.time, 'sleep'):
+AttributeError: module 'poll' has no attribute 'time'
+
+======================================================================
+ERROR: test_paginated_orphan_blocks_continuation_and_is_visible (test_recovery.OperationalTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T/source/tests/project_lead/test_recovery.py", line 118, in test_paginated_orphan_blocks_continuation_and_is_visible
+    self.assertEqual(result['review_audit']['unhandled'][0]['comment_id'], 103)
+KeyError: 'review_audit'
+
+======================================================================
+ERROR: test_transient_get_retries_are_bounded (test_recovery.OperationalTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T/source/tests/project_lead/test_recovery.py", line 143, in test_transient_get_retries_are_bounded
+    patch.object(poll.time, 'sleep') as sleep:
+AttributeError: module 'poll' has no attribute 'time'
+
+======================================================================
+ERROR: test_foreground_receipt_closes_orphan_audit_only_for_exact_object (test_recovery.SelectionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T/source/tests/project_lead/test_recovery.py", line 68, in test_foreground_receipt_closes_orphan_audit_only_for_exact_object
+    self.assertTrue(poll.review_audit([proactive, wrong])['unhandled'])
+AttributeError: module 'poll' has no attribute 'review_audit'
+
+======================================================================
+ERROR: test_orphan_review_is_audited_not_automatically_authorized (test_recovery.SelectionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T/source/tests/project_lead/test_recovery.py", line 61, in test_orphan_review_is_audited_not_automatically_authorized
+    audit = poll.review_audit([proactive])
+AttributeError: module 'poll' has no attribute 'review_audit'
+
+======================================================================
+ERROR: test_prose_with_role_is_only_audit_warning_not_a_pending_event (test_recovery.SelectionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T/source/tests/project_lead/test_recovery.py", line 75, in test_prose_with_role_is_only_audit_warning_not_a_pending_event
+    self.assertEqual(poll.review_audit([self.request, quoted])['unclassified_role_mentions'], [103])
+AttributeError: module 'poll' has no attribute 'review_audit'
+
+======================================================================
+ERROR: test_unknown_author_not_added_to_operational_audit (test_recovery.SelectionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T/source/tests/project_lead/test_recovery.py", line 79, in test_unknown_author_not_added_to_operational_audit
+    self.assertEqual(poll.review_audit([foreign])['unhandled'], [])
+AttributeError: module 'poll' has no attribute 'review_audit'
+
+======================================================================
+FAIL: test_expired_budget_is_reported_before_missing_socket (test_recovery.OperationalTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T/source/tests/project_lead/test_recovery.py", line 129, in test_expired_budget_is_reported_before_missing_socket
+    self.assertEqual(result, {'state': 'blocked', 'reason': 'local continuation registration expired'})
+AssertionError: {'state': 'error_or_unknown', 'reason': 'must not connect'} != {'state': 'blocked', 'reason': 'local continuation registration expired'}
+- {'reason': 'must not connect', 'state': 'error_or_unknown'}
++ {'reason': 'local continuation registration expired', 'state': 'blocked'}
+
+======================================================================
+FAIL: test_paused_budget_does_not_connect (test_recovery.OperationalTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T/source/tests/project_lead/test_recovery.py", line 136, in test_paused_budget_does_not_connect
+    self.assertIn('pause', result['reason'])
+AssertionError: 'pause' not found in 'no enabled existing session binding'
+
+======================================================================
+FAIL: test_duplicate_ids_fail_closed_before_selection (test_recovery.SelectionTests) (duplicate={'id': 101, 'body': '[Advisor · 评审] 对应100；受审 SHA `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` GO', 'user': {'login': 'oowanghuan'}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T/source/tests/project_lead/test_recovery.py", line 85, in test_duplicate_ids_fail_closed_before_selection
+    poll.pending([self.request, self.advice, duplicate])
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_duplicate_ids_fail_closed_before_selection (test_recovery.SelectionTests) (duplicate={'id': 101, 'body': 'changed', 'user': {'login': 'oowanghuan'}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T/source/tests/project_lead/test_recovery.py", line 85, in test_duplicate_ids_fail_closed_before_selection
+    poll.pending([self.request, self.advice, duplicate])
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_known_leading_marker_and_whitespace_preserve_exact_event (test_recovery.SelectionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T/source/tests/project_lead/test_recovery.py", line 31, in test_known_leading_marker_and_whitespace_preserve_exact_event
+    self.assertEqual(poll.pending([request, self.advice]), [(self.advice, SHA)])
+AssertionError: Lists differ: [] != [({'id': 101, 'body': '[Advisor · 评审] 对应10[130 chars]aa')]
+
+Second list contains 1 additional elements.
+First extra element 0:
+({'id': 101, 'body': '[Advisor · 评审] 对应100；受审 SHA `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` GO', 'user': {'login': 'oowanghuan'}}, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+
+- []
++ [({'body': '[Advisor · 评审] 对应100；受审 SHA '
++            '`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` GO',
++    'id': 101,
++    'user': {'login': 'oowanghuan'}},
++   'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')]
+
+======================================================================
+FAIL: test_marked_reply_closes_same_event_without_replay (test_recovery.SelectionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T/source/tests/project_lead/test_recovery.py", line 35, in test_marked_reply_closes_same_event_without_replay
+    self.assertEqual(poll.pending([self.request, self.advice, reply]), [])
+AssertionError: Lists differ: [({'id': 101, 'body': '[Advisor · 评审] 对应10[130 chars]aa')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+({'id': 101, 'body': '[Advisor · 评审] 对应100；受审 SHA `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` GO', 'user': {'login': 'oowanghuan'}}, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+
++ []
+- [({'body': '[Advisor · 评审] 对应100；受审 SHA '
+-            '`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` GO',
+-    'id': 101,
+-    'user': {'login': 'oowanghuan'}},
+-   'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')]
+
+======================================================================
+FAIL: test_review_target_must_match_request_target_not_incidental_hash (test_recovery.SelectionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T/source/tests/project_lead/test_recovery.py", line 52, in test_review_target_must_match_request_target_not_incidental_hash
+    self.assertEqual(poll.pending([request, wrong]), [])
+AssertionError: Lists differ: [({'id': 101, 'body': '[Advisor · 评审] 对应10[130 chars]bb')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+({'id': 101, 'body': '[Advisor · 评审] 对应100；受审 SHA `bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb` GO', 'user': {'login': 'oowanghuan'}}, 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb')
+
++ []
+- [({'body': '[Advisor · 评审] 对应100；受审 SHA '
+-            '`bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb` GO',
+-    'id': 101,
+-    'user': {'login': 'oowanghuan'}},
+-   'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb')]
+
+----------------------------------------------------------------------
+Ran 60 tests in 0.141s
+
+FAILED (failures=7, errors=7)

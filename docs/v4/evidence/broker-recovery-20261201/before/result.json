@@ -1,0 +1,70 @@
+{
+  "argv": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T/sandbox.sb",
+    "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+    "-I",
+    "-B",
+    "-S",
+    "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T/wrapper.py",
+    "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/T",
+    "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/C"
+  ],
+  "environment": {
+    "HOME": "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/C/home",
+    "TMPDIR": "<HOME>/.codex/v4-project-lead/broker-recovery-20261201/run-zo2em1_g/C/tmp",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "LC_ALL": "C",
+    "LANG": "C"
+  },
+  "started_at": "2026-12-01T04:17:37.130148+00:00",
+  "source_commit": "f05ffff66a9bd19b0d52dd307eaecbdb01a09d93",
+  "source_inputs": {
+    "tests/project_lead/test_continuation.py": "8d9e1d93a4db3e9a0f00bfb6be62c26fe8babcc686d59d4d35c4b3618dad808c",
+    "tests/project_lead/test_poll_continuation.py": "24eaedc777441bcfab0c9566ac39ff118104d838e140ee92536ab893888b6256",
+    "tests/project_lead/test_recovery.py": "8901e4961e5ed2210d95621cfcedce4a8e2799de8d8e9126f45d670ff33548b5",
+    "tests/project_lead/test_session_delivery.py": "44bf15e770008eafc18951a152e97be6aa21e8bf91229b4b870c591f7e98e041",
+    "tools/project_lead/continuation.py": "cbceee49b729f89730de517e69df3211e6bf559eb5dd5bf77ef6a7521caaebc8",
+    "tools/project_lead/poll.py": "1a864763d010c9452caab186d653e276ab1797e8d417f30140afac32b8a5e514",
+    "tools/project_lead/session_delivery.py": "6b272a3663488ec38085406ceae88162f0642847f54309314c896665fea329b2"
+  },
+  "frozen_inputs": {
+    "source/tests/project_lead/test_continuation.py": "8d9e1d93a4db3e9a0f00bfb6be62c26fe8babcc686d59d4d35c4b3618dad808c",
+    "source/tests/project_lead/test_poll_continuation.py": "24eaedc777441bcfab0c9566ac39ff118104d838e140ee92536ab893888b6256",
+    "source/tests/project_lead/test_recovery.py": "8901e4961e5ed2210d95621cfcedce4a8e2799de8d8e9126f45d670ff33548b5",
+    "source/tests/project_lead/test_session_delivery.py": "44bf15e770008eafc18951a152e97be6aa21e8bf91229b4b870c591f7e98e041",
+    "source/tools/project_lead/continuation.py": "cbceee49b729f89730de517e69df3211e6bf559eb5dd5bf77ef6a7521caaebc8",
+    "source/tools/project_lead/poll.py": "1a864763d010c9452caab186d653e276ab1797e8d417f30140afac32b8a5e514",
+    "source/tools/project_lead/session_delivery.py": "6b272a3663488ec38085406ceae88162f0642847f54309314c896665fea329b2"
+  },
+  "controls": {
+    "harness.py.txt": "552fc1ce4236b9f3adff7ed8225c99f39e11fb24274905617e07c244fcbb5be1",
+    "wrapper.py": "ed670fd06959113f4ca4dee3b2d9ffb227b6ecb187360dff881be2e946aaa51b",
+    "sandbox.sb": "3c54a4b10b4cc315595251ffdfa75894b77364e411bee89bba025705c86f6b64",
+    "marker": "9f24f28275dcd65d64a619e59e322e1592d7709e4defe6b092f4965caf7fbb36"
+  },
+  "evidence_level": "synthetic_fixture",
+  "host_candidate_imports": 0,
+  "provider_calls": 0,
+  "scope": "Broker recovery candidate; fake APIs and native transport only",
+  "pid": 67925,
+  "exit_code": 1,
+  "outcome": "observed_exit",
+  "finished_at": "2026-12-01T04:17:37.585648+00:00",
+  "source_after": {
+    "tests/project_lead/test_continuation.py": "8d9e1d93a4db3e9a0f00bfb6be62c26fe8babcc686d59d4d35c4b3618dad808c",
+    "tests/project_lead/test_poll_continuation.py": "24eaedc777441bcfab0c9566ac39ff118104d838e140ee92536ab893888b6256",
+    "tests/project_lead/test_recovery.py": "8901e4961e5ed2210d95621cfcedce4a8e2799de8d8e9126f45d670ff33548b5",
+    "tests/project_lead/test_session_delivery.py": "44bf15e770008eafc18951a152e97be6aa21e8bf91229b4b870c591f7e98e041",
+    "tools/project_lead/continuation.py": "cbceee49b729f89730de517e69df3211e6bf559eb5dd5bf77ef6a7521caaebc8",
+    "tools/project_lead/poll.py": "1a864763d010c9452caab186d653e276ab1797e8d417f30140afac32b8a5e514",
+    "tools/project_lead/session_delivery.py": "6b272a3663488ec38085406ceae88162f0642847f54309314c896665fea329b2"
+  },
+  "source_unchanged": true,
+  "frozen_unchanged": true,
+  "logs": {
+    "stdout.log": "e3178908dc941ecaeaab6fc2fc7dcb507299b689fd467d9f9cde23054f71cea2",
+    "stderr.log": "a13907da836291b8e810cd2973fa959c06ecd770660c38cfb771d6fed7df1d2c"
+  }
+}

@@ -1,0 +1,14 @@
+test_actual_revocation_still_stops_independent_worker_while_validation_waits (test_stopped_checkpoint_concurrency.StoppedCheckpointConcurrencyTests) ... ok
+test_concurrent_stop_confirmations_commit_only_once (test_stopped_checkpoint_concurrency.StoppedCheckpointConcurrencyTests) ... ok
+test_late_bytes_still_require_final_checkpoint (test_stopped_checkpoint_concurrency.StoppedCheckpointConcurrencyTests) ... ok
+test_new_checkpoint_during_validation_rejects_old_confirmation (test_stopped_checkpoint_concurrency.StoppedCheckpointConcurrencyTests) ... ok
+test_new_unknown_operation_during_validation_preserves_unknown (test_stopped_checkpoint_concurrency.StoppedCheckpointConcurrencyTests) ... ok
+test_process_group_rechecked_after_file_validation (test_stopped_checkpoint_concurrency.StoppedCheckpointConcurrencyTests) ... ok
+test_same_worker_disable_during_validation_rejects_stale_commit (test_stopped_checkpoint_concurrency.StoppedCheckpointConcurrencyTests) ... ok
+test_slow_stopped_validation_keeps_independent_worker_running (test_stopped_checkpoint_concurrency.StoppedCheckpointConcurrencyTests) ... ok
+test_unrelated_heartbeat_and_operations_survive_stop_commit (test_stopped_checkpoint_concurrency.StoppedCheckpointConcurrencyTests) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 59.630s
+
+OK

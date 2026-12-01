@@ -1,0 +1,62 @@
+"""Stopped-writer validation alongside a real, unrelated supervised Worker."""
+import json
+import os
+import subprocess
+import sys
+import threading
+import time
+import unittest
+from unittest.mock import patch
+
+import test_preservation_concurrency as helpers
+from framework.local import handoff
+from framework.local.storage import authority_lock, atomic_json
+
+
+class StoppedCheckpointConcurrencyTests(unittest.TestCase):
+    for _name in ('setUp', 'initial', 'state', 'change', 'result', 'enable', 'event',
+                  'claim', 'stop_owned', 'bound', 'start', 'finish', 'running_independent'):
+        locals()[_name] = getattr(helpers.PreservationConcurrencyTests, _name)
+    del _name
+
+    def stopped_job(self):
+        job = self.bound()
+        self.result('run-begin', dict(job['authority'], path='src/a/result.txt', content_sha256='a' * 64),
+                    actor='principal-a')
+        process = subprocess.Popen([sys.executable, '-I', '-B', '-S', '-c',
+                                    "from pathlib import Path;Path('src/a').mkdir(exist_ok=True);"
+                                    "Path('src/a/result.txt').write_text('preserved result')"],
+                                   cwd=job['cwd'], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                   stderr=subprocess.DEVNULL, start_new_session=True)
+        self.addCleanup(lambda: process.poll() is None and process.kill())
+        self.store.workspace_phase(job['authority'], 'principal-a', 'launching', 'running',
+                                   run=dict(state='running', pid=process.pid, process_group=process.pid,
+                                            unknown_operations=[]))
+        self.assertEqual(process.wait(timeout=5), 0)
+        self.event('a', 'quota_limited')
+        handoff.checkpoint(self.root, job['authority'], 'principal-a')
+        return job, process
+
+    def confirm(self, job, process):
+        return handoff.confirm_stopped(self.root, job['authority'], 'principal-a', process)
+
+    def test_slow_stopped_validation_keeps_independent_worker_running(self):
+        job, process = self.stopped_job(); other, active = self.running_independent()
+        original = handoff.checked_checkpoint
+        def slow(*args, **kwargs):
+            time.sleep(3.2)
+            return original(*args, **kwargs)
+        try:
+            with patch.object(handoff, 'checked_checkpoint', side_effect=slow):
+                result = self.confirm(job, process)
+            observed = other['registry'].status('synthetic', active['invocation_id'])
+            print(json.dumps({'stopped_checkpoint_concurrency': dict(delay_seconds=3.2,
+                independent_state=observed['state'], stop_reason=observed.get('stop_reason'),
+                confirmed_exit_code=result['exit_code'], provider_calls=0)}), flush=True)
+            self.assertEqual(observed['state'], 'running')
+        finally:
+            other['registry'].stop('synthetic', active['invocation_id']); self.finish(other, active)
+
+
+if __name__ == '__main__':
+    unittest.main()
