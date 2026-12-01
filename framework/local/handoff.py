@@ -146,14 +146,8 @@ def capture_checkpoint_state(store, state, credentials, actor, *, completed=(), 
     return dict(checkpoint_id=cp_id, **record)
 
 
-def confirm_stopped(root, credentials, actor, process):
-    """Accept an owned Popen after wait; never an untrusted JSON 'stopped' flag.
-
-    The reviewed launcher must have used start_new_session and a policy denying
-    process escape. A live process group is unresolved even if its leader exited.
-    A snapshot taken before exit is provisional: final workspace bytes must still
-    match, otherwise preserve them and checkpoint again after the actual stop.
-    """
+def owned_exit(process):
+    """Observe the owned handle and group; no timeout/PID-only inference."""
     status = process.poll()
     if status is None:
         raise ValueError('writer still running')
@@ -164,25 +158,51 @@ def confirm_stopped(root, credentials, actor, process):
         pass
     else:
         raise ValueError('process group still has writers')
+    return status
+
+
+def confirm_stopped(root, credentials, actor, process):
+    """Validate stopped-writer bytes without blocking unrelated authority checks.
+
+    The reviewed launcher must have used start_new_session and a policy denying
+    process escape. A live process group is unresolved even if its leader exited.
+    Capture relevant authority under a short lock, verify the final snapshot
+    outside it, then compare fresh metadata and observe the group again before
+    merging only stop fields. Conflicts preserve the original workspace/pins.
+    This is not a general process-tree proof or an operation-ID replay API.
+    """
+    status = owned_exit(process)
     store = Store(root)
     with authority_lock(store.root):
         state = store._read()
-        assignment, worker, wp, workspace = assigned(state, credentials, actor)
+        targets = assigned(state, credentials, actor)
+        assignment, worker, wp, workspace = targets
         run = workspace['run'] or {}
         if run.get('pid') != process.pid or run.get('process_group') != process.pid:
             raise ValueError('owned process is not registered execution')
         if not workspace.get('checkpoint'):
             raise ValueError('preserve checkpoint before releasing unknown execution')
-        checked_checkpoint(store.root, state, wp, workspace)
+        version = checkpoint_version(state, targets)
+
+    checked_checkpoint(store.root, state, wp, workspace)
+
+    with authority_lock(store.root):
+        latest = store._read()
+        current = assigned(latest, credentials, actor)
+        if checkpoint_version(latest, current) != version:
+            raise ValueError('stop confirmation state changed during file work; reconcile before retry')
+        if owned_exit(process) != status:
+            raise ValueError('owned process exit observation changed')
+        assignment, worker, wp, workspace = current
         workspace['state'] = 'stopped'
-        workspace['run'] = dict(run, state='stopped', exit_code=status)
-        if 'worker_runtime' in state:
+        workspace['run'] = dict(workspace['run'], state='stopped', exit_code=status)
+        if 'worker_runtime' in latest:
             others = any(w['state'] in UNKNOWN and
-                         find(state['snapshot']['assignments'], w['assignment_id'])['worker_ref'] == worker['id']
-                         for w in state['workspaces'].values())
-            state['worker_runtime']['workers'][worker['id']]['stop_confirmed'] = not others
-            lifecycle.refresh(state, worker['id'])
-        return commit(store, state, 'confirmed-stop', {'assignment_id': assignment['id'], 'exit_code': status})
+                         find(latest['snapshot']['assignments'], w['assignment_id'])['worker_ref'] == worker['id']
+                         for w in latest['workspaces'].values())
+            latest['worker_runtime']['workers'][worker['id']]['stop_confirmed'] = not others
+            lifecycle.refresh(latest, worker['id'])
+        return commit(store, latest, 'confirmed-stop', {'assignment_id': assignment['id'], 'exit_code': status})
 
 
 def recover_prepared(root, credentials, actor, expected_revision, operation_id):
