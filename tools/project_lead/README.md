@@ -32,6 +32,17 @@ The candidate changes these behaviors:
   receipt (7211097725 accepting product input 7210691008) is frozen by both IDs,
   original SHA and both raw-body hashes. This narrow compatibility record cannot
   close edited inputs or future lookalikes. Duplicate input IDs fail closed.
+- Recognize receipt markers only as independent column-zero lines in the header
+  directly after the role, or the historical terminal marker block. Preserve up
+  to four known leading legacy markers. Footer metadata accepts only the observed
+  `v4-review`, `v4-control-entry-review`, `v4-preservation-lock-review` and
+  `v4-resource-console-fixes` grammars; metadata alone is never a receipt.
+  Quoted/indented text, inline examples, and backtick/tilde code fences cannot
+  settle an event or unknown POST. Unfinished inline code or raw HTML conservatively
+  prevents later footer recognition; use the canonical header for new receipts.
+  The same parser checks prepared outbox markers, and dedicated legacy ID/SHA
+  receipts exclude quoted/code lines. Raw history and input fingerprints remain
+  untouched. This is a control format, not a general Markdown renderer.
 - Retry transient GitHub GET failures at most three times, with 1/2-second waits;
   persistent failures remain failed reads. Never retry POST or an unknown native
   queue/start/steer operation. The unchanged calendar gives the next polling

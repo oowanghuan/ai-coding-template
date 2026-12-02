@@ -134,9 +134,61 @@ def validate_rows(rows):
             raise ValueError('invalid or duplicate comment; full-read reconciliation required')
         seen.add(row['id'])
 
+RECEIPT_LINE = re.compile(r'<!-- (v4-pl:[0-9]+:(?:[0-9a-f]{40}|unbound)) -->[ \t]*\Z')
+REVIEW_LINE = re.compile(
+    r'<!-- v4-(?:review|control-entry-review|preservation-lock-review|'
+    r'resource-console-fixes):[0-9a-f]{40} -->[ \t]*\Z')
+
+def receipt_parts(body):
+    """Read control markers only from reserved header/legacy footer positions.
+
+    This is a bounded control format, not a general Markdown interpreter. Raw
+    HTML blocks and unfinished inline code conservatively disable later footer
+    recognition. Ambiguous input stays visible for foreground reconciliation.
+    """
+    value = body.lstrip(' \t\r\n')
+    markers = set()
+    for _ in range(4):
+        leading = LEADING_MARKER.match(value)
+        if leading is None: break
+        event = RECEIPT_LINE.fullmatch(leading.group().rstrip('\r\n'))
+        if event: markers.add(event[1])
+        value = value[leading.end():].lstrip(' \t\r\n')
+    if not value.startswith(RECEIPT_ROLES + REQUEST_ROLES): return set(), ''
+    lines = value.splitlines()
+    top, fence, span, opaque = [], None, None, False
+    for line in lines:
+        if fence:
+            top.append(False)
+            if re.fullmatch(r' {0,3}' + re.escape(fence[0]) + '{' + str(fence[1]) + r',}[ \t]*', line):
+                fence = None
+            continue
+        opening = re.match(r' {0,3}(`{3,}|~{3,})(.*)\Z', line)
+        if opening:
+            fence = (opening[1][0], len(opening[1])); top.append(False); continue
+        if line.startswith(('    ', '\t')) or re.match(r' {0,3}>', line):
+            top.append(False); continue
+        if re.match(r' {0,3}<[/!A-Za-z?]', line) and not (
+                RECEIPT_LINE.fullmatch(line) or REVIEW_LINE.fullmatch(line)):
+            opaque = True
+        top.append(not opaque and span is None)
+        for ticks in re.findall(r'`+', line):
+            if span is None: span = ticks
+            elif ticks == span: span = None
+    # Canonical header: independent marker lines immediately after the role.
+    # Historic footer: terminal marker-only block, including v4-review metadata.
+    for positions in (range(1, len(lines)), range(len(lines) - 1, 0, -1)):
+        for i in positions:
+            if not top[i]: break
+            if not lines[i].strip(): continue
+            event = RECEIPT_LINE.fullmatch(lines[i])
+            if event: markers.add(event[1])
+            elif not REVIEW_LINE.fullmatch(lines[i]): break
+    return markers, '\n'.join(line for line, visible in zip(lines, top) if visible)
+
 def replies(rows, operation):
     return [c for c in rows if c['user']['login'] == OWNER and
-            role_body(c['body']).startswith(RECEIPT_ROLES + REQUEST_ROLES) and marker(operation) in c['body']]
+            operation in receipt_parts(c['body'])[0]]
 
 def review_subjects(body):
     # Comparison/source URLs are evidence, not additional review targets.
@@ -183,7 +235,8 @@ def review_selection(rows):
                 r['user']['login'] == OWNER and
                 role_body(r['body']).startswith(RECEIPT_ROLES) and
                 not role_body(r['body']).startswith(REQUEST_ROLES) and
-                cites(r['body'], c['id']) and (sha == 'unbound' or sha in r['body']) for r in later)
+                cites(receipt_parts(r['body'])[1], c['id']) and
+                (sha == 'unbound' or sha in receipt_parts(r['body'])[1]) for r in later)
             if answered: continue
             linked = any(r['id'] < c['id'] and cites(c['body'], r['id']) and
                          (sha == 'unbound' or review_subjects(r['body']) == [sha]) for r in requests)
@@ -236,7 +289,7 @@ def checked_body(entry, comment, sha, head):
     body = entry['body']
     if entry['body_sha256'] != digest(body) or entry['prepared_by'] != 'Project Lead':
         raise RuntimeError('Outbox integrity mismatch')
-    if not body.startswith(PREFIXES[entry['disposition']]) or marker(key(comment, sha)) not in body:
+    if not body.startswith(PREFIXES[entry['disposition']]) or key(comment, sha) not in receipt_parts(body)[0]:
         raise RuntimeError('Incorrect outcome prefix or idempotency marker')
     if not cites(body, comment['id']) or (sha != 'unbound' and sha not in body):
         raise RuntimeError('Missing reviewed comment ID/SHA')
