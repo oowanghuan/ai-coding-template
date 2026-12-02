@@ -151,6 +151,8 @@ class Store:
                         state['worker_runtime']['workers'][assignment['worker_ref']]['stop_confirmed'] = False
 
     def change(self, action, payload, actor, expected_revision, operation_id, at=None, fault=None):
+        if action == 'register-document-task' and type(expected_revision) is not int:
+            raise ValueError('expected_revision must be an integer')
         if not re.fullmatch(r'[A-Za-z0-9._:-]{1,128}', operation_id):
             raise ValueError('invalid operation_id')
         observed = at or now()
@@ -164,7 +166,7 @@ class Store:
                 return {'replayed': True, 'revision': state['revision'], 'operation': previous}
             if expected_revision != state['revision']:
                 raise ValueError('revision conflict')
-            if action in ('claim', 'dispatch-next', 'recover-prepared'):
+            if action in ('claim', 'dispatch-next', 'recover-prepared', 'register-document-task'):
                 # _apply only changes this detached state; its stopped-workspace
                 # checks can scan large trees, including never-launched recovery.
                 # Keep expected_revision's strict
@@ -176,7 +178,8 @@ class Store:
                 return self._commit_change(state, result, action, actor, operation_id,
                                            intent, observed, fault)
 
-        self._expire(state, observed)
+        if action != 'register-document-task':
+            self._expire(state, observed)
         result = self._apply(state, action, payload, actor, observed)
         with authority_lock(self.root):
             latest = self._read()
@@ -223,6 +226,9 @@ class Store:
 
     def _apply(self, state, action, payload, actor, at):
         snapshot = state['snapshot']
+        if action == 'register-document-task':
+            from framework.local.task_registration import append_planned
+            return append_planned(self.root, state, payload, actor)
         if action in ('claim', 'dispatch-next'):
             domain = payload.get('execution_domain', 'general')
             if type(domain) is not str or domain not in ('general', 'direct-local-only'):
