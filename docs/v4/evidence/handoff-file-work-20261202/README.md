@@ -43,7 +43,10 @@ claim/restore期间实际撤权分别约0.275/0.584秒停止主进程；这不�
 
 ## 当前边界
 
-全部为作者隔离fixture实跑，真实供应商调用0；本轮独立静态复核与非作者实跑待完成。
+全部为作者隔离fixture实跑，真实供应商调用0。
+[Advisor7339912076](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7339912076)
+已对`32752eb0d95a70fb1126940b4505f164b0852fab`给出三慢路径限定独立静态GO，
+关闭共享锁误停源码问题；未执行候选，非作者实跑仍待完成。
 不证明全部写者停止、unknown外部效果对账、真实双供应商接管或完整Lite Alpha。
 不部署broker，不恢复轮询/自动续做，不改变原7/8且已到期的预算，不合main或发布。
-下一步由Advisor复核准确新SHA，并继续WP-302全写者停止/unknown与WP-301执行边界。
+下一步继续WP-302全写者停止/unknown与WP-301执行边界；不重复请审本次已关闭意见。

@@ -66,3 +66,13 @@ The 2026-12-01 parser/audit and recovery-protection candidate is recorded in
 work packages §16.19 and `docs/v4/evidence/broker-recovery-20261201/README.md`.
 Do not assume that candidate has been promoted into the credentialed broker;
 verify installed hashes and exact review/deployment records first.
+
+For new-node readiness and work-session takeover, use `docs/v4/NODE_ONBOARDING.md`
+and its two record templates. These are evidence/navigation, never a second PMO
+state store. Initialization does not grant repository write ownership. Inspect
+actual configuration scope and loaded tools; a config edit is not proof that an
+existing session unloaded a service. This V4 checkout does not need database MCP
+access: its project Codex config disables inherited `supabase`. Do not call that
+service from this task/session even if an old tool catalog still exposes it.
+Preserve work and reconcile identity before reloading; never copy credentials or
+activate old session bindings to make a node appear ready.
