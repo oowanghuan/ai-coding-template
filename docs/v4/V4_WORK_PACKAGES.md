@@ -5,7 +5,8 @@
 ## 0. 交付目标、关键路径与当前动作
 
 跨机器接手入口：[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)（2026-12-02）。
-本轮只准备交接文档，旧机停止写入/新机接管尚未确认；最新状态仍以本账本和Issue为准。
+Owner随后要求停止旧机：02:26 UTC已卸载并持久停用轮询、关闭旧通知绑定与续做，
+停止旧会话项目工作；新机接管由新方核验。详见§16.25，最新状态仍以本账本和Issue为准。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
 
@@ -1070,6 +1071,16 @@ Owner要求把当前工作总结写入repo，交另一机器继续。已生成
 原LaunchAgent未卸载，旧写者停止和新机接管尚未确认；本文件不构成已切主证明。
 生产候选、绑定、预算不变；7/8已到期，有限续做提案未生效。新机继续使用本工作包
 与Issue #3，不生成第二PMO状态源，不从main开始重做V4，不把旧密钥或thread绑定迁活。
+
+## 16.25 2026-12-02：Owner明确停止旧机Project Lead
+
+Owner指示“取消你本地的轮询，你自己的工作停止”，准备在新机器开新sessions。
+02:26:03 UTC核验 `com.ai-coding-template.v4.project-lead` 已bootout且持久disabled，
+无相关运行进程；原session-binding.enabled=false，continuation.enabled=false、
+owner_paused=true。原配置/绑定/checkpoint逐字节备份，历史journal/ACK保留，原7/8
+次数及过期期限不变。停用记录在旧broker `owner-stop-latest.json`，不入Git。
+本次最后提交仅同步停用交接状态；旧会话停止研发/处理新评审，未经Owner明确恢复
+不再启动轮询。新机器绑定/调度未由旧方创建或验证，不假造新方已接管。
 
 <!-- v4-continuation-ready:v1 -->
 ```json

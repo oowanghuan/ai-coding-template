@@ -5,9 +5,14 @@
 授权/评审事件权威仍为 [Issue #3](https://github.com/oowanghuan/ai-coding-template/issues/3)。
 接手时必须再读最新状态，不能用本文覆盖后来发生的事件。
 
-**当前是交接材料准备完成，尚未确认旧写者退出或新机器接管。** 本轮没有卸载旧机
-LaunchAgent、修改会话绑定、启动新机broker或转移凭证。旧调度仍可能向旧会话投递。
-目标机器/新会话的唯一写入责任必须在实际切换时记录，不从“读完本文”推导。
+**停用更新：Owner已明确取消旧机轮询并要求本会话停止工作。** 2026-12-02
+02:26:03 UTC（新加坡10:26）已核验旧V4 LaunchAgent卸载且持久disabled，没有相关
+poll/continuation/notification进程；旧通知绑定enabled=false，续做enabled=false、
+owner_paused=true。历史绑定备份、journal和ACK保留，预算次数/截止未改变。
+本次最后写入仅补齐停用交接记录，不再继续研发或处理新评审；旧机未经Owner明确恢复
+不得重新启用。新机器尚未由旧机会话启动或验证，其实际接收身份和接管记录仍需新方核对。
+私有停用凭据位于原broker的 `owner-stop-latest.json` 和对应 `owner-stop-*` 备份目录。
+下文的原始交接快照保留；其中“旧调度尚未停用”的历史状态由本段更新取代。
 
 ## 1. 先定位正确代码
 
