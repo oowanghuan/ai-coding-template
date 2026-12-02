@@ -1,5 +1,6 @@
 """Quoted examples never acknowledge an event or settle an unknown POST."""
 import unittest
+from unittest.mock import patch
 
 import poll
 from test_recovery import SHA, OTHER, row
@@ -86,5 +87,7 @@ class ReceiptPositionTests(unittest.TestCase):
         entry = dict(comment_id=101, subject_sha=SHA, advisor_body_sha256=poll.digest(self.advice['body']),
                      expected_head=SHA, body=body, body_sha256=poll.digest(body), prepared_by='Project Lead',
                      disposition='needs_review')
-        with self.assertRaisesRegex(RuntimeError, 'idempotency marker'):
-            poll.checked_body(entry, self.advice, SHA, SHA)
+        with patch.object(poll, 'public_check') as public_check:
+            with self.assertRaisesRegex(RuntimeError, 'idempotency marker'):
+                poll.checked_body(entry, self.advice, SHA, SHA)
+            public_check.assert_not_called()
