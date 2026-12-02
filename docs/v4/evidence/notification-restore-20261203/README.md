@@ -1,0 +1,73 @@
+# Mac mini 通知恢复：部署事实与新候选分开记录
+
+Owner在当前V4原生会话明确授权恢复本机通知轮询及已有Session唤醒；另行审批自动
+研发预算。这里只操作本仓库对应原有broker，不涉及Agent Runtime。任务仍以
+工作账本§16.32为准，Issue #3为事件台账，本目录只是证据。
+
+## 实际恢复
+
+- 原机2026-12-02 02:26:03Z停机记录：V4 LaunchAgent卸载、持久禁用、匹配进程0、
+  绑定和continuation关闭。引用已保全的原件，不冒充新一次远程主机观察。
+- 2026-12-02 17:45:28Z只读native核对：当前已有线程/工作目录匹配，active，队列0。
+  当前写责任与实际线程相同。新绑定使用本机socket，不恢复旧绑定的线程ID或路径。
+- 原1012份与后续共1092份记录逐文件快照保全，包含旧绑定、journal、通知/续做ACK。
+  原认证未复制。正常旧broker会刷新活动operation的reconciled_at；原字节在恢复前
+  副本中保留，不声称所有活动路径在轮询后哈希不变。
+- 本机缺少websockets。私有安装15.0.1、CPython3.9/macOS arm64轮子，官方PyPI
+  元数据与轮子SHA256均核对：
+  `a625e06551975f4b7ea7102bc43895b90742746797e2e14b70ed61c43a90f09b`。
+  固定PYTHONPATH仅用于V4原label，没有全局Python安装或候选代码导入。
+- 2026-12-02 **17:50:35Z**，原label `com.ai-coding-template.v4.project-lead`
+  enable/bootstrap退出0；launchd显示四个calendarinterval与runs=0。
+  保留本地每小时 **:10/:25/:40/:55**（Asia/Singapore）；RunAtLoad=false，无kickstart，
+  第一计划轮询为12月3日01:55。云端建议后7分钟，即:17/:32/:47/:02，待Advisor确认。
+- 运行三文件哈希仍为tools/project_lead/README.md列出的历史部署版，候选未替换。
+  当前通知绑定已启用；自动续做仍disabled/owner_paused，旧期限已过、有效剩余0。
+  7个历史activation与7个真实ACK保留，累计上限8未改。新预算仅提出，未生效。
+
+私有原始证据在既有broker的`notification-restore-20261203/`：激活前清单、native
+只读结果、绑定/配置备份、依赖来源、launchctl原始输出和独立运行目录。公开报告
+[7353717051](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7353717051)，
+新运维意见请求[7353721765](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7353721765)。
+两连续无人干预日历周期、空闲Session实际唤醒、模型ACK/处理/回执仍待逐项观测。
+不使用前台读取或手工发送替代，不把模拟断网/重启写成整机实测。
+
+01:55:05.156新加坡首个[自然周期](first-natural-cycle.json)真实开始，01:55:09.465
+结束success，读取124条、pending0、continuation disabled，没有通知或POST。
+这是调度触发/读取证据，不计为“收到新意见并处理”的完整验收周期。下一次02:10。
+同周期后1092份恢复前副本逐字节不变，35份历史ACK在活动目录也未改变。
+
+## 新候选：建议通知与已关闭journal保全
+
+实现`11ba560c0d8b1eb56bf31aed99eee4cd9ecad305`，是在原6940b176静态GO对象上
+新增的独立范围，不能沿用原GO。只改变poll源码与相应测试/说明：
+
+1. 两个明确角色“协作建议”“交付推进建议”，使用原作者/零缩进角色解析，直接
+   进入原通知通道，不要求先有请审。对象固定unbound，正文中的SHA不升级为代码
+   评审对象；原native正文哈希、实际ACK与处理回执去重不变。通知不是研发授权，
+   未处理建议仍阻断续做，不自动生成outbox或发言。
+2. 已published且同一公开回执仍在的operation直接保持原数据；数据无变化不写盘。
+   未知POST/启动继续保留原ID核对，不重发、不换ID。新增测试比较原字节及mtime。
+
+| 证据 | 实际结果 |
+|---|---|
+| [修前](before/stdout.log) | 同一新增测试集合95方法，6失败，0异常/跳过，exit1 |
+| [修后](final/stdout.log) | 95方法全通过，0失败/异常/跳过，exit0 |
+| 旧broker断言 | 两轮各38通过，单列不累加为互不重叠产品场景 |
+| 公开历史回放 | 全124条，pending/orphan/unclassified均0；新意见已前台回执，不制造通知 |
+| 隔离 | 两轮各9项canary通过；源码/冻结输入不变，无宿主候选导入或真实供应商调用 |
+| [输入绑定](final/commit-binding.json) | 10个源码/测试输入逐blob匹配实现SHA |
+
+复用原固定Seatbelt外壳，仅迁移本机路径和公开事件fixture/预期。候选只在冻结只读T
+和独立可写C中执行；API/native为fake。源码测试覆盖通知选择、引用/外来作者拒绝、
+去重、建议不触发POST/ACK，以及现有网络失败、未知投递、锁、旧绑定ACK/预算门禁。
+这不是本机真实断网、整机重启、旧机复活或非作者工程验收。
+
+公开日志仅替换私有路径，`raw_logs_sha256`指私有原件而非脱敏副本。部署将另给精确
+文件/哈希、回退与批准记录；原生产通知桥不变。此处不执行部署、不延长预算。
+
+Owner随后明确要求subagent并行；未编写此修订的独立执行上下文完成
+[非作者核查](independent/README.md)：全新T/C内95方法、38旧断言、9隔离检查和
+另编8项跨层探针通过，10输入绑定同实现。核查范围未发现阻断缺陷，未变生产。
+[精确部署请求](DEPLOYMENT_REQUEST.md)只含两文件哈希及可保留新ACK的回退方案；
+新Advisor静态复核和Owner部署批准仍待，不将独立fixture通过升级为live验收。

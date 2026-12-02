@@ -30,8 +30,8 @@ The candidate changes these behaviors:
   markers. Unknown HTML, quoted/fenced roles and prose do not become commands.
   Author, earlier request ID and the request's reviewed SHA still have to match.
   Markers do not supply a missing review target; raw body hashes remain unchanged.
-- Audit every authorized, strictly classified review, including proactive advice
-  with no matching request. Such advice is visible in `review_audit.unhandled`,
+- Audit every authorized, strictly classified `[Advisor · 评审]`, including an
+  unsolicited review with no matching request. Such reviews are visible in `review_audit.unhandled`,
   requires foreground reconciliation and blocks continuation; it is not silently
   queued, published, acknowledged or treated as execution authorization.
 - Preserve exact historical receipts embedded in a new review request. A request
