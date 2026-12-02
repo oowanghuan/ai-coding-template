@@ -1389,6 +1389,39 @@ Owner明确要求subagent并行后，非作者独立上下文在全新A01域复�
 Owner部署裁定；不能把原6940b176的GO挪给新增行为。旧机复活/断网/整机重启/客户端
 退出后重载原Session尚无本机实测，明确保留验收缺口，不人为生成ACK或扩大授权。
 
+新通知候选完整受审交付`306aeed98c5fc0deb34fa6206162965db816e051`已由
+[7353894486](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7353894486)
+请审，PR13和评论逐字读回，Issue全125条。实现仍11ba560；后续文档/产品HEAD不改
+本请求对象。Owner有限预算与精确两文件部署许可均已分别提出，尚未得到批准。
+
+## 16.33 2026-12-03：WP-301本机真实条件与一次有限环境探针
+
+Owner明确要求subagent加速并行后，独立子任务只读核对本机已安装CLI与明确本机
+Docker端点，没有运行模型或候选。结果见[准确准入报告](NATIVE_LAUNCHER_ADMISSION_20261203.md)
+及[原始来源索引](evidence/native-boundary-20261203/README.md)。这将旧机历史观察
+与当前Mac mini分开，不沿用“daemon不可达”阻塞，也不因此直接准入真实Worker。
+
+- 本机Docker实际可达：Desktop4.101.0/Engine29.10.1/Linux ARM64；没有启动或改动
+  其他项目容器。无需Owner再启动Docker。当前本机官方library基础镜像匹配为空。
+- Codex0.172.0准确native指纹与既有失败边界原件相同，未因换机变成安全；Claude
+  2.1.334重新核实，不能套用332/333旧help。文本输出路线仍缺managed hooks等工具
+  闭包，未调用print模型或读取认证。旧配方参数也须按准确版本验证。
+- 官方Codex Linux0.172.0两份源码逐Git blob验证，默认独立user/PID namespace，
+  但有PID继承特殊参数及proc回退。它是选择下一验证路线的依据，不是Linux实跑。
+- 已固定官方Python ARM64镜像digest、无凭证probe源码与完整create argv：非root、
+  dropALL、no-new-privileges、network/ipc none、只读root/input、1CPU/256MiB/pids64，
+  唯一容器ID、60秒/1MiB上限与未知结果只对账、不重建的策略。镜像未下载、容器
+  未创建、probe未执行。JSON/AST/11链接检查不是工程测试通过。
+
+下一可审核产物为落实上述上限与ID对账的固定宿主编排及其独立预审，再请求一次
+明确本机环境使用授权；不是泛问Owner重做当前已完成的初始化。失败不增权限、
+不改seccomp/联网试到能跑。此探针即使成功，也不证明原生认证隔离、所有写者停止、
+模型额度或真实交付；后续Linux native准确版本、marker负向反例及独立边界GO完成
+后，才考虑该独立上下文官方认证与首真实任务。不复制宿主凭据、不调用付费API。
+
+WP-303三字段首任务准备入口与本项并行实现；WP-302静态GO收口不妨碍准备用户路径，
+硬门禁不绕过。全部状态保留原工作包，不创建新的PMO/调度/资源状态源。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {

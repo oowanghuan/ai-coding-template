@@ -1,0 +1,121 @@
+{
+  "observed_at": "2026-12-02T17:58:32.431068+00:00",
+  "commands": [
+    {
+      "name": "codex-version",
+      "argv": [
+        "/opt/homebrew/bin/codex",
+        "--version"
+      ],
+      "started_at": "2026-12-02T17:58:31.403792+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "505245a9a2b9e3d4374f26474a9810dc9a2528c89c3b2aee32ed5f07494d0e26",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "codex-help",
+      "argv": [
+        "/opt/homebrew/bin/codex",
+        "--help"
+      ],
+      "started_at": "2026-12-02T17:58:31.541436+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "d38f0c75ef44deb9f6f3f40c3bed05aefc44e36905432361c4254a1d799a50bc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "codex-exec-help",
+      "argv": [
+        "/opt/homebrew/bin/codex",
+        "exec",
+        "--help"
+      ],
+      "started_at": "2026-12-02T17:58:31.675437+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "34ddfe0641ace4caaad89106468d9121bfa81978990eba230dc810985d00310d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "codex-sandbox-help",
+      "argv": [
+        "/opt/homebrew/bin/codex",
+        "sandbox",
+        "--help"
+      ],
+      "started_at": "2026-12-02T17:58:31.812321+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "9c1a28dd4817163ccdbe6bd9e808f87402cef5490170c37f4679fbb2c75139bf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "claude-version",
+      "argv": [
+        "<HOME>/.local/bin/claude",
+        "--version"
+      ],
+      "started_at": "2026-12-02T17:58:31.951033+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "4ba5fc35f65918576b02f26967fe7c41f74ca8276672b34cb76fa3ab23c25d70",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "claude-help",
+      "argv": [
+        "<HOME>/.local/bin/claude",
+        "--help"
+      ],
+      "started_at": "2026-12-02T17:58:31.975323+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "cdcbe5f3291e36264e6a47fccc7aeace14187203b7992446dcd4a1bbf8977bcc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "docker-version",
+      "argv": [
+        "/usr/local/bin/docker",
+        "--version"
+      ],
+      "started_at": "2026-12-02T17:58:32.071077+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "adc0d6b24e68c6337a4b4ebb9283e951b644a7a5a0c83eaa90b7220e20a83e6b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "files": [
+    {
+      "path": "/opt/homebrew/bin/codex",
+      "realpath": "/opt/homebrew/lib/node_modules/@openai/codex/bin/codex.js",
+      "bytes": 8925,
+      "sha256": "0e0c66f50074965a40cbd12f625b0a35963baf41bbd8c201a93e32fddbe2e073"
+    },
+    {
+      "path": "<HOME>/.local/bin/claude",
+      "realpath": "<HOME>/.local/share/claude/versions/2.1.334",
+      "bytes": 401383040,
+      "sha256": "99400f510692e6ff7ce1a5b816c2e88ad5ac8f67e4aac6dfca57d3ac6f6a127d"
+    },
+    {
+      "path": "/usr/local/bin/docker",
+      "realpath": "/Applications/Docker.app/Contents/Resources/bin/docker",
+      "bytes": 33193040,
+      "sha256": "d47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9"
+    }
+  ],
+  "environment_keys": [
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "LOGNAME",
+    "PATH",
+    "TMPDIR",
+    "USER"
+  ],
+  "provider_calls": 0,
+  "authentication_files_read": false,
+  "production_mutations": 0,
+  "docker_app_exists": true,
+  "local_socket_paths_exist": {
+    "/var/run/docker.sock": false,
+    "<HOME>/.docker/run/docker.sock": true
+  }
+}
