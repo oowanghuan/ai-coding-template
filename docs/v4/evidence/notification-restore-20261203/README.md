@@ -77,6 +77,28 @@ ACK说明模型接收，不代表处理完成；处理回执和下一周期去�
 历史7次activation未新增，有效研发预算0。只记一次active通知周期；空闲唤醒、
 连续第二新意见闭环、后继无重投/无二次ACK及云端+7实测仍待。下一自然计划02:55。
 
+## 03:40第二次自然新通知：后继去重已证，精确空闲唤醒仍待
+
+[逐轮原记录及ACK](second-delivery/)覆盖02:55、03:10、03:25、03:40，没有缺失
+计划轮。前三轮均132条/pending0/continuation disabled，未重投02:40事件；之前29份
+通知ACK哈希全部不变。03:40读134条，两个真正新事件7356483811和7356498747
+在同一周期处理，不能计成两个连续周期。历史研发activation仍7、ACK仍7，预算0。
+
+第一事件于03:40:09.249进入queued，返回“only this event may be queued; other
+entries take precedence”；第二事件于03:40:09.268由active/steer接受。两条均真实
+进入模型输入，由模型于03:41:09.541和03:41:09.616分别ACK。第一原通知仍queued，
+真实ACK是独立收到证据，不能将原transport记录补写为accepted或重复投递。
+
+事后原生只读显示前turn completed、当前turn inProgress；源码分支说明第一条
+曾观察idle后queue/add，但未保存投递前thread/read、queue/list原响应，也无成功
+queue/start回执。队列不匹配亦可能来自客户端已消费，不能断言存在其他用户条目，
+不能区分客户端自动消费和broker启动，更不据此宣称恰好一次idle唤醒。独立子代理
+只读核查确认这些证据限制。本轮无人工发送/kickstart、新Session或研发激活。
+
+Advisor7356498747对首个active闭环的限定GO已接收；新一次实际接收/处理和下一轮
+去重分列。两次有新通知的周期不相邻，完整运维验收仍未通过。下一自然03:55。
+生产result的remote_head引用历史v4/design；PR13对象另行核对，不混用两个版本。
+
 ## 新候选：建议通知与已关闭journal保全
 
 实现`11ba560c0d8b1eb56bf31aed99eee4cd9ecad305`，是在原6940b176静态GO对象上
