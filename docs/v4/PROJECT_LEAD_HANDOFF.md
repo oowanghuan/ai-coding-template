@@ -5,6 +5,14 @@
 授权/评审事件权威仍为 [Issue #3](https://github.com/oowanghuan/ai-coding-template/issues/3)。
 接手时必须再读最新状态，不能用本文覆盖后来发生的事件。
 
+**新机更新：2026-12-02 02:52 UTC已登记仅前台写责任。** 新会话核对旧机停用结果、
+最新远端及106条Issue评论，在原broker锁内备份历史配置/checkpoint并登记实际身份；
+旧通知绑定和自动续做均关闭，未新建调度器。1012份既有journal/ACK/运行及脚本记录
+逐文件指纹保持，私有证据仍在原broker持久目录。此次接管不恢复自动预算，不是产品
+跨机验收；具体范围及可见记录完整性的限制见工作包§16.26。
+Advisor7333056798已对6940b176的前置缩进修复给出限定静态GO；前台接收无通知ACK，
+非作者实跑和候选部署仍待完成。下方旧快照按其当时日期保留。
+
 **停用更新：Owner已明确取消旧机轮询并要求本会话停止工作。** 2026-12-02
 02:26:03 UTC（新加坡10:26）已核验旧V4 LaunchAgent卸载且持久disabled，没有相关
 poll/continuation/notification进程；旧通知绑定enabled=false，续做enabled=false、
