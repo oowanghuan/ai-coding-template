@@ -1,0 +1,17 @@
+test_slow_prepared_recovery_keeps_independent_worker_running (test_prepared_recovery_concurrency.PreparedRecoveryConcurrencyTests) ... FAIL
+
+======================================================================
+FAIL: test_slow_prepared_recovery_keeps_independent_worker_running (test_prepared_recovery_concurrency.PreparedRecoveryConcurrencyTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/prepared-lock-20261203/run-f6xdow8d/T/source/tests/adapters/test_prepared_recovery_concurrency.py", line 34, in test_slow_prepared_recovery_keeps_independent_worker_running
+    self.assertEqual(other['registry'].status('synthetic', active['invocation_id'])['state'], 'running')
+AssertionError: 'stopped' != 'running'
+- stopped
++ running
+
+
+----------------------------------------------------------------------
+Ran 1 test in 9.161s
+
+FAILED (failures=1)
