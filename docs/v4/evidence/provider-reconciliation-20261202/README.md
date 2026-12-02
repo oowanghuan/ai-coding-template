@@ -3,6 +3,9 @@
 实现：`b5a28b8f1fab59a1b34c18f2869e6cf9c8a4cbd3`。这是新的产品评审对象，
 不继承6940b176的broker GO、32752eb的三慢路径GO或d9db2ba的规程/配置GO。
 独立静态复核与非作者执行均待回；不标WP-302或Alpha完成。
+完整受审交付`a2c66959492748e27d37984dda4233ba0e6b6811`已由
+[7350394347](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7350394347)
+请求复核；本事件链接回填不改变受审代码或测试输入。
 
 原先provider invocation保全只能撤权、保存unknown检查点，没有接回可信恢复观察的
 事务入口。新增`RecoveryController`只供受信应用装配：原任务已保全/撤权，原invocation、
