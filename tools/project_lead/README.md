@@ -17,7 +17,7 @@ configuration, tokens or actual session IDs are included.
 
 The candidate changes these behaviors:
 
-- Parse initial roles after ASCII whitespace and at most four known legacy
+- Parse zero-column initial roles after complete ASCII blank lines and at most four known legacy
   markers. Unknown HTML, quoted/fenced roles and prose do not become commands.
   Author, earlier request ID and the request's reviewed SHA still have to match.
   Markers do not supply a missing review target; raw body hashes remain unchanged.
@@ -43,6 +43,10 @@ The candidate changes these behaviors:
   The same parser checks prepared outbox markers, and dedicated legacy ID/SHA
   receipts exclude quoted/code lines. Raw history and input fingerprints remain
   untouched. This is a control format, not a general Markdown renderer.
+  Role and receipt parsing share the same prefix scanner: it skips complete blank
+  lines, including CRLF, but never strips spaces/tabs from a marker or role line.
+  This applies before the first marker and between every pair of leading markers;
+  indented examples and roles behind them cannot become protocol input.
 - Retry transient GitHub GET failures at most three times, with 1/2-second waits;
   persistent failures remain failed reads. Never retry POST or an unknown native
   queue/start/steer operation. The unchanged calendar gives the next polling

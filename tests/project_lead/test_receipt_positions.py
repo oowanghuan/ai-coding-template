@@ -82,6 +82,40 @@ class ReceiptPositionTests(unittest.TestCase):
             body = '[Project Lead · 请复核]\n\n仍待处理\n\n' + metadata
             self.assertEqual(poll.pending([self.request, self.advice, row(102, body)]), [(self.advice, SHA)])
 
+    def test_leading_marker_indentation_is_preserved_at_every_prefix_boundary(self):
+        auxiliary = '<!-- v4-manual-checkpoint:20261129 -->\n'
+        for role in poll.REQUEST_ROLES:
+            for before in ('', '\n \t\n', auxiliary, auxiliary + ' \t\n'):
+                for indent in ('    ', '\t', ' \t'):
+                    with self.subTest(role=role, before=before, indent=indent):
+                        body = before + indent + self.mark + '\n' + role + '\n旧意见仍待处理'
+                        reply = row(102, body)
+                        self.assertEqual(poll.pending([self.request, self.advice, reply]), [(self.advice, SHA)])
+                        self.assertEqual(poll.replies([reply], self.event), [])
+                        # The role behind a code example must not become a request.
+                        fake_request = row(100, before + indent + self.mark + '\n' + self.request['body'])
+                        self.assertEqual(poll.pending([fake_request, self.advice]), [])
+
+    def test_zero_column_legacy_markers_allow_blank_lines_and_crlf(self):
+        auxiliary = '<!-- v4-manual-checkpoint:20261129 -->'
+        for role in poll.REQUEST_ROLES:
+            for newline in ('\n', '\r\n'):
+                for prefix in ('', ' \t' + newline, auxiliary + newline + ' \t' + newline):
+                    body = prefix + self.mark + newline + ' \t' + newline + role + newline + '已处理'
+                    self.assertEqual(poll.pending([self.request, self.advice, row(102, body)]), [])
+
+    def test_indented_role_after_valid_marker_does_not_become_receipt(self):
+        for role in poll.REQUEST_ROLES:
+            for indent in ('    ', '\t'):
+                body = self.mark + '\n \t\n' + indent + role + '\n旧意见仍待处理'
+                self.assertEqual(poll.pending([self.request, self.advice, row(102, body)]), [(self.advice, SHA)])
+
+    def test_legacy_prefix_limit_remains_four_markers(self):
+        for count in (4, 5):
+            body = (self.mark + '\n') * count + '[Project Lead · 请复核]\n已处理'
+            expected = [] if count == 4 else [(self.advice, SHA)]
+            self.assertEqual(poll.pending([self.request, self.advice, row(102, body)]), expected)
+
     def test_outbox_requires_protocol_position_not_quoted_marker(self):
         body = '[Project Lead · 请复核]\n\n引用101 ' + SHA + '\n```\n' + self.mark + '\n```'
         entry = dict(comment_id=101, subject_sha=SHA, advisor_body_sha256=poll.digest(self.advice['body']),

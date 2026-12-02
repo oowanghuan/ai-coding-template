@@ -112,18 +112,25 @@ def marker(operation):
 def cites(body, comment_id):
     return re.search(r'(?<!\d)' + str(comment_id) + r'(?!\d)', body) is not None
 
-def role_body(body):
-    """Parse only an initial role after bounded known markers/ASCII whitespace.
+def control_prefix(body):
+    """Skip complete blank lines, never indentation on a control/content line.
 
-    The original body is kept for hashing, event identity, publication and audit.
-    Quoted/fenced/embedded roles and unknown HTML are not executable events.
+    Role and receipt parsing share this boundary so neither can promote an
+    indented example into a command. Original bytes remain the hash input.
     """
-    value = body.lstrip(' \t\r\n')
+    blank_lines = r'\A(?:[ \t]*(?:\r\n|\n|\r))*'
+    value = re.sub(blank_lines, '', body)
+    leading = []
     for _ in range(4):
         match = LEADING_MARKER.match(value)
-        if match is None: return value
-        value = value[match.end():].lstrip(' \t\r\n')
-    return value if not value.startswith('<!--') else ''
+        if match is None: break
+        leading.append(match.group().rstrip('\r\n'))
+        value = re.sub(blank_lines, '', value[match.end():])
+    return value, leading
+
+def role_body(body):
+    """Initial zero-column role after blank lines and bounded known markers."""
+    return control_prefix(body)[0]
 
 def validate_rows(rows):
     seen = set()
@@ -146,14 +153,11 @@ def receipt_parts(body):
     HTML blocks and unfinished inline code conservatively disable later footer
     recognition. Ambiguous input stays visible for foreground reconciliation.
     """
-    value = body.lstrip(' \t\r\n')
+    value, leading = control_prefix(body)
     markers = set()
-    for _ in range(4):
-        leading = LEADING_MARKER.match(value)
-        if leading is None: break
-        event = RECEIPT_LINE.fullmatch(leading.group().rstrip('\r\n'))
+    for line in leading:
+        event = RECEIPT_LINE.fullmatch(line)
         if event: markers.add(event[1])
-        value = value[leading.end():].lstrip(' \t\r\n')
     if not value.startswith(RECEIPT_ROLES + REQUEST_ROLES): return set(), ''
     lines = value.splitlines()
     top, fence, span, opaque = [], None, None, False
