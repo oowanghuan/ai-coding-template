@@ -2,6 +2,9 @@
 
 实现`f18bac478a641b79eecfb87122a0c31dee03c243`。这是OD-09下的新产品增量，
 与仍待复核的f9e3490原保全回执修正分开，不借用历史GO。
+受审交付`09ae145cd80483dfdec0916720efff6c021e1ff0`已通过
+[7352957791](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7352957791)
+请审；本链接回填不改变测试输入或受审对象。
 
 `recover-prepared`原先持共享权限锁做完整检查点/工作区文件核验。A01反例把
 核验延长3.2秒，同池独立固定Worker被误停，修前1项失败。
