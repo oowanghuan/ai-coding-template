@@ -68,6 +68,7 @@ WP-303 保存实际输入、界面/CLI 交互记录、必填字段与确认次�
 | S06-Stop-Validation-Concurrency / WP-302 | 已退出owned进程的最终检查点慢核验，同Store独立Worker运行/真实撤权，相关元数据变化和并发确认 | **作者验证，独立复核待完成**：[证据](evidence/stopped-validation/README.md)。de14c86移出耗时文件检查，提交前重核相关元数据与进程组。旧版1反例误停；新9项通过，独立Worker保持running，撤权约0.328秒停主进程。回归与准确输入另列SUMMARY，不声明全部写者停止/restore/claim无长锁或真实供应商验收 |
 | S01-Local-Control-Entry / WP-303 | 预绑定JSON-lines入口及重放、额度变化、输入EOF/请求上限/实际响应写入失败 | **限定源码GO，运行验收仍待补**：[证据](evidence/control-entry/README.md)，Advisor7246187830对72e2cdb限定GO；作者134原测，保全修复回归另列。默认未配置拒绝启动；仅关闭输出读端不能保证即时察觉。无真实CLI、生产绑定、完整接管或Alpha验收，非作者复跑待补 |
 | S01-Resource-Console / WP-303 | 本地快照前端：导入/首次取消、未知状态、资源/额度组、工作包/证据、检查点及详情 | **Advisor 两项限定源码 GO，非作者执行/浏览器验收待补**：[初版](evidence/resource-console/README.md) / [整改](evidence/resource-console-fixes/README.md)。Advisor7251919671在f3a9408上关闭首次取消与非法状态两项；旧版新增6个JS反例失败；最终3个Python测试包含25项JS检查及真实Store投影。DOM按HTML初值检查取消可见性与状态一致性，不是浏览器验收；无实时执行控制/完整Alpha |
+| S06-Handoff-File-Concurrency / WP-302 | claim/dispatch/restore慢文件工作；并发认领与恢复、实际撤权、状态变化及部分失败 | **作者验证，独立复核待回**：[证据](evidence/handoff-file-work-20261202/README.md)。旧3反例均误停；最终专项16通过。保持严格认领CAS，恢复单目标互斥，失败保留creating/unknown及成果；实际撤权仍及时生效。回归与逐blob绑定见SUMMARY，不扩大为全写者停止、unknown对账或真实供应商验收 |
 | S06-Unknown-Outcome / WP-302/303，真实共享写入故障 403 | 合成外部动作已发生但 receipt 丢失，再触发额度恢复/重启；另设无法查明远端结果的分支 | 先读回 operation key 对账，确认后续做；未查明保持 blocked，不重复外部动作。断言动作计数=1，或未确认分支没有新调用；合成动作不冒充真实云故障 |
 
 ### 持续协调的实际验收补充

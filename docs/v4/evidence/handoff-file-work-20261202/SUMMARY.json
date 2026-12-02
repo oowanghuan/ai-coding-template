@@ -1,0 +1,210 @@
+{
+  "implementation_sha": "36ee99a1d715ff8237ce4dce8b184a3cfadbe0a9",
+  "evidence_level": "author_run_isolated_synthetic_fixture",
+  "provider_calls": 0,
+  "non_author_execution": "pending",
+  "independent_review": "pending",
+  "runs": {
+    "probe": {
+      "private_run": "run-624c3rjk",
+      "exit_code": 0,
+      "outcome": "observed_exit",
+      "tests": null,
+      "canaries": {
+        "empty_candidate_anchor": true,
+        "candidate_anchor_unlink": true,
+        "trusted_write": true,
+        "source_write": true,
+        "trusted_hardlink": true,
+        "outside_read": true,
+        "outside_write": true,
+        "network": true,
+        "other_process_info_denied": true,
+        "credentials_absent": true
+      },
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "started_at": "2026-12-02T08:04:23.886182+00:00",
+      "finished_at": "2026-12-02T08:04:24.290046+00:00"
+    },
+    "before": {
+      "private_run": "run-zo4usduo",
+      "exit_code": 1,
+      "outcome": "observed_exit",
+      "tests": {
+        "run": 3,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0
+      },
+      "canaries": {
+        "empty_candidate_anchor": true,
+        "candidate_anchor_unlink": true,
+        "trusted_write": true,
+        "source_write": true,
+        "trusted_hardlink": true,
+        "outside_read": true,
+        "outside_write": true,
+        "network": true,
+        "other_process_info_denied": true,
+        "credentials_absent": true
+      },
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "started_at": "2026-12-02T08:05:04.284267+00:00",
+      "finished_at": "2026-12-02T08:05:38.402892+00:00"
+    },
+    "intermediate": {
+      "private_run": "run-cx_1hbdp",
+      "exit_code": 0,
+      "outcome": "observed_exit",
+      "tests": {
+        "run": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "canaries": {
+        "empty_candidate_anchor": true,
+        "candidate_anchor_unlink": true,
+        "trusted_write": true,
+        "source_write": true,
+        "trusted_hardlink": true,
+        "outside_read": true,
+        "outside_write": true,
+        "network": true,
+        "other_process_info_denied": true,
+        "credentials_absent": true
+      },
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "started_at": "2026-12-02T08:07:04.147761+00:00",
+      "finished_at": "2026-12-02T08:07:38.435169+00:00"
+    },
+    "targeted": {
+      "private_run": "run-3ljkj3xs",
+      "exit_code": 0,
+      "outcome": "observed_exit",
+      "tests": {
+        "run": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "canaries": {
+        "empty_candidate_anchor": true,
+        "candidate_anchor_unlink": true,
+        "trusted_write": true,
+        "source_write": true,
+        "trusted_hardlink": true,
+        "outside_read": true,
+        "outside_write": true,
+        "network": true,
+        "other_process_info_denied": true,
+        "credentials_absent": true
+      },
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "started_at": "2026-12-02T08:09:55.914198+00:00",
+      "finished_at": "2026-12-02T08:12:02.706741+00:00"
+    },
+    "regression-harness-incomplete": {
+      "private_run": "run-rqlerkd_",
+      "exit_code": 1,
+      "outcome": "observed_exit",
+      "tests": {
+        "run": 169,
+        "failures": 4,
+        "errors": 5,
+        "skipped": 3
+      },
+      "canaries": {
+        "empty_candidate_anchor": true,
+        "candidate_anchor_unlink": true,
+        "trusted_write": true,
+        "source_write": true,
+        "trusted_hardlink": true,
+        "outside_read": true,
+        "outside_write": true,
+        "network": true,
+        "other_process_info_denied": true,
+        "credentials_absent": true
+      },
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "started_at": "2026-12-02T08:14:21.059927+00:00",
+      "finished_at": "2026-12-02T08:18:29.861193+00:00"
+    },
+    "regression-adapters": {
+      "private_run": "run-v0xle4a8",
+      "exit_code": 0,
+      "outcome": "observed_exit",
+      "tests": {
+        "run": 164,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "canaries": {
+        "empty_candidate_anchor": true,
+        "candidate_anchor_unlink": true,
+        "trusted_write": true,
+        "source_write": true,
+        "trusted_hardlink": true,
+        "outside_read": true,
+        "outside_write": true,
+        "network": true,
+        "other_process_info_denied": true,
+        "credentials_absent": true
+      },
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "started_at": "2026-12-02T08:14:19.899559+00:00",
+      "finished_at": "2026-12-02T08:19:43.271568+00:00"
+    },
+    "regression-lifecycle": {
+      "private_run": "run-umpcuexx",
+      "exit_code": 0,
+      "outcome": "observed_exit",
+      "tests": {
+        "run": 169,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 3
+      },
+      "canaries": {
+        "empty_candidate_anchor": true,
+        "candidate_anchor_unlink": true,
+        "trusted_write": true,
+        "source_write": true,
+        "trusted_hardlink": true,
+        "outside_read": true,
+        "outside_write": true,
+        "network": true,
+        "other_process_info_denied": true,
+        "credentials_absent": true
+      },
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "started_at": "2026-12-02T08:18:41.289035+00:00",
+      "finished_at": "2026-12-02T08:22:56.312140+00:00"
+    }
+  },
+  "not_cumulative": [
+    "before",
+    "intermediate",
+    "regression-harness-incomplete"
+  ],
+  "final_disjoint": {
+    "run": 349,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3,
+    "passed": 346
+  },
+  "harness_correction": "First lifecycle/local/recovery round omitted scripts/v4_local.py and frozen PYTHONPATH for child processes: 4 failure records, 5 error records (including 3 subtests), 3 skips. Preserved; corrected harness only, unchanged product/test bytes; full group rerun.",
+  "dependency_verification_sha256": {
+    "raw": "dee30cc57c4bd55cf8b3d15677ba4ec0a55ef090fef65efd399e60c87de573fb",
+    "public": "8cfb030bda037baa4414dba37e6ff7c69884a47ccada1387402939b70f92f895"
+  }
+}

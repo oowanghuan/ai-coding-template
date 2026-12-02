@@ -5,6 +5,11 @@
 授权/评审事件权威仍为 [Issue #3](https://github.com/oowanghuan/ai-coding-template/issues/3)。
 接手时必须再读最新状态，不能用本文覆盖后来发生的事件。
 
+**本轮产品增量：** WP-302 claim/dispatch/restore的慢文件工作并发修复，
+实现`36ee99a1d715ff8237ce4dce8b184a3cfadbe0a9`，专项16通过，回归及准确输入见工作包§16.27与
+[证据](evidence/handoff-file-work-20261202/README.md)。这是新的产品评审对象，
+独立复核待回；下方6940b176的GO只覆盖原broker修复，不自动覆盖本轮。
+
 **新机更新：2026-12-02 02:52 UTC已登记仅前台写责任。** 新会话核对旧机停用结果、
 最新远端及106条Issue评论，在原broker锁内备份历史配置/checkpoint并登记实际身份；
 旧通知绑定和自动续做均关闭，未新建调度器。1012份既有journal/ACK/运行及脚本记录
