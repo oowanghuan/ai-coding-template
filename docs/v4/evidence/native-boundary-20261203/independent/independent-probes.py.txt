@@ -1,0 +1,112 @@
+import test_host_preflight as author
+import host_preflight as h
+class PullFake(author.FakeDocker):
+    def __init__(self,root,unknown=False):
+        super().__init__(root);self.pulled=False;self.unknown=unknown
+    def __call__(self,argv,**bounds):
+        args=argv[5:]
+        if args[:2]==['image','inspect'] and not self.pulled:
+            self.calls.append(args)
+            return author.response(stderr='Error: No such image: '+h.IMAGE,exit_code=1)
+        if args[0]=='pull':
+            self.calls.append(args)
+            assert args==['pull','--platform','linux/arm64',h.IMAGE]
+            journal=json.loads((self.root/'execution.json').read_text())
+            assert journal['calls'][-1]['state']=='intent'
+            assert journal['calls'][-1]['mutation']=='pull_exact_image'
+            self.pulled=True
+            return author.response(reason='timeout',exit_code=-9) if self.unknown else author.response('pulled exact image')
+        return super().__call__(argv,**bounds)
+class IndependentPreflightTests(unittest.TestCase):
+    setUp=author.FlowTests.setUp
+    def execute_fake(self,fake):
+        obj=h.Preflight(self.root,self.source,'unix:///synthetic-only.sock',runner=fake)
+        return obj,obj.run()
+    def test_missing_image_pulls_exact_digest_once_with_saved_intent(self):
+        fake=PullFake(self.root);obj,code=self.execute_fake(fake)
+        self.assertEqual(code,0)
+        self.assertEqual(sum(a[0]=='pull' for a in fake.calls),1)
+        self.assertFalse(obj.record['native_boundary_admitted'])
+    def test_unknown_pull_is_not_retried_or_followed_by_create(self):
+        fake=PullFake(self.root,unknown=True);obj,code=self.execute_fake(fake)
+        self.assertEqual(code,75);obj.run()
+        self.assertEqual(sum(a[0]=='pull' for a in fake.calls),1)
+        self.assertFalse(any(a[0] in ('create','start','stop','kill','rm') for a in fake.calls))
+    def test_stopped_container_nonzero_exit_cannot_pass_environment(self):
+        fake=author.FakeDocker(self.root);original=fake.container
+        def changed():
+            value=original()
+            if any(a[0]=='start' for a in fake.calls):value['State']['ExitCode']=42
+            return value
+        fake.container=changed;obj,code=self.execute_fake(fake)
+        self.assertNotEqual(code,0)
+        self.assertIsNot(obj.record.get('environment_probe_passed'),True)
+    def test_cleanup_identity_drift_never_stops_or_removes_wrong_container(self):
+        fake=author.FakeDocker(self.root);original=fake.container
+        def changed():
+            value=original()
+            if any(a[0]=='start' for a in fake.calls):value['Id']='c'*64
+            return value
+        fake.container=changed;obj,code=self.execute_fake(fake)
+        self.assertEqual(code,75)
+        self.assertEqual(obj.record['container_id'],'a'*64)
+        self.assertFalse(any(a[0] in ('stop','kill','rm') for a in fake.calls))
+    def test_frozen_probe_tamper_after_create_cannot_start(self):
+        fake=author.FakeDocker(self.root)
+        def runner(argv,**kwargs):
+            value=fake(argv,**kwargs)
+            if argv[5]=='create':
+                path=self.root/'input/probe.py';path.chmod(0o600);path.write_text('changed frozen input')
+            return value
+        obj,code=self.execute_fake(runner)
+        self.assertEqual(code,75)
+        self.assertFalse(any(a[0]=='start' for a in fake.calls))
+    def test_unproven_daemon_seccomp_does_not_become_builtin_by_omission(self):
+        fake=author.FakeDocker(self.root)
+        def runner(argv,**kwargs):
+            if argv[5]=='info':
+                fake.calls.append(argv[5:])
+                return author.response(json.dumps(['name=seccomp,profile=custom']))
+            return fake(argv,**kwargs)
+        obj,code=self.execute_fake(runner)
+        self.assertNotEqual(code,0)
+        self.assertFalse(any(a[0] in ('create','start') for a in fake.calls))
+
+    def test_unknown_object_conflict_reads_id_only_and_no_environment(self):
+        marker='SYNTHETIC-FOREIGN-ENV-DO-NOT-CAPTURE'
+        fake=author.FakeDocker(self.root,'preexisting')
+        obj,code=self.execute_fake(fake)
+        self.assertEqual(code,75)
+        self.assertEqual(fake.calls,[['container','inspect','--format','{{.Id}}',h.NAME]])
+        logs=''.join(p.read_text() for p in self.root.glob('*.log'))
+        self.assertNotIn(marker,logs)
+        self.assertNotIn('Env',logs)
+    def test_projection_templates_render_only_whitelisted_fields(self):
+        import re
+        fake=author.FakeDocker(self.root);obj,code=self.execute_fake(fake);self.assertEqual(code,0)
+        value=fake.container();value['Config']['Env']=['SYNTHETIC-FOREIGN-ENV']
+        value['HostConfig'].setdefault('UsernsMode','')
+        value['HostConfig']['LogConfig']={'Config':{'token':'SYNTHETIC-LOG-TOKEN'}}
+        def render(template):
+            def replace(match):
+                expression=match.group(1)
+                if expression.startswith('(index .Config.Labels '):
+                    key=json.loads(expression[len('(index .Config.Labels '):-1]);v=value['Config']['Labels'].get(key)
+                else:
+                    v=value
+                    for key in expression.lstrip('.').split('.'):v=v[key]
+                return json.dumps(v)
+            raw=re.sub(r'\{\{json (.*?)\}\}',replace,template)
+            self.assertNotIn('{{',raw)
+            return json.loads(raw)
+        identity=render(h.IDENTITY_FORMAT)
+        self.assertEqual(set(identity),{'Id','Config'})
+        self.assertEqual(set(identity['Config']),{'Labels'})
+        self.assertEqual(set(identity['Config']['Labels']),{h.LABEL,h.SCOPE})
+        boundary=render(h.BOUNDARY_FORMAT)
+        self.assertEqual(set(boundary['Config']),{'Labels','User','Entrypoint','Cmd'})
+        self.assertEqual(set(boundary['State']),{'Running','Restarting','ExitCode'})
+        self.assertEqual(set(boundary['HostConfig']),set(h.HOST_FIELDS))
+        self.assertNotIn('SYNTHETIC-FOREIGN-ENV',json.dumps(boundary))
+        self.assertNotIn('SYNTHETIC-LOG-TOKEN',json.dumps(boundary))
+

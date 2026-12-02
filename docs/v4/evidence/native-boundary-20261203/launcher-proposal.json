@@ -1,20 +1,20 @@
 {
   "format": "v4-native-environment-preflight-proposal/1",
-  "status": "not_run_requires_exact_launcher_review_and_environment_approval",
+  "status": "not_run_fixture_review_passed_requires_owner_environment_approval_and_exact_source_promotion",
   "scope": "one local disposable credential-free container; no native model execution",
   "docker_binary": "/Applications/Docker.app/Contents/Resources/bin/docker",
   "docker_binary_sha256": "d47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9",
   "endpoint": "unix://<HOME>/.docker/run/docker.sock",
-  "docker_config": "<NEW_EMPTY_DOCKER_CONFIG>",
+  "docker_config": "<HOME>/.codex/v4-project-lead/wp301-evidence/native-boundary-20261203/approved-preflight-1/docker-config",
   "image": "docker.io/library/python@sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101",
   "platform": "linux/arm64",
   "probe_source": "probe.py.txt",
-  "probe_sha256": "03a7c3cbbbeb08283a88859ca6f327cedce626d8131271e3a1f9a9fc4b10e1ea",
+  "probe_sha256": "96cd8c89843c157c3456c4ada181da2561df996a6f9de281f4d34b4b4e583485",
   "probe_marker_content": "public synthetic V4 marker\n",
   "create_argv": [
-    "docker",
+    "/Applications/Docker.app/Contents/Resources/bin/docker",
     "--config",
-    "<NEW_EMPTY_DOCKER_CONFIG>",
+    "<HOME>/.codex/v4-project-lead/wp301-evidence/native-boundary-20261203/approved-preflight-1/docker-config",
     "--host",
     "unix://<HOME>/.docker/run/docker.sock",
     "create",
@@ -22,6 +22,8 @@
     "v4-wp301-preflight-20261203",
     "--label",
     "org.ai-coding-template.scope=WP-301-preflight",
+    "--label",
+    "org.ai-coding-template.operation=<DURABLY_RECORDED_ONCE_32_HEX_NONCE>",
     "--pull",
     "never",
     "--platform",
@@ -50,7 +52,7 @@
     "--tmpfs",
     "/tmp:rw,noexec,nosuid,size=64m,mode=1777",
     "--mount",
-    "type=bind,src=<FROZEN_PUBLIC_PROBE_ONLY_DIR>,dst=/probe,readonly",
+    "type=bind,src=<HOME>/.codex/v4-project-lead/wp301-evidence/native-boundary-20261203/approved-preflight-1/input,dst=/probe,readonly",
     "--env",
     "HOME=/tmp/home",
     "--entrypoint",
@@ -61,8 +63,6 @@
     "-S",
     "/probe/probe.py"
   ],
-  "host_timeout_seconds": 60,
-  "host_output_limit_bytes": 1048576,
   "model_calls": 0,
   "credentials": "none; no credential files, CLI accounts or host environment mounted",
   "admission_requirements": [
@@ -74,7 +74,11 @@
     "start only recorded id once, capture full bounded logs",
     "on timeout stop/kill only recorded id, then inspect stopped state; no assertion of native all-writer stop",
     "keep inspect/logs/exit code and exact failed probe; no fallback changing capabilities/seccomp/network",
-    "remove only recorded stopped container after evidence saved; no prune or shared image removal"
+    "remove only recorded stopped container after evidence saved; no prune or shared image removal",
+    "final inspected container State.ExitCode must be integer zero, in addition to successful attach and exact complete probe JSON",
+    "read-only root and probe mounts verified using /proc/self/mountinfo ro options; failed writes are auxiliary only",
+    "existing journal permits external read-only inspection and local evidence updates; never replays pull/create/start/cleanup",
+    "confirmed own container rejected before start is retained with blocked journal; foreign or drifting ID/labels never stopped or removed"
   ],
   "not_proven_by_success": [
     "native CLI installed/version pinned in Linux",
@@ -84,5 +88,41 @@
     "provider request or quota recovery",
     "all native writers stopped",
     "first real task delivery"
-  ]
+  ],
+  "controller_source": "host_preflight.py.txt",
+  "controller_sha256": "38335333af5c200593e88bf3bfa04effd59bbf9d962c280ff14bdfb466d7d890",
+  "test_source": "test_host_preflight.py.txt",
+  "test_source_sha256": "e77fca808758b1d9a691d359c1a6f757a2f1815d19d4a6983520936a1d0aefd6",
+  "execution_journal": "<HOME>/.codex/v4-project-lead/wp301-evidence/native-boundary-20261203/approved-preflight-1/execution.json",
+  "command_bounds": {
+    "attach_seconds": 60,
+    "attach_combined_bytes": 1048576,
+    "pull_seconds": 120,
+    "other_command_seconds": 15,
+    "stop_seconds": 10,
+    "kill_seconds": 10,
+    "other_combined_bytes": 65536,
+    "cli_kill_wait_seconds": 5
+  },
+  "time_limit_meaning": "60 seconds bounds attach observation, not absolute container lifetime. Then bounded stop/inspect/kill/inspect/remove reconciliation. Host crash/sleep or unreachable daemon can leave stop unconfirmed; preserve blocked journal, never report native all-writers stopped.",
+  "daemon_precondition": {
+    "argv": [
+      "info",
+      "--format",
+      "{{json .SecurityOptions}}"
+    ],
+    "required_single_seccomp_entry": "name=seccomp,profile=builtin",
+    "unknown_custom_or_unconfined": "blocked before image/container mutation; no daemon configuration changes"
+  },
+  "fixture_review_status": "author 18 methods and non-author 8 additional methods passed; 9 A01 canaries; exact source hashes; live preflight not run",
+  "inspect_output_policy": {
+    "initial_name_query": [
+      "container",
+      "inspect",
+      "--format",
+      "{{.Id}}",
+      "v4-wp301-preflight-20261203"
+    ],
+    "subsequent_queries": "First exact ID and only two operation/scope labels. Only after identity confirmation inspect that exact ID using fixed Config User/Entrypoint/Cmd plus same labels, State Running/Restarting/ExitCode, required HostConfig fields and Mounts. Never capture Config.Env or whole Config/HostConfig. Recheck ID/labels in projected evidence."
+  }
 }

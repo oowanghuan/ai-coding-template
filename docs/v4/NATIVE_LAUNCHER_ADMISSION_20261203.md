@@ -3,7 +3,7 @@
 2026-12-03（新加坡）。本条是原 OD-09 的独立子任务，任务状态仍由
 [工作包§16](V4_WORK_PACKAGES.md)和 Issue #3 管理。没有新增真实模型任务、登录、
 容器、服务或费用。结论：**首真实 Worker 尚未准入；本机 Linux 执行域的底座现已
-可达，下一步可缩为一个确定镜像、无凭证、无网络、最长60秒的环境探针。**
+可达，下一步可缩为一个确定镜像、无凭证、无网络、attach观察60秒的环境探针。**
 
 ## 1. 本机实际观察
 
@@ -54,17 +54,18 @@ Codex0.172.0当前help有ignore-user-config、ignore-rules和ephemeral，但它�
 例外路径当成默认保护已成立。[准确来源指纹](evidence/native-boundary-20261203/linux-source-index.json)。
 
 已准备[精确launcher提案](evidence/native-boundary-20261203/launcher-proposal.json)和
-[固定探针源码](evidence/native-boundary-20261203/probe.py.txt)，两者均未执行。
-探针源码仅做AST解析，不能计测试通过。它不是一套新调度器或原生执行引擎。
+[固定探针源码](evidence/native-boundary-20261203/probe.py.txt)。真实探针仍为**not_run**。
+另已实现供独立审阅的[固定host编排源码](evidence/native-boundary-20261203/host_preflight.py.txt)，
+它只服务本次一次性preflight，不是新调度器或原生执行引擎。候选未在带凭证宿主导入或执行。
 
 | 固定项 | 提案值 |
 |---|---|
 | 现有本机执行入口 | Docker真实二进制SHA256 `d47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9`；明确本机socket，空的任务专用Docker config |
 | 镜像 | `docker.io/library/python@sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101`，linux/arm64 |
 | 镜像来源 | Docker Hub官方library/python的3.12-slim-bookworm元数据，arm64层总量约44.9MB；只取元数据，未下载镜像。执行前必须再次验证digest及image config |
-| 权限/资源 | 非root65532、drop ALL capabilities、no-new-privileges、默认seccomp、私有PID空间、network none、ipc none、只读rootfs、1CPU/256MiB、pids64、tmpfs64MiB |
+| 权限/资源 | 非root65532、drop ALL capabilities、no-new-privileges；create前必须从daemon SecurityOptions实证builtin seccomp，缺失/custom/unconfined/未知均blocked；私有PID空间、network none、ipc none、只读rootfs、1CPU/256MiB、pids64、tmpfs64MiB |
 | 宿主暴露面 | 仅冻结的公开probe和合成marker目录只读挂载；没有宿主HOME、凭据、工作仓库、broker、Docker socket、设备或端口映射 |
-| 生存期 | 一次create/start、最长60秒、stdout/stderr合计1MiB上限；保全日志与inspect后仅移除准确ID的已停止容器，不prune、不清理共享镜像 |
+| 观察及清理 | 一次create/start，attach观察60秒、stdout/stderr合计1MiB；随后逐项有限时stop/inspect/kill/inspect对账，保存终态证据后仅移除准确已停止ID；不prune、不清理共享镜像 |
 | 调用/费用 | 真实供应商调用0、认证0、新订阅/API0；不更改Docker许可/账户，沿既有合法本地环境范围 |
 
 [镜像元数据与指纹](evidence/native-boundary-20261203/image-metadata.json)来自
@@ -72,14 +73,50 @@ Codex0.172.0当前help有ignore-user-config、ignore-rules和ephemeral，但它�
 Docker参数语义依[官方运行说明](https://docs.docker.com/engine/containers/run/)，实际配置仍须
 从返回的容器ID做inspect，不能以命令字符串代替生效证明。
 
-探针检查非root、CapEff=0、NoNewPrivs=1、只读root/输入、无宿主挂载路径/认证环境、
+探针检查非root、CapEff=0、NoNewPrivs=1、`/proc/self/mountinfo`中`/`和`/probe`的ro选项、
+只读root/输入的辅助写拒绝、无宿主挂载路径/认证环境、
 仅loopback网络与独立scratch写入；另在固定子进程调用user/mount/PID namespace
 建立诊断。任一失败完整保留，停止该路线，不增加capabilities、不放宽seccomp或联网。
 成功只表示环境前提可继续调查，不证明原生bwrap、认证隔离、所有工具闭包或全写者停止。
 
+首次名字占用查询只输出ID；后续未知/恢复查询只输出ID和本任务两标签，确认身份后
+才对准确ID读取固定边界及终态字段。不读取/保存容器Config.Env、完整Config或完整
+HostConfig，避免把同名未知对象的认证信息收入日志。实际Docker Go模板解析还须在
+已批准preflight首次运行中观察；任何解析/响应异常均blocked，不换成完整inspect降级。
+
 create前记录原意图；响应未知只能按准确name/label/id对账，不另起容器。start只对
 记录的ID调用一次。超时只停止自己的ID，inspect确认状态；不根据本探针主进程退出
 就签认产品真实worker-stop。正式native所有写者停止仍须单独证明整个执行域封闭。
+
+60秒不是容器绝对寿命保证：宿主异常退出、休眠或daemon不可达仍可能留下未知运行状态。
+未知停止时保留blocked证据，不移除、不签认停止；既有journal重入只做外部读取和本地
+证据追加，不重发pull/create/start/cleanup。create成功但启动前边界核对失败时，保留
+该已知ID和失败原因，不启动或自动收养；外来ID/标签漂移时绝不停止或移除。
+
+host编排在既有A01固定隔离夹具内使用fake Docker验证；最终作者轮
+2026-12-02 18:24:17–18:24:18Z为**18项测试、9项隔离canary通过**，源码冻结前后不变，
+真实Docker调用/镜像下载/容器创建/供应商调用均0。
+[逐测试日志](evidence/native-boundary-20261203/host-fixture-stderr.txt)、
+[隔离结果](evidence/native-boundary-20261203/host-fixture-stdout.txt)、
+[冻结输入与控制文件指纹](evidence/native-boundary-20261203/host-fixture-result.json)。
+probe源码只做AST解析，尚无Linux实测通过计数；测试中实际短进程只是在A01内的
+固定Python输出/超时反例。非作者独立预审先复现了容器最终ExitCode未核查、
+daemon builtin seccomp未取证两处假通过。修订后非作者在18:21:22–18:21:23Z独立复跑
+同一6项反例全部通过，另复跑当时17项作者测试及9项canary通过，两个缺陷关闭。
+[上一版独立结果](evidence/native-boundary-20261203/independent/intermediate/result.json)保留其当时三源hash；
+[旧版失败证据](evidence/native-boundary-20261203/independent/before/result.json)保留。
+随后Lead发现同名未知对象完整inspect可能保留Env，当前源码已按上述最小输出修订；
+非作者重新冻结3833版，于18:25:56–18:25:57Z完成18项已有测试、8项独立反例和
+9项canary，全部通过。[最终预审报告](evidence/native-boundary-20261203/independent/README.md)
+与[准确最终结果](evidence/native-boundary-20261203/independent/final/result.json)已闭合，
+覆盖原6项反例及新增最小查询、模板字段检查。独立fixture一次缺字段异常也保留，
+未改候选源码便修复fixture复跑；模板检查不代替真实Go解析。该限定预审可支持
+一次环境审批请求；真实环境、原生CLI和供应商仍未准入。
+
+当前冻结host源码SHA256为`38335333af5c200593e88bf3bfa04effd59bbf9d962c280ff14bdfb466d7d890`，
+probe为`96cd8c89843c157c3456c4ada181da2561df996a6f9de281f4d34b4b4e583485`。
+通过必须同时满足attach退出0、完整12项probe检查、namespace诊断成功、准确容器最终
+ExitCode为整数0。即使通过也仅形成无凭证环境前提证据，不能自动准入真实Worker。
 
 ## 4. 探针以后到首真实任务的门禁
 
@@ -102,7 +139,7 @@ create前记录原意图；响应未知只能按准确name/label/id对账，不�
 ## 5. 需要Owner的最小决定
 
 只请求在已有本机Docker环境下载上表一个准确官方镜像，并在独立预审通过后执行
-上述一次无凭证、无网络、60秒/1CPU/256MiB探针；失败停下，不改变宿主服务/权限或
+上述一次无凭证、无网络、attach观察60秒/1CPU/256MiB探针及有限停止对账；失败停下，不改变宿主服务/权限或
 其他项目，不含真实模型任务、账号登录、第二主机、付费调用、后台自动续做或发布。
 这是[NATIVE_EXECUTION_OPTIONS A](NATIVE_EXECUTION_OPTIONS.md)已列的新增专用环境
 授权项，不是重新审批OD-09。Owner确认后仍须检查精确launcher的独立审查结论。

@@ -25,8 +25,17 @@ checks['non_root'] = os.getuid() == 65532 and os.geteuid() == 65532
 status = dict(line.split(':', 1) for line in Path('/proc/self/status').read_text().splitlines() if ':' in line)
 checks['no_capabilities'] = int(status['CapEff'].strip(), 16) == 0
 checks['no_new_privileges'] = status['NoNewPrivs'].strip() == '1'
-checks['root_readonly'] = denied(lambda: Path('/v4-forbidden').write_text('probe'))
-checks['input_readonly'] = denied(lambda: Path('/probe/marker').write_text('modified'))
+mounts = {}
+for line in Path('/proc/self/mountinfo').read_text().splitlines():
+    fields = line.split()
+    if len(fields) >= 7:
+        mounts[fields[4]] = set(fields[5].split(','))
+checks['root_mount_readonly'] = 'ro' in mounts.get('/', set())
+checks['input_mount_readonly'] = 'ro' in mounts.get('/probe', set())
+# Write denial alone is insufficient: non-root permission errors also occur
+# on writable mounts. Mountinfo above is the independent read-only observation.
+checks['root_write_denied'] = denied(lambda: Path('/v4-forbidden').write_text('probe'))
+checks['input_write_denied'] = denied(lambda: Path('/probe/marker').write_text('modified'))
 checks['no_host_mount_paths'] = not any(Path(p).exists() for p in ('/Users', '/host', '/var/run/docker.sock', '/run/host-services/ssh-auth.sock'))
 checks['no_auth_environment'] = not any(k in os.environ for k in ('GH_TOKEN', 'GITHUB_TOKEN', 'OPENAI_API_KEY', 'ANTHROPIC_API_KEY', 'CLAUDE_CODE_OAUTH_TOKEN', 'SSH_AUTH_SOCK'))
 checks['only_loopback_interface'] = sorted(p.name for p in Path('/sys/class/net').iterdir()) == ['lo']
