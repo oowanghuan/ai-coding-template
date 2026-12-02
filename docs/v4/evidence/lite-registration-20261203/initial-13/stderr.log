@@ -1,0 +1,18 @@
+test_changed_intent_or_new_operation_cannot_duplicate_original_task (test_task_registration.RegistrationTests) ... ok
+test_commit_receipt_loss_reconciles_original_operation_once (test_task_registration.RegistrationTests) ... ok
+test_dirty_tracked_and_existing_untracked_inputs_are_preview_only (test_task_registration.RegistrationTests) ... ok
+test_foreign_actor_and_stale_or_boolean_revision_rejected (test_task_registration.RegistrationTests) ... ok
+test_missing_target_is_allowed_without_creating_it (test_task_registration.RegistrationTests) ... ok
+test_new_task_identity_cannot_relabel_overlapping_unknown_effects (test_task_registration.RegistrationTests) ... ok
+test_original_cli_exposes_registration_without_another_state_store (test_task_registration.RegistrationTests) ... ok
+test_register_preserves_blocked_planned_definition_and_all_existing_authority (test_task_registration.RegistrationTests) ... ok
+test_same_operation_replays_before_stale_revision_and_does_not_recreate_task (test_task_registration.RegistrationTests) ... ok
+test_slow_validation_releases_authority_lock_and_same_revision_change_loses_cas (test_task_registration.RegistrationTests) ... ok
+test_staged_scope_change_is_not_ignored_when_worktree_matches_head (test_task_registration.RegistrationTests) ... ok
+test_tampered_definition_or_context_cannot_become_authority (test_task_registration.RegistrationTests) ... ok
+test_unknown_effects_in_independent_scope_remain_unchanged (test_task_registration.RegistrationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 49.606s
+
+OK

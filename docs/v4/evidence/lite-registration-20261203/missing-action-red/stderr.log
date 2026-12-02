@@ -1,0 +1,320 @@
+test_changed_intent_or_new_operation_cannot_duplicate_original_task (test_task_registration.RegistrationTests) ... ERROR
+test_commit_receipt_loss_reconciles_original_operation_once (test_task_registration.RegistrationTests) ... ERROR
+test_dirty_tracked_and_existing_untracked_inputs_are_preview_only (test_task_registration.RegistrationTests) ... ERROR
+test_foreign_actor_and_stale_or_boolean_revision_rejected (test_task_registration.RegistrationTests) ... test_missing_target_is_allowed_without_creating_it (test_task_registration.RegistrationTests) ... ERROR
+test_new_task_identity_cannot_relabel_overlapping_unknown_effects (test_task_registration.RegistrationTests) ... ERROR
+test_original_cli_exposes_registration_without_another_state_store (test_task_registration.RegistrationTests) ... FAIL
+test_register_preserves_blocked_planned_definition_and_all_existing_authority (test_task_registration.RegistrationTests) ... ERROR
+test_same_operation_replays_before_stale_revision_and_does_not_recreate_task (test_task_registration.RegistrationTests) ... ERROR
+test_slow_validation_releases_authority_lock_and_same_revision_change_loses_cas (test_task_registration.RegistrationTests) ... ERROR
+test_staged_scope_change_is_not_ignored_when_worktree_matches_head (test_task_registration.RegistrationTests) ... ERROR
+test_tampered_definition_or_context_cannot_become_authority (test_task_registration.RegistrationTests) ... ERROR
+test_unknown_effects_in_independent_scope_remain_unchanged (test_task_registration.RegistrationTests) ... ERROR
+
+======================================================================
+ERROR: test_changed_intent_or_new_operation_cannot_duplicate_original_task (test_task_registration.RegistrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 72, in test_changed_intent_or_new_operation_cannot_duplicate_original_task
+    first = self.register(draft)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_commit_receipt_loss_reconciles_original_operation_once (test_task_registration.RegistrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 64, in test_commit_receipt_loss_reconciles_original_operation_once
+    self.register(draft, fault=lose)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_dirty_tracked_and_existing_untracked_inputs_are_preview_only (test_task_registration.RegistrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 107, in test_dirty_tracked_and_existing_untracked_inputs_are_preview_only
+    self.register(draft)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_foreign_actor_and_stale_or_boolean_revision_rejected (test_task_registration.RegistrationTests) (options={'actor': 'untrusted-worker'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 86, in test_foreign_actor_and_stale_or_boolean_revision_rejected
+    self.register(draft, **options)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_foreign_actor_and_stale_or_boolean_revision_rejected (test_task_registration.RegistrationTests) (options={'revision': False})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 86, in test_foreign_actor_and_stale_or_boolean_revision_rejected
+    self.register(draft, **options)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_missing_target_is_allowed_without_creating_it (test_task_registration.RegistrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 120, in test_missing_target_is_allowed_without_creating_it
+    self.register(draft)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_new_task_identity_cannot_relabel_overlapping_unknown_effects (test_task_registration.RegistrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 165, in test_new_task_identity_cannot_relabel_overlapping_unknown_effects
+    self.register(draft)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_register_preserves_blocked_planned_definition_and_all_existing_authority (test_task_registration.RegistrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 35, in test_register_preserves_blocked_planned_definition_and_all_existing_authority
+    result = self.register(draft)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_same_operation_replays_before_stale_revision_and_does_not_recreate_task (test_task_registration.RegistrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 51, in test_same_operation_replays_before_stale_revision_and_does_not_recreate_task
+    first = self.register(draft)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_slow_validation_releases_authority_lock_and_same_revision_change_loses_cas (test_task_registration.RegistrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 196, in test_slow_validation_releases_authority_lock_and_same_revision_change_loses_cas
+    self.register(draft)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_staged_scope_change_is_not_ignored_when_worktree_matches_head (test_task_registration.RegistrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 131, in test_staged_scope_change_is_not_ignored_when_worktree_matches_head
+    self.register(draft)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_tampered_definition_or_context_cannot_become_authority (test_task_registration.RegistrationTests) (field='authorization_ref')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 96, in test_tampered_definition_or_context_cannot_become_authority
+    self.register(changed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_tampered_definition_or_context_cannot_become_authority (test_task_registration.RegistrationTests) (field='state')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 96, in test_tampered_definition_or_context_cannot_become_authority
+    self.register(changed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_tampered_definition_or_context_cannot_become_authority (test_task_registration.RegistrationTests) (field='risk')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 96, in test_tampered_definition_or_context_cannot_become_authority
+    self.register(changed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_tampered_definition_or_context_cannot_become_authority (test_task_registration.RegistrationTests) (field='blocking_conditions')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 96, in test_tampered_definition_or_context_cannot_become_authority
+    self.register(changed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_tampered_definition_or_context_cannot_become_authority (test_task_registration.RegistrationTests) (field='evidence_refs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 96, in test_tampered_definition_or_context_cannot_become_authority
+    self.register(changed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_tampered_definition_or_context_cannot_become_authority (test_task_registration.RegistrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 100, in test_tampered_definition_or_context_cannot_become_authority
+    self.register(changed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+ERROR: test_unknown_effects_in_independent_scope_remain_unchanged (test_task_registration.RegistrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 176, in test_unknown_effects_in_independent_scope_remain_unchanged
+    self.register(self.draft())
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 25, in register
+    return Store(self.root).change('register-document-task', draft, actor,
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 175, in change
+    result = self._apply(state, action, payload, actor, observed)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 373, in _apply
+    assignment, wp, worker = self._credential(state, payload, actor, at)
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/framework/local/store.py", line 117, in _credential
+    if type(payload['epoch']) is not int or type(payload['token']) is not int:
+KeyError: 'epoch'
+
+======================================================================
+FAIL: test_original_cli_exposes_registration_without_another_state_store (test_task_registration.RegistrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<private-broker>/wp303-evidence/lite-registration-20261203/run-3p3a_oyp/T/source/tests/local/test_task_registration.py", line 209, in test_original_cli_exposes_registration_without_another_state_store
+    self.assertEqual(completed.returncode, 0, completed.stderr)
+AssertionError: 2 != 0 : usage: v4_local.py [-h] --root ROOT [--actor ACTOR] [--input INPUT]
+                   [--expected-revision EXPECTED_REVISION]
+                   [--operation-id OPERATION_ID]
+                   [--launcher-config LAUNCHER_CONFIG]
+                   [--launcher-job-id LAUNCHER_JOB_ID]
+                   {init,inspect,register-worker,claim,start,heartbeat,release,revoke,reconcile,submit,run,run-external}
+v4_local.py: error: argument action: invalid choice: 'register-document-task' (choose from 'init', 'inspect', 'register-worker', 'claim', 'start', 'heartbeat', 'release', 'revoke', 'reconcile', 'submit', 'run', 'run-external')
+
+
+----------------------------------------------------------------------
+Ran 13 tests in 26.262s
+
+FAILED (failures=1, errors=18)
