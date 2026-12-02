@@ -164,9 +164,10 @@ class Store:
                 return {'replayed': True, 'revision': state['revision'], 'operation': previous}
             if expected_revision != state['revision']:
                 raise ValueError('revision conflict')
-            if action in ('claim', 'dispatch-next'):
+            if action in ('claim', 'dispatch-next', 'recover-prepared'):
                 # _apply only changes this detached state; its stopped-workspace
-                # checks can scan large trees. Keep expected_revision's strict
+                # checks can scan large trees, including never-launched recovery.
+                # Keep expected_revision's strict
                 # CAS semantics, including conflicts with unrelated commits.
                 version = fingerprint(state)
             else:
@@ -185,13 +186,20 @@ class Store:
                     raise ValueError('operation_id reused for a different intent')
                 return {'replayed': True, 'revision': latest['revision'], 'operation': previous}
             if latest['revision'] != expected_revision or fingerprint(latest) != version:
-                raise ValueError('revision conflict during claim file validation; reconcile before retry')
+                raise ValueError('revision conflict during file validation; reconcile before retry')
             # Real time may have advanced during file work. Never renew a lease
             # or accept a stale grant merely because the initial snapshot passed.
             committed_at = at or now()
             if result.get('assignment_id'):
                 chosen = find(state['snapshot']['assignments'], result['assignment_id'])
-                lifecycle.claimable(state, chosen['worker_ref'], committed_at)
+                if action == 'recover-prepared':
+                    wp = find(state['snapshot']['work_packages'], chosen['wp_ref'])
+                    authorization = find(state['snapshot']['authorizations'], wp['authorization_ref'])
+                    if (authorization['state'] != 'granted' or
+                            timestamp(authorization['expires_at']) <= timestamp(committed_at)):
+                        raise ValueError('authorization changed or expired during prepared recovery')
+                else:
+                    lifecycle.claimable(state, chosen['worker_ref'], committed_at)
             return self._commit_change(state, result, action, actor, operation_id,
                                        intent, committed_at, fault)
 

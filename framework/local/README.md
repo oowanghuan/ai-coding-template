@@ -285,3 +285,23 @@ commit. The project's separate Issue #3 operations broker now has actual receipt
 from delivery to an existing Codex session. Those operational transport receipts
 do not implement or validate a product provider adapter, the external launcher,
 or the full V4 scheduling and recovery workflow.
+
+## Prepared recovery and authority-lock contention
+
+`handoff.recover_prepared` applies only to the existing direct-local-only,
+never-launched workspace protocol. It requires the final pinned checkpoint and
+unambiguous versioned preparation history. It does not prove OS process absence
+or release a workspace with an existing launch intent.
+
+Its file verification runs on detached state outside the shared authority lock,
+as claim/dispatch verification does. The final commit requires the original
+expected revision and full state fingerprint. Concurrent launch, revocation,
+heartbeat or even an unversioned state change therefore conflicts; reconcile the
+latest state and retry the original operation. If another call already committed
+that exact operation, return its receipt without another mutation. If recovery
+wins first, its revoked credentials cannot authorize a later launch.
+
+Authorization must still be granted and unexpired at commit time. The old Worker
+need not be claimable: a quota-limited Worker may preserve and recover a proven
+never-launched workspace without recovering quota or receiving new execution
+rights. Claiming the next assignment still uses the normal independent checks.

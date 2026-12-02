@@ -224,7 +224,11 @@ def recover_prepared(root, credentials, actor, expected_revision, operation_id):
 
 
 def recover_prepared_state(root, state, credentials, actor, at):
-    """Internal Store transaction; caller holds the one authority lock."""
+    """Evaluate detached state; Store must compare the original state at commit.
+
+    File verification runs outside the authority lock. Strict revision and whole
+    state comparison fence a concurrent run-begin or any other authority change.
+    """
     assignment, worker, wp, workspace = assigned(state, credentials, actor)
     if (not workspace['id'].startswith(DIRECT_WORKSPACE_PREFIX) or
             workspace['path'] != '.ai-org/workspaces/' + workspace['id']):
@@ -269,8 +273,8 @@ def recover_prepared_state(root, state, credentials, actor, at):
             checkpoints[0]['result'] != dict(checkpoint_id=assignment['last_checkpoint'], **workspace['checkpoint'])):
         raise ValueError('final checkpoint history is not bound to preparation')
     checked_checkpoint(root, state, wp, workspace)
-    # The same lock protects run-begin. If launch won the race, checks above
-    # reject. If recovery wins, these credentials cannot authorize a later
+    # Store's final compare/commit uses the same lock as run-begin. If launch
+    # won the race, the comparison rejects. If recovery wins, these credentials cannot authorize a later
     # launch. No PID absence or caller-supplied stopped boolean is consulted.
     if assignment['state'] == 'active':
         assignment.update(state='revoked', revocation_reason='prepared-checkpoint-recovery')
