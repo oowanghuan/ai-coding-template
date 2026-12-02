@@ -334,7 +334,17 @@ does not supply an OS observer, admit a native launcher or grant write authority
 
 The observer receives `provider-recovery-request/1`, binding the Store identity,
 Assignment/epoch/token/workspace, resource selection, invocation, execution and
-intent hashes, contract, original checkpoint and exact unknown operation. It must
+intent hashes, contract, original checkpoint and exact unknown operation. The
+request also binds `preservation_operation_id` and the canonical hash of the
+selected `{operation_id, intent, result}` receipt (`preservation_receipt_sha256`). Before any observer
+call, the controller requires exactly one matching preservation receipt and its
+original committed Store operation: invocation, selection, checkpoint ID, path,
+manifest hash and checkpoint pins must all match. Manifest narratives must match
+the preservation operation's original intent. A later ordinary checkpoint cannot
+replace that receipt, even with the same fence, contract and unknown operation.
+A new genuine preservation can be selected while earlier artifacts remain intact.
+Commit rechecks the receipt and its original operation as well as current metadata.
+The observer must
 read durable evidence from the separately reviewed execution domain and return:
 
 ```python

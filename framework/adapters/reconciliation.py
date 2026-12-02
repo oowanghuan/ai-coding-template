@@ -19,6 +19,33 @@ from .runspec import ID
 from .store_binding import StoreBinding
 
 
+def _preservation_receipt(state, targets, record):
+    """Select one original committed preservation, never just current pointers."""
+    assignment, _, _, workspace = targets
+    receipts = workspace['run'].get('preservations')
+    if not isinstance(receipts, dict): raise ValueError('original preservation receipt required')
+    matches = []
+    for operation_id, saved in receipts.items():
+        if (not isinstance(operation_id, str) or not ID.fullmatch(operation_id) or
+                not isinstance(saved, dict) or set(saved) != {'intent', 'result'}):
+            raise ValueError('invalid preservation receipt')
+        expected = dict(format='provider-preservation/1', selection=record['selection'],
+            invocation_id=record['invocation_id'], operation_id=operation_id,
+            checkpoint_id=assignment['last_checkpoint'], **workspace['checkpoint'],
+            provisional=True, writer_stop_confirmed=False, recovery_ready=False, engineering_accepted=False)
+        if saved['result'] == expected:
+            matches.append(dict(operation_id=operation_id, **copy.deepcopy(saved)))
+    if len(matches) != 1: raise ValueError('current checkpoint lacks a unique original preservation receipt')
+    selected = matches[0]
+    commits = [entry for entry in state['operations'].values()
+               if entry['action'] == 'provider-checkpoint' and entry['result'] == selected['result']]
+    if (len(commits) != 1 or commits[0]['status'] != 'committed' or
+            commits[0]['actor'] != 'trusted-local-supervisor' or
+            commits[0]['intent'] != fingerprint(selected['result'])):
+        raise ValueError('original preservation commit does not match receipt')
+    return selected
+
+
 class RecoveryController:
     """Construct only in trusted application wiring, never from project JSON.
 
@@ -90,17 +117,19 @@ class RecoveryController:
                     raise ValueError('preserve and fence the original invocation before reconciliation')
                 if wp['external_effects'] or run.get('unknown_operations') != [unknown_invocation(record)]:
                     raise ValueError('external effects or other unknown operations require dedicated reconciliation')
+                preservation = _preservation_receipt(state, targets, record)
                 version = _version(state, targets)
                 request = dict(format='provider-recovery-request/1', store_id=bridge.store_id,
                     authority=copy.deepcopy(bridge.authority), selection=copy.deepcopy(bridge.selection),
                     invocation_id=invocation_id, binding_sha256=record['binding_sha256'],
                     intent_sha256=record['intent_sha256'], contract_sha256=bridge.contract,
+                    preservation_operation_id=preservation['operation_id'],
+                    preservation_receipt_sha256=fingerprint(preservation),
                     checkpoint_id=assignment['last_checkpoint'], checkpoint=copy.deepcopy(workspace['checkpoint']),
                     unknown_operations=copy.deepcopy(run['unknown_operations']))
 
             if record['stdout_sha256'] is not None or record['stderr_sha256'] is not None:
                 self.executor.result(invocation_id=invocation_id)
-            observation = self._observe(request)
             prior = load_snapshot(safe_path(bridge.store.root, workspace['checkpoint']['path']),
                                   workspace['checkpoint']['manifest_sha256'])
             expected_context = dict(wp_ref=wp['id'], assignment_ref=assignment['id'],
@@ -111,6 +140,13 @@ class RecoveryController:
                     workspace['checkpoint']['binding'] != bridge.contract or
                     workspace['checkpoint']['unknown_digest'] != fingerprint(request['unknown_operations'])):
                 raise ValueError('preserved checkpoint does not bind original unknown invocation')
+            preserved_intent = fingerprint(dict(invocation_id=invocation_id,
+                binding_sha256=record['binding_sha256'], intent_sha256=record['intent_sha256'],
+                completed=prior['context']['completed'], remaining=prior['context']['remaining'],
+                evidence_refs=prior['context'].get('evidence_refs', [])))
+            if preservation['intent'] != preserved_intent:
+                raise ValueError('preservation narrative does not match original operation intent')
+            observation = self._observe(request)
             # Only detached state changes until the final comparison and commit.
             # Preserve the original unknown history and observation in one receipt.
             workspace['state'] = 'stopped'
@@ -133,6 +169,8 @@ class RecoveryController:
                 current = _targets(latest, bridge, record)
                 if _version(latest, current) != version:
                     raise ValueError('reconciliation state changed during file work; reconcile before retry')
+                if _preservation_receipt(latest, current, record) != preservation:
+                    raise ValueError('original preservation receipt changed during file work')
                 for index in (0, 2, 3):
                     current[index].clear(); current[index].update(copy.deepcopy(targets[index]))
                 if 'worker_runtime' in latest:
