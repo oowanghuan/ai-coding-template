@@ -26,7 +26,12 @@ The candidate changes these behaviors:
   requires foreground reconciliation and blocks continuation; it is not silently
   queued, published, acknowledged or treated as execution authorization.
 - Preserve exact historical receipts embedded in a new review request. A request
-  merely mentioning old advice is not a receipt. Duplicate input IDs fail closed.
+  merely mentioning old advice is not a receipt, for either request prefix.
+  Both request roles require the exact event marker; the old ID/SHA fallback is
+  limited to dedicated handling/decision receipt roles. One historical combined
+  receipt (7211097725 accepting product input 7210691008) is frozen by both IDs,
+  original SHA and both raw-body hashes. This narrow compatibility record cannot
+  close edited inputs or future lookalikes. Duplicate input IDs fail closed.
 - Retry transient GitHub GET failures at most three times, with 1/2-second waits;
   persistent failures remain failed reads. Never retry POST or an unknown native
   queue/start/steer operation. The unchanged calendar gives the next polling

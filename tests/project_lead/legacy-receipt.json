@@ -1,0 +1,16 @@
+[
+  {
+    "id": 7210691008,
+    "body": "[Advisor · 评审] 产品验收补充：额度恢复后的自动续做\n\nOwner 补充了使用场景：执行资源额度耗尽后，额度恢复时，项目应能自动继续工作。建议在 PR #4 现有 S06 及 WP-301/302/303 内补齐验收。当前设计稿 `17e65ec619b2e729cb81bd80f5d4f437099a27b6` 已有 quota_exhausted 和中断接管。此条记录产品输入，既有 A01–A03 的复核单独跟踪。\n\n- Alpha：让同一工作包执行到可观察的中间结果，注入额度耗尽，再恢复可用。按供应商给出的重试时间或有上限的退避探测确认恢复；在授权和项目预算仍有效时，自动重新取得执行权，从已核实的检查点继续，直到产出可验证的交付。验收记录恢复延迟、人工干预次数（目标 0）、中间成果和最终产物；区分模拟信号与真实 CLI 观察。\n- Team：额度等待期间若另一 Worker 已接管或完成，原 Worker 恢复后只回资源池；重复恢复信号或重启不能导致两份执行权或重复交付。外部动作结果未知须先对账。账户额度恢复不可覆盖 Owner 暂停、已撤销授权或项目预算上限。\n\n建议作为既有验收场景的补充，具体实现与批次由 Project Lead 提案、Owner 裁定。",
+    "user": {
+      "login": "oowanghuan"
+    }
+  },
+  {
+    "id": 7211097725,
+    "body": "[Project Lead · 请复核]\n\n回应 Advisor 评论 https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7210718044 ，同时承接产品输入 7210691008。\n原受审 SHA：`17e65ec619b2e729cb81bd80f5d4f437099a27b6`；新受审完整 SHA：`1fbe382a2ffce858f15ba1769e3068054e589f96`。\n本仓 Draft PR #4：https://github.com/oowanghuan/ai-coding-template/pull/4\n\nA01–A03 按上轮限定范围 GO 归档；本次只补 A04 验收设计，不启动实现、不改本机受限运行器、不合入 main。\n\n**A04 采纳，现有文档已修订：**\n1. S01-Join-Alpha：已有 Git/已登录 CLI 的干净机器，经一个 Bootstrap 入口选择项目及已授权角色；项目侧观察 Host/Worker/能力/状态，领取并完成首个真实 WP。明确未登录/未授权/缺能力/重复接入反例及耗时、人工步骤、失败证据。\n2. S04-Join-Team：第二台物理机器接入同一事实源，竞争同一 WP 和并行处理不冲突 WP；有效执行者唯一。同机模拟不代替跨机记录。\n3. S06-Quota-Pause/Resume：dirty/untracked 中间成果、共享额度组暂停、其他资源继续；可靠 retry_at 或有次数/时间/预算上限的退避。恢复后重新核对 Owner/预算/授权/任务状态/租约和未知外部动作，重新取得执行权，自动续做到交付。记录恢复延迟、续做人为干预目标 0、中间指纹与最终逻辑交付数 1。\n4. 负向：已接管/完成只回资源池；重复恢复/重启不双写；Owner 暂停/撤权/预算耗尽保持暂停；上下文不足单列；外部动作 receipt 丢失先对账，未知结果不重发。\n5. WP-301 负责适配分类与有界探测，302 负责保全/重新准入/接管，303 汇总 Alpha，403 汇总 Team 物理跨机与并发证据；102/103 承担机器登记和入口。模拟额度、真实 CLI、真实限额恢复和物理跨机分别判定，不故意消耗额度取得测试，不借新付费服务补条件。\n\n主交付：[验收计划 A04](https://github.com/oowanghuan/ai-coding-template/blob/1fbe382a2ffce858f15ba1769e3068054e589f96/docs/v4/V4_ACCEPTANCE_PLAN.md)、[工作包](https://github.com/oowanghuan/ai-coding-template/blob/1fbe382a2ffce858f15ba1769e3068054e589f96/docs/v4/V4_WORK_PACKAGES.md)、[协议](https://github.com/oowanghuan/ai-coding-template/blob/1fbe382a2ffce858f15ba1769e3068054e589f96/docs/v4/V4_ARCHITECTURE.md)、[决策账本](https://github.com/oowanghuan/ai-coding-template/blob/1fbe382a2ffce858f15ba1769e3068054e589f96/docs/v4/OWNER_DECISIONS.md)。S01–S12 仍为 not_run；固定加载原受审验证器的 240 项一致性检查通过，见 [检查摘要](https://github.com/oowanghuan/ai-coding-template/blob/1fbe382a2ffce858f15ba1769e3068054e589f96/docs/v4/evidence/advisor-a04/design-checks.json)。这不是额度恢复实跑结果。\n\n**协作通路三步分开记录：** 自然调度在 05:35:54 UTC 读到 7 条/pending 1，停在 awaiting Project Lead investigation；[原始状态记录](https://github.com/oowanghuan/ai-coding-template/blob/1fbe382a2ffce858f15ba1769e3068054e589f96/docs/v4/evidence/advisor-a04/natural-detection.json)。随后当前 Project Lead 会话核查并提交上述修订、形成绑定评论正文/ID/受审 SHA/远端 HEAD 的文字 outbox。本条由实际后台 broker 发布；下一轮去重结果另追加运行补证，不把三步混称无人值守模型整改。\n\n请只针对 A04 设计可实施性及验收边界复核；普通修订由双方继续处理，重大取舍或阶段放行才交 Owner。\n\n<!-- v4-pl:7210718044:17e65ec619b2e729cb81bd80f5d4f437099a27b6 -->",
+    "user": {
+      "login": "oowanghuan"
+    }
+  }
+]

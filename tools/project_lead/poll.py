@@ -33,6 +33,16 @@ PREFIXES = {'needs_review': '[Project Lead · 请复核]', 'closed': '[Project L
 REQUEST_ROLES = ('[Project Lead · 请评审]', '[Project Lead · 请复核]')
 RECEIPT_ROLES = ('[Project Lead · 意见处理]', '[Project Lead · 请复核]', '[Project Lead · 裁定已接收]')
 DECISION_ROLES = ('[Advisor · Owner 裁定转记]', '[Owner · 裁定]')
+# One frozen pre-marker product-input receipt, reconciled from the full #3
+# history. This is compatibility data, not a rule for interpreting new prose.
+# Both raw bodies, IDs, author and object must still match; edits fail visible.
+LEGACY_RECEIPTS = {
+    7210691008: (
+        '17e65ec619b2e729cb81bd80f5d4f437099a27b6',
+        '468b0dbb1fc86924413f9d5e1913e6db4722879657cebc0ea4c79a5c7ce8ea9b',
+        7211097725,
+        '82d7f647728094965f01aafffab317dc047a3c6e15dcfd8efd3866e99ab0a529'),
+}
 # Only deployed historical marker grammars are accepted, never arbitrary HTML.
 LEADING_MARKER = re.compile(
     r'<!-- (?:v4-pl:[0-9]+:(?:[0-9a-f]{40}|unbound)|'
@@ -137,6 +147,16 @@ def review_subjects(body):
     # Ambiguous/missing targets remain one visible investigation item, never guessed.
     return sorted(candidates) if len(candidates) == 1 else ['unbound']
 
+def legacy_receipt(comment, sha, later):
+    entry = LEGACY_RECEIPTS.get(comment['id'])
+    if entry is None: return False
+    target, input_hash, receipt_id, receipt_hash = entry
+    if (sha != target or comment['user']['login'] != OWNER or
+            hashlib.sha256(comment['body'].encode()).hexdigest() != input_hash):
+        return False
+    return any(r['id'] == receipt_id and r['user']['login'] == OWNER and
+               hashlib.sha256(r['body'].encode()).hexdigest() == receipt_hash for r in later)
+
 def review_selection(rows):
     """Select linked events and separately expose orphan reviews for foreground work."""
     validate_rows(rows)
@@ -155,9 +175,14 @@ def review_selection(rows):
         subjects = review_subjects(c['body'])
         for sha in subjects:
             later = [r for r in rows if r['id'] > c['id']]
-            answered = replies(later, key(c, sha)) or any(
+            # A request can cite an unresolved older review. Both request roles
+            # need the exact event marker handled by replies(), even when the
+            # request role also appears in RECEIPT_ROLES. Preserve the legacy
+            # ID/SHA fallback only for dedicated handling/decision receipts.
+            answered = replies(later, key(c, sha)) or legacy_receipt(c, sha, later) or any(
                 r['user']['login'] == OWNER and
                 role_body(r['body']).startswith(RECEIPT_ROLES) and
+                not role_body(r['body']).startswith(REQUEST_ROLES) and
                 cites(r['body'], c['id']) and (sha == 'unbound' or sha in r['body']) for r in later)
             if answered: continue
             linked = any(r['id'] < c['id'] and cites(c['body'], r['id']) and

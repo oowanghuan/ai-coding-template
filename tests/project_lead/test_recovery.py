@@ -66,12 +66,41 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(poll.pending([earlier, self.request, self.advice]), [(self.advice, SHA)])
 
     def test_new_review_request_can_carry_exact_prior_event_receipt(self):
-        receipt = row(102, '[Project Lead · 请评审] 新受审 SHA `' + OTHER + '`\n'
-                      '<!-- v4-pl:101:' + SHA + ' -->')
-        self.assertEqual(poll.pending([self.request, self.advice, receipt]), [])
-        # Merely mentioning a prior review in a new request is not a receipt.
-        mention = row(102, '[Project Lead · 请评审] 新受审 SHA `' + OTHER + '`; 101 ' + SHA)
-        self.assertEqual(poll.pending([self.request, self.advice, mention]), [(self.advice, SHA)])
+        for role in poll.REQUEST_ROLES:
+            with self.subTest(role=role):
+                receipt = row(102, role + ' 新受审 SHA `' + OTHER + '`\n'
+                              '<!-- v4-pl:101:' + SHA + ' -->')
+                self.assertEqual(poll.pending([self.request, self.advice, receipt]), [])
+
+    def test_both_request_roles_keep_plain_prior_review_mentions_pending(self):
+        for role in poll.REQUEST_ROLES:
+            for target in (SHA, OTHER):
+                with self.subTest(role=role, target=target):
+                    mention = row(102, role + ' 新受审 SHA `' + target + '`; 旧意见101 ' + SHA + '仍待处理')
+                    self.assertEqual(poll.pending([self.request, self.advice, mention]), [(self.advice, SHA)])
+
+    def test_both_request_roles_keep_orphan_mentions_visible(self):
+        orphan = row(101, '[Advisor · 评审] 整体进展 ' + SHA)
+        for role in poll.REQUEST_ROLES:
+            with self.subTest(role=role):
+                mention = row(102, role + ' 新受审 SHA `' + OTHER + '`; 旧意见101 ' + SHA + '仍待处理')
+                self.assertEqual(poll.pending([orphan, mention]), [])
+                self.assertEqual([x['comment_id'] for x in poll.review_audit([orphan, mention])['unhandled']], [101])
+                receipt = dict(mention, body=mention['body'] + '\n<!-- v4-pl:101:' + SHA + ' -->')
+                self.assertEqual(poll.review_audit([orphan, receipt])['unhandled'], [])
+
+    def test_request_receipts_require_exact_event_and_sha(self):
+        for role in poll.REQUEST_ROLES:
+            for event in ('v4-pl:1101:' + SHA, 'v4-pl:101:' + OTHER, 'v4-pl:101:unbound'):
+                with self.subTest(role=role, event=event):
+                    wrong = row(102, role + ' 旧意见101 ' + SHA + '仍待处理\n' + poll.marker(event))
+                    self.assertEqual(poll.pending([self.request, self.advice, wrong]), [(self.advice, SHA)])
+
+    def test_dedicated_legacy_receipt_roles_still_close_exact_review(self):
+        for role in ('[Project Lead · 意见处理]', '[Project Lead · 裁定已接收]'):
+            with self.subTest(role=role):
+                reply = row(102, role + ' 已处理101，原受审SHA ' + SHA)
+                self.assertEqual(poll.pending([self.request, self.advice, reply]), [])
 
     def test_orphan_review_is_audited_not_automatically_authorized(self):
         proactive = row(103, '[Advisor · 评审] 整体进展 REVISE，当前HEAD `' + SHA + '`')
@@ -105,6 +134,36 @@ class SelectionTests(unittest.TestCase):
     def test_ambiguous_linked_review_remains_one_unbound_investigation(self):
         ambiguous = dict(self.advice, body='[Advisor · 评审] 100 ' + SHA + ' ' + OTHER)
         self.assertEqual(poll.pending([self.request, ambiguous]), [(ambiguous, 'unbound')])
+
+
+class LegacyReceiptTests(unittest.TestCase):
+    def setUp(self):
+        self.advice, self.receipt = json.loads(Path(__file__).with_name('legacy-receipt.json').read_text())
+
+    def assert_open(self, advice, receipt):
+        jobs, audit = poll.review_selection([advice, receipt])
+        self.assertEqual(jobs, [])
+        self.assertEqual([x['comment_id'] for x in audit['unhandled']], [advice['id']])
+
+    def test_exact_historical_combined_receipt_preserves_closed_input(self):
+        self.assertEqual(poll.review_selection([self.advice, self.receipt]),
+                         ([], {'unhandled': [], 'unclassified_role_mentions': []}))
+        self.assert_open(self.advice, dict(self.receipt, body='[Project Lead · 请复核]'))
+
+    def test_historical_receipt_body_or_event_body_edits_fail_visible(self):
+        for advice, receipt in [(dict(self.advice, body=self.advice['body'] + '\n'), self.receipt),
+                                (self.advice, dict(self.receipt, body=self.receipt['body'] + '\n'))]:
+            with self.subTest(advice_changed=advice != self.advice):
+                self.assert_open(advice, receipt)
+
+    def test_historical_receipt_ids_author_and_target_are_not_transferable(self):
+        for change in [dict(id=self.receipt['id'] + 1), dict(user={'login': 'unrecognized'})]:
+            with self.subTest(change=change):
+                self.assert_open(self.advice, dict(self.receipt, **change))
+        self.assert_open(dict(self.advice, id=self.advice['id'] + 1), self.receipt)
+        self.assertFalse(poll.legacy_receipt(self.advice, OTHER, [self.receipt]))
+        self.assertFalse(poll.legacy_receipt(dict(self.advice, user={'login': 'unrecognized'}),
+                                          '17e65ec619b2e729cb81bd80f5d4f437099a27b6', [self.receipt]))
 
 
 class OperationalTests(unittest.TestCase):
