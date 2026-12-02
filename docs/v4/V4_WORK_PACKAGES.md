@@ -1338,6 +1338,10 @@ Owner正式允许本机V4通知轮询及当前已加载Session自动唤醒，旧
 恢复前1092份副本和活动目录35份历史ACK复核不变；旧版正常更新的6个operation
 原字节仍在备份，候选将避免已关闭操作无变化时写盘。
 
+02:10:04.896–02:10:09.008第二自然周期读125条成功，仍pending0/续做disabled。
+这是连续两个调度读取，不是两个新意见闭环（实际0个），真实空闲唤醒和ACK仍待。
+此刻下一计划02:25，具体云端时刻及新运维意见仍未收到Advisor回执。
+
 ### 两线关键路径与资源安排（不是新的状态源）
 
 Project Lead承担本机实现/作者隔离取证；Advisor承担独立静态复核与云端错峰。
@@ -1421,6 +1425,35 @@ Docker端点，没有运行模型或候选。结果见[准确准入报告](NATIV
 
 WP-303三字段首任务准备入口与本项并行实现；WP-302静态GO收口不妨碍准备用户路径，
 硬门禁不绕过。全部状态保留原工作包，不创建新的PMO/调度/资源状态源。
+
+## 16.34 2026-12-03：WP-303三字段首任务草稿与独立工程整改
+
+沿原OD-09和S12-Alpha补产品入口，由作者subagent实现、另一非作者上下文独立
+运行；Project Lead保留写责任。该任务早于DeepSeek复盘委派，属于已授权Lite
+用户路径开发，不是擅自实施“只出建议”的新复盘任务。没有初始化本V4项目或新建PMO。
+
+实现`9ffdb181ebf84e7fd7bbb729eda301afa38de3d6`新增`framework/local/intake.py`
+与`scripts/v4_lite_task.py`：用户提供goal、准确allowed_paths及正/反acceptance，
+从已有Lite安装、Git实际HEAD、权威revision/指纹、原guide版本与实际scope生成
+planned文案WP。复用既有kind=spec，不让用户手填哈希/角色表/租约；不登记任务、
+自授执行权限或启动Worker。风险medium/unconfirmed，不从扩展名推定低风险。
+现有State字节/mtime不变；Store.inspect可能创建缺失lock，在结果单列，不能笼统
+声称项目零文件写入。GOAL/REQ是未登记草稿标签。检查建议not_run，test_results=null，
+git diff --check仅覆盖tracked diff，不把脏/新文件或人工标准伪装成已测通过。
+
+[作者与非作者证据](evidence/lite-journey-20261203/README.md)：作者初8/10/11通过
+不能证明最终充分；独立5探针实际发现3项缺陷：模板可携带执行/交付字段，读取
+期间安装journal改变未发现，缺失scope父目录变普通文件未拒绝。修订严格验证
+初始模板/策略，末次核对完整journal和父链；作者模板12方法轮中5失败子例原件
+保留，最终14方法全过。非作者全新T/C复跑最终14和原5反例全部通过，三项关闭。
+各轮不累加；10项A01检查与112固定依赖匹配。作者/非作者各65输入逐blob绑定实现。
+失败轮冻结输入保持但工作树被作者随后修改，准确记source_unchanged=false；最终
+源码/冻结输入保持。全部候选导入、真实Git/bootstrap/CLI在无凭证/网络A01中进行。
+
+这是实际可测的任务准备入口，不是完整轻量用户旅程。现有受信Store登记事务、
+执行授权复用、精确原生launcher/首真实CLI、完整停止/额度恢复、一次逻辑交付及
+S12/全Lite仍未完成；固定旧demo/Gate未改。新对象单独送Advisor，不扩大旧GO。
+候选未提升为带凭证宿主工具，没有真实供应商调用、部署、合main、发布或新增费用。
 
 <!-- v4-continuation-ready:v1 -->
 ```json

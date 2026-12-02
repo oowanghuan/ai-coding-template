@@ -1,0 +1,62 @@
+import copy
+from unittest.mock import patch
+import test_lite_intake as author_fixture
+from framework.local import intake
+from framework.local.store import Store
+class IndependentDraftTests(unittest.TestCase):
+    setUp=author_fixture.LiteIntakeTests.setUp
+    draft=author_fixture.LiteIntakeTests.draft
+    assert_unchanged=author_fixture.LiteIntakeTests.assert_unchanged
+    def test_template_cannot_carry_execution_or_delivery_identity(self):
+        original=intake.load_json
+        def poisoned(path):
+            value=original(path)
+            if Path(path).name=='planned.json':
+                wp=value['work_packages'][0]
+                wp.update(implementer='fixture-owner',reviewer='fixture-owner',acceptor='fixture-owner',
+                          external_effects=['publish'],submitted_sha='b'*40,evidence_refs=['stale-evidence'])
+            return value
+        with patch.object(intake,'load_json',poisoned):
+            try: result=self.draft()
+            except ValueError: self.assert_unchanged(); return
+        wp=result['work_package']
+        for field in ('implementer','reviewer','acceptor','submitted_sha'):
+            self.assertIsNone(wp[field],field)
+        self.assertEqual(wp['external_effects'],[])
+        self.assertEqual(wp['evidence_refs'],[])
+        self.assert_unchanged()
+    def test_missing_parent_observed_without_creation(self):
+        request=copy.deepcopy(author_fixture.REQUEST);request['allowed_paths']=['docs/new/nested/file.md']
+        result=self.draft(request)
+        self.assertFalse((self.root/'docs/new').exists())
+        self.assertEqual(result['context']['scope'][0]['exists'],False)
+        self.assertIsNone(result['test_results']);self.assert_unchanged()
+    def test_new_parent_file_replaces_missing_directory_during_read(self):
+        request=copy.deepcopy(author_fixture.REQUEST);request['allowed_paths']=['docs/new/leaf.md']
+        original=Store.inspect;count=[0]
+        def change(store,*args,**kwargs):
+            value=original(store,*args,**kwargs);count[0]+=1
+            if count[0]==2:(self.root/'docs/new').write_text('parent became a file')
+            return value
+        with patch.object(Store,'inspect',change),self.assertRaises((ValueError,OSError)):
+            self.draft(request)
+        self.assert_unchanged()
+    def test_install_journal_change_after_initial_read_is_detected(self):
+        original=Store.inspect;count=[0]
+        def change(store,*args,**kwargs):
+            value=original(store,*args,**kwargs);count[0]+=1
+            if count[0]==2:
+                path=self.root/'.ai-org/install-journal.json';value2=json.loads(path.read_text())
+                value2['guide']='.ai-org/versions/changed/BOOTSTRAP.md';path.write_text(json.dumps(value2))
+            return value
+        with patch.object(Store,'inspect',change),self.assertRaises((ValueError,OSError)):
+            self.draft()
+        self.assert_unchanged()
+    def test_authority_like_rules_and_symlink_parent_rejected(self):
+        for name in ['docs/AgEnTs.md','docs/Claude.md','docs/SKILL.md','docs/.rules/ok.md']:
+            request=copy.deepcopy(author_fixture.REQUEST);request['allowed_paths']=[name]
+            with self.assertRaises(ValueError):self.draft(request)
+        (self.root/'docs/link').symlink_to(self.root.parent,target_is_directory=True)
+        request=copy.deepcopy(author_fixture.REQUEST);request['allowed_paths']=['docs/link/leak.md']
+        with self.assertRaises(ValueError):self.draft(request)
+        self.assert_unchanged()
