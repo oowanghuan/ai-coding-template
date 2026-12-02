@@ -12,7 +12,15 @@
 Advisor7342893085已对d9db2ba给规程/模板/配置限定静态GO；现有会话重载、
 N01–N06和真实接入工程证据仍待完成，不把静态复核当整机或Alpha验收。
 
-**本轮产品增量：** WP-302 claim/dispatch/restore的慢文件工作并发修复，
+**最新产品增量：** WP-302受信恢复事务实现
+`b5a28b8f1fab59a1b34c18f2869e6cf9c8a4cbd3`，最终365项中362通过、3跳过。
+通过合成观察/A01固定进程接通保全unknown→最终检查点→更高fence→一次逻辑交付，
+未实现或部署真实全部写者停止观察器；有外部副作用/额外unknown仍拒绝。独立复核
+待回，具体边界和失败轮次见工作包§16.29与
+[证据](evidence/provider-reconciliation-20261202/README.md)。普通开发不因等待本轮
+复核整体停工，自动轮询/预算保持旧停用状态。
+
+**上一轮产品增量：** WP-302 claim/dispatch/restore的慢文件工作并发修复，
 实现`36ee99a1d715ff8237ce4dce8b184a3cfadbe0a9`，专项16通过，回归及准确输入见工作包§16.27与
 [证据](evidence/handoff-file-work-20261202/README.md)。这是新的产品评审对象，
 Advisor7339912076已给32752eb三慢路径限定静态GO，非作者执行待补；
