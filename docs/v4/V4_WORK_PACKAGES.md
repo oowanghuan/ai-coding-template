@@ -7,7 +7,7 @@
 跨机器接手入口：[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)（2026-12-02）。
 Owner随后要求停止旧机：02:26 UTC已卸载并持久停用轮询、关闭旧通知绑定与续做，
 停止旧会话项目工作。新机已完成前台写责任核验和登记，轮询与自动续做保持关闭；
-详见§16.25–29，最新状态仍以本账本和Issue为准。
+详见§16.25–30，最新状态仍以本账本和Issue为准。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
 
@@ -26,7 +26,9 @@ Owner随后要求停止旧机：02:26 UTC已卸载并持久停用轮询、关闭
 当前产品增量：WP-302新增已保全provider invocation的受信恢复事务，准确观察绑定、
 最终检查点、更高fence接管及一次逻辑交付已在合成观察/A01固定进程场景串通。
 实现b5a28b8f1fab59a1b34c18f2869e6cf9c8a4cbd3，最终365项中362通过、3跳过；
-独立复核待回，真实停机观察器与外部副作用对账未完成，详见§16.29。
+Advisor7350762138对a2c6695给出原保全回执绑定REVISE，已复现并修正为
+6e21843d5838e0515cd845dc4b08a54cd455f34b，本轮相关43项全通过，新版独立复核待回。
+真实停机观察器与外部副作用对账未完成，详见§16.29–30；历史365项不与本轮累加。
 
 上一产品增量：WP-302 claim/dispatch/restore长文件工作移出共享权限锁，保留严格认领
 CAS、单目标恢复互斥及creating/unknown。实现36ee99a1d715ff8237ce4dce8b184a3cfadbe0a9，专项16通过，
@@ -1247,6 +1249,31 @@ Adapter180、本地/生命周期/恢复169（166通过、3既有嵌套隔离跳�
 [请求7350394347](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7350394347)
 已发布并逐字读回。全分页读取114条，暂无该请求的新回复。本段只回填事件链接，
 后续文档HEAD不自动改变a2c6695受审对象；无通知ACK。
+
+## 16.30 2026-12-03（新加坡）：原保全回执绑定REVISE整改
+
+继续OD-09前台交付，重新核对同一native thread/已登记写责任、Git/PR13、Issue全部
+115条及既有私有记录；本地/远端99c4b6d一致、无未提交变化/未知外部写入，旧
+LaunchAgent卸载、绑定/续做关闭，1012份历史记录指纹保持。自动预算仍过期，未续期。
+收到[Advisor7350762138](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7350762138)
+对a2c6695的限定静态REVISE；此前§16.29“待回”由本条后续事件更新。前台读取不写ACK。
+
+实际反例确认：原保全A之后生成普通checkpoint B，B带不同completed/remaining，
+原恢复入口因只检查保全集合非空而放行。新实现
+`6e21843d5838e0515cd845dc4b08a54cd455f34b`在首次observer前要求当前指针唯一
+匹配原保全回执，逐项校验invocation、selection、operation、checkpoint ID、路径、
+manifest及pins，并与原Store唯一已提交provider-checkpoint记录一致。清单叙述须
+符合原保全intent；观察请求绑定所选operation/回执摘要，最终提交重查原记录。
+普通B拒绝且不调用observer、不改变Store/unknown；合法新保全和历史回执重读保留。
+
+[证据](evidence/preservation-receipt-20261203/README.md)：修前1失败，修后7专项+
+36相关恢复/保全/并发回归，共43通过、0失败/异常/跳过；与上一轮365不累加。
+每轮10项隔离检查；112依赖复核；最终冻结输入逐blob绑定实现。全部为作者A01
+实跑，停机观察仍合成；未调用真实供应商、改变权限/认证、部署、合main、发布或新增费用。
+
+采纳本项意见并提交新SHA复核，尚未取得新版GO。非作者执行、真实执行域观察器与
+原生launcher准入、外部副作用幂等对账、双供应商和Lite Alpha仍待完成；其他已授权
+源码/夹具工作不因等待本项复核整体停工。原任务账本/事件台账保持，没有第二PMO库。
 
 <!-- v4-continuation-ready:v1 -->
 ```json
