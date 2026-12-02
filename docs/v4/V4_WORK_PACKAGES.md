@@ -1455,6 +1455,67 @@ git diff --check仅覆盖tracked diff，不把脏/新文件或人工标准伪装
 S12/全Lite仍未完成；固定旧demo/Gate未改。新对象单独送Advisor，不扩大旧GO。
 候选未提升为带凭证宿主工具，没有真实供应商调用、部署、合main、发布或新增费用。
 
+新产品完整受审交付`72d9565f1c9c281359508c1694b03b0849cc0ae1`已由
+[7354210200](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7354210200)
+请审，PR13/评论逐字读回。Issue全126条尚无该对象回复；broker请求7353894486仍
+独立待回。后续文档/下一切片不改变本请求对象，未创建通知ACK。
+
+## 16.35 2026-12-03：WP-301一次环境探针的固定编排与非作者预审
+
+实现/取证源码提交`b1830c1f336a478b7d085bb8b866d7ff1c964097`，不是生产部署。
+[准确报告](NATIVE_LAUNCHER_ADMISSION_20261203.md)与
+[输入绑定](evidence/native-boundary-20261203/commit-binding.json)固定控制器、probe和
+测试三源码。宿主controller仅为此次固定Docker环境探针，不接任意命令、不建调度器。
+只有收到Owner明确环境许可，才能将准确受审副本放既有私有证据目录执行；本轮未执行。
+
+固定本机Docker二进制/socket、一个官方ARM64镜像digest、空独立配置、无凭证输入，
+非root/dropALL/内置seccomp/no-new-privileges/network与ipc none/只读root与probe。
+准确create/start/stop/rm每次先记原意图；未知pull/create不重试、不换ID，未知start
+只停止已核实自有ID，身份漂移/不能确认停止则blocked；保存证据后才移除准确停止ID。
+60秒是attach观察上限，stdout/stderr合计1MiB；停止/inspect/清理各有有限时限，
+不能声称机器崩溃后容器绝对寿命60秒。镜像pull最多120秒且不重试，不删除共享镜像。
+
+非作者实际找到并关闭：终态ExitCode非零仍假通过、daemon builtin seccomp未取证；
+Lead发现未知同名容器完整inspect可能复制Env，已改首次ID-only、身份核实后仅对
+准确自有ID读无Env的固定投影。probe增加mountinfo中/和/probe的ro核对，非root写
+失败不再单独冒充只读挂载证明。作者最终18方法通过，非作者同18+另8反例通过，
+9项A01检查通过，三源冻结不变；旧失败、审者fixture漏字段一次异常、中间结果
+均保留。Docker全部fake，真实镜像下载/容器创建/供应商调用均0。
+
+[独立报告](evidence/native-boundary-20261203/independent/README.md)只支持本固定
+编排的源码/假接口预审；真实Go投影解析、namespace及准确Linux native边界仍未验，
+解析失败不降级完整inspect、不增权限或改seccomp试到能跑。下一最小Owner决定仅是
+这个准确镜像与一次无凭证本机环境探针，不包含登录、真实模型任务、另一主机、
+预算续期、合入/发布或费用变更。现在无需Owner重新启动已可达Docker或复制认证。
+
+## 16.36 2026-12-03：Issue #14经验输入评估（仅建议）
+
+Owner要求读取本机DeepSeek试点复盘，随后补充[Issue #14](https://github.com/oowanghuan/ai-coding-template/issues/14)
+按本仓流程处理。Lead与独立subagent读完正文、全部分页（初始0评论）及私有完整版，
+以已公开72d9565对照架构/节点规程/验收计划和本账本；公开仅保留脱敏结论，不复制
+内部业务仓库、机器配置、凭据位置或旧会话内容。
+
+[25项完整对照](https://github.com/oowanghuan/ai-coding-template/issues/14#issuecomment-7354751472)
+已发布并逐字读回，#3交叉引用
+[7354768431](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7354768431)。
+建议挂现有WP-301/303，证据复用WP-201；调度优化/通用协作/长期资产留WP-401/402/502
+后续范围。不新建工作包、模型排名、PMO或状态系统，#14保留经验讨论不替代任务权威。
+
+优先建议：任务包/理解回执/交付证据、模型声明与工具/Host实测能力分层、任务能力
+匹配、作者同版检查工具与代表性数据、实际消息/配置生效闭环，再用多样本记录监督
+成本。共享CLI账户切换风险需显式记录；项目级配置和0600文件不能替代A01。难度不
+等于风险，品牌分档与两轮升级阈值仅试点策略，不能固化为V4全局规则。
+
+不原样采纳：每次范围变化换新WP（应保留revision/历史）、每单强制PMO再确认、
+默认访问真实业务库、为消息畅通统一bypass、证据失真只换大模型。失真/远端冲突先
+保全并暂停受影响动作核对，缺证据保持未验收；升级不自动增费用/权限或切额度组。
+官方能力表支持本次视觉失配观察，但“9轮/预计2–3轮”不是对照实验，不形成供应商
+普遍排名。第三方认证的功能差异需按版本/功能实测，不能概括为只能SSH/tmux。
+
+状态为“评估完成、建议待具体范围验证/采纳”，不是实施完成，不关闭#14。本轮未
+因该输入调用DeepSeek、改模型/权限/预算、部署或合入。此前OD-09的草稿/登记及
+native准备有独立既有授权，不算这份复盘建议已经实施。前台处理不写通知ACK。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {

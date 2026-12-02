@@ -109,4 +109,3 @@ class IndependentPreflightTests(unittest.TestCase):
         self.assertEqual(set(boundary['HostConfig']),set(h.HOST_FIELDS))
         self.assertNotIn('SYNTHETIC-FOREIGN-ENV',json.dumps(boundary))
         self.assertNotIn('SYNTHETIC-LOG-TOKEN',json.dumps(boundary))
-
