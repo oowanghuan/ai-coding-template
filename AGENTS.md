@@ -11,6 +11,10 @@ The work-package document is this project's task ledger; Issue #3 is its event
 ledger. A template project's `.ai-org/state.json` is not this checkout's PMO state.
 Do not create a replacement state store when recovering the Project Lead.
 
+For a cross-machine handoff, start with `docs/v4/PROJECT_LEAD_HANDOFF.md`.
+It is a dated navigation snapshot, not a new authority store or proof that the
+old writer has stopped. Reconcile later ledger/Issue events before taking over.
+
 For the original local installation, discover the existing broker from
 `~/Library/LaunchAgents/com.ai-coding-template.v4.project-lead.plist`. Its working
 directory contains `ongoing-work-checkpoint.json`, `session-binding.json`,
