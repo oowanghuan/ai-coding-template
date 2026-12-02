@@ -59,6 +59,24 @@ Owner十项验收此时的真实状态：
 
 这张表是证据快照，不是新的运行状态库；结论仍是“调度已恢复，完整自动协作待验”。
 
+## 第一个真正新通知：02:40自然周期，活跃会话投递
+
+[运行](first-delivery/scheduled-run.json)于2026-12-03 02:40:05.347新加坡开始，读全
+131条，只选择7354742608，02:40:09.018结束。旧代码hash保持，未手工kick或发送。
+[通知](first-delivery/notification.json)绑定原当前线程与同一正文SHA256：
+`d6c9cc468736a75c4e93c66d940959690f70f98c52c41630a28f2c5c260a319b`，
+created02:40:09.010、native accepted02:40:09.013。桥进入active/steer分支并记录
+expected_turn/turn_id；未另存投递前thread/read原响应，**不提供idle唤醒证据**。
+
+该运维通知随后真正进入模型输入；模型核对原通知/绑定/指纹后于
+**02:40:43.013**调用原受审helper，生成[真实模型ACK](first-delivery/model-ack.json)。
+投递程序没有代写，未拿前台读取充当通知。原35份历史ACK未改，本次只新增1份。
+ACK说明模型接收，不代表处理完成；处理回执和下一周期去重须继续另取证。
+
+本轮continuation记录为deferred（Advisor优先），配置仍disabled/owner_paused，
+历史7次activation未新增，有效研发预算0。只记一次active通知周期；空闲唤醒、
+连续第二新意见闭环、后继无重投/无二次ACK及云端+7实测仍待。下一自然计划02:55。
+
 ## 新候选：建议通知与已关闭journal保全
 
 实现`11ba560c0d8b1eb56bf31aed99eee4cd9ecad305`，是在原6940b176静态GO对象上
