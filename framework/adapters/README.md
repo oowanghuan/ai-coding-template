@@ -323,3 +323,59 @@ base64 result and provisional checkpoint, including idempotent replays. It also
 checks quota changes after preflight, EOF, request-limit and broken-output cleanup.
 This connects existing components for local application use; deployment of a
 trusted native binding, real provider work and complete Lite Alpha remain pending.
+
+## Trusted reconciliation of a local-only invocation
+
+`reconciliation.RecoveryController(executor, observer=...)` is an explicit trusted
+application integration. It is not registered as a model command or enabled by
+the default factory. Call `reconcile(invocation_id=..., operation_id=...)` only
+after provisional preservation has fenced the original assignment. Construction
+does not supply an OS observer, admit a native launcher or grant write authority.
+
+The observer receives `provider-recovery-request/1`, binding the Store identity,
+Assignment/epoch/token/workspace, resource selection, invocation, execution and
+intent hashes, contract, original checkpoint and exact unknown operation. It must
+read durable evidence from the separately reviewed execution domain and return:
+
+```python
+{
+    'format': 'provider-recovery-observation/1',
+    'request_sha256': '<SHA-256 of canonical request>',
+    'writers': 'sealed_and_stopped',
+    'external_effects': 'confirmed_absent',
+    'evidence_ref': '<durable controller evidence reference>',
+    'evidence_sha256': '<SHA-256 of that evidence>',
+}
+```
+
+Canonical request hashing uses `framework.local.storage.fingerprint`. The observer
+must verify all writers, including descendants and any other process with write
+access, and irrevocable exclusion of future writers in this execution domain.
+Main-process exit, PID/group absence without an escape-proof boundary, elapsed
+time, model output, or a user-supplied dictionary is insufficient. The hash binds
+the observation; it does not authenticate its producer. Only reviewed trusted
+wiring may supply the callable, and it must verify the referenced evidence itself.
+The repository has no production implementation of that observer.
+
+This first path accepts only a work package with no declared external effects,
+the original provider unknown operation alone, and confirmed absence of actual
+external effects. Applied/uncertain effects and additional unknown operations
+remain blocked for effect-specific, idempotent reconciliation; no external action
+is sent or retried by this controller.
+
+Observation reads and checkpoint file work run outside the shared Store lock,
+with a nonblocking workspace lock excluding competing recovery. Both observation
+reads must match. A fresh final snapshot preserves current dirty/untracked files;
+the final comparison merges only the matching task into current state. Conflicts
+retain unknown state and artifacts. The original checkpoint, launch reservation
+and unknown-operation evidence remain intact. A durable receipt links original
+request, observation and final checkpoint in the existing Store.
+
+The receipt has `execution_authorized=false` and `engineering_accepted=false`.
+The existing claim/restore path still checks authorization, budget, health, quota,
+current files and a higher fence before allowing another assignment. Repeating
+the original recovery operation reads its historical receipt, even after takeover;
+a different operation ID cannot recover the same invocation again. Receipt replay
+verifies the final snapshot and does not call the observer or respawn the provider.
+Tests use synthetic domain observations with real isolated processes and Git
+files. They do not prove a real provider's full-writer stop or native recovery.

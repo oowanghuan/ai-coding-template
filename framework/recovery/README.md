@@ -70,3 +70,11 @@ trusted observer do. Caller must recheck under the authority lock before grantin
 execution. Epoch migration is intentionally not accepted by this local protocol.
 A decision always reports `execution_authorized: false`; it is an input to the
 scheduler, not a new authority or substitute for fencing enforcement.
+
+The local Store now has an explicit trusted integration for one fenced provider
+invocation with no external effects: see
+[`RecoveryController`](../adapters/README.md#trusted-reconciliation-of-a-local-only-invocation).
+It preserves the unresolved checkpoint, requires a separately supplied trusted
+sealed-domain observation, publishes a final checkpoint, and leaves higher-fence
+claim/restore and delivery to the existing authority. The generic admission
+decision above does not supply that observation or authorize this transition.

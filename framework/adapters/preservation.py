@@ -44,12 +44,16 @@ def _version(state, targets):
             group=runtime['groups'][member['quota_group']])))
 
 
+def unknown_invocation(record):
+    return dict(id='provider-'+record['invocation_id'],
+        intent='Reconcile provider execution and all writer stop: '+record['intent_sha256'],
+        reconciliation='Main process observation is insufficient; retain original launch, captured evidence and workspace until trusted full-writer and external-effect reconciliation.')
+
+
 def _fence(state, targets, record):
     assignment, worker, wp, workspace=targets
     run=workspace['run'];unknown=copy.deepcopy(run.get('unknown_operations',[]))
-    operation=dict(id='provider-'+record['invocation_id'],
-        intent='Reconcile provider execution and all writer stop: '+record['intent_sha256'],
-        reconciliation='Main process observation is insufficient; retain original launch, captured evidence and workspace until trusted full-writer and external-effect reconciliation.')
+    operation=unknown_invocation(record)
     existing=[x for x in unknown if x['id']==operation['id']]
     if existing and existing!=[operation]:raise ValueError('unknown operation identity conflict')
     if not existing:unknown.append(operation)
