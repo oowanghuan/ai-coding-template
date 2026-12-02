@@ -51,4 +51,6 @@
   自动安装操作系统/软件及系统安全设置若产品化，另行明确范围，未纳入本轮。
 
 本轮准确记录见[核对证据](evidence/node-onboarding-20261202/README.md)。
-经验候选不自动成为已验证标准，独立文档评审及新增接入场景实跑保持待办。
+[Advisor7342893085](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7342893085)
+已对d9db2ba给本轮规程/模板/验收要求/配置限定静态GO；经验候选不自动成为
+已验证产品能力，现有会话生效与新增接入场景实跑保持待办。
