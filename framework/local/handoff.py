@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 import uuid
 
-from framework.local.storage import authority_lock, atomic_json, fingerprint, safe_path
+from framework.local.storage import authority_lock, atomic_json, fingerprint, safe_path, workspace_work_lock
 from framework.local.store import Store, find, now, shape, UNKNOWN, LAUNCH_PROTOCOL, DIRECT_WORKSPACE_PREFIX
 from framework.local import lifecycle
 from framework.local.runner import git, workspace_entries, prepare, verify_workspace
@@ -351,19 +351,26 @@ def prepare_handoff(root, credentials, actor, expected_revision, operation_id):
     target = before['workspaces'][new['workspace_id']]
     if not target.get('recovery_source'):
         return prepare(root, credentials, actor, expected_revision, operation_id)
-    # Persist execution intent first, then keep state locked through content restore.
-    result = prepare(root, credentials, actor, expected_revision, operation_id)
-    with authority_lock(store.root):
-        state = store._read()
-        new, wp, worker = store._credential(state, credentials, actor, now(), states=('active',))
-        target = state['workspaces'][new['workspace_id']]
-        if target.get('restored'):
-            return result
-        target['state'] = 'creating'
-        commit(store, state, 'restore-intent', {'assignment_id': new['id'], 'source': target['recovery_source']})
-        old_workspace = state['workspaces'][target['recovery_source']]
-        if old_workspace['state'] != 'stopped':
-            raise ValueError('old writer stop unconfirmed')
+    # One restore writer per target, acquired before prepare/replay. This lock
+    # never blocks unrelated Store guards; a second caller fails without writes.
+    with workspace_work_lock(store.root, target['id']):
+        result = prepare(root, credentials, actor, expected_revision, operation_id)
+        with authority_lock(store.root):
+            state = store._read()
+            new, wp, worker = store._credential(state, credentials, actor, now(), states=('active',))
+            target = state['workspaces'][new['workspace_id']]
+            if target.get('restored'):
+                return result
+            target['state'] = 'creating'
+            commit(store, state, 'restore-intent', {'assignment_id': new['id'], 'source': target['recovery_source']})
+            old_workspace = state['workspaces'][target['recovery_source']]
+            if old_workspace['state'] != 'stopped':
+                raise ValueError('old writer stop unconfirmed')
+            version = restore_version(state, new, worker, wp, target)
+
+        # All tree scans, Git blob reads and destination writes are outside the
+        # shared authority lock. A failure retains creating/unknown and artifacts;
+        # prepare's original replay rule refuses to overwrite an uncertain target.
         manifest = checked_checkpoint(store.root, state, wp, old_workspace)
         source = old_workspace['checkpoint']
         artifact = safe_path(store.root, '.ai-org/checkpoints/restore-' + uuid.uuid4().hex)
@@ -395,7 +402,25 @@ def prepare_handoff(root, credentials, actor, expected_revision, operation_id):
         # A late old-workspace change must never turn the persisted creating
         # intent into an executable prepared handoff, even if restore succeeded.
         checked_checkpoint(store.root, state, wp, old_workspace)
-        target['restored'] = {'manifest_sha256': source['manifest_sha256'], 'changed_paths': [e[0] for e in edits]}
-        target['state'] = 'prepared'
-        commit(store, state, 'restore-handoff', dict(assignment_id=new['id'], **target['restored']))
+        restored = {'manifest_sha256': source['manifest_sha256'], 'changed_paths': [e[0] for e in edits]}
+        with authority_lock(store.root):
+            latest = store._read()
+            current, current_wp, current_worker = store._credential(
+                latest, credentials, actor, now(), states=('active',))
+            current_target = latest['workspaces'][current['workspace_id']]
+            if restore_version(latest, current, current_worker, current_wp, current_target) != version:
+                raise ValueError('restore state changed during file work; preserve and reconcile')
+            lifecycle.claimable(latest, current_worker['id'], now())
+            current_target['restored'] = restored
+            current_target['state'] = 'prepared'
+            commit(store, latest, 'restore-handoff', dict(assignment_id=current['id'], **restored))
     return result
+
+
+def restore_version(state, assignment, worker, wp, target):
+    """Bind both sides of handoff without invalidating unrelated Worker updates."""
+    source = state['workspaces'][target['recovery_source']]
+    old = find(state['snapshot']['assignments'], source['assignment_id'])
+    old_worker = find(state['snapshot']['workers'], old['worker_ref'])
+    return fingerprint([checkpoint_version(state, (assignment, worker, wp, target)),
+                        checkpoint_version(state, (old, old_worker, wp, source))])

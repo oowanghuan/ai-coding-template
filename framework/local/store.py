@@ -164,23 +164,54 @@ class Store:
                 return {'replayed': True, 'revision': state['revision'], 'operation': previous}
             if expected_revision != state['revision']:
                 raise ValueError('revision conflict')
-            self._expire(state, observed)
-            result = self._apply(state, action, payload, actor, observed)
-            state['revision'] += 1
-            state['snapshot']['project']['revision'] += 1
-            errors = validate(state['snapshot'], observed)
-            if errors:
-                raise ValueError('; '.join(errors))
-            receipt = {'intent': intent, 'action': action, 'actor': actor, 'at': observed,
-                       'status': 'committed', 'result': result, 'revision': state['revision']}
-            state['operations'][operation_id] = receipt
-            shape(state)
-            if fault:
-                fault('before_commit')
-            atomic_json(self.path, state)
-            if fault:
-                fault('after_commit')
-            return {'replayed': False, 'revision': state['revision'], 'operation': receipt}
+            if action in ('claim', 'dispatch-next'):
+                # _apply only changes this detached state; its stopped-workspace
+                # checks can scan large trees. Keep expected_revision's strict
+                # CAS semantics, including conflicts with unrelated commits.
+                version = fingerprint(state)
+            else:
+                self._expire(state, observed)
+                result = self._apply(state, action, payload, actor, observed)
+                return self._commit_change(state, result, action, actor, operation_id,
+                                           intent, observed, fault)
+
+        self._expire(state, observed)
+        result = self._apply(state, action, payload, actor, observed)
+        with authority_lock(self.root):
+            latest = self._read()
+            previous = latest['operations'].get(operation_id)
+            if previous:
+                if previous['intent'] != intent:
+                    raise ValueError('operation_id reused for a different intent')
+                return {'replayed': True, 'revision': latest['revision'], 'operation': previous}
+            if latest['revision'] != expected_revision or fingerprint(latest) != version:
+                raise ValueError('revision conflict during claim file validation; reconcile before retry')
+            # Real time may have advanced during file work. Never renew a lease
+            # or accept a stale grant merely because the initial snapshot passed.
+            committed_at = at or now()
+            if result.get('assignment_id'):
+                chosen = find(state['snapshot']['assignments'], result['assignment_id'])
+                lifecycle.claimable(state, chosen['worker_ref'], committed_at)
+            return self._commit_change(state, result, action, actor, operation_id,
+                                       intent, committed_at, fault)
+
+    def _commit_change(self, state, result, action, actor, operation_id, intent, observed, fault):
+        """Commit caller-owned state while the caller holds authority_lock."""
+        state['revision'] += 1
+        state['snapshot']['project']['revision'] += 1
+        errors = validate(state['snapshot'], observed)
+        if errors:
+            raise ValueError('; '.join(errors))
+        receipt = {'intent': intent, 'action': action, 'actor': actor, 'at': observed,
+                   'status': 'committed', 'result': result, 'revision': state['revision']}
+        state['operations'][operation_id] = receipt
+        shape(state)
+        if fault:
+            fault('before_commit')
+        atomic_json(self.path, state)
+        if fault:
+            fault('after_commit')
+        return {'replayed': False, 'revision': state['revision'], 'operation': receipt}
 
     def _apply(self, state, action, payload, actor, at):
         snapshot = state['snapshot']
