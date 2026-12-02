@@ -17,6 +17,15 @@ configuration, tokens or actual session IDs are included.
 
 The candidate changes these behaviors:
 
+- Deliver the two explicit Advisor advice roles (`协作建议`, `交付推进建议`)
+  through the existing notification bridge even without a review request. Their
+  object is `unbound`: incidental code hashes never turn advice into a code GO.
+  Author and strict role parsing, exact body binding, real model ACK and later
+  receipt deduplication still apply. Advice blocks continuation while unhandled;
+  selection itself never grants execution rights or creates a prepared reply.
+- Leave an already published operation journal byte-for-byte untouched when the
+  same public receipt is still present. Unknown operations still reconcile using
+  their original identity; no blind resend or replacement operation is added.
 - Parse zero-column initial roles after complete ASCII blank lines and at most four known legacy
   markers. Unknown HTML, quoted/fenced roles and prose do not become commands.
   Author, earlier request ID and the request's reviewed SHA still have to match.

@@ -33,6 +33,7 @@ PREFIXES = {'needs_review': '[Project Lead · 请复核]', 'closed': '[Project L
 REQUEST_ROLES = ('[Project Lead · 请评审]', '[Project Lead · 请复核]')
 RECEIPT_ROLES = ('[Project Lead · 意见处理]', '[Project Lead · 请复核]', '[Project Lead · 裁定已接收]')
 DECISION_ROLES = ('[Advisor · Owner 裁定转记]', '[Owner · 裁定]')
+ADVICE_ROLES = ('[Advisor · 协作建议]', '[Advisor · 交付推进建议]')
 # One frozen pre-marker product-input receipt, reconciled from the full #3
 # history. This is compatibility data, not a rule for interpreting new prose.
 # Both raw bodies, IDs, author and object must still match; edits fail visible.
@@ -214,7 +215,7 @@ def legacy_receipt(comment, sha, later):
                hashlib.sha256(r['body'].encode()).hexdigest() == receipt_hash for r in later)
 
 def review_selection(rows):
-    """Select linked events and separately expose orphan reviews for foreground work."""
+    """Select linked reviews and advice notifications; neither grants execution."""
     validate_rows(rows)
     requests = [c for c in rows if c['user']['login'] == OWNER and
                 role_body(c['body']).startswith(REQUEST_ROLES)]
@@ -223,12 +224,16 @@ def review_selection(rows):
         if c['user']['login'] != OWNER: continue
         body = role_body(c['body'])
         decision = body.startswith(DECISION_ROLES)
-        if not (decision or body.startswith('[Advisor · 评审]')):
+        advice = body.startswith(ADVICE_ROLES)
+        if not (decision or advice or body.startswith('[Advisor · 评审]')):
             if (not body.startswith(RECEIPT_ROLES + REQUEST_ROLES) and
-                    any(role in c['body'] for role in ('[Advisor · 评审]',) + DECISION_ROLES)):
+                    any(role in c['body'] for role in ('[Advisor · 评审]',) + DECISION_ROLES + ADVICE_ROLES)):
                 unclassified.append(c['id'])
             continue
-        subjects = review_subjects(c['body'])
+        # Advice has a comment identity, not an inferred code-review target.
+        # Native delivery still binds the entire raw body hash and requires a
+        # real model ACK. This does not prepare an outbox or grant a budget.
+        subjects = ['unbound'] if advice else review_subjects(c['body'])
         for sha in subjects:
             later = [r for r in rows if r['id'] > c['id']]
             # A request can cite an unresolved older review. Both request roles
@@ -244,7 +249,7 @@ def review_selection(rows):
             if answered: continue
             linked = any(r['id'] < c['id'] and cites(c['body'], r['id']) and
                          (sha == 'unbound' or review_subjects(r['body']) == [sha]) for r in requests)
-            if decision or linked:
+            if decision or advice or linked:
                 result.append((c, sha))
             else:
                 unhandled.append(dict(comment_id=c['id'], subject_sha=sha, reason='no_matching_review_request'))
@@ -267,6 +272,8 @@ def reconcile(previous, rows, head, compare):
     """Read-only recovery. Never repeat an unknown POST or an old push."""
     found = replies(rows, previous['key'])
     if found:
+        if previous['state'] == 'published' and previous.get('comment_id') == found[0]['id']:
+            return previous
         return dict(previous, state='published', comment_id=found[0]['id'], reconciled_at=now())
     if previous['state'] in ('posting', 'published'):
         return dict(previous, blocked_reason='Comment outcome unresolved; no automatic resend')
@@ -350,7 +357,8 @@ def main():
         for journal in BASE.glob('operation-*.json'):
             previous = json.loads(journal.read_text())
             updated = reconcile(previous, rows, head, lambda a, b: api('repos/' + REPO + '/compare/' + a + '...' + b)['status'])
-            atomic(journal, updated)
+            if updated != previous:
+                atomic(journal, updated)
         step('journals_reconciled')
         for c, sha in jobs:
             operation = key(c, sha)
