@@ -3,6 +3,9 @@
 处理[Advisor7350762138](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7350762138)
 对`a2c66959492748e27d37984dda4233ba0e6b6811`的REVISE。
 实现`6e21843d5838e0515cd845dc4b08a54cd455f34b`，新版本独立复核待回，非作者执行待补。
+完整受审交付`f9e3490f7516895f3169b3eb00bb147496b06918`的整改/复核请求为
+[7352599043](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7352599043)。
+此链接回填不改变受审代码和冻结测试输入。
 
 反例在A01隔离中复现：先保全得到A，再用普通checkpoint生成事项不同的B。
 旧恢复入口只要求保全集合非空，B虽没有原保全回执仍能通过，测试1项失败。
