@@ -4,10 +4,12 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
-跨机器接手入口：[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)（2026-12-02）。
-Owner随后要求停止旧机：02:26 UTC已卸载并持久停用轮询、关闭旧通知绑定与续做，
-停止旧会话项目工作。新机已完成前台写责任核验和登记，轮询与自动续做保持关闭；
-详见§16.25–31，最新状态仍以本账本和Issue为准。
+当前写者为 huans-mbp-m5 的 Project Lead。2026-12-03 16:39 UTC已停用旧机入口，
+16:54 UTC完成全量校验、新绑定及原15分钟轮询恢复，16:55首自然周期成功。
+Owner明确授权全面接管、启用轮询和#15目标型持续推进，见OD-10、§16.43–44及
+[接管回执](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7385680250)。
+旧7/8过期预算保留，新目标授权另记；准确候选独立评审和自然自主交付仍待完成。
+交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
 
@@ -1697,7 +1699,7 @@ queue/start或恰好一次idle唤醒。08:40为空，故也不是相邻两轮完
 已发布并全分页139条逐字读回，原评审请求闭合；PR13同步限定GO。实际接收、模型
 ACK和公开处理分别留证，下一周期去重仍单列，不将本轮升级为完整恢复或Alpha。
 
-<!-- v4-continuation-ready:v1 -->
+<!-- v4-continuation-ready-archived:local-alpha-next-2 -->
 ```json
 {
   "version": 1,
@@ -1750,6 +1752,163 @@ ACK和公开处理分别留证，下一周期去重仍单列，不将本轮升�
         "evidence_refs": [
           "docs/v4/evidence/control-entry/README.md",
           "framework/adapters/control.py"
+        ]
+      }
+    }
+  ]
+}
+```
+<!-- /v4-continuation-ready-archived -->
+
+## 16.43 2026-12-03：M5 全量接管与原调度恢复
+
+Owner 明确要求全面接管并启用原轮询，见OD-10。旧机最终头515d2a7d926fb4487878bb82c740ee28577b3913
+与远端一致；指定仓库/worktree、未跟踪/忽略文件和stash均无遗留。旧会话已由Owner
+关闭，操作方于16:39 UTC卸载并持久禁用旧V4调度、关闭通知绑定；后继观察job不存在，
+旧记录不再增长。未终止其他项目或通用app-server。
+
+停写后迁移16,919文件/1,802,034,973字节，逐文件大小/SHA-256全符。32组通知/ACK、
+7组续做/ACK身份匹配；M5过期副本另行归档，原journal/outbox/授权保留且无重放。
+16:54 UTC新原生会话绑定及唯一原调度恢复，16:55自然周期读142评论、pending0、
+success，无手工kickstart；旧固定脚本仍在生产，这不是#15自主交付验收。
+[正式回执](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7385680250)
+前台处理7383397455、接收7384340899，未伪造broker模型ACK。301/302/303继续in_progress。
+
+## 16.44 2026-12-03：Issue #15 状态驱动整改与实践回流
+
+任务仍以本文为权威，#3为授权/评审事件台账，#15为整改入口。案例见
+[用V4构建V4](CASE_STUDY_SELF_HOSTING.md)，验收见S15。P0登记OD-10目标授权、当前
+工作和事件合同；P1复用原poll/continuation/session_delivery，每轮检查任务快照，
+未关联评审通知、未知类型诊断，新目标授权绑定公开决定指纹，保留旧预算/ACK。
+无进展两次保护、原冷却、未知投递不重放、原锁和A01不变。新增原生只读额度检查
+只认ordinaryUsageAllowed=true，不把百分比/重置时间/付费credits当恢复，不启用reserve。
+
+首次隔离107方法有1失败，暴露接管回执未进入去重解析；失败原件保留。修正并追加
+授权来源/额度反例后当前112方法全通过、无跳过；另38旧断言通过，143条公开历史
+回放pending和全部审计为空；9项A01 canary通过。这些是作者合成运行，不是独立工程
+验收、自然执行或真实额度耗尽/恢复。准确版本固定后在#3请审。新目标授权已登记，
+运行准入由准确候选独立评审门阻断，不再向Owner重复索要已给出的启用许可。
+
+状态映射沿用原生命周期：BACKLOG=planned；READY为当前准入通过的ready；
+RUNNING=in_progress；REVIEW=submitted/in_review；REVISE记录返工revision并回到
+in_progress或blocked；ACCEPTED须满足该类型所需里程碑；DONE=closed。下方有限
+ready/blocked/done仅为原账本执行投影。旧片段在上方归档，原三项done和历史预算未改。
+
+P0/P1由Project Lead负责、Advisor独立评审；P2将自然运行反例反馈WP-303及后续产品。
+等待评审时推进独立的已授权恢复实现，不等待完整Team。候选目标12月4日UTC前请审；
+自然首轮与后继去重至少跨两个15分钟周期，最终验收仍需实际成果与独立结论。
+Lite沿原12月8–10条件性管理目标推进，不作无条件交付保证。
+
+<!-- v4-continuation-ready:v1 -->
+```json
+{
+  "version": 2,
+  "batch_id": "m5-issue15-lite",
+  "scope_ref": "OD-09+OD-10",
+  "authorization_ref": "owner-20261203-issue15-lite",
+  "control": "running",
+  "expires_at": null,
+  "activation_budget": null,
+  "items": [
+    {
+      "id": "issue15-exact-candidate",
+      "wp_id": "WP-004",
+      "status": "blocked",
+      "state": "in_review",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-10",
+      "authorization_expires_at": null,
+      "depends_on": [],
+      "next_action": "Read exact Advisor review; implement REVISE under A01; promote only reviewed fixed files under the original lock.",
+      "acceptance": [
+        "Independent exact source review",
+        "A01 negative cases",
+        "Fixed-file promotion and rollback evidence"
+      ],
+      "updated_at": "2026-12-03T17:00:00Z",
+      "blocked_reason": "Advisor: exact new three-file runtime review required; GO is not final acceptance",
+      "progress": {
+        "checkpoint": "515d2a7d926fb4487878bb82c740ee28577b3913",
+        "milestone": "M5 takeover complete; issue15 candidate prepared for exact independent review",
+        "evidence_refs": [
+          "docs/v4/CASE_STUDY_SELF_HOSTING.md"
+        ]
+      }
+    },
+    {
+      "id": "issue15-natural-delivery",
+      "wp_id": "WP-004",
+      "status": "blocked",
+      "state": "planned",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-10",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "issue15-exact-candidate"
+      ],
+      "next_action": "After reviewed deployment, let the original natural schedule advance real authorized work; retain input, ACK, artifacts, state and next-cycle dedup evidence.",
+      "acceptance": [
+        "Two dependent real tasks advance without new comments or manual wake",
+        "Independent acceptance",
+        "All-done stops activation"
+      ],
+      "updated_at": "2026-12-03T17:00:00Z",
+      "blocked_reason": "Project Lead: reviewed candidate must be deployed before natural goal-mode acceptance",
+      "progress": {
+        "checkpoint": "515d2a7d926fb4487878bb82c740ee28577b3913",
+        "milestone": "M5 takeover complete; issue15 candidate prepared for exact independent review",
+        "evidence_refs": [
+          "docs/v4/CASE_STUDY_SELF_HOSTING.md"
+        ]
+      }
+    },
+    {
+      "id": "wp302-stopped-observer",
+      "wp_id": "WP-302",
+      "status": "ready",
+      "state": "in_progress",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [],
+      "next_action": "Inspect invocation/preservation and stopped-proof contracts. Implement the smallest missing trusted observer boundary for an explicitly bounded local execution domain and submit exact artifacts for independent review. Preserve unknown external effects; do not run unadmitted providers or claim arbitrary descendants stopped. Execute candidates only in A01 fixtures.",
+      "acceptance": [
+        "Concrete minimal implementation and positive/negative evidence",
+        "Reject unknown/unbounded writers and stale identity",
+        "Independent exact review; synthetic and real evidence separated"
+      ],
+      "updated_at": "2026-12-03T17:00:00Z",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "515d2a7d926fb4487878bb82c740ee28577b3913",
+        "milestone": "Original OD-09 implementation continues; existing scoped GO preserved",
+        "evidence_refs": [
+          "docs/v4/V4_WORK_PACKAGES.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-native-first-delivery",
+      "wp_id": "WP-303",
+      "status": "blocked",
+      "state": "planned",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [],
+      "next_action": "Join first-task authorization to an independently admitted native runner and independent Gate; retain exact delivery evidence.",
+      "acceptance": [
+        "Real authorized task through execution and independent Gate",
+        "S12 user path",
+        "No synthetic evidence promoted to native acceptance"
+      ],
+      "updated_at": "2026-12-03T17:00:00Z",
+      "blocked_reason": "Project Lead/Owner: real-provider launcher admission and independent resources required; ordinary frontend development remains authorized",
+      "progress": {
+        "checkpoint": "515d2a7d926fb4487878bb82c740ee28577b3913",
+        "milestone": "Original OD-09 implementation continues; existing scoped GO preserved",
+        "evidence_refs": [
+          "docs/v4/V4_WORK_PACKAGES.md"
         ]
       }
     }

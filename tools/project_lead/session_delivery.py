@@ -14,7 +14,8 @@ import re
 import uuid
 
 METHODS = {'initialize', 'thread/read', 'thread/turns/list', 'thread/items/list',
-           'thread/queue/list', 'thread/queue/add', 'thread/queue/start', 'turn/steer'}
+           'thread/queue/list', 'thread/queue/add', 'thread/queue/start', 'turn/steer',
+           'account/rateLimits/read'}
 EVENT = re.compile(r'v4-pl:[0-9]+:(?:[0-9a-f]{40}|unbound)\Z')
 
 
@@ -38,6 +39,16 @@ def atomic(path, value):
     finally: os.close(fd)
 
 
+def validate_native_call(method,params,binding):
+    if method not in METHODS:
+        raise RuntimeError('native method outside notification boundary')
+    if method == 'account/rateLimits/read':
+        if params != {'excludeResetCreditDetails': True, 'supportsLunaReserve': False}:
+            raise RuntimeError('usage inspection cannot enable reserve or redeem credits')
+    elif method != 'initialize' and params.get('threadId') != binding['thread_id']:
+        raise RuntimeError('notification target mismatch')
+
+
 class NativeClient:
     def __init__(self, binding):
         self.binding = binding
@@ -59,10 +70,7 @@ class NativeClient:
         await self.ws.close()
 
     async def call(self, method, params):
-        if method not in METHODS:
-            raise RuntimeError('native method outside notification boundary')
-        if method != 'initialize' and params.get('threadId') != self.binding['thread_id']:
-            raise RuntimeError('notification target mismatch')
+        validate_native_call(method,params,self.binding)
         self.sequence += 1
         identity = self.sequence
         await self.ws.send(json.dumps({'id': identity, 'method': method, 'params': params}))

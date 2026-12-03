@@ -17,7 +17,8 @@ configuration, tokens or actual session IDs are included.
 
 The candidate changes these behaviors:
 
-- Deliver the two explicit Advisor advice roles (`协作建议`, `交付推进建议`)
+- Deliver the explicit Advisor advice roles (`协作建议`, `交付推进建议`, `交接协调`,
+  `运维协调`, `主动巡检`, `整改`)
   through the existing notification bridge even without a review request. Their
   object is `unbound`: incidental code hashes never turn advice into a code GO.
   Author and strict role parsing, exact body binding, real model ACK and later
@@ -32,8 +33,10 @@ The candidate changes these behaviors:
   Markers do not supply a missing review target; raw body hashes remain unchanged.
 - Audit every authorized, strictly classified `[Advisor · 评审]`, including an
   unsolicited review with no matching request. Such reviews are visible in `review_audit.unhandled`,
-  requires foreground reconciliation and blocks continuation; it is not silently
-  queued, published, acknowledged or treated as execution authorization.
+  requires foreground reconciliation and blocks continuation. It now notifies the
+  existing session as a reconciliation item, without inventing a linked request,
+  code approval, ACK or execution authority. Unknown initial Owner/Advisor roles
+  remain visible blockers; only an exact later receipt can settle that audit.
 - Preserve exact historical receipts embedded in a new review request. A request
   merely mentioning old advice is not a receipt, for either request prefix.
   Both request roles require the exact event marker; the old ID/SHA fallback is
@@ -62,8 +65,53 @@ The candidate changes these behaviors:
   opportunity; this is not a daemon or an unlimited reconnect loop.
 - Check local pause/expiry before opening native IPC. A missing socket cannot
   obscure an expired budget. Acknowledged records from an explicitly recovered
-  old binding retain their original bytes and count against every budget. Unknown
+  old binding retain their original bytes and lifetime counts. Legacy records
+  continue counting against the original bounded budget. Unknown
   old-binding delivery still blocks. This does not perform or authorize rebinding.
+
+## Issue #15: task-driven operation, not comment-driven development
+
+Each poll reads the existing Work Packages fragment, including when activation
+is disabled. `work_state` records the source SHA, current ready/blocked/done
+projection and activation blockers; `unavailable` is never an empty successful
+Ready Set. The foreground model maintains the original task ledger, performs
+authorized work, arranges independent review, saves evidence/checkpoints and
+updates the next action. The broker never imports or executes that work itself.
+
+The JSON envelope marker stays `v4-continuation-ready:v1`; payload version 1 keeps
+its exact historical 1..8/expiry limits. Version 2 is a finite goal plan with the
+same ready/blocked/done projection, canonical lifecycle, responsibility, actual
+authorization reference, next action, acceptance, update time and blocker. It
+requires a separately operator-registered OD-10 `goal_authorization`, matching
+grant ID/scope/WPs, and a pinned public decision receipt body. Changing a batch,
+refreshing the read cache, or a technical GO cannot create that grant. Numeric
+legacy limits and all old records remain unchanged; goal-mode records carry the
+new authorization ID and cumulative lifetime activation ordinal. No new monetary
+budget is invented. Two activations without changed substantive progress and
+the persistent cooldown still stop unproductive loops.
+
+Before a goal activation or known queued start, the bridge reads only
+`account/rateLimits/read` with `excludeResetCreditDetails=true` and
+`supportsLunaReserve=false`. The current installed CLI schema declares
+`ordinaryUsageAllowed` as backend-validated included-usage permission. Only
+literal true admits a model activation. False, null, malformed/failed reads stop
+activation and persist `resource-observation.json`. Percentages, elapsed reset
+times, paid credits and reserve availability never imply recovery. A later true
+response permits re-admission only through the same authorization, pause, task,
+unknown-effect, thread and queue checks. No model quota probe, credit redemption,
+fallback model, account switch or new fee is authorized. Existing in-flight
+notifications still reconcile before any new activation.
+
+The current app-server metadata read returned `ordinaryUsageAllowed=true` without
+requesting reserve or reset credits. This proves the read interface is available,
+not a real quota-exhaustion/recovery test. Candidate tests are synthetic and
+native natural idle wake/delivery remain separate acceptance conditions.
+
+Completion of all declared tasks stops development activation; blocked tasks
+retain an owner/release reason. These are decisions from the original ledger,
+not a second PMO state store. A model ACK never marks a task accepted. An exact
+`[Project Lead · 换机接管回执]` header may carry idempotency markers; merely citing an
+old event in such a receipt does not close it through the legacy prose fallback.
 
 Tests in `tests/project_lead/` must run inside a credential-free A01 fixture with
 this directory on `sys.path`. They use fake transport only. The exact isolated

@@ -185,7 +185,7 @@ class OperationalTests(unittest.TestCase):
                 self.assertTrue(paginate)
                 return [[row(1, 'ordinary note')], [advice]]
             self.fail(path)
-        with patch.object(poll, 'api', side_effect=api), patch.object(poll, 'notify') as notify, \
+        with patch.object(poll, 'api', side_effect=api), patch.object(poll, 'notify', return_value={'state':'awaiting_model_ack'}) as notify, \
                 patch.object(poll, 'notify_continuation', return_value={'state': 'deferred'}) as pulse, \
                 contextlib.redirect_stdout(io.StringIO()):
             poll.main()
@@ -194,7 +194,8 @@ class OperationalTests(unittest.TestCase):
         self.assertEqual(result['comments_read'], 2)
         self.assertEqual(result['review_audit']['unhandled'][0]['comment_id'], 103)
         self.assertTrue(pulse.call_args.kwargs['pending_advisor'])
-        notify.assert_not_called()
+        notify.assert_called_once_with(self.base, advice, SHA)
+        self.assertEqual(result['waiting'][1]['notification']['state'],'awaiting_model_ack')
 
     def test_expired_budget_is_reported_before_missing_socket(self):
         continuation.atomic(self.base / 'continuation-config.json', dict(

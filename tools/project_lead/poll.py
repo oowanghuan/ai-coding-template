@@ -17,7 +17,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from session_delivery import notify
-from continuation import notify_continuation
+from continuation import notify_continuation, inspect_work
 
 BASE = Path(__file__).resolve().parent
 GH = '/opt/homebrew/bin/gh'
@@ -32,8 +32,10 @@ PREFIXES = {'needs_review': '[Project Lead · 请复核]', 'closed': '[Project L
             'needs_owner': '[Project Lead · 意见处理]', 'result': '[Project Lead · 意见处理]'}
 REQUEST_ROLES = ('[Project Lead · 请评审]', '[Project Lead · 请复核]')
 RECEIPT_ROLES = ('[Project Lead · 意见处理]', '[Project Lead · 请复核]', '[Project Lead · 裁定已接收]')
+MARKER_RECEIPT_ROLES = RECEIPT_ROLES + ('[Project Lead · 换机接管回执]',)
 DECISION_ROLES = ('[Advisor · Owner 裁定转记]', '[Owner · 裁定]')
-ADVICE_ROLES = ('[Advisor · 协作建议]', '[Advisor · 交付推进建议]')
+ADVICE_ROLES = ('[Advisor · 协作建议]', '[Advisor · 交付推进建议]', '[Advisor · 交接协调]',
+                '[Advisor · 运维协调]', '[Advisor · 主动巡检]', '[Advisor · 整改]')
 # One frozen pre-marker product-input receipt, reconciled from the full #3
 # history. This is compatibility data, not a rule for interpreting new prose.
 # Both raw bodies, IDs, author and object must still match; edits fail visible.
@@ -159,7 +161,7 @@ def receipt_parts(body):
     for line in leading:
         event = RECEIPT_LINE.fullmatch(line)
         if event: markers.add(event[1])
-    if not value.startswith(RECEIPT_ROLES + REQUEST_ROLES): return set(), ''
+    if not value.startswith(MARKER_RECEIPT_ROLES + REQUEST_ROLES): return set(), ''
     lines = value.splitlines()
     top, fence, span, opaque = [], None, None, False
     for line in lines:
@@ -227,8 +229,10 @@ def review_selection(rows):
         advice = body.startswith(ADVICE_ROLES)
         if not (decision or advice or body.startswith('[Advisor · 评审]')):
             if (not body.startswith(RECEIPT_ROLES + REQUEST_ROLES) and
-                    any(role in c['body'] for role in ('[Advisor · 评审]',) + DECISION_ROLES + ADVICE_ROLES)):
-                unclassified.append(c['id'])
+                    (re.match(r'^\[(?:Advisor|Owner) · [^\]\r\n]+\]',body) or
+                     any(role in c['body'] for role in ('[Advisor · 评审]',) + DECISION_ROLES + ADVICE_ROLES))):
+                if not replies([r for r in rows if r['id']>c['id']],key(c,'unbound')):
+                    unclassified.append(c['id'])
             continue
         # Advice has a comment identity, not an inferred code-review target.
         # Native delivery still binds the entire raw body hash and requires a
@@ -350,6 +354,14 @@ def main():
         if audit['unhandled']:
             status['waiting'].append({'reason': 'Foreground review reconciliation required',
                                       'unhandled_reviews': audit['unhandled']})
+            for event in audit['unhandled']:
+                comment=next(c for c in rows if c['id']==event['comment_id'])
+                notification=notify(BASE,comment,event['subject_sha'])
+                status['waiting'].append({'audit_event':event,'notification':notification,
+                                          'reason':'Unlinked review is a reconciliation notification, never execution authority'})
+        if audit['unclassified_role_mentions']:
+            status['waiting'].append({'reason':'Unknown or noncanonical event requires foreground reconciliation',
+                                      'unclassified_events':audit['unclassified_role_mentions']})
         step('pending_selected')
         head = api(REF_PATH)['object']['sha']
         status['remote_head'] = head
@@ -402,10 +414,12 @@ def main():
             step('comment_readback_verified')
         unresolved = any(json.loads(p.read_text()).get('state') in ('posting', 'push_unknown')
                          for p in BASE.glob('operation-*.json'))
-        status['continuation'] = notify_continuation(BASE, api, pending_advisor=bool(jobs or audit['unhandled']),
+        status['work_state'] = inspect_work(BASE,api)
+        step('task_state_checked')
+        status['continuation'] = notify_continuation(BASE, api, pending_advisor=bool(jobs or audit['unhandled'] or audit['unclassified_role_mentions']),
                                                       unresolved_operations=unresolved)
         step('continuation_checked')
-        if status['continuation']['state'] not in ('disabled', 'no_ready_work'):
+        if status['continuation']['state'] not in ('disabled', 'no_ready_work','completed'):
             status['waiting'].append({'continuation': status['continuation']})
         status['status'] = 'waiting' if status['waiting'] else 'success'
         step('complete')
