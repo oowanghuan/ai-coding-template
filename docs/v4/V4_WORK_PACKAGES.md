@@ -1631,6 +1631,39 @@ Owner询问03:55之后到早晨为何没有进展；本次为Owner主动询问�
 有限自动研发验证预算、精确两文件broker部署、一次固定无凭证环境验证仍分别待批。
 本次状态询问不自动批准三项，未恢复自动研发、部署或调用真实供应商。
 
+## 16.41 2026-12-03：WP-303已登记文档任务的显式有限授权
+
+Owner本会话明确“请你继续工作”，按原OD-09前台推进产品，不将此短句视为自动
+预算续期、broker部署或真实环境许可。原写责任和分支保持，全分页136条无新意见。
+作者authorization_path、非作者authorization_acceptance并行，Lead集成原Store
+并发回归；实现`07fe5c55cf2a0372559eb4ccdf6efb0387d5729d`。
+
+原Store.change/v4_local.py增加authorize-document-task：绑定原登记operation的
+action/status/actor/intent/result及原完整draft、当前WP完整指纹/revision，只能给
+仍未执行的准确初始文档任务追加一次授权。当前Owner controller明确确认medium、
+决定引用、已登记host和不超过24小时的有限期限；scope只有该WP/原role/准确paths，
+无external effects。保持原milestones和planned，不创建Assignment或启动Worker。
+actor/decision_ref由受信controller提供，不冒充OS认证或外部批准真实性证明。
+
+要求项目未暂停、原budget已available，不改项目预算/其他任务，不降低风险，不
+清其他阻塞，不续已有grant。锁外Git/index/文件/guide/安装journal与unknown范围
+核查，末次revision+完整指纹CAS和实际时间到期核对；跳过_expire避免旁改。原
+operation历史重放不会重新授权、恢复撤销或把当前准入标成通过。
+
+[作者与独立工程证据](evidence/lite-authorization-20261203/README.md)：红轮16方法
+1失败/38异常子记录保留；首版16中15通过/1时间mock fixture错误，修正调用并保留
+原记录。作者最终73方法70通过/3原有nested Seatbelt跳过，新授权17全部通过；另
+23项既有慢锁/未启动恢复并发回归全通过。非作者全新T/C同73为70通过/3跳过，另6
+独立反例全过：撤销暂停后重放、同operation真实重入/不同intent竞争、末次源检查
+硬链接变更、登记后新增unknown重叠/独立范围保全。各组10 A01检查、69源码、112
+依赖匹配；源码/冻结前后不变，按实际实现逐blob绑定，宿主未导入候选。
+
+隔离Git/Store/真实CLI证明登记→授权→原register-worker/claim接线；测试预算
+available和初始host是明确合成前置，不当成已交付真实项目预算配置或Worker接入。
+文件观察不是seal；真实CLI launcher、额度停机恢复、完整停止/未知效果对账、
+跨机和低风险完整S12/Lite仍未验收。当前组件送准确SHA独立评审，不沿用旧8fc1a86
+的仅登记GO。自动预算仍0，生产broker/真实环境/费用/main/发布均未改变。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
