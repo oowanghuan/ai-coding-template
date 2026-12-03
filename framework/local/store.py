@@ -151,7 +151,7 @@ class Store:
                         state['worker_runtime']['workers'][assignment['worker_ref']]['stop_confirmed'] = False
 
     def change(self, action, payload, actor, expected_revision, operation_id, at=None, fault=None):
-        if action == 'register-document-task' and type(expected_revision) is not int:
+        if action in ('register-document-task', 'authorize-document-task') and type(expected_revision) is not int:
             raise ValueError('expected_revision must be an integer')
         if not re.fullmatch(r'[A-Za-z0-9._:-]{1,128}', operation_id):
             raise ValueError('invalid operation_id')
@@ -166,7 +166,7 @@ class Store:
                 return {'replayed': True, 'revision': state['revision'], 'operation': previous}
             if expected_revision != state['revision']:
                 raise ValueError('revision conflict')
-            if action in ('claim', 'dispatch-next', 'recover-prepared', 'register-document-task'):
+            if action in ('claim', 'dispatch-next', 'recover-prepared', 'register-document-task', 'authorize-document-task'):
                 # _apply only changes this detached state; its stopped-workspace
                 # checks can scan large trees, including never-launched recovery.
                 # Keep expected_revision's strict
@@ -178,7 +178,7 @@ class Store:
                 return self._commit_change(state, result, action, actor, operation_id,
                                            intent, observed, fault)
 
-        if action != 'register-document-task':
+        if action not in ('register-document-task', 'authorize-document-task'):
             self._expire(state, observed)
         result = self._apply(state, action, payload, actor, observed)
         with authority_lock(self.root):
@@ -193,6 +193,9 @@ class Store:
             # Real time may have advanced during file work. Never renew a lease
             # or accept a stale grant merely because the initial snapshot passed.
             committed_at = at or now()
+            if action == 'authorize-document-task':
+                from framework.local.task_authorization import check_expiry
+                check_expiry(result['expires_at'], committed_at)
             if result.get('assignment_id'):
                 chosen = find(state['snapshot']['assignments'], result['assignment_id'])
                 if action == 'recover-prepared':
@@ -229,6 +232,9 @@ class Store:
         if action == 'register-document-task':
             from framework.local.task_registration import append_planned
             return append_planned(self.root, state, payload, actor)
+        if action == 'authorize-document-task':
+            from framework.local.task_authorization import authorize_document
+            return authorize_document(self.root, state, payload, actor, at)
         if action in ('claim', 'dispatch-next'):
             domain = payload.get('execution_domain', 'general')
             if type(domain) is not str or domain not in ('general', 'direct-local-only'):

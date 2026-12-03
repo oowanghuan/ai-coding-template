@@ -31,8 +31,44 @@ Reclaiming a stopped/released workspace allocates a new token and new directory.
 This initial API deliberately has no generic JSON overwrite endpoint. Import an
 explicitly reviewed snapshot, then register/claim/start/heartbeat/release/revoke.
 Changing live task definitions or authorizations needs a reviewed migration, not
-hand edits to the aggregate. Full PMO/task editing and provider adapters are later
-packages. An installed bootstrap project is therefore not automatically runnable.
+hand edits to the aggregate. The bounded document-task entry below adds one
+explicit grant without introducing a general snapshot editor. An installed
+bootstrap project is still not automatically runnable.
+
+## Confirm a registered document task
+
+The existing `v4_local.py` controller exposes `register-document-task` and
+`authorize-document-task`. The first stores an exact checked draft as `planned`;
+the second records an explicit Owner decision for that registered definition.
+Neither action launches a Worker or changes the project budget. They operate on
+the existing project's Store, never this checkout's Project Lead records.
+
+The trusted controller supplies the original registration operation and draft,
+the current work-package fingerprint and revision, an explicit `decision_ref`,
+`expires_at`, registered `environment_refs`, and `confirmed_risk: "medium"`.
+These are controller bindings, not extra hashes or role tables for the end user
+to fill in. An actor or decision-reference string is not authentication or proof
+that an outside system approved the action; the reviewed controller must obtain
+the actual decision before calling this API.
+
+This entry preserves the draft's medium risk and existing acceptance milestones.
+It does not infer low risk from a document extension. It grants only that task's
+existing role and exact paths, in the explicitly selected existing environments,
+with no external effects and an explicit expiry no more than 24 hours away.
+Environment IDs must be sorted and unique. It cannot clear another blocker,
+reuse an unrelated planned task, rewrite an existing grant, replenish budget,
+or turn a scoped technical review into execution authority.
+
+A paused project or unknown/exhausted project budget blocks a new grant. The
+bootstrap default remains `budget: "unknown"`; setting an actual project budget
+is a separate controller responsibility, not a side effect of confirming a task.
+File and installation checks run outside the shared Store lock; the final commit
+checks the current revision, full state fingerprint and expiry again. These file
+checks are observations, not a seal of a later execution workspace.
+The original operation receipt reconciles retries without creating another grant
+or reviving revoked rights. Future claim/start still check current permissions,
+budget, resource eligibility and the independently admitted execution boundary.
+This component is not the complete S12 user journey or native-provider admission.
 
 ## Add a Worker to an enabled pool
 
