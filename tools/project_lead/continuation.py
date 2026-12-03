@@ -15,7 +15,7 @@ from pathlib import Path
 import re
 import uuid
 
-from session_delivery import NativeClient, atomic, binding_from, queue_rows, history_receipt
+from session_delivery import NativeClient, atomic, binding_from, queue_rows, history_receipt, resource_gate
 
 REPO='oowanghuan/ai-coding-template'
 DOC='docs/v4/V4_WORK_PACKAGES.md'
@@ -239,21 +239,6 @@ async def inspect_thread(client,binding):
     return thread['status']['type']
 
 
-async def resource_gate(base,client):
-    """Use explicit backend permission; reset timestamps/percentages aren't recovery."""
-    try:
-        snapshot=await client.call('account/rateLimits/read',{'excludeResetCreditDetails':True,'supportsLunaReserve':False})
-        allowed=snapshot.get('ordinaryUsageAllowed')
-        state='available' if allowed is True else ('quota_exhausted' if allowed is False else 'unknown')
-        record={'state':state,'observed_at':now(),'ordinary_usage_allowed':allowed if type(allowed) is bool else None,
-                'source':'existing_native_account_rate_limits','new_fees_authorized':False}
-    except Exception as exc:
-        record={'state':'unknown','observed_at':now(),'reason':str(exc)[:300],'new_fees_authorized':False}
-    atomic(base/'resource-observation.json',record)
-    if record['state']!='available':return blocked('ordinary included usage '+record['state']+'; no model probe, credit redemption or reserve fallback',resource=record)
-    return None
-
-
 async def reconcile(client,binding,directory,record):
     """Read-only for every previously attempted write, including visible queue rows."""
     if ack_for(directory,record):return {'state':'acknowledged','completed':False,'event':record['event']}
@@ -299,9 +284,8 @@ async def pulse(base,api,client,binding,at=None):
                 rows=await queue_rows(client,binding['thread_id'])
                 if len(rows)!=1 or rows[0]['id']!=r['queued_id']:return {'state':'queued','reason':'other queue entries or absent row; no start'}
                 if rows[0]['clientUserMessageId']!=r['client_id'] or digest(canonical(rows[0]['input']))!=r['input_sha256']:raise ValueError('queued continuation content mismatch')
-                if selected['grant']:
-                    resource=await resource_gate(base,client)
-                    if resource:return resource
+                resource=await resource_gate(base,client)
+                if resource:return resource
                 if api(selected['ref'])['object']['sha']!=selected['head'] or read(base/'continuation-config.json',{})!=cfg or not owner_ledger_matches(api,cfg):return blocked('queued activation authority/Owner ledger changed; foreground reconciliation required')
                 if local_expired(cfg,clock()) or expired(plan['expires_at'],clock()) or expired(match.get('authorization_expires_at'),clock()):return blocked('activation expired before start')
                 if await inspect_thread(client,binding)!='idle':return {'state':'queued','reason':'thread changed before queued start'}
@@ -332,9 +316,8 @@ async def pulse(base,api,client,binding,at=None):
         eligible.append((item,progress,len(previous)))
     if not eligible:return {'state':'stalled' if waiting else 'no_ready_work','waiting':waiting}
     item,progress,slot=eligible[0]
-    if selected['grant']:
-        resource=await resource_gate(base,client)
-        if resource:return resource
+    resource=await resource_gate(base,client)
+    if resource:return resource
     identity=digest(canonical([plan['batch_id'],item['id'],progress,slot]))
     event='v4-continue:'+identity;client_id=str(uuid.uuid5(uuid.NAMESPACE_URL,event))
     # Final public-branch and local-stop checks immediately precede the write.
@@ -374,9 +357,8 @@ async def pulse(base,api,client,binding,at=None):
     rows=await queue_rows(client,binding['thread_id'])
     if len(rows)!=1 or rows[0]['id']!=record['queued_id']:return {'state':'queued','event':event,'reason':'other queue entries take precedence'}
     if rows[0]['clientUserMessageId']!=client_id or digest(canonical(rows[0]['input']))!=record['input_sha256']:raise ValueError('queued continuation content mismatch')
-    if selected['grant']:
-        resource=await resource_gate(base,client)
-        if resource:return dict(resource,event=event,delivery_state='queued')
+    resource=await resource_gate(base,client)
+    if resource:return dict(resource,event=event,delivery_state='queued')
     if api(selected['ref'])['object']['sha']!=selected['head'] or read(base/'continuation-config.json',{})!=cfg or not owner_ledger_matches(api,cfg):
         return {'state':'queued','event':event,'reason':'authority/config changed after add; no start'}
     if local_expired(cfg,clock()) or expired(plan['expires_at'],clock()) or expired(item.get('authorization_expires_at'),clock()):return {'state':'queued','event':event,'reason':'activation expired after add; no start'}

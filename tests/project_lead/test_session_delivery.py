@@ -23,8 +23,15 @@ class FakeClient:
         self.metadata = {'id': THREAD, 'cwd': '/public/example', 'status': {'type': state}}
         self.rows = []; self.items = []; self.calls = []; self.fail = None
         self.turn_status = 'inProgress'
+        self.quota = True; self.after_add = None; self.after_quota = None
     async def call(self, method, params):
         self.calls.append((method, copy.deepcopy(params)))
+        if method == 'account/rateLimits/read':
+            assert params == {'excludeResetCreditDetails': True, 'supportsLunaReserve': False}
+            if self.fail == method: raise TimeoutError('usage permission unavailable')
+            result = {'ordinaryUsageAllowed': self.quota}
+            if self.after_quota: self.after_quota()
+            return result
         if method == 'thread/read': return {'thread': copy.deepcopy(self.metadata)}
         if method == 'thread/queue/list': return {'data': copy.deepcopy(self.rows), 'nextCursor': None}
         if method == 'thread/items/list': return {'data': copy.deepcopy(self.items), 'nextCursor': None}
@@ -32,6 +39,7 @@ class FakeClient:
         if method == 'thread/queue/add':
             queued = {'id': 'our-queue', 'clientUserMessageId': params['clientUserMessageId'], 'input': params['input']}
             self.rows.append(queued)
+            if self.after_add: self.after_add()
             if self.fail == method: raise TimeoutError('response outcome unknown')
             return {'queuedSubmission': queued}
         if method == 'thread/queue/start':
@@ -90,6 +98,7 @@ class DeliveryTests(unittest.TestCase):
         for reverse in (False,True):
             with self.subTest(reverse=reverse), tempfile.TemporaryDirectory() as tmp:
                 c=FakeClient();other={'id':'other','clientUserMessageId':'other-client','input':[]};c.rows=[other]
+                (Path(tmp)/'session-binding.json').write_text(json.dumps(self.binding))
                 result=asyncio.run(m.deliver(Path(tmp),self.binding,COMMENT,SHA,c))
                 self.assertEqual(result['state'],'queued')
                 if reverse:c.rows.reverse()

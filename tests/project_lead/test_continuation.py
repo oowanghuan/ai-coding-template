@@ -17,9 +17,12 @@ HEAD='a'*40
 
 class Fake:
     def __init__(self):
-        self.status='idle';self.rows=[];self.history=[];self.calls=[];self.fail=None;self.after_add=None
+        self.status='idle';self.rows=[];self.history=[];self.calls=[];self.fail=None;self.after_add=None;self.quota=True
     async def call(self,method,params):
         self.calls.append((method,copy.deepcopy(params)))
+        if method=='account/rateLimits/read':
+            assert params=={'excludeResetCreditDetails':True,'supportsLunaReserve':False}
+            return {'ordinaryUsageAllowed':self.quota}
         if method=='thread/read':return {'thread':{'id':THREAD,'cwd':'/synthetic/public-project','status':{'type':self.status}}}
         if method=='thread/queue/list':return {'data':copy.deepcopy(self.rows),'nextCursor':None}
         if method=='thread/items/list':return {'data':copy.deepcopy(self.history),'nextCursor':None}
@@ -66,6 +69,13 @@ class PulseTests(unittest.TestCase):
         self.assertEqual(self.client.writes(),['thread/queue/add','thread/queue/start'])
         a=self.ack(r);self.assertFalse(a['completed']);self.assertEqual(self.plan['items'][0]['status'],'ready')
         self.assertEqual(self.ack(r),a)
+    def test_legacy_budget_does_not_bypass_resource_permission(self):
+        for allowed in (False,None):
+            self.client.quota=allowed
+            self.assertEqual(self.run_pulse()['state'],'blocked')
+            self.assertEqual(self.client.writes(),[])
+        self.client.quota=True
+        self.assertEqual(self.run_pulse()['state'],'awaiting_ack')
     def test_active_never_steers_or_queues(self):
         self.client.status='active';self.assertEqual(self.run_pulse()['state'],'deferred');self.assertEqual(self.client.writes(),[])
     def test_unloaded_never_creates_or_resumes(self):

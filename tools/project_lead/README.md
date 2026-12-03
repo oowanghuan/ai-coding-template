@@ -10,7 +10,7 @@ bytes. No deployment is performed by these files.
 The starting versions are the already deployed `poll.py` SHA256
 `1a864763d010c9452caab186d653e276ab1797e8d417f30140afac32b8a5e514`,
 `continuation.py` `cbceee49b729f89730de517e69df3211e6bf559eb5dd5bf77ef6a7521caaebc8`,
-and unchanged `session_delivery.py`
+and `session_delivery.py`
 `6b272a3663488ec38085406ceae88162f0642847f54309314c896665fea329b2`.
 Account/repository constants are the existing public project binding; no private
 configuration, tokens or actual session IDs are included.
@@ -90,7 +90,8 @@ new authorization ID and cumulative lifetime activation ordinal. No new monetary
 budget is invented. Two activations without changed substantive progress and
 the persistent cooldown still stop unproductive loops.
 
-Before a goal activation or known queued start, the bridge reads only
+Before any notification steer/add/start or continuation add/start (including
+legacy bounded batches), the bridge uses one shared resource gate and reads only
 `account/rateLimits/read` with `excludeResetCreditDetails=true` and
 `supportsLunaReserve=false`. The current installed CLI schema declares
 `ordinaryUsageAllowed` as backend-validated included-usage permission. Only
@@ -101,6 +102,14 @@ response permits re-admission only through the same authorization, pause, task,
 unknown-effect, thread and queue checks. No model quota probe, credit redemption,
 fallback model, account switch or new fee is authorized. Existing in-flight
 notifications still reconcile before any new activation.
+
+A notification blocked before its first write persists as `pending_resource`,
+with the original event, body/input fingerprints and client ID. It can be
+re-admitted only if that input and the enabled session binding still match.
+Quota loss after add leaves the original `queued` record and row intact; recovery
+may start that exact row once. `start_intent` is never retried, regardless of
+quota recovery. Notifications use their existing binding authority; task
+continuations additionally require the current work authorization and ledger.
 
 The current app-server metadata read returned `ordinaryUsageAllowed=true` without
 requesting reserve or reset credits. This proves the read interface is available,

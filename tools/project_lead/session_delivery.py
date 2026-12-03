@@ -95,6 +95,30 @@ def binding_from(base):
     return value
 
 
+async def resource_gate(base,client):
+    """Use explicit backend permission; reset timestamps/percentages aren't recovery."""
+    try:
+        snapshot=await client.call('account/rateLimits/read',{'excludeResetCreditDetails':True,'supportsLunaReserve':False})
+        allowed=snapshot.get('ordinaryUsageAllowed')
+        state='available' if allowed is True else ('quota_exhausted' if allowed is False else 'unknown')
+        record={'state':state,'observed_at':now(),'ordinary_usage_allowed':allowed if type(allowed) is bool else None,
+                'source':'existing_native_account_rate_limits','new_fees_authorized':False}
+    except Exception as exc:
+        record={'state':'unknown','observed_at':now(),'reason':str(exc)[:300],'new_fees_authorized':False}
+    atomic(base/'resource-observation.json',record)
+    if record['state']!='available':return dict(state='blocked',reason='ordinary included usage '+record['state']+'; no model probe, credit redemption or reserve fallback',resource=record)
+    return None
+
+
+async def notification_gate(base, binding, client):
+    """Quota is permission to use resources, never permission to restore a binding."""
+    resource = await resource_gate(base, client)
+    if resource: return resource
+    if binding_from(base) != binding:
+        return {'state': 'blocked', 'reason': 'notification binding revoked or changed; no write'}
+    return None
+
+
 async def queue_rows(client, thread):
     rows, cursor = [], None
     for _ in range(10):
@@ -154,7 +178,7 @@ async def deliver(base, binding, comment, sha, client):
     if record and record['state'] in ('accepted', 'history_confirmed'):
         return awaiting_model_ack(record)
     rows = await queue_rows(client, thread)
-    if record:
+    if record and record['state'] != 'pending_resource':
         found = await history_receipt(client, thread, record['client_id'])
         if found:
             record.update(state='history_confirmed', reconciled_at=now(), **found)
@@ -186,14 +210,20 @@ async def deliver(base, binding, comment, sha, client):
                    'Acknowledgement is not completion. Handle or explain the advice, preserve a checkpoint, then append the appropriate '
                    'Project Lead result/re-review to Issue #3. Already handled advice must not be repeated.')
         inputs = [{'type': 'text', 'text': message, 'text_elements': []}]
-        record = dict(event=event, body_sha256=body_hash, thread_id=thread, client_id=client_id,
-                      input_sha256=digest(json.dumps(inputs, sort_keys=True)), created_at=now())
+        record = record or dict(event=event, body_sha256=body_hash, thread_id=thread, client_id=client_id,
+                      input_sha256=digest(json.dumps(inputs, sort_keys=True)), created_at=now(),
+                      state='pending_resource')
+        if record['input_sha256'] != digest(json.dumps(inputs, sort_keys=True)):
+            return {'state': 'changed_input', 'reason': 'pending notification input changed; foreground reconciliation required'}
         if state == 'active':
             turns = await client.call('thread/turns/list', {'threadId': thread, 'limit': 1,
                                           'itemsView': 'notLoaded', 'sortDirection': 'desc'})
             current = turns['data'][0] if turns['data'] else None
             if not current or current['status'] != 'inProgress':
                 return {'state': 'turn_changed', 'reason': 'retry read-only selection next poll'}
+            atomic(path, record)  # Discovered event is durable even without quota.
+            gate = await notification_gate(base, binding, client)
+            if gate: return dict(gate, event=event, delivery_state=record['state'])
             record.update(state='steer_intent', expected_turn=current['id'])
             atomic(path, record)
             result = await client.call('turn/steer', {'threadId': thread, 'expectedTurnId': current['id'],
@@ -201,6 +231,9 @@ async def deliver(base, binding, comment, sha, client):
             record.update(state='accepted', turn_id=result['turnId'], accepted_at=now())
             atomic(path, record)
             return awaiting_model_ack(record)
+        atomic(path, record)
+        gate = await notification_gate(base, binding, client)
+        if gate: return dict(gate, event=event, delivery_state=record['state'])
         record['state'] = 'queue_intent'; atomic(path, record)
         result = await client.call('thread/queue/add', {'threadId': thread, 'clientUserMessageId': client_id, 'input': inputs})
         queued = result['queuedSubmission']
@@ -213,6 +246,8 @@ async def deliver(base, binding, comment, sha, client):
         return {'state': 'queued', 'reason': 'existing session busy or unloaded'}
     if len(rows) != 1 or rows[0]['id'] != record['queued_id']:
         return {'state': 'queued', 'reason': 'only this event may be queued; other entries take precedence'}
+    gate = await notification_gate(base, binding, client)
+    if gate: return dict(gate, event=event, delivery_state='queued')
     record['state'] = 'start_intent'; atomic(path, record)
     result = await client.call('thread/queue/start', {'threadId': thread, 'queuedSubmissionId': record['queued_id']})
     record.update(state='accepted', turn_id=result['turn']['id'], accepted_at=now())

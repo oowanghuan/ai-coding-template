@@ -1784,7 +1784,7 @@ success，无手工kickstart；旧固定脚本仍在生产，这不是#15自主�
 只认ordinaryUsageAllowed=true，不把百分比/重置时间/付费credits当恢复，不启用reserve。
 
 首次隔离107方法有1失败，暴露接管回执未进入去重解析；失败原件保留。修正并追加
-授权来源/额度反例后当前112方法全通过、无跳过；另38旧断言通过，143条公开历史
+授权来源/额度反例后首版112方法全通过、无跳过；另38旧断言通过，143条公开历史
 回放pending和全部审计为空；9项A01 canary通过。这些是作者合成运行，不是独立工程
 验收、自然执行或真实额度耗尽/恢复。准确版本固定后在#3请审。新目标授权已登记，
 运行准入由准确候选独立评审门阻断，不再向Owner重复索要已给出的启用许可。
@@ -1798,6 +1798,18 @@ P0/P1由Project Lead负责、Advisor独立评审；P2将自然运行反例反馈
 等待评审时推进独立的已授权恢复实现，不等待完整Team。候选目标12月4日UTC前请审；
 自然首轮与后继去重至少跨两个15分钟周期，最终验收仍需实际成果与独立结论。
 Lite沿原12月8–10条件性管理目标推进，不作无条件交付保证。
+
+### 16.44.1 通知入口额度门返工
+
+Advisor [7386921074](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7386921074)
+对首版6e03bf3给出REVISE：通知路径可绕过续做额度门。本机17:55 UTC自然轮询已
+将该新事件入队，模型实际收到并ACK；没有queue/start成功记录，不宣称空闲唤醒。
+新增反例在旧实现复现漏洞后，通知和续做统一使用额度检查，旧有限批次亦不能绕过。
+通知发现持久保全为pending_resource；每次steer/add/start前只认明确额度许可，
+并重新检查通知绑定未撤销/变更。入队后额度丢失保全原队列，恢复仅启动原事件一次；
+未知start无论额度变化仍只读对账。待准确修订SHA的非作者隔离验证和Advisor复核，
+通过后才提升固定副本。作者测试结果见[返工证据](evidence/issue15-task-loop/quota-revision/README.md)。
+该修复不关闭#15；自然无新评论连续交付、真实额度恢复和Lite仍待验收。
 
 <!-- v4-continuation-ready:v1 -->
 ```json
@@ -1825,13 +1837,14 @@ Lite沿原12月8–10条件性管理目标推进，不作无条件交付保证�
         "A01 negative cases",
         "Fixed-file promotion and rollback evidence"
       ],
-      "updated_at": "2026-12-03T17:00:00Z",
-      "blocked_reason": "Advisor: exact new three-file runtime review required; GO is not final acceptance",
+      "updated_at": "2026-12-03T18:00:00Z",
+      "blocked_reason": "Advisor REVISE 7386921074: shared notification quota gate revised; exact non-author isolated validation and re-review required before promotion",
       "progress": {
-        "checkpoint": "515d2a7d926fb4487878bb82c740ee28577b3913",
-        "milestone": "M5 takeover complete; issue15 candidate prepared for exact independent review",
+        "checkpoint": "6e03bf366220646c3f53b23922ca098c19473766",
+        "milestone": "Notification quota bypass reproduced and fixed; shared resource gate, persistent event and binding revalidation awaiting independent review",
         "evidence_refs": [
-          "docs/v4/CASE_STUDY_SELF_HOSTING.md"
+          "docs/v4/CASE_STUDY_SELF_HOSTING.md",
+          "docs/v4/evidence/issue15-task-loop/quota-revision/README.md"
         ]
       }
     },
