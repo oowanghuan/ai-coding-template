@@ -1811,6 +1811,18 @@ Advisor [7386921074](https://github.com/oowanghuan/ai-coding-template/issues/3#i
 通过后才提升固定副本。作者测试结果见[返工证据](evidence/issue15-task-loop/quota-revision/README.md)。
 该修复不关闭#15；自然无新评论连续交付、真实额度恢复和Lite仍待验收。
 
+### 16.44.2 续做停用/改绑竞态返工
+
+Advisor [7388500285](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7388500285)
+确认通知额度绕行在源码层关闭，但要求修复续做未复读本地绑定的问题。新任务add、
+当轮start及下轮恢复已知队列start三处，在最后只读检查后、写intent前复读当前启用
+绑定并与入口绑定完整比对。撤销/改绑即阻断，已入队记录保留，未知start只对账。
+目标授权和旧有限批次使用同一三处检查，不因旧线程仍idle而继续写入。
+作者在A01复现16个失败，修订后144方法通过；旧故障注入夹具补齐真实入口必需的
+绑定文件，首次修订的2个夹具失败也保留。通知与两种续做路径的模拟输入及实际写
+调用次数见[绑定返工证据](evidence/issue15-task-loop/binding-revision/README.md)。
+非作者隔离报告尚未取得，精确候选仍不得提升；Owner无需重复裁定已授权工作。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -1837,14 +1849,14 @@ Advisor [7386921074](https://github.com/oowanghuan/ai-coding-template/issues/3#i
         "A01 negative cases",
         "Fixed-file promotion and rollback evidence"
       ],
-      "updated_at": "2026-12-03T18:00:00Z",
-      "blocked_reason": "Advisor REVISE 7386921074: shared notification quota gate revised; exact non-author isolated validation and re-review required before promotion",
+      "updated_at": "2026-12-03T19:00:00Z",
+      "blocked_reason": "Advisor REVISE 7388500285: continuation binding revalidation revised; exact non-author A01 execution and re-review required before promotion",
       "progress": {
-        "checkpoint": "6e03bf366220646c3f53b23922ca098c19473766",
-        "milestone": "Notification quota bypass reproduced and fixed; shared resource gate, persistent event and binding revalidation awaiting independent review",
+        "checkpoint": "fcb6043d75efbc08a96c4870d21c2cd65d00e4a9",
+        "milestone": "Continuation binding-revocation race reproduced and fixed at all three writes; goal and legacy admission matrix plus notification call counts retained; independent execution pending",
         "evidence_refs": [
           "docs/v4/CASE_STUDY_SELF_HOSTING.md",
-          "docs/v4/evidence/issue15-task-loop/quota-revision/README.md"
+          "docs/v4/evidence/issue15-task-loop/binding-revision/README.md"
         ]
       }
     },

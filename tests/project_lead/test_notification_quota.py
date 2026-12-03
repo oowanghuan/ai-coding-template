@@ -6,7 +6,17 @@ import test_session_delivery as legacy
 
 class NotificationQuotaTests(unittest.TestCase):
     setUp = legacy.DeliveryTests.setUp
-    deliver = legacy.DeliveryTests.deliver
+    def deliver(self, client, comment=legacy.COMMENT):
+        try: return legacy.DeliveryTests.deliver(self, client, comment)
+        finally:
+            names = client.writes()
+            print(json.dumps({'notification_admission_probe': {
+                'scenario': self._testMethodName,
+                'thread_status': client.metadata['status']['type'],
+                'quota_after_call': client.quota,
+                'writes': {name: names.count(name) for name in
+                           ('thread/queue/add', 'thread/queue/start', 'turn/steer')},
+                'queued_rows': len(client.rows)}}), flush=True)
     record = legacy.DeliveryTests.record
     history = legacy.DeliveryTests.history
     lost_start = legacy.DeliveryTests.lost_start

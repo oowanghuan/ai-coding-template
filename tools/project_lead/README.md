@@ -110,6 +110,13 @@ Quota loss after add leaves the original `queued` record and row intact; recover
 may start that exact row once. `start_intent` is never retried, regardless of
 quota recovery. Notifications use their existing binding authority; task
 continuations additionally require the current work authorization and ledger.
+All three continuation write sites (new add, same-run start and recovered queued
+start) re-read the enabled local binding after the final read-only checks and
+before persisting the write intent. An idle old thread cannot override local
+disable/rebinding. A known queued event remains intact on rejection; an unknown
+start continues read-only reconciliation. The existing broker lock must also be
+held by authorized local rebinding/stopping operations; the native API has no
+transaction combining local configuration and a remote write.
 
 The current app-server metadata read returned `ordinaryUsageAllowed=true` without
 requesting reserve or reset credits. This proves the read interface is available,

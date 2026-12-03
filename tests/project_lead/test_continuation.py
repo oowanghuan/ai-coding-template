@@ -155,6 +155,7 @@ class PulseTests(unittest.TestCase):
             with self.subTest(fail=fail):
                 # Independent local receipts for each fault, never erase a live intent.
                 target=self.base/fail;target.mkdir();c.atomic(target/'continuation-config.json',self.cfg)
+                c.atomic(target/'session-binding.json',self.binding)
                 fake=Fake();fake.fail=fail
                 with self.assertRaises(TimeoutError):asyncio.run(c.pulse(target,self.api,fake,self.binding,self.time))
                 writes=list(fake.writes());self.plan['items'][0]['progress']['checkpoint']+='-changed'

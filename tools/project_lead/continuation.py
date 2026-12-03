@@ -289,6 +289,7 @@ async def pulse(base,api,client,binding,at=None):
                 if api(selected['ref'])['object']['sha']!=selected['head'] or read(base/'continuation-config.json',{})!=cfg or not owner_ledger_matches(api,cfg):return blocked('queued activation authority/Owner ledger changed; foreground reconciliation required')
                 if local_expired(cfg,clock()) or expired(plan['expires_at'],clock()) or expired(match.get('authorization_expires_at'),clock()):return blocked('activation expired before start')
                 if await inspect_thread(client,binding)!='idle':return {'state':'queued','reason':'thread changed before queued start'}
+                if binding_from(base)!=binding:return blocked('session binding disabled or changed before queued start')
                 r['delivery_state']='start_intent';atomic(directory/(r['event'].split(':')[1]+'.json'),r)
                 result=await client.call('thread/queue/start',{'threadId':binding['thread_id'],'queuedSubmissionId':r['queued_id']})
                 r.update(delivery_state='accepted',turn_id=result['turn']['id']);atomic(directory/(r['event'].split(':')[1]+'.json'),r)
@@ -348,6 +349,7 @@ async def pulse(base,api,client,binding,at=None):
     path=directory/(identity+'.json')
     if path.exists():return blocked('activation identity already exists; no overwrite')
     if local_expired(cfg,clock()) or expired(plan['expires_at'],clock()) or expired(item.get('authorization_expires_at'),clock()):return blocked('activation expired before add')
+    if binding_from(base)!=binding:return blocked('session binding disabled or changed before add')
     atomic(path,record)
     added=await client.call('thread/queue/add',{'threadId':binding['thread_id'],'clientUserMessageId':client_id,'input':inputs})
     queued=added['queuedSubmission'];record.update(delivery_state='queued',queued_id=queued['id']);atomic(path,record)
@@ -363,6 +365,7 @@ async def pulse(base,api,client,binding,at=None):
         return {'state':'queued','event':event,'reason':'authority/config changed after add; no start'}
     if local_expired(cfg,clock()) or expired(plan['expires_at'],clock()) or expired(item.get('authorization_expires_at'),clock()):return {'state':'queued','event':event,'reason':'activation expired after add; no start'}
     if await inspect_thread(client,binding)!='idle':return {'state':'queued','event':event,'reason':'thread changed before start'}
+    if binding_from(base)!=binding:return blocked('session binding disabled or changed before start',event=event,delivery_state='queued')
     record['delivery_state']='start_intent';atomic(path,record)
     started=await client.call('thread/queue/start',{'threadId':binding['thread_id'],'queuedSubmissionId':record['queued_id']})
     record.update(delivery_state='accepted',turn_id=started['turn']['id']);atomic(path,record)
