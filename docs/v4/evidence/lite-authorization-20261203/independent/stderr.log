@@ -1,0 +1,89 @@
+test_authorized_task_can_use_original_claim_only_with_registered_worker (test_task_authorization.AuthorizationTests) ... ok
+test_changed_draft_cannot_reuse_original_registration (test_task_authorization.AuthorizationTests) ... ok
+test_changed_installation_between_source_observations_is_refused (test_task_authorization.AuthorizationTests) ... ok
+test_dirty_scope_and_changed_guide_rejected (test_task_authorization.AuthorizationTests) ... ok
+test_exact_grant_preserves_other_authority_and_does_not_claim (test_task_authorization.AuthorizationTests) ... ok
+test_exact_operation_replays_before_stale_revision_even_after_file_removed (test_task_authorization.AuthorizationTests) ... ok
+test_expiration_while_file_checks_run_is_rejected_at_commit (test_task_authorization.AuthorizationTests) ... ok
+test_expired_or_overlong_grants_rejected (test_task_authorization.AuthorizationTests) ... ok
+test_foreign_actor_and_stale_or_boolean_revision_rejected (test_task_authorization.AuthorizationTests) ... ok
+test_full_initial_wp_binding_rejects_changed_blockers_or_risk (test_task_authorization.AuthorizationTests) ... ok
+test_lock_free_validation_and_final_cas_refuses_same_revision_change (test_task_authorization.AuthorizationTests) ... ok
+test_lost_receipt_does_not_create_second_grant (test_task_authorization.AuthorizationTests) ... ok
+test_new_operation_cannot_grant_again_and_changed_actor_cannot_replay (test_task_authorization.AuthorizationTests) ... ok
+test_paused_unknown_and_exhausted_budget_are_not_changed (test_task_authorization.AuthorizationTests) ... ok
+test_real_cli_authorization_and_usage (test_task_authorization.AuthorizationTests) ... ok
+test_registration_receipt_intent_and_result_are_checked (test_task_authorization.AuthorizationTests) ... ok
+test_strict_payload_rejects_broader_rights_and_unconfirmed_risk (test_task_authorization.AuthorizationTests) ... ok
+test_changed_intent_or_new_operation_cannot_duplicate_original_task (test_task_registration.RegistrationTests) ... ok
+test_commit_receipt_loss_reconciles_original_operation_once (test_task_registration.RegistrationTests) ... ok
+test_dirty_tracked_and_existing_untracked_inputs_are_preview_only (test_task_registration.RegistrationTests) ... ok
+test_file_change_after_last_draft_read_is_rechecked_before_commit (test_task_registration.RegistrationTests) ... ok
+test_foreign_actor_and_stale_or_boolean_revision_rejected (test_task_registration.RegistrationTests) ... ok
+test_missing_target_is_allowed_without_creating_it (test_task_registration.RegistrationTests) ... ok
+test_new_task_identity_cannot_relabel_overlapping_unknown_effects (test_task_registration.RegistrationTests) ... ok
+test_non_overlapping_revision_update_during_validation_is_not_overwritten (test_task_registration.RegistrationTests) ... ok
+test_original_cli_exposes_registration_without_another_state_store (test_task_registration.RegistrationTests) ... ok
+test_paused_project_cannot_register_but_unknown_budget_is_not_replenished (test_task_registration.RegistrationTests) ... ok
+test_register_preserves_blocked_planned_definition_and_all_existing_authority (test_task_registration.RegistrationTests) ... ok
+test_same_operation_replays_before_stale_revision_and_does_not_recreate_task (test_task_registration.RegistrationTests) ... ok
+test_slow_validation_releases_authority_lock_and_same_revision_change_loses_cas (test_task_registration.RegistrationTests) ... ok
+test_staged_scope_change_is_not_ignored_when_worktree_matches_head (test_task_registration.RegistrationTests) ... ok
+test_tampered_definition_or_context_cannot_become_authority (test_task_registration.RegistrationTests) ... ok
+test_unknown_effects_in_independent_scope_remain_unchanged (test_task_registration.RegistrationTests) ... ok
+test_actual_dirty_document_and_new_file_observed_without_fabricated_tests (test_lite_intake.LiteIntakeTests) ... ok
+test_execution_authority_fields_cannot_be_smuggled_into_request (test_lite_intake.LiteIntakeTests) ... ok
+test_installation_journal_change_during_draft_is_detected (test_lite_intake.LiteIntakeTests) ... ok
+test_malformed_request_is_rejected_without_project_mutation (test_lite_intake.LiteIntakeTests) ... ok
+test_missing_store_mutex_is_created_and_reported_separately_from_authority (test_lite_intake.LiteIntakeTests) ... ok
+test_new_scope_parent_becoming_a_file_is_rejected (test_lite_intake.LiteIntakeTests) ... ok
+test_real_cli_needs_only_request_and_root (test_lite_intake.LiteIntakeTests) ... ok
+test_same_revision_authority_change_during_read_is_detected (test_lite_intake.LiteIntakeTests) ... ok
+test_scope_changes_during_draft_are_detected (test_lite_intake.LiteIntakeTests) ... ok
+test_scope_escape_code_rules_and_directory_inputs_rejected (test_lite_intake.LiteIntakeTests) ... ok
+test_symlink_hardlink_and_executable_document_refused (test_lite_intake.LiteIntakeTests) ... ok
+test_template_authority_delivery_and_policy_claims_are_not_inherited (test_lite_intake.LiteIntakeTests) ... ok
+test_three_fields_generate_valid_planned_task_without_grant_or_state_write (test_lite_intake.LiteIntakeTests) ... ok
+test_unknown_installation_or_changed_guide_does_not_get_invented_pin (test_lite_intake.LiteIntakeTests) ... ok
+test_authorization_budget_quota_and_pause_block_claim (test_local.LocalTests) ... ok
+test_before_commit_preserves_authority (test_local.LocalTests) ... ok
+test_cli_failed_run_replay_stays_failed_and_does_not_launch (test_local.LocalTests) ... ok
+test_cli_success_receipt_replay_preserves_result (test_local.LocalTests) ... ok
+test_commit_crash_replay_and_payload_mismatch (test_local.LocalTests) ... ok
+test_created_worktree_can_reconcile_without_duplicate (test_local.LocalTests) ... ok
+test_expired_reservation_reclaims_with_new_token (test_local.LocalTests) ... ok
+test_launch_intent_is_not_retried (test_local.LocalTests) ... ok
+test_no_sandbox_fallback_on_nested_launch_failure (test_local.LocalTests) ... ok
+test_partial_worktree_cannot_be_reconciled_as_complete (test_local.LocalTests) ... ok
+test_path_escape_symlink_and_hardlink_refused (test_local.LocalTests) ... ok
+test_process_started_failure_is_stopped_not_accepted (test_local.LocalTests) ... ok
+test_protocol_01_stays_strict_and_02_requires_known_execution_baseline (test_local.LocalTests) ... ok
+test_real_crash_after_atomic_write_reconciles_on_restart (test_local.LocalTests) ... ok
+test_real_process_race_has_one_winner (test_local.LocalTests) ... ok
+test_reserved_start_and_controlled_delivery (test_local.LocalTests) ... skipped 'nested Seatbelt unavailable; full runner integration requires independent isolated host'
+test_revoke_fences_old_delivery_and_preserves_workspace (test_local.LocalTests) ... ok
+test_sandbox_denies_network_host_read_write_and_credentials (test_local.LocalTests) ... skipped 'nested Seatbelt unavailable; policy/worker is separately tested by trusted outer harness'
+test_scope_conflict_and_capacity (test_local.LocalTests) ... ok
+test_two_actual_workers_inherit_outer_sandbox_and_submit (test_local.LocalTests) ... ok
+test_two_isolated_runners_capture_distinct_deliveries (test_local.LocalTests) ... skipped 'nested Seatbelt unavailable; not counted as end-to-end runner acceptance'
+test_unauthorized_actor_cannot_claim_or_revoke (test_local.LocalTests) ... ok
+test_unknown_worktree_intent_blocks_reassignment (test_local.LocalTests) ... ok
+test_unmet_dependency (test_local.LocalTests) ... ok
+test_worker_registration_owner_only_and_immutable (test_local.LocalTests) ... ok
+test_wrong_epoch_token_and_expired_lease (test_local.LocalTests) ... ok
+
+----------------------------------------------------------------------
+Ran 73 tests in 174.183s
+
+OK (skipped=3)
+test_competing_intent_preserves_winning_grant (__main__.IndependentAuthorizationTests) ... ok
+test_late_hardlink_during_final_source_pass_is_rejected (__main__.IndependentAuthorizationTests) ... ok
+test_replay_after_revocation_and_pause_preserves_restrictions (__main__.IndependentAuthorizationTests) ... ok
+test_same_operation_real_reentry_commits_one_grant (__main__.IndependentAuthorizationTests) ... ok
+test_unknown_other_scope_is_not_resolved_by_authorization (__main__.IndependentAuthorizationTests) ... ok
+test_unknown_other_task_after_registration_blocks_overlap (__main__.IndependentAuthorizationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 28.834s
+
+OK
