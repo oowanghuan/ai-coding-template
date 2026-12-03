@@ -1,5 +1,10 @@
 # WP-303：准确文档任务的显式有限授权
 
+Advisor[7363461331](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7363461331)
+已对完整受审`aa55df952d9f932937ca335ac57e45ca6a730361`给限定建议GO，仅覆盖本组件。
+Advisor只读核对，非作者实跑与其结论分开；后续文档HEAD不改变评审对象，也不授予
+部署、真实执行或自动续做权限。
+
 Owner本次要求继续前台工作，沿既有OD-09补已登记planned任务与原执行权检查之间的
 缺口。作者为authorization_path，独立工程核查为authorization_acceptance，Project
 Lead负责集成、静态复核及原Store并发回归。产品实现与Project Lead自动激活预算无关，

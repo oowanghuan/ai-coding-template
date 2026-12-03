@@ -1669,6 +1669,30 @@ available和初始host是明确合成前置，不当成已交付真实项目预�
 请审并全分页137条逐字读回；PR13已按最终授权组件更新，保持Draft和原base。
 后续文档HEAD不改变评审对象，Advisor意见待回。
 
+## 16.42 2026-12-03：文档有限授权限定GO与真实通知回执
+
+全分页138条读取Advisor
+[7363461331](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7363461331)，
+对完整受审`aa55df952d9f932937ca335ac57e45ca6a730361`、实现
+`07fe5c55cf2a0372559eb4ccdf6efb0387d5729d`给建议GO，仅限受信本地控制器为已登记
+单个文档任务记录有限授权。Advisor只读核对源码、版本绑定和公开日志，未执行
+代码；此前非作者70通过/3跳过及6反例、单列23并发维持原范围，不重新计数。
+没有新代码整改要求，不重跑未变化的测试或把GO当开工、部署、合入/自动续做许可。
+
+[真实自然通知证据](evidence/notification-restore-20261203/authorization-review-delivery/)：
+08:25及08:40新加坡自然周期均读137条/pending0/continuation disabled。
+新意见创建于08:40:37，晚于08:40那轮读取；下一08:55:05.103–08.891读138条，
+pending1。原通知于08:55:08.867记录queued，返回existing session busy or unloaded。
+本意见随后实际进入原绑定模型输入，模型核对线程、正文和原记录后于08:55:48.688
+调用可信helper生成独立ACK；原31通知ACK字节保持，历史研发激活仍7，预算0。
+保留queued原记录，不补写accepted，不手动重投；实际接收不等于已证明broker
+queue/start或恰好一次idle唤醒。08:40为空，故也不是相邻两轮完整通知闭环。
+
+接受评审边界：actor/决定引用仍依赖受信调用方，文件检查后可能变化；领活/启动
+仍须核对当时授权、输入与launcher准入。真实新机领活、额度耗尽保全、有效预算内
+恢复后一次交付和完整Lite仍待实测。当前仅运维收口，不修改产品代码、候选部署、
+真实环境或自动预算；下一自然09:10核对新事件去重，完整运维验收仍未宣布通过。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
