@@ -106,6 +106,17 @@ class ConsoleTests(unittest.TestCase):
         self.assertEqual(receipt['flow_checks'], 20)
         self.assertEqual(receipt['failed'], 0)
 
+    def test_fixed_local_bridge_fetch_and_original_client_reconciliation(self):
+        # Prepared only; future harness must admit this exact runtime separately.
+        self.assertEqual(os.environ.get('V4_OUTER_SEATBELT'), '1')
+        result = subprocess.run([os.environ['V4_TEST_JS'], '--std',
+            str(ROOT/'tests/console/bootstrap.js'), str(ROOT/'tests/console/bridge_checks.js'),
+            str(ROOT/'apps/resource-console')], capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        receipt = json.loads(result.stdout.splitlines()[-1])
+        self.assertEqual(receipt['bridge_checks'], 9)
+        self.assertEqual(receipt['failed'], 0)
+
     def test_local_assets_csp_and_accessible_unique_elements(self):
         class Page(HTMLParser):
             def __init__(self):

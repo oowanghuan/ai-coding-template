@@ -1,0 +1,274 @@
+"""Inactive, bounded HTTP dispatch for a separately admitted trusted bootstrap.
+
+No sockets, server, filesystem reads, token generation or approval injection.
+The caller generates a fresh 256-bit random capability (64 lowercase hex chars),
+keeps it out of HTTP request URLs/logs/static assets, binds only the exact IPv4 loopback origin,
+and supplies reviewed immutable resource bytes. Length is not proof of entropy.
+Pass raw header pairs: collapsing duplicate headers before this boundary loses
+security evidence. Bound request-line/header/body reads BEFORE buffering them;
+reject unsupported framing before reading a body, and close every connection.
+
+Returned bytes are not proof of delivery. After a response with the internal
+mutation_possible flag, a failed write must call mark_delivery_unknown(), never
+retry a controller action. The flag is wrapper metadata, not an HTTP field.
+Preflight errors/static reads cannot poison mutation state by aborting delivery.
+This in-memory latch
+does not replace bootstrap fencing, durable original requests or restart recovery.
+After transport uncertainty, read projections conservatively report reconciliation
+and no writable phase; this is a transport restriction, not a Store mutation.
+Construction and mark_delivery_unknown are trusted APIs, never browser actions.
+"""
+import hmac
+import json
+import re
+import threading
+
+MAX_BODY = 128 * 1024
+MAX_RESPONSE = 262144
+RESOURCE_TYPES = {
+    '/': 'text/html; charset=utf-8', '/index.html': 'text/html; charset=utf-8',
+    '/app.js': 'text/javascript; charset=utf-8',
+    '/model.js': 'text/javascript; charset=utf-8',
+    '/demo.js': 'text/javascript; charset=utf-8',
+    '/task-flow.js': 'text/javascript; charset=utf-8',
+    '/local-bridge.js': 'text/javascript; charset=utf-8',
+    '/styles.css': 'text/css; charset=utf-8',
+}
+ACTIONS = frozenset(('describe', 'draft', 'register', 'authorize', 'status'))
+READ_ACTIONS = frozenset(('describe', 'status'))
+SECURITY_HEADERS = {
+    'Cache-Control': 'no-store', 'Pragma': 'no-cache',
+    'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'no-referrer', 'Cross-Origin-Resource-Policy': 'same-origin',
+    'Cross-Origin-Opener-Policy': 'same-origin',
+    'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; "
+        "img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; "
+        "form-action 'none'; frame-ancestors 'none'",
+    'Connection': 'close',
+}
+
+
+def exact(value, fields):
+    if type(value) is not dict or set(value) != set(fields.split()):
+        raise ValueError('shape')
+
+
+def text(value, *, nullable=False, limit=2048):
+    if nullable and value is None:
+        return
+    if (type(value) is not str or not 0 < len(value) <= limit or '\x00' in value
+            or any(0xD800 <= ord(char) <= 0xDFFF for char in value)):
+        raise ValueError('text')
+
+
+def strings(value, maximum=16):
+    if type(value) is not list or not 1 <= len(value) <= maximum:
+        raise ValueError('list')
+    for item in value:
+        text(item)
+
+
+def acceptance(value):
+    exact(value, 'positive negative')
+    strings(value['positive']); strings(value['negative'])
+
+
+def public_flow(value):
+    """Accept only the existing public projection, never a raw controller object."""
+    exact(value, 'format source project_id handle wp_id goal allowed_paths acceptance '
+        'registration authorization task_state revision consistency_error_count '
+        'reconciliation_required writable_phase execution_admission worker_execution_supported')
+    if (value['format'] != 'lite-console-flow/1' or value['source'] != 'synthetic_fixture'
+            or value['execution_admission'] != 'not_checked'
+            or value['worker_execution_supported'] is not False
+            or value['writable_phase'] not in ('none', 'register', 'authorize')):
+        raise ValueError('unsupported projection')
+    for field in ('project_id', 'handle', 'wp_id', 'goal'):
+        text(value[field])
+    strings(value['allowed_paths']); acceptance(value['acceptance'])
+    text(value['task_state'], nullable=True)
+    for field in ('revision', 'consistency_error_count'):
+        if type(value[field]) is not int or not 0 <= value[field] <= 2**53 - 1:
+            raise ValueError('integer')
+    if type(value['reconciliation_required']) is not bool:
+        raise ValueError('boolean')
+    registration = value['registration']; exact(registration, 'operation_id status')
+    text(registration['operation_id'])
+    if registration['status'] not in ('absent', 'committed'):
+        raise ValueError('receipt')
+    grant = value['authorization']
+    exact(grant, 'input_available operation_id receipt_status current_state expires_at')
+    if type(grant['input_available']) is not bool or grant['receipt_status'] not in ('absent', 'committed'):
+        raise ValueError('receipt')
+    for field in ('operation_id', 'current_state', 'expires_at'):
+        text(grant[field], nullable=True)
+
+
+def public_result(action, value):
+    if action != 'describe':
+        public_flow(value)
+        return
+    exact(value, 'format source project_id allowed_paths handle flow worker_execution')
+    if (value['format'] != 'lite-console-flow/1' or value['source'] != 'synthetic_fixture'
+            or value['worker_execution'] is not False):
+        raise ValueError('unsupported projection')
+    text(value['project_id']); text(value['handle'], nullable=True)
+    strings(value['allowed_paths'])
+    if value['flow'] is not None:
+        public_flow(value['flow'])
+
+
+def pairs_object(pairs):
+    value = {}
+    for key, item in pairs:
+        if key in value:
+            raise ValueError('duplicate key')
+        value[key] = item
+    return value
+
+
+def no_number(_):
+    raise ValueError('non-integer number')
+
+
+def request_payload(action, payload):
+    if action == 'describe':
+        exact(payload, '')
+    elif action == 'draft':
+        exact(payload, 'goal allowed_paths acceptance')
+        text(payload['goal']); strings(payload['allowed_paths']); acceptance(payload['acceptance'])
+    else:
+        exact(payload, 'handle' if action == 'status' else 'handle confirm')
+        if type(payload['handle']) is not str or not re.fullmatch('[0-9a-f]{32}', payload['handle']):
+            raise ValueError('handle')
+        if action != 'status' and payload['confirm'] is not True:
+            raise ValueError('confirmation')
+
+
+class ConsoleTransport:
+    def __init__(self, *, controller, origin, capability, resources):
+        match = re.fullmatch(r'http://127\.0\.0\.1:([1-9][0-9]{0,4})', origin) if type(origin) is str else None
+        if match is None or int(match[1]) > 65535:
+            raise ValueError('fixed nonzero IPv4 loopback origin required')
+        if type(capability) is not str or not re.fullmatch('[0-9a-f]{64}', capability):
+            raise ValueError('trusted random 256-bit hex capability required')
+        if not callable(getattr(controller, 'handle', None)):
+            raise ValueError('trusted controller handle required')
+        if (type(resources) is not dict or not resources or set(resources) - set(RESOURCE_TYPES)
+                or any(type(data) is not bytes or len(data) > 2 * 1024 * 1024 for data in resources.values())
+                or sum(map(len, resources.values())) > 8 * 1024 * 1024):
+            raise ValueError('bounded fixed static resources required')
+        # Static assets cannot be a capability distribution/bootstrap endpoint.
+        if any(capability.encode('ascii') in data for data in resources.values()):
+            raise ValueError('capability in static resource')
+        self._controller = controller
+        self._origin = origin
+        self._host = origin[len('http://'):]
+        self._authorization = ('Bearer ' + capability).encode('ascii')
+        self._capability = capability.encode('ascii')
+        self._resources = dict(resources)
+        self._blocked = False
+        self._lock = threading.RLock()
+
+    @staticmethod
+    def _response(status, body, content_type='application/json; charset=utf-8', *, mutation_possible=False):
+        headers = dict(SECURITY_HEADERS, **{'Content-Type': content_type, 'Content-Length': str(len(body))})
+        return dict(status=status, headers=headers, body=body, mutation_possible=mutation_possible)
+
+    def _error(self, status, category, reconcile=False, *, mutation_possible=False):
+        body = json.dumps(dict(ok=False, error=category, reconciliation_required=reconcile),
+                          separators=(',', ':')).encode('ascii')
+        return self._response(status, body, mutation_possible=mutation_possible)
+
+    def mark_delivery_unknown(self):
+        """Trusted wrapper calls on output failure; no retry or new operation."""
+        with self._lock:
+            self._blocked = True
+
+    def handle_request(self, method, target, headers, body):
+        """Return status/headers/body and internal mutation_possible metadata.
+
+        Headers MUST preserve duplicates. Never send metadata as an HTTP field.
+        """
+        with self._lock:
+            try:
+                if type(method) is not str or type(target) is not str or len(target) > 256 or type(body) is not bytes:
+                    raise ValueError('request')
+                if type(headers) not in (list, tuple) or len(headers) > 64:
+                    raise ValueError('headers')
+                parsed = {}; total = 0
+                for pair in headers:
+                    if type(pair) not in (list, tuple) or len(pair) != 2:
+                        raise ValueError('header pair')
+                    key, value = pair
+                    if (type(key) is not str or type(value) is not str
+                            or not re.fullmatch(r'[A-Za-z0-9-]{1,64}', key)
+                            or any(ord(c) < 32 or ord(c) > 126 for c in value)
+                            or key.lower() in parsed):
+                        raise ValueError('header')
+                    total += len(key) + len(value)
+                    if total > 16384:
+                        raise ValueError('headers too large')
+                    parsed[key.lower()] = value
+                if parsed.get('host') != self._host:
+                    return self._error(403, 'request_denied')
+                if ('origin' in parsed and parsed['origin'] != self._origin
+                        or parsed.get('sec-fetch-site') not in (None, 'none', 'same-origin')):
+                    return self._error(403, 'request_denied')
+                if any(key in parsed for key in ('transfer-encoding', 'content-encoding', 'expect')):
+                    raise ValueError('unsupported framing')
+                if len(body) > MAX_BODY:
+                    return self._error(413, 'request_too_large')
+                if method == 'GET':
+                    if body or parsed.get('content-length') not in (None, '0'):
+                        raise ValueError('GET body')
+                    if target not in self._resources:
+                        return self._error(404, 'not_found')
+                    return self._response(200, self._resources[target], RESOURCE_TYPES[target])
+                if method != 'POST':
+                    return self._error(405, 'method_not_allowed')
+                if target != '/api/flow':
+                    return self._error(404, 'not_found')
+                if parsed.get('origin') != self._origin:
+                    return self._error(403, 'request_denied')
+                if not hmac.compare_digest(parsed.get('authorization', '').encode('ascii'), self._authorization):
+                    return self._error(403, 'request_denied')
+                if parsed.get('content-type') not in ('application/json', 'application/json; charset=utf-8'):
+                    return self._error(415, 'unsupported_media_type')
+                if parsed.get('content-length') != str(len(body)):
+                    raise ValueError('exact length required')
+                envelope = json.loads(body.decode('utf-8'), object_pairs_hook=pairs_object,
+                                      parse_constant=no_number, parse_float=no_number)
+                exact(envelope, 'action payload')
+                action = envelope['action']; payload = envelope['payload']
+                if type(action) is not str or action not in ACTIONS:
+                    raise ValueError('action')
+                request_payload(action, payload)
+            except (ValueError, TypeError, RecursionError):
+                return self._error(400, 'invalid_request')
+            if self._blocked and action not in READ_ACTIONS:
+                return self._error(409, 'reconciliation_required', True)
+            mutation_possible = action not in READ_ACTIONS
+            try:
+                # Exactly one call; after entering it even an exception may hide a write.
+                result = self._controller.handle(action, payload)
+                public_result(action, result)
+                # Detach the projection before adding the transport-only restriction.
+                result = json.loads(json.dumps(result, ensure_ascii=True, allow_nan=False))
+                public_result(action, result)
+                if self._blocked:
+                    view = result['flow'] if action == 'describe' else result
+                    if view is not None:
+                        view['reconciliation_required'] = True
+                        view['writable_phase'] = 'none'
+                response = json.dumps(dict(ok=True, result=result), ensure_ascii=True,
+                                      allow_nan=False, separators=(',', ':')).encode('ascii')
+                if len(response) > MAX_RESPONSE or self._capability in response:
+                    raise ValueError('unsafe response')
+                # Validate the actual output bytes as well; a mutable controller
+                # result must not acquire private fields between check and encode.
+                public_result(action, json.loads(response)['result'])
+                return self._response(200, response, mutation_possible=mutation_possible)
+            except Exception:
+                self._blocked = True
+                return self._error(409, 'reconciliation_required', True, mutation_possible=mutation_possible)

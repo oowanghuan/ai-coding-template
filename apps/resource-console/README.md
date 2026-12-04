@@ -28,7 +28,7 @@ available 只表示快照记录状态；即使记录为可用，认证/授权未
 
 新增「首个文档任务」源码入口：预览 → 确认登记 → 使用已有有限批准。默认未连接，
 所有操作禁用；快照、演示和清除快照都不建立或撤销操作项目绑定。静态 HTML 的
-CSP 仍禁止网络；没有服务、URL 配置、认证桥或 live bootstrap，本轮不可端到端运行。
+CSP 仍禁止网络；新增本机服务/认证桥/bootstrap 源码尚未激活，本轮不可端到端运行。
 
 `task-flow.js` 的 `bindTrustedAdapter(send)` 只供以后独立审查过的可信 bootstrap
 绑定一次固定回调，不是认证措施。后端 `framework/lite/console_flow.py` 复用
@@ -39,8 +39,8 @@ CSP 仍禁止网络；没有服务、URL 配置、认证桥或 live bootstrap，
 
 控制器必须沿既有持久证据机制保全完整原输入和 attempted 记录，并同步返回 True；
 失败不得写 Store。恢复须排除其他实例/进程写者、读取最新完整 bundle，不能用旧
-pre-attempt 输入或 fresh=True 伪装恢复。模块的 RLock 仅保护单实例；此轮不新增
-PMO 数据库、磁盘存储实现、HTTP 服务或部署。原 operation ID、原 payload、CAS 和
+pre-attempt 输入或 fresh=True 伪装恢复。ConsoleFlow 的 RLock 仅保护单实例；
+下述新增 bootstrap 补合作进程锁与原输入磁盘实现，仍不建立 PMO 数据库或实际部署。原 operation ID、原 payload、CAS 和
 回执都绑定保留；缺少原输入、尝试后没有回执、冲突或一致性问题时保持阻塞。
 
 写入前可编辑并重新预览，旧 handle 随之失效。编辑后必须重新预览才可登记；已有
@@ -49,7 +49,7 @@ PMO 数据库、磁盘存储实现、HTTP 服务或部署。原 operation ID、�
 已保全 handle，不能创建新请求代替。页面关闭不是撤销写入，持久恢复由可信控制器
 负责。授权记录/到期时间均为 Store 观察，不推算当前有效，也不启动 Worker。
 
-尚缺：独立准入的执行域、固定可信 bootstrap/运输与写者 fencing、实际前后端联通、
+尚缺：独立准入的执行域与准确启动器、下述桥的运行验证、实际前后端联通、
 执行/独立验收/中断恢复用户旅程。这里没有把登记、导出或按钮点击算成 Store 验收。
 
 `demo.js` 仅是展示形状的 UI 夹具，不宣称通过完整项目协议校验，也不是当前机器
@@ -67,3 +67,36 @@ Advisor 7407503201 后续源码修订：验收对象的 positive/negative 字段
 分别逐项比较两个数组，仍拒绝判据内容、长度、数组顺序或正负归属变化。补充预览、
 状态复读两个键序正例及两组变更反例，客户端检查源由 16 增至 20，仍全部 not_run。
 当前执行域/可信连接缺口不变，详情修复仅在 Advisor 明确范围内获得源码 GO。
+
+## 本机连接桥源码（尚未激活）
+
+- `ConsoleBootstrap` 接收可信调用方固定的项目、actor、文档范围及项目树外已有私有
+  artifact 目录；持有整个生命周期的非阻塞 flock，锁 inode 不删除。原输入保存为
+  逐版本证据链，文件和目录 fsync 后才允许 Store 写入；恢复严格核对最新 head、
+  所有版本、绑定及回执，缺序列/未知尾部/失败保全阻塞，不用 fresh 重置。
+- 该锁仅约束同机、同 artifact 目录的合作控制器，不隔离恶意同身份进程、其他目录、
+  绕过 bootstrap 的 Store 写者、原生 Worker 或另一台机器。调用方必须保持唯一受信
+  controller，并在整个服务期间持有 bootstrap。fork/关闭后不能继续使用实例。
+- `ConsoleTransport` 只做请求分派；固定 IPv4 loopback origin、精确 Host/Origin、
+  256-bit 随机 capability 的 Bearer 头、无 CORS。仅固定静态资产和五个原动作，严格
+  JSON/重复键/头/长度校验；没有浏览器提供 root/actor/批准/命令/签名 pins 的入口。
+- `console_server.open_console_server` 是供以后准确受审启动器调用的显式绑定 API，
+  不是已部署服务或可直接启动的 CLI。仅绑定 127.0.0.1 的指定非特权端口，单线程，
+  请求行2KiB、头总16KiB/64行、正文128KiB，读取总期限5秒（不声称控制器处理也有
+  5秒硬中断）。拒绝重复头、TE/CL歧义、Content-Encoding、Expect和Upgrade并关闭连接。
+  不记录请求/令牌；只有可能已交控制器的变更响应丢失才锁定写入，不因取消静态GET封锁任务。
+- `console_resources` 只从可信保护的准确资产集合预读字节；服务版 index 的 meta CSP
+  与 HTTP CSP 同为 connect-src self，并增加 `local-bridge.js`，原静态文件保持 none。
+  此方法不是源代码哈希准入工具；启动器仍须保证资产与代码版本受审且不被候选改写。
+- capability 由可信启动器每次随机生成，只通过本机入口的 `#v4-cap=...` fragment
+  交给浏览器，不放 query、页面资产、日志或持久存储。客户端先清除 fragment，再绑定
+  一次固定回调；没有合法入口就不发请求。请求不带cookie、不跟随重定向、不重试。
+  响应流限制512KiB；失去变更响应后，原客户端保留原句柄并只读核对。
+
+新增15个bootstrap、16个transport、10个server测试方法及9个client bridge检查均已
+准备，全部 **not_run**。server测试源包含实际合成Store→HTTP→登记→关闭→恢复旅程，
+但没有执行；callback/HTTP测试源不等于真实浏览器。QuickJS的ASCII解码夹具不证明
+浏览器Unicode解码行为。旧测试不重复计入本轮通过数。
+
+当前没有运行URL或已启动服务。恢复运行必须先取得准确环境/启动器独立准入；旧M5
+A01和一次B失败结论保持，不因源码已写而开放宿主执行、额外容器或供应商调用。
