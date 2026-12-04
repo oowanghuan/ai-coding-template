@@ -11,8 +11,9 @@ Owner明确授权全面接管、启用轮询和#15目标型持续推进，见OD-
 旧7/8过期预算保留，新目标授权另记；准确候选独立评审和自然自主交付仍待完成。
 12月4日Owner明确批准OD-11子代理并行。#15准确eb15be6已获7389971928源码GO；
 非作者A01复跑发现队列编辑缺口，修订0e54bad后155已有+15独立探针全过并获限定GO。
-04:08 UTC已提升准确固定副本且核验文件回退；WP-302撤销恢复实现与WP-303导出集成
-并行进行。B环境探针未批准，自然连续交付及真实端到端验收未完成。
+04:08 UTC已提升准确固定副本且核验文件回退，04:10自然周期已检查任务且对活跃会话
+不重复写队列。WP-302撤销恢复734be77和WP-303导出9c10b02均已通过独立组件复核；
+下一真实任务为通用quality-plan/Gate衔接。B未批准，自然连续交付及真实端到端未完成。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
@@ -1846,6 +1847,26 @@ Lead修订为0e54bad：所有通知/续做start在额度门后再次读取和核
 同锁内固定文件回退核验通过。未手工触发poll。完整原始与公开证据见
 [独立缺陷与提升](evidence/issue15-task-loop/queue-revision/README.md)。#15自然交付仍待验。
 
+## 16.45 2026-12-04：WP-302启动前撤销恢复组件
+
+实现734be77在进入Popen前的准确撤权分支生成持久取消回执；显式可信观察器核对
+原日志及唯一不可重置预留，通过既有保全/fencing/恢复事务证明这一空执行域。
+作者218方法通过，非作者完整218+8探针及最终聚焦8+9探针通过（重叠不累加），
+给出准确组件GO；原unknown保全、更高token、文件恢复及一次逻辑交付有实际记录。
+见[源码绑定与独立证据](evidence/pre-spawn-cancellation-20261204/README.md)。
+该组件完成不等于真实CLI启动后的全部写者停止；原wp302-stopped-observer剩余部分
+明确blocked于真实执行域准入，不能用取消回执证明已尝试Popen的任务安全停止。
+
+## 16.46 2026-12-04：WP-303通用交付导出组件
+
+实现9c10b02新增通用文档export-delivery，准确连接原登记/授权/提交intent和当前Store，
+返回既有worker-delivery-binding/1与字节，供现有collector消费。作者8方法及非作者
+8+12探针通过；10 A01检查、76源输入、112依赖冻结，独立组件GO。实际CLI→真实Git
+capsule已验证。见[导出证据](evidence/lite-delivery-export-20261204/README.md)。
+导出是协作式快照，不能签认活文件永久不变，collector必须冻结返回字节。当前未做
+通用collector/Gate验收，也未启动真实供应商。下面两个待办是实际剩余集成工作，
+用于自然续做；本轮人工触发的子代理开发不能冒充无人工干预的#15验收。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -1894,14 +1915,14 @@ Lead修订为0e54bad：所有通知/续做start在额度门后再次读取和核
       "depends_on": [
         "issue15-exact-candidate"
       ],
-      "next_action": "After reviewed deployment, let the original natural schedule advance real authorized work; retain input, ACK, artifacts, state and next-cycle dedup evidence.",
+      "next_action": "Observe and retain natural quality-handoff then dependent CLI task outputs/independent acceptance; no manual wake or synthetic completion",
       "acceptance": [
         "Two dependent real tasks advance without new comments or manual wake",
         "Independent acceptance",
         "All-done stops activation"
       ],
       "updated_at": "2026-12-03T17:00:00Z",
-      "blocked_reason": "Project Lead: reviewed candidate must be deployed before natural goal-mode acceptance",
+      "blocked_reason": "Project Lead: fixed runtime deployed; await genuine independent task delivery across natural idle pulses, not foreground status reports",
       "progress": {
         "checkpoint": "515d2a7d926fb4487878bb82c740ee28577b3913",
         "milestone": "M5 takeover complete; issue15 candidate prepared for exact independent review",
@@ -1913,25 +1934,25 @@ Lead修订为0e54bad：所有通知/续做start在额度门后再次读取和核
     {
       "id": "wp302-stopped-observer",
       "wp_id": "WP-302",
-      "status": "ready",
+      "status": "blocked",
       "state": "in_progress",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Inspect invocation/preservation and stopped-proof contracts. Implement the smallest missing trusted observer boundary for an explicitly bounded local execution domain and submit exact artifacts for independent review. Preserve unknown external effects; do not run unadmitted providers or claim arbitrary descendants stopped. Execute candidates only in A01 fixtures.",
+      "next_action": "Continue real post-spawn observer only after exact execution-domain admission; pre-spawn empty-domain recovery completed separately",
       "acceptance": [
         "Concrete minimal implementation and positive/negative evidence",
         "Reject unknown/unbounded writers and stale identity",
         "Independent exact review; synthetic and real evidence separated"
       ],
-      "updated_at": "2026-12-03T17:00:00Z",
-      "blocked_reason": "",
+      "updated_at": "2026-12-04T04:19:21.084468+00:00",
+      "blocked_reason": "Project Lead: actual post-spawn sealed execution domain is not admitted; B probe alone is not native admission",
       "progress": {
-        "checkpoint": "515d2a7d926fb4487878bb82c740ee28577b3913",
-        "milestone": "Original OD-09 implementation continues; existing scoped GO preserved",
+        "checkpoint": "734be77eed7aabc3dc270a5f78392e9e91b341e4",
+        "milestone": "Durable pre-spawn cancellation recovered and independently verified; real post-spawn writers still unproven",
         "evidence_refs": [
-          "docs/v4/V4_WORK_PACKAGES.md"
+          "docs/v4/evidence/pre-spawn-cancellation-20261204/README.md"
         ]
       }
     },
@@ -1959,8 +1980,112 @@ Lead修订为0e54bad：所有通知/续做start在额度门后再次读取和核
           "docs/v4/V4_WORK_PACKAGES.md"
         ]
       }
+    },
+    {
+      "id": "wp302-pre-spawn-cancellation",
+      "wp_id": "WP-302",
+      "status": "done",
+      "state": "accepted",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [],
+      "next_action": "Completed bounded empty-domain recovery component; do not generalize to launched processes",
+      "acceptance": [
+        "Independent exact source review and A01 regression",
+        "Original unknown preservation, irreversible reservation, higher fence and logical delivery once"
+      ],
+      "updated_at": "2026-12-04T04:19:21.084468+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "734be77eed7aabc3dc270a5f78392e9e91b341e4",
+        "milestone": "Independent218+8 and focused8+9 passed; empty-domain scope only",
+        "evidence_refs": [
+          "docs/v4/evidence/pre-spawn-cancellation-20261204/README.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-document-export",
+      "wp_id": "WP-303",
+      "status": "done",
+      "state": "accepted",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [],
+      "next_action": "Completed cooperative export component; freeze capture in independent collector",
+      "acceptance": [
+        "Generic original receipt-bound document capture",
+        "Actual existing quality capsule compatibility and independent negative cases"
+      ],
+      "updated_at": "2026-12-04T04:19:21.084468+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "9c10b0296610a7bb12e601c0139e5dbf4cb54756",
+        "milestone": "Independent8+12 passed; no Gate/native acceptance",
+        "evidence_refs": [
+          "docs/v4/evidence/lite-delivery-export-20261204/README.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-quality-handoff",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-document-export"
+      ],
+      "next_action": "Implement framework/lite/quality_handoff.py and tests/quality/test_lite_handoff.py to prepare existing quality-plan/1 from a reviewed export capsule and separately specified acceptance oracle; reuse collector and Gate, remove WP-B sample binding without inventing signatures or Store acceptance. Execute only A01, obtain non-author review, then update wp303-quality-cli to ready. No B/native/provider required.",
+      "acceptance": [
+        "Non-WP-B document plan binds WP revision and exact capsule Git commit/tree/manifest",
+        "Existing collector/Gate positive and altered-output negative under A01 with independent expected oracle",
+        "Reject stale binding/hash, empty required checks, skipped or unknown outcomes; no authority mutation",
+        "Non-author exact review and actual artifact/test evidence"
+      ],
+      "updated_at": "2026-12-04T04:19:21.084468+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "9c10b0296610a7bb12e601c0139e5dbf4cb54756",
+        "milestone": "Exporter dependency independently accepted; generic quality plan still hardcodes old sample and needs implementation",
+        "evidence_refs": [
+          "docs/v4/evidence/lite-delivery-export-20261204/README.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-quality-cli",
+      "wp_id": "WP-303",
+      "status": "blocked",
+      "state": "planned",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-quality-handoff"
+      ],
+      "next_action": "After accepted generic quality-handoff, expose prepare-quality through existing scripts/v4_lite.py, preserving original request references; exercise CLI export -> immutable capsule -> plan -> existing collector/Gate with separate oracle. Obtain non-author review; never mark Store accepted from export alone.",
+      "acceptance": [
+        "Actual non-hardcoded CLI end-to-end synthetic document quality path",
+        "Wrong capsule, changed oracle and stale receipt rejected; no invented approval",
+        "Independent exact review; synthetic and native scope remain separate"
+      ],
+      "updated_at": "2026-12-04T04:19:21.084468+00:00",
+      "blocked_reason": "Project Lead: depends on independent acceptance of wp303-quality-handoff",
+      "progress": {
+        "checkpoint": "9c10b0296610a7bb12e601c0139e5dbf4cb54756",
+        "milestone": "CLI currently export-only; waits for accepted generic quality-handoff",
+        "evidence_refs": [
+          "docs/v4/evidence/lite-delivery-export-20261204/README.md"
+        ]
+      }
     }
   ]
 }
+
 ```
 <!-- /v4-continuation-ready -->

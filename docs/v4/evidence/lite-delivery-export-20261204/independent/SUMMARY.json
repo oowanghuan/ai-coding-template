@@ -1,0 +1,42 @@
+{
+  "format": "v4-independent-lite-delivery-review/1",
+  "decision": "GO",
+  "source_commit": "9c10b0296610a7bb12e601c0139e5dbf4cb54756",
+  "verifier": "/root/independent_issue15",
+  "implementation_author": "/root/native_readiness",
+  "generated_at": "2026-12-04T04:17:52.054078+00:00",
+  "started_at": "2026-12-04T04:16:29.148390+00:00",
+  "finished_at": "2026-12-04T04:16:43.230946+00:00",
+  "scope": "Read-only cooperative capture of an already submitted/released synthetic document delivery into existing worker-delivery-binding/1 collector contract.",
+  "original_methods": 8,
+  "independent_methods": 12,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "A01_canaries_passed": 10,
+  "source_inputs": 76,
+  "dependencies": 112,
+  "dependency_hashes_verified": true,
+  "source_unchanged": true,
+  "frozen_unchanged": true,
+  "exit_code": 0,
+  "source_hashes": {
+    "framework/lite/__init__.py": "0fca230f3a13c7b68ac9649054bb94f905540f982d2764e0780793d12b821fdd",
+    "framework/lite/delivery.py": "21f6365f96ff2949a768f4b1f36a8d3dca5758550f5f2502d6c6e33a826ad397",
+    "scripts/v4_lite.py": "e4e99f408c3d718ead85fe588627406b16d5c0f67c37a969054bfbb435769082",
+    "tests/local/test_lite_delivery.py": "bac61361ba1b421fc945b2cdb4321b0909ccd3c47a773fa234badb0348317d87"
+  },
+  "raw_evidence": "<HOME>/.codex/v4-project-lead/wp303-evidence/lite-delivery-independent-20261204/run-yrhbo4u_/T",
+  "provider_calls": 0,
+  "native_ipc_calls": 0,
+  "host_candidate_imports": 0,
+  "implementation_modified_by_verifier": false,
+  "engineering_accepted": false,
+  "concurrent_observation_limit": "Independent adversarial probe changes the live file immediately after final artifact read: export retains correct originally submitted bytes while current live file differs. This proves cooperative capture is not an atomic writer seal; consumer must freeze returned bytes/binding in trusted capsule.",
+  "limits": [
+    "No independent oracle/Gate execution or engineering acceptance.",
+    "No native CLI or live supplier, paid calls, production configuration changes, natural autonomous continuation or full V4 Lite acceptance.",
+    "Receipt hashes prove original request identity within trusted cooperative Store, not caller OS identity or signature.",
+    "Current writers must be reconciled separately; repeated observations do not provide an OS execution seal."
+  ]
+}

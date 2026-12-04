@@ -1,0 +1,104 @@
+{
+  "format": "v4-independent-cancelled-launch-review/1",
+  "verifier": "/root/independent_issue15",
+  "implementation_author": "/root/wp302_recovery",
+  "source_commit": "734be77eed7aabc3dc270a5f78392e9e91b341e4",
+  "decision": "GO",
+  "scope": "Empty, never-spawned execution domain with protected durable pre-spawn cancellation receipt and irreversible shared reservation; explicit trusted observer wiring only.",
+  "provider_calls": 0,
+  "native_ipc_calls": 0,
+  "container_calls": 0,
+  "host_candidate_imports": 0,
+  "implementation_modified_by_verifier": false,
+  "generated_at": "2026-12-04T04:14:24.198948+00:00",
+  "runs": {
+    "full": {
+      "raw_evidence": "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-independent-20261204/run-tj5k938c/T",
+      "started_at": "2026-12-04T04:10:23.179187+00:00",
+      "finished_at": "2026-12-04T04:12:18.078448+00:00",
+      "exit_code": 0,
+      "counts": [
+        {
+          "run": 218,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "independent_methods": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "A01_canaries_passed": 10,
+      "source_input_count": 65,
+      "dependency_count": 112,
+      "frozen_unchanged": true,
+      "git_object_inputs_unchanged": true
+    },
+    "targeted-final": {
+      "raw_evidence": "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-independent-20261204/run-rm_l8qgq/T",
+      "started_at": "2026-12-04T04:13:19.531844+00:00",
+      "finished_at": "2026-12-04T04:13:29.369799+00:00",
+      "exit_code": 0,
+      "counts": [
+        {
+          "run": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "independent_methods": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "A01_canaries_passed": 10,
+      "source_input_count": 65,
+      "dependency_count": 112,
+      "frozen_unchanged": true,
+      "git_object_inputs_unchanged": true
+    },
+    "independent-fixture-failure": {
+      "raw_evidence": "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-independent-20261204/run-j2uczxdk/T",
+      "started_at": "2026-12-04T04:11:12.258036+00:00",
+      "finished_at": "2026-12-04T04:11:22.053454+00:00",
+      "exit_code": 1,
+      "counts": [
+        {
+          "run": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "independent_methods": 9,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "A01_canaries_passed": 10,
+      "source_input_count": 65,
+      "dependency_count": 112,
+      "frozen_unchanged": true,
+      "git_object_inputs_unchanged": true
+    }
+  },
+  "distinct_independent_probe_methods": 9,
+  "limits": [
+    "Not proof of all writers stopped after any Popen attempt.",
+    "No real CLI, paid supplier, cloud/multi-machine, natural continuation, quota or complete Lite acceptance.",
+    "Protected executor journals and reservation store must remain outside candidate write access.",
+    "Observer is explicit; no default/native production observer installation or automatic authority renewal."
+  ],
+  "source_hashes": {
+    "framework/adapters/cancelled_launch.py": "2561973db792628301ba27525e45ffa571d36c987ab41051cd2e3a572a524ae3",
+    "framework/adapters/invocation.py": "2365e80524e3d04e5c689e39d9d4fad28bfb84d9a75e1892668b436f44dac043",
+    "tests/adapters/test_cancelled_launch.py": "de30654629149cab04c0e7114f66146d5b45b07bd8efe4b3f47f89838ed27390"
+  },
+  "fixture_failure_explanation": "Independent ninth probe initially asserted dirty/untracked file bytes without creating those fixture inputs. Actual restored baseline was correct. Only independent probe setup was corrected to create declared-path fixture files before preservation; implementation untouched. Failed run and probes retained separately. Full run already used frozen eight-probe input; targeted final adds ninth probe."
+}

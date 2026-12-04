@@ -1,0 +1,64 @@
+[
+  {
+    "independent_delivery_probe": "test_ambiguous_receipt_and_forged_owner_provenance_rejected",
+    "rejected_variants": 3,
+    "authority_writes_by_export": 0
+  },
+  {
+    "independent_delivery_probe": "test_authority_duplicate_and_nonfinite_json_rejected",
+    "rejected_variants": 2,
+    "authority_writes_by_export": 0
+  },
+  {
+    "independent_delivery_probe": "test_authority_hardlink_and_symlink_rejected",
+    "linked_authority_rejected": true
+  },
+  {
+    "independent_delivery_probe": "test_cli_nonfinite_and_hardlinked_request_rejected",
+    "rejected_nonfinite_inputs": 3,
+    "hardlinked_request_rejected": true,
+    "authority_writes": 0
+  },
+  {
+    "independent_delivery_probe": "test_current_grant_mutations_and_stale_fence_rejected",
+    "rejected_variants": 7,
+    "stale_or_malformed_admission_rejected": true
+  },
+  {
+    "independent_delivery_probe": "test_expired_at_first_binding_read_cannot_export",
+    "expired_grant_rejected": true,
+    "authority_writes": 0
+  },
+  {
+    "independent_delivery_probe": "test_final_state_capture_detects_change_after_final_artifact_read",
+    "final_authority_change_rejected": true,
+    "concurrent_change_preserved": true
+  },
+  {
+    "independent_delivery_probe": "test_inplace_edit_between_descriptor_stats_rejected",
+    "descriptor_edit_rejected": true,
+    "authority_writes": 0
+  },
+  {
+    "independent_delivery_probe": "test_late_file_edit_documents_cooperative_not_atomic_capture",
+    "captured_original_submitted_bytes": true,
+    "live_file_after_final_observation_differs": true,
+    "atomic_writer_seal": false,
+    "authority_writes": 0
+  },
+  {
+    "independent_delivery_probe": "test_multiple_exports_preserve_authority_and_acceptance",
+    "export_count": 3,
+    "authority_writes": 0,
+    "engineering_accepted": false
+  },
+  {
+    "independent_delivery_probe": "test_nonregular_traversal_and_oversized_artifacts_rejected",
+    "rejected_variants": 3,
+    "authority_writes": 0
+  },
+  {
+    "independent_delivery_probe": "test_receipt_revision_order_and_noncommitted_status_rejected",
+    "rejected_variants": 3
+  }
+]
