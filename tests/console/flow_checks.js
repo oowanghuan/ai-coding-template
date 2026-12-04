@@ -54,6 +54,46 @@ async function main(){
     check(f.calls.at(-1).payload.goal===input.goal,'normalization');const count=f.calls.length;
     rejects(()=>c.preview({...input,acceptance:{positive:['x',' x '],negative:['n']}}));check(f.calls.length===count,'duplicate criteria sent');
   });
+  await test('preview accepts reordered acceptance object keys without an unknown outcome',async()=>{
+    const f=fake(),c=V4TaskFlow.createClient(f.send);await c.connect();
+    f.intercept((action,payload)=>{
+      check(action==='draft','unexpected request');
+      return state({...payload,acceptance:{negative:payload.acceptance.negative.slice(),positive:payload.acceptance.positive.slice()}});
+    });
+    await c.preview(input);const observed=c.snapshot();
+    check(observed.flow&&observed.flow.handle===h&&observed.canRegister&&!observed.uncertain,'equivalent preview locked');
+    check(f.calls.length===2&&f.calls[1].action==='draft','unexpected replay');
+  });
+  await test('status accepts reordered acceptance object keys while preserving the original task',async()=>{
+    const {f,c}=await ready();
+    f.intercept((action,payload)=>{
+      check(action==='status'&&payload.handle===h,'not original status');
+      return state({acceptance:{negative:input.acceptance.negative.slice(),positive:input.acceptance.positive.slice()}});
+    });
+    await c.refresh();const observed=c.snapshot();
+    check(observed.canRegister&&!observed.uncertain&&observed.flow.handle===h,'equivalent read locked');
+    check(f.calls.filter(x=>x.action==='draft').length===1,'read produced another draft');
+  });
+  for(const action of ['draft','status'])await test(action+' still rejects changed criterion content length order and polarity',async()=>{
+    const request={...duplicate(input),acceptance:{positive:['positive one','positive two'],negative:['negative one','negative two']}};
+    const altered=[];
+    for(const key of ['positive','negative']){
+      for(const values of [['changed',...request.acceptance[key].slice(1)],request.acceptance[key].slice(0,1),[...request.acceptance[key],'extra'],request.acceptance[key].slice().reverse()])
+        altered.push({...duplicate(request.acceptance),[key]:values});
+    }
+    altered.push({positive:request.acceptance.negative.slice(),negative:request.acceptance.positive.slice()});
+    for(const acceptance of altered){
+      const f=fake(),c=V4TaskFlow.createClient(f.send);await c.connect();
+      if(action==='status')await c.preview(request);
+      f.intercept((received)=>{check(received===action,'unexpected operation');return state({...duplicate(request),acceptance});});
+      if(action==='draft')await c.preview(request);else await c.refresh();
+      const observed=c.snapshot();check(!observed.canRegister&&!observed.canAuthorize&&!observed.canPreview,'changed criterion accepted');
+      check(observed.uncertain===(action==='draft'),'unknown mutation versus failed read distinction');
+      if(action==='draft')check(observed.flow===null,'rejected preview adopted');
+      else check(JSON.stringify(observed.flow.acceptance)===JSON.stringify(request.acceptance),'original criteria overwritten');
+      check(f.calls.filter(x=>x.action==='draft').length===1,'automatic re-preview');
+    }
+  });
   await test('double click and edit while a mutation is pending cannot send again',async()=>{
     const {f,c}=await ready();let release;f.intercept(()=>new Promise(resolve=>{release=resolve;}));
     const pending=c.register();rejects(()=>c.register());rejects(()=>c.edit());rejects(()=>c.preview(input));

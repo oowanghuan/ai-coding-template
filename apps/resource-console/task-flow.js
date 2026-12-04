@@ -45,10 +45,16 @@
       task_state:value.task_state,revision:value.revision,consistency_error_count:value.consistency_error_count,
       reconciliation_required:value.reconciliation_required,writable_phase:value.writable_phase};
   }
+  function sameAcceptance(previous,next){
+    // Object member order is immaterial; each criterion array stays ordered.
+    return ['positive','negative'].every(key=>
+      previous[key].length===next[key].length&&previous[key].every((value,index)=>value===next[key][index]));
+  }
   function unchanged(previous,next){
     requireValue(next&&next.revision>=previous.revision);
-    for(const key of ['handle','project_id','wp_id','goal','allowed_paths','acceptance'])
+    for(const key of ['handle','project_id','wp_id','goal','allowed_paths'])
       requireValue(JSON.stringify(previous[key])===JSON.stringify(next[key]));
+    requireValue(sameAcceptance(previous.acceptance,next.acceptance));
     requireValue(previous.registration.operation_id===next.registration.operation_id);
     requireValue(previous.registration.status!=='committed'||next.registration.status==='committed');
     if(previous.authorization.operation_id!==null)requireValue(previous.authorization.operation_id===next.authorization.operation_id);
@@ -87,7 +93,7 @@
           const next=status(response,binding);
           if(action!=='draft'){requireValue(flow);unchanged(flow,next);}
           if(action==='draft'){
-            requireValue(next.goal===payload.goal&&JSON.stringify(next.allowed_paths)===JSON.stringify(payload.allowed_paths)&&JSON.stringify(next.acceptance)===JSON.stringify(payload.acceptance));
+            requireValue(next.goal===payload.goal&&JSON.stringify(next.allowed_paths)===JSON.stringify(payload.allowed_paths)&&sameAcceptance(next.acceptance,payload.acceptance));
             requireValue(next.registration.status==='absent');
           }
           flow=next;

@@ -103,7 +103,7 @@ class ConsoleTests(unittest.TestCase):
             str(ROOT/'apps/resource-console')], capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         receipt = json.loads(result.stdout.splitlines()[-1])
-        self.assertEqual(receipt['flow_checks'], 16)
+        self.assertEqual(receipt['flow_checks'], 20)
         self.assertEqual(receipt['failed'], 0)
 
     def test_local_assets_csp_and_accessible_unique_elements(self):
