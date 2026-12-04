@@ -2132,6 +2132,37 @@ Lead前次没有拆出仍可进行的源码后继，不能将运行域阻塞扩�
 没有自然执行/空闲启动声明。原4项运行/整体验收阻塞保持，18:00 UTC+7目标及
 12:00检查点仍有实质延期风险；源码完成不得替代可操作的完整流程交付。
 
+## 16.57 2026-12-05：目标对账与阻塞解除
+
+连接桥准确源码 `b7493558cde020ac1ba5ff6f486f4c0d2e660faf` 已获非作者 SOURCE GO，
+见[实际交付及完整独立报告](evidence/console-bridge-20261205/README.md)。
+前台开发交付不能计为自然无人干预交付；全部行为用例仍not_run，运行域未准入。
+只读成果展示已经开始源码实现，bridge有限项done解除其依赖，不修改历史7项结论。
+
+已完整读取#3共176条、#15及其全部评论，7425167498/7425210907为真实模型收到并ACK。
+接受[目标驱动P0](https://github.com/oowanghuan/ai-coding-template/issues/15#issuecomment-7425162845)：
+有限列表没有eligible不等于产品完成。现安装helper尚未提供完整Goal Reconciliation；
+本轮前台拆解/继续交付是整改行动，不冒充自然轮询已经修好。登记独立源码后继
+wp004-goal-reconciliation-source，沿原broker/任务账本，不新建调度或PMO库。
+归档Advisor经验沿原WP-402/502候选资产机制并行，不阻塞Lite关键路径。
+
+| 未完成项/类别 | 当前证据与影响 | 责任及最小解除动作 | 需Owner裁定 | 下一触发/时间 |
+|---|---|---|---|---|
+| issue15-natural-delivery：验收缺口 | 两次选中/交付不证明完全无人空闲启动；S15/额度恢复未齐，#15不关闭 | Lead保留原记录；已授权实际任务上自然观察并独立验收；补目标/阻塞对账源码 | 不需重复OD10；部署/执行仍按准确边界 | 原调度下事实变化；12月5日12:00 UTC+7复核 |
+| wp302-stopped-observer：环境/技术 | M5原A01环境控制失败，B1 namespace EPERM；真实全写者停止未证，恢复验收阻塞 | Lead/native责任核查域；B2仅解释接口视图，不解除EPERM。准入后才跑真实观察 | 新增B2单次诊断需独立批准，原一次已用完 | B2批准或边界新证据，12:00复核；无变化不重试 |
+| wp303-native-first-delivery：环境/执行准入 | 两CLI/首任务/独立Gate真实旅程未跑，Lite Alpha阻塞 | Lead接已有授权/执行/验收链；准确原生域与launcher独立准入后执行 | 不需重复A方案；新provider/边界调用独立裁定 | 执行准入改变；12:00复核 |
+| wp303-console-attention：环境/行为验证 | 历史source GO保留，当前UI与新增桥均未运行，不能交可操作URL | Lead继续质量展示源码；合法隔离环境后作者及非作者行为/浏览器验证 | 普通源码不需；新增容器/部署不可借用source GO | 质量源码完成或准入变化；12:00复核 |
+
+B2具体单次诊断已完成准确源码预审，启动器SHA256 `938e4546d3a689db05778db800a2e84307104cb07c513629e42b27cf0946f68e`，
+[计划](evidence/native-boundary-20261203/b2-diagnostic-launcher-plan.json)与
+[非作者报告](evidence/native-boundary-20261203/b2-independent/REPORT.md)。
+已向Owner提出这一个包的单次批准问题，未获回复前不调用；其成功也不准入产品执行。
+
+05:00 UTC+7附近预测：12:00应汇报质量展示/目标对账源码的实际完成或具体剩余；
+18:00完整可操作前端仍有实质延期风险，当前没有依据保证该时间可完整使用。
+阻塞改变后再给基于真实准入与行为结果的交付时间，不以文档/静态GO代替完成。
+所有未变阻塞保留证据和条件，日常检查静默；实际状态改变才形成新通知，不刷评论。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2436,25 +2467,25 @@ Lead前次没有拆出仍可进行的源码后继，不能将运行域阻塞扩�
     {
       "id": "wp303-console-bridge-source",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Implement SOURCE-only fixed synthetic ConsoleFlow bootstrap, durable original-input/version preservation and cooperative same-host lifecycle lock, authenticated loopback HTTP dispatch/server and client binding. Browser cannot provide root/actor/grant/command/pins; unknown writes preserve original requests. No candidate import/execution, browser/server/container/provider activation or permission change on unadmitted M5/B. Obtain exact non-author source review; prepare behavior cases as not_run. This is Owner foreground resumed development, not natural-delivery evidence.",
+      "next_action": "Exact b749355 source independently reviewed. Durable bootstrap, bounded authenticated HTTP server and browser binding delivered; 15/16/10 Python methods and 9 client checks prepared/not_run. Continue quality-view source. No runtime/frontend/S15 acceptance or deployment.",
       "acceptance": [
         "Concrete implementation in existing Lite/console interfaces, preserving original authority and trust boundary",
         "Non-author exact SOURCE review with prepared behavior cases explicitly not_run",
         "No candidate execution or runtime/complete frontend acceptance claim; checkpoint and actual successor status preserved"
       ],
-      "updated_at": "2026-12-04T21:40:57.588537+00:00",
+      "updated_at": "2026-12-04T22:02:40.883934+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "5f1dc39d7db2e2b24b7f5e4eca25572bb4bde353",
-        "milestone": "Owner foreground explicitly resumed development; existing interfaces inspected and disjoint source authors assigned",
+        "checkpoint": "b7493558cde020ac1ba5ff6f486f4c0d2e660faf",
+        "milestone": "Non-author exact SOURCE GO; runtime BLOCKED; Owner foreground delivery, not natural continuation evidence",
         "evidence_refs": [
-          "docs/v4/V4_WORK_PACKAGES.md#1656-2026-12-05恢复实际开发补齐连接与持久请求"
+          "docs/v4/evidence/console-bridge-20261205/README.md"
         ]
       }
     },
@@ -2475,13 +2506,39 @@ Lead前次没有拆出仍可进行的源码后继，不能将运行域阻塞扩�
         "Non-author exact SOURCE review with prepared behavior cases explicitly not_run",
         "No candidate execution or runtime/complete frontend acceptance claim; checkpoint and actual successor status preserved"
       ],
-      "updated_at": "2026-12-04T21:40:57.588537+00:00",
+      "updated_at": "2026-12-04T22:02:40.883934+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "5f1dc39d7db2e2b24b7f5e4eca25572bb4bde353",
-        "milestone": "Concrete read-only result display successor identified; awaits reviewed source bridge dependency",
+        "checkpoint": "b7493558cde020ac1ba5ff6f486f4c0d2e660faf",
+        "milestone": "Source bridge dependency completed; backend pure projection implementation underway, frontend/trusted adapter follows",
         "evidence_refs": [
-          "docs/v4/V4_WORK_PACKAGES.md#1656-2026-12-05恢复实际开发补齐连接与持久请求"
+          "docs/v4/evidence/console-bridge-20261205/README.md"
+        ]
+      }
+    },
+    {
+      "id": "wp004-goal-reconciliation-source",
+      "wp_id": "WP-004",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-10",
+      "authorization_expires_at": null,
+      "depends_on": [],
+      "next_action": "Implement source-only goal/blocker reconciliation within the existing broker candidate, preserving current ledger and continuation authorization/budget. On all_done=false and no eligible tasks, distinguish legitimate evidence-backed wait from unresolved decomposition; bounded genuine reconciliation wake via existing delivery only, stable fact fingerprint/cooldown and no progress budget preserved. Do not manufacture ready work, auto-grant, deploy candidate, replay unknown operations or execute in unadmitted M5/B. Obtain exact independent SOURCE review; natural acceptance remains pending.",
+      "acceptance": [
+        "Existing mechanism checks unfinished goal gaps even with zero new comments/ready tasks",
+        "Blocker ownership, minimal release action and changed evidence are explicit; unchanged waits are quiet",
+        "No candidate execution/deployment or natural-delivery acceptance claim; exact non-author source review"
+      ],
+      "updated_at": "2026-12-04T22:02:40.883934+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "b7493558cde020ac1ba5ff6f486f4c0d2e660faf",
+        "milestone": "Advisor7425167498 P0 reconciled: current helper gap identified; actual bounded source successor registered under original OD10",
+        "evidence_refs": [
+          "https://github.com/oowanghuan/ai-coding-template/issues/15#issuecomment-7425162845",
+          "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除"
         ]
       }
     }

@@ -1,0 +1,39 @@
+{
+  "observed_at": "2026-12-04T21:45:08.089864+00:00",
+  "source_files": [
+    {
+      "path": "framework/lite/console_bootstrap.py",
+      "sha256": "04059c40dcc568e32611005b417cda77245b358a6f02fb7118673307a3c61c8c",
+      "bytes": 16932,
+      "ast_parse": "passed",
+      "prepared_tests": []
+    },
+    {
+      "path": "tests/console/test_bootstrap.py",
+      "sha256": "f59fdca05dd47dc39be1338c1e1fe2f67e9617aecb5cd3c5c0ff1885e4612875",
+      "bytes": 17038,
+      "ast_parse": "passed",
+      "prepared_tests": [
+        "test_real_store_journey_reopens_exact_requests_without_worker_or_new_authority_store",
+        "test_prewrite_repreview_is_append_only_and_old_handle_is_invalid",
+        "test_lifecycle_lock_contends_and_close_preserves_lock_inode",
+        "test_missing_history_is_not_fresh_and_fresh_never_overwrites_history",
+        "test_recovery_rejects_missing_sequence_bad_hash_and_uncommitted_tail",
+        "test_rolled_back_tip_cannot_hide_retained_later_version",
+        "test_symlink_hardlink_insecure_directory_and_project_artifacts_refused",
+        "test_directory_or_lock_inode_replacement_blocks_live_controller",
+        "test_preserve_failure_retains_tail_and_never_reaches_store_change",
+        "test_complete_attempt_without_receipt_remains_blocked_after_reopen",
+        "test_final_directory_fsync_failure_never_writes_store_and_reopened_attempt_stays_blocked",
+        "test_noncanonical_or_duplicate_json_and_private_file_mode_are_refused",
+        "test_binding_mismatch_constructor_failure_releases_lock_without_rewriting_inputs",
+        "test_fork_cannot_use_controller_and_child_close_does_not_unlock_parent",
+        "test_successful_preservation_fsyncs_file_and_directory_before_true"
+      ]
+    }
+  ],
+  "candidate_imports": 0,
+  "test_executions": 0,
+  "runtime_status": "not_run_existing_A01_isolation_block",
+  "validation": "stdlib ast.parse + source hash only; no functional GO"
+}

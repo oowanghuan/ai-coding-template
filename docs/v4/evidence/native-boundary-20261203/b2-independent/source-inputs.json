@@ -1,0 +1,69 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "observed_at": "2026-12-04T21:58:52.474482+00:00",
+  "git_head_at_review": "b7493558cde020ac1ba5ff6f486f4c0d2e660faf",
+  "binding": "Exact content hashes; this new proposal was uncommitted at review",
+  "inputs": [
+    {
+      "path": "docs/v4/evidence/native-boundary-20261203/host_preflight.py.txt",
+      "sha256": "38335333af5c200593e88bf3bfa04effd59bbf9d962c280ff14bdfb466d7d890",
+      "bytes": 21743,
+      "method": "stdlib AST parse only, no import"
+    },
+    {
+      "path": "docs/v4/evidence/native-boundary-20261203/network-diagnostic.py.txt",
+      "sha256": "c1e2b006c15592f5789145af4b5636a698f289f8156d216bddeaf6d445e27e6f",
+      "bytes": 1771,
+      "method": "stdlib AST parse only, no import"
+    },
+    {
+      "path": "docs/v4/evidence/native-boundary-20261203/network-diagnostic-proposal.json",
+      "sha256": "7209e7fd327d831c10c711f5a1a6444d28acd49a1b50384b51b408bdd84634f0",
+      "bytes": 5318,
+      "method": "stdlib JSON read"
+    },
+    {
+      "path": "docs/v4/evidence/native-boundary-20261203/b2-diagnostic-launcher.py.txt",
+      "sha256": "938e4546d3a689db05778db800a2e84307104cb07c513629e42b27cf0946f68e",
+      "bytes": 24956,
+      "method": "stdlib AST parse only, no import"
+    },
+    {
+      "path": "docs/v4/evidence/native-boundary-20261203/b2-diagnostic-launcher-plan.json",
+      "sha256": "08c29d273a9e7695e23265c2d5f5607091a0c05914e621a92ceeb98fae89e599",
+      "bytes": 10153,
+      "method": "stdlib JSON read"
+    }
+  ],
+  "source_comparisons": {
+    "fixed_create_argv_equals_previously_reviewed_proposal": true,
+    "B1_function_AST_unchanged": {
+      "bounded": true,
+      "inspect": true,
+      "validate_boundary": true
+    }
+  },
+  "original_B1_readonly_observation": {
+    "source": "original private approved-preflight-1/execution.json (read only)",
+    "sha256": "3c272856cb91247386bf38e7f076b2f3f192918746c52e2123dd260ce8ec134a",
+    "operation_id": "69b6d7b9a1d14e80b185b3211745dc19",
+    "state": "completed",
+    "environment_probe_passed": false,
+    "native_boundary_admitted": false,
+    "final_call": [
+      {
+        "args": [
+          "rm",
+          "8ccb854e3f963545a52ad423e6035224f78a0399a46e11b35f26549e235014c0"
+        ],
+        "mutation": "remove_exact_stopped_container",
+        "state": "observed",
+        "exit_code": 0,
+        "reason": null
+      }
+    ]
+  },
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "Docker_calls": 0
+}

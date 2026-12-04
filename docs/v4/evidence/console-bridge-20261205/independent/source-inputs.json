@@ -1,0 +1,201 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "reviewed_commit": "b7493558cde020ac1ba5ff6f486f4c0d2e660faf",
+  "baseline": "05370993004ddbcbcce8d67b99c2d9a05eb2dcfd",
+  "observed_at": "2026-12-04T21:52:51.324070+00:00",
+  "method": "git object read; stdlib AST parsing only; no candidate imports or execution",
+  "inputs": [
+    {
+      "path": "apps/resource-console/README.md",
+      "git_blob": "4fcb0190b90dd252584cf650ea31b0b57e3269cf",
+      "sha256": "826b5fd1133ff00d96b5f79ae5e97c4bdcb5f8fdf672fe72995fd18c9d7c029a",
+      "bytes": 9208,
+      "worktree_matches": true
+    },
+    {
+      "path": "apps/resource-console/local-bridge.js",
+      "git_blob": "1be0206c320b07271c935018611d50ef7532e6c0",
+      "sha256": "cab948cda19f37efaa58ce2d2d0a6531caed12d9949031d8b27b21c9c81243b4",
+      "bytes": 3750,
+      "worktree_matches": true
+    },
+    {
+      "path": "framework/lite/console_bootstrap.py",
+      "git_blob": "687fecfead72dca0c7c201375034dc708897834a",
+      "sha256": "04059c40dcc568e32611005b417cda77245b358a6f02fb7118673307a3c61c8c",
+      "bytes": 16932,
+      "worktree_matches": true,
+      "python_ast": "parsed_only_not_imported",
+      "prepared_test_methods": []
+    },
+    {
+      "path": "framework/lite/console_server.py",
+      "git_blob": "76787061ec73d51d7bcd8bee63c95a09205bfe9a",
+      "sha256": "1d127b4a3262ef8a6b1432a9ce14a402141ab3b4a2dbe0d3dc3b7a659b3579d5",
+      "bytes": 11406,
+      "worktree_matches": true,
+      "python_ast": "parsed_only_not_imported",
+      "prepared_test_methods": []
+    },
+    {
+      "path": "framework/lite/console_transport.py",
+      "git_blob": "91cc5bb185aaa94758555435658b53b2743995cb",
+      "sha256": "2048c8e9a17ff332bcf584ecc06ee7aff375b67b6552af3d4b8cfca3f2aee922",
+      "bytes": 14285,
+      "worktree_matches": true,
+      "python_ast": "parsed_only_not_imported",
+      "prepared_test_methods": []
+    },
+    {
+      "path": "tests/console/bridge_checks.js",
+      "git_blob": "4cf7739aa3fb411fad84483337e7b1dbf40e47ab",
+      "sha256": "064634f8db9419b95163a91d6e1a096e731b9df4f5bc5f4ab4330b427ca74f81",
+      "bytes": 8293,
+      "worktree_matches": true
+    },
+    {
+      "path": "tests/console/test_bootstrap.py",
+      "git_blob": "27fd61ecde770e321e3b6782da87fb5c63315ac1",
+      "sha256": "f59fdca05dd47dc39be1338c1e1fe2f67e9617aecb5cd3c5c0ff1885e4612875",
+      "bytes": 17038,
+      "worktree_matches": true,
+      "python_ast": "parsed_only_not_imported",
+      "prepared_test_methods": [
+        "test_real_store_journey_reopens_exact_requests_without_worker_or_new_authority_store",
+        "test_prewrite_repreview_is_append_only_and_old_handle_is_invalid",
+        "test_lifecycle_lock_contends_and_close_preserves_lock_inode",
+        "test_missing_history_is_not_fresh_and_fresh_never_overwrites_history",
+        "test_recovery_rejects_missing_sequence_bad_hash_and_uncommitted_tail",
+        "test_rolled_back_tip_cannot_hide_retained_later_version",
+        "test_symlink_hardlink_insecure_directory_and_project_artifacts_refused",
+        "test_directory_or_lock_inode_replacement_blocks_live_controller",
+        "test_preserve_failure_retains_tail_and_never_reaches_store_change",
+        "test_complete_attempt_without_receipt_remains_blocked_after_reopen",
+        "test_final_directory_fsync_failure_never_writes_store_and_reopened_attempt_stays_blocked",
+        "test_noncanonical_or_duplicate_json_and_private_file_mode_are_refused",
+        "test_binding_mismatch_constructor_failure_releases_lock_without_rewriting_inputs",
+        "test_fork_cannot_use_controller_and_child_close_does_not_unlock_parent",
+        "test_successful_preservation_fsyncs_file_and_directory_before_true"
+      ]
+    },
+    {
+      "path": "tests/console/test_console.py",
+      "git_blob": "07f2e1af3e752ecd4f84551d553de678ffe451a2",
+      "sha256": "dd69a7dbb01a073f28a5242c6b9df757bb6890e130d526d8df41fd4654e0ee1b",
+      "bytes": 9136,
+      "worktree_matches": true,
+      "python_ast": "parsed_only_not_imported",
+      "prepared_test_methods": [
+        "test_real_store_attention_sources_and_reported_consistency",
+        "test_real_store_inspection_before_and_after_shared_quota_event",
+        "test_actual_javascript_model_and_interaction_handlers",
+        "test_attention_projection_and_read_only_interactions",
+        "test_bounded_task_flow_client_and_form_handlers",
+        "test_fixed_local_bridge_fetch_and_original_client_reconciliation",
+        "test_local_assets_csp_and_accessible_unique_elements"
+      ]
+    },
+    {
+      "path": "tests/console/test_server.py",
+      "git_blob": "977a6c25e0a51508a4de19dd3def95ad044ff126",
+      "sha256": "74584d9132d670ca2c9d01d9ff400a8723d401fe243ea2b9f4da0fcaecaec59a",
+      "bytes": 11067,
+      "worktree_matches": true,
+      "python_ast": "parsed_only_not_imported",
+      "prepared_test_methods": [
+        "test_fixed_assets_enable_only_served_same_origin_variant",
+        "test_asset_links_and_ambiguous_entry_are_rejected",
+        "test_reader_reassembles_bounded_request_and_body_without_losing_prefetch",
+        "test_read_deadline_is_total_despite_slow_successful_recv_calls",
+        "test_parser_rejects_ambiguous_framing_and_duplicates_before_body",
+        "test_parser_caps_line_header_count_and_total_header_bytes",
+        "test_payload_read_rejects_short_large_and_unsupported_framing",
+        "test_lost_response_marks_only_possible_controller_mutations",
+        "test_fixed_server_factory_never_binds_browser_selected_or_privileged_addresses",
+        "test_prepared_actual_http_draft_register_and_restore_journey"
+      ]
+    },
+    {
+      "path": "tests/console/test_transport.py",
+      "git_blob": "087226059037c35a52b3519661b3b56e0f41567d",
+      "sha256": "b1d3e4b4ae367ffb52d491bc30970ae3b111c6705125bfa0f6a7b5ce6018c624",
+      "bytes": 17420,
+      "worktree_matches": true,
+      "python_ast": "parsed_only_not_imported",
+      "prepared_test_methods": [
+        "test_five_actions_dispatch_once_exact_payload_and_public_result",
+        "test_static_resources_are_exact_frozen_bytes_no_private_data_or_dispatch",
+        "test_host_origin_and_cross_site_cannot_be_rebound",
+        "test_bearer_is_required_exact_and_not_reflected",
+        "test_duplicate_headers_framing_and_header_injection_refused_before_dispatch",
+        "test_content_length_and_media_type_strict",
+        "test_invalid_json_utf8_duplicate_keys_and_nonfinite_numbers_rejected",
+        "test_extra_actions_payload_keys_bad_confirmations_and_shapes_refused",
+        "test_size_limits_and_http_methods_do_not_dispatch",
+        "test_public_errors_security_headers_and_no_cors",
+        "test_post_call_unknown_preserves_original_effect_and_never_retries",
+        "test_delivery_unknown_is_sticky_and_read_projection_does_not_mutate_controller",
+        "test_private_or_unserializable_result_is_not_exposed_or_retried",
+        "test_invalid_pre_dispatch_request_does_not_block_later_valid_request",
+        "test_delivery_classification_is_private_metadata_not_status_or_http_field",
+        "test_trusted_constructor_cannot_enable_wildcard_or_private_static_route"
+      ]
+    }
+  ],
+  "referenced_contracts": [
+    {
+      "path": "framework/lite/console_flow.py",
+      "git_blob": "9e0742fcf695219a5afa367594ca7e07937d5b95",
+      "sha256": "cd08369970772f6cae92976c5f87b5c187119f9e432b588f2a34ebf592139b05",
+      "bytes": 18464
+    },
+    {
+      "path": "framework/local/storage.py",
+      "git_blob": "9dc0756dcbed053dc96246fa55a9a663495fa9a3",
+      "sha256": "a10ff6d277ab12886adf673c69c5a23ce7b55788ae7d1682d4b379104ae55051",
+      "bytes": 3968
+    },
+    {
+      "path": "framework/local/store.py",
+      "git_blob": "eb8a07262dc6eabead0691428b67af8fa9da1955",
+      "sha256": "4733dd8bde188e4d660d2db7bbb5b5834be98681ad1fe360f17387f3a21393cc",
+      "bytes": 29887
+    },
+    {
+      "path": "apps/resource-console/task-flow.js",
+      "git_blob": "21bac325bc9dc4aaba7b41fae855d4ff67c7f4b1",
+      "sha256": "2ea66bac01af146eb107ceff0a2618e02901e7052e2c0c5b02719a45064d1498",
+      "bytes": 13451
+    },
+    {
+      "path": "apps/resource-console/index.html",
+      "git_blob": "560552e52183bc85b65e393dc56b28dfa6a8d719",
+      "sha256": "d88191669690da4fdcef36251c916a767929c3f5611082dda94cc6194925e612",
+      "bytes": 9911
+    },
+    {
+      "path": "tests/console/bootstrap.js",
+      "git_blob": "e3b1a3a8e07cb6ece893b3f2a5f169c37d67ff1f",
+      "sha256": "328c1be6e5601e9be4ff12b8d7de4c2134f12a1101d9f847313416b5ee318556",
+      "bytes": 339
+    },
+    {
+      "path": "tests/worker_demo/test_lite_intake.py",
+      "git_blob": "dd5fe1f4c80852f31ca5c1481767ad9ce4f1cd17",
+      "sha256": "fd70e40ee96f71881b06bdec83386b3ac77653d77861cb73189dee6a213d1ca5",
+      "bytes": 12512
+    }
+  ],
+  "stdlib_references": [
+    {
+      "role": "read-only parser reference, not a runtime admission",
+      "name": "CPython3.9/http/server.py",
+      "sha256": "9d012c2f66822dea6e1baeeea02c518713247a9d5ec4459e35e365114a6828af"
+    },
+    {
+      "role": "read-only parser reference, not a runtime admission",
+      "name": "CPython3.9/http/client.py",
+      "sha256": "bb1b56ca9ae39036d57f9e9c9420862a150c13c3c940e8eb63fda05a6961351b"
+    }
+  ]
+}

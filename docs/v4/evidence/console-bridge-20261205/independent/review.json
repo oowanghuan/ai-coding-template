@@ -1,0 +1,124 @@
+{
+  "format": "v4-independent-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "role": "non-author independent model source reviewer",
+  "reviewed_commit": "b7493558cde020ac1ba5ff6f486f4c0d2e660faf",
+  "baseline": "05370993004ddbcbcce8d67b99c2d9a05eb2dcfd",
+  "completed_at": "2026-12-04T21:53:53.394455+00:00",
+  "decision": "GO_SOURCE_ONLY",
+  "functional_acceptance": "BLOCKED_NOT_RUN",
+  "runtime_admission": "BLOCKED",
+  "source_changes_by_reviewer": 0,
+  "candidate_imports": 0,
+  "candidate_python_executions": 0,
+  "javascript_executions": 0,
+  "javascript_parser_executions": 0,
+  "behavioral_test_executions": 0,
+  "browser_sessions": 0,
+  "server_starts": 0,
+  "container_starts": 0,
+  "provider_calls": 0,
+  "new_model_sessions": 0,
+  "methods": [
+    "Read all 10 changed files and the relevant existing interface contracts",
+    "Bind final bytes to immutable Git objects and compare working tree bytes",
+    "Parse only 7 Python source files using host stdlib ast.parse; do not import candidate",
+    "Manually inspect JavaScript text; no JavaScript parser or interpreter",
+    "Read host stdlib HTTP parser source to distinguish buffer preflight from post-buffer validation"
+  ],
+  "prepared_not_run": {
+    "bootstrap_methods": 15,
+    "transport_methods": 16,
+    "server_methods": 10,
+    "javascript_bridge_checks": 9,
+    "new_python_wrapper_for_javascript_checks": 1,
+    "old_tests_reexecuted": 0
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "status": "SOURCE_FIXED_NOT_RUN",
+      "issue": "Original inherited HTTP parser buffered headers before advertised limits; per-I/O timeout did not provide a total read deadline.",
+      "final_source": "Custom bounded request reader with absolute monotonic deadline; raw 2KiB request-line and 16KiB/64-header preflight; remaining total budget plus one overflow sentinel; fixed 128KiB body; unsupported framing/content-encoding rejected before body."
+    },
+    {
+      "id": "R2",
+      "status": "SOURCE_FIXED_NOT_RUN",
+      "issue": "Any failed HTTP output could previously mark mutation uncertainty, including static GET and pre-controller rejection.",
+      "final_source": "Internal mutation_possible reflects entered draft/register/authorize; wrapper uses this metadata, not HTTP status, to mark lost delivery; flag never enters HTTP body/headers. Unexpected POST dispatcher exceptions remain conservative."
+    },
+    {
+      "id": "CSP",
+      "status": "SOURCE_FIXED_NOT_RUN",
+      "issue": "Serving an HTTP connect-src self policy alone could not relax static index meta connect-src none.",
+      "final_source": "Exact serving-only index transformation adds self and fixed bridge script; repository index remains unchanged."
+    }
+  ],
+  "reviewed_cases": [
+    {
+      "area": "trusted origins",
+      "source_assessment": "Fixed trusted root/project/actor/scope/artifact directory; browser cannot supply approvals, root, actor, execution commands or provenance pins."
+    },
+    {
+      "area": "durability and unknown",
+      "source_assessment": "Version O_EXCL/file fsync/directory fsync; pending-head publication and complete chain verification precede Store write. Unknown tails, gaps, attempted-without-receipt and changed tip block without new operation IDs."
+    },
+    {
+      "area": "writer lifecycle",
+      "source_assessment": "Nonblocking lifecycle flock, fixed inode, per-call identity checks, PID/fork restriction and descriptor-close semantics. Cooperative single-directory only."
+    },
+    {
+      "area": "HTTP framing and routes",
+      "source_assessment": "Exact Host/Origin/Bearer and five actions; duplicate headers/JSON keys and nonfinite values rejected; fixed static allowlist; pre-parser resource bounds; no reflected private exception or token."
+    },
+    {
+      "area": "public projection",
+      "source_assessment": "Exact allowlist checked before and after detached serialization; body bounded; transport uncertainty forces read-only projection without changing Store."
+    },
+    {
+      "area": "browser bridge",
+      "source_assessment": "Fragment cleared before asynchronous bind; fixed-origin POST; no cookie, redirect, retry or persistent token storage; bounded streamed response; original client uncertainty remains sticky."
+    },
+    {
+      "area": "recovery and evidence semantics",
+      "source_assessment": "Store remains sole task/approval authority. Persisted inputs preserve original requests but do not authenticate new approvals; source test fixture outputs are not evidence of execution."
+    }
+  ],
+  "additional_adversarial_source_paths": [
+    {
+      "case": "Earlier large header followed by a large unterminated final line",
+      "status": "STATIC_REASONING_ONLY",
+      "assessment": "Remaining cumulative header budget plus one overflow sentinel prevents a fresh full-line allowance."
+    },
+    {
+      "case": "Static GET or unauthenticated POST response disconnect",
+      "status": "STATIC_REASONING_ONLY",
+      "assessment": "False internal mutation flag avoids poisoning writes; entered mutation disconnect still locks."
+    },
+    {
+      "case": "Rollback head while later immutable request files remain",
+      "status": "STATIC_REASONING_ONLY",
+      "assessment": "Exact directory/version set rejects retained later files; deleting/replacing an entire consistent history is not authenticated."
+    },
+    {
+      "case": "Child retains inherited flock descriptor after parent close",
+      "status": "STATIC_REASONING_ONLY",
+      "assessment": "Last open-file-description reference semantics may conservatively hold lock; no explicit child LOCK_UN releases parent lock."
+    },
+    {
+      "case": "Valid receipt after a lost register response",
+      "status": "STATIC_REASONING_ONLY",
+      "assessment": "Client status read retains same handle and sticky uncertainty; no automatic retry or fresh operation."
+    }
+  ],
+  "unresolved_source_blockers": [],
+  "limitations": [
+    "No functional results, runtime admission, deployment or browser acceptance are granted. M5 A01 and the one-shot B environment remain unadmitted.",
+    "Only a separately reviewed exact launcher may activate the bridge. No launcher is delivered or invoked by this source slice.",
+    "Lifecycle flock covers cooperative callers on the same host and artifact directory, not arbitrary Store writers, other directories/hosts, native workers or hostile same-UID actors.",
+    "Content hashes cannot authenticate approvals or prove that an entire internally consistent history was not rolled back; trusted provenance and writer control remain required.",
+    "Read deadline is not a hard timeout for controller processing. Asset reads assume a trusted protected reviewed resource set, not hostile concurrent writers.",
+    "QuickJS ASCII decoder fixtures are not real-browser Unicode, layout, accessibility or network verification.",
+    "No completion claim for full frontend delivery, Lite, Alpha, native execution, independent Gate acceptance or Issue #15."
+  ]
+}
