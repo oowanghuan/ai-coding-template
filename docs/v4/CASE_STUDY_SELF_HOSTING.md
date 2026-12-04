@@ -125,3 +125,39 @@ marker，故停下候选执行。随后Owner批准的B单次容器探针完成�
 检查和namespace未过；journal的completed只表示该次操作结束，不是环境通过。
 这些是交付工期的真实依赖，应直接反映到前端完整旅程的排期风险，不能让源码GO、
 测试环境就绪、用户可操作流程三个阶段在汇报中混成“快完成了”。
+
+## 12月5日：独立 Advisor 经验资产候选
+
+[Advisor 7425210907](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7425210907)
+要求把独立云端监督的实际建设方法归档。沿用架构 §11 的最小资产记录和本项目既有
+Experience 候选方式，本节登记四个关联文档，不新增 registry、PMO 主账、产品工作包
+或调度实例。WP-502 的统一 registry/schema 尚未实现；Prompt 在此作为提示词文档
+候选 kind 使用，不安装 Skill，不新造 `Skill/Prompt` 枚举。
+
+共同记录：版本 **0.1.0**，状态 **candidate**，维护者 **V4 Project Lead**，来源
+**WP-402 / WP-502、#15 自举实践**。适用于已有唯一任务/事件权威和独立评审职责的
+项目；各自条件、验证证据、未验项及升级门槛见对应文档。复用仅限本次四文档互相
+引用，未在新项目实例化。成为 validated 需原验证 WP 和非作者复核，成为 standard
+还须规则变更记录；本次归档不是工程验收 accepted。
+
+| asset_id | kind | artifact_ref | artifact SHA-256 |
+|---|---|---|---|
+| EXP-ADVISOR-001 | Experience | [自举问题、证据与反例](evidence/advisor-experience-20261205/experience.md) | `b3b5622ee2289ec27da60190c76b5aa5f6bd7b331179893379850a1d3f589b80` |
+| WF-ADVISOR-001 | Workflow | [角色、事件、双循环与异常处理](evidence/advisor-experience-20261205/workflow.md) | `6c37361abf24207a2077a3fd9685d9b19ed9e31d6d75c418bdca0c4f2b1b3f4d` |
+| PROMPT-ADVISOR-001 | Prompt | [完整实际版本与参数化模板](evidence/advisor-experience-20261205/prompt.md) | `c7161a399adf2105383a8dc3f1adc89d7cc9a6348858f29d05828c68646086f9` |
+| EVAL-ADVISOR-001 | Eval | [分层证据与待回归场景](evidence/advisor-experience-20261205/eval.md) | `27258d22ea33bfcb0435be162f8734f5d51b344ffbfc734363ecd0fa3b2fc6dc` |
+
+[归档入口](evidence/advisor-experience-20261205/README.md) 保留完整来源和核对边界。
+[输入快照](evidence/advisor-experience-20261205/source-events.json) 的准确 SHA-256 为
+`6252e71a1552101981159705dc97d350784a3c8a8dc43796b94ae8861643467b`；
+评论全文及完整实际业务 Prompt 的独立字节哈希见
+[来源 manifest](evidence/advisor-experience-20261205/source-manifest.json)。
+云端每小时 `BYMINUTE=35`、启用状态和频率上限为 Advisor 自报配置，并非本次实查的
+调度成功；本地既有 `:10/:25/:40/:55` 也须以逐轮记录确认。不能将两份配置拼成
+持续研发或完整无人干预证明。
+
+这次进一步暴露的责任是：有限 Ready Set 归零后，仍需对账原产品目标和验收差距，
+在已有授权内寻找真实独立工作，或给出合法等待、最小解除动作和责任人。Advisor
+负责独立发现盲点，PMO 承担解阻和交付；任何一方都不能为了保持循环运行而制造
+任务、重复规范或绕过环境门禁。新项目应按模板重新核实身份、范围、权限和实际
+调度能力，再逐层实测，不复制 V4 的授权编号、实例路径或历史交期。
