@@ -38,20 +38,20 @@ class Element {
   showModal(){this.open=true;}
   close(){this.open=false;}
 }
-const ids=['detail-title','detail-body','detail','project-name','clear-button','source-badge','source-text','count-total','count-providers','count-available','count-running','count-attention','search','status-filter','worker-rows','no-workers','worker-count','quota-groups','task-cards','checkpoint-cards','message','loaded','empty','page-title','snapshot-file','demo-button','empty-demo','close-detail','panel-workers','panel-tasks','panel-recovery','panel-about'];
+const ids=['detail-title','detail-body','detail','project-name','clear-button','source-badge','source-text','count-total','count-providers','count-available','count-running','count-attention','search','status-filter','worker-rows','no-workers','worker-count','quota-groups','task-cards','checkpoint-cards','message','loaded','empty','page-title','snapshot-file','demo-button','empty-demo','close-detail','panel-workers','panel-tasks','panel-recovery','panel-about','panel-task-flow'];
 ['attention-project','attention-items','attention-summary'].forEach(id=>{if(CONSOLE_HTML.includes('id="'+id+'"'))ids.push(id);});
 const nodes=Object.fromEntries(ids.map(id=>[id,new Element('div')]));nodes['status-filter'].value='all';
 // Seed visibility from the shipped HTML, not from Element's default false.
 ids.forEach(id=>{const tag=CONSOLE_HTML.match(new RegExp('<[^>]+\\bid="'+id+'"[^>]*>'));assert(tag,'missing HTML id '+id);nodes[id].hidden=/\bhidden(?:\s|>|=)/.test(tag[0]);});
 function visibleClick(node){assert(!node.hidden&&!node.disabled,'cannot activate hidden/disabled button');node.fire('click');}
-const nav=['workers','tasks','recovery','about'].map(id=>{const n=new Element('button');n.dataset.tab=id;return n;});
+const nav=['workers','tasks','task-flow','recovery','about'].map(id=>{const n=new Element('button');n.dataset.tab=id;return n;});
 globalThis.document={getElementById:id=>{assert(nodes[id],'missing element '+id);return nodes[id];},createElement:tag=>new Element(tag),querySelectorAll:()=>nav};
 load(CONSOLE_ROOT+'/app.js');
 test('initial page is empty rather than fabricated live data',()=>{assert(nodes.loaded.hidden&&!nodes.empty.hidden,'initial mode');});
 test('demo renders resource and quota cards with explicit synthetic label',()=>{nodes['demo-button'].fire('click');assert(nodes['worker-rows'].children.length===5,'resource rows');assert(nodes['quota-groups'].children.length===4,'quota cards');assert(nodes['source-badge'].textContent.includes('演示'),'demo label');});
 test('search and status filters change visible resources',()=>{nodes.search.value='code';nodes.search.fire('input');assert(nodes['worker-rows'].children.length===3,'query');nodes['status-filter'].value='available';nodes['status-filter'].fire('change');assert(nodes['worker-rows'].children.length===1,'status');});
 test('details open and close through actual handlers',()=>{const row=nodes['worker-rows'].children[0];row.children[5].children[0].fire('click');assert(nodes.detail.open&&nodes['detail-title'].textContent==='worker-review','open');nodes['close-detail'].fire('click');assert(!nodes.detail.open,'closed');});
-test('task and recovery navigation shows separate sections',()=>{nav[1].fire('click');assert(!nodes['panel-tasks'].hidden&&nodes['panel-workers'].hidden,'task panel');assert(nodes['task-cards'].children.length===4,'tasks');nav[2].fire('click');assert(!nodes['panel-recovery'].hidden,'recovery');assert(nodes['checkpoint-cards'].textContent.includes('不证明可接管'),'not auto recovery');});
+test('task and recovery navigation shows separate sections',()=>{nav[1].fire('click');assert(!nodes['panel-tasks'].hidden&&nodes['panel-workers'].hidden,'task panel');assert(nodes['task-cards'].children.length===4,'tasks');nav.find(n=>n.dataset.tab==='recovery').fire('click');assert(!nodes['panel-recovery'].hidden,'recovery');assert(nodes['checkpoint-cards'].textContent.includes('不证明可接管'),'not auto recovery');});
 async function imports(){
   const file=nodes['snapshot-file'];
   // First import from an empty page: cancellation must be visible/reachable.

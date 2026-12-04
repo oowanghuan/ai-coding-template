@@ -92,8 +92,19 @@ class ConsoleTests(unittest.TestCase):
         print(result.stdout,end='',flush=True)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
         receipt=next(json.loads(line) for line in result.stdout.splitlines() if line.startswith('{"attention_checks"'))
-        self.assertEqual(receipt['attention_checks'],12)
+        self.assertEqual(receipt['attention_checks'],16)
         self.assertEqual(receipt['failed'],0)
+
+    def test_bounded_task_flow_client_and_form_handlers(self):
+        # Prepared only. The flag is not admission for the current failed M5 A01.
+        self.assertEqual(os.environ.get('V4_OUTER_SEATBELT'), '1')
+        result = subprocess.run([os.environ['V4_TEST_JS'], '--std',
+            str(ROOT/'tests/console/bootstrap.js'), str(ROOT/'tests/console/flow_checks.js'),
+            str(ROOT/'apps/resource-console')], capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        receipt = json.loads(result.stdout.splitlines()[-1])
+        self.assertEqual(receipt['flow_checks'], 16)
+        self.assertEqual(receipt['failed'], 0)
 
     def test_local_assets_csp_and_accessible_unique_elements(self):
         class Page(HTMLParser):

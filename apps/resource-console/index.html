@@ -9,6 +9,7 @@
   <script defer src="model.js"></script>
   <script defer src="demo.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="task-flow.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳转到内容</a>
@@ -18,6 +19,7 @@
     <nav aria-label="主导航">
       <button class="nav active" data-tab="workers" aria-current="page"><span>◈</span>资源总览</button>
       <button class="nav" data-tab="tasks"><span>▤</span>工作包</button>
+      <button class="nav" data-tab="task-flow"><span>＋</span>首个文档任务</button>
       <button class="nav" data-tab="recovery"><span>↺</span>检查点与恢复</button>
       <button class="nav" data-tab="about"><span>◎</span>接入说明</button>
     </nav>
@@ -47,7 +49,33 @@
       <section id="panel-tasks" class="panel" hidden><div class="panel-heading"><div><h2>工作包</h2><p>任务进度与工程验收分别展示。</p></div></div><div id="task-cards" class="cards"></div></section>
       <section id="panel-recovery" class="panel" hidden><div class="panel-heading"><div><h2>检查点与恢复</h2><p>保存成果不代表执行者已停止，也不自动授予接管权限。</p></div></div><div id="checkpoint-cards" class="cards"></div></section>
     </div>
-    <section id="panel-about" class="panel" hidden><div class="panel-heading"><h2>接入现有项目</h2></div><div class="guide"><h3>读取同一份权威状态</h3><p>选择项目中的 <code>.ai-org/state.json</code>，或受信控制器的 <code>Store.inspect()</code> JSON 输出。此页面只生成展示视图，不创建第二套任务数据库。</p><h3>快照不是实时连接</h3><p>文件导入后不会自动刷新。要查看最新状态，请重新导入；没有观测时间的文件会明确标为未知。页面不会从心跳或额度记录推导新的开工授权。</p><h3>执行操作尚未接入</h3><p>本版支持查看与筛选。Worker 注册、派单、暂停、接管及恢复探测仍由受信控制器执行；页面没有可用的启动按钮，也不会启动 Claude Code、Codex 或其他模型。</p><h3>数据留在本地</h3><p>不发送网络请求，不写入浏览器持久存储。清除数据或关闭页面即可结束本次查看。演示内容是合成数据，不是本机实际 Worker 或验收证据。</p></div></section>
+    <section id="panel-task-flow" class="panel" hidden aria-labelledby="flow-title">
+      <div class="panel-heading"><div><h2 id="flow-title">首个文档任务</h2><p>在固定的合成项目中准备任务。登记和有限授权分别确认，执行资源尚未接入。</p></div></div>
+      <div class="flow-body">
+        <p id="flow-connection" class="flow-notice" role="status">可信控制器未连接；当前不能预览、登记或写入授权。</p>
+        <p class="muted">本入口仍待运行验收。导入快照或查看演示不会选择操作项目，也不会建立执行权限。</p>
+        <form id="flow-form">
+          <fieldset id="flow-inputs" disabled>
+            <legend>任务内容</legend>
+            <label for="flow-goal">要完成什么</label><textarea id="flow-goal" rows="3" maxlength="2048" required placeholder="说明文档的目标和范围"></textarea>
+            <label for="flow-paths">允许修改的文档（由控制器提供，可多选）</label><select id="flow-paths" multiple size="3" required aria-describedby="flow-path-help"></select>
+            <p id="flow-path-help" class="muted">只可选择已绑定项目中的文档；不能在页面输入宿主目录或命令。</p>
+            <label for="flow-positive">应该通过的验收条件（每行一项）</label><textarea id="flow-positive" rows="3" maxlength="8192" required></textarea>
+            <label for="flow-negative">应该拒绝的情况（每行一项）</label><textarea id="flow-negative" rows="3" maxlength="8192" required></textarea>
+          </fieldset>
+          <div class="actions flow-actions">
+            <button id="flow-preview" class="button primary" type="submit" disabled>预览任务</button>
+            <button id="flow-register" class="button secondary" type="button" disabled>确认登记</button>
+            <button id="flow-authorize" class="button secondary" type="button" disabled>使用已有有限批准</button>
+            <button id="flow-refresh" class="button secondary" type="button" disabled>核对原操作</button>
+          </div>
+        </form>
+        <p id="flow-message" role="status" aria-live="polite">未连接时不会发送请求。</p>
+        <section aria-labelledby="flow-result-title"><h3 id="flow-result-title">当前任务与原操作结果</h3><dl id="flow-result"></dl></section>
+        <p class="muted">使用已有批准不会创造 Owner 授权；缺少与准确任务绑定的批准时保持等待。结果未知时保留原操作，核对后再决定下一步。</p>
+      </div>
+    </section>
+    <section id="panel-about" class="panel" hidden><div class="panel-heading"><h2>接入现有项目</h2></div><div class="guide"><h3>读取同一份权威状态</h3><p>选择项目中的 <code>.ai-org/state.json</code>，或受信控制器的 <code>Store.inspect()</code> JSON 输出。此页面只生成展示视图，不创建第二套任务数据库。</p><h3>快照不是实时连接</h3><p>文件导入后不会自动刷新。要查看最新状态，请重新导入；没有观测时间的文件会明确标为未知。页面不会从心跳或额度记录推导新的开工授权。</p><h3>首任务操作需要受信绑定</h3><p>首任务表单与快照查看分开；默认没有控制器连接。仅在准确边界独立准入后，由受信入口绑定固定合成项目、原请求与已有批准。本页没有安装服务、派单、执行或恢复功能，不启动 Claude Code、Codex 或其他模型。</p><h3>数据留在本地</h3><p>当前静态入口不发送网络请求，不写入浏览器持久存储。清除数据只清除快照视图，不撤销已经提交的任务操作。演示内容是合成数据，不是本机实际 Worker 或验收证据。</p></div></section>
     <footer>AI Coding Template V4 <span>组织模型能力 · 保留工程事实</span></footer>
   </main>
   <dialog id="detail"><div class="dialog-top"><h2 id="detail-title">资源详情</h2><button id="close-detail" class="button secondary">关闭</button></div><div id="detail-body"></div></dialog>

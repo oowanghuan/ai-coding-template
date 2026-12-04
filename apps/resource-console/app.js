@@ -32,7 +32,7 @@
   function checkpointSummary(c) {return '未决操作：'+(c.unknown===null?'未知':c.unknown+' 项'+(c.unknownKnown?'':'（信息或格式未知）'));}
   function taskDetail(w) {
     detail(w.id,[['目标',w.title],['状态 / 风险',w.label+' / '+w.risk],['代码基线',w.baseline],['检查点',w.checkpoint],
-      ['证据引用',display(w.evidence)],['阻塞',blockerSummary(w)+'\n'+display(w.blockers)+(w.blockerCount>20?'\n仅显示前 20 项；其余请核对原记录。':'')],
+      ['证据引用',display(w.evidence)],['阻塞',blockerSummary(w)+(w.blockers.length?'\n'+display(w.blockers):'')+(w.blockerCount>20?'\n仅显示前 20 项；其余请核对原记录。':'')],
       ['签认对象',w.milestones.map(m=>m.id+'：'+m.status+' / '+m.sha).join('\n')||'无记录'],
       ['验收边界','本页展示原记录；提交、评审、合入和工程验收分别判断，不互相替代。']]);
   }
@@ -83,9 +83,10 @@
       const selected=button.dataset.tab===tab;button.classList.toggle('active',selected);
       if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
     });
-    ['workers','tasks','recovery','about'].forEach(id=>{$('panel-'+id).hidden=id!==tab || (!view&&id!=='about');});
-    $('loaded').hidden=!view || tab==='about';$('empty').hidden=!!view||tab==='about';
-    $('page-title').textContent={workers:'研发资源池',tasks:'工作包',recovery:'检查点与恢复',about:'项目接入'}[tab];
+    const separate=['about','task-flow'].includes(tab);
+    ['workers','tasks','recovery','about','task-flow'].forEach(id=>{$('panel-'+id).hidden=id!==tab || (!view&&!['about','task-flow'].includes(id));});
+    $('loaded').hidden=!view || separate;$('empty').hidden=!!view||separate;
+    $('page-title').textContent={workers:'研发资源池',tasks:'工作包',recovery:'检查点与恢复',about:'项目接入','task-flow':'首个文档任务'}[tab];
   }
   function render(next,mode,filename) {
     view=next;$('project-name').textContent=view.project;$('clear-button').hidden=false;$('clear-button').textContent='清除数据';

@@ -70,6 +70,23 @@ globalThis.V4AttentionChecks=async function({nodes,nav,copy,assert}){
     assert(nodes['task-cards'].textContent.includes('阻塞记录：未知'),'missing blockers directly visible');
     assert(nodes['checkpoint-cards'].textContent.includes('未决操作：未知'),'missing operations are not zero');
   });
+  for(const [name,value,expected] of [
+    ['missing',undefined,'阻塞记录：未知'],['wrong-type',{},'阻塞记录：未知'],
+    ['empty',[],'阻塞记录：无记录（不证明无阻塞）'],['present',['first blocker'],'阻塞记录：1 项\nfirst blocker']
+  ]){
+    const source=copy(V4Demo);
+    if(value===undefined)delete source.state.snapshot.work_packages[0].blocking_conditions;
+    else source.state.snapshot.work_packages[0].blocking_conditions=value;
+    await importValue(source);
+    test('full blocker detail remains consistent for '+name,()=>{
+      nav.find(n=>n.dataset.tab==='tasks').fire('click');
+      nodes['task-cards'].children[0].children.find(n=>n.tagName==='button').fire('click');
+      const fields=nodes['detail-body'].children[0].children;
+      const index=fields.findIndex(n=>n.tagName==='dt'&&n.textContent==='阻塞');
+      assert(index>=0&&fields[index+1].textContent===expected,'complete blocker field differs');
+      assert(nodes.detail.open,'actual detail opened');
+    });
+  }
   nodes['clear-button'].fire('click');
   test('clear removes all attention facts and empty view does not grant',()=>{
     assert(nodes['attention-items'].children.length===0&&nodes['attention-project'].children.length===0,'attention erased');

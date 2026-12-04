@@ -1,0 +1,170 @@
+/* Source-only adapter. No transport is installed by this page. */
+(function () {
+  'use strict';
+  const clone=value=>JSON.parse(JSON.stringify(value));
+  function requireValue(ok){if(!ok)throw Error('flow protocol rejected');}
+  function text(value,max=2048){requireValue(typeof value==='string'&&value.length>0&&value.length<=max);return value;}
+  function list(value,max=16){requireValue(Array.isArray(value)&&value.length>0&&value.length<=max);return value.map(v=>text(v));}
+  function paths(value){
+    const result=list(value);
+    requireValue(new Set(result).size===result.length);
+    result.forEach(p=>{const parts=p.split('/');
+      requireValue(p.length<=240&&/^docs\/[A-Za-z0-9][A-Za-z0-9._/-]*\.(?:md|txt|rst)$/.test(p)&&
+        parts.every(part=>part!==''&&part!=='.'&&part!=='..'&&!part.startsWith('.'))&&
+        !['agents.md','claude.md','skill.md','bootstrap.md'].includes(parts[parts.length-1].toLowerCase()));
+    });
+    requireValue(JSON.stringify(result)===JSON.stringify(result.slice().sort()));return result;
+  }
+  function exact(value,keys){requireValue(value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).sort().join('|')===keys.slice().sort().join('|'));}
+  function base(value){requireValue(value&&value.format==='lite-console-flow/1'&&value.source==='synthetic_fixture');text(value.project_id,256);}
+  function status(value,binding){
+    base(value);requireValue(value.project_id===binding.project_id);
+    requireValue(typeof value.handle==='string'&&/^[0-9a-f]{32}$/.test(value.handle));
+    text(value.wp_id,256);text(value.goal);paths(value.allowed_paths);
+    requireValue(value.allowed_paths.every(p=>binding.allowed_paths.includes(p)));
+    exact(value.acceptance,['positive','negative']);list(value.acceptance.positive);list(value.acceptance.negative);
+    const r=value.registration,a=value.authorization;
+    requireValue(r&&a&&['absent','committed'].includes(r.status)&&['absent','committed'].includes(a.receipt_status));
+    text(r.operation_id,128);requireValue(typeof a.input_available==='boolean');
+    if(a.operation_id!==null)text(a.operation_id,128);
+    for(const field of ['current_state','expires_at'])if(a[field]!==null)text(a[field],128);
+    if(value.task_state!==null)text(value.task_state,128);
+    requireValue(Number.isSafeInteger(value.revision)&&value.revision>=0&&Number.isSafeInteger(value.consistency_error_count)&&value.consistency_error_count>=0);
+    requireValue(typeof value.reconciliation_required==='boolean'&&['none','register','authorize'].includes(value.writable_phase));
+    requireValue(value.execution_admission==='not_checked'&&value.worker_execution_supported===false);
+    requireValue(a.input_available===(a.operation_id!==null));
+    requireValue(a.receipt_status!=='committed'||(r.status==='committed'&&a.input_available));
+    requireValue(value.writable_phase!=='register'||(r.status==='absent'&&a.receipt_status==='absent'));
+    requireValue(value.writable_phase!=='authorize'||(r.status==='committed'&&a.input_available&&a.receipt_status==='absent'));
+    requireValue(!(value.reconciliation_required||value.consistency_error_count)||value.writable_phase==='none');
+    // Explicit projection: no arbitrary backend diagnostics or authorization payload.
+    return {handle:value.handle,project_id:value.project_id,wp_id:value.wp_id,goal:value.goal,
+      allowed_paths:value.allowed_paths.slice(),acceptance:clone(value.acceptance),
+      registration:{operation_id:r.operation_id,status:r.status},
+      authorization:{input_available:a.input_available,operation_id:a.operation_id,receipt_status:a.receipt_status,current_state:a.current_state,expires_at:a.expires_at},
+      task_state:value.task_state,revision:value.revision,consistency_error_count:value.consistency_error_count,
+      reconciliation_required:value.reconciliation_required,writable_phase:value.writable_phase};
+  }
+  function unchanged(previous,next){
+    requireValue(next&&next.revision>=previous.revision);
+    for(const key of ['handle','project_id','wp_id','goal','allowed_paths','acceptance'])
+      requireValue(JSON.stringify(previous[key])===JSON.stringify(next[key]));
+    requireValue(previous.registration.operation_id===next.registration.operation_id);
+    requireValue(previous.registration.status!=='committed'||next.registration.status==='committed');
+    if(previous.authorization.operation_id!==null)requireValue(previous.authorization.operation_id===next.authorization.operation_id);
+    requireValue(previous.authorization.receipt_status!=='committed'||next.authorization.receipt_status==='committed');
+  }
+  function createClient(send,onChange=()=>{}){
+    requireValue(typeof send==='function'&&typeof onChange==='function');
+    let binding=null,flow=null,busy=false,dirty=false,uncertain=false,started=false,uncertainAction=null,readVerified=false;
+    let message='尚未核对可信控制器。';
+    function snapshot(){
+      const locked=!readVerified||uncertain||!!(flow&&(flow.reconciliation_required||flow.consistency_error_count));
+      const editable=!!binding&&!locked&&(!flow||(flow.registration.status==='absent'&&!flow.authorization.input_available));
+      return clone({binding,flow,busy,dirty,uncertain,message,editable:editable&&!busy,
+        canPreview:editable&&!busy,canRegister:!busy&&!locked&&!dirty&&!!flow&&flow.writable_phase==='register',
+        canAuthorize:!busy&&!locked&&!dirty&&!!flow&&flow.writable_phase==='authorize',canRefresh:started&&!busy});
+    }
+    function notify(){
+      try{onChange(snapshot());return true;}catch(error){
+        uncertain=true;message='显示更新失败；操作状态须由可信控制器核对。';return false;
+      }
+    }
+    async function request(action,payload){
+      requireValue(!busy);busy=true;message='正在核对原请求，请等待结果。';
+      if(!notify()){busy=false;return snapshot();}
+      try{
+        const response=await send(action,clone(payload));
+        if(action==='describe'){
+          base(response);requireValue(response.worker_execution===false);paths(response.allowed_paths);
+          const next={project_id:response.project_id,allowed_paths:response.allowed_paths.slice()};
+          if(binding)requireValue(JSON.stringify(next)===JSON.stringify(binding));
+          const recovered=response.flow===null?null:status(response.flow,next);
+          requireValue(response.handle===(recovered?recovered.handle:null));
+          if(flow&&uncertainAction!=='draft')unchanged(flow,recovered);
+          binding=next;flow=recovered;
+        }else{
+          const next=status(response,binding);
+          if(action!=='draft'){requireValue(flow);unchanged(flow,next);}
+          if(action==='draft'){
+            requireValue(next.goal===payload.goal&&JSON.stringify(next.allowed_paths)===JSON.stringify(payload.allowed_paths)&&JSON.stringify(next.acceptance)===JSON.stringify(payload.acceptance));
+            requireValue(next.registration.status==='absent');
+          }
+          flow=next;
+        }
+        readVerified=true;
+        if(action==='draft')dirty=false;
+        message=uncertain?'已读取原操作；此前结果曾未知，本页面保持只读，等待可信控制器核对。':
+          flow&&flow.reconciliation_required?'原操作需要核对，禁止继续写入。':'已读取控制器记录；登记与批准回执均不证明执行准入。';
+      }catch(error){
+        readVerified=false;
+        // Even a draft can have preserved a new handle before its response was lost.
+        // Never replace a failed mutation with a new request or expose raw errors.
+        if(['draft','register','authorize'].includes(action)){uncertain=true;uncertainAction=action;}
+        message='未取得可核验结果。请核对原操作；不会自动重试或创建新任务。';
+      }finally{busy=false;notify();}
+      return snapshot();
+    }
+    return Object.freeze({snapshot,
+      connect:()=>{requireValue(!started);started=true;return request('describe',{});},
+      edit:()=>{requireValue(snapshot().editable);dirty=true;message='内容已修改，请重新预览后再登记。';notify();},
+      preview:input=>{
+        requireValue(snapshot().canPreview);exact(input,['goal','allowed_paths','acceptance']);
+        text(input.goal);list(input.allowed_paths);requireValue(new Set(input.allowed_paths).size===input.allowed_paths.length&&input.allowed_paths.every(p=>binding.allowed_paths.includes(p)));
+        exact(input.acceptance,['positive','negative']);list(input.acceptance.positive);list(input.acceptance.negative);
+        const normalized={goal:input.goal.trim(),allowed_paths:input.allowed_paths.slice().sort(),acceptance:{}};
+        requireValue(normalized.goal.length>0&&!normalized.goal.includes('\0'));
+        for(const key of ['positive','negative']){
+          normalized.acceptance[key]=input.acceptance[key].map(x=>x.trim());
+          requireValue(normalized.acceptance[key].every(x=>x.length>0&&!x.includes('\0'))&&new Set(normalized.acceptance[key]).size===normalized.acceptance[key].length);
+        }
+        return request('draft',normalized);
+      },
+      register:()=>{requireValue(snapshot().canRegister);return request('register',{handle:flow.handle,confirm:true});},
+      authorize:()=>{requireValue(snapshot().canAuthorize);return request('authorize',{handle:flow.handle,confirm:true});},
+      refresh:()=>{requireValue(snapshot().canRefresh);return request(flow&&uncertainAction!=='draft'?'status':'describe',flow&&uncertainAction!=='draft'?{handle:flow.handle}:{});}
+    });
+  }
+  let bound=false;
+  function bindTrustedAdapter(send){
+    // A future reviewed bootstrap supplies a fixed callback; no URL, actor, path,
+    // approval or shell fields can be bound through the form. This is NOT auth.
+    requireValue(!bound&&typeof send==='function');bound=true;
+    const $=id=>document.getElementById(id);
+    let displayedHandle=null,pathsInstalled=false;
+    function node(tag,value){const el=document.createElement(tag);el.textContent=String(value);return el;}
+    function render(s){
+      $('flow-connection').textContent=s.binding?'操作项目：'+s.binding.project_id+'（可信控制器指定的合成项目；与导入快照无关）':'可信控制器尚未返回有效绑定。';
+      if(s.binding&&!pathsInstalled){
+        $('flow-paths').replaceChildren(...s.binding.allowed_paths.map(p=>{const option=node('option',p);option.value=p;return option;}));pathsInstalled=true;
+      }
+      if(s.flow&&displayedHandle!==s.flow.handle){
+        $('flow-goal').value=s.flow.goal;$('flow-positive').value=s.flow.acceptance.positive.join('\n');$('flow-negative').value=s.flow.acceptance.negative.join('\n');
+        Array.from($('flow-paths').options).forEach(o=>{o.selected=s.flow.allowed_paths.includes(o.value);});displayedHandle=s.flow.handle;
+      }
+      $('flow-inputs').disabled=!s.editable;$('flow-preview').disabled=!s.canPreview;
+      $('flow-register').disabled=!s.canRegister;$('flow-authorize').disabled=!s.canAuthorize;$('flow-refresh').disabled=!s.canRefresh;
+      $('flow-message').textContent=s.message;$('flow-result').replaceChildren();
+      if(s.flow){const f=s.flow;[
+        ['任务',f.wp_id],['Store 修订',f.revision],['任务记录状态',f.task_state||'尚未登记'],
+        ['登记原操作',f.registration.operation_id],['登记回执',f.registration.status==='committed'?'已记录提交':'未观察到提交'],
+        ['批准原操作',f.authorization.operation_id||'控制器未提供'],
+        ['批准回执',f.authorization.receipt_status==='committed'?'已记录提交':'未观察到提交'],
+        ['授权记录状态',f.authorization.current_state||'未观察到'],['记录的到期时间',f.authorization.expires_at||'未观察到'],
+        ['需核对的一致性问题',f.consistency_error_count],['执行边界','未检查执行准入；本入口不启动 Worker']
+      ].forEach(([key,value])=>{$('flow-result').append(node('dt',key),node('dd',value));});}
+    }
+    const client=createClient(send,render);
+    async function act(fn){try{await fn();}catch(error){$('flow-message').textContent='无法确认本次操作结果，请核对原操作；不要重复发起。';}}
+    $('flow-form').addEventListener('submit',event=>{event.preventDefault();return act(()=>client.preview({
+      goal:$('flow-goal').value.trim(),allowed_paths:Array.from($('flow-paths').selectedOptions).map(o=>o.value),
+      acceptance:{positive:$('flow-positive').value.split('\n').map(x=>x.trim()).filter(Boolean),negative:$('flow-negative').value.split('\n').map(x=>x.trim()).filter(Boolean)}
+    }));});
+    ['flow-goal','flow-paths','flow-positive','flow-negative'].forEach(id=>$(id).addEventListener('input',()=>act(()=>client.edit())));
+    $('flow-register').addEventListener('click',()=>act(()=>client.register()));
+    $('flow-authorize').addEventListener('click',()=>act(()=>client.authorize()));
+    $('flow-refresh').addEventListener('click',()=>act(()=>client.refresh()));
+    return client.connect();
+  }
+  globalThis.V4TaskFlow=Object.freeze({createClient,bindTrustedAdapter});
+})();
