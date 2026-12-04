@@ -1,0 +1,33 @@
+{
+  "status": "source_pending_independent_static_runtime_blocked",
+  "candidate_js_checks_run": 0,
+  "legacy_checks_expected": 25,
+  "new_attention_checks_expected": 12,
+  "legacy_check_repetitions_not_additive": true,
+  "runs": [
+    {
+      "label": "original-classic-linker",
+      "build_exit": 2,
+      "outer_exit": 4,
+      "legacy_canaries_passed": 9,
+      "frozen_unchanged": true
+    },
+    {
+      "label": "bounded-no-adhoc-experiment",
+      "build_exit": 2,
+      "outer_exit": 4,
+      "legacy_canaries_passed": 9,
+      "frozen_unchanged": true
+    }
+  ],
+  "outcome": "Both builds fail in current Apple ld UnsafeHeaderWriter alignment assertion before qjsc/qjs exists; no UI execution or GO.",
+  "modifications": "Only existing harness paths/Python entry/persistent evidence root were adapted for M5, then one independently reviewed link flag experiment. No sandbox permission change, network, install, host candidate import or execution.",
+  "scope": "Runtime environment evidence only. Independent JSC/process-info control belongs to separate reviewer evidence. Current unexecuted product/test hashes are recorded separately.",
+  "sanitization": "Private paths replaced; raw/public digests remain distinct; embedded pins identify original private inputs.",
+  "current_boundary": "Independent reviewer owned-process KERN_PROCARGS2 control under unchanged M5 profile returned rc0/errno0 and synthetic_marker_found=true. No real credentials were targeted. This fails the original environment-isolation contract; candidate execution stopped.",
+  "boundary_evidence_owner": "Independent reviewer / root; jsc-control-3o16jkkb raw evidence retained separately, not authored or replayed here.",
+  "jsc_executed": false,
+  "functional_go": false,
+  "source_status": "Uncommitted candidate UI/tests preserved; independent static review pending; no functional acceptance.",
+  "permitted_followup": "Text/evidence preparation only in this author task. No policy, permission, broker, service or runtime changes."
+}

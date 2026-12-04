@@ -1,0 +1,30 @@
+"""UNEXECUTED proposal; requires additional Owner approval and independent review."""
+import itertools, json, os, socket
+from pathlib import Path
+
+def bounded(values):
+    rows = list(itertools.islice(iter(values), 65))
+    if len(rows) > 64: raise ValueError('observation_limit')
+    return rows
+
+def read_fixed(path):
+    with open(path, 'rb') as source: raw = source.read(65537)
+    if len(raw) > 65536: raise ValueError('observation_limit')
+    return raw.decode('utf-8', errors='strict')
+
+def observe(function):
+    try: return {'observed': True, 'value': function()}
+    except (OSError, ValueError) as error:
+        return {'observed': False, 'error_type': type(error).__name__, 'errno': getattr(error, 'errno', None)}
+
+def mount_view():
+    rows = [line.split() for line in read_fixed('/proc/self/mountinfo').splitlines()]
+    return bounded([{'mountpoint': r[4], 'options': r[5], 'filesystem': r[r.index('-') + 1]} for r in rows if len(r) >= 10 and '-' in r and r[4] in ('/', '/proc', '/proc/net', '/sys', '/sys/class', '/sys/class/net')])
+
+result = {'format': 'v4-network-view-diagnostic/1', 'environment_probe_passed': False, 'native_boundary_admitted': False, 'provider_calls': 0}
+result['sysfs_names'] = observe(lambda: sorted(bounded(p.name for p in Path('/sys/class/net').iterdir())))
+result['proc_net_names'] = observe(lambda: sorted(bounded(line.split(':', 1)[0].strip() for line in read_fixed('/proc/net/dev').splitlines() if ':' in line)))
+result['socket_names'] = observe(lambda: sorted(bounded(name for _, name in socket.if_nameindex())))
+result['namespace_inodes'] = {who: observe(lambda who=who: os.stat('/proc/' + who + '/ns/net').st_ino) for who in ('self', '1')}
+result['mounts'] = observe(mount_view)
+print(json.dumps(result, sort_keys=True))

@@ -1,0 +1,30 @@
+{
+  "scope": "single Owner-approved fixed B environment probe; not provider execution",
+  "controller_sha256": "38335333af5c200593e88bf3bfa04effd59bbf9d962c280ff14bdfb466d7d890",
+  "probe_sha256": "96cd8c89843c157c3456c4ada181da2561df996a6f9de281f4d34b4b4e583485",
+  "started_at": "2026-12-04T06:58:30.582220+00:00",
+  "finished_at": "2026-12-04T06:58:38.000775+00:00",
+  "outer_exit_code_observed_by_lead": 2,
+  "attach_exit_code": 2,
+  "container_exit_code": 2,
+  "checks_passed": 11,
+  "checks_total": 12,
+  "failed_check": "only_loopback_interface",
+  "nested_namespace": {
+    "return_code": -1,
+    "errno": 1
+  },
+  "environment_probe_passed": false,
+  "container_stopped_before_removal": true,
+  "remove_exact_id_exit_code": 0,
+  "counts": {
+    "pull": 1,
+    "create": 1,
+    "start": 1,
+    "remove": 1,
+    "provider": 0
+  },
+  "unknown_mutations": 0,
+  "retry": false,
+  "scope_of_next_diagnostic": "proposal only, not executed or approved; cannot erase original namespace failure"
+}

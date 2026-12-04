@@ -1,0 +1,53 @@
+[
+    {
+        "Id": "sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101",
+        "RepoTags": [
+            "python@sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101"
+        ],
+        "RepoDigests": [
+            "python@sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-11-24T05:10:41.886147918Z",
+        "Config": {
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"
+            ],
+            "Cmd": [
+                "python3"
+            ]
+        },
+        "Architecture": "arm64",
+        "Variant": "v8",
+        "Os": "linux",
+        "Size": 210791854,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+                "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+                "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+                "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-04T06:58:37.433895919Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101",
+            "size": 1754
+        },
+        "Identity": {
+            "Pull": [
+                {
+                    "Repository": "docker.io/library/python"
+                }
+            ]
+        }
+    }
+]

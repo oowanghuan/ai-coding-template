@@ -8,13 +8,16 @@
 16:54 UTC完成全量校验、新绑定及原15分钟轮询恢复，16:55首自然周期成功。
 Owner明确授权全面接管、启用轮询和#15目标型持续推进，见OD-10、§16.43–44及
 [接管回执](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7385680250)。
-旧7/8过期预算保留，新目标授权另记；准确候选独立评审和自然自主交付仍待完成。
-12月4日Owner明确批准OD-11子代理并行。#15准确eb15be6已获7389971928源码GO；
-非作者A01复跑发现队列编辑缺口，修订0e54bad后155已有+15独立探针全过并获限定GO。
-04:08 UTC已提升准确固定副本且核验文件回退，04:10自然周期已检查任务且对活跃会话
-不重复写队列。WP-302撤销恢复734be77和WP-303导出9c10b02均已通过独立组件复核；
-04:25自然脉冲已完成通用quality-plan/Gate衔接dcc896f并获独立组件GO；下一真实Ready
-任务是CLI prepare-quality。B未批准，两项自然连续交付及真实端到端未完成。
+旧7/8过期预算保留，目标授权按OD-10独立核对。12月4日OD-11批准既有子代理并行。
+#15固定副本0e54bad完成非作者155已有+15独立探针并于04:08 UTC提升，限定GO保持。
+WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f及CLI fa97be6
+均获限定GO；后两项已有自然任务状态投递和独立代码交付，但queued及Owner前台使用
+不能证明无人干预idle启动。WF-01契约评估0161e87获独立proposal GO，11项两节点
+场景仍not_run，见§16.50。三项执行域/整体自主交付阻塞保持；本轮Owner另批准并
+用完B单次探针，环境未准入，见§16.52。
+Owner本轮“继续”后监管页c179288已交付候选源码、获静态限定GO，功能blocked：
+M5原外层隔离能读取外部合成进程环境，当前停止依赖它的候选执行。产品JS0，
+具体证据见§16.51。前端完整合成闭环目标/风险见§16.53，不计自然激活。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
@@ -31,7 +34,7 @@ Owner明确授权全面接管、启用轮询和#15目标型持续推进，见OD-
 
 这是依赖路径，不是按人工作日串行排工。接口稳定、范围独立且资源已登记时可以并行。历史 `v4/runner-completion` 批次按文件范围并行：Project Lead 集成 external 客户端/CLI；Runner 执行上下文负责固定启动器及其单元测试；接入执行上下文负责 WP-103 指引与跨版本 CLI 验证；独立复核上下文检查权限边界并复跑。固定源码后再并行执行不同临时目录的真实场景和证据整理。各线没有同时修改同一文件，没有扩大后续工作包范围。原 PR #7 的 `f95b03ab733fd45ed480aba162fee1943ea58c43` 保持不动。
 
-当前产品增量：WP-302未启动任务恢复慢文件核验移出共享锁，保留严格revision/完整
+历史产品增量（2026-12-03，结论以最新§16增量为准）：WP-302未启动任务恢复慢文件核验移出共享锁，保留严格revision/完整
 状态比较、run-begin竞争互斥结果、原operation重读与提交时授权期限检查。
 实现f18bac478a641b79eecfb87122a0c31dee03c243，最终68项中65通过、3跳过，
 详见§16.31。此新范围独立请审，不自动关闭此前f9e3490请求。
@@ -51,14 +54,14 @@ CAS、单目标恢复互斥及creating/unknown。实现36ee99a1d715ff8237ce4dce8
 新场景均not_run；CLI配置关闭已核实，现有会话卸载待验。Advisor7342893085
 已对d9db2ba给规程/模板/验收要求及本仓配置限定静态GO，工程取证仍待完成。
 
-此前运维修订：2026-12-02 Advisor7333056798 对 `6940b176` 的前置缩进修复给出
+历史运维修订：2026-12-02 Advisor7333056798 对 `6940b176` 的前置缩进修复给出
 限定独立静态GO，关闭7331944492的源码意见；角色后引用/围栏保持原关闭范围。
 实现 `92b9744` 的87方法、另38旧断言与104条历史回放为原作者记录，本轮未重跑。
 候选仍未部署，非作者实跑仍待补；新机前台接管与源码审计见§16.26。
 停机核验 `de14c86` 在原受审 `dfe6beb` 的限定源码GO保持，见§16.21。
 产品非作者执行及完整恢复仍待完成。原恢复记录见 §16.16–20。
-OD-09 开发范围继续有效；原有限 Ready Set 三项均 done，自动续做预算已到期，
-不因本次继续或评审重置。首个真实Worker仍受精确执行边界约束，方案与条件日期见§16.19。
+该历史记录时OD-09开发范围继续有效；原有限Ready Set三项均done，旧自动续做预算
+已到期，不因该次继续或评审重置。现目标型授权另见OD-10和本节开头。首个真实Worker仍受精确执行边界约束，方案与条件日期见§16.19。
 
 历史开工动作：Owner 明确批准 OD-09，Project Lead 从 `v4/alpha-plan` 的
 `83f9e445a8bc60c645794f8a1d48ef91f6970331` 建立 `v4/worker-onboarding`。
@@ -1988,6 +1991,76 @@ Advisor只读核对、未复跑；原非作者执行证据独立保留。05:40�
 | 本地真实CLI与停止域 / Lead、独立Reviewer | 精确当前launcher/config及全部写者停止/unknown补证仍是技术责任；OD-09无需重批。B有限环境探针未获批准，且不等于真实CLI准入 |
 | 完整#15 / Lead、独立Reviewer | 继续以真实已授权事项验证无人干预/idle、额度恢复及剩余S15；两代码交付＋一提案交付不自动关闭#15 |
 
+Advisor[7403598144](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7403598144)
+对准确0161e87给契约差距/试点设计限定GO，WF01-R1在设计层关闭；未运行代码或访问
+节点。06:40:15 UTC模型实际收到原通知并ACK，完整166条核对后以
+[7403724731](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7403724731)
+回执处理，读回167条无漏项。OD-02/两节点范围仍待Owner，11场景not_run、全部写者
+隔离/未知效果及精确启动器准入保持原责任。没有重复提案或把GO转换成部署许可。
+
+## 16.51 2026-12-04：监管页源码已备，运行器准入阻塞
+
+Owner“继续”后核对Issue #3完整165评论无新/编辑意见、同一原生绑定、Git/PR13
+及既有发布日志，无未知外部写入。既有有限片段没有Ready并不取消OD-09普通开发；
+本轮只补§16.14–15已授权只读监管页的可定位缺口，由既有作者/非作者上下文分工。
+
+源码事实：task.blocking_conditions只在详情中展示；缺失/错误类型的paused、
+consistency_errors和checkpoint.unknown_operations分别被折为false、空数组、0，
+会丢失“没有证据”与“记录为空”的区别。现有“记录为可用/准入仍需复核”提示保留，
+新增“需关注/执行前核对”路径，以原项目/Worker/任务/检查点字段定位问题；无记录不
+宣称可派单，下一步只提示核对原控制器/记录。固定allowlist，不显示认证身份、凭据
+或未知操作payload，不新建状态账、不加入启动/恢复控制、网络或存储。
+
+验收切片：真实临时Store.inspect与合成畸形快照各自标记；已暂停/预算受限/一致性
+问题/任务阻塞/unknown操作可定位，缺失与空值分开；available不抵消快照中的负面
+认证/授权/额度事实。导入、失败保留旧快照、换快照、清除和迟到读取保持摘要一致。
+沿原固定QuickJS与A01外壳运行受影响回归及作者外反例；模型独立交互/语义评审，
+不宣称人类专家或真实浏览器布局验收。准确源码c17928870b1ca62d9bd311c1cbac61bbb8014bb6获12输入静态限定GO；产品JS0。
+
+本任务由Owner前台触发，不冒充新自然脉冲、S15无人干预或完整Lite通过。原三项
+blocked继续保留；原生准入、停止域、两节点部署和权限/费用边界不变。
+
+两次QuickJS链接失败均未进入JS，原9项隔离检查true；非作者随后沿历史准确
+KERN_PROCARGS2 owned合成进程正负对照，原M5 A01内返回0/errno0且marker可见，
+违反环境隔离契约。基础BSD metadata可读与该精确环境反例分开；只读公开合成
+marker、未读真实凭据，自有目标确认退出-15。当前停止依赖该外壳的一切候选执行，
+原可信broker固定副本、ACK、授权和历史证据保留。旧25JS、新12JS、9独立反例及
+本轮产品Python均not_run；[完整证据](evidence/console-attention-20261204/README.md)。
+
+## 16.52 2026-12-04：Owner批准的B单次探针实际失败并清理
+
+Owner明确“批准探针”后，原固定383353控制器/96cd8探针逐blob核对、提升到原
+私有路径；一次原journal从未运行状态开始。06:58:30–38 UTC pull/create/start/rm
+各一次，原Docker二进制hash和builtin seccomp匹配，实际inspect资源/隔离配置匹配。
+结果12项11true，only_loopback_interface=false，独立namespace rc=-1/errno1；
+attach/最终容器exit2，environment_probe_passed=false。确认停止后删除准确自有CID，
+无未知写入、无重试、无模型调用。非作者只读核对24日志与12调用，不新增执行。
+
+[原结果](evidence/m5-preflight-20261204/README.md)保留失败与独立报告。接口观察
+未保存原名称，原因尚未确定；不能把外连失败当全部隔离成立，namespace仍独立
+阻断。B单次额度已使用，B2仅只读观察提案、没有准确launcher或追加执行许可。
+不放宽seccomp/capabilities/网络，不把此探针扩大成测试域或真实CLI准入。
+
+## 16.53 2026-12-04：Owner要求明确前端完整流程时间
+
+Owner追问何时能通过页面测试完整流程并明确不能无限等待。Lead给出的交付目标是
+**2026-12-05 18:00 UTC+7**，中间检查点**同日12:00 UTC+7**：本地合成项目从
+任务输入、登记与有限授权、隔离执行、查看成果/质量结果到中断恢复，实际连接
+既有后端，不能用仅可点击演示替代。真实两CLI、跨机不在该首版目标内。
+这是Lead交付目标，不是Owner新增权限/模型/容器授权，也不更改续做预算。
+
+当前有实质排期风险：macOS外壳环境读取反例和B实际失败使可执行测试域尚未准入；
+页面仍是只读快照，完整操作桥尚未实现。不能只说“等真实CLI”掩盖页面接线缺口。
+若影响目标，须在检查点给明确未完成项及改期依据，到点按验收结果交付，不滚动
+用“推进中”代替结果。源码工作可继续，实际候选执行只能在准确独立准入后恢复。
+
+| 前端旅程 | 复用既有后端 | 本次目标还需交付 |
+|---|---|---|
+| 项目/任务输入与登记 | v4_project、v4_lite_task、Store register-document-task | 准确项目范围与三字段表单、原operation回执 |
+| 有限授权/执行 | authorize-document-task、lifecycle、预绑定WorkerControl | 可信身份/绑定的受限本地桥；actor字符串不是网络认证，不开放任意路径/命令 |
+| 成果与质量 | export-delivery、prepare-quality、collector/Gate、独立签认 | 原请求链与独立oracle/评审pin，显示实际结果而不由页面伪造签名/accepted |
+| 中断与恢复 | checkpoint、保全、停止观察、恢复事务 | 可解释状态、准确恢复前提；合成场景与真实CLI分开验收 |
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2069,7 +2142,7 @@ Advisor只读核对、未复跑；原非作者执行证据独立保留。05:40�
         "Independent exact review; synthetic and real evidence separated"
       ],
       "updated_at": "2026-12-04T04:19:21.084468+00:00",
-      "blocked_reason": "Project Lead: actual post-spawn sealed execution domain is not admitted; B probe alone is not native admission",
+      "blocked_reason": "Project Lead: real sealed post-spawn domain not admitted; current M5 outer profile failed owned environment control, and approved one-shot B failed. No candidate execution or replay in those boundaries.",
       "progress": {
         "checkpoint": "734be77eed7aabc3dc270a5f78392e9e91b341e4",
         "milestone": "Durable pre-spawn cancellation recovered and independently verified; real post-spawn writers still unproven",
@@ -2094,7 +2167,7 @@ Advisor只读核对、未复跑；原非作者执行证据独立保留。05:40�
         "No synthetic evidence promoted to native acceptance"
       ],
       "updated_at": "2026-12-03T17:00:00Z",
-      "blocked_reason": "Project Lead/Owner: real-provider launcher admission and independent resources required; ordinary frontend development remains authorized",
+      "blocked_reason": "Project Lead: current exact real-provider and candidate boundary admission unresolved; current M5 profile failed owned environment isolation and B one-shot failed. B approval was used, not awaiting a repeated A approval.",
       "progress": {
         "checkpoint": "515d2a7d926fb4487878bb82c740ee28577b3913",
         "milestone": "Original OD-09 implementation continues; existing scoped GO preserved",
@@ -2231,6 +2304,61 @@ Advisor只读核对、未复跑；原非作者执行证据独立保留。05:40�
         "evidence_refs": [
           "docs/v4/evidence/wf01-assessment-20261204/README.md",
           "docs/v4/V4_ARCHITECTURE.md#16-wf-01共享执行资源契约评估提案未实施"
+        ]
+      }
+    },
+    {
+      "id": "wp303-console-attention",
+      "wp_id": "WP-303",
+      "status": "blocked",
+      "state": "blocked",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [],
+      "next_action": "Preserve exact UI source and all environment failures; resume author/non-author tests only after a valid independently reviewed isolation boundary. No candidate execution in failed M5 profile, no B replay/extra container/provider.",
+      "acceptance": [
+        "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
+        "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
+        "Non-author exact-source review and independent edge-case verification; browser layout explicitly unverified"
+      ],
+      "updated_at": "2026-12-04T07:09:41.679674+00:00",
+      "blocked_reason": "Project Lead: exact c179288 source static GO only; M5 original A01 exposes owned synthetic external environment marker. JS0; B one-shot failed. Need independently admitted runtime before behavioral tests; no unsafe fallback.",
+      "progress": {
+        "checkpoint": "c17928870b1ca62d9bd311c1cbac61bbb8014bb6",
+        "milestone": "Read-only attention source delivered and static non-author GO, functional BLOCKED; actual owned environment isolation failure preserved; zero product JS/Python execution",
+        "evidence_refs": [
+          "docs/v4/evidence/console-attention-20261204/README.md",
+          "docs/v4/evidence/m5-preflight-20261204/README.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-frontend-flow-source",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-quality-cli"
+      ],
+      "next_action": "Source-only development of the first local synthetic frontend journey requested by Owner: implement a bounded orchestration interface over existing intake.plan_document_task, Store registration/finite authorization and original receipt references, plus matching UI forms/adapter and behavior tests. Use one trusted fixed fixture project; never accept actor, arbitrary host path, shell command or review/signature pins from browser input. Reuse existing backend/ledger, do not create another PMO store. Obtain non-author exact SOURCE review and preserve pending runtime cases. Current M5 A01 and B environment are NOT admitted: no candidate import/execution, browser/server activation, new container, provider or permission change in this item. Record actual source progress and the 2026-12-05 18:00+07 target risk; source GO is not frontend or S15 acceptance.",
+      "acceptance": [
+        "Concrete frontend/backend source for task draft -> existing registration -> finite authorization in an isolated synthetic project, preserving original operations and authority distinction",
+        "Strict inputs and explicit trust boundary; no generic RPC/shell/path/actor or fabricated review/Store acceptance",
+        "Non-author exact source review; all behavioral/browser execution remains not_run until independently admitted, with original runtime failure records preserved"
+      ],
+      "updated_at": "2026-12-04T07:13:00.750619+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "c17928870b1ca62d9bd311c1cbac61bbb8014bb6",
+        "milestone": "Existing backend action map read; frontend transport/orchestration missing, bounded source implementation ready; live runtime remains blocked",
+        "evidence_refs": [
+          "docs/v4/V4_WORK_PACKAGES.md#1653-2026-12-04owner要求明确前端完整流程时间",
+          "docs/v4/evidence/console-attention-20261204/README.md",
+          "docs/v4/evidence/m5-preflight-20261204/README.md"
         ]
       }
     }

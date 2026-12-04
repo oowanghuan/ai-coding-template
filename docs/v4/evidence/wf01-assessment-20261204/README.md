@@ -30,3 +30,11 @@ ACK保持completed=false，完成记录在原工作包台账，不另建状态�
 本有限评估项完成，后续实施尚未批准/准入；OD-02及两节点具体范围由Owner裁定，
 精确原生launcher与停止/恢复边界由Lead及独立Reviewer补证。当前有限队列其余
 三项仍blocked，不补造Ready或重置预算维持激活，原轮询继续检查真实状态与新意见。
+
+## 后续 Advisor 静态结论
+
+[7403598144](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7403598144)
+对准确 `0161e874e8b3b06ea341337712445a0d70482032` 给方案限定GO，关闭设计层WF01-R1。
+Advisor未执行代码或访问节点；本目录原检查数量和11类not_run不变。原通知实际收到
+并ACK后，由[Project Lead回执7403724731](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7403724731)
+完成处理。OD-02、两节点范围与实际执行域准入仍待分别解决，未据此部署或新增复跑。

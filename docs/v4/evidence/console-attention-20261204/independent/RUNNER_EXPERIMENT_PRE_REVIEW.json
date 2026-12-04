@@ -1,0 +1,20 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "time": "2026-12-04T06:44:50.847773+00:00",
+  "decision": "GO for one isolated runner compatibility experiment only",
+  "author_harness_pre_hash": "b77318a0ea5d24842ac57779f6cae38594eceaa84f8011ecc043ec1c2c60030c",
+  "sole_build_argv_change": {
+    "before": "LDFLAGS=-Wl,-ld_classic",
+    "after": "LDFLAGS=-Wl,-no_adhoc_codesign"
+  },
+  "constraints": [
+    "same frozen 63 QuickJS inputs",
+    "fresh T/C",
+    "A01 profile template unchanged",
+    "no host candidate/JS execution",
+    "no sysctl change",
+    "no install or system signing policy change",
+    "capture build and executable outcome independently"
+  ],
+  "finding": "Existing ld ignores obsolete classic parameter then asserts UnsafeHeaderWriter alignment. No candidate JS ran. Disabling ad-hoc signing is a bounded linker experiment, not a proven fix. Any failure is environment-only."
+}

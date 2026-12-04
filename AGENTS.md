@@ -54,6 +54,16 @@ Candidate execution must retain A01 isolation: no host credentials, publishing
 rights or unreviewed host execution. Use fixed reviewed launchers or isolated
 fixtures. Do not import candidate modules into the credentialed broker.
 
+Current M5 runtime finding (2026-12-04): the original outer profile failed an
+owned synthetic KERN_PROCARGS2 environment-marker control. Pause candidate
+execution through that profile; the old nine checks are insufficient to clear
+this finding. The Owner-approved one-shot Docker B probe also failed and its
+container was confirmed stopped/removed; that single authorization is used.
+See `docs/v4/evidence/console-attention-20261204/README.md` and
+`docs/v4/evidence/m5-preflight-20261204/README.md`. Preserve these failures and
+require an exact independently admitted boundary before resuming candidate
+execution. This does not disable the trusted fixed broker or erase prior records.
+
 Do not merge main, release, add fees, deploy another host, change permissions, or
 take over unrelated projects without the corresponding authorization. Keep
 historical scoped GO conclusions tied to their original SHA; component checks,
