@@ -1,0 +1,195 @@
+{
+  "format": "v4-independent-quality-cli-review/1",
+  "decision": "GO",
+  "source_commit": "fa97be611f81ac6d9752ddc402f5936ddc40ad0f",
+  "verifier": "/root/independent_issue15",
+  "implementation_author": "/root/native_readiness",
+  "generated_at": "2026-12-04T05:20:10.058621+00:00",
+  "scope": "prepare-quality CLI for current original receipt-bound synthetic document capture, existing exact quality-plan/1 output and independently pinned collector/Gate.",
+  "source_hashes": {
+    "docs/v4/LITE_QUALITY_CLI.md": "5fa9b314509dfd525c843241daa630d69b60854791ed1a06f69cc1893894ee11",
+    "framework/lite/quality_handoff.py": "1b6bdec9e8087b42b0c58b034d087ec97d4d99478ec8bf175d2c4d4608be63b2",
+    "framework/quality/collector.py": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+    "framework/quality/gate.py": "1e445d0b8407a68bce5d01615e2705528894d700f6ebd3432e4dae59e21cc398",
+    "scripts/v4_lite.py": "73eb8790ff5df7c4ed9a62a6155edc219ec3414465d19454a95ef2f0d801a4f8",
+    "tests/quality/test_lite_cli.py": "8f6ec133338d012a5e22302872922f80001a2d042582f6e5e0175eadec161b97"
+  },
+  "stages": {
+    "candidate": {
+      "started_at": "2026-12-04T05:17:42.272371+00:00",
+      "finished_at": "2026-12-04T05:18:00.167776+00:00",
+      "exit_code": 0,
+      "frozen_unchanged": true,
+      "source_unchanged": true,
+      "source_inputs": 84,
+      "dependencies": 112,
+      "dependencies_verified": true,
+      "A01_canaries_passed": 10,
+      "raw_evidence": "<HOME>/.codex/v4-project-lead/wp303-evidence/quality-cli-independent-20261204/run-7ssroslw/T",
+      "original_methods": 6,
+      "independent_methods": 6,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "actual_cli_export_capsule_prepare_chains": 2
+    },
+    "gate": {
+      "started_at": "2026-12-04T05:18:23.116862+00:00",
+      "finished_at": "2026-12-04T05:18:23.807392+00:00",
+      "exit_code": 0,
+      "frozen_unchanged": true,
+      "source_unchanged": true,
+      "source_inputs": 84,
+      "dependencies": 112,
+      "dependencies_verified": true,
+      "A01_canaries_passed": 10,
+      "raw_evidence": "<HOME>/.codex/v4-project-lead/wp303-evidence/quality-cli-independent-20261204/run-qmbqndf3/T",
+      "gate_verifications": 9,
+      "protected_bundles_unchanged": true
+    }
+  },
+  "fixed_collector_sha256": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+  "collector_observed_counts": [
+    {
+      "name": "positive",
+      "counts": {
+        "failed": 0,
+        "not_run": 0,
+        "passed": 1,
+        "skipped": 0
+      },
+      "child_pids": [
+        4711
+      ],
+      "child_exits": [
+        0
+      ],
+      "collector_exit": 0,
+      "inputs_unchanged": true
+    },
+    {
+      "name": "negative",
+      "counts": {
+        "failed": 1,
+        "not_run": 0,
+        "passed": 0,
+        "skipped": 0
+      },
+      "child_pids": [
+        4714
+      ],
+      "child_exits": [
+        0
+      ],
+      "collector_exit": 0,
+      "inputs_unchanged": true
+    },
+    {
+      "name": "skipped",
+      "counts": {
+        "failed": 0,
+        "not_run": 0,
+        "passed": 0,
+        "skipped": 1
+      },
+      "child_pids": [
+        null
+      ],
+      "child_exits": [
+        null
+      ],
+      "collector_exit": 0,
+      "inputs_unchanged": true
+    }
+  ],
+  "gate_verifications": [
+    {
+      "name": "positive",
+      "input_kind": "actual_collector_bundle",
+      "status": "passed",
+      "reasons": []
+    },
+    {
+      "name": "negative",
+      "input_kind": "actual_collector_bundle",
+      "status": "failed",
+      "reasons": [
+        "case:document-bytes:observed-check-failed"
+      ]
+    },
+    {
+      "name": "skipped",
+      "input_kind": "actual_collector_bundle",
+      "status": "failed",
+      "reasons": [
+        "case:document-bytes:required-skip",
+        "receipt:no-executed-checks"
+      ]
+    },
+    {
+      "name": "wrong-operator-pin",
+      "input_kind": "explicit_wrong_controller_input",
+      "status": "unverifiable",
+      "reasons": [
+        "trust:pin-mismatch"
+      ]
+    },
+    {
+      "name": "stale-run-identity",
+      "input_kind": "explicit_wrong_controller_input",
+      "status": "unverifiable",
+      "reasons": [
+        "trust:unregistered-run"
+      ]
+    },
+    {
+      "name": "unknown-receipt",
+      "input_kind": "in_memory_corruption_only_not_real_execution_outcome",
+      "status": "unverifiable",
+      "reasons": [
+        "receipt:unknown-outcome"
+      ]
+    },
+    {
+      "name": "changed-oracle-plan",
+      "input_kind": "in_memory_corruption_only_not_real_execution_outcome",
+      "status": "unverifiable",
+      "reasons": [
+        "plan:registered-hash-mismatch"
+      ]
+    },
+    {
+      "name": "stale-reviewed-revision",
+      "input_kind": "in_memory_corruption_only_not_real_execution_outcome",
+      "status": "unverifiable",
+      "reasons": [
+        "plan:registration-binding-mismatch"
+      ]
+    },
+    {
+      "name": "claimed-pass-on-real-failed-output",
+      "input_kind": "in_memory_corruption_only_not_real_execution_outcome",
+      "status": "unverifiable",
+      "reasons": [
+        "case:document-bytes:observed-check-failed",
+        "case:document-bytes:reported-outcome-mismatch"
+      ]
+    }
+  ],
+  "provider_calls": 0,
+  "native_ipc_calls": 0,
+  "host_candidate_imports": 0,
+  "implementation_changed_by_verifier": false,
+  "authority_mutation_by_cli": false,
+  "engineering_acceptance_written": false,
+  "oracle_provenance": "Expected stdout digest originates from frozen host-authored independent-oracle.json before candidate A01, independently of delivered content. Host verifies exact CLI input/output, unchanged original requests and authority, export binding, fixed checker and original reviewed collector pin before execution. Synthetic controller fixture, not production approval.",
+  "request_provenance": "Complete lite-quality-request/1 and original registration/authorization/submission payloads/operation IDs are retained unchanged in cli/request-1.json and quality-request.json; hashes verified equal. Stdout remains unextended quality-plan/1, not a signature or approval.",
+  "natural_pulse_conclusion": "Second task selected after dependency done; all160 comment ID/body pairs unchanged from checkpoint cache. Queue and matching modelACK recorded; other queue entries took precedence. Owner foreground questions occurred, so no fully unattended or broker idle-start claim.",
+  "limits": [
+    "Controller-supplied reviewed pins require independent provenance and immutable protection; CLI does not authenticate the caller or issue approval.",
+    "Repeated current Store/capsule observations do not seal writers; edits after final observation remain outside atomic guarantees.",
+    "Required-skip collector plan is an explicit negative fixture, not CLI output.",
+    "Unknown/corrupted receipt/plan/trust Gate variants are labelled in-memory injections, not real process interruption.",
+    "No real provider/native execution, Store accepted/signature/business acceptance, or full V4 Lite / #15 acceptance."
+  ]
+}

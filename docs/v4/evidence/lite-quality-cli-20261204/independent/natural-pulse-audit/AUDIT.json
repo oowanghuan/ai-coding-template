@@ -1,0 +1,34 @@
+{
+  "verifier": "/root/independent_issue15",
+  "audited_at": "2026-12-04T05:14:39.288090+00:00",
+  "source_head": "c45c32d02055e12b9875589d7b0a3ba15d13b05b",
+  "document_sha256": "c71568d7ece3ad29775f65e602b8bf19fa95ba6946d0f307b6a3f5215a33c3e2",
+  "exact_git_document_hash_verified": true,
+  "raw_hashes": {
+    "run-result.json": "5308a9b7624d665e91b8f4f93ff84d811a27fca2477f21549aefdefa48900cc0",
+    "continuation.json": "fd71d10a80cddc4a0466fce71edb7cf8387b9384ef0d090413291ada5bcc2f32",
+    "ack.json": "37ddff0178dd13bf7e24461c9cc8567aa8c92d4eb73ad75c72d36c0030342b26"
+  },
+  "run_input_sha256": "0eeb80003db1b00759e8f3a49fa869bba9172df83b64a9c3675268d7c76cba66",
+  "checkpoint_sha256": "51c31c8cc605606ce449040c0fa8a13404ef52abb358f6f79d77cca09d276ed6",
+  "checkpoint_cache": "wp303-evidence/quality-handoff-pulse-20261204/issue3-final.json",
+  "checkpoint_cache_sha256": "3047d72738a0084f4688e9a6d94521e1f3d48c2b0b5c6c7c2b573ada7d1ebb9d",
+  "checkpoint_read_at": "2026-12-04T04:45:42.805363+00:00",
+  "full_comment_count": 160,
+  "all_comment_ids_and_bodies_unchanged_since_checkpoint": true,
+  "ready_task": "wp303-quality-cli",
+  "dependency_done": "wp303-quality-handoff",
+  "recorded_trigger": "com.ai-coding-template.v4.project-lead",
+  "pending": 0,
+  "queued_at": "2026-12-04T05:10:13.661546+00:00",
+  "ack_at": "2026-12-04T05:13:10.746889+00:00",
+  "ack_completed": false,
+  "ack_identity_matches": true,
+  "recorded_outcome": {
+    "state": "queued",
+    "event": "v4-continue:ce2a3fb2ca9659d74dedd0dfad7511869f19eaeec9837644b425c13266b685cb",
+    "reason": "other queue entries take precedence"
+  },
+  "conclusion": "Observed second scheduled task-state read after accepted dependency; no new/changed comments versus checkpoint cache, same-session queue delivery and matching recorded model ACK. Other queue entries took precedence, so no broker idle start or whole #15 acceptance proven.",
+  "foreground_interaction_limit": "Parent reports Owner asked dashboard/machine/design questions in the active conversation during this interval. Unchanged GitHub comments and no reported manual kick/poll do not establish a completely unattended interval or automatic idle wake."
+}

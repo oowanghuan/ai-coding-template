@@ -1922,6 +1922,31 @@ WP-202/401/402/403实现部署、真实第二节点、业务账号操作、共�
 Owner重新批准已授权Lite工作。验收还须记录可知成本、返工及人工介入，未知保持
 unknown；设备数量不等于模型额度。此处仅需求接收和初步计划，未完成通用资源池。
 
+## 16.49 2026-12-04：自然后继任务完成质量CLI
+
+准确实现 `fa97be611f81ac6d9752ddc402f5936ddc40ad0f` 为既有v4_lite.py增加
+prepare-quality；原三operation/payload请求保留并与当前Store重核，冻结capsule
+必须匹配当前交付，验收预期独立给定。输出原quality-plan/1，不自产审批/pin，
+不启动collector或写Store验收。使用说明见[LITE_QUALITY_CLI](LITE_QUALITY_CLI.md)。
+
+作者6方法、两条实际CLI链通过；非作者准确SHA 6原方法+6新增反例、Gate9项通过。
+两方分别实际CLI export→真实Git capsule→CLI prepare→原collector/Gate，正确
+内容passed，合法提交但错误内容failed。反例覆盖原回执失效、替换capsule、oracle
+改动、过期授权及读取中authority变化。Store仍accepted=false；A01源码/依赖不变。
+[完整证据](evidence/lite-quality-cli-20261204/README.md)分别保留真实执行与注入负例。
+
+05:10 UTC原日历周期读160条/pending0，与04:45完整缓存ID/正文逐条一致；c45c32d
+台账前项已done，唯一Ready是本CLI。05:13:10实际模型收到后ACK，随后产生代码和
+独立验收。原入队原因other queue entries take precedence，期间Owner在本会话
+询问页面/机器/设计；不能把两项自然状态选择和实际交付升级为完全无人交互或
+broker空闲启动证明。#15保留未完成状态，旧ACK不改成完成回执。
+
+本有限CLI项done/accepted。下一项沿§16.48原已接收需求登记为Ready：WF-01通用
+资源契约差异及两节点准入/验收建议，限既有OD-09内方案评估及非作者只读复核；
+本轮没有执行该评估、改Schema或部署设备，不是为轮询虚构任务。它不授予跨机写入、
+业务账号、新服务或真实供应商准入。真实CLI/停止执行域、B探针及剩余S15的阻塞
+仍保留，不以后继规划冒充产品功能完成或补充历史预算。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -1970,19 +1995,20 @@ unknown；设备数量不等于模型额度。此处仅需求接收和初步计�
       "depends_on": [
         "issue15-exact-candidate"
       ],
-      "next_action": "Observe and retain natural quality-handoff then dependent CLI task outputs/independent acceptance; no manual wake or synthetic completion",
+      "next_action": "Retain two dependent state-selected code deliveries and independent acceptance; verify fully unattended idle continuation and remaining S15 on genuine authorized work, never manufacture triggers or completion.",
       "acceptance": [
         "Two dependent real tasks advance without new comments or manual wake",
         "Independent acceptance",
         "All-done stops activation"
       ],
-      "updated_at": "2026-12-04T04:38:46.379523+00:00",
-      "blocked_reason": "Project Lead: first natural task-state delivery independently accepted; await dependent CLI natural delivery and separate idle-start/remaining S15 evidence",
+      "updated_at": "2026-12-04T05:21:55.353005+00:00",
+      "blocked_reason": "Project Lead: two scoped dependent tasks delivered; queued/other-entry precedence and Owner foreground questions do not prove unattended idle start. Remaining S15/quota/recovery acceptance is incomplete.",
       "progress": {
-        "checkpoint": "dcc896f3240c89f35d5237e17831695deb750ef2",
-        "milestone": "04:25 pending0 selected quality-handoff; actual ACK then code and independent component acceptance; queued/busy record is not idle-start proof",
+        "checkpoint": "fa97be611f81ac6d9752ddc402f5936ddc40ad0f",
+        "milestone": "Quality-handoff then CLI independently delivered after separate scheduled pending0 selections; second all160comment bodies unchanged; not full unattended/idle acceptance",
         "evidence_refs": [
-          "docs/v4/evidence/lite-quality-handoff-20261204/README.md"
+          "docs/v4/evidence/lite-quality-handoff-20261204/README.md",
+          "docs/v4/evidence/lite-quality-cli-20261204/README.md"
         ]
       }
     },
@@ -2115,27 +2141,54 @@ unknown；设备数量不等于模型额度。此处仅需求接收和初步计�
     {
       "id": "wp303-quality-cli",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-quality-handoff"
       ],
-      "next_action": "After accepted generic quality-handoff, expose prepare-quality through existing scripts/v4_lite.py, preserving original request references; exercise CLI export -> immutable capsule -> plan -> existing collector/Gate with separate oracle. Obtain non-author review; never mark Store accepted from export alone.",
+      "next_action": "Completed exact non-author accepted synthetic CLI export/prepare/collector/Gate path; preserve original request and controller review references. Native/Store acceptance remains separate.",
       "acceptance": [
         "Actual non-hardcoded CLI end-to-end synthetic document quality path",
         "Wrong capsule, changed oracle and stale receipt rejected; no invented approval",
         "Independent exact review; synthetic and native scope remain separate"
       ],
-      "updated_at": "2026-12-04T04:38:46.379523+00:00",
+      "updated_at": "2026-12-04T05:21:55.353005+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "dcc896f3240c89f35d5237e17831695deb750ef2",
-        "milestone": "Dependency independently accepted at exact dcc896f; CLI remains export-only; prepare-quality is the next finite implementation",
+        "checkpoint": "fa97be611f81ac6d9752ddc402f5936ddc40ad0f",
+        "milestone": "Second natural state-selected task delivered; independent6+6 and Gate9 passed, actual CLI positive/negative chains; no Store acceptance or idle-start claim",
         "evidence_refs": [
-          "docs/v4/evidence/lite-quality-handoff-20261204/README.md"
+          "docs/v4/evidence/lite-quality-cli-20261204/README.md"
+        ]
+      }
+    },
+    {
+      "id": "wp301-wf01-contract-assessment",
+      "wp_id": "WP-301",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-quality-cli"
+      ],
+      "next_action": "Complete the already registered ledger16.48 WF-01 assessment after CLI delivery: map existing resource contracts and gaps to Device/execution slots/Browser Profile/Account/Tool exclusivity, propose a bounded two-node Coding readiness and acceptance sequence, and separate Coding quality from Agent Runtime/business ownership. Obtain non-author architecture review of a concrete proposal in existing docs. Proposal only: no schema/runtime implementation, new service, cross-repo write, host deployment, provider/B probe or business-account execution. Record actual decisions required, not repeated OD-09 approvals.",
+      "acceptance": [
+        "Trace concrete existing protocol/registry/runspec/authority interfaces and missing invariants; do not claim implemented capabilities",
+        "Two-node minimum inventory/admission/rollback and positive/negative acceptance plan, with actual blockers and owners",
+        "Independent read-only review of exact proposal; preserve current Lite/native limitations and original single task ledger"
+      ],
+      "updated_at": "2026-12-04T05:21:55.353005+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "c45c32d02055e12b9875589d7b0a3ba15d13b05b",
+        "milestone": "Previously received WF-01 demand and staged assessment in ledger16.48; CLI dependency now accepted; architecture assessment still pending, no implementation claimed",
+        "evidence_refs": [
+          "docs/v4/V4_WORK_PACKAGES.md#1648-2026-12-04v4-wf-01需求接收与分阶段评估"
         ]
       }
     }

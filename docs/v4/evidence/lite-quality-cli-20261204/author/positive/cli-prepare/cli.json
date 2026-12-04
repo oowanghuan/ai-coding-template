@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+    "-B",
+    "-S",
+    "<PRIVATE_EVIDENCE>/run-y_colknh/T/source/scripts/v4_lite.py",
+    "prepare-quality",
+    "--root",
+    "<PRIVATE_EVIDENCE>/run-y_colknh/C-prepare/positive-project",
+    "--input",
+    "<PRIVATE_EVIDENCE>/run-y_colknh/C-prepare/positive.request.json"
+  ],
+  "started_at": "2026-12-04T05:18:37.240256+00:00",
+  "finished_at": "2026-12-04T05:18:37.489893+00:00",
+  "exit_code": 0,
+  "stdout": "{\n  \"format\": \"quality-plan/1\",\n  \"run_id\": \"document-positive\",\n  \"wp_id\": \"WP-DOC-a1eb97f228ccf6063635\",\n  \"wp_revision\": 4,\n  \"kind\": \"document\",\n  \"trusted_root\": \"<PRIVATE_EVIDENCE>/run-y_colknh/T/quality-positive\",\n  \"scratch_root\": \"<PRIVATE_EVIDENCE>/run-y_colknh/Q-positive\",\n  \"subject_root\": \"<PRIVATE_EVIDENCE>/run-y_colknh/T/quality-positive/subject\",\n  \"entrypoint\": \"check.py\",\n  \"subject\": {\n    \"commit\": \"c854c86b230bd7f3babffccce11139b8e6276151\",\n    \"manifest_sha256\": \"b7edca14fd5bf2acb8f846e83e9089c8a24d524447b563eaae2eee2e3884b157\",\n    \"tree\": \"97ccb4865bdbb7ac59b9886855561bad4ad268e3\"\n  },\n  \"commit_object\": \"tree 97ccb4865bdbb7ac59b9886855561bad4ad268e3\\nauthor Synthetic Delivery Capsule <fixture@example.invalid> 1796361465 +0000\\ncommitter Synthetic Delivery Capsule <fixture@example.invalid> 1796361465 +0000\\n\\nSynthetic document verification capsule; not a Worker code commit\\n\",\n  \"manifest\": {\n    \"artifact.txt\": {\n      \"mode\": \"100644\",\n      \"sha256\": \"a8f7e88c9cfe9cecd38c3f06bcb337261f1430f1ce22bbe49c496c2817ca0b05\"\n    },\n    \"check.py\": {\n      \"mode\": \"100644\",\n      \"sha256\": \"31fe5496ec802a3028197f41574455172b354f142f85da099bba0d273d0cb4c0\"\n    },\n    \"delivery-binding.json\": {\n      \"mode\": \"100644\",\n      \"sha256\": \"817a9d024ad6ca42c8cadc0026206f96d06592a78f85476f13d6a9773a7e708f\"\n    }\n  },\n  \"collector_sha256\": \"f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f\",\n  \"environment\": {\n    \"platform\": \"darwin\",\n    \"python\": \"/usr/bin/python3\",\n    \"python_version\": \"3.9.6\",\n    \"sandbox\": \"macos-seatbelt\"\n  },\n  \"tests\": [\n    {\n      \"expected_exit\": 0,\n      \"expected_stdout_sha256\": \"a8f7e88c9cfe9cecd38c3f06bcb337261f1430f1ce22bbe49c496c2817ca0b05\",\n      \"id\": \"document-acceptance\",\n      \"input\": \"\",\n      \"required\": true,\n      \"skip_reason\": null,\n      \"timeout_seconds\": 5\n    }\n  ]\n}\n",
+  "stderr": "",
+  "input_sha256": "2cc93da153dabe526c78c6236bd7c95425f12d6456d92ad1caefb1195c6d885f",
+  "request_unchanged": true,
+  "authority_sha256": "5815c8104ae18ce88527b1b1340266b8990bb97346b91c9eecd0d51684329a72",
+  "authority_unchanged": true,
+  "engineering_accepted": false
+}

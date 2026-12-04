@@ -9,8 +9,11 @@
 关联 #15、OD-10、WP-004/301/302/303。最终关闭条件是无新 GitHub 评论、无人手动
 唤醒时，已授权可执行任务仍能持续产生实际成果，直至所声明交付完成。12月4日
 首个自然任务脉冲已产生[质量衔接代码及独立验收](evidence/lite-quality-handoff-20261204/README.md)；
-原投递记录为queued/busy，没有broker start。第二项依赖任务交付、精确空闲启动及
-其余场景仍待验；以下要求不是全部通过记录。
+原投递记录为queued/busy，没有broker start。05:10后继自然周期又在160条评论不变时
+选中依赖CLI，已产出[准确实现及非作者验收](evidence/lite-quality-cli-20261204/README.md)。
+该次queued理由是other queue entries take precedence；期间Owner在本会话询问
+页面/机器/设计。两项状态驱动交付已有证据，完全无人交互、精确空闲启动及其余
+场景仍待验；以下要求不是全部通过记录。
 
 | 场景 | 必须观察到的结果 |
 |---|---|
