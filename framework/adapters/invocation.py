@@ -262,7 +262,15 @@ class ProcessExecutor:
             stdin = self.root / (identity + '.stdin')
             with stdin.open('xb') as stream: stream.write(fields['stdin'].encode())
             if self.authorize(copy.deepcopy(authority), copy.deepcopy(proposal)) is not True:
-                record.update(state='outcome_unknown', reason='authority changed before launch')
+                # Only this branch can certify an empty execution domain: the
+                # irreversible reservation and invocation intent are durable,
+                # and Popen has not been entered. A failed/lost receipt remains
+                # unknown unless this exact cancellation is read back later.
+                # Never issue this certificate for a Popen exception or exit.
+                record.update(state='outcome_unknown', reason='authority changed before launch',
+                    pre_spawn_cancellation=dict(format='provider-pre-spawn-cancellation/1',
+                        invocation_id=identity, binding_sha256=self.binding,
+                        intent_sha256=intent, launch_attempted=False))
                 atomic(path, record); return self._view(record)
             self._verify_pins()
             no_links(self.cwd, directory=True)
