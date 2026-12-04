@@ -24,7 +24,7 @@ function fake(){
     if(action==='describe')return description(current);
     if(action==='draft'){current=state({...duplicate(payload),handle:current?'b'.repeat(32):h});}
     if(action==='register'){current=state({...current,registration:{operation_id:'console:fixed:register',status:'committed'},task_state:'planned',revision:2,writable_phase:'none'});}
-    if(action==='authorize'){current=state({...current,registration:{operation_id:'console:fixed:register',status:'committed'},authorization:{input_available:true,operation_id:'original-approved-op',receipt_status:'committed',current_state:'active',expires_at:'2026-12-05T00:00:00Z'},task_state:'planned',revision:3,writable_phase:'none'});}
+    if(action==='authorize'){current=state({...current,registration:{operation_id:'console:fixed:register',status:'committed'},authorization:{input_available:true,operation_id:'original-approved-op',receipt_status:'committed',current_state:'granted',expires_at:'2026-12-05T00:00:00Z'},task_state:'planned',revision:3,writable_phase:'none'});}
     return duplicate(current);
   };
   return {calls,send,set:value=>{current=value;},intercept:fn=>{override=fn;}};
