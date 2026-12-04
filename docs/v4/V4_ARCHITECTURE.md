@@ -391,3 +391,119 @@ WP-302承担成果保全与重新准入；真正跨机协调仍归WP-403并保�
 配置磁盘变更、客户端解析、旧会话实际生效和经授权的能力验证必须分列。
 默认项目范围及“不读秘密”不替代A01隔离；同账号0600文件、包装脚本或项目ref
 本身不能证明执行器无法接触宿主凭据。本轮没有实现裸机自动安装或新权限控制器。
+
+## 16. WF-01：共享执行资源契约评估（提案，未实施）
+
+2026-12-04，对照基线 `bd7393f76120743f2f90d5affe964396cadc8799`。
+输入为[WF-01](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7401508948)、
+[#14及既有评估](https://github.com/oowanghuan/ai-coding-template/issues/14)、
+[#15](https://github.com/oowanghuan/ai-coding-template/issues/15)和原任务账本§16.48。
+本节交付接口差距与分阶段方案；不修改Schema、实现新服务、迁移权威或准入任何节点。
+逻辑上分离通用执行层，首个消费方仍是Coding；暂不拆仓、不先建设通用Agent Runtime。
+
+### 16.1 当前真实能力与缺口
+
+下表以源码约束为准；已有合成/单机限定GO不提升成跨机验收。
+
+| 对象 | 当前接口/约束 | WF-01缺口与拟变更位置 |
+|---|---|---|
+| Host / Device | [Schema](../../schemas/protocol.schema.json)的Host只有id/environment；授权environment_refs校验Host | 无物理设备身份、健康或主机总容量。未来版本定义Device引用与Host映射；云执行域可为unknown，不凭Host名字推定同一物理机 |
+| Worker / 执行槽 | [protocol.validate](../../framework/core/protocol.py)按worker_ref计算reserved/active Assignment，限制Worker.slots | 多个Worker可各自满足slots却超用同机。未来在同一权威增加设备容量和实际槽占用，不能只累加声明值 |
+| Session | Schema关联Worker/Provider/Host；[Store dispatch-next](../../framework/local/store.py)登记pending-provider-context，model_calls=0 | 不证明原生会话启动，也不是浏览器会话；原生实例/Browser Session/Profile需分别绑定，不能复用context_ref冒充登录态 |
+| Account / credential_ref | [lifecycle.resource/admit](../../framework/local/lifecycle.py)及StoreBinding保留非秘密选择引用，auth_identity为记录 | 没有业务账号独占或跨机认证。账号、可轮换凭据、登录实例分开；凭据不从节点自动迁移、不入公共任务或成果 |
+| Quota Group | lifecycle.observe/tick在同一Store做共享限制、fence、退避和探测代次对账 | 跨Store无全局额度锁；恢复需真实有效观察。额度组不能代替账号锁或预算，设备数不能作为可用额度 |
+| Tool / Adapter | [AdapterRegistry](../../framework/adapters/registry.py)受信callable注册、12能力三态；[runspec](../../framework/adapters/runspec.py)只给execution_authorized=false提案 | 工具类型不等于实例；Tool实例/浏览器配置独占尚无实现。新适配仍显式注册，不从模型输出动态import；默认真实CLI start为unsupported |
+| Assignment / 恢复 | Store.change本机锁、revision、原operation、epoch/token；[LaunchReservations](../../framework/adapters/invocation.py)防同assignment/workspace/cwd重复启动；[handoff](../../framework/local/handoff.py)保全及限定停止观察 | 不是跨机事务、设备/账号锁或远端全写者停止证明；不能把远端PID接到本地confirm_stopped就放行 |
+
+`project.profile`是Lite/Team档位，不是Browser Profile；dedicated/elastic/restricted
+当前仅登记，不能推定其时间窗/额外资源限制已执行。`factory.bind_store_adapter`的
+固定argv/env/pin和boundary_check接线不提升validation_level，不等于真实CLI准入。
+
+### 16.2 最小资源关系及必须保持的不变量
+
+建议在未来**显式版本**中扩展，旧Schema的additionalProperties=false保持；不将
+未知必需约束静默丢弃。旧客户端遇到Device/Profile等必需约束应拒绝该任务，普通
+旧任务沿原契约运行。升级前冻结受影响派单、核对在途/unknown、验证映射，保留原
+epoch和operation历史；降级不能删除新约束后继续执行，须先drain并证明无活跃占用。
+
+| 拟议引用 | 身份与范围 | 排他/容量规则（尚未实现） |
+|---|---|---|
+| Device → Host → Worker → execution slot | Device表示可核实的物理资源；一个Device可承载多个Host执行域，每个Worker仍有自身上限 | 同时满足设备总容量、Host约束和Worker.slots；试点每设备先配置一个经验证槽，不以CPU数量推导并发 |
+| Browser Profile → Browser Session | Profile是持久配置/登录态容器；Session是一次受控运行实例，与Coding Session分开 | 默认Profile单写；实例结束且所有写者已停后才释放，不能复制Profile文件制造“独立身份” |
+| Account → credential_ref / Profile绑定 | Account表示业务身份，不等同凭据或额度组；多凭据/多Profile可指向同账号 | 默认账号写操作独占，例外须明确能力/授权；调度端按受信绑定展开完整冲突集合，防止换别名/Profile绕锁 |
+| Tool instance | 工具类型、版本/config摘要、绑定执行域及账号选择来源分别引用 | 有全局current-account状态的实例默认独占；无法可靠限定目标身份时拒绝，不让任务临时切换共享账号 |
+
+认领须在**所选唯一权威的一次决策提交**内同时绑定WP、Assignment及所有必需资源，
+包含原operation/payload指纹、expected revision、项目/租户范围、主体、epoch/token、
+lease和资源集合；部分占用失败全部不发启动许可。跨项目共享资源须在同一资源身份
+域中统一约束，不能由两个项目各自批准同一账号。分布式权威未选定时，本表不是锁。
+
+执行端启动前和持续执行时重核有效授权/资源代次；失联或lease过期撤销旧权，**不
+自动释放仍可能在写的资源**。证明停止且未知效果结清后才允许下一代占用；无法
+证明则quarantine并标责任人。重复operation同payload返回原结果，不同payload拒绝；
+结果未知不换ID重试。外部系统若不执行fence，本地token只防过期结果采纳，不能
+保证消息/发布恰好一次；适配器必须查原外部操作回执，查不到则冻结或人工对账。
+
+凭据由受信、受限的适配边界使用，候选保持A01；把Browser/Profile移到候选目录
+并不满足隔离。未来有登录态的浏览器执行须单独评审精确权限/数据出口/停止边界。
+本轮只给协议约束，不把现有A01 Python验证扩展为浏览器、移动端或原生CLI准入。
+
+### 16.3 Agent Runtime消费接口与责任
+
+下列是建议接口语义，**不是已有HTTP端点/SDK或已批准新服务**。可先在现有模块边界
+实现，传输和部署后定。Coding保留WP、Git基线、PR、工程Gate及签认；Runtime拥有
+Agent/SOP与工具选择；业务系统拥有客户/订单等业务状态及业务验收。通用层不把
+PR创建、进程exit0或业务成功自报当完成。现有runspec仍要求WP/Git基线，不能直接
+把业务任务伪装为Coding WP；未来需版本化的consumer task引用和Coding映射。
+
+| 建议操作 | 必需控制输入 | 返回事实 / 拒绝条件 |
+|---|---|---|
+| describe / eligibility | 受信调用方、项目/环境、能力与资源要求 | 带版本/时间/来源的能力及unknown；不是claim或授权，缓存过期不能启动 |
+| claim | consumer task引用、准确输入/判据版本、授权引用、资源集合、原operation与expected revision | 唯一Assignment及资源占用；冲突、未知认证/能力、范围/预算不足则拒绝 |
+| start / status | 已提交Assignment、epoch/token、固定launcher/config、原operation | intent/queued/started及观察时间，传输成功不冒充进程启动；未核准或状态未知不重发 |
+| stop / checkpoint | 原运行身份、授权、停止范围或保全请求 | stop_requested与writers_stopped分开；保存成果指纹和unknown清单，不默认为可接管 |
+| result / reconcile | 原operation、运行/外部回执引用、产物指纹 | execution_terminal、effect_reconciled、consumer_accepted分别观察；验收由消费方独立给出 |
+| drain / revoke | 有权主体、节点/资源/任务范围、原因、代次 | drain不领新活；revoke撤权并停受影响执行；两者都不自动宣称进程终止或业务回滚 |
+
+未来与Agent Runtime PMO需确认任务引用/版本、能力词汇、Account/Profile的权属与
+冲突域、撤权/停止观察、外部幂等/unknown对账、产物保留与删除、错误码及验收回传。
+本轮不联系该PMO、不跨仓写入，不替消费方制定SOP。Coding/Browser/Mobile/API为
+适配类别候选；WhatsApp/TikTok按能力接入，不能各建一套调度或默认获得账号权限。
+
+### 16.4 两节点试点、权威选择和实施次序
+
+推荐沿OD-02的A方案：Issue主账本＋固定单写协调者，先限定两个Coding节点。
+Owner尚未定案。必须先定义哪份Issue字段/事件是权威、谁能写、如何保护唯一写者、
+提交读回不明如何冻结；节点只提交请求，不能直接争改Issue或持有另一个可派单Store。
+本地journal仅保全原请求/投递/回执，不能离线签发新权。单写协调者必须串行核验
+并持久提交唯一认领后才发许可；若不能证明旧写者已隔离或写入结果确定，停止
+自动认领/切主，降为明确的人工单写，不把普通Issue API当CAS。
+OD-02若选择控制分支方案，则按§3实测准确父提交竞争，不同时启用两套主状态。
+
+建议节点主动向控制端请求任务/报告心跳，传输候选为出站HTTPS，运维SSH/私有网络
+单独授权；这是拓扑提案，尚未选端点/认证组件或部署网络。节点身份由受信登记
+绑定，重启包含boot代次、工具/config/launcher指纹；未知/过期/撤权身份拒绝。
+节点不得因网络恢复自行恢复旧permit；重新对账assignment、资源、授权及unknown。
+PMO模型离线时确定性心跳/冷却/观察可继续；跨机派单仍受权威和当前准入约束。
+
+| 阶段 / 现有包 | 具体交付及先决条件 | 退出条件 / 管理节点 |
+|---|---|---|
+| 本次评估 / 301，102/302/303对照 | 本节、节点规程、验收矩阵，非作者只读架构复核 | 12月4日提交准确版本；仅提案完成，不计资源池实现 |
+| 本地Lite / 301/302/303 | 已有CLI/Gate有限成果继续；真实launcher按当前版本独立准入，已启动执行域停止/unknown仍缺证据 | 两真实CLI、一次中断恢复、独立Gate通过；不等待未来业务适配完整设计 |
+| 权威及两节点Coding / 202→401/402→403 | OD-02和明确两节点部署范围；两份就绪记录、准确执行边界、可信身份/单写/撤权机制 | 先串行首任务，再竞争同任务与独立并行、断网/重启/撤权/重复回执；[两节点矩阵](V4_ACCEPTANCE_PLAN.md#wf-01两节点与资源契约验收提案)逐项留证。当前无准入日期，不承诺运行交付日 |
+| 通用适配 / 301/302及后续获批范围 | Coding试点后，明确测试账号/环境/数据；Browser/Profile/Account约束与tool边界另审 | 先只读网页及模拟发送/unknown对账；真实外部发送另批，不以模拟结果放行 |
+| 其余机器/异地 / 403 | 前两节点退出条件、按节点准入及成本/人工介入证据 | 小批扩容与回退，不复制凭据/旧会话；未测节点仍不可派单 |
+
+### 16.5 真实待裁定事项及可继续工作
+
+| 事项 | 推荐及所需具体输入 | 责任 / 当前阻塞 |
+|---|---|---|
+| OD-02权威选择 | 维持A推荐，先受控单写；若需要多写者自动竞争，选定并验证事务方案 | Owner裁定、Lead/独立Reviewer验证；proposed，不阻塞已授权本地开发 |
+| 两节点试点范围 | Owner指定两台设备、可用时段/现场操作人、允许网络与数据、现有费用边界；取得就绪单后再定准确部署计划 | Owner给范围，现场人员盘点，Lead准入；照片不证明OS/健康/网络/隔离，当前unknown |
+| 原生执行域 | 在准确CLI/config版本上取得独立launcher准入和全部写者停止证据 | Lead/Reviewer技术责任；OD-09无需重批。既有B有限容器探针仍未批准，即使通过也不等于原生准入 |
+| Browser/Mobile/API或共享架构变更 | 先具体能力、账号权属/同意、目标环境、数据/频率/副作用和回退；重大Schema/权威/跨仓变化另定范围 | Owner及对应消费方决定；本提案不批准业务操作或新费用 |
+
+#14的模型/任务能力经验继续分“声明、当前环境验证、任务质量观察”，不固化品牌
+等级或未经验证的升级阈值。派单附范围、独立判据、检查工具版本与数据代表性；
+记录可知运行时长/用量、返工、评审及人工介入，未知费用仍unknown。
+本项目任务仍只在V4_WORK_PACKAGES，事件在#3；这些表格不是第二任务状态库。
