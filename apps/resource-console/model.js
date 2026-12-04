@@ -12,6 +12,41 @@
   const own = (value, key) => object(value) && Object.prototype.hasOwnProperty.call(value, key) ? value[key] : undefined;
   const text = value => typeof value === 'string' ? value.slice(0, 512) : '未提供';
   const list = value => Array.isArray(value) ? value : [];
+  const validText = value => typeof value==='string' && value.trim().length>0;
+  function records(value) {
+    if(!Array.isArray(value))return {items:[],count:null,known:false};
+    return {items:value.slice(0,20).map(x=>validText(x)?text(x):object(x)?'非协议阻塞记录（对象），请核对原快照':'非协议阻塞记录，内容未知'),
+      count:value.length,known:value.every(validText)};
+  }
+  function attention(view) {
+    const project=[
+      {label:'项目暂停记录',value:view.paused===null?'未知':view.paused?'已暂停':'未记录暂停'},
+      {label:'项目预算记录',value:({available:'记录为可用',exhausted:'已耗尽',unknown:'未知'})[view.budget]},
+      {label:'控制器一致性检查',value:view.consistencyCount===null?'未知（未提供检查结果）':
+        view.consistencyCount+' 项记录'+(view.consistencyKnown?'':'（格式未知，需核对）')}
+    ];
+    const items=[];let total=0;
+    function add(kind,id,summary,values,hint){total++;if(items.length<50)items.push({kind,id,summary,records:values,hint});}
+    view.workers.forEach(w=>{
+      const values=[];
+      if(!['available','running'].includes(w.status))values.push('记录状态：'+w.label);
+      if(w.authenticated!==true)values.push('认证记录：'+(w.authenticated===null?'未知':'未记录有效'));
+      if(w.authorized!==true)values.push('授权记录：'+(w.authorized===null?'未知':'未记录有效'));
+      if(w.limited!==false)values.push('额度组记录：'+(w.limited===null?'未知':'受限'));
+      if(values.length)add('worker',w.id,'资源记录需核对',values,'请核对原控制器与实际资源；本页不判断准入。');
+    });
+    view.tasks.forEach(w=>{
+      if(w.blockerCount!==0||!w.blockersKnown)add('task',w.id,'工作包阻塞记录',
+        w.blockerCount===null?['阻塞记录：未知']:['原记录 '+w.blockerCount+' 项'+(w.blockersKnown?'':'；格式需核对'),...w.blockers],
+        '请核对任务原记录与未解决事项；未记录阻塞不证明可以派单。');
+    });
+    view.checkpoints.forEach(c=>{
+      if(c.unknown!==0||!c.unknownKnown)add('checkpoint',c.id,'检查点未决操作记录',
+        ['工作包：'+c.task,'未决操作：'+(c.unknown===null?'未知':c.unknown+' 项'+(c.unknownKnown?'':'；信息或格式未知'))],
+        '请在原受信记录核对未知效果、执行权与全部写者；本页不确认可接管。');
+    });
+    return {project,items,total};
+  }
   function rows(value, name) {
     if (!Array.isArray(value) || value.length > 5000) throw Error(name + ' 列表缺失或超出上限');
     const seen = new Set();
@@ -49,25 +84,33 @@
         authorized:typeof member.authorized==='boolean' ? member.authorized : null,
         stopConfirmed:member.stop_confirmed===true,reason:text(member.reason || group.reason)};
     });
-    const taskViews = tasks.map(w => ({id:w.id,title:text(w.title),state:text(w.state),
+    const taskViews = tasks.map(w => {const blockers=records(w.blocking_conditions);return ({id:w.id,title:text(w.title),state:text(w.state),
       label:own(taskStates,w.state) || text(w.state),risk:text(w.risk),role:text(w.accountable_role),
       worker:text((assignments.find(a=>a.id===w.assignment_ref)||{}).worker_ref),
       dependencies:list(w.dependencies).map(d=>typeof d==='string'?d:text(d.wp_ref)),
       baseline:text(w.baseline_sha),evidence:list(w.evidence_refs).map(text),
       milestones:Object.entries(object(w.milestones)?w.milestones:{}).map(([id,m])=>({id,status:text(own(m,'status')),sha:text(own(m,'subject_sha'))})),
-      checkpoint:text(w.checkpoint_ref),blockers:list(w.blocking_conditions).map(text)}));
+      checkpoint:text(w.checkpoint_ref),blockers:blockers.items,blockerCount:blockers.count,blockersKnown:blockers.known});});
     const cpViews = checkpoints.map(c => ({id:c.id,task:text(c.wp_ref),created:text(c.created_at),
       baseline:text(c.baseline_sha),next:list(c.next_actions).map(text),remaining:list(c.remaining).map(text),
-      evidence:list(c.evidence_refs).map(text),unknown:list(c.unknown_operations).length,
+      evidence:list(c.evidence_refs).map(text),unknown:Array.isArray(c.unknown_operations)?c.unknown_operations.length:null,
+      unknownKnown:Array.isArray(c.unknown_operations)&&c.unknown_operations.every(x=>object(x)&&['id','intent','reconciliation'].every(k=>validText(own(x,k)))),
       locations:list(c.uncommitted).map(x=>text(x.location))}));
     const groups = new Map();
     workerViews.forEach(w => {if(w.quotaGroup!=='未提供') groups.set(w.quotaGroup,{id:w.quotaGroup,limited:w.limited,retryAt:w.retryAt,
       members:workerViews.filter(x=>x.quotaGroup===w.quotaGroup).map(x=>x.id)});});
-    return {project:text(s.project.id),profile:text(s.project.profile),backend:text(s.project.state_backend),
+    const errors=wrapped?input.consistency_errors:undefined;
+    const view={project:text(s.project.id),profile:text(s.project.profile),backend:text(s.project.state_backend),
       revision:Number.isSafeInteger(state.revision)?state.revision:null,observedAt:wrapped&&typeof input.observed_at==='string'?input.observed_at:null,
-      consistencyErrors:wrapped?list(input.consistency_errors).map(text):null,
-      paused:s.project.paused===true,budget:text(s.project.budget),workers:workerViews,tasks:taskViews,checkpoints:cpViews,
+      // Diagnostic messages may embed sensitive rejected values. Project only
+      // their count/shape, never controller error payloads into this UI.
+      consistencyErrors:Array.isArray(errors)?errors.slice(0,20).map(()=>'控制器问题记录（内容未展开）'):null,
+      consistencyCount:Array.isArray(errors)?errors.length:null,consistencyKnown:Array.isArray(errors)&&errors.every(validText),
+      paused:typeof s.project.paused==='boolean'?s.project.paused:null,
+      budget:typeof s.project.budget==='string'&&['available','exhausted','unknown'].includes(s.project.budget)?s.project.budget:'unknown',
+      workers:workerViews,tasks:taskViews,checkpoints:cpViews,
       groups:Array.from(groups.values()),authority:'snapshot_only',executionAuthorized:false};
+    view.attention=attention(view);return view;
   }
   function select(view, query, status) {
     const q=String(query||'').trim().toLowerCase();

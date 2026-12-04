@@ -39,6 +39,7 @@ class Element {
   close(){this.open=false;}
 }
 const ids=['detail-title','detail-body','detail','project-name','clear-button','source-badge','source-text','count-total','count-providers','count-available','count-running','count-attention','search','status-filter','worker-rows','no-workers','worker-count','quota-groups','task-cards','checkpoint-cards','message','loaded','empty','page-title','snapshot-file','demo-button','empty-demo','close-detail','panel-workers','panel-tasks','panel-recovery','panel-about'];
+['attention-project','attention-items','attention-summary'].forEach(id=>{if(CONSOLE_HTML.includes('id="'+id+'"'))ids.push(id);});
 const nodes=Object.fromEntries(ids.map(id=>[id,new Element('div')]));nodes['status-filter'].value='all';
 // Seed visibility from the shipped HTML, not from Element's default false.
 ids.forEach(id=>{const tag=CONSOLE_HTML.match(new RegExp('<[^>]+\\bid="'+id+'"[^>]*>'));assert(tag,'missing HTML id '+id);nodes[id].hidden=/\bhidden(?:\s|>|=)/.test(tag[0]);});
@@ -86,6 +87,7 @@ async function imports(){
   test('oversized files rejected before reading',()=>assert(nodes.message.textContent.includes('2 MiB'),'bounded import'));
   let release;file.files=[{name:'late.json',size:100,text:()=>new Promise(resolve=>{release=resolve;})}];const pending=file.fire('change');nodes['clear-button'].fire('click');release(JSON.stringify(imported));await pending;
   test('clear cancels in-flight file result and removes displayed data',()=>{assert(nodes.loaded.hidden&&nodes['worker-rows'].children.length===0,'cleared');assert(nodes['project-name'].textContent==='未连接项目','late import ignored');assert(nodes['detail-body'].children.length===0,'details cleared');});
+  if(globalThis.V4AttentionChecks)await globalThis.V4AttentionChecks({nodes,nav,copy,assert});
   print(JSON.stringify({console_checks:passed+failed,passed,failed,engine:'QuickJS',dom:'deterministic_fixture',browser_layout_verified:false,network_calls:0}));
   if(failed)quit(1);
 }

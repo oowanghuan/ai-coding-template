@@ -30,7 +30,13 @@
     <div class="source-strip"><span id="source-badge" class="chip neutral">未加载数据</span><span id="source-text">导入现有 Store 状态文件，或先查看演示。</span></div>
     <section id="empty" class="empty hero-empty"><div class="empty-symbol">◈</div><h2>让研发资源变得可见</h2><p>从项目的状态快照开始，查看 Worker、共享额度组、工作包和检查点。文件只在此页面内读取，不上传、不改写任务。</p><button id="empty-demo" class="button primary">浏览资源池演示</button><p class="muted">无需登录 · 无需启动模型 · 支持 N 个供应商</p></section>
     <div id="loaded" hidden>
-      <section class="stats" aria-label="快照统计"><article><span>登记 Worker</span><strong id="count-total">0</strong><small id="count-providers">0 个模型供应商</small></article><article><span>记录为可用</span><strong id="count-available">0</strong><small>当前准入仍需调度器复核</small></article><article><span>执行中</span><strong id="count-running">0</strong><small>Worker 状态，不等于交付完成</small></article><article><span>需关注</span><strong id="count-attention">0</strong><small>受限、离线、恢复或状态未知</small></article></section>
+      <section class="stats" aria-label="快照统计"><article><span>登记 Worker</span><strong id="count-total">0</strong><small id="count-providers">0 个模型供应商</small></article><article><span>记录为可用</span><strong id="count-available">0</strong><small>快照状态不等于派单准入</small></article><article><span>执行中</span><strong id="count-running">0</strong><small>Worker 状态，不等于交付完成</small></article><article><span>资源状态需关注</span><strong id="count-attention">0</strong><small>仅计受限、离线、恢复或未知状态</small></article></section>
+      <section class="panel attention" aria-label="需关注与执行前核对">
+        <div class="panel-heading"><div><h2>需关注 / 执行前核对</h2><p>先看项目记录，再定位资源、任务和恢复事项。本页不判断授权有效或下一允许动作。</p></div></div>
+        <div id="attention-project" class="attention-project"></div>
+        <p id="attention-summary" class="attention-summary"></p>
+        <div id="attention-items" class="attention-items"></div>
+      </section>
       <section id="panel-workers" class="panel">
         <div class="panel-heading"><div><h2>执行资源</h2><p>角色、工具、模型与机器分别记录。</p></div><span id="worker-count" class="muted"></span></div>
         <div class="filters"><label class="search"><span>搜索资源</span><input id="search" type="search" placeholder="Worker、工具、供应商或能力"></label><label class="status-filter"><span>运行状态</span><select id="status-filter"><option value="all">全部状态</option></select></label></div>
