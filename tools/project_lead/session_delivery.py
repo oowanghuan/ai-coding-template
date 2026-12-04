@@ -246,6 +246,9 @@ async def deliver(base, binding, comment, sha, client):
         return {'state': 'queued', 'reason': 'existing session busy or unloaded'}
     if len(rows) != 1 or rows[0]['id'] != record['queued_id']:
         return {'state': 'queued', 'reason': 'only this event may be queued; other entries take precedence'}
+    if (rows[0]['clientUserMessageId'] != record['client_id'] or
+            digest(json.dumps(rows[0]['input'], sort_keys=True)) != record['input_sha256']):
+        raise RuntimeError('queued input identity/content mismatch before start')
     gate = await notification_gate(base, binding, client)
     if gate: return dict(gate, event=event, delivery_state='queued')
     record['state'] = 'start_intent'; atomic(path, record)

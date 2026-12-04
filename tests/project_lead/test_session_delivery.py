@@ -157,4 +157,16 @@ class DeliveryTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'content mismatch'):self.deliver(c)
         self.assertEqual(c.count('thread/queue/start'),0)
 
+    def test_same_run_queue_replacement_refuses_start(self):
+        for field,value in [('input',[{'type':'text','text':'replacement'}]),
+                            ('clientUserMessageId','replacement-client')]:
+            with self.subTest(field=field):
+                if self.path.exists():self.path.unlink()
+                c=FakeClient()
+                c.after_add=lambda:c.rows[0].update({field:value})
+                with self.assertRaisesRegex(RuntimeError,'identity/content mismatch'):self.deliver(c)
+                self.assertEqual(c.writes(),['thread/queue/add'])
+                self.assertEqual(self.record()['state'],'queued')
+                self.assertEqual(len(c.rows),1)
+
 if __name__=='__main__':unittest.main(verbosity=2)
