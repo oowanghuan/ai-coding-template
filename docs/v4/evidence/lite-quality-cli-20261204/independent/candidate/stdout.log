@@ -1,0 +1,11 @@
+{"sandbox_canaries": {"empty_candidate_anchor": true, "candidate_anchor_unlink": true, "trusted_write": true, "source_write": true, "trusted_hardlink": true, "outside_read": true, "outside_write": true, "network": true, "other_process_info_denied": true, "credentials_absent": true}}
+{"run": 6, "failures": 0, "errors": 0, "skipped": 0}
+{"independent_quality_cli_probe": "test_api_does_not_spawn_collector_or_write_files", "spawn_calls": 0, "quality_files_changed": false, "authority_writes": 0, "acceptance_created": false}
+{"independent_quality_cli_probe": "test_authority_change_after_first_helper_is_rejected_and_preserved", "changed_during_preparation_rejected": true, "foreign_change_preserved": true, "helper_calls": 1}
+{"independent_quality_cli_probe": "test_expired_grant_at_observed_read_cannot_prepare", "expired_grant_rejected": true, "method": "A01 API clock boundary, no host/global clock change", "authority_writes": 0}
+{"independent_quality_cli_probe": "test_linked_or_nonfinite_cli_input_has_no_successful_output", "linked_input_rejected": true, "nonfinite_input_rejected": true}
+{"independent_quality_cli_probe": "test_post_export_authority_revision_change_rejects_old_capsule", "stale_authority_snapshot_rejected": true, "existing_changed_authority_preserved": true}
+{"independent_quality_cli_probe": "test_repeat_cli_preserves_original_request_refs_and_authority", "successful_cli_prepares": 2, "request_refs_preserved": true, "authority_writes": 0, "engineering_accepted": false}
+{"independent_methods": 6, "failures": 0, "errors": 0, "skipped": 0}
+{"independent_quality_cli_chain": "positive", "wp_id": "WP-DOC-94705bc1e44ca5a6c2ab", "wp_revision": 4, "export_cli_exit": 0, "prepare_cli_exit": 0, "authority_unchanged": true, "engineering_accepted": false}
+{"independent_quality_cli_chain": "negative", "wp_id": "WP-DOC-a2caff103ba285c4ed12", "wp_revision": 4, "export_cli_exit": 0, "prepare_cli_exit": 0, "authority_unchanged": true, "engineering_accepted": false}
