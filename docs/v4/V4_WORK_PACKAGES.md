@@ -1959,6 +1959,35 @@ Advisor只读核对、未复跑；原非作者执行证据独立保留。05:40�
 并未漏掉意见。前台以准确事件标记关闭；后续请审使用明确“受审 SHA”标签，
 保留旧评论原件，本次不改生产解析器或伪造额外通知验证。
 
+## 16.50 2026-12-04：WF-01契约评估完成，实施仍待准入
+
+原05:55自然周期在164评论逐条不变、pending0时选择本有限评估项；模型05:55:26
+实际收到后ACK。queued/other queue entries take precedence仅证明任务状态投递，
+不证明精确idle启动。原请求、ACK、范围和预算保留。
+
+准确提案`0161e874e8b3b06ea341337712445a0d70482032`已在既有架构§16、节点规程§7
+和验收计划交付：已有能力/缺口映射、设备总容量与Profile/Account/Tool排他关系、
+单权威资源认领、Runtime接口语义及Coding/业务验收责任、版本/恢复边界、两节点
+七步就绪和11项正反场景。现有Host只有id/environment、slots按Worker计数、凭据/
+额度引用不证明账号锁；本轮未修改这些实现或将未知能力宣布就绪。
+
+非作者对初版5939c86提出WF01-R1，指出人工模式不能解决旧写者/写入结果未知；
+修订要求停止新许可，只读/人工对账及隔离，旧写者失权和unknown结清后才恢复。
+准确修订获proposal GO；16个Git输入、14项只读检查，不是运行测试。11个场景
+全部not_run，见[完整评估证据](evidence/wf01-assessment-20261204/README.md)。
+
+该有限assessment记done/accepted，原WF-01需求的实现/两机试点并未完成。当前
+有限执行片段没有Ready，其余三项仍blocked；原调度继续状态检查/新意见处理，
+不伪造下一项、重跑已关闭成果或充值历史预算。本轮没有新的schema/runtime、服务、
+跨仓写入、节点部署、原生调用、业务账号操作、费用、main合入或发布。
+
+| 下一步 / 责任 | 明确输入、解除条件与边界 |
+|---|---|
+| OD-02 / Owner | 既有推荐A：Issue权威＋受控单写；需本人选定，不把Issue先查后写当原子锁。若选择控制分支需准确竞争验证；不会双主启用 |
+| 两节点范围 / Owner及现场人员 | 指定两设备/操作人/时段/网络和数据范围，在既有就绪单填写真实健康/OS/隔离与能力证据；照片不代表已准入。资料齐备后Lead给准确部署计划和窗口，当前不承诺上线日 |
+| 本地真实CLI与停止域 / Lead、独立Reviewer | 精确当前launcher/config及全部写者停止/unknown补证仍是技术责任；OD-09无需重批。B有限环境探针未获批准，且不等于真实CLI准入 |
+| 完整#15 / Lead、独立Reviewer | 继续以真实已授权事项验证无人干预/idle、额度恢复及剩余S15；两代码交付＋一提案交付不自动关闭#15 |
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2180,27 +2209,28 @@ Advisor只读核对、未复跑；原非作者执行证据独立保留。05:40�
     {
       "id": "wp301-wf01-contract-assessment",
       "wp_id": "WP-301",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-quality-cli"
       ],
-      "next_action": "Complete the already registered ledger16.48 WF-01 assessment after CLI delivery: map existing resource contracts and gaps to Device/execution slots/Browser Profile/Account/Tool exclusivity, propose a bounded two-node Coding readiness and acceptance sequence, and separate Coding quality from Agent Runtime/business ownership. Obtain non-author architecture review of a concrete proposal in existing docs. Proposal only: no schema/runtime implementation, new service, cross-repo write, host deployment, provider/B probe or business-account execution. Record actual decisions required, not repeated OD-09 approvals.",
+      "next_action": "Bounded proposal independently reviewed at exact0161e874; assessment complete, implementation not approved/admitted. Owner: resolve OD-02 and concrete two-node scope; Lead/Reviewer: exact native and writer-stop admission. Do not manufacture Ready work or treat this proposal as product/Team acceptance.",
       "acceptance": [
         "Trace concrete existing protocol/registry/runspec/authority interfaces and missing invariants; do not claim implemented capabilities",
         "Two-node minimum inventory/admission/rollback and positive/negative acceptance plan, with actual blockers and owners",
         "Independent read-only review of exact proposal; preserve current Lite/native limitations and original single task ledger"
       ],
-      "updated_at": "2026-12-04T05:21:55.353005+00:00",
+      "updated_at": "2026-12-04T06:12:33.558494+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "c45c32d02055e12b9875589d7b0a3ba15d13b05b",
-        "milestone": "Previously received WF-01 demand and staged assessment in ledger16.48; CLI dependency now accepted; architecture assessment still pending, no implementation claimed",
+        "checkpoint": "0161e874e8b3b06ea341337712445a0d70482032",
+        "milestone": "Concrete existing-doc resource/interface/readiness proposal completed; independent proposal GO after WF01-R1 unknown-writer correction; all11 future execution scenarios not_run",
         "evidence_refs": [
-          "docs/v4/V4_WORK_PACKAGES.md#1648-2026-12-04v4-wf-01需求接收与分阶段评估"
+          "docs/v4/evidence/wf01-assessment-20261204/README.md",
+          "docs/v4/V4_ARCHITECTURE.md#16-wf-01共享执行资源契约评估提案未实施"
         ]
       }
     }
