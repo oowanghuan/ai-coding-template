@@ -22,6 +22,7 @@ WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f�
 自然任务脉冲queued/ACK与后来Advisor介入分别保留，不宣称无人干预S15完成。
 后续Advisor7407503201关闭详情源码意见，但要求修正验收字段键序比较；
 准确修订d02054f获非作者及Advisor7413064973限定源码GO，键序意见收口；未执行范围见§16.55。
+12月5日Owner明确催促后已恢复连接桥/持久请求源码并行实现，登记真实后继，见§16.56。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
@@ -2112,6 +2113,25 @@ Advisor7407503201对3c3bf10的详情修复给源码GO、关闭7404884423；首�
 自动交付。前端连接/持久bootstrap/跨进程单写及运行域仍缺，功能BLOCK；没有候选
 执行/新容器/供应商/权限/费用。原12月5日18:00 UTC+7目标及12:00检查点保持风险。
 
+## 16.56 2026-12-05：恢复实际开发，补齐连接与持久请求
+
+Owner追问停滞后明确“你抓紧干啊”。00:12 UTC+7核查：上一源码修订为昨20:28，
+台账收口20:41；之后14轮中11轮无eligible task、3轮GitHub连接错误，当前连接恢复。
+Lead前次没有拆出仍可进行的源码后继，不能将运行域阻塞扩大为所有研发停摆。
+本次沿OD-09/10/11恢复实际实现，不扩大B/原生/部署权限，也不重充激活预算。
+
+当前有限源码项补 ConsoleFlow 的可信固定项目bootstrap、原输入持久版本、生命周期
+合作进程锁、本机固定origin/capability鉴权HTTP分派与服务源码，以及页面接线。
+既有两实现代理与Lead分文件并行，原非作者审查者只读核对准确源码；当前不执行
+候选代码、JS解析器、测试、浏览器/server/container/provider，不改变权限。
+原Store仍唯一任务权威；版本保存仅原请求证据，不能成为第二审批/PMO数据库。
+
+登记实际后继“只读成果/质量展示源码”，依赖bridge源码完成后才eligible；其任务
+标识和原成果引用必须校验，不能由浏览器提供路径/pins、伪造签认或Store accepted。
+两项均需准确非作者源码审查，行为仍not_run。后继不是为获得脉冲而制造进展，
+没有自然执行/空闲启动声明。原4项运行/整体验收阻塞保持，18:00 UTC+7目标及
+12:00检查点仍有实质延期风险；源码完成不得替代可操作的完整流程交付。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2410,6 +2430,58 @@ Advisor7407503201对3c3bf10的详情修复给源码GO、关闭7404884423；首�
         "evidence_refs": [
           "docs/v4/evidence/console-flow-20261204/README.md",
           "docs/v4/evidence/console-acceptance-order-20261204/README.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-console-bridge-source",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [],
+      "next_action": "Implement SOURCE-only fixed synthetic ConsoleFlow bootstrap, durable original-input/version preservation and cooperative same-host lifecycle lock, authenticated loopback HTTP dispatch/server and client binding. Browser cannot provide root/actor/grant/command/pins; unknown writes preserve original requests. No candidate import/execution, browser/server/container/provider activation or permission change on unadmitted M5/B. Obtain exact non-author source review; prepare behavior cases as not_run. This is Owner foreground resumed development, not natural-delivery evidence.",
+      "acceptance": [
+        "Concrete implementation in existing Lite/console interfaces, preserving original authority and trust boundary",
+        "Non-author exact SOURCE review with prepared behavior cases explicitly not_run",
+        "No candidate execution or runtime/complete frontend acceptance claim; checkpoint and actual successor status preserved"
+      ],
+      "updated_at": "2026-12-04T21:40:57.588537+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "5f1dc39d7db2e2b24b7f5e4eca25572bb4bde353",
+        "milestone": "Owner foreground explicitly resumed development; existing interfaces inspected and disjoint source authors assigned",
+        "evidence_refs": [
+          "docs/v4/V4_WORK_PACKAGES.md#1656-2026-12-05恢复实际开发补齐连接与持久请求"
+        ]
+      }
+    },
+    {
+      "id": "wp303-quality-view-source",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-console-bridge-source"
+      ],
+      "next_action": "After reviewed source bridge, implement read-only quality/delivery presentation sourced from original Store/export/quality artifacts for the same fixed synthetic project, with explicit absent/unknown/unverified states and exact task/operation/source identity binding. Reuse existing quality-plan/collector/Gate formats; do not run collector, sign reviews, set Store accepted or accept browser artifact paths/pins. Add source-only integration cases and obtain non-author exact review; runtime remains blocked until independently admitted.",
+      "acceptance": [
+        "Concrete implementation in existing Lite/console interfaces, preserving original authority and trust boundary",
+        "Non-author exact SOURCE review with prepared behavior cases explicitly not_run",
+        "No candidate execution or runtime/complete frontend acceptance claim; checkpoint and actual successor status preserved"
+      ],
+      "updated_at": "2026-12-04T21:40:57.588537+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "5f1dc39d7db2e2b24b7f5e4eca25572bb4bde353",
+        "milestone": "Concrete read-only result display successor identified; awaits reviewed source bridge dependency",
+        "evidence_refs": [
+          "docs/v4/V4_WORK_PACKAGES.md#1656-2026-12-05恢复实际开发补齐连接与持久请求"
         ]
       }
     }
