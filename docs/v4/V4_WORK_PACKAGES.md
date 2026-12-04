@@ -21,7 +21,7 @@ WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f�
 没有可信运输/运行入口，源码完成不是前端可操作交付。完整目标/实质排期风险见§16.53。
 自然任务脉冲queued/ACK与后来Advisor介入分别保留，不宣称无人干预S15完成。
 后续Advisor7407503201关闭详情源码意见，但要求修正验收字段键序比较；
-准确修订d02054f获非作者源码限定GO，待Advisor复核；未执行范围见§16.55。
+准确修订d02054f获非作者及Advisor7413064973限定源码GO，键序意见收口；未执行范围见§16.55。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
@@ -2102,6 +2102,12 @@ Advisor7407503201对3c3bf10的详情修复给源码GO、关闭7404884423；首�
 原11后端与4详情不重跑/不累计。只做Git/标准库AST等源码核对；非作者对准确
 4文件增量给SOURCE限定GO，没有未解决的本切片源码问题。完整结果见[证据](evidence/console-acceptance-order-20261204/README.md)。
 
+后续Advisor[7413064973](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7413064973)
+对准确d02054f四文件增量给限定源码GO，关闭7407503201键序源码项；详情源码关闭保持。
+13:40:29 UTC新通知实际ACK，完整173评论/此前172正文未变。Advisor仅静态核对，
+20项检查全部not_run；其未查询到Actions运行不构成测试通过。无新增代码或重复请审，
+不以项目方ACK记载证明无人触发续做，功能BLOCK与执行域/连接/恢复缺口不变。
+
 保留原7个有限项done/4blocked，无新ready；不把真实Advisor反馈处理计成无评论
 自动交付。前端连接/持久bootstrap/跨进程单写及运行域仍缺，功能BLOCK；没有候选
 执行/新容器/供应商/权限/费用。原12月5日18:00 UTC+7目标及12:00检查点保持风险。
@@ -2390,17 +2396,17 @@ Advisor7407503201对3c3bf10的详情修复给源码GO、关闭7404884423；首�
       "depends_on": [
         "wp303-quality-cli"
       ],
-      "next_action": "Source-only delivery; Advisor7407503201 requested acceptance object-key-order correction, exact d02054fa4d12e4046b87afdd0e922301f9c0dfa2 has non-author SOURCE-only GO; Advisor source re-review pending. No execution: runtime/transport/bootstrap/fencing still absent; behavioral/browser/Lite/S15 not accepted.",
+      "next_action": "Source-only task closed: Advisor7413064973 grants scoped source GO at exact d02054fa4d12e4046b87afdd0e922301f9c0dfa2, closing7407503201 key-order issue; prior detail source closure remains. No repeat source request or candidate execution. Runtime/transport/bootstrap/fencing absent; frontend behavior, Lite and S15 not accepted.",
       "acceptance": [
         "Concrete frontend/backend source for task draft -> existing registration -> finite authorization in an isolated synthetic project, preserving original operations and authority distinction",
         "Strict inputs and explicit trust boundary; no generic RPC/shell/path/actor or fabricated review/Store acceptance",
         "Non-author exact source review; all behavioral/browser execution remains not_run until independently admitted, with original runtime failure records preserved"
       ],
-      "updated_at": "2026-12-04T13:29:33.976295+00:00",
+      "updated_at": "2026-12-04T13:41:29.447497+00:00",
       "blocked_reason": "",
       "progress": {
         "checkpoint": "d02054fa4d12e4046b87afdd0e922301f9c0dfa2",
-        "milestone": "Advisor key-order REVISE corrected by ordered per-field criterion comparison; prepared preview/status positive and changed-content negative cases, total client checks20 not_run; exact independent review recorded with evidence",
+        "milestone": "Bounded frontend source and acceptance comparison revised; non-author and Advisor scoped source GO, key-order and detail source issues closed. Client20/backend11/detail4 cases remain not_run; no new implementation or runtime acceptance.",
         "evidence_refs": [
           "docs/v4/evidence/console-flow-20261204/README.md",
           "docs/v4/evidence/console-acceptance-order-20261204/README.md"
