@@ -118,6 +118,29 @@ class BindingAdmissionCases:
         for field in ('event', 'client_id', 'input_sha256'): self.assertEqual(after[field], before[field])
         self.assertEqual(self.client.writes(), ['thread/queue/add', 'thread/queue/start'])
 
+    def edited_during_quota(self, recover):
+        if recover:
+            self.client.after_add = lambda: setattr(self.client, 'status', 'active')
+            self.assertEqual(self.run_pulse()['state'], 'queued')
+            self.client.status = 'idle'; self.client.after_add = None
+        original = self.client.call
+        async def call(method, params):
+            result = await original(method, params)
+            if method == 'account/rateLimits/read' and self.client.rows:
+                self.client.rows[0]['input'] = [{'type':'text','text':'changed during quota read'}]
+            return result
+        self.client.call = call
+        with self.assertRaisesRegex(ValueError, 'content mismatch'): self.run_pulse()
+        self.report('input_changed_during_quota_' + ('recovered' if recover else 'same_run'))
+        self.assertEqual(self.client.writes(), ['thread/queue/add'])
+        self.assertEqual(json.loads(next(iter(self.records().values())))['delivery_state'], 'queued')
+
+    def test_same_run_queue_edit_during_quota_never_starts(self):
+        self.edited_during_quota(False)
+
+    def test_recovered_queue_edit_during_quota_never_starts(self):
+        self.edited_during_quota(True)
+
 
 class LegacyDisableTests(BindingAdmissionCases, unittest.TestCase):
     mode = 'legacy_disabled'; change = {'enabled': False}

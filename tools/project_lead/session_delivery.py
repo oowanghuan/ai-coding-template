@@ -246,11 +246,18 @@ async def deliver(base, binding, comment, sha, client):
         return {'state': 'queued', 'reason': 'existing session busy or unloaded'}
     if len(rows) != 1 or rows[0]['id'] != record['queued_id']:
         return {'state': 'queued', 'reason': 'only this event may be queued; other entries take precedence'}
+    gate = await notification_gate(base, binding, client)
+    if gate: return dict(gate, event=event, delivery_state='queued')
+    # Queue entries can be edited while the quota read is in flight. Read again;
+    # a stable queuedSubmissionId does not imply stable input or client identity.
+    rows = await queue_rows(client, thread)
+    if len(rows) != 1 or rows[0]['id'] != record['queued_id']:
+        return {'state': 'queued', 'reason': 'queue changed before start; preserve original event'}
     if (rows[0]['clientUserMessageId'] != record['client_id'] or
             digest(json.dumps(rows[0]['input'], sort_keys=True)) != record['input_sha256']):
         raise RuntimeError('queued input identity/content mismatch before start')
-    gate = await notification_gate(base, binding, client)
-    if gate: return dict(gate, event=event, delivery_state='queued')
+    if binding_from(base) != binding:
+        return {'state': 'blocked', 'reason': 'notification binding changed before start'}
     record['state'] = 'start_intent'; atomic(path, record)
     result = await client.call('thread/queue/start', {'threadId': thread, 'queuedSubmissionId': record['queued_id']})
     record.update(state='accepted', turn_id=result['turn']['id'], accepted_at=now())

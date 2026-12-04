@@ -169,4 +169,24 @@ class DeliveryTests(unittest.TestCase):
                 self.assertEqual(self.record()['state'],'queued')
                 self.assertEqual(len(c.rows),1)
 
+    def test_queue_edit_during_start_quota_read_refuses_start(self):
+        c=FakeClient()
+        def replace():
+            if c.rows:c.rows[0]['input']=[{'type':'text','text':'edited while reading quota'}]
+        c.after_quota=replace
+        with self.assertRaisesRegex(RuntimeError,'identity/content mismatch'):self.deliver(c)
+        self.assertEqual(c.writes(),['thread/queue/add'])
+        self.assertEqual(self.record()['state'],'queued')
+
+    def test_binding_revocation_during_final_queue_read_refuses_start(self):
+        c=FakeClient();original=c.call
+        async def call(method,params):
+            result=await original(method,params)
+            if method=='thread/queue/list' and c.count('account/rateLimits/read')==2:
+                (self.base/'session-binding.json').write_text(json.dumps(dict(self.binding,enabled=False)))
+            return result
+        c.call=call
+        self.assertEqual(self.deliver(c)['state'],'blocked')
+        self.assertEqual(c.writes(),['thread/queue/add'])
+
 if __name__=='__main__':unittest.main(verbosity=2)

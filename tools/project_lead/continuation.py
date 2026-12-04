@@ -289,6 +289,9 @@ async def pulse(base,api,client,binding,at=None):
                 if api(selected['ref'])['object']['sha']!=selected['head'] or read(base/'continuation-config.json',{})!=cfg or not owner_ledger_matches(api,cfg):return blocked('queued activation authority/Owner ledger changed; foreground reconciliation required')
                 if local_expired(cfg,clock()) or expired(plan['expires_at'],clock()) or expired(match.get('authorization_expires_at'),clock()):return blocked('activation expired before start')
                 if await inspect_thread(client,binding)!='idle':return {'state':'queued','reason':'thread changed before queued start'}
+                rows=await queue_rows(client,binding['thread_id'])
+                if len(rows)!=1 or rows[0]['id']!=r['queued_id']:return {'state':'queued','reason':'queue changed before recovered start'}
+                if rows[0]['clientUserMessageId']!=r['client_id'] or digest(canonical(rows[0]['input']))!=r['input_sha256']:raise ValueError('queued continuation content mismatch before recovered start')
                 if binding_from(base)!=binding:return blocked('session binding disabled or changed before queued start')
                 r['delivery_state']='start_intent';atomic(directory/(r['event'].split(':')[1]+'.json'),r)
                 result=await client.call('thread/queue/start',{'threadId':binding['thread_id'],'queuedSubmissionId':r['queued_id']})
@@ -365,6 +368,9 @@ async def pulse(base,api,client,binding,at=None):
         return {'state':'queued','event':event,'reason':'authority/config changed after add; no start'}
     if local_expired(cfg,clock()) or expired(plan['expires_at'],clock()) or expired(item.get('authorization_expires_at'),clock()):return {'state':'queued','event':event,'reason':'activation expired after add; no start'}
     if await inspect_thread(client,binding)!='idle':return {'state':'queued','event':event,'reason':'thread changed before start'}
+    rows=await queue_rows(client,binding['thread_id'])
+    if len(rows)!=1 or rows[0]['id']!=record['queued_id']:return {'state':'queued','event':event,'reason':'queue changed before start'}
+    if rows[0]['clientUserMessageId']!=client_id or digest(canonical(rows[0]['input']))!=record['input_sha256']:raise ValueError('queued continuation content mismatch before start')
     if binding_from(base)!=binding:return blocked('session binding disabled or changed before start',event=event,delivery_state='queued')
     record['delivery_state']='start_intent';atomic(path,record)
     started=await client.call('thread/queue/start',{'threadId':binding['thread_id'],'queuedSubmissionId':record['queued_id']})
