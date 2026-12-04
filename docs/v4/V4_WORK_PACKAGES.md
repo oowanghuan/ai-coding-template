@@ -20,6 +20,8 @@ WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f�
 见§16.54。功能仍blocked：M5原外层隔离失败、B一次探针失败，产品JS/Python本轮0。
 没有可信运输/运行入口，源码完成不是前端可操作交付。完整目标/实质排期风险见§16.53。
 自然任务脉冲queued/ACK与后来Advisor介入分别保留，不宣称无人干预S15完成。
+后续Advisor7407503201关闭详情源码意见，但要求修正验收字段键序比较；
+准确修订d02054f获非作者源码限定GO，待Advisor复核；未执行范围见§16.55。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
@@ -2088,6 +2090,22 @@ REVISE，新准确版本单独请复核；不重复已处理WF-01，不追加自
 2026-12-05 18:00 UTC+7完整合成前端目标及12:00检查点不变，可信连接/运行域及
 执行到验收恢复旅程仍缺，存在实质延期风险。[准确证据](evidence/console-flow-20261204/README.md)。
 
+## 16.55 2026-12-04：Advisor验收对象键序REVISE修订
+
+Advisor7407503201对3c3bf10的详情修复给源码GO、关闭7404884423；首任务表单
+另有REVISE：JSON.stringify比较acceptance对象错误依赖键序。13:26:15 UTC
+实际ACK，完整171评论/原170正文未变，无既有处理回执；本机绑定及PR头一致。
+
+修订 `d02054fa4d12e4046b87afdd0e922301f9c0dfa2` 按positive/negative分别比较
+数组长度与每个位置，预览和原句柄复读共用该规则；不放宽实际内容/顺序/正负归属。
+新增两项键序正例、两组变更反例（每组9种输入），检查源16→20，全部not_run；
+原11后端与4详情不重跑/不累计。只做Git/标准库AST等源码核对；非作者对准确
+4文件增量给SOURCE限定GO，没有未解决的本切片源码问题。完整结果见[证据](evidence/console-acceptance-order-20261204/README.md)。
+
+保留原7个有限项done/4blocked，无新ready；不把真实Advisor反馈处理计成无评论
+自动交付。前端连接/持久bootstrap/跨进程单写及运行域仍缺，功能BLOCK；没有候选
+执行/新容器/供应商/权限/费用。原12月5日18:00 UTC+7目标及12:00检查点保持风险。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2349,8 +2367,8 @@ REVISE，新准确版本单独请复核；不重复已处理WF-01，不追加自
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
         "Non-author exact-source review and independent edge-case verification; browser layout explicitly unverified"
       ],
-      "updated_at": "2026-12-04T08:42:09.362139+00:00",
-      "blocked_reason": "Project Lead: Advisor7404884423 revised c179 detail contradiction; exact3c3bf10 fixes source, non-author static GO only. Current M5 A01 and one-shot B failed; no product runtime or browser admission. Behavioral acceptance remains blocked.",
+      "updated_at": "2026-12-04T13:29:33.976295+00:00",
+      "blocked_reason": "Project Lead: Advisor7407503201 explicitly closes7404884423 detail source issue at3c3bf10; behavior still not_run. Current M5 A01 and spent one-shot B failed; no product runtime/browser admission. Functional acceptance remains BLOCKED.",
       "progress": {
         "checkpoint": "3c3bf1019063dc10e196c778510d29259f0981e4",
         "milestone": "Advisor missing/malformed blocker detail contradiction corrected; 4 full detail cases prepared/not_run, exact source reviewed; runtime remains BLOCKED",
@@ -2372,19 +2390,20 @@ REVISE，新准确版本单独请复核；不重复已处理WF-01，不追加自
       "depends_on": [
         "wp303-quality-cli"
       ],
-      "next_action": "Finite SOURCE-only task complete at exact 3c3bf1019063dc10e196c778510d29259f0981e4 with non-author static GO. Do not run or activate: independent runtime admission and trusted transport/bootstrap/writer fencing remain absent; full synthetic journey, browser and S15 not accepted.",
+      "next_action": "Source-only delivery; Advisor7407503201 requested acceptance object-key-order correction, exact d02054fa4d12e4046b87afdd0e922301f9c0dfa2 has non-author SOURCE-only GO; Advisor source re-review pending. No execution: runtime/transport/bootstrap/fencing still absent; behavioral/browser/Lite/S15 not accepted.",
       "acceptance": [
         "Concrete frontend/backend source for task draft -> existing registration -> finite authorization in an isolated synthetic project, preserving original operations and authority distinction",
         "Strict inputs and explicit trust boundary; no generic RPC/shell/path/actor or fabricated review/Store acceptance",
         "Non-author exact source review; all behavioral/browser execution remains not_run until independently admitted, with original runtime failure records preserved"
       ],
-      "updated_at": "2026-12-04T08:42:09.362139+00:00",
+      "updated_at": "2026-12-04T13:29:33.976295+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "3c3bf1019063dc10e196c778510d29259f0981e4",
-        "milestone": "Bounded task preview/register/existing finite approval source and matching form/client prepared; original input/attempt/receipt reconciliation; independent SOURCE-only GO. 11 backend/16 client/4 detail cases not_run.",
+        "checkpoint": "d02054fa4d12e4046b87afdd0e922301f9c0dfa2",
+        "milestone": "Advisor key-order REVISE corrected by ordered per-field criterion comparison; prepared preview/status positive and changed-content negative cases, total client checks20 not_run; exact independent review recorded with evidence",
         "evidence_refs": [
-          "docs/v4/evidence/console-flow-20261204/README.md"
+          "docs/v4/evidence/console-flow-20261204/README.md",
+          "docs/v4/evidence/console-acceptance-order-20261204/README.md"
         ]
       }
     }
