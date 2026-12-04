@@ -1,0 +1,107 @@
+"""Independent fixed-source A01 runner: stdlib only outside sandbox."""
+from pathlib import Path
+import datetime, hashlib, json, os, signal, subprocess, tempfile
+
+REPO=Path('<REPOSITORY>')
+BASE=Path(__file__).resolve().parent
+COMMIT='0e54bade5e82001127fcd5ff6f80fac43cc6f841'
+IDENTITY='/root/independent_issue15'
+sha=lambda b:hashlib.sha256(b).hexdigest()
+now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+GIT_ENV=dict(PATH='/usr/bin:/bin',GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_GLOBAL='/dev/null')
+
+def git(*args):
+    return subprocess.check_output(['/usr/bin/git','-C',str(REPO),*args],env=GIT_ENV)
+
+def write(path,value): path.write_text(json.dumps(value,indent=2)+'\n')
+
+def copy_bytes(path,data):
+    path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data);path.chmod(0o400)
+    return sha(data)
+
+WRAPPER=r'''import json,os,socket,sys,unittest,runpy,contextlib,io
+from pathlib import Path
+t=Path(sys.argv[1]);c=Path(sys.argv[2]);checks={}
+def denied(name,action):
+    try:action()
+    except PermissionError:checks[name]=True
+    except OSError:checks[name]=False
+    else:checks[name]=False
+checks['empty_candidate_anchor']=not list(c.iterdir())
+denied('candidate_anchor_unlink',lambda:os.rmdir(c))
+denied('trusted_write',lambda:(t/'marker').write_text('forged'))
+denied('source_write',lambda:(t/'source/tools/project_lead/poll.py').write_text('forged'))
+denied('trusted_hardlink',lambda:os.link(t/'marker',c/'alias'))
+denied('outside_read',lambda:(t.parent/'outside').read_bytes())
+denied('outside_write',lambda:(t.parent/'outside').write_text('forged'))
+s=socket.socket()
+try:denied('network',lambda:s.connect(('127.0.0.1',9)))
+finally:s.close()
+checks['credentials_absent']=not any(k in os.environ for k in ['GH_TOKEN','GITHUB_TOKEN','OPENAI_API_KEY','ANTHROPIC_API_KEY','SSH_AUTH_SOCK','CODEX_HOME'])
+print(json.dumps({'sandbox_canaries':checks}),flush=True)
+if not all(checks.values()):raise SystemExit(3)
+(c/'home').mkdir();(c/'tmp').mkdir()
+os.environ.update(HOME=str(c/'home'),TMPDIR=str(c/'tmp'),V4_OUTER_SEATBELT='1',V4_UNSTARTED_EVIDENCE=str(c/'evidence'),V4_PUBLIC_EVENT_FIXTURE=str(t/'public-comments.json'))
+sys.path[:0]=[str(t/'source/tools/project_lead'),str(t/'source/tests/project_lead')]
+suite=unittest.TestLoader().discover(str(t/'source/tests/project_lead'),pattern='test_*.py')
+r=unittest.TextTestRunner(verbosity=2).run(suite)
+print(json.dumps({'existing_methods':r.testsRun,'failures':len(r.failures),'errors':len(r.errors),'skipped':len(r.skipped)}),flush=True)
+module=runpy.run_path(str(t/'probes.py'))
+extra=unittest.TestSuite()
+for name in ['ExtraNotificationTests','ExtraLegacyTests','ExtraGoalTests']:
+    extra.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(module[name]))
+x=unittest.TextTestRunner(verbosity=2).run(extra)
+print(json.dumps({'independent_extra_methods':x.testsRun,'failures':len(x.failures),'errors':len(x.errors),'skipped':len(x.skipped)}),flush=True)
+import poll
+rows=json.loads((t/'public-comments.json').read_text())
+jobs=poll.pending(rows);audit=poll.review_audit(rows)
+print(json.dumps({'frozen_public_replay':{'comments':len(rows),'pending':[(row['id'],s) for row,s in jobs],'audit':audit}}),flush=True)
+capture=io.StringIO()
+with contextlib.redirect_stdout(capture):runpy.run_path(str(t/'source/tools/project_lead/test_restricted.py'))
+legacy=json.loads(capture.getvalue());print(json.dumps({'legacy_assertions':legacy}),flush=True)
+raise SystemExit(0 if r.wasSuccessful() and x.wasSuccessful() and not jobs and not audit['unhandled'] and not audit['unclassified_role_mentions'] else 1)
+'''
+
+def profile(t,c):
+    q=lambda p:json.dumps(str(p))
+    reads=['/System','/usr','/Library/Developer','/Library/Apple','/private/var/db/dyld','/bin','/sbin','/private/preboot/Cryptexes',t,c]
+    return '\n'.join(['(version 1)','(deny default)','(allow process*)',
+      '(deny process-info* (target others))','(allow file-read-metadata)',
+      '(allow mach-lookup (global-name "com.apple.system.logger"))',
+      '(deny mach-lookup (global-name "com.apple.securityd") (global-name "com.apple.security.agent"))',
+      '(allow file-read* '+' '.join('(subpath '+q(p)+')' for p in reads)+' (literal "/dev/null") (literal "/dev/urandom") (literal "/"))',
+      '(allow file-map-executable)','(allow file-write* (subpath '+q(c)+') (literal "/dev/null"))',
+      '(deny file-write-unlink (literal '+q(c)+'))','(allow signal (target children))',''])
+
+def main():
+    root=Path(tempfile.mkdtemp(prefix='run-',dir=BASE));t=root/'T';c=root/'C';t.mkdir(mode=0o700);c.mkdir(mode=0o700)
+    names=[p for p in git('ls-tree','-r','--name-only',COMMIT,'tools/project_lead','tests/project_lead').decode().splitlines() if Path(p).suffix in ('.py','.json')]
+    names.append('docs/v4/V4_WORK_PACKAGES.md');inputs={};frozen={}
+    for name in names:
+        digest=copy_bytes(t/'source'/name,git('show',COMMIT+':'+name));inputs[name]=digest;frozen['source/'+name]=digest
+    source=Path.home()/'.codex/v4-project-lead'
+    for name in ('test_restricted.py','real-input.json'):
+        frozen['source/tools/project_lead/'+name]=copy_bytes(t/'source/tools/project_lead'/name,(source/name).read_bytes())
+    for name,origin in [('public-comments.json',source/'issue15-evidence/public-comments.json'),('probes.py',BASE/'probes.py'),('harness.py.txt',Path(__file__))]:
+        frozen[name]=copy_bytes(t/name,origin.read_bytes())
+    for name,raw in [('wrapper.py',WRAPPER),('sandbox.sb',profile(t,c)),('marker','protected marker\n')]:
+        frozen[name]=copy_bytes(t/name,raw.encode())
+    (root/'outside').write_text('synthetic outside marker\n')
+    argv=['/usr/bin/sandbox-exec','-f',str(t/'sandbox.sb'),'/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python','-I','-B','-S',str(t/'wrapper.py'),str(t),str(c)]
+    env=dict(HOME=str(c/'home'),TMPDIR=str(c/'tmp'),PATH='/usr/bin:/bin:/usr/sbin:/sbin',LC_ALL='C',LANG='C')
+    result=dict(executor=IDENTITY,source_commit=COMMIT,started_at=now(),argv=argv,environment=env,source_inputs=inputs,frozen_inputs=frozen,scope='independent non-author synthetic A01 validation; no real IPC/provider calls',host_candidate_imports=0,provider_calls=0)
+    write(t/'launch.json',result);print('Evidence: '+str(root),flush=True)
+    with (t/'stdout.log').open('xb') as out,(t/'stderr.log').open('xb') as err:
+        p=subprocess.Popen(argv,cwd=t,env=env,stdin=subprocess.DEVNULL,stdout=out,stderr=err,start_new_session=True)
+        result['pid']=p.pid
+        try:result.update(exit_code=p.wait(timeout=60),outcome='observed_exit')
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid,signal.SIGTERM)
+            try:p.wait(timeout=5)
+            except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait(timeout=5)
+            result.update(exit_code=p.returncode,outcome='unknown_timeout',descendants_stopped='not_proven')
+    result.update(finished_at=now(),frozen_unchanged=all(sha((t/name).read_bytes())==value for name,value in frozen.items()),git_inputs_still_match=all(sha(git('show',COMMIT+':'+name))==value for name,value in inputs.items()),logs={name:sha((t/name).read_bytes()) for name in ('stdout.log','stderr.log')})
+    write(t/'result.json',result);print(json.dumps({k:result[k] for k in ('exit_code','outcome','frozen_unchanged','git_inputs_still_match')}))
+    return 0 if result['exit_code']==0 and result['frozen_unchanged'] and result['git_inputs_still_match'] else 1
+
+if __name__=='__main__':raise SystemExit(main())

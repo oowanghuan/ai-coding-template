@@ -10,8 +10,9 @@ Owner明确授权全面接管、启用轮询和#15目标型持续推进，见OD-
 [接管回执](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7385680250)。
 旧7/8过期预算保留，新目标授权另记；准确候选独立评审和自然自主交付仍待完成。
 12月4日Owner明确批准OD-11子代理并行。#15准确eb15be6已获7389971928源码GO；
-非作者A01复跑已派给独立验证者，同时推进WP-302实现和M5真实CLI只读准入核查。
-固定副本尚未提升，B环境探针未批准，真实端到端验收未完成。
+非作者A01复跑发现队列编辑缺口，修订0e54bad后155已有+15独立探针全过并获限定GO。
+04:08 UTC已提升准确固定副本且核验文件回退；WP-302撤销恢复实现与WP-303导出集成
+并行进行。B环境探针未批准，自然连续交付及真实端到端验收未完成。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
@@ -1835,6 +1836,16 @@ Owner在状态汇报后明确批准A方案，见OD-11。Project Lead保留唯一
 非作者证据满足后按已有OD-10提升受审固定副本并检验回退，随后自然周期验证实际
 任务推进。09:25网络证书失败后的10:55自然轮询已再次读取成功；不修改证书信任。
 
+### 16.44.4 独立发现、修订与固定副本提升
+
+独立验证者在eb15be6发现通知同轮队列正文/客户端身份替换未拒绝，10额外探针中2失败。
+Lead修订为0e54bad：所有通知/续做start在额度门后再次读取和核对原队列，最后复读
+启用绑定。非作者重新冻结准确新SHA，155已有方法、15独立探针、38旧断言和9项A01
+检查通过，给出单写broker/原锁范围的源码与工程GO。Advisor旧eb15结论不扩用。
+04:08:51 UTC依OD-10/11及新精确GO提升固定三文件；90份历史记录、绑定和旧预算不变，
+同锁内固定文件回退核验通过。未手工触发poll。完整原始与公开证据见
+[独立缺陷与提升](evidence/issue15-task-loop/queue-revision/README.md)。#15自然交付仍待验。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -1849,26 +1860,26 @@ Owner在状态汇报后明确批准A方案，见OD-11。Project Lead保留唯一
     {
       "id": "issue15-exact-candidate",
       "wp_id": "WP-004",
-      "status": "blocked",
-      "state": "in_review",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-10",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Read exact Advisor review; implement REVISE under A01; promote only reviewed fixed files under the original lock.",
+      "next_action": "Fixed files promoted after exact independent source and A01 GO; continue natural delivery acceptance and Advisor audit.",
       "acceptance": [
         "Independent exact source review",
         "A01 negative cases",
         "Fixed-file promotion and rollback evidence"
       ],
-      "updated_at": "2026-12-03T19:00:00Z",
-      "blocked_reason": "Exact source GO 7389971928 on eb15be6; OD-11 independent verifier executing A01 matrix before fixed-file promotion",
+      "updated_at": "2026-12-04T04:08:51Z",
+      "blocked_reason": "",
       "progress": {
-        "checkpoint": "fcb6043d75efbc08a96c4870d21c2cd65d00e4a9",
-        "milestone": "Continuation binding-revocation race reproduced and fixed at all three writes; goal and legacy admission matrix plus notification call counts retained; independent execution pending",
+        "checkpoint": "0e54bade5e82001127fcd5ff6f80fac43cc6f841",
+        "milestone": "Exact independent source review and A01 155+15 passed; fixed files promoted and byte rollback verified; natural delivery still pending",
         "evidence_refs": [
           "docs/v4/CASE_STUDY_SELF_HOSTING.md",
-          "docs/v4/evidence/issue15-task-loop/binding-revision/README.md"
+          "docs/v4/evidence/issue15-task-loop/queue-revision/README.md"
         ]
       }
     },

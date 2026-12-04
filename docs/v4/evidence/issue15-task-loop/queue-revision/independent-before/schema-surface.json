@@ -1,0 +1,57 @@
+{
+  "source": "existing locally generated app-server schema; read only, no native IPC",
+  "scope": "queue update/start parameter shape only; no claim of atomic update/start",
+  "schemas": [
+    {
+      "file": "ThreadQueueUpdateParams.json",
+      "sha256": "f6dddeb66cbec4b99112a11edb12321c6ec7922b3741dcc511330849f1f268cc",
+      "properties": {
+        "input": {
+          "items": {
+            "$ref": "#/definitions/UserInput"
+          },
+          "type": "array"
+        },
+        "queuedSubmissionId": {
+          "type": "string"
+        },
+        "responsesapiClientMetadata": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Non-empty metadata replaces the input's metadata; omission or an empty map preserves it.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "threadId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "input",
+        "queuedSubmissionId",
+        "threadId"
+      ]
+    },
+    {
+      "file": "ThreadQueueStartParams.json",
+      "sha256": "d92f1e985c183fa3f261bbfa004416f0f572a225a53e5de1744682e154cce936",
+      "properties": {
+        "queuedSubmissionId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "threadId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "threadId"
+      ]
+    }
+  ]
+}
