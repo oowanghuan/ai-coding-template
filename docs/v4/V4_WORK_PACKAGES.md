@@ -9,6 +9,9 @@
 Owner明确授权全面接管、启用轮询和#15目标型持续推进，见OD-10、§16.43–44及
 [接管回执](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7385680250)。
 旧7/8过期预算保留，新目标授权另记；准确候选独立评审和自然自主交付仍待完成。
+12月4日Owner明确批准OD-11子代理并行。#15准确eb15be6已获7389971928源码GO；
+非作者A01复跑已派给独立验证者，同时推进WP-302实现和M5真实CLI只读准入核查。
+固定副本尚未提升，B环境探针未批准，真实端到端验收未完成。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
@@ -1823,6 +1826,15 @@ Advisor [7388500285](https://github.com/oowanghuan/ai-coding-template/issues/3#i
 调用次数见[绑定返工证据](evidence/issue15-task-loop/binding-revision/README.md)。
 非作者隔离报告尚未取得，精确候选仍不得提升；Owner无需重复裁定已授权工作。
 
+### 16.44.3 OD-11执行分工（2026-12-04）
+
+Owner在状态汇报后明确批准A方案，见OD-11。Project Lead保留唯一PMO与发布写入权；
+独立验证者冻结eb15be6 Git对象，在新A01域复跑通知/目标/旧批次矩阵及自编反例，
+不修改受测实现。WP-302实现者检查真实停止证明与恢复事务的最小缺口，独立目录
+取证，不签自己的验收。WP-301核查者只读取M5准确CLI/Docker元数据，不执行B探针。
+非作者证据满足后按已有OD-10提升受审固定副本并检验回退，随后自然周期验证实际
+任务推进。09:25网络证书失败后的10:55自然轮询已再次读取成功；不修改证书信任。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -1850,7 +1862,7 @@ Advisor [7388500285](https://github.com/oowanghuan/ai-coding-template/issues/3#i
         "Fixed-file promotion and rollback evidence"
       ],
       "updated_at": "2026-12-03T19:00:00Z",
-      "blocked_reason": "Advisor REVISE 7388500285: continuation binding revalidation revised; exact non-author A01 execution and re-review required before promotion",
+      "blocked_reason": "Exact source GO 7389971928 on eb15be6; OD-11 independent verifier executing A01 matrix before fixed-file promotion",
       "progress": {
         "checkpoint": "fcb6043d75efbc08a96c4870d21c2cd65d00e4a9",
         "milestone": "Continuation binding-revocation race reproduced and fixed at all three writes; goal and legacy admission matrix plus notification call counts retained; independent execution pending",
