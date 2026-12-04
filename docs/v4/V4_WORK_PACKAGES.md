@@ -18,16 +18,19 @@ WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f�
 监管页c179288原静态限定GO随后收到Advisor7404884423详情矛盾REVISE；
 本轮3c3bf10修复该源码并完成首任务表单/原Store受限编排，获非作者SOURCE限定GO，
 见§16.54。功能仍blocked：M5原外层隔离失败、B一次探针失败，产品JS/Python本轮0。
-没有可信运输/运行入口，源码完成不是前端可操作交付。完整目标/实质排期风险见§16.53。
+当时没有可信运输/运行入口；12月5日连接桥源码进展见下，源码完成仍不是前端可操作交付。
 自然任务脉冲queued/ACK与后来Advisor介入分别保留，不宣称无人干预S15完成。
 后续Advisor7407503201关闭详情源码意见，但要求修正验收字段键序比较；
 准确修订d02054f获非作者及Advisor7413064973限定源码GO，键序意见收口；未执行范围见§16.55。
-12月5日Owner明确催促后已恢复连接桥/持久请求源码并行实现，登记真实后继，见§16.56。
+12月5日连接桥b749355与质量记录展示a2a1e84已获准确非作者SOURCE GO，行为全not_run；
+经验四候选0c5a8c3获DOCS GO，均未当作运行或产品验收。目标对账6c70540获SOURCE GO，原线上版未改；
+固定合成执行/导出接线仍缺且已登记真实源码后继，见§16.56–58。12:00复核、18:00完整
+可操作前端目标仍有实质风险，当前不能提供运行URL。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
 
-最近的可用版本是 **本地 Lite Alpha**：空/已有项目接入 → 明确授权的任务 → Claude Code/Codex 加载同源规则 → 隔离执行和真实证据 → 独立评审 → 中断保全/接管 → 用户看到准确结果。具体以验收计划 S01-Join-Alpha、S03、本地 S04/S05、S06 Alpha 子场景、S07/S08 与 S12-Alpha 为准；真实供应商和模拟证据分别计，不承诺尚未实测的额度恢复。当前尚未到 Alpha。
+近期交付目标是 **本地 Lite Alpha**：空/已有项目接入 → 明确授权的任务 → Claude Code/Codex 加载同源规则 → 隔离执行和真实证据 → 独立评审 → 中断保全/接管 → 用户看到准确结果。具体以验收计划 S01-Join-Alpha、S03、本地 S04/S05、S06 Alpha 子场景、S07/S08 与 S12-Alpha 为准；真实供应商和模拟证据分别计，不承诺尚未实测的额度恢复。当前尚未到 Alpha。
 
 | 里程碑 | 工作包 / 依赖 | 离开该阶段必须拿到什么 | 当前状态 |
 |---|---|---|---|
@@ -2163,6 +2166,55 @@ B2具体单次诊断已完成准确源码预审，启动器SHA256 `938e4546d3a68
 阻塞改变后再给基于真实准入与行为结果的交付时间，不以文档/静态GO代替完成。
 所有未变阻塞保留证据和条件，日常检查静默；实际状态改变才形成新通知，不刷评论。
 
+## 16.58 2026-12-05：质量记录展示与经验候选交付
+
+成果/质量展示准确源码 `a2a1e8409e7318fdf6796b45282c16df407651c6` 已获非作者
+SOURCE GO，见[实现/独立报告](evidence/console-quality-view-20261205/README.md)。
+纯记录关联投影、可信原字节入口与前端读取已接线；passed明确为报告记录而非工程
+验收。原输入/CAS保留，缺失、unknown、未核验不变。13+4 Python方法和8 JS检查
+全部not_run；没有执行候选、启动server/browser或调用供应商。
+
+Advisor7425210907要求的四候选已在准确提交
+`0c5a8c3d9b90b70032d144b67a9f06c828d2e7d2` 归档，已获独立DOCS GO：
+[来源/Experience/Workflow/Prompt/Eval入口](evidence/advisor-experience-20261205/README.md)。
+CASE_STUDY沿原最小资产字段登记，关联WP402/WP502/#15；没有新registry/schema。
+完整实际Prompt和24参数模板分开，14组Eval未冒充实测。云端:35为Advisor自报配置；
+全部candidate，未安装Skill/新调度，不以文档审查升级为validated/standard。
+
+目标对账发现：现有ConsoleFlow仍worker_execution_supported=false，质量展示只读，
+固定合成执行→导出→独立验收接线还缺。沿既有Store/runner而非另建执行器登记
+wp303-fixture-execution-source（仅SOURCE），其依赖质量SOURCE已完成。此实际缺口
+意味着仍有可做的源码工作，不能把环境阻塞当成所有授权研发的停止理由。
+真实运行/两CLI/业务验收不因此放行，未来准确launcher仍须独立准入。
+
+本次向原ready片段加入可选goal_review证据，沿原任务权威；不是新状态库或部署。
+稳定task_basis排除HEAD/updated_at/进度措辞，目标仍incomplete，含四运行阻塞及真实
+源码后继；现安装helper不会因此自动具备目标对账能力，候选精确审查/运行/提升待证。
+S15和更广多机器/云协同的后续阶段均未宣告完成，OD02范围选择不伪装成本轮授权。
+
+## 16.59 2026-12-05：#15目标对账候选完成源码审查
+
+准确候选 `6c7054090c872bb86988bd4c1efe1cdf58a9aa9c` 获非作者SOURCE GO，
+[实现合同/原基线](evidence/issue15-goal-reconciliation-20261205/README.md)及
+[独立报告](evidence/issue15-goal-reconciliation-20261205/independent/REPORT.md)。
+26个fake-IPC方法为prepared/not_run，候选import、IPC、部署均0。原poll/continuation/
+session_delivery三文件hash保持；实际线上功能不能套用这个候选GO。
+
+候选将无Ready时的目标证据检查纳入原continuation：缺失/过期/拆解不足形成一次
+有原WP004目标授权的PMO对账；带证据和解除条件的未变阻塞静默；有限all_done不再
+作为产品完成，即使声明complete仍completion_verified=false。原Ready任务先行，
+未知投递/队列、身份、额度、Owner读缓存和原两次无进展限制保留，不创建假任务。
+
+审查修正：public item不能注入goal purpose绕过WP004分支；HEAD/updated_at/阻塞说明/
+最小解除措辞/重复引用不能买新目标对账槽。事实指纹不是引用真实性或工程验收证明，
+任务完成/条件变化仍须真实证据。goal_review task_basis现按既定字段构建，evidence_refs
+作为去重排序集合；自由blocked_reason不入hash，原普通任务progress语义不改。
+
+本轮仅关闭有限源码项。还需在真正准入域独立行为复跑、准确提升/回退、自然无评论
+对账与实际交付、额度恢复及S15；这些并入原issue15-natural-delivery跟踪，不重建运维。
+当前10项done/4blocked/1ready，all_done=false；唯一ready为真实固定合成执行接线源码。
+没有以完成列表、ACK或源码GO宣称整套产品交付，也没有调整既有预算/授权/调度。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2492,57 +2544,202 @@ B2具体单次诊断已完成准确源码预审，启动器SHA256 `938e4546d3a68
     {
       "id": "wp303-quality-view-source",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-console-bridge-source"
       ],
-      "next_action": "After reviewed source bridge, implement read-only quality/delivery presentation sourced from original Store/export/quality artifacts for the same fixed synthetic project, with explicit absent/unknown/unverified states and exact task/operation/source identity binding. Reuse existing quality-plan/collector/Gate formats; do not run collector, sign reviews, set Store accepted or accept browser artifact paths/pins. Add source-only integration cases and obtain non-author exact review; runtime remains blocked until independently admitted.",
+      "next_action": "Exact a2a1e840 source independently reviewed: original receipt-bound read-only delivery/quality projection, trusted immutable byte ingress and UI; 13+4 Python methods/8 client checks prepared NOT_RUN. No acceptance write or execution. Continue fixed synthetic execution-source bridge only within original OD09; all runtime admission remains pending.",
       "acceptance": [
         "Concrete implementation in existing Lite/console interfaces, preserving original authority and trust boundary",
         "Non-author exact SOURCE review with prepared behavior cases explicitly not_run",
         "No candidate execution or runtime/complete frontend acceptance claim; checkpoint and actual successor status preserved"
       ],
-      "updated_at": "2026-12-04T22:02:40.883934+00:00",
+      "updated_at": "2026-12-04T22:15:08.052932+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "b7493558cde020ac1ba5ff6f486f4c0d2e660faf",
-        "milestone": "Source bridge dependency completed; backend pure projection implementation underway, frontend/trusted adapter follows",
+        "checkpoint": "a2a1e8409e7318fdf6796b45282c16df407651c6",
+        "milestone": "Non-author exact SOURCE GO; read-only original quality records shown as unverified, missing and unknown retained; runtime BLOCKED",
         "evidence_refs": [
-          "docs/v4/evidence/console-bridge-20261205/README.md"
+          "docs/v4/evidence/console-quality-view-20261205/README.md"
         ]
       }
     },
     {
       "id": "wp004-goal-reconciliation-source",
       "wp_id": "WP-004",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-10",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Implement source-only goal/blocker reconciliation within the existing broker candidate, preserving current ledger and continuation authorization/budget. On all_done=false and no eligible tasks, distinguish legitimate evidence-backed wait from unresolved decomposition; bounded genuine reconciliation wake via existing delivery only, stable fact fingerprint/cooldown and no progress budget preserved. Do not manufacture ready work, auto-grant, deploy candidate, replay unknown operations or execute in unadmitted M5/B. Obtain exact independent SOURCE review; natural acceptance remains pending.",
+      "next_action": "Exact 6c705409 source independently reviewed: optional goal_review within original ledger, incomplete/no-ready bounded PMO reconciliation and evidence-backed quiet waiting; unchanged facts not repeated. 26 prepared fake-IPC methods NOT_RUN. Installed three files unchanged; isolated behavior/natural acceptance and exact promotion still pending under issue15-natural-delivery. Continue real fixture-execution-source rather than treating source completion as product completion.",
       "acceptance": [
         "Existing mechanism checks unfinished goal gaps even with zero new comments/ready tasks",
         "Blocker ownership, minimal release action and changed evidence are explicit; unchanged waits are quiet",
         "No candidate execution/deployment or natural-delivery acceptance claim; exact non-author source review"
       ],
-      "updated_at": "2026-12-04T22:02:40.883934+00:00",
+      "updated_at": "2026-12-04T22:18:31.196974+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "b7493558cde020ac1ba5ff6f486f4c0d2e660faf",
-        "milestone": "Advisor7425167498 P0 reconciled: current helper gap identified; actual bounded source successor registered under original OD10",
+        "checkpoint": "6c7054090c872bb86988bd4c1efe1cdf58a9aa9c",
+        "milestone": "Non-author SOURCE GO after reserved purpose and stable evidence fingerprint corrections; NOT_RUN/NOT_DEPLOYED; original authorization, ACK, unknown and budget protections preserved",
         "evidence_refs": [
-          "https://github.com/oowanghuan/ai-coding-template/issues/15#issuecomment-7425162845",
-          "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除"
+          "docs/v4/evidence/issue15-goal-reconciliation-20261205/README.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-fixture-execution-source",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-quality-view-source"
+      ],
+      "next_action": "Source-only bounded execution bridge for the same fixed synthetic document fixture. Reuse existing Store claim/receipt and framework.local.runner.prepare/run plus existing delivery export; preserve each original operation/CAS and unknown outcomes before effects. Trusted launcher owns worker identity, document path/content, exact runtime admission and separate oracle; browser may only reference original handle and finite confirmation, never actor/path/command/content/pins. Wire finite UI states/readonly original outcome; do not create generic executor/PMO store, provider calls or automatic signing/Store acceptance. Add prepared NOT_RUN positive/negative/recovery cases and exact non-author review. No candidate import/execution, server/browser/container activation or permission changes under failed M5/B.",
+      "acceptance": [
+        "Original registration and finite approval flow connects in source to existing fixed synthetic runner and original delivery receipts, without arbitrary browser execution inputs",
+        "Durable original intent/unknown effects and stale binding rejection; no retry with replacement operation or fabricated acceptance",
+        "Exact non-author source review and meaningful behavior cases prepared/not_run; actual runtime/user journey stays blocked"
+      ],
+      "updated_at": "2026-12-04T22:15:08.052932+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "a2a1e8409e7318fdf6796b45282c16df407651c6",
+        "milestone": "Actual gap identified: current ConsoleFlow still worker_execution_supported=false; quality is read-only. Existing runner/Store inspected, source successor registered without runtime activation",
+        "evidence_refs": [
+          "framework/lite/console_flow.py",
+          "framework/local/runner.py",
+          "docs/v4/evidence/console-quality-view-20261205/README.md"
         ]
       }
     }
-  ]
+  ],
+  "goal_review": {
+    "version": 1,
+    "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
+    "task_basis_sha256": "868a5d2c6dca6f17b5cb904c61f22dddb040a3bc936271033f2cdd03aaea1437",
+    "assessment": "incomplete",
+    "evidence_refs": [
+      "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
+      "docs/v4/evidence/console-quality-view-20261205/README.md",
+      "docs/v4/evidence/m5-preflight-20261204/README.md"
+    ],
+    "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1658-2026-12-05质量记录展示与经验候选交付",
+    "gaps": [
+      {
+        "id": "goal-task-loop",
+        "wp_id": "WP-004",
+        "criterion_ref": "S15",
+        "kind": "technical",
+        "evidence_refs": [
+          "docs/v4/evidence/issue15-task-loop/README.md",
+          "docs/v4/evidence/issue15-goal-reconciliation-20261205/README.md"
+        ],
+        "owner_role": "Project Lead",
+        "minimum_unblock": "Source goal-reconciliation is independently reviewed, but installed files are unchanged. After exact execution admission, run behavioral independent checks then separately verify exact promotion/rollback and genuine no-comment dependent delivery/idle/quota recovery. Source/ACK is not acceptance.",
+        "owner_decision_required": false,
+        "next_check": {
+          "condition": "Relevant source/review/admission or Owner decision changes; otherwise bounded checkpoint at 2026-12-05 12:00 UTC+7",
+          "not_before": "2026-12-05T05:00:00Z"
+        },
+        "task_ids": [
+          "issue15-natural-delivery",
+          "wp004-goal-reconciliation-source"
+        ]
+      },
+      {
+        "id": "sealed-recovery",
+        "wp_id": "WP-302",
+        "criterion_ref": "S06/S10/S11 real post-spawn recovery",
+        "kind": "technical",
+        "evidence_refs": [
+          "docs/v4/evidence/m5-preflight-20261204/README.md",
+          "docs/v4/evidence/pre-spawn-cancellation-20261204/README.md"
+        ],
+        "owner_role": "Project Lead",
+        "minimum_unblock": "Admit exact execution domain/launcher; prove all original writers stopped and reconcile unknown effects. One extra B2 diagnostic is awaiting explicit approval and cannot itself admit the domain.",
+        "owner_decision_required": true,
+        "next_check": {
+          "condition": "Relevant source/review/admission or Owner decision changes; otherwise bounded checkpoint at 2026-12-05 12:00 UTC+7",
+          "not_before": "2026-12-05T05:00:00Z"
+        },
+        "task_ids": [
+          "wp302-stopped-observer"
+        ]
+      },
+      {
+        "id": "native-lite-delivery",
+        "wp_id": "WP-303",
+        "criterion_ref": "S04/S12-Alpha two real CLI first delivery",
+        "kind": "resource",
+        "evidence_refs": [
+          "docs/v4/evidence/native-boundary-20261203/README.md",
+          "docs/v4/evidence/m5-preflight-20261204/README.md"
+        ],
+        "owner_role": "Project Lead",
+        "minimum_unblock": "Establish exact independently admitted native boundary and existing authorization before real first-task execution/Gate. No repeat ordinary A/OD09 approval; new external execution remains separately scoped.",
+        "owner_decision_required": false,
+        "next_check": {
+          "condition": "Relevant source/review/admission or Owner decision changes; otherwise bounded checkpoint at 2026-12-05 12:00 UTC+7",
+          "not_before": "2026-12-05T05:00:00Z"
+        },
+        "task_ids": [
+          "wp303-native-first-delivery"
+        ]
+      },
+      {
+        "id": "console-behavior",
+        "wp_id": "WP-303",
+        "criterion_ref": "S09/S12-Alpha frontend behavior",
+        "kind": "technical",
+        "evidence_refs": [
+          "docs/v4/evidence/console-attention-20261204/README.md",
+          "docs/v4/evidence/console-bridge-20261205/README.md",
+          "docs/v4/evidence/console-quality-view-20261205/README.md"
+        ],
+        "owner_role": "Project Lead",
+        "minimum_unblock": "Run prepared behavior and browser journey only after exact runtime admission; B2 is an optional separately approved diagnostic, not functional acceptance.",
+        "owner_decision_required": true,
+        "next_check": {
+          "condition": "Relevant source/review/admission or Owner decision changes; otherwise bounded checkpoint at 2026-12-05 12:00 UTC+7",
+          "not_before": "2026-12-05T05:00:00Z"
+        },
+        "task_ids": [
+          "wp303-console-attention"
+        ]
+      },
+      {
+        "id": "console-execution-source",
+        "wp_id": "WP-303",
+        "criterion_ref": "S12-Alpha execution to export and independent acceptance",
+        "kind": "decomposition",
+        "evidence_refs": [
+          "framework/lite/console_flow.py",
+          "framework/local/runner.py",
+          "docs/v4/evidence/console-quality-view-20261205/README.md"
+        ],
+        "owner_role": "Project Lead",
+        "minimum_unblock": "Implement already authorized fixed synthetic execution-source successor; task status cannot claim all safe source paths exhausted while this actual missing bridge is ready. No provider or runtime activation.",
+        "owner_decision_required": false,
+        "next_check": {
+          "condition": "Relevant source/review/admission or Owner decision changes; otherwise bounded checkpoint at 2026-12-05 12:00 UTC+7",
+          "not_before": "2026-12-05T05:00:00Z"
+        },
+        "task_ids": [
+          "wp303-fixture-execution-source"
+        ]
+      }
+    ]
+  }
 }
 ```
 <!-- /v4-continuation-ready -->

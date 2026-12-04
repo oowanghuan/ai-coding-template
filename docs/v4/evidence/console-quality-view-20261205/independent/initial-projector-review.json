@@ -1,0 +1,20 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "observed_at": "2026-12-04T22:04:24.127464+00:00",
+  "scope": "Initial pure projector source review before transport/UI integration",
+  "decision": "REVISE_EXPLICIT_NULL_MISCLASSIFIED_AS_MISSING",
+  "inputs": [
+    {
+      "path": "framework/lite/console_quality.py",
+      "sha256": "669b8767c078791a09bd8865ce3e3aa6fadbbe4b4343f347f42e9abd491cdd1a"
+    },
+    {
+      "path": "tests/console/test_quality_view.py",
+      "sha256": "e456cf49dd25e349b988f3795530d769bd24fb4c8f57bad25e9112c2bc12ae32"
+    }
+  ],
+  "finding": "Explicit JSON null in export/capsule/trust is parsed but treated as absent by later .get(...)/is not None logic, unlike malformed other structured artifacts. Require dict for every structured artifact so supplied malformed bytes cannot become artifact_not_provided.",
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "tests_run": 0
+}

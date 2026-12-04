@@ -1,0 +1,188 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "completed_at": "2026-12-04T22:10:50.046495+00:00",
+  "reviewed_commit": "a2a1e8409e7318fdf6796b45282c16df407651c6",
+  "baseline": "244467383fe0a773c15dd84214c9da370ea52b59",
+  "inputs": [
+    {
+      "path": "apps/resource-console/README.md",
+      "git_blob": "6244764680f4b83e9a80b9942b6d1f89a45317e6",
+      "sha256": "ec972308efff56abe6df051338f7f177e28e55bfaa5fea0d530c252a0957f20f",
+      "bytes": 10634,
+      "worktree_matches": true
+    },
+    {
+      "path": "apps/resource-console/index.html",
+      "git_blob": "f3256a23e53041688a6a23a235b9c41e62ddb35d",
+      "sha256": "93d7408f138e93adf8d254b38cfc1915c168ce18d908ee967f29216e25a0a86c",
+      "bytes": 10502,
+      "worktree_matches": true
+    },
+    {
+      "path": "apps/resource-console/local-bridge.js",
+      "git_blob": "766fab31687a2e4ee4dc7a34ad5e03c261b9c732",
+      "sha256": "d880662b9aacf9dcf2576c2cfcf1f9e397ae4a9c0d1341911f397aa979638d56",
+      "bytes": 3767,
+      "worktree_matches": true
+    },
+    {
+      "path": "apps/resource-console/task-flow.js",
+      "git_blob": "876765a5a9d057397401b65a3f6fc55e1541454a",
+      "sha256": "301efffa77de88bdf1b21728ec77674041661bf760a049ba39308e282272c4a6",
+      "bytes": 18482,
+      "worktree_matches": true
+    },
+    {
+      "path": "framework/lite/console_bootstrap.py",
+      "git_blob": "744922e5b34cce4a7d8c477a2b79fb9701d74a8d",
+      "sha256": "6488e42f3012e8f615b0f39bfb839c6ccc650a1b10989ed681975d9aec9fa636",
+      "bytes": 22110,
+      "worktree_matches": true,
+      "method": "stdlib AST only, no import",
+      "prepared_test_methods": []
+    },
+    {
+      "path": "framework/lite/console_quality.py",
+      "git_blob": "ba63e9c6d8ba959b0ab8fd61df78c1d101d87121",
+      "sha256": "669b8767c078791a09bd8865ce3e3aa6fadbbe4b4343f347f42e9abd491cdd1a",
+      "bytes": 17850,
+      "worktree_matches": true,
+      "method": "stdlib AST only, no import",
+      "prepared_test_methods": []
+    },
+    {
+      "path": "framework/lite/console_transport.py",
+      "git_blob": "42de979d01d13f6a9559c8ab5d26acd14a679988",
+      "sha256": "fcb0d31138acc363199fbe5035a244d1254cd4ccef20ec67fcad0b096208c7e8",
+      "bytes": 16840,
+      "worktree_matches": true,
+      "method": "stdlib AST only, no import",
+      "prepared_test_methods": []
+    },
+    {
+      "path": "tests/console/flow_checks.js",
+      "git_blob": "7e3527480686f968dc7670c9e677053b73c987ef",
+      "sha256": "09c6335e6b9fd0e7e12ef350dae9e70bfefbc7a6bb7b70085070aeb4f8dc8468",
+      "bytes": 15449,
+      "worktree_matches": true
+    },
+    {
+      "path": "tests/console/quality_checks.js",
+      "git_blob": "d2cbb7080b1cbbba6da1acb122c86cdc622e9edf",
+      "sha256": "8dfaa53df72d09b95f6f8776d56d456597da23e5c4710a8a06ca759b814f639d",
+      "bytes": 7957,
+      "worktree_matches": true
+    },
+    {
+      "path": "tests/console/test_console.py",
+      "git_blob": "0adcadeac86687b73ca4d5d8d2094fb2b09fe0fd",
+      "sha256": "c2f2aa57a73414fecc0f33f1774c72846124b9469e91a4eed988379eae52cfc5",
+      "bytes": 9766,
+      "worktree_matches": true,
+      "method": "stdlib AST only, no import",
+      "prepared_test_methods": [
+        "test_real_store_attention_sources_and_reported_consistency",
+        "test_real_store_inspection_before_and_after_shared_quota_event",
+        "test_actual_javascript_model_and_interaction_handlers",
+        "test_attention_projection_and_read_only_interactions",
+        "test_bounded_task_flow_client_and_form_handlers",
+        "test_fixed_local_bridge_fetch_and_original_client_reconciliation",
+        "test_quality_client_and_unverified_report_labels",
+        "test_local_assets_csp_and_accessible_unique_elements"
+      ]
+    },
+    {
+      "path": "tests/console/test_quality_bridge.py",
+      "git_blob": "5d567ffc312d98d32d8852cb7ef099432d4e5f06",
+      "sha256": "a0ae64e60eda78d62a8f70d5d572473cc4ede6a9af5b7767282f0ee4e2d7662b",
+      "bytes": 5768,
+      "worktree_matches": true,
+      "method": "stdlib AST only, no import",
+      "prepared_test_methods": [
+        "test_real_registration_http_quality_missing_preserves_authority_and_original_inputs",
+        "test_trusted_observation_stale_after_real_authorization_is_not_reused",
+        "test_quality_does_not_clear_existing_transport_unknown_and_has_no_privileged_ingress",
+        "test_wrong_pins_authority_changes_and_linked_authority_are_rejected"
+      ]
+    },
+    {
+      "path": "tests/console/test_quality_view.py",
+      "git_blob": "8606d111b6cea9131b178866f9940cb8f848d266",
+      "sha256": "e456cf49dd25e349b988f3795530d769bd24fb4c8f57bad25e9112c2bc12ae32",
+      "bytes": 16314,
+      "worktree_matches": true,
+      "method": "stdlib AST only, no import",
+      "prepared_test_methods": [
+        "test_actual_delivery_and_capsule_bind_without_acceptance_or_writes",
+        "test_no_reports_or_delivery_requests_means_missing_not_zero_tests_or_accepted",
+        "test_current_store_task_state_is_recorded_without_inferring_engineering_acceptance",
+        "test_missing_pins_remain_explicit_and_paired_self_hashes_are_not_review",
+        "test_foreign_project_task_registration_and_original_operations_rejected",
+        "test_artifact_and_capsule_hash_conflicts_rejected_even_with_replacement_self_pin",
+        "test_stale_authority_revision_source_and_submission_binding_rejected",
+        "test_wrong_plan_report_run_subject_or_hash_cannot_be_attached_to_this_task",
+        "test_unknown_partial_collection_never_becomes_complete_or_zero_missing_tests",
+        "test_malformed_counts_and_missing_dependency_do_not_make_a_verified_pass",
+        "test_diagnostics_paths_private_payloads_and_signatures_are_not_in_projection",
+        "test_bad_bytes_duplicate_keys_nonfinite_and_unexpected_configuration_rejected",
+        "test_projection_does_not_construct_store_run_collector_or_gate"
+      ]
+    }
+  ],
+  "referenced_contracts": [
+    {
+      "path": "framework/lite/console_flow.py",
+      "git_blob": "9e0742fcf695219a5afa367594ca7e07937d5b95",
+      "sha256": "cd08369970772f6cae92976c5f87b5c187119f9e432b588f2a34ebf592139b05"
+    },
+    {
+      "path": "framework/lite/delivery.py",
+      "git_blob": "42386bf535cdec3f74c37b0e7ca32bbe6cf656c5",
+      "sha256": "21f6365f96ff2949a768f4b1f36a8d3dca5758550f5f2502d6c6e33a826ad397"
+    },
+    {
+      "path": "framework/lite/quality_handoff.py",
+      "git_blob": "dede578676d892f37f1ef5575f17f8a63177e3be",
+      "sha256": "1b6bdec9e8087b42b0c58b034d087ec97d4d99478ec8bf175d2c4d4608be63b2"
+    },
+    {
+      "path": "framework/quality/gate.py",
+      "git_blob": "0db098bee354e263b9210d109a63d6a9a5ef0550",
+      "sha256": "1e445d0b8407a68bce5d01615e2705528894d700f6ebd3432e4dae59e21cc398"
+    },
+    {
+      "path": "framework/local/store.py",
+      "git_blob": "eb8a07262dc6eabead0691428b67af8fa9da1955",
+      "sha256": "4733dd8bde188e4d660d2db7bbb5b5834be98681ad1fe360f17387f3a21393cc"
+    },
+    {
+      "path": "framework/local/storage.py",
+      "git_blob": "9dc0756dcbed053dc96246fa55a9a663495fa9a3",
+      "sha256": "a10ff6d277ab12886adf673c69c5a23ce7b55788ae7d1682d4b379104ae55051"
+    },
+    {
+      "path": "tests/console/bootstrap.js",
+      "git_blob": "e3b1a3a8e07cb6ece893b3f2a5f169c37d67ff1f",
+      "sha256": "328c1be6e5601e9be4ff12b8d7de4c2134f12a1101d9f847313416b5ee318556"
+    },
+    {
+      "path": "tests/console/test_bootstrap.py",
+      "git_blob": "27fd61ecde770e321e3b6782da87fb5c63315ac1",
+      "sha256": "f59fdca05dd47dc39be1338c1e1fe2f67e9617aecb5cd3c5c0ff1885e4612875"
+    },
+    {
+      "path": "tests/local/test_lite_delivery.py",
+      "git_blob": "2562d26d62fefad3b05828711c3e4880c8bdd898",
+      "sha256": "bac61361ba1b421fc945b2cdb4321b0909ccd3c47a773fa234badb0348317d87"
+    },
+    {
+      "path": "scripts/run_worker_demo.py",
+      "git_blob": "e7c10f4003d15269393bb064a18c4210242700ae",
+      "sha256": "e1dcf96a63994869c770ab6bb954294218d529dced2e33b095c6c114bebd63c1"
+    }
+  ],
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "javascript_parser_executions": 0,
+  "test_executions": 0
+}
