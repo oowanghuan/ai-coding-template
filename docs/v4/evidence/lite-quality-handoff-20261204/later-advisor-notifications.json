@@ -1,0 +1,234 @@
+{
+  "run": {
+    "run_id": "20261204T044005158050Z",
+    "started_at": "2026-12-04T04:40:05.158854+00:00",
+    "trigger": "com.ai-coding-template.v4.project-lead",
+    "status": "waiting",
+    "mode": "read_notify_and_reviewed_reply",
+    "runner_sha256": "0254ed1990984f5c2da5ae2e224056e1b7d8d54e2130338a0b6bd7811117e918",
+    "notification_bridge_sha256": "f2e399049a093737d653d83c5807a56cb09a318f078b1abcc939557fd819fa7b",
+    "processed": 0,
+    "waiting": [
+      {
+        "key": "v4-pl:7401398106:0e54bade5e82001127fcd5ff6f80fac43cc6f841",
+        "reason": "Await Project Lead handling; candidate execution remains isolated",
+        "notification": {
+          "state": "awaiting_model_ack",
+          "delivery_state": "accepted",
+          "client_id": "a7a458d3-bfb6-5a52-a1c3-93c33a3632f5",
+          "reason": "native acceptance/history is not model acknowledgement"
+        }
+      },
+      {
+        "key": "v4-pl:7401400766:734be77eed7aabc3dc270a5f78392e9e91b341e4",
+        "reason": "Await Project Lead handling; candidate execution remains isolated",
+        "notification": {
+          "state": "awaiting_model_ack",
+          "delivery_state": "accepted",
+          "client_id": "65cf9d15-3541-536b-b933-bc7054167a78",
+          "reason": "native acceptance/history is not model acknowledgement"
+        }
+      },
+      {
+        "key": "v4-pl:7401403782:9c10b0296610a7bb12e601c0139e5dbf4cb54756",
+        "reason": "Await Project Lead handling; candidate execution remains isolated",
+        "notification": {
+          "state": "awaiting_model_ack",
+          "delivery_state": "accepted",
+          "client_id": "f9905fc8-cbd2-58c6-928c-d753aff91023",
+          "reason": "native acceptance/history is not model acknowledgement"
+        }
+      },
+      {
+        "continuation": {
+          "state": "deferred",
+          "reason": "Advisor/Owner events first"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "step": "identity_verified",
+        "at": "2026-12-04T04:40:05.798161+00:00"
+      },
+      {
+        "step": "issue_read",
+        "at": "2026-12-04T04:40:06.368456+00:00"
+      },
+      {
+        "step": "pending_selected",
+        "at": "2026-12-04T04:40:08.685564+00:00"
+      },
+      {
+        "step": "remote_head_verified",
+        "at": "2026-12-04T04:40:09.254428+00:00"
+      },
+      {
+        "step": "journals_reconciled",
+        "at": "2026-12-04T04:40:09.317431+00:00"
+      },
+      {
+        "step": "session_notification_checked",
+        "at": "2026-12-04T04:40:09.666928+00:00"
+      },
+      {
+        "step": "session_notification_checked",
+        "at": "2026-12-04T04:40:10.136198+00:00"
+      },
+      {
+        "step": "session_notification_checked",
+        "at": "2026-12-04T04:40:10.406214+00:00"
+      },
+      {
+        "step": "task_state_checked",
+        "at": "2026-12-04T04:40:14.921249+00:00"
+      },
+      {
+        "step": "continuation_checked",
+        "at": "2026-12-04T04:40:14.923793+00:00"
+      },
+      {
+        "step": "complete",
+        "at": "2026-12-04T04:40:14.925093+00:00"
+      }
+    ],
+    "last_successful_step": "complete",
+    "comments_read": 156,
+    "pending": 3,
+    "review_audit": {
+      "unhandled": [],
+      "unclassified_role_mentions": []
+    },
+    "owner_decisions_seen": 2,
+    "remote_head": "1fbe382a2ffce858f15ba1769e3068054e589f96",
+    "work_state": {
+      "state": "observed",
+      "observed_at": "2026-12-04T04:40:10.409729+00:00",
+      "source_head": "d99e785764d64c8e788481dd9fbcfec3eeb2d962",
+      "document_sha256": "d17cc08f579a360e7f587bd009004d1becfcc977c27ba5ac595619a26fa98015",
+      "tasks": {
+        "ready": [
+          "wp303-quality-handoff"
+        ],
+        "blocked": [
+          {
+            "id": "issue15-natural-delivery",
+            "reason": "Project Lead: fixed runtime deployed; await genuine independent task delivery across natural idle pulses, not foreground status reports",
+            "owner": "Project Lead"
+          },
+          {
+            "id": "wp302-stopped-observer",
+            "reason": "Project Lead: actual post-spawn sealed execution domain is not admitted; B probe alone is not native admission",
+            "owner": "Project Lead"
+          },
+          {
+            "id": "wp303-native-first-delivery",
+            "reason": "Project Lead/Owner: real-provider launcher admission and independent resources required; ordinary frontend development remains authorized",
+            "owner": "Project Lead"
+          },
+          {
+            "id": "wp303-quality-cli",
+            "reason": "dependencies not done: wp303-quality-handoff",
+            "owner": "Project Lead"
+          }
+        ],
+        "done": [
+          "issue15-exact-candidate",
+          "wp302-pre-spawn-cancellation",
+          "wp303-document-export"
+        ],
+        "all_done": false
+      },
+      "activation_blockers": [
+        "Owner ledger or grant source requires reconciliation"
+      ],
+      "note": "Task inspection is not activation, model ACK, execution or acceptance"
+    },
+    "continuation": {
+      "state": "deferred",
+      "reason": "Advisor/Owner events first"
+    },
+    "finished_at": "2026-12-04T04:40:14.926251+00:00"
+  },
+  "notification_records": [
+    {
+      "name": "91a14fb8bd81eda7b5d33469659d0c2370a7793974a5971f9ba88cb86740651b.ack.json",
+      "raw_sha256": "68e5094c6e791405014626447394217053fa826f49a5691f5a9b4cf6dca659c8",
+      "record": {
+        "event": "v4-pl:7401398106:0e54bade5e82001127fcd5ff6f80fac43cc6f841",
+        "client_id": "a7a458d3-bfb6-5a52-a1c3-93c33a3632f5",
+        "body_sha256": "dbd4deb32b12081d14ab1bd1b8c1d859d215c1e3a5441fccfd573dd986551278",
+        "received_at": "2026-12-04T04:40:27.991060+00:00",
+        "source": "bound existing model context"
+      }
+    },
+    {
+      "name": "d83bb361a7279b54770923708f57446561c22470f1de2f569dc6475bb2ad0d7f.ack.json",
+      "raw_sha256": "3c9bd3a78392741f2dcdf95592e97586a54f9f3d3181a1a188b10f9d2f5acfa8",
+      "record": {
+        "event": "v4-pl:7401400766:734be77eed7aabc3dc270a5f78392e9e91b341e4",
+        "client_id": "65cf9d15-3541-536b-b933-bc7054167a78",
+        "body_sha256": "bac23dff0de07ba136930a55662b88076e2f1cf805b77b27bb03d21e3dc9c6f8",
+        "received_at": "2026-12-04T04:40:28.049327+00:00",
+        "source": "bound existing model context"
+      }
+    },
+    {
+      "name": "83a98645e06a6d819ba29aecf0e0b26552bde9e462dc4b16897a7d6ab4175c2d.ack.json",
+      "raw_sha256": "adb573a4c3729f7ffc89c6477678165b9b9f4636b5d8bb37ce8184f6937918c0",
+      "record": {
+        "event": "v4-pl:7401403782:9c10b0296610a7bb12e601c0139e5dbf4cb54756",
+        "client_id": "f9905fc8-cbd2-58c6-928c-d753aff91023",
+        "body_sha256": "727949187fa8e454b3e6b98ce751ff1447a7fe8954af6e4c6ccb840aef2aa041",
+        "received_at": "2026-12-04T04:40:28.128953+00:00",
+        "source": "bound existing model context"
+      }
+    },
+    {
+      "name": "83a98645e06a6d819ba29aecf0e0b26552bde9e462dc4b16897a7d6ab4175c2d.json",
+      "raw_sha256": "827f360861f9c5506520ce77b21c45c13284f21542b6719ac72ed49459ff8b40",
+      "record": {
+        "event": "v4-pl:7401403782:9c10b0296610a7bb12e601c0139e5dbf4cb54756",
+        "body_sha256": "727949187fa8e454b3e6b98ce751ff1447a7fe8954af6e4c6ccb840aef2aa041",
+        "client_id": "f9905fc8-cbd2-58c6-928c-d753aff91023",
+        "input_sha256": "4c24805aaeca1dd55b67e1ad8dbba29ce8eebaeb28062785f8760711ce770611",
+        "created_at": "2026-12-04T04:40:10.145285+00:00",
+        "state": "accepted",
+        "expected_turn": "01a23f4c-a3dd-7792-befa-0c3e61dcc7bd",
+        "turn_id": "01a23f4c-a3dd-7792-befa-0c3e61dcc7bd",
+        "accepted_at": "2026-12-04T04:40:10.403501+00:00"
+      }
+    },
+    {
+      "name": "91a14fb8bd81eda7b5d33469659d0c2370a7793974a5971f9ba88cb86740651b.json",
+      "raw_sha256": "1672bf0b279f23879e899e193bf612f8309c1a55891adedb51c34b477e25ac94",
+      "record": {
+        "event": "v4-pl:7401398106:0e54bade5e82001127fcd5ff6f80fac43cc6f841",
+        "body_sha256": "dbd4deb32b12081d14ab1bd1b8c1d859d215c1e3a5441fccfd573dd986551278",
+        "client_id": "a7a458d3-bfb6-5a52-a1c3-93c33a3632f5",
+        "input_sha256": "4b3c46266c23ed882b22633e6f531f4c173d9de903e241206d84e4a3b5374a00",
+        "created_at": "2026-12-04T04:40:09.419242+00:00",
+        "state": "accepted",
+        "expected_turn": "01a23f4c-a3dd-7792-befa-0c3e61dcc7bd",
+        "turn_id": "01a23f4c-a3dd-7792-befa-0c3e61dcc7bd",
+        "accepted_at": "2026-12-04T04:40:09.665848+00:00"
+      }
+    },
+    {
+      "name": "d83bb361a7279b54770923708f57446561c22470f1de2f569dc6475bb2ad0d7f.json",
+      "raw_sha256": "1e5a606328f26416ff51664589ddba2d1cd17910500edd5d8dc5d94aed8c8de2",
+      "record": {
+        "event": "v4-pl:7401400766:734be77eed7aabc3dc270a5f78392e9e91b341e4",
+        "body_sha256": "bac23dff0de07ba136930a55662b88076e2f1cf805b77b27bb03d21e3dc9c6f8",
+        "client_id": "65cf9d15-3541-536b-b933-bc7054167a78",
+        "input_sha256": "5984eb87e385098ee9eec6ae2dc089eb98386dbd9b763402ef44c1dea23f04e3",
+        "created_at": "2026-12-04T04:40:09.670473+00:00",
+        "state": "accepted",
+        "expected_turn": "01a23f4c-a3dd-7792-befa-0c3e61dcc7bd",
+        "turn_id": "01a23f4c-a3dd-7792-befa-0c3e61dcc7bd",
+        "accepted_at": "2026-12-04T04:40:10.133782+00:00"
+      }
+    }
+  ],
+  "scope": "Three genuine later Advisor GO notifications; arrival does not retroactively trigger the earlier04:25 task. No idle-start claim."
+}

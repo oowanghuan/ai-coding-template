@@ -13,7 +13,8 @@ Owner明确授权全面接管、启用轮询和#15目标型持续推进，见OD-
 非作者A01复跑发现队列编辑缺口，修订0e54bad后155已有+15独立探针全过并获限定GO。
 04:08 UTC已提升准确固定副本且核验文件回退，04:10自然周期已检查任务且对活跃会话
 不重复写队列。WP-302撤销恢复734be77和WP-303导出9c10b02均已通过独立组件复核；
-下一真实任务为通用quality-plan/Gate衔接。B未批准，自然连续交付及真实端到端未完成。
+04:25自然脉冲已完成通用quality-plan/Gate衔接dcc896f并获独立组件GO；下一真实Ready
+任务是CLI prepare-quality。B未批准，两项自然连续交付及真实端到端未完成。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
@@ -1867,6 +1868,32 @@ capsule已验证。见[导出证据](evidence/lite-delivery-export-20261204/READ
 通用collector/Gate验收，也未启动真实供应商。下面两个待办是实际剩余集成工作，
 用于自然续做；本轮人工触发的子代理开发不能冒充无人工干预的#15验收。
 
+## 16.47 2026-12-04：自然任务脉冲完成通用质量衔接
+
+原04:25 UTC日历周期读153评论、pending0，依据d99e785任务状态投递quality-handoff；
+模型04:28:14真实收到后ACK，全分页153正文与前次逐条一致。原记录queued、入队后
+busy、没有broker start，不能推定空闲启动。作者与非作者沿OD-11复用既有子代理。
+
+实现`dcc896f3240c89f35d5237e17831695deb750ef2`新增通用quality-plan准备器，独立
+固定交付binding/capsule与验收oracle，复用原collector/Gate，不再硬编码WP-B。
+作者9方法通过；非作者准确SHA 9原方法+6探针、独立Gate9项通过，两方均实跑
+Store登记/授权/执行/提交/export→真实Git capsule→helper→collector/Gate正反链。
+正确文档passed，合法提交但错误内容failed；必需skip、unknown、错pin/revision/
+oracle拒绝。固定collector原哈希不变，候选只在A01；无Store签认、真实供应商或B探针。
+[完整证据和边界](evidence/lite-quality-handoff-20261204/README.md)。
+
+本有限项获非作者源码/工程限定GO并记done/accepted，解锁原依赖项quality-cli。
+下一自然周期应消费新的Ready状态并实现CLI prepare-quality；本轮未提前实现它。
+这是首项有自然任务状态触发、真实代码和独立验收的交付；第二项连续交付、空闲
+启动、真实额度恢复及完整Lite仍待验，#15不关闭。准确新源码另送Advisor审计。
+
+发布前读到Advisor三个新限定GO：7401398106对应broker准确0e54bad，确认原单写/
+poll.lock下三文件及非作者复跑缺口收口；7401400766对应734be77，仅从未启动空域
+恢复；7401403782对应9c10b02，仅合成文档通用导出。均不扩用为dcc896f评审或完整
+产品验收。04:40自然周期读156条、pending3，三条通知实际到达后04:40:28模型ACK；
+本轮统一处理，不重开旧缺陷、不重复测试。原04:25任务触发先于这些新评论，
+后到GO不是此次研发启动依据；第二任务仍由后续Ready状态独立驱动。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -1908,7 +1935,7 @@ capsule已验证。见[导出证据](evidence/lite-delivery-export-20261204/READ
       "id": "issue15-natural-delivery",
       "wp_id": "WP-004",
       "status": "blocked",
-      "state": "planned",
+      "state": "in_progress",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-10",
       "authorization_expires_at": null,
@@ -1921,13 +1948,13 @@ capsule已验证。见[导出证据](evidence/lite-delivery-export-20261204/READ
         "Independent acceptance",
         "All-done stops activation"
       ],
-      "updated_at": "2026-12-03T17:00:00Z",
-      "blocked_reason": "Project Lead: fixed runtime deployed; await genuine independent task delivery across natural idle pulses, not foreground status reports",
+      "updated_at": "2026-12-04T04:38:46.379523+00:00",
+      "blocked_reason": "Project Lead: first natural task-state delivery independently accepted; await dependent CLI natural delivery and separate idle-start/remaining S15 evidence",
       "progress": {
-        "checkpoint": "515d2a7d926fb4487878bb82c740ee28577b3913",
-        "milestone": "M5 takeover complete; issue15 candidate prepared for exact independent review",
+        "checkpoint": "dcc896f3240c89f35d5237e17831695deb750ef2",
+        "milestone": "04:25 pending0 selected quality-handoff; actual ACK then code and independent component acceptance; queued/busy record is not idle-start proof",
         "evidence_refs": [
-          "docs/v4/CASE_STUDY_SELF_HOSTING.md"
+          "docs/v4/evidence/lite-quality-handoff-20261204/README.md"
         ]
       }
     },
@@ -2032,36 +2059,36 @@ capsule已验证。见[导出证据](evidence/lite-delivery-export-20261204/READ
     {
       "id": "wp303-quality-handoff",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-document-export"
       ],
-      "next_action": "Implement framework/lite/quality_handoff.py and tests/quality/test_lite_handoff.py to prepare existing quality-plan/1 from a reviewed export capsule and separately specified acceptance oracle; reuse collector and Gate, remove WP-B sample binding without inventing signatures or Store acceptance. Execute only A01, obtain non-author review, then update wp303-quality-cli to ready. No B/native/provider required.",
+      "next_action": "Completed exact independently verified quality-plan handoff; preserve scope and continue dependent CLI item through natural task-state scheduling.",
       "acceptance": [
         "Non-WP-B document plan binds WP revision and exact capsule Git commit/tree/manifest",
         "Existing collector/Gate positive and altered-output negative under A01 with independent expected oracle",
         "Reject stale binding/hash, empty required checks, skipped or unknown outcomes; no authority mutation",
         "Non-author exact review and actual artifact/test evidence"
       ],
-      "updated_at": "2026-12-04T04:19:21.084468+00:00",
+      "updated_at": "2026-12-04T04:38:46.379523+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "9c10b0296610a7bb12e601c0139e5dbf4cb54756",
-        "milestone": "Exporter dependency independently accepted; generic quality plan still hardcodes old sample and needs implementation",
+        "checkpoint": "dcc896f3240c89f35d5237e17831695deb750ef2",
+        "milestone": "Natural task-state pulse handled; independent9+6 and Gate9 passed; actual synthetic Store/export/capsule/collector/Gate positive and altered-output negative; no Store acceptance",
         "evidence_refs": [
-          "docs/v4/evidence/lite-delivery-export-20261204/README.md"
+          "docs/v4/evidence/lite-quality-handoff-20261204/README.md"
         ]
       }
     },
     {
       "id": "wp303-quality-cli",
       "wp_id": "WP-303",
-      "status": "blocked",
-      "state": "planned",
+      "status": "ready",
+      "state": "ready",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
@@ -2074,18 +2101,17 @@ capsule已验证。见[导出证据](evidence/lite-delivery-export-20261204/READ
         "Wrong capsule, changed oracle and stale receipt rejected; no invented approval",
         "Independent exact review; synthetic and native scope remain separate"
       ],
-      "updated_at": "2026-12-04T04:19:21.084468+00:00",
-      "blocked_reason": "Project Lead: depends on independent acceptance of wp303-quality-handoff",
+      "updated_at": "2026-12-04T04:38:46.379523+00:00",
+      "blocked_reason": "",
       "progress": {
-        "checkpoint": "9c10b0296610a7bb12e601c0139e5dbf4cb54756",
-        "milestone": "CLI currently export-only; waits for accepted generic quality-handoff",
+        "checkpoint": "dcc896f3240c89f35d5237e17831695deb750ef2",
+        "milestone": "Dependency independently accepted at exact dcc896f; CLI remains export-only; prepare-quality is the next finite implementation",
         "evidence_refs": [
-          "docs/v4/evidence/lite-delivery-export-20261204/README.md"
+          "docs/v4/evidence/lite-quality-handoff-20261204/README.md"
         ]
       }
     }
   ]
 }
-
 ```
 <!-- /v4-continuation-ready -->
