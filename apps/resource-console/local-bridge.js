@@ -30,7 +30,7 @@
     requireValue(Number(origin.split(':').pop())>=1024&&Number(origin.split(':').pop())<=65535);
     requireValue(typeof capability==='string'&&/^[0-9a-f]{64}$/.test(capability));
     return async function send(action,payload){
-      requireValue(['describe','draft','register','authorize','status'].includes(action));
+      requireValue(['describe','draft','register','authorize','status','quality-status'].includes(action));
       // No retries, credential cookies, redirects, URL capabilities or storage.
       // A failed request propagates to V4TaskFlow's original-handle/unknown logic.
       const response=await fetchFunction(origin+'/api/flow',{

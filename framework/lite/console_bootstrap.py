@@ -30,6 +30,7 @@ import stat
 import threading
 
 from framework.lite.console_flow import ConsoleFlow
+from framework.lite.console_quality import project_quality_view
 from framework.local.storage import root_path
 
 
@@ -87,6 +88,7 @@ class ConsoleBootstrap:
         self._tip = None
         self._latest = None
         self._flow = None
+        self._quality_observation = None
         if type(fresh) is not bool:
             raise ValueError('explicit boolean fresh mode required')
         self._root = root_path(root).resolve(strict=True)
@@ -305,7 +307,90 @@ class ConsoleBootstrap:
         with self._mutex:
             self._alive()
             self._check_current()
+            if action == 'quality-status':
+                return self._quality_status(copy.deepcopy(payload), self._quality_observation)
             return self._flow.handle(action, copy.deepcopy(payload))
+
+    def _authority_bytes(self):
+        # Fixed Store authority only. No caller/browser-supplied path, no lock
+        # creation, and no artifact path traversal. Cooperative writer scope.
+        root_fd = os.open(self._root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        try:
+            directory_fd = os.open('.ai-org', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=root_fd)
+            try:
+                fd = os.open('state.json', os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory_fd)
+                try:
+                    before = os.fstat(fd)
+                    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > 4 * 1024 * 1024:
+                        raise ValueError('invalid authority observation')
+                    chunks = []; size = 0
+                    while True:
+                        chunk = os.read(fd, min(65536, 4 * 1024 * 1024 + 1 - size))
+                        if not chunk:
+                            break
+                        chunks.append(chunk); size += len(chunk)
+                        if size > 4 * 1024 * 1024:
+                            raise ValueError('authority observation too large')
+                    after = os.fstat(fd)
+                    if (before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (after.st_size, after.st_mtime_ns, after.st_ctime_ns):
+                        raise ValueError('authority changed during read')
+                    return b''.join(chunks)
+                finally:
+                    os.close(fd)
+            finally:
+                os.close(directory_fd)
+        finally:
+            os.close(root_fd)
+
+    def _quality_status(self, payload, observation):
+        if type(payload) is not dict or set(payload) != {'handle'}:
+            raise ValueError('quality handle only')
+        before = self._flow.handle('status', payload)
+        if before['registration']['status'] != 'committed' or before['consistency_error_count']:
+            raise ValueError('registered consistent task required')
+        raw = self._authority_bytes()
+        state = json.loads(raw.decode('utf-8'), object_pairs_hook=_unique)
+        if state['store_id'] != self._flow.binding['store_id'] or state['revision'] != before['revision']:
+            raise ValueError('authority identity changed')
+        original = self._latest['registration']
+        inputs = dict(original_delivery_requests=None, artifacts={}, expected_hashes={})
+        if observation is not None:
+            if observation['authority_sha256'] != _digest(raw) or observation['handle'] != payload['handle']:
+                raise ValueError('quality observation stale; trusted refresh required')
+            inputs = observation['inputs']
+        result = project_quality_view(project_id=self._binding['project_id'], wp_id=before['wp_id'],
+            registration_request={key: copy.deepcopy(original[key]) for key in ('operation_id', 'payload')},
+            authority_bytes=raw, **inputs)
+        # This detects changes across our cooperative observation, not hostile
+        # rollback or a globally atomic multi-file snapshot. Pinned artifact
+        # bytes come from the trusted ingress below and are never opened here.
+        if self._flow.handle('status', payload) != before or self._authority_bytes() != raw:
+            raise ValueError('authority changed during quality observation')
+        self._check_current()
+        return result
+
+    def provide_quality_observation(self, *, handle, authority_sha256,
+                                    original_delivery_requests=None, artifacts=None, expected_hashes=None):
+        """Trusted immutable byte ingress; NEVER expose as a browser route.
+
+        The admitted caller supplies protected artifacts/original requests and
+        the exact original authority digest. This is an in-memory observation,
+        not durable authority. On restart artifacts are missing until supplied
+        again; changed Store bytes require a fresh trusted observation. No Gate,
+        collector, signature, acceptance write or path loader is invoked here.
+        """
+        self._alive()
+        with self._mutex:
+            self._alive(); self._check_current()
+            if type(authority_sha256) is not str or re.fullmatch('[0-9a-f]{64}', authority_sha256) is None:
+                raise ValueError('exact authority digest required')
+            observation = copy.deepcopy(dict(handle=handle, authority_sha256=authority_sha256,
+                inputs=dict(original_delivery_requests=original_delivery_requests,
+                            artifacts={} if artifacts is None else artifacts,
+                            expected_hashes={} if expected_hashes is None else expected_hashes)))
+            result = self._quality_status(dict(handle=handle), observation)
+            self._quality_observation = observation
+            return result
 
     def provide_authorization(self, *, handle, original_request):
         """Trusted approval ingress; never expose as a browser route."""

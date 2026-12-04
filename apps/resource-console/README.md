@@ -100,3 +100,25 @@ Advisor 7407503201 后续源码修订：验收对象的 positive/negative 字段
 
 当前没有运行URL或已启动服务。恢复运行必须先取得准确环境/启动器独立准入；旧M5
 A01和一次B失败结论保持，不因源码已写而开放宿主执行、额外容器或供应商调用。
+# Read-only quality records (source only)
+
+The fixed controller now accepts `quality-status` with only the original flow
+handle. `ConsoleBootstrap.provide_quality_observation` is a trusted-only ingress
+for immutable artifact bytes, original delivery requests and the exact Store
+authority digest; it is never an HTTP route. With no supplied artifacts, the
+registered task displays missing stages. Restart does not silently restore an
+in-memory quality observation. Changed authority bytes require a fresh trusted
+observation. Original registration/CAS inputs remain in their existing history.
+
+The projection reuses export/capsule/quality-plan/collector/Gate record formats,
+checks their links and observes the fixed Store before and after reading. It
+does not run the collector or Gate, verify signatures, or accept a task. A
+recorded `passed` is labelled as a report not independently verified, with
+unknown collector/source observations retained. Quality read failure does not
+clear a previous mutation's unknown outcome. The observation is cooperative,
+not proof against hostile rollback or arbitrary external writers.
+
+Prepared checks: 13 projection methods, 4 real fixture/bootstrap/HTTP-dispatch
+methods, and 8 client/DOM cases; all **not_run** on the unadmitted M5. Dispatch
+tests do not start a socket, and DOM fixtures do not prove browser layout. No
+service or candidate execution is enabled by this source change.

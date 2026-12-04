@@ -117,6 +117,16 @@ class ConsoleTests(unittest.TestCase):
         self.assertEqual(receipt['bridge_checks'], 9)
         self.assertEqual(receipt['failed'], 0)
 
+    def test_quality_client_and_unverified_report_labels(self):
+        self.assertEqual(os.environ.get('V4_OUTER_SEATBELT'), '1')
+        result = subprocess.run([os.environ['V4_TEST_JS'], '--std',
+            str(ROOT/'tests/console/bootstrap.js'), str(ROOT/'tests/console/quality_checks.js'),
+            str(ROOT/'apps/resource-console')], capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        receipt = json.loads(result.stdout.splitlines()[-1])
+        self.assertEqual(receipt['quality_checks'], 8)
+        self.assertEqual(receipt['failed'], 0)
+
     def test_local_assets_csp_and_accessible_unique_elements(self):
         class Page(HTMLParser):
             def __init__(self):

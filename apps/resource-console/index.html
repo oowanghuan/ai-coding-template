@@ -72,6 +72,13 @@
         </form>
         <p id="flow-message" role="status" aria-live="polite">未连接时不会发送请求。</p>
         <section aria-labelledby="flow-result-title"><h3 id="flow-result-title">当前任务与原操作结果</h3><dl id="flow-result"></dl></section>
+        <section aria-labelledby="flow-quality-title">
+          <h3 id="flow-quality-title">成果与质量记录</h3>
+          <p>查看当前任务的导出、质量计划和验收报告记录。记录通过不代表已经独立验收；此入口不会执行任务或运行验收。</p>
+          <button id="flow-quality-refresh" class="button secondary" type="button" disabled>读取质量记录</button>
+          <p id="flow-quality-message" role="status" aria-live="polite">请先登记任务并核对原操作。</p>
+          <dl id="flow-quality-result"></dl>
+        </section>
         <p class="muted">使用已有批准不会创造 Owner 授权；缺少与准确任务绑定的批准时保持等待。结果未知时保留原操作，核对后再决定下一步。</p>
       </div>
     </section>

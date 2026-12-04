@@ -60,14 +60,39 @@
     if(previous.authorization.operation_id!==null)requireValue(previous.authorization.operation_id===next.authorization.operation_id);
     requireValue(previous.authorization.receipt_status!=='committed'||next.authorization.receipt_status==='committed');
   }
+  const qualityStages=['export','capsule','plan','collector','gate'];
+  const qualityReasons=['artifact_not_provided','binding_checks_only','independent_acceptance_not_verified',
+    'caller_pin_missing','binding_dependency_missing','collector_outcome_unknown','collector_source_not_unchanged','gate_not_rerun'];
+  function qualityView(value,flow){
+    exact(value,['format','source','project_id','wp_id','registration_operation_id','submit_operation_id',
+      'task_revision','store_task_state','stages','counts','engineering_acceptance','authority_written','provider_live']);
+    requireValue(value.format==='lite-console-quality/1'&&value.source==='synthetic_fixture'&&
+      value.project_id===flow.project_id&&value.wp_id===flow.wp_id&&
+      value.registration_operation_id===flow.registration.operation_id&&
+      value.engineering_acceptance==='not_verified'&&value.authority_written===false&&value.provider_live===false);
+    requireValue(Number.isSafeInteger(value.task_revision)&&value.task_revision>=0);
+    text(value.store_task_state,128);if(value.submit_operation_id!==null)text(value.submit_operation_id,128);
+    exact(value.stages,qualityStages);
+    for(const stage of Object.values(value.stages)){
+      exact(stage,['state','reported_status','verified','reasons']);
+      requireValue(['missing','unverified','recorded','unknown'].includes(stage.state)&&stage.verified===false);
+      requireValue([null,'exported','captured','prepared','complete','unknown','passed','failed','unverifiable'].includes(stage.reported_status));
+      requireValue(Array.isArray(stage.reasons)&&stage.reasons.length>0&&stage.reasons.length<=16&&stage.reasons.every(x=>qualityReasons.includes(x)));
+    }
+    if(value.counts!==null){exact(value.counts,['passed','failed','skipped','not_run']);
+      requireValue(Object.values(value.counts).every(x=>Number.isSafeInteger(x)&&x>=0));}
+    return clone(value);
+  }
   function createClient(send,onChange=()=>{}){
     requireValue(typeof send==='function'&&typeof onChange==='function');
     let binding=null,flow=null,busy=false,dirty=false,uncertain=false,started=false,uncertainAction=null,readVerified=false;
     let message='尚未核对可信控制器。';
+    let quality=null,qualityMessage='请先登记任务并核对原操作。';
     function snapshot(){
       const locked=!readVerified||uncertain||!!(flow&&(flow.reconciliation_required||flow.consistency_error_count));
       const editable=!!binding&&!locked&&(!flow||(flow.registration.status==='absent'&&!flow.authorization.input_available));
-      return clone({binding,flow,busy,dirty,uncertain,message,editable:editable&&!busy,
+      return clone({binding,flow,busy,dirty,uncertain,message,quality,qualityMessage,
+        canQuality:!!flow&&readVerified&&!busy&&!dirty&&flow.registration.status==='committed',editable:editable&&!busy,
         canPreview:editable&&!busy,canRegister:!busy&&!locked&&!dirty&&!!flow&&flow.writable_phase==='register',
         canAuthorize:!busy&&!locked&&!dirty&&!!flow&&flow.writable_phase==='authorize',canRefresh:started&&!busy});
     }
@@ -78,6 +103,7 @@
     }
     async function request(action,payload){
       requireValue(!busy);busy=true;message='正在核对原请求，请等待结果。';
+      quality=null;qualityMessage='任务记录正在变化或重新核对，请重新读取质量记录。';
       if(!notify()){busy=false;return snapshot();}
       try{
         const response=await send(action,clone(payload));
@@ -111,6 +137,17 @@
       }finally{busy=false;notify();}
       return snapshot();
     }
+    async function readQuality(){
+      requireValue(snapshot().canQuality);busy=true;quality=null;qualityMessage='正在读取本任务的质量记录。';
+      if(!notify()){busy=false;return snapshot();}
+      try{
+        // Read only. Failure neither retries a mutation nor clears its latch.
+        quality=qualityView(await send('quality-status',{handle:flow.handle}),flow);
+        qualityMessage='已读取关联记录；独立工程验收未核验。';
+      }catch(error){quality=null;qualityMessage='质量记录缺失、已变化或无法核对。请由可信控制器检查原记录，不会重新执行任务。';}
+      finally{busy=false;notify();}
+      return snapshot();
+    }
     return Object.freeze({snapshot,
       connect:()=>{requireValue(!started);started=true;return request('describe',{});},
       edit:()=>{requireValue(snapshot().editable);dirty=true;message='内容已修改，请重新预览后再登记。';notify();},
@@ -128,6 +165,7 @@
       },
       register:()=>{requireValue(snapshot().canRegister);return request('register',{handle:flow.handle,confirm:true});},
       authorize:()=>{requireValue(snapshot().canAuthorize);return request('authorize',{handle:flow.handle,confirm:true});},
+      readQuality,
       refresh:()=>{requireValue(snapshot().canRefresh);return request(flow&&uncertainAction!=='draft'?'status':'describe',flow&&uncertainAction!=='draft'?{handle:flow.handle}:{});}
     });
   }
@@ -151,6 +189,23 @@
       $('flow-inputs').disabled=!s.editable;$('flow-preview').disabled=!s.canPreview;
       $('flow-register').disabled=!s.canRegister;$('flow-authorize').disabled=!s.canAuthorize;$('flow-refresh').disabled=!s.canRefresh;
       $('flow-message').textContent=s.message;$('flow-result').replaceChildren();
+      $('flow-quality-refresh').disabled=!s.canQuality;
+      $('flow-quality-message').textContent=s.qualityMessage;$('flow-quality-result').replaceChildren();
+      if(s.quality){const q=s.quality;
+        const rows=[['任务',q.wp_id],['登记原操作',q.registration_operation_id],['提交原操作',q.submit_operation_id||'未观察到'],
+          ['Store 记录状态',q.store_task_state],['工程验收','未独立核验']];
+        const names={export:'成果导出',capsule:'固定成果副本',plan:'质量计划',collector:'检查结果',gate:'验收门禁报告'};
+        const states={missing:'未提供',unverified:'关联资料不完整或未核验',recorded:'已记录关联资料（未核验）',unknown:'结果未知'};
+        const reported={exported:'已导出',captured:'已保全',prepared:'已准备',complete:'已完成',unknown:'未知',passed:'通过',failed:'失败',unverifiable:'不可核验'};
+        const reasons={artifact_not_provided:'未提供原资料',binding_checks_only:'仅核对记录关联',independent_acceptance_not_verified:'未独立验收',
+          caller_pin_missing:'缺少可信字节指纹',binding_dependency_missing:'关联资料缺失',collector_outcome_unknown:'检查结果未知',
+          collector_source_not_unchanged:'无法确认检查期间源码不变',gate_not_rerun:'未重新运行验收门禁'};
+        qualityStages.forEach(key=>{const v=q.stages[key];rows.push([names[key],states[v.state]+
+          (v.reported_status===null?'':'；报告记载：'+reported[v.reported_status]+'（未独立核验）')+'；'+v.reasons.map(x=>reasons[x]).join('；')]);});
+        rows.push(['报告中的检查计数',q.counts===null?'未取得可关联计数':
+          '通过 '+q.counts.passed+' / 失败 '+q.counts.failed+' / 跳过 '+q.counts.skipped+' / 未运行 '+q.counts.not_run+'（报告记录，未复跑）']);
+        rows.forEach(([key,value])=>$('flow-quality-result').append(node('dt',key),node('dd',value)));
+      }
       if(s.flow){const f=s.flow;[
         ['任务',f.wp_id],['Store 修订',f.revision],['任务记录状态',f.task_state||'尚未登记'],
         ['登记原操作',f.registration.operation_id],['登记回执',f.registration.status==='committed'?'已记录提交':'未观察到提交'],
@@ -170,6 +225,7 @@
     $('flow-register').addEventListener('click',()=>act(()=>client.register()));
     $('flow-authorize').addEventListener('click',()=>act(()=>client.authorize()));
     $('flow-refresh').addEventListener('click',()=>act(()=>client.refresh()));
+    $('flow-quality-refresh').addEventListener('click',()=>act(()=>client.readQuality()));
     return client.connect();
   }
   globalThis.V4TaskFlow=Object.freeze({createClient,bindTrustedAdapter});

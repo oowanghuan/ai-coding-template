@@ -34,8 +34,8 @@ RESOURCE_TYPES = {
     '/local-bridge.js': 'text/javascript; charset=utf-8',
     '/styles.css': 'text/css; charset=utf-8',
 }
-ACTIONS = frozenset(('describe', 'draft', 'register', 'authorize', 'status'))
-READ_ACTIONS = frozenset(('describe', 'status'))
+ACTIONS = frozenset(('describe', 'draft', 'register', 'authorize', 'status', 'quality-status'))
+READ_ACTIONS = frozenset(('describe', 'status', 'quality-status'))
 SECURITY_HEADERS = {
     'Cache-Control': 'no-store', 'Pragma': 'no-cache',
     'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY',
@@ -105,6 +105,9 @@ def public_flow(value):
 
 
 def public_result(action, value):
+    if action == 'quality-status':
+        public_quality(value)
+        return
     if action != 'describe':
         public_flow(value)
         return
@@ -116,6 +119,38 @@ def public_result(action, value):
     strings(value['allowed_paths'])
     if value['flow'] is not None:
         public_flow(value['flow'])
+
+
+def public_quality(value):
+    exact(value, 'format source project_id wp_id registration_operation_id submit_operation_id '
+        'task_revision store_task_state stages counts engineering_acceptance authority_written provider_live')
+    if (value['format'] != 'lite-console-quality/1' or value['source'] != 'synthetic_fixture'
+            or value['engineering_acceptance'] != 'not_verified'
+            or value['authority_written'] is not False or value['provider_live'] is not False):
+        raise ValueError('quality projection')
+    for field in ('project_id', 'wp_id', 'registration_operation_id', 'store_task_state'):
+        text(value[field], limit=128)
+    text(value['submit_operation_id'], nullable=True, limit=128)
+    if type(value['task_revision']) is not int or not 0 <= value['task_revision'] <= 2**53 - 1:
+        raise ValueError('quality revision')
+    exact(value['stages'], 'export capsule plan collector gate')
+    for item in value['stages'].values():
+        exact(item, 'state reported_status verified reasons')
+        if item['state'] not in ('missing', 'unverified', 'recorded', 'unknown') or item['verified'] is not False:
+            raise ValueError('quality stage')
+        if item['reported_status'] not in (None, 'exported', 'captured', 'prepared', 'complete', 'unknown', 'passed', 'failed', 'unverifiable'):
+            raise ValueError('quality report status')
+        if type(item['reasons']) is not list or not 1 <= len(item['reasons']) <= 16:
+            raise ValueError('quality reasons')
+        for reason in item['reasons']:
+            if reason not in ('artifact_not_provided', 'binding_checks_only', 'independent_acceptance_not_verified',
+                    'caller_pin_missing', 'binding_dependency_missing', 'collector_outcome_unknown',
+                    'collector_source_not_unchanged', 'gate_not_rerun'):
+                raise ValueError('quality reason')
+    if value['counts'] is not None:
+        exact(value['counts'], 'passed failed skipped not_run')
+        if any(type(n) is not int or not 0 <= n <= 2**53 - 1 for n in value['counts'].values()):
+            raise ValueError('quality counts')
 
 
 def pairs_object(pairs):
@@ -138,10 +173,10 @@ def request_payload(action, payload):
         exact(payload, 'goal allowed_paths acceptance')
         text(payload['goal']); strings(payload['allowed_paths']); acceptance(payload['acceptance'])
     else:
-        exact(payload, 'handle' if action == 'status' else 'handle confirm')
+        exact(payload, 'handle' if action in ('status', 'quality-status') else 'handle confirm')
         if type(payload['handle']) is not str or not re.fullmatch('[0-9a-f]{32}', payload['handle']):
             raise ValueError('handle')
-        if action != 'status' and payload['confirm'] is not True:
+        if action not in ('status', 'quality-status') and payload['confirm'] is not True:
             raise ValueError('confirmation')
 
 
@@ -256,7 +291,7 @@ class ConsoleTransport:
                 # Detach the projection before adding the transport-only restriction.
                 result = json.loads(json.dumps(result, ensure_ascii=True, allow_nan=False))
                 public_result(action, result)
-                if self._blocked:
+                if self._blocked and action != 'quality-status':
                     view = result['flow'] if action == 'describe' else result
                     if view is not None:
                         view['reconciliation_required'] = True
@@ -270,5 +305,8 @@ class ConsoleTransport:
                 public_result(action, json.loads(response)['result'])
                 return self._response(200, response, mutation_possible=mutation_possible)
             except Exception:
+                if action == 'quality-status':
+                    # Failed read cannot clear or create a mutation outcome.
+                    return self._error(409, 'quality_observation_unavailable')
                 self._blocked = True
                 return self._error(409, 'reconciliation_required', True, mutation_possible=mutation_possible)
