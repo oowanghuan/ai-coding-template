@@ -1951,7 +1951,7 @@ broker空闲启动证明。#15保留未完成状态，旧ACK不改成完成回�
 对准确dcc896f给出合成文档质量计划/Gate衔接限定GO，
 [7402560618](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7402560618)
 对准确fa97be6给出已释放合成文档prepare-quality限定GO，分别关闭对应衔接缺口。
-Advisor只读核对、未复跑；原非作者执行证据独立保留。05:40原周期读163条/pending2，
+Advisor只读核对、未复跑；原非作者执行证据独立保留。05:40原周期读163条，优先处理评审通知；
 两通知实际到达模型后分别ACK，正文指纹均匹配；没有重复研发或重测。Store签认、
 空闲自主启动、真实额度恢复、新机领活及完整Lite不在GO内。原下一Ready及预算不变。
 
