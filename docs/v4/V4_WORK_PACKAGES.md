@@ -15,9 +15,11 @@ WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f�
 不能证明无人干预idle启动。WF-01契约评估0161e87获独立proposal GO，11项两节点
 场景仍not_run，见§16.50。三项执行域/整体自主交付阻塞保持；本轮Owner另批准并
 用完B单次探针，环境未准入，见§16.52。
-Owner本轮“继续”后监管页c179288已交付候选源码、获静态限定GO，功能blocked：
-M5原外层隔离能读取外部合成进程环境，当前停止依赖它的候选执行。产品JS0，
-具体证据见§16.51。前端完整合成闭环目标/风险见§16.53，不计自然激活。
+监管页c179288原静态限定GO随后收到Advisor7404884423详情矛盾REVISE；
+本轮3c3bf10修复该源码并完成首任务表单/原Store受限编排，获非作者SOURCE限定GO，
+见§16.54。功能仍blocked：M5原外层隔离失败、B一次探针失败，产品JS/Python本轮0。
+没有可信运输/运行入口，源码完成不是前端可操作交付。完整目标/实质排期风险见§16.53。
+自然任务脉冲queued/ACK与后来Advisor介入分别保留，不宣称无人干预S15完成。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
@@ -2061,6 +2063,31 @@ Owner追问何时能通过页面测试完整流程并明确不能无限等待。
 | 成果与质量 | export-delivery、prepare-quality、collector/Gate、独立签认 | 原请求链与独立oracle/评审pin，显示实际结果而不由页面伪造签名/accepted |
 | 中断与恢复 | checkpoint、保全、停止观察、恢复事务 | 可解释状态、准确恢复前提；合成场景与真实CLI分开验收 |
 
+## 16.54 2026-12-04：首任务前端与Store编排源码交付、Advisor详情整改
+
+自然07:25周期从e1f868的唯一ready选择 `wp303-frontend-flow-source`，pending=0；
+queued记录明确thread busy/no start，实际ACK07:25:55。按原OD-09/11由既有后端作者、
+Lead前端作者和独立审查者完成准确源码 `3c3bf1019063dc10e196c778510d29259f0981e4`。
+非作者结论仅SOURCE GO，有限源码项完成；运行/前端功能/Lite/S15均未验收。
+
+新增 ConsoleFlow 复用 intake 草拟及 Store 原登记/有限授权，固定可信合成项目，
+浏览器无actor/宿主路径/命令/批准/signature/pins入口。原输入与写尝试同步保全，
+复用原operation/CAS与回执，未知效果不换ID重试。单实例锁不是跨进程fencing；
+可信bootstrap、运输认证、最新bundle保全与旧写者排除仍待实现/核验。
+表单默认未连接；预览后编辑须重预览、写后不替换；失败读取禁沿用旧写权限，
+变更结果未知粘性只读。没有开启网络/浏览器/服务，也没有执行候选。
+
+期间Advisor7404884423实际输入08:32 ACK：采纳c179详情同时显示未知/无记录问题，
+仅真实条目追加明细；缺失、错类型、空数组、有记录四类完整dd检查源已补。
+此意见与自然脉冲分开对账，完整169评论/原168正文未变。原源码GO不能覆盖Advisor
+REVISE，新准确版本单独请复核；不重复已处理WF-01，不追加自然无人工验收结论。
+
+新增11后端方法、16客户端/表单检查、4详情回归全部not_run；只读AST/HTML/Git
+结构核对不是行为验收。执行域失败/B一次额度用尽仍维持。当前没有新的可执行ready，
+保留原4blocked与真实原因；不以源码完成制造续做脉冲或重充历史预算。
+2026-12-05 18:00 UTC+7完整合成前端目标及12:00检查点不变，可信连接/运行域及
+执行到验收恢复旅程仍缺，存在实质延期风险。[准确证据](evidence/console-flow-20261204/README.md)。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2322,43 +2349,42 @@ Owner追问何时能通过页面测试完整流程并明确不能无限等待。
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
         "Non-author exact-source review and independent edge-case verification; browser layout explicitly unverified"
       ],
-      "updated_at": "2026-12-04T07:09:41.679674+00:00",
-      "blocked_reason": "Project Lead: exact c179288 source static GO only; M5 original A01 exposes owned synthetic external environment marker. JS0; B one-shot failed. Need independently admitted runtime before behavioral tests; no unsafe fallback.",
+      "updated_at": "2026-12-04T08:42:09.362139+00:00",
+      "blocked_reason": "Project Lead: Advisor7404884423 revised c179 detail contradiction; exact3c3bf10 fixes source, non-author static GO only. Current M5 A01 and one-shot B failed; no product runtime or browser admission. Behavioral acceptance remains blocked.",
       "progress": {
-        "checkpoint": "c17928870b1ca62d9bd311c1cbac61bbb8014bb6",
-        "milestone": "Read-only attention source delivered and static non-author GO, functional BLOCKED; actual owned environment isolation failure preserved; zero product JS/Python execution",
+        "checkpoint": "3c3bf1019063dc10e196c778510d29259f0981e4",
+        "milestone": "Advisor missing/malformed blocker detail contradiction corrected; 4 full detail cases prepared/not_run, exact source reviewed; runtime remains BLOCKED",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
-          "docs/v4/evidence/m5-preflight-20261204/README.md"
+          "docs/v4/evidence/m5-preflight-20261204/README.md",
+          "docs/v4/evidence/console-flow-20261204/README.md"
         ]
       }
     },
     {
       "id": "wp303-frontend-flow-source",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-quality-cli"
       ],
-      "next_action": "Source-only development of the first local synthetic frontend journey requested by Owner: implement a bounded orchestration interface over existing intake.plan_document_task, Store registration/finite authorization and original receipt references, plus matching UI forms/adapter and behavior tests. Use one trusted fixed fixture project; never accept actor, arbitrary host path, shell command or review/signature pins from browser input. Reuse existing backend/ledger, do not create another PMO store. Obtain non-author exact SOURCE review and preserve pending runtime cases. Current M5 A01 and B environment are NOT admitted: no candidate import/execution, browser/server activation, new container, provider or permission change in this item. Record actual source progress and the 2026-12-05 18:00+07 target risk; source GO is not frontend or S15 acceptance.",
+      "next_action": "Finite SOURCE-only task complete at exact 3c3bf1019063dc10e196c778510d29259f0981e4 with non-author static GO. Do not run or activate: independent runtime admission and trusted transport/bootstrap/writer fencing remain absent; full synthetic journey, browser and S15 not accepted.",
       "acceptance": [
         "Concrete frontend/backend source for task draft -> existing registration -> finite authorization in an isolated synthetic project, preserving original operations and authority distinction",
         "Strict inputs and explicit trust boundary; no generic RPC/shell/path/actor or fabricated review/Store acceptance",
         "Non-author exact source review; all behavioral/browser execution remains not_run until independently admitted, with original runtime failure records preserved"
       ],
-      "updated_at": "2026-12-04T07:13:00.750619+00:00",
+      "updated_at": "2026-12-04T08:42:09.362139+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "c17928870b1ca62d9bd311c1cbac61bbb8014bb6",
-        "milestone": "Existing backend action map read; frontend transport/orchestration missing, bounded source implementation ready; live runtime remains blocked",
+        "checkpoint": "3c3bf1019063dc10e196c778510d29259f0981e4",
+        "milestone": "Bounded task preview/register/existing finite approval source and matching form/client prepared; original input/attempt/receipt reconciliation; independent SOURCE-only GO. 11 backend/16 client/4 detail cases not_run.",
         "evidence_refs": [
-          "docs/v4/V4_WORK_PACKAGES.md#1653-2026-12-04owner要求明确前端完整流程时间",
-          "docs/v4/evidence/console-attention-20261204/README.md",
-          "docs/v4/evidence/m5-preflight-20261204/README.md"
+          "docs/v4/evidence/console-flow-20261204/README.md"
         ]
       }
     }

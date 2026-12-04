@@ -1,0 +1,72 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "time": "2026-12-04T07:35:51.302176+00:00",
+  "snapshot_kind": "working draft, not immutable commit",
+  "source_sha256": "2dcc9386dbc6e173929c3ca120f97906136feb63996f40fdd6ed5bd9e083185b",
+  "findings": [
+    {
+      "id": "R1",
+      "state": "early correction observed, final exact SHA pending",
+      "original_observation": "Attempt outcome only in-memory _blocked; restored original input bundle could not distinguish unattempted draft from unresolved Store write.",
+      "original_hash": "not captured before author update; original was uncommitted working draft",
+      "revision_observed": "attempted ordered list persisted before Store.change; absent original receipt blocks repeat; restore retains attempts; explicit preserve True required",
+      "final_status": "addressed or explicitly bounded at exact final SHA; static only, behavior not_run"
+    },
+    {
+      "id": "R2",
+      "state": "corrected in working source: worker_execution_supported=False capability marker",
+      "observation": "Current Store status reply hardcodes worker_started=False even if another controller later starts task; this module can only attest it does not execute Workers.",
+      "final_status": "addressed or explicitly bounded at exact final SHA; static only, behavior not_run"
+    },
+    {
+      "id": "L1",
+      "state": "explicit contract added: only per-instance lock, trusted bootstrap must fence old writers and restore latest original bundle",
+      "observation": "Per-instance RLock is not cross-process exclusivity or latest durable bundle proof; trusted bootstrap must serialize lifecycle and restore latest provenance, never fresh-rearm unknown.",
+      "final_status": "addressed or explicitly bounded at exact final SHA; static only, behavior not_run"
+    },
+    {
+      "id": "ADVISOR-7404884423",
+      "source": "Parent received/ACKed Advisor actual comment, not a notification delivered directly to this child",
+      "reported_at": "2026-12-04T08:34:00.995044+00:00",
+      "observation": "At c179 taskDetail appends display(w.blockers) after blockerSummary; missing/malformed blockers yield both unknown and no-record labels. Prior independent static review missed this combined detail text.",
+      "state": "Accepted correction; root fixing in this source slice; final exact-source verification pending",
+      "required_static_cases": [
+        "missing field: unknown without no-record assertion",
+        "wrong type: unknown without no-record assertion",
+        "empty array: no-record observation with no-blocker caveat",
+        "nonempty array: actual bounded entries and truncation if needed"
+      ],
+      "execution": "not_run; no functional pass claimed",
+      "final_status": "addressed or explicitly bounded at exact final SHA; static only, behavior not_run"
+    },
+    {
+      "id": "R4",
+      "state": "reported to root against unfrozen draft; final revision pending",
+      "observation": "Failed status/describe could leave cached writable phase active; read failure must invalidate writable observation while mutation uncertainty stays sticky.",
+      "execution": "not_run; static control-flow reasoning",
+      "final_status": "addressed or explicitly bounded at exact final SHA; static only, behavior not_run"
+    },
+    {
+      "id": "R5",
+      "state": "reported to root against unfrozen draft; final revision pending",
+      "observation": "DOM catch incorrectly claimed no write request sent even when post-send notify/render threw; callback failure needs conservative fact wording and lock.",
+      "execution": "not_run; static control-flow reasoning",
+      "final_status": "addressed or explicitly bounded at exact final SHA; static only, behavior not_run"
+    },
+    {
+      "id": "R6",
+      "state": "reported to root against unfrozen draft; final revision pending",
+      "observation": "Same-handle non-draft response could change goal/paths/criteria or existing grant operation id while DOM retained old form definition; immutable source definition must be checked.",
+      "execution": "not_run; static control-flow reasoning",
+      "final_status": "addressed or explicitly bounded at exact final SHA; static only, behavior not_run"
+    }
+  ],
+  "candidate_imports": 0,
+  "candidate_execution": 0,
+  "behavioral_tests": "not_run",
+  "additional_receipt_review": "full original result, action/actor/intent, attempt presence and expected_revision+1; restored grant expected_revision bound to original registration receipt",
+  "frontend_draft_reviewed_at": "2026-12-04T08:37:43.006304+00:00",
+  "frontend_snapshot_sha256": "4953d661449ec99856e78adddeeedbee028411a0214da2e8068bcd43f5204271",
+  "final_commit": "3c3bf1019063dc10e196c778510d29259f0981e4",
+  "final_source_decision": "GO SOURCE-only; no runtime release"
+}
