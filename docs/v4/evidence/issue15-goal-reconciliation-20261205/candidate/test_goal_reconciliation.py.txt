@@ -1,0 +1,247 @@
+"""Prepared SOURCE ONLY, NOT_RUN. Existing fake RPC fixtures; no NativeClient.
+
+A future independently admitted harness must freeze this candidate as
+continuation.py together with the pinned unchanged poll/session_delivery and
+existing tests/project_lead fixture modules. Do not import this on the host.
+"""
+import copy
+from datetime import timedelta
+import unittest
+
+import continuation as c
+import test_goal_continuation as existing
+
+
+class GoalReconciliationTests(unittest.TestCase):
+    api=existing.GoalTests.api
+    run_pulse=existing.GoalTests.run_pulse
+    ack=existing.GoalTests.ack
+    advance=existing.GoalTests.advance
+
+    def setUp(self):
+        existing.GoalTests.setUp(self)
+        self.block_task()
+
+    def block_task(self):
+        self.plan['items'][0].update(status='blocked',state='blocked',
+            blocked_reason='Exact candidate isolation has failed; preserve evidence')
+
+    def reviewed_wait(self, **changes):
+        review=dict(version=1,acceptance_ref='docs/v4/V4_ACCEPTANCE_PLAN.md',
+            task_basis_sha256=c.task_basis(self.plan),assessment='incomplete',
+            evidence_refs=['docs/v4/evidence/synthetic-goal-gap-at-exact-version'],
+            alternatives_ref='docs/v4/evidence/synthetic-alternatives-assessment',
+            gaps=[dict(id='runtime-boundary',wp_id='WP-303',criterion_ref='S12-Alpha',kind='technical',
+                evidence_refs=['docs/v4/evidence/synthetic-isolation-failure'],owner_role='Project Lead',
+                minimum_unblock='Independent admission of exact isolated runtime',owner_decision_required=False,
+                next_check=dict(condition='Different reviewed runtime evidence becomes available',not_before=None),
+                task_ids=[self.plan['items'][0]['id']])])
+        review.update(changes);self.plan['goal_review']=review
+        return review
+
+    def assert_reconciliation(self, result):
+        self.assertEqual(result['state'],'awaiting_ack')
+        self.assertEqual(result['purpose'],'goal_reconciliation')
+        self.assertFalse(result['completed'])
+        record=c.read(self.base/'continuations'/(result['event'].split(':')[1]+'.json'))
+        self.assertEqual(record['purpose'],'goal_reconciliation')
+        self.assertEqual(record['wp_id'],'WP-004')
+        return record
+
+    def test_all_declared_done_without_goal_evidence_is_not_product_complete(self):
+        self.plan['items'][0].update(status='done',state='accepted')
+        before=copy.deepcopy(self.plan)
+        result=self.run_pulse();self.assert_reconciliation(result)
+        self.assertEqual(self.plan,before)
+        message=next(params['input'][0]['text'] for method,params in self.client.calls if method=='thread/queue/add')
+        self.assertIn('NOT a Ready task',message)
+        self.assertNotIn('Ready item:',message)
+
+    def test_no_new_comment_and_zero_ready_one_bounded_diagnostic_then_stalled(self):
+        before=copy.deepcopy(self.ledger)
+        first=self.run_pulse();self.assert_reconciliation(first);self.ack(first);self.advance()
+        result=self.run_pulse()
+        self.assertEqual(result['state'],'stalled')
+        self.assertEqual(result['goal_reconciliation']['reason'],'goal_evidence_missing')
+        self.assertEqual(self.ledger,before)
+        self.assertEqual(self.client.writes(),['thread/queue/add','thread/queue/start'])
+
+    def test_legitimate_wait_has_evidence_owner_minimum_release_and_no_model_call(self):
+        self.reviewed_wait()
+        for _ in range(3):
+            result=self.run_pulse();self.assertEqual(result['state'],'legitimate_wait');self.advance()
+        self.assertFalse(result['completion_verified'])
+        self.assertEqual(self.client.calls,[])
+        self.assertEqual(self.client.writes(),[])
+
+    def test_missing_blocker_evidence_or_uncovered_pending_task_requires_reconciliation(self):
+        review=self.reviewed_wait();review['gaps'][0]['evidence_refs']=[]
+        self.assertEqual(c.goal_snapshot(self.plan,self.time)['reason'],'blocker_evidence_missing')
+        self.reviewed_wait();second=copy.deepcopy(self.plan['items'][0]);second['id']='step-2'
+        self.plan['items'].append(second);self.plan['goal_review']['task_basis_sha256']=c.task_basis(self.plan)
+        self.assertEqual(c.goal_snapshot(self.plan,self.time)['reason'],'uncovered_goal_or_task_gap')
+        self.assert_reconciliation(self.run_pulse())
+
+    def test_decomposition_and_information_gaps_are_not_legitimate_wait(self):
+        for kind in ('decomposition','information'):
+            review=self.reviewed_wait();review['gaps'][0]['kind']=kind
+            observed=c.goal_snapshot(self.plan,self.time)
+            self.assertEqual(observed['state'],'decomposition_needed')
+            self.assertEqual(observed['reason'],'safe_path_or_information_review_needed')
+
+    def test_due_condition_crossing_does_not_repeat_with_clock_or_deadline_refresh(self):
+        review=self.reviewed_wait()
+        review['gaps'][0]['next_check']['not_before']=(self.time+timedelta(seconds=120)).isoformat()
+        self.assertEqual(self.run_pulse()['state'],'legitimate_wait')
+        self.time+=timedelta(seconds=121)
+        result=self.run_pulse();self.assert_reconciliation(result);self.ack(result);self.advance()
+        self.assertEqual(self.run_pulse()['state'],'stalled')
+        review['gaps'][0]['next_check']['not_before']=(self.time-timedelta(seconds=1)).isoformat()
+        self.assertEqual(self.run_pulse()['state'],'stalled')
+        self.assertEqual(len(self.client.writes()),2)
+
+    def test_batch_head_timestamps_checkpoint_and_wording_do_not_recharge_observation(self):
+        result=self.run_pulse();self.ack(result);self.advance()
+        basis=c.task_basis(self.plan)
+        self.head='b'*40;self.plan['batch_id']='another-batch'
+        item=self.plan['items'][0];item.update(updated_at=self.time.isoformat(),next_action='Same action rewritten')
+        item['blocked_reason']='Same failure described with different words'
+        item['progress'].update(checkpoint='different-document-commit',milestone='Rewritten summary only')
+        self.assertEqual(c.task_basis(self.plan),basis)
+        self.assertEqual(self.run_pulse()['state'],'stalled')
+        self.assertEqual(len(self.client.writes()),2)
+
+    def test_gap_narrative_changes_without_new_evidence_do_not_buy_another_pmo_slot(self):
+        review=self.reviewed_wait();review['gaps'][0]['kind']='decomposition'
+        result=self.run_pulse();self.ack(result);self.advance()
+        before=c.goal_snapshot(self.plan,self.time)['fingerprint']
+        review['gaps'][0]['minimum_unblock']='Rewrite the same minimum step'
+        review['gaps'][0]['next_check']['condition']='Rephrase the same observable condition'
+        self.plan['items'][0]['blocked_reason']='Rephrase the same blocker'
+        self.assertEqual(c.goal_snapshot(self.plan,self.time)['fingerprint'],before)
+        self.assertEqual(self.run_pulse()['state'],'stalled')
+        self.assertEqual(len(self.client.writes()),2)
+
+    def test_new_blocker_evidence_reconciles_once_but_persistent_cooldown_still_applies(self):
+        first=self.run_pulse();self.ack(first)
+        self.plan['items'][0]['progress']['evidence_refs'].append('exact-new-runtime-observation')
+        self.assertEqual(self.run_pulse()['state'],'deferred')
+        self.advance();second=self.run_pulse();self.assert_reconciliation(second)
+        self.assertNotEqual(first['event'],second['event'])
+        self.ack(second);self.advance();self.assertEqual(self.run_pulse()['state'],'stalled')
+
+    def test_evidence_order_and_task_order_do_not_change_basis_or_fingerprint(self):
+        review=self.reviewed_wait()
+        review['evidence_refs'].append('another-goal-observation')
+        review['gaps'][0]['evidence_refs'].append('another-gap-observation')
+        first=c.goal_snapshot(self.plan,self.time)
+        review['evidence_refs'].reverse();review['gaps'][0]['evidence_refs'].reverse()
+        self.plan['items'].reverse()
+        self.assertEqual(c.goal_snapshot(self.plan,self.time),first)
+
+    def test_goal_declared_complete_is_separate_from_verified_acceptance(self):
+        self.plan['items'][0].update(status='done',state='accepted')
+        self.reviewed_wait(assessment='complete',gaps=[])
+        result=self.run_pulse()
+        self.assertEqual(result['state'],'goal_declared_complete')
+        self.assertFalse(result['completion_verified'])
+        self.assertEqual(self.client.writes(),[])
+
+    def test_completion_cannot_hide_unfinished_tasks_or_gaps(self):
+        self.reviewed_wait(assessment='complete',gaps=[])
+        with self.assertRaises(ValueError):self.run_pulse()
+        self.assertEqual(self.client.writes(),[])
+
+    def test_legacy_scope_cannot_mint_goal_reconciliation_or_replenish_expired_budget(self):
+        del self.cfg['goal_authorization'];c.atomic(self.base/'continuation-config.json',self.cfg)
+        self.assertIn('expired',self.run_pulse()['reason'])
+        self.assertEqual(self.client.writes(),[])
+
+    def test_existing_grant_must_explicitly_cover_wp004_control_work(self):
+        self.plan['items'][0].update(wp_id='WP-303',authorization_ref='OD-09')
+        self.cfg['goal_authorization']['allowed_wps']=['WP-303']
+        c.atomic(self.base/'continuation-config.json',self.cfg)
+        result=self.run_pulse();self.assertEqual(result['state'],'blocked')
+        self.assertEqual(result['goal_reconciliation']['reason'],'goal_evidence_missing')
+        self.assertEqual(self.client.writes(),[])
+
+    def test_public_ready_item_cannot_inject_control_purpose_to_bypass_wp004_scope(self):
+        self.plan['items'][0].update(wp_id='WP-303',authorization_ref='OD-09',
+            status='ready',state='ready',blocked_reason='',purpose='goal_reconciliation')
+        self.cfg['goal_authorization']['allowed_wps']=['WP-303']
+        c.atomic(self.base/'continuation-config.json',self.cfg)
+        with self.assertRaisesRegex(ValueError,'control-plane purpose'):self.run_pulse()
+        self.assertEqual(self.client.writes(),[])
+
+    def test_owner_pause_and_quota_failure_remain_global_stops(self):
+        self.quota=False;self.assertEqual(self.run_pulse()['state'],'blocked')
+        self.quota=True;self.cfg['owner_paused']=True;c.atomic(self.base/'continuation-config.json',self.cfg)
+        self.assertIn('Owner pause',self.run_pulse()['reason'])
+        self.assertEqual(self.client.writes(),[])
+
+    def test_advisor_and_unknown_broker_operations_preempt_pmo_pulse(self):
+        self.assertEqual(c.notify_continuation(self.base,self.api,pending_advisor=True)['state'],'deferred')
+        self.assertEqual(c.notify_continuation(self.base,self.api,unresolved_operations=True)['state'],'blocked')
+        self.assertEqual(self.client.calls,[])
+
+    def test_expired_task_is_not_reauthorized_by_control_plane_reconciliation(self):
+        item=self.plan['items'][0]
+        item.update(status='ready',state='ready',blocked_reason='',wp_id='WP-303',authorization_ref='OD-09',
+                    authorization_expires_at=(self.time-timedelta(seconds=1)).isoformat())
+        original=copy.deepcopy(item)
+        result=self.run_pulse();record=self.assert_reconciliation(result)
+        self.assertNotEqual(record['item_id'],item['id'])
+        self.assertEqual(item,original)
+
+    def test_ready_task_execution_keeps_priority_and_cannot_replenish_its_no_progress_slots(self):
+        self.plan['items'][0].update(status='ready',state='ready',blocked_reason='')
+        for _ in range(2):
+            result=self.run_pulse();self.assertEqual(result['purpose'],'authorized_task');self.ack(result);self.advance()
+        self.assertEqual(self.run_pulse()['state'],'stalled')
+        self.assertEqual(len(self.client.writes()),4)
+
+    def test_unacknowledged_existing_task_is_reconciled_before_any_goal_notification(self):
+        self.plan['items'][0].update(status='ready',state='ready',blocked_reason='')
+        result=self.run_pulse();self.block_task();self.advance()
+        self.assertEqual(self.run_pulse()['event'],result['event'])
+        self.assertEqual(len(self.client.writes()),2)
+
+    def test_unknown_goal_add_or_start_never_resends_after_evidence_change(self):
+        self.client.fail='add'
+        with self.assertRaises(TimeoutError):self.run_pulse()
+        self.plan['items'][0]['blocked_reason']='New fact cannot erase unknown delivery'
+        self.advance();self.client.fail=None
+        result=self.run_pulse();self.assertEqual(result['state'],'unknown_or_queued')
+        self.assertEqual(self.client.writes(),['thread/queue/add'])
+
+    def test_queued_goal_busy_race_resumes_exact_row_once_without_second_add(self):
+        self.client.after_add=lambda:setattr(self.client,'status','active')
+        self.assertEqual(self.run_pulse()['state'],'queued')
+        self.client.status='idle';self.client.after_add=None
+        self.assertEqual(self.run_pulse()['state'],'awaiting_ack')
+        self.assertEqual(self.client.writes(),['thread/queue/add','thread/queue/start'])
+
+    def test_queued_goal_authority_change_preserves_unknown_and_does_not_start(self):
+        self.client.after_add=lambda:setattr(self.client,'status','active')
+        result=self.run_pulse();path=self.base/'continuations'/(result['event'].split(':')[1]+'.json')
+        before=path.read_bytes();self.client.status='idle';self.client.after_add=None;self.head='b'*40
+        self.assertEqual(self.run_pulse()['state'],'blocked')
+        self.assertEqual(path.read_bytes(),before)
+        self.assertEqual(self.client.writes(),['thread/queue/add'])
+
+    def test_disabled_inspection_reports_goal_gap_without_activating(self):
+        self.cfg['enabled']=False;c.atomic(self.base/'continuation-config.json',self.cfg)
+        result=c.inspect_work(self.base,self.api,self.time)
+        self.assertEqual(result['goal_reconciliation']['reason'],'goal_evidence_missing')
+        self.assertIn('automatic activation disabled',result['activation_blockers'])
+        self.assertEqual(self.client.writes(),[])
+
+    def test_malformed_review_or_reserved_control_id_never_becomes_ready(self):
+        self.reviewed_wait();self.plan['goal_review']['gaps'][0]['owner_decision_required']=1
+        with self.assertRaises(ValueError):self.run_pulse()
+        del self.plan['goal_review'];self.plan['items'][0]['id']=c.RECONCILIATION_ID
+        with self.assertRaises(ValueError):self.run_pulse()
+        self.assertEqual(self.client.writes(),[])
+
+
+if __name__=='__main__':unittest.main()
