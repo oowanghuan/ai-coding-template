@@ -139,6 +139,15 @@ class GoalReconciliationTests(unittest.TestCase):
         self.plan['items'].reverse()
         self.assertEqual(c.goal_snapshot(self.plan,self.time),first)
 
+    def test_duplicate_existing_task_evidence_ref_is_not_a_new_fact_or_pmo_slot(self):
+        result=self.run_pulse();self.ack(result);self.advance()
+        before=c.task_basis(self.plan)
+        refs=self.plan['items'][0]['progress']['evidence_refs']
+        refs.extend(list(refs))
+        self.assertEqual(c.task_basis(self.plan),before)
+        self.assertEqual(self.run_pulse()['state'],'stalled')
+        self.assertEqual(len(self.client.writes()),2)
+
     def test_goal_declared_complete_is_separate_from_verified_acceptance(self):
         self.plan['items'][0].update(status='done',state='accepted')
         self.reviewed_wait(assessment='complete',gaps=[])

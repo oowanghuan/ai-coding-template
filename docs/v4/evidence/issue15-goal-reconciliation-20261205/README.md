@@ -41,7 +41,7 @@ assessment 为 incomplete / unknown / complete。条件文本不会被解释成�
 
 task_basis_sha256：items 按 id 排序，每行只保留 id、wp_id、status、state、owner_role、
 authorization_ref、authorization_expires_at（缺省 null）、depends_on（排序）、
-progress.evidence_refs（排序后放为 evidence_refs）。
+progress.evidence_refs（先集合去重、再排序，放为 evidence_refs）。
 对行数组用 `json.dumps(sort_keys=True,separators=(',',':'),ensure_ascii=False)` 编码为
 UTF-8，再做 SHA256。明确不包含 batch_id、HEAD、文档哈希、updated_at、
 progress.checkpoint/milestone、blocked_reason 或 next_action。gap 的 minimum_unblock、
@@ -73,7 +73,7 @@ next_check.condition 文本也不参与指纹，改写这些说明不能买新�
 
 ## 待执行验证
 
-`candidate/test_goal_reconciliation.py.txt` 准备了 25 个 fake IPC 方法：有限 done 非
+`candidate/test_goal_reconciliation.py.txt` 准备了 26 个 fake IPC 方法：有限 done 非
 产品完成、无评论且零 Ready、合法等待、条件到期、语义去重、冷却、证据变化、
 Owner/额度/事件优先级、过期任务不续权、原无进展限制、unknown/queued恢复及停用时诊断。
 全部 NOT_RUN；其复用的既有测试 fixture 也未在本轮导入。

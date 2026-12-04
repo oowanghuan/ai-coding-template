@@ -100,7 +100,7 @@ def task_basis(plan):
         row={key:item.get(key) for key in ('id','wp_id','status','state','owner_role','authorization_ref')}
         row.update(authorization_expires_at=item.get('authorization_expires_at'),
             depends_on=sorted(item['depends_on']),
-            evidence_refs=sorted(item['progress']['evidence_refs']))
+            evidence_refs=sorted(set(item['progress']['evidence_refs'])))
         rows.append(row)
     return digest(canonical(rows))
 
