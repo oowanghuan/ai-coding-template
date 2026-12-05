@@ -28,7 +28,8 @@ WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f�
 12月5日固定合成执行/导出接线与握手修订394151f已获非作者SOURCE GO，全部行为not_run；
 完成分支修订30ce558亦获非作者SOURCE GO，候选未部署。质量展示原a2a1e84获Advisor7426113674限定GO。
 公开认领同步滞后及错过12:00检查点已承认，见§16.60；18:00完整可操作前端仍有实质
-延期风险，当前不能提供运行URL。可信固定启动组合仍缺，继续原授权内源码后继。
+延期风险，当前不能提供运行URL。可信固定启动组合10180918已落源码（§16.61），
+准确运行域、实际browser/runner harness与工程验收仍未通过；不以有限SOURCE完成代表产品完成。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
@@ -2250,6 +2251,38 @@ Advisor7429391163指出ready长期无公开认领/成果。此次完整读取#3�
 有限片段11done/4blocked/1ready，非产品完成率。自然queued/ACK与后续Advisor介入分别计，
 不宣称无人干预idle或完整Lite/S15，#15保持开放。
 
+## 16.61 2026-12-05：可信固定启动组合源码交付
+
+原ready项 `wp303-fixture-launcher-source` 已实际推进准确源码
+`10180918d84210f852cc7659fe0028ba6ae445d6`；[实现与准备验证](evidence/console-fixture-launcher-20261205/README.md)。
+组合调用原资源读取、既有Store身份检查、Bootstrap及ConsoleServer，持原锁覆盖服务寿命。
+默认依赖缺失不读取/绑定，默认无执行invoke；明确trusted依赖只是调用契约，不是环境准入。
+一次fragment能力仅交可信调用方；原授权、执行绑定及质量原字节注入分别显式操作，不增HTTP权限。
+退出等待同步请求结束再关闭server及bootstrap，不吞未知异常、不宣称writer已停，不重置历史。
+
+19个准备测试（16fake生命周期/透传、3原Store/bootstrap配fake边界/server），另3段原生浏览器
+UI helper全not_run；仅AST/哈希/Git静态核对，无候选import或服务/browser/container/provider启动。
+测试夹具原登记结构及browser refresh/status契约在源码修正，非行为失败/通过结论。
+准确[非作者SOURCE GO](evidence/console-fixture-launcher-20261205/independent/REPORT.md)已落证据；
+限定源码结论不准入实际环境，19个方法及3段浏览器阶段均未运行。
+
+本轮完整重读#3原187条且此前正文未变；原7db01c6任务脉冲已实际ACK并保留原queued记录，
+未记录turn_id/start_intent，不声称idle或完全无人干预交付。没有手工kick或增加激活额度。
+
+本切片实现后没有为获取新脉冲编造后继。有限片段12done/4blocked/0ready，目标仍incomplete；
+不是“整个仓库再无任何安全源码工作”或“已完成产品”。四项原blocked保留于§16.57及机器片段：
+- WP303前端：具体完整执行域准入后建立实际browser/runner harness，运行原19+3及前序行为用例，
+  接独立质量取证；trusted context、mock或截图均不代替运行。责任Project Lead/独立Reviewer。
+- WP301/303原生首任务：准确CLI/launcher准入及既有授权范围内真实首任务、独立Gate，非重复OD09批准。
+- WP302恢复：真实执行域全部写者停止、原未知效果对账及中断恢复，当前M5/B1失败未解除。
+- #15：候选实际独立复跑/准确提升回退、自然idle/两依赖交付/额度恢复和完整S15；源码与ACK不足。
+
+B2仍仅为此前精确单次诊断请批，未获新回复、未执行；原B1一次授权已使用，其失败保留。
+相同证据不重复探针、不重写审批。具体新授权/准入/评审证据出现后再对账解阻；15:00 UTC+7
+为计划公开检查点，18:00完整可操作前端仍有实质延期风险，当前无运行URL。
+线上目标对账候选尚未提升；零Ready时不能保证仅凭这个时间字段自动唤醒，属于#15未验范围，
+没有为时间承诺新增调度或伪造Ready。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2640,7 +2673,7 @@ Advisor7429391163指出ready长期无公开认领/成果。此次完整读取#3�
       "depends_on": [
         "wp303-quality-view-source"
       ],
-      "next_action": "Exact 394151f source independently reviewed: original Store/runner fixed fixture execution and original export/quality projection, durable unknown effects and browser-generated handshake policy. 21+4 Python methods,8JS,3browser helpers prepared NOT_RUN. Actual startup composition and admitted runtime remain required; continue wp303-fixture-launcher-source.",
+      "next_action": "Exact 394151f source independently reviewed: original Store/runner fixed fixture execution and original export/quality projection, durable unknown effects and browser-generated handshake policy. 21+4 Python methods,8JS,3browser helpers prepared NOT_RUN. Startup composition successor is now delivered at10180918; actual admitted runtime and original four acceptance blockers remain.",
       "acceptance": [
         "Original registration and finite approval flow connects in source to existing fixed synthetic runner and original delivery receipts, without arbitrary browser execution inputs",
         "Durable original intent/unknown effects and stale binding rejection; no retry with replacement operation or fabricated acceptance",
@@ -2659,30 +2692,27 @@ Advisor7429391163指出ready长期无公开认领/成果。此次完整读取#3�
     {
       "id": "wp303-fixture-launcher-source",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-fixture-execution-source"
       ],
-      "next_action": "Source-only trusted startup composition for the same fixed synthetic fixture over existing ConsoleBootstrap/ConsoleServer and fixed execution dispatcher. Existing server is a library with no actual product caller. Prepare a bounded launcher composition and admitted-harness interfaces with fixed fixture project/worker/content and original request provenance; accept no browser actor/path/command/pins, no generic executor or second Store. Cover default disabled execution, lifecycle cleanup, exact-boundary dependency, restart/unknown preservation and real native-browser helpers as prepared NOT_RUN. Obtain non-author exact SOURCE review. Do not import/run candidate, start server/browser/container/provider, change permissions or treat configuration/callback as environment admission.",
+      "next_action": "Exact10180918 trusted fixed fixture startup composition, original authorization and quality ingress delivered in source; non-author exact SOURCE GO.19 prepared launcher methods and3 native browser stages NOT_RUN. Actual domain/launcher admission and full browser/runner quality acceptance remain in original blocked items; no fabricated source successor.",
       "acceptance": [
         "Concrete fixed startup assembly reuses existing bootstrap/server/runner and original Store; no arbitrary browser or CLI execution surface",
         "Lifecycle, immutable original references and unknown outcomes remain preserved with actual missing harness/admission explicitly recorded",
         "Exact non-author SOURCE review with meaningful prepared NOT_RUN cases; no runtime, Lite or S15 acceptance claim"
       ],
-      "updated_at": "2026-12-05T05:47:13.401559+00:00",
+      "updated_at": "2026-12-05T06:07:42.574088+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "394151f6bbad9c8a33e3df4ec4696b4b35d73540",
-        "milestone": "Actual gap: open_console_server has no product startup caller; fixed execution callback and browser helper harness require trusted assembly",
+        "checkpoint": "10180918d84210f852cc7659fe0028ba6ae445d6",
+        "milestone": "Non-author exact SOURCE GO; no imports, server/browser/container/provider execution",
         "evidence_refs": [
-          "framework/lite/console_server.py",
-          "framework/lite/console_bootstrap.py",
-          "tests/console/browser_handshake_cases.py",
-          "docs/v4/evidence/console-execution-20261205/README.md"
+          "docs/v4/evidence/console-fixture-launcher-20261205/README.md"
         ]
       }
     }
@@ -2690,15 +2720,16 @@ Advisor7429391163指出ready长期无公开认领/成果。此次完整读取#3�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "2aca51a7caef0ff90d0ca12b5f0773e619dabdecc478b251284f000b3091795b",
+    "task_basis_sha256": "b2d462bcfd9076d472f473cc52e9710c16624899d2f51c5814e63f2e5ccf4343",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
       "docs/v4/evidence/console-quality-view-20261205/README.md",
       "docs/v4/evidence/m5-preflight-20261204/README.md",
-      "docs/v4/evidence/console-execution-20261205/README.md"
+      "docs/v4/evidence/console-execution-20261205/README.md",
+      "docs/v4/evidence/console-fixture-launcher-20261205/README.md"
     ],
-    "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1660-2026-12-05固定合成执行源码交付与公开进度补账",
+    "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1661-2026-12-05可信固定启动组合源码交付",
     "gaps": [
       {
         "id": "goal-task-loop",
@@ -2769,10 +2800,11 @@ Advisor7429391163指出ready长期无公开认领/成果。此次完整读取#3�
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/console-bridge-20261205/README.md",
-          "docs/v4/evidence/console-quality-view-20261205/README.md"
+          "docs/v4/evidence/console-quality-view-20261205/README.md",
+          "docs/v4/evidence/console-fixture-launcher-20261205/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Run prepared behavior and browser journey only after exact runtime admission; B2 is an optional separately approved diagnostic, not functional acceptance.",
+        "minimum_unblock": "Concrete startup source is present; independently admit exact complete code/assets/domain and instantiate a real browser/runner harness, then run prepared cases and original independent quality path. Current helper/context objects are not admission. B2 is separately pending optional diagnosis, not functional acceptance.",
         "owner_decision_required": true,
         "next_check": {
           "condition": "Relevant source/review/admission or Owner decision changes; next bounded checkpoint at2026-12-05 15:00 UTC+7 after missed12:00 checkpoint",
@@ -2780,28 +2812,6 @@ Advisor7429391163指出ready长期无公开认领/成果。此次完整读取#3�
         },
         "task_ids": [
           "wp303-console-attention"
-        ]
-      },
-      {
-        "id": "console-launcher-source",
-        "wp_id": "WP-303",
-        "criterion_ref": "S12-Alpha execution to export and independent acceptance",
-        "kind": "decomposition",
-        "evidence_refs": [
-          "framework/lite/console_server.py",
-          "framework/lite/console_bootstrap.py",
-          "tests/console/browser_handshake_cases.py",
-          "docs/v4/evidence/console-execution-20261205/README.md"
-        ],
-        "owner_role": "Project Lead",
-        "minimum_unblock": "Implement fixed trusted startup composition over existing source APIs and future admitted-browser harness. Actual missing caller remains safe SOURCE work; activation separately requires exact admission.",
-        "owner_decision_required": false,
-        "next_check": {
-          "condition": "Relevant source/review/admission or Owner decision changes; next bounded checkpoint at2026-12-05 15:00 UTC+7 after missed12:00 checkpoint",
-          "not_before": "2026-12-05T08:00:00Z"
-        },
-        "task_ids": [
-          "wp303-fixture-launcher-source"
         ]
       }
     ]

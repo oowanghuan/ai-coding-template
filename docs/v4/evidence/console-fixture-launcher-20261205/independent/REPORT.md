@@ -1,0 +1,21 @@
+# Independent fixed-fixture startup source review
+
+**SOURCE GO for `10180918d84210f852cc7659fe0028ba6ae445d6`. Runtime and functional acceptance remain BLOCKED / NOT_RUN.**
+
+Reviewer `/root/independent_issue15` is separate from the launcher author, test author and Lead/browser-stage author. All four changed Git objects match working bytes. Three Python files were parsed with stdlib AST only, and existing Store/bootstrap/server/execution/quality/UI contracts were cross-referenced. No candidate import, behavior test, JavaScript parser/interpreter, browser, server, container or provider was executed.
+
+The composition requires an explicit serving-boundary dependency before Store/assets/provenance/socket access. A context object or callable is not evidence of admission: the complete candidate must already be inside an independently reviewed boundary. It reuses an existing consistent Lite Store, registered worker/session metadata, fixed assets and original bootstrap. It does not initialize another authority, create provider/model sessions or replace recovery with fresh setup. Opening or reopening does not approve, claim, execute or recreate an invocation.
+
+The bootstrap lock encloses the server lifetime. Synchronous serving and trusted configuration share a session lock; finish stops subsequent accepts and waits for the current call before server close and bootstrap release. Truthy boundary exit cannot suppress an unknown body exception. Poll count/deadline bound new accept attempts, not successful requests or cancellation of active work. Invocation timeout and all-writer termination remain responsibilities of the admitted execution domain.
+
+A new random capability is returned once as a fragment URL to the trusted caller; it is not printed, injected into resources, persisted or automatically opened. Closed/forked sessions reject use before acquiring their inherited Python lock. Original approval is forwarded unchanged. Execution enabling binds only the constructor fixture and exact registered document through existing checks, without immediately executing or clearing unknowns.
+
+The trusted quality method forwards original request references, protected artifact bytes, caller pins and exact authority digest to the existing Bootstrap interface. It adds no HTTP route, path loader, collector/Gate execution, generated pin/oracle/signature or Store acceptance. Observations remain in memory and require resupply after restart with current binding reconciliation.
+
+Two static findings were corrected. **LAUNCHER-BROWSER-R1:** refresh helpers now match actual status responses and flat authorization, wait for frontend completion, reject visible errors and assert rendered original operations/export/quality rather than transient busy-disabled buttons. **LAUNCHER-TEST-R2:** fake Bootstrap provenance now supplies the original fields read by the implementation; the product contract was not weakened. These are static traces, not executed failures or reruns.
+
+Prepared checks: **19 launcher methods** (16 explicit fake-composition cases and three real Store/Git/bootstrap fixtures with fake server/boundary), plus **three native-browser stages**. The stages use served scripts, DOM clicks and native fetch under a future admitted harness, with trusted approval and invocation binding between stages, reusing the prior first-handshake helper. All remain **NOT_RUN**; fakes cannot prove socket, browser, runner or OS behavior.
+
+No unresolved source issue blocks this finite slice. Actual environment admission, a concrete admitted harness, full user journey, stop-domain/unknown reconciliation and independent acceptance remain outstanding. Current M5/B1 failures are not waived. Cooperative locks are not distributed or hostile-same-UID fencing. This GO provides no usable URL, runtime permission, full WP-303/Alpha acceptance or Issue #15 closure.
+
+The preserved natural pulse selected this task at baseline `bffe26c3528224eba4f1cffc17a5a8e7cd845957`. Its queued record matches an actual ACK at 2026-12-05 05:55:38.499477 UTC, with no recorded turn ID/start intent and completed=false. This proves selection and model receipt only, not broker idle-start or end-to-end unattended delivery. Original private records were not rewritten or published.
