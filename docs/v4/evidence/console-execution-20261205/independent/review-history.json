@@ -1,0 +1,24 @@
+{
+  "scope": "Static findings only; no behavioral reproduction or passing tests claimed",
+  "findings": [
+    {
+      "id": "EXEC-UI-R1",
+      "initial": "exported terminal response could retain can_execute=true",
+      "resolution": "Python transport and JS executionView reject terminal/blocked can_execute; prepared counterexamples included",
+      "status": "closed_in_exact_source"
+    },
+    {
+      "id": "EXEC-R2",
+      "initial": "completed run marker.operation_id not bound to original run request",
+      "resolution": "Exact marker equality now required; missing/wrong-marker future real-runner cases prepared",
+      "status": "closed_in_exact_source"
+    },
+    {
+      "id": "EXEC-HISTORY",
+      "origin": "Author observation confirmed by independent review",
+      "initial": "historical v2 followed by v1 tail could discard execution envelope",
+      "resolution": "read_chain rejects downgrade; valid-hash downgrade source case prepared",
+      "status": "closed_in_exact_source"
+    }
+  ]
+}

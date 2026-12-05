@@ -1,0 +1,86 @@
+{
+  "subject_sha": "30ce558ea4dbd726566135933037ae78fa3948a5",
+  "prior_goal_source_sha": "6c7054090c872bb86988bd4c1efe1cdf58a9aa9c",
+  "commit_parent": "394151f6bbad9c8a33e3df4ec4696b4b35d73540",
+  "changed_inputs": [
+    {
+      "path": "docs/v4/evidence/issue15-goal-reconciliation-20261205/README.md",
+      "git_blob": "56f17bd300035da052bf67334442613fcf9b3290",
+      "sha256": "37535effa50a458363312fd166d42af24e41b402074a2677162658a437105d7e",
+      "bytes": 8867,
+      "working_bytes_equal": true
+    },
+    {
+      "path": "docs/v4/evidence/issue15-goal-reconciliation-20261205/candidate/continuation.py.txt",
+      "git_blob": "6486c1bc325ffb8b4a7ccef562fdc47d01feb525",
+      "sha256": "3379871f2446fecc2907135e006c5a1a0839b5aef4d82d7c3e9f46fdb15a9850",
+      "bytes": 46676,
+      "working_bytes_equal": true,
+      "syntax_check": "stdlib_ast_only_no_import",
+      "test_methods": []
+    },
+    {
+      "path": "docs/v4/evidence/issue15-goal-reconciliation-20261205/candidate/test_goal_reconciliation.py.txt",
+      "git_blob": "75db7d510bbb7f5b10530f909a612b2961c46b54",
+      "sha256": "849539364e97f6a0f709e270a31c1bd9fb6ce73ad4eac20ad0e3cede007360fa",
+      "bytes": 21559,
+      "working_bytes_equal": true,
+      "syntax_check": "stdlib_ast_only_no_import",
+      "test_methods": [
+        "test_all_declared_done_without_goal_evidence_is_not_product_complete",
+        "test_no_new_comment_and_zero_ready_one_bounded_diagnostic_then_stalled",
+        "test_legitimate_wait_has_evidence_owner_minimum_release_and_no_model_call",
+        "test_missing_blocker_evidence_or_uncovered_pending_task_requires_reconciliation",
+        "test_decomposition_and_information_gaps_are_not_legitimate_wait",
+        "test_due_condition_crossing_does_not_repeat_with_clock_or_deadline_refresh",
+        "test_batch_head_timestamps_checkpoint_and_wording_do_not_recharge_observation",
+        "test_gap_narrative_changes_without_new_evidence_do_not_buy_another_pmo_slot",
+        "test_new_blocker_evidence_reconciles_once_but_persistent_cooldown_still_applies",
+        "test_evidence_order_and_task_order_do_not_change_basis_or_fingerprint",
+        "test_duplicate_existing_task_evidence_ref_is_not_a_new_fact_or_pmo_slot",
+        "test_declared_complete_first_requires_traceable_independent_acceptance_review",
+        "test_declared_complete_same_facts_do_not_repeat_pending_acceptance_notification",
+        "test_completed_finite_control_still_observes_pending_acceptance_once",
+        "test_completed_pending_acceptance_cannot_override_owner_pause_or_public_stops",
+        "test_completed_control_does_not_activate_general_decomposition",
+        "test_exact_registered_independent_acceptance_stops_only_for_unchanged_scope_and_events",
+        "test_completion_cannot_hide_unfinished_tasks_or_gaps",
+        "test_legacy_scope_cannot_mint_goal_reconciliation_or_replenish_expired_budget",
+        "test_existing_grant_must_explicitly_cover_wp004_control_work",
+        "test_public_ready_item_cannot_inject_control_purpose_to_bypass_wp004_scope",
+        "test_owner_pause_and_quota_failure_remain_global_stops",
+        "test_advisor_and_unknown_broker_operations_preempt_pmo_pulse",
+        "test_expired_task_is_not_reauthorized_by_control_plane_reconciliation",
+        "test_ready_task_execution_keeps_priority_and_cannot_replenish_its_no_progress_slots",
+        "test_unacknowledged_existing_task_is_reconciled_before_any_goal_notification",
+        "test_unknown_goal_add_or_start_never_resends_after_evidence_change",
+        "test_queued_goal_busy_race_resumes_exact_row_once_without_second_add",
+        "test_queued_goal_authority_change_preserves_unknown_and_does_not_start",
+        "test_disabled_inspection_reports_goal_gap_without_activating",
+        "test_malformed_review_or_reserved_control_id_never_becomes_ready"
+      ]
+    }
+  ],
+  "installed_files": [
+    {
+      "name": "continuation.py",
+      "sha256": "27562c19ae78f6e85f9c99c425bb8133dd771de00cf6766fca83b250b1273bcf",
+      "unchanged_from_prior_reviewed_installation": true,
+      "method": "read_only_bytes_no_import"
+    },
+    {
+      "name": "poll.py",
+      "sha256": "0254ed1990984f5c2da5ae2e224056e1b7d8d54e2130338a0b6bd7811117e918",
+      "unchanged_from_prior_reviewed_installation": true,
+      "method": "read_only_bytes_no_import"
+    },
+    {
+      "name": "session_delivery.py",
+      "sha256": "f2e399049a093737d653d83c5807a56cb09a318f078b1abcc939557fd819fa7b",
+      "unchanged_from_prior_reviewed_installation": true,
+      "method": "read_only_bytes_no_import"
+    }
+  ],
+  "candidate_imports": 0,
+  "tests_executed": 0
+}

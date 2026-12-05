@@ -24,8 +24,11 @@ WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f�
 准确修订d02054f获非作者及Advisor7413064973限定源码GO，键序意见收口；未执行范围见§16.55。
 12月5日连接桥b749355与质量记录展示a2a1e84已获准确非作者SOURCE GO，行为全not_run；
 经验四候选0c5a8c3获DOCS GO，均未当作运行或产品验收。目标对账6c70540获SOURCE GO，原线上版未改；
-固定合成执行/导出接线仍缺且已登记真实源码后继，见§16.56–58。12:00复核、18:00完整
-可操作前端目标仍有实质风险，当前不能提供运行URL。
+随后Advisor7426111019要求首次握手修订，7426116290要求未验完成分支复核，历史GO不覆盖这些问题。
+12月5日固定合成执行/导出接线与握手修订394151f已获非作者SOURCE GO，全部行为not_run；
+完成分支修订30ce558亦获非作者SOURCE GO，候选未部署。质量展示原a2a1e84获Advisor7426113674限定GO。
+公开认领同步滞后及错过12:00检查点已承认，见§16.60；18:00完整可操作前端仍有实质
+延期风险，当前不能提供运行URL。可信固定启动组合仍缺，继续原授权内源码后继。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
@@ -2215,6 +2218,38 @@ session_delivery三文件hash保持；实际线上功能不能套用这个候选
 当前10项done/4blocked/1ready，all_done=false；唯一ready为真实固定合成执行接线源码。
 没有以完成列表、ACK或源码GO宣称整套产品交付，也没有调整既有预算/授权/调度。
 
+## 16.60 2026-12-05：固定合成执行源码交付与公开进度补账
+
+原自然任务脉冲实际模型ACK后，已完成准确源码 `394151f6bbad9c8a33e3df4ec4696b4b35d73540`，
+获非作者SOURCE GO，见[原步骤、独立报告及边界](evidence/console-execution-20261205/README.md)。
+固定claim/prepare/run/submit/release/export复用既有Store/runner；原operation/CAS与尝试先保全，
+真实回执/工作区marker后核对，unknown不重放。浏览器只用原handle+有限确认，导出不等于验收。
+执行态及质量原字节接线、终态拒绝重新执行、v2历史降级拒绝均已落源码；21+4 Python、8JS、
+3浏览器helper全prepared/not_run，另一个JS wrapper不重复计数。未导入、启动或部署候选。
+
+Advisor7426111019的握手REVISE在同一准确提交修订：页面与fetch使用same-origin策略，
+精确Origin/Host/capability门禁保留，fragment先清除。真实浏览器头生成三场景已准备未运行。
+Advisor7426113674对原 `a2a1e8409e7318fdf6796b45282c16df407651c6` 质量只读展示限定GO已对账；
+此次bootstrap/export新范围仅按394151f独立审查，不把原GO扩大。原null缺件意见源码关闭保留。
+
+Advisor7426116290的完成分支REVISE已修订为 `30ce558ea4dbd726566135933037ae78fa3948a5`，
+先待独立验收并按同事实一次通知，仅既有可信前台实际完整验收登记与原事件准确不变时静默。
+公开completed只表示有限列表完成；Owner暂停/公开paused或blocked仍停止。31方法prepared/not_run；
+准确[非作者复审](evidence/issue15-goal-reconciliation-20261205/independent/completion-revision/REPORT.md)获SOURCE GO；
+初审completed遗漏的REVISE及修订轨迹保留，原6c70540报告/manifest不覆盖新候选。
+原安装三文件未变，没有增加实际验收登记或重置授权/预算。
+
+Advisor7429391163指出ready长期无公开认领/成果。此次完整读取#3共184条，原180条逐字未变，
+新增三评审及该巡检均对账：原投递不是未知，原queued与实际ACK保留；本地确有实际改动，但
+公开提交/检查点同步滞后，且Lead错过12:00 UTC+7复核。明确承认该缺口，不将源码延期归因于
+未批B2或Owner。18:00完整可操作前端仍有实质风险；下一公开核对为15:00或真实状态变化。
+
+运行阻塞四项沿§16.57保留证据、责任与解除条件；B2仍是可选的一次诊断等待，并非源码依赖。
+实际产品调用点仍缺：ConsoleServer是库，未有可信固定fixture启动组合；真实浏览器helper也没有
+已准入harness。因此登记真实后继 `wp303-fixture-launcher-source`，仅源码，不另起服务/模型。
+有限片段11done/4blocked/1ready，非产品完成率。自然queued/ACK与后续Advisor介入分别计，
+不宣称无人干预idle或完整Lite/S15，#15保持开放。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2525,13 +2560,13 @@ session_delivery三文件hash保持；实际线上功能不能套用这个候选
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Exact b749355 source independently reviewed. Durable bootstrap, bounded authenticated HTTP server and browser binding delivered; 15/16/10 Python methods and 9 client checks prepared/not_run. Continue quality-view source. No runtime/frontend/S15 acceptance or deployment.",
+      "next_action": "Advisor7426111019 handshake REVISE addressed at394151f with non-author SOURCE GO; runtime first binding NOT_RUN. Original durability/source scope retained.",
       "acceptance": [
         "Concrete implementation in existing Lite/console interfaces, preserving original authority and trust boundary",
         "Non-author exact SOURCE review with prepared behavior cases explicitly not_run",
         "No candidate execution or runtime/complete frontend acceptance claim; checkpoint and actual successor status preserved"
       ],
-      "updated_at": "2026-12-04T22:02:40.883934+00:00",
+      "updated_at": "2026-12-05T05:47:13.401559+00:00",
       "blocked_reason": "",
       "progress": {
         "checkpoint": "b7493558cde020ac1ba5ff6f486f4c0d2e660faf",
@@ -2577,24 +2612,52 @@ session_delivery三文件hash保持；实际线上功能不能套用这个候选
       "authorization_ref": "OD-10",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Exact 6c705409 source independently reviewed: optional goal_review within original ledger, incomplete/no-ready bounded PMO reconciliation and evidence-backed quiet waiting; unchanged facts not repeated. 26 prepared fake-IPC methods NOT_RUN. Installed three files unchanged; isolated behavior/natural acceptance and exact promotion still pending under issue15-natural-delivery. Continue real fixture-execution-source rather than treating source completion as product completion.",
+      "next_action": "Advisor7426116290 completion-branch REVISE addressed at30ce558 with non-author exact SOURCE GO. Unverified complete gets original once-per-facts PMO; trusted foreground full-goal acceptance pointers must remain exactly valid before quiet closure.31 prepared methods NOT_RUN; installed files/config unchanged. Behavior, promotion and S15 remain under issue15-natural-delivery.",
       "acceptance": [
         "Existing mechanism checks unfinished goal gaps even with zero new comments/ready tasks",
         "Blocker ownership, minimal release action and changed evidence are explicit; unchanged waits are quiet",
         "No candidate execution/deployment or natural-delivery acceptance claim; exact non-author source review"
       ],
-      "updated_at": "2026-12-04T22:18:31.196974+00:00",
+      "updated_at": "2026-12-05T05:47:13.401559+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "6c7054090c872bb86988bd4c1efe1cdf58a9aa9c",
-        "milestone": "Non-author SOURCE GO after reserved purpose and stable evidence fingerprint corrections; NOT_RUN/NOT_DEPLOYED; original authorization, ACK, unknown and budget protections preserved",
+        "checkpoint": "30ce558ea4dbd726566135933037ae78fa3948a5",
+        "milestone": "Non-author exact SOURCE GO; completed-state pending-acceptance omission corrected;31 prepared NOT_RUN, NOT_DEPLOYED",
         "evidence_refs": [
-          "docs/v4/evidence/issue15-goal-reconciliation-20261205/README.md"
+          "docs/v4/evidence/issue15-goal-reconciliation-20261205/README.md",
+          "docs/v4/evidence/issue15-goal-reconciliation-20261205/independent/completion-revision/REPORT.md"
         ]
       }
     },
     {
       "id": "wp303-fixture-execution-source",
+      "wp_id": "WP-303",
+      "status": "done",
+      "state": "accepted",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-quality-view-source"
+      ],
+      "next_action": "Exact 394151f source independently reviewed: original Store/runner fixed fixture execution and original export/quality projection, durable unknown effects and browser-generated handshake policy. 21+4 Python methods,8JS,3browser helpers prepared NOT_RUN. Actual startup composition and admitted runtime remain required; continue wp303-fixture-launcher-source.",
+      "acceptance": [
+        "Original registration and finite approval flow connects in source to existing fixed synthetic runner and original delivery receipts, without arbitrary browser execution inputs",
+        "Durable original intent/unknown effects and stale binding rejection; no retry with replacement operation or fabricated acceptance",
+        "Exact non-author source review and meaningful behavior cases prepared/not_run; actual runtime/user journey stays blocked"
+      ],
+      "updated_at": "2026-12-05T05:47:13.401559+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "394151f6bbad9c8a33e3df4ec4696b4b35d73540",
+        "milestone": "Non-author SOURCE GO; execution/handshake source only, no candidate imports, behavior or service activation",
+        "evidence_refs": [
+          "docs/v4/evidence/console-execution-20261205/README.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-fixture-launcher-source",
       "wp_id": "WP-303",
       "status": "ready",
       "state": "ready",
@@ -2602,23 +2665,24 @@ session_delivery三文件hash保持；实际线上功能不能套用这个候选
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
-        "wp303-quality-view-source"
+        "wp303-fixture-execution-source"
       ],
-      "next_action": "Source-only bounded execution bridge for the same fixed synthetic document fixture. Reuse existing Store claim/receipt and framework.local.runner.prepare/run plus existing delivery export; preserve each original operation/CAS and unknown outcomes before effects. Trusted launcher owns worker identity, document path/content, exact runtime admission and separate oracle; browser may only reference original handle and finite confirmation, never actor/path/command/content/pins. Wire finite UI states/readonly original outcome; do not create generic executor/PMO store, provider calls or automatic signing/Store acceptance. Add prepared NOT_RUN positive/negative/recovery cases and exact non-author review. No candidate import/execution, server/browser/container activation or permission changes under failed M5/B.",
+      "next_action": "Source-only trusted startup composition for the same fixed synthetic fixture over existing ConsoleBootstrap/ConsoleServer and fixed execution dispatcher. Existing server is a library with no actual product caller. Prepare a bounded launcher composition and admitted-harness interfaces with fixed fixture project/worker/content and original request provenance; accept no browser actor/path/command/pins, no generic executor or second Store. Cover default disabled execution, lifecycle cleanup, exact-boundary dependency, restart/unknown preservation and real native-browser helpers as prepared NOT_RUN. Obtain non-author exact SOURCE review. Do not import/run candidate, start server/browser/container/provider, change permissions or treat configuration/callback as environment admission.",
       "acceptance": [
-        "Original registration and finite approval flow connects in source to existing fixed synthetic runner and original delivery receipts, without arbitrary browser execution inputs",
-        "Durable original intent/unknown effects and stale binding rejection; no retry with replacement operation or fabricated acceptance",
-        "Exact non-author source review and meaningful behavior cases prepared/not_run; actual runtime/user journey stays blocked"
+        "Concrete fixed startup assembly reuses existing bootstrap/server/runner and original Store; no arbitrary browser or CLI execution surface",
+        "Lifecycle, immutable original references and unknown outcomes remain preserved with actual missing harness/admission explicitly recorded",
+        "Exact non-author SOURCE review with meaningful prepared NOT_RUN cases; no runtime, Lite or S15 acceptance claim"
       ],
-      "updated_at": "2026-12-04T22:15:08.052932+00:00",
+      "updated_at": "2026-12-05T05:47:13.401559+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "a2a1e8409e7318fdf6796b45282c16df407651c6",
-        "milestone": "Actual gap identified: current ConsoleFlow still worker_execution_supported=false; quality is read-only. Existing runner/Store inspected, source successor registered without runtime activation",
+        "checkpoint": "394151f6bbad9c8a33e3df4ec4696b4b35d73540",
+        "milestone": "Actual gap: open_console_server has no product startup caller; fixed execution callback and browser helper harness require trusted assembly",
         "evidence_refs": [
-          "framework/lite/console_flow.py",
-          "framework/local/runner.py",
-          "docs/v4/evidence/console-quality-view-20261205/README.md"
+          "framework/lite/console_server.py",
+          "framework/lite/console_bootstrap.py",
+          "tests/console/browser_handshake_cases.py",
+          "docs/v4/evidence/console-execution-20261205/README.md"
         ]
       }
     }
@@ -2626,14 +2690,15 @@ session_delivery三文件hash保持；实际线上功能不能套用这个候选
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "868a5d2c6dca6f17b5cb904c61f22dddb040a3bc936271033f2cdd03aaea1437",
+    "task_basis_sha256": "2aca51a7caef0ff90d0ca12b5f0773e619dabdecc478b251284f000b3091795b",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
       "docs/v4/evidence/console-quality-view-20261205/README.md",
-      "docs/v4/evidence/m5-preflight-20261204/README.md"
+      "docs/v4/evidence/m5-preflight-20261204/README.md",
+      "docs/v4/evidence/console-execution-20261205/README.md"
     ],
-    "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1658-2026-12-05质量记录展示与经验候选交付",
+    "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1660-2026-12-05固定合成执行源码交付与公开进度补账",
     "gaps": [
       {
         "id": "goal-task-loop",
@@ -2645,11 +2710,11 @@ session_delivery三文件hash保持；实际线上功能不能套用这个候选
           "docs/v4/evidence/issue15-goal-reconciliation-20261205/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Source goal-reconciliation is independently reviewed, but installed files are unchanged. After exact execution admission, run behavioral independent checks then separately verify exact promotion/rollback and genuine no-comment dependent delivery/idle/quota recovery. Source/ACK is not acceptance.",
+        "minimum_unblock": "Completion REVISE addressed in candidate30ce558 with exact non-author SOURCE GO;31 prepared NOT_RUN; installed files unchanged. After exact execution admission independently rerun, separately verify promotion/rollback and genuine idle/no-comment delivery, quota recovery and S15.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Relevant source/review/admission or Owner decision changes; otherwise bounded checkpoint at 2026-12-05 12:00 UTC+7",
-          "not_before": "2026-12-05T05:00:00Z"
+          "condition": "Relevant source/review/admission or Owner decision changes; next bounded checkpoint at2026-12-05 15:00 UTC+7 after missed12:00 checkpoint",
+          "not_before": "2026-12-05T08:00:00Z"
         },
         "task_ids": [
           "issue15-natural-delivery",
@@ -2669,8 +2734,8 @@ session_delivery三文件hash保持；实际线上功能不能套用这个候选
         "minimum_unblock": "Admit exact execution domain/launcher; prove all original writers stopped and reconcile unknown effects. One extra B2 diagnostic is awaiting explicit approval and cannot itself admit the domain.",
         "owner_decision_required": true,
         "next_check": {
-          "condition": "Relevant source/review/admission or Owner decision changes; otherwise bounded checkpoint at 2026-12-05 12:00 UTC+7",
-          "not_before": "2026-12-05T05:00:00Z"
+          "condition": "Relevant source/review/admission or Owner decision changes; next bounded checkpoint at2026-12-05 15:00 UTC+7 after missed12:00 checkpoint",
+          "not_before": "2026-12-05T08:00:00Z"
         },
         "task_ids": [
           "wp302-stopped-observer"
@@ -2689,8 +2754,8 @@ session_delivery三文件hash保持；实际线上功能不能套用这个候选
         "minimum_unblock": "Establish exact independently admitted native boundary and existing authorization before real first-task execution/Gate. No repeat ordinary A/OD09 approval; new external execution remains separately scoped.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Relevant source/review/admission or Owner decision changes; otherwise bounded checkpoint at 2026-12-05 12:00 UTC+7",
-          "not_before": "2026-12-05T05:00:00Z"
+          "condition": "Relevant source/review/admission or Owner decision changes; next bounded checkpoint at2026-12-05 15:00 UTC+7 after missed12:00 checkpoint",
+          "not_before": "2026-12-05T08:00:00Z"
         },
         "task_ids": [
           "wp303-native-first-delivery"
@@ -2710,32 +2775,33 @@ session_delivery三文件hash保持；实际线上功能不能套用这个候选
         "minimum_unblock": "Run prepared behavior and browser journey only after exact runtime admission; B2 is an optional separately approved diagnostic, not functional acceptance.",
         "owner_decision_required": true,
         "next_check": {
-          "condition": "Relevant source/review/admission or Owner decision changes; otherwise bounded checkpoint at 2026-12-05 12:00 UTC+7",
-          "not_before": "2026-12-05T05:00:00Z"
+          "condition": "Relevant source/review/admission or Owner decision changes; next bounded checkpoint at2026-12-05 15:00 UTC+7 after missed12:00 checkpoint",
+          "not_before": "2026-12-05T08:00:00Z"
         },
         "task_ids": [
           "wp303-console-attention"
         ]
       },
       {
-        "id": "console-execution-source",
+        "id": "console-launcher-source",
         "wp_id": "WP-303",
         "criterion_ref": "S12-Alpha execution to export and independent acceptance",
         "kind": "decomposition",
         "evidence_refs": [
-          "framework/lite/console_flow.py",
-          "framework/local/runner.py",
-          "docs/v4/evidence/console-quality-view-20261205/README.md"
+          "framework/lite/console_server.py",
+          "framework/lite/console_bootstrap.py",
+          "tests/console/browser_handshake_cases.py",
+          "docs/v4/evidence/console-execution-20261205/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Implement already authorized fixed synthetic execution-source successor; task status cannot claim all safe source paths exhausted while this actual missing bridge is ready. No provider or runtime activation.",
+        "minimum_unblock": "Implement fixed trusted startup composition over existing source APIs and future admitted-browser harness. Actual missing caller remains safe SOURCE work; activation separately requires exact admission.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Relevant source/review/admission or Owner decision changes; otherwise bounded checkpoint at 2026-12-05 12:00 UTC+7",
-          "not_before": "2026-12-05T05:00:00Z"
+          "condition": "Relevant source/review/admission or Owner decision changes; next bounded checkpoint at2026-12-05 15:00 UTC+7 after missed12:00 checkpoint",
+          "not_before": "2026-12-05T08:00:00Z"
         },
         "task_ids": [
-          "wp303-fixture-execution-source"
+          "wp303-fixture-launcher-source"
         ]
       }
     ]
