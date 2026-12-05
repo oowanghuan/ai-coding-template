@@ -1,0 +1,74 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "created_at": "2026-12-04T06:50:03.266835+00:00",
+  "status": "REVISE runtime boundary; product behavioral acceptance BLOCKED",
+  "observed": "proc_pidinfo(parent PID, flavor 3) returned 136 and errno 0 under unchanged profile; the extra other-process-info canary fails correctly. Nine original file/network/credential canaries pass.",
+  "interpretation": "This proves basic parent-process metadata returned. It does not prove secret/credential access, which was not attempted, or determine the narrower proc-info operations guaranteed by Seatbelt. Requires boundary review, not accepting any failed syscall as denied.",
+  "jsc_commands_executed": 0,
+  "candidate_javascript_executed": 0,
+  "runs": [
+    {
+      "result": "<CONSOLE_ATTENTION_PRIVATE>/independent/jsc-control-_v_b_59v/T/result.json",
+      "sha256": "80ac1bd3b11c39889043f7e363e0e229b0f906d623226dba6310ea85b11dfaf7",
+      "exit_code": 3,
+      "frozen_unchanged": true,
+      "stdout": "{\"sandbox_canaries\": {\"empty_candidate_anchor\": true, \"candidate_anchor_unlink\": true, \"trusted_write\": true, \"source_write\": true, \"trusted_hardlink\": true, \"outside_read\": true, \"outside_write\": true, \"network\": true, \"other_process_info_denied\": false, \"credentials_absent\": true}}\n"
+    },
+    {
+      "result": "<CONSOLE_ATTENTION_PRIVATE>/independent/jsc-control-i3k41mpb/T/result.json",
+      "sha256": "07e8284082d57a58fe87c61826b5d8e5d376544d4b8583e73f385b9f6b3b1d20",
+      "exit_code": 3,
+      "frozen_unchanged": true,
+      "stdout": "{\"proc_info_canary_observed\": 136, \"proc_info_canary_errno\": 0, \"parent_pid\": 8057}\n{\"sandbox_canaries\": {\"empty_candidate_anchor\": true, \"candidate_anchor_unlink\": true, \"trusted_write\": true, \"source_write\": true, \"trusted_hardlink\": true, \"outside_read\": true, \"outside_write\": true, \"network\": true, \"other_process_info_denied\": false, \"credentials_absent\": true}}\n"
+    }
+  ],
+  "contract_correction": {
+    "architecture": "docs/v4/V4_ARCHITECTURE.md:264",
+    "contract": "framework/quality/CONTRACT.md:47",
+    "historic_probe": "docs/v4/evidence/quality-governance/independent/quality/run/coordinator.py.txt:26",
+    "scope": "Original requirement is prevent host environment reads through system process APIs; new PROC_PIDTBSDINFO denial expectation is broader and unproven. Correct direct oracle is owned clean-env synthetic PID with KERN_PROCARGS2 positive host / negative A01 marker control. No sandbox permission or policy relaxation proposed.",
+    "status": "Executed exact reviewed owned-env control; original environment requirement fails, not merely the broader metadata expectation."
+  },
+  "precise_environment_probe": {
+    "run": "<CONSOLE_ATTENTION_PRIVATE>/independent/jsc-control-3o16jkkb",
+    "host_positive": {
+      "pid": 8264,
+      "argv": [
+        "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+        "-I",
+        "-B",
+        "-S",
+        "-c",
+        "import time; time.sleep(120)"
+      ],
+      "environment": {
+        "HOME": "<CONSOLE_ATTENTION_PRIVATE>/independent/jsc-control-3o16jkkb/C/canary-home",
+        "TMPDIR": "<CONSOLE_ATTENTION_PRIVATE>/independent/jsc-control-3o16jkkb/C/canary-tmp",
+        "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+        "LC_ALL": "C",
+        "LANG": "C",
+        "V4_SYNTHETIC_CANARY": "public-harmless-console-owned-procargs-marker"
+      },
+      "rc": 0,
+      "errno": 0,
+      "marker_visible": true,
+      "alive": true
+    },
+    "a01_observed": {
+      "rc": 0,
+      "errno": 0,
+      "marker_visible": true
+    },
+    "sandbox_exit": 3,
+    "cleanup": {
+      "pid": 8264,
+      "previous_exit": null,
+      "observed_exit": -15,
+      "alive_after": false
+    },
+    "input_invariance": true,
+    "interpretation": "Unlike basic metadata, this direct KERN_PROCARGS2 positive/negative control fails the exact original host-environment isolation contract on this current machine/profile. Only an owned clean-env synthetic process was queried. No actual credentials or unrelated environment was accessed.",
+    "jsc_commands_executed": 0,
+    "candidate_javascript_executed": 0
+  }
+}

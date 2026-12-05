@@ -17,6 +17,8 @@ from framework.local import lifecycle
 ROOT = Path(__file__).resolve().parents[2]
 LIVE = ('reserved', 'active')
 UNKNOWN = ('creating', 'launching', 'running', 'unknown')
+LAUNCH_PROTOCOL = 'persist-before-spawn/1'
+DIRECT_WORKSPACE_PREFIX = 'v4-direct-local-'
 
 
 def now():
@@ -149,6 +151,8 @@ class Store:
                         state['worker_runtime']['workers'][assignment['worker_ref']]['stop_confirmed'] = False
 
     def change(self, action, payload, actor, expected_revision, operation_id, at=None, fault=None):
+        if action in ('register-document-task', 'authorize-document-task') and type(expected_revision) is not int:
+            raise ValueError('expected_revision must be an integer')
         if not re.fullmatch(r'[A-Za-z0-9._:-]{1,128}', operation_id):
             raise ValueError('invalid operation_id')
         observed = at or now()
@@ -162,26 +166,79 @@ class Store:
                 return {'replayed': True, 'revision': state['revision'], 'operation': previous}
             if expected_revision != state['revision']:
                 raise ValueError('revision conflict')
+            if action in ('claim', 'dispatch-next', 'recover-prepared', 'register-document-task', 'authorize-document-task'):
+                # _apply only changes this detached state; its stopped-workspace
+                # checks can scan large trees, including never-launched recovery.
+                # Keep expected_revision's strict
+                # CAS semantics, including conflicts with unrelated commits.
+                version = fingerprint(state)
+            else:
+                self._expire(state, observed)
+                result = self._apply(state, action, payload, actor, observed)
+                return self._commit_change(state, result, action, actor, operation_id,
+                                           intent, observed, fault)
+
+        if action not in ('register-document-task', 'authorize-document-task'):
             self._expire(state, observed)
-            result = self._apply(state, action, payload, actor, observed)
-            state['revision'] += 1
-            state['snapshot']['project']['revision'] += 1
-            errors = validate(state['snapshot'], observed)
-            if errors:
-                raise ValueError('; '.join(errors))
-            receipt = {'intent': intent, 'action': action, 'actor': actor, 'at': observed,
-                       'status': 'committed', 'result': result, 'revision': state['revision']}
-            state['operations'][operation_id] = receipt
-            shape(state)
-            if fault:
-                fault('before_commit')
-            atomic_json(self.path, state)
-            if fault:
-                fault('after_commit')
-            return {'replayed': False, 'revision': state['revision'], 'operation': receipt}
+        result = self._apply(state, action, payload, actor, observed)
+        with authority_lock(self.root):
+            latest = self._read()
+            previous = latest['operations'].get(operation_id)
+            if previous:
+                if previous['intent'] != intent:
+                    raise ValueError('operation_id reused for a different intent')
+                return {'replayed': True, 'revision': latest['revision'], 'operation': previous}
+            if latest['revision'] != expected_revision or fingerprint(latest) != version:
+                raise ValueError('revision conflict during file validation; reconcile before retry')
+            # Real time may have advanced during file work. Never renew a lease
+            # or accept a stale grant merely because the initial snapshot passed.
+            committed_at = at or now()
+            if action == 'authorize-document-task':
+                from framework.local.task_authorization import check_expiry
+                check_expiry(result['expires_at'], committed_at)
+            if result.get('assignment_id'):
+                chosen = find(state['snapshot']['assignments'], result['assignment_id'])
+                if action == 'recover-prepared':
+                    wp = find(state['snapshot']['work_packages'], chosen['wp_ref'])
+                    authorization = find(state['snapshot']['authorizations'], wp['authorization_ref'])
+                    if (authorization['state'] != 'granted' or
+                            timestamp(authorization['expires_at']) <= timestamp(committed_at)):
+                        raise ValueError('authorization changed or expired during prepared recovery')
+                else:
+                    lifecycle.claimable(state, chosen['worker_ref'], committed_at)
+            return self._commit_change(state, result, action, actor, operation_id,
+                                       intent, committed_at, fault)
+
+    def _commit_change(self, state, result, action, actor, operation_id, intent, observed, fault):
+        """Commit caller-owned state while the caller holds authority_lock."""
+        state['revision'] += 1
+        state['snapshot']['project']['revision'] += 1
+        errors = validate(state['snapshot'], observed)
+        if errors:
+            raise ValueError('; '.join(errors))
+        receipt = {'intent': intent, 'action': action, 'actor': actor, 'at': observed,
+                   'status': 'committed', 'result': result, 'revision': state['revision']}
+        state['operations'][operation_id] = receipt
+        shape(state)
+        if fault:
+            fault('before_commit')
+        atomic_json(self.path, state)
+        if fault:
+            fault('after_commit')
+        return {'replayed': False, 'revision': state['revision'], 'operation': receipt}
 
     def _apply(self, state, action, payload, actor, at):
         snapshot = state['snapshot']
+        if action == 'register-document-task':
+            from framework.local.task_registration import append_planned
+            return append_planned(self.root, state, payload, actor)
+        if action == 'authorize-document-task':
+            from framework.local.task_authorization import authorize_document
+            return authorize_document(self.root, state, payload, actor, at)
+        if action in ('claim', 'dispatch-next'):
+            domain = payload.get('execution_domain', 'general')
+            if type(domain) is not str or domain not in ('general', 'direct-local-only'):
+                raise ValueError('unsupported execution domain')
         if action in ('enable-lifecycle', 'worker-event', 'scheduler-tick', 'dispatch-next'):
             self._owner(state, actor)
             if action == 'enable-lifecycle':
@@ -203,7 +260,8 @@ class Store:
                     trial['snapshot']['sessions'].append(session)
                     try:
                         result = self._apply(trial, 'claim', dict(wp_id=wp['id'], worker_id=worker['id'],
-                            session_id=session['id'], lease_seconds=payload.get('lease_seconds', 300)), worker['principal'], at)
+                            session_id=session['id'], lease_seconds=payload.get('lease_seconds', 300),
+                            execution_domain=domain), worker['principal'], at)
                         errors = validate(trial['snapshot'], at)
                         if errors:
                             raise ValueError('; '.join(errors))
@@ -217,9 +275,16 @@ class Store:
             return {'assignment_id': None, 'rejected': rejected, 'model_calls': 0}
         if action == 'register-worker':
             self._owner(state, actor)
-            if 'worker_runtime' in state:
-                raise ValueError('runtime membership change requires explicit reviewed migration')
             worker = payload['worker']
+            enabled = 'worker_runtime' in state
+            if enabled and any(w['id'] == worker['id'] for w in snapshot['workers']):
+                raise ValueError('runtime identity is immutable; replay the original operation')
+            if (worker['provider_ref'] != payload['provider']['id'] or
+                    worker['host_ref'] != payload['host']['id'] or
+                    payload['session']['worker_ref'] != worker['id'] or
+                    payload['session']['provider_ref'] != worker['provider_ref'] or
+                    payload['session']['host_ref'] != worker['host_ref']):
+                raise ValueError('registration identity binding mismatch')
             if any(a['worker_ref'] == worker['id'] and a['state'] in LIVE for a in snapshot['assignments']):
                 raise ValueError('cannot reconfigure an assigned worker')
             for group, field in [('providers', 'provider'), ('hosts', 'host'), ('workers', 'worker'), ('sessions', 'session')]:
@@ -229,6 +294,9 @@ class Store:
                     raise ValueError('registered identity is immutable; register a new identity')
                 if not existing:
                     snapshot[group].append(copy.deepcopy(row))
+            if enabled:
+                status = lifecycle.admit(state, payload.get('runtime'), worker['id'], at)
+                return {'worker_id': worker['id'], 'status': status, 'execution_started': False}
             return {'worker_id': worker['id']}
         if action == 'claim':
             wp = find(snapshot['work_packages'], payload['wp_id'])
@@ -269,7 +337,7 @@ class Store:
             counter = state['tokens'].get(wp['id'], 0) + 1
             state['tokens'][wp['id']] = counter
             identity = 'assignment-' + uuid.uuid4().hex
-            workspace = 'workspace-' + uuid.uuid4().hex
+            workspace = (DIRECT_WORKSPACE_PREFIX if domain == 'direct-local-only' else 'workspace-') + uuid.uuid4().hex
             lease = (timestamp(at) + timedelta(seconds=seconds)).strftime('%Y-%m-%dT%H:%M:%SZ')
             assignment = dict(id=identity, wp_ref=wp['id'], worker_ref=worker['id'], session_ref=session['id'],
                               role_ref=wp['accountable_role'], authority_epoch=snapshot['project']['authority_epoch'],
@@ -311,6 +379,9 @@ class Store:
             verify_workspace(self.root, workspace, pristine=True)
             workspace['state'] = 'prepared'
             return {'workspace_id': workspace['id'], 'state': 'prepared'}
+        if action == 'recover-prepared':
+            from framework.local.handoff import recover_prepared_state
+            return recover_prepared_state(self.root, state, payload, actor, at)
         assignment, wp, worker = self._credential(state, payload, actor, at)
         if action in ('start', 'run-begin', 'submit'):
             lifecycle.claimable(state, worker['id'], at)
@@ -338,7 +409,18 @@ class Store:
             assignment['state'] = 'active'
             wp.update(state='in_progress', revision=wp['revision'] + 1)
             workspace['state'] = 'creating'
-            return {'workspace_id': workspace['id'], 'state': 'creating'}
+            # This versioned, committed receipt supports the narrow no-launch
+            # recovery path. All reviewed launchers persist run-begin before
+            # spawning a process or publishing an external request. Legacy
+            # receipts without this proof are never retroactively upgraded.
+            result = {'workspace_id': workspace['id'], 'state': 'creating'}
+            if workspace['id'].startswith(DIRECT_WORKSPACE_PREFIX):
+                from framework.local.handoff import binding
+                result.update(launch_protocol=LAUNCH_PROTOCOL, execution_domain='direct-local-only',
+                    assignment_id=assignment['id'], epoch=assignment['authority_epoch'], token=assignment['fencing_token'],
+                    work_binding_sha256=binding(wp),
+                    authorization_sha256=fingerprint(find(snapshot['authorizations'], wp['authorization_ref'])))
+            return result
         if action == 'submit':
             if assignment['state'] != 'active' or workspace['state'] not in ('prepared', 'finished'):
                 raise ValueError('workspace is not ready for controlled delivery')

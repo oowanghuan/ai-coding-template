@@ -1,0 +1,51 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "time": "2026-12-04T08:42:44.889075+00:00",
+  "exact_commit": "3c3bf1019063dc10e196c778510d29259f0981e4",
+  "baseline": "e1f868265f835b14fecd966b0097b330fb5b7eea",
+  "decision": "GO SOURCE-only",
+  "functional_acceptance": "BLOCKED",
+  "runtime_admission": false,
+  "source_changed_files": 11,
+  "source_inputs_bound": 22,
+  "prepared_not_run": {
+    "backend_methods": 11,
+    "flow_client_form_checks": 16,
+    "added_full_blocker_detail_cases": 4
+  },
+  "actual_execution": {
+    "candidate_imports": 0,
+    "python_behavior_tests": 0,
+    "javascript": 0,
+    "javascript_parser": 0,
+    "browser": 0,
+    "server": 0,
+    "container": 0,
+    "provider": 0
+  },
+  "actual_static_methods": [
+    "stdlib read/hash",
+    "Git immutable object reads",
+    "Python ast.parse only",
+    "HTMLParser structural inspection",
+    "model independent source control-flow review"
+  ],
+  "resolved_findings": [
+    "R1",
+    "R2",
+    "L1",
+    "R4",
+    "R5",
+    "R6",
+    "Advisor7404884423"
+  ],
+  "remaining_obligations": [
+    "admitted runtime",
+    "trusted bootstrap with durable latest input preservation",
+    "authenticated fixed transport",
+    "cross-instance/process writer fencing and recovery",
+    "actual Store/frontend integration and browser behavior",
+    "execution, independent acceptance and interruption recovery"
+  ],
+  "source_report_sha256": "bfe496e43b7e194b19be0d02bf4f949350071c101c220c1ccff4d061fe389ace"
+}

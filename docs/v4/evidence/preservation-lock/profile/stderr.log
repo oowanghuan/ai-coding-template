@@ -1,0 +1,21 @@
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-a8T6c1OQ' (errno=Operation not permitted)
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-5cj6pvh3' (errno=Operation not permitted)
+test_profile_lock_holds (test_preservation_profile.ProfileTests) ... FAIL
+
+======================================================================
+FAIL: test_profile_lock_holds (test_preservation_profile.ProfileTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/ISOLATED_RUN/T/source/tests/adapters/test_preservation_profile.py", line 45, in test_profile_lock_holds
+    self.assertEqual(observed['state'],'running')
+AssertionError: 'stopped' != 'running'
+- stopped
++ running
+
+
+----------------------------------------------------------------------
+Ran 1 test in 55.563s
+
+FAILED (failures=1)

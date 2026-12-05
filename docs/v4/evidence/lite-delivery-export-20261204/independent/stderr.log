@@ -1,0 +1,30 @@
+test_artifact_changes_between_reads_rejected (test_lite_delivery.DeliveryTests) ... ok
+test_authority_changes_without_revision_bump_during_capture_rejected (test_lite_delivery.DeliveryTests) ... ok
+test_changed_artifact_symlink_hardlink_and_parent_symlink_rejected (test_lite_delivery.DeliveryTests) ... ok
+test_changed_request_or_unknown_operation_cannot_reuse_receipt (test_lite_delivery.DeliveryTests) ... ok
+test_complete_journey_and_cli_export_without_acceptance_or_authority_write (test_lite_delivery.DeliveryTests) ... ok
+test_duplicate_json_and_linked_input_rejected_by_cli (test_lite_delivery.DeliveryTests) ... ok
+test_expiration_during_capture_rejected (test_lite_delivery.DeliveryTests) ... ok
+test_stale_current_definition_epoch_receipt_and_unknown_execution_rejected (test_lite_delivery.DeliveryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.528s
+
+OK
+test_ambiguous_receipt_and_forged_owner_provenance_rejected (<run_path>.IndependentDeliveryTests) ... ok
+test_authority_duplicate_and_nonfinite_json_rejected (<run_path>.IndependentDeliveryTests) ... ok
+test_authority_hardlink_and_symlink_rejected (<run_path>.IndependentDeliveryTests) ... ok
+test_cli_nonfinite_and_hardlinked_request_rejected (<run_path>.IndependentDeliveryTests) ... ok
+test_current_grant_mutations_and_stale_fence_rejected (<run_path>.IndependentDeliveryTests) ... ok
+test_expired_at_first_binding_read_cannot_export (<run_path>.IndependentDeliveryTests) ... ok
+test_final_state_capture_detects_change_after_final_artifact_read (<run_path>.IndependentDeliveryTests) ... ok
+test_inplace_edit_between_descriptor_stats_rejected (<run_path>.IndependentDeliveryTests) ... ok
+test_late_file_edit_documents_cooperative_not_atomic_capture (<run_path>.IndependentDeliveryTests) ... ok
+test_multiple_exports_preserve_authority_and_acceptance (<run_path>.IndependentDeliveryTests) ... ok
+test_nonregular_traversal_and_oversized_artifacts_rejected (<run_path>.IndependentDeliveryTests) ... ok
+test_receipt_revision_order_and_noncommitted_status_rejected (<run_path>.IndependentDeliveryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 8.014s
+
+OK

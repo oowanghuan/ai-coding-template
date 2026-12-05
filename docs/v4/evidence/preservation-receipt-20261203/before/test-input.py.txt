@@ -1,0 +1,31 @@
+"""Original preservation receipt binding; isolated synthetic observations only."""
+import unittest
+
+import test_reconciliation as shared
+from framework.local import handoff
+
+
+class PreservationReceiptTests(unittest.TestCase):
+    for _name in ('setUp', 'initial', 'state', 'change', 'result', 'enable', 'event',
+                  'claim', 'stop_owned', 'bound', 'start', 'finish', 'prepare_factory',
+                  'bind', 'job', 'preserve', 'finished', 'controller', 'recover', 'prepared_recovery'):
+        locals()[_name] = getattr(shared.ReconciliationTests, _name)
+    del _name
+    observer = staticmethod(shared.ReconciliationTests.observer)
+
+    def test_ordinary_checkpoint_cannot_replace_original_preservation_receipt(self):
+        job, record = self.finished()
+        original = self.preserve(job, record, remaining=['original unfinished work'])
+        later = handoff.checkpoint(self.root, job['authority'], 'principal-a',
+            completed=['unreviewed replacement narrative'], remaining=['different task'])
+        self.assertNotEqual(original['checkpoint_id'], later['checkpoint_id'])
+        before = self.store.path.read_bytes(); observations = []
+        def observe(request):
+            observations.append(request); return self.observer(request)
+        with self.assertRaises(ValueError): self.recover(job, record, observe)
+        self.assertEqual(observations, [])
+        self.assertEqual(before, self.store.path.read_bytes())
+        workspace = self.state()['workspaces'][job['authority']['workspace_id']]
+        self.assertEqual(workspace['state'], 'unknown')
+        self.assertEqual(workspace['checkpoint']['path'], later['path'])
+        self.assertTrue((self.root / original['path']).exists())

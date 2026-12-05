@@ -1,0 +1,29 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "created_at": "2026-12-04T07:29:13.865953+00:00",
+  "baseline": "e1f868265f835b14fecd966b0097b330fb5b7eea",
+  "method": "read-only source review; stdlib reading/hashing only",
+  "baseline_inputs": {
+    "framework/local/intake.py": "b2c724b3c7e91f19be39476ba0a85cc6dbd051ea5fb15ccd4ee80fc4f4729f17",
+    "framework/local/task_registration.py": "ebbfedcbb6cbf7443fd59117a86c062c13fcc5ea469786b070869506cb9b6504",
+    "framework/local/task_authorization.py": "6b5b86673d7f5645067d965c4c7b3d3e1ec90755fed733b1dc828d270301886b",
+    "framework/local/store.py": "4733dd8bde188e4d660d2db7bbb5b5834be98681ad1fe360f17387f3a21393cc",
+    "framework/lite/delivery.py": "21f6365f96ff2949a768f4b1f36a8d3dca5758550f5f2502d6c6e33a826ad397",
+    "apps/resource-console/app.js": "e82ef5705edb931891658e3ccea40bb925c2fb5d0bc24cc530091c417bd2f0d8",
+    "docs/v4/OWNER_DECISIONS.md": "73b6b1375065227e2cce24fa8872c882682f40bd3a7248da16e2eb309e8ad198"
+  },
+  "risk_focus": [
+    "trusted bootstrap fixes fixture root/project/actor/allowed scope; browser cannot provide authority fields",
+    "exact three-field draft plus opaque handles only, strict shapes and bounded literal document selectors",
+    "external trusted approval binds exact complete draft; click is not Owner approval; missing/expired/mismatched approval blocked",
+    "Store original transaction/CAS and opID/payload provenance preserved; transport unknown never rekeyed/replayed as fresh",
+    "transport journal persistent but not second task or approval authority",
+    "stale/cross-bootstrap/project handles rejected; editing form invalidates old preview; async response not cancellation of issued write",
+    "imported snapshot/demo never creates controller binding; no arbitrary root/RPC/shell/host refs or review pins",
+    "registration is planned task only, grant is finite permission not current execution admission or acceptance"
+  ],
+  "behavioral_tests": "not_run",
+  "candidate_imports": 0,
+  "candidate_execution": 0,
+  "browser_server_container_provider_calls": 0
+}

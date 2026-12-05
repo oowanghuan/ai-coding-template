@@ -14,7 +14,7 @@ from framework.local.external import run_external
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['init', 'inspect', 'register-worker', 'claim', 'start', 'heartbeat',
+    parser.add_argument('action', choices=['init', 'inspect', 'register-worker', 'register-document-task', 'authorize-document-task', 'claim', 'start', 'heartbeat',
                                          'release', 'revoke', 'reconcile', 'submit', 'run', 'run-external'])
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--actor')

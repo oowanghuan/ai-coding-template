@@ -1,0 +1,1156 @@
+[
+  {
+    "argv": [
+      "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "-B",
+      "-S",
+      "<PRIVATE_EVIDENCE>/run-y_colknh/T/source/scripts/v4_lite.py",
+      "export-delivery",
+      "--root",
+      "<PRIVATE_EVIDENCE>/run-y_colknh/C/tmp/tmpcigbhbhz/project",
+      "--input",
+      "<PRIVATE_EVIDENCE>/run-y_colknh/C/tmp/tmpcigbhbhz/cli-input-1.json"
+    ],
+    "input": {
+      "registration": {
+        "operation_id": "registered",
+        "payload": {
+          "format": "lite-task-draft/1",
+          "request": {
+            "goal": "Write a welcoming introduction",
+            "allowed_paths": [
+              "docs/welcome.md"
+            ],
+            "acceptance": {
+              "positive": [
+                "Describe the project in one paragraph"
+              ],
+              "negative": [
+                "Do not change any executable or configuration"
+              ]
+            }
+          },
+          "context": {
+            "project_id": "lite-fixture",
+            "authority_revision": 0,
+            "authority_sha256": "d03c69d6986002e576df6afa4a4092af575f1b9092300a394e3637fddf19bcf9",
+            "baseline_sha": "973ba46a8a72b69fb6cd9d822d78c51f1f237271",
+            "guide": {
+              "path": ".ai-org/versions/0.2.1-preview/BOOTSTRAP.md",
+              "sha256": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+              "version": "0.2.1-preview"
+            },
+            "scope": [
+              {
+                "path": "docs/welcome.md",
+                "exists": true,
+                "sha256": "e3d7e69d78650dadebeb3696cf3fbb59fbcfa07510344123ae1279d6bad51d22",
+                "mode": 420
+              }
+            ]
+          },
+          "work_package": {
+            "id": "WP-DOC-a764294db67027e9d3d8",
+            "project_id": "lite-fixture",
+            "kind": "spec",
+            "title": "Write a welcoming introduction",
+            "objective": "Write a welcoming introduction",
+            "deliverables": [
+              "docs/welcome.md"
+            ],
+            "goal_refs": [
+              "GOAL-a764294db67027e9d3d8"
+            ],
+            "requirement_refs": [
+              "REQ-a764294db67027e9d3d8"
+            ],
+            "accountable_role": "role-owner",
+            "implementer": null,
+            "reviewer": null,
+            "acceptor": null,
+            "merger": null,
+            "dependencies": [],
+            "authorization_ref": null,
+            "baseline_sha": "973ba46a8a72b69fb6cd9d822d78c51f1f237271",
+            "spec_refs": [
+              {
+                "path": ".ai-org/versions/0.2.1-preview/BOOTSTRAP.md",
+                "sha256": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+                "version": "0.2.1-preview"
+              }
+            ],
+            "inputs": [],
+            "allowed_paths": [
+              "docs/welcome.md"
+            ],
+            "forbidden_paths": [
+              ".git/",
+              ".ai-org/"
+            ],
+            "external_effects": [],
+            "positive_criteria": [
+              "Describe the project in one paragraph"
+            ],
+            "negative_criteria": [
+              "Do not change any executable or configuration"
+            ],
+            "risk": "medium",
+            "rollback": "Preserve worktree; revert reviewed commit",
+            "test_strategy": "Proposed git diff --check plus review of explicit acceptance criteria; not run",
+            "state": "planned",
+            "revision": 0,
+            "blocking_conditions": [
+              "Risk classification and execution authorization have not been confirmed"
+            ],
+            "assignment_ref": null,
+            "checkpoint_ref": null,
+            "handoff_refs": [],
+            "submitted_sha": null,
+            "evidence_refs": [],
+            "review_refs": [],
+            "required_milestones": [
+              "review_passed",
+              "spec_ratified",
+              "archived"
+            ],
+            "milestones": {
+              "review_passed": {
+                "status": "pending",
+                "subject_sha": null,
+                "evidence_refs": [],
+                "signer": null,
+                "reason": null
+              },
+              "spec_ratified": {
+                "status": "pending",
+                "subject_sha": null,
+                "evidence_refs": [],
+                "signer": null,
+                "reason": null
+              },
+              "archived": {
+                "status": "pending",
+                "subject_sha": null,
+                "evidence_refs": [],
+                "signer": null,
+                "reason": null
+              }
+            },
+            "change_reason": null
+          },
+          "proposed_checks": [
+            {
+              "argv": [
+                "git",
+                "diff",
+                "--check"
+              ],
+              "basis": "existing Git baseline",
+              "status": "not_run",
+              "coverage": "tracked diff only; new file contents require separate acceptance review"
+            },
+            {
+              "kind": "acceptance-review",
+              "basis": "user criteria",
+              "status": "not_run"
+            }
+          ],
+          "test_results": null,
+          "risk_assessment": "unconfirmed",
+          "execution_authorized": false,
+          "registered": false,
+          "provider_live": false,
+          "authority_written": false,
+          "operational_files_created": [],
+          "next_action": "Review draft classification; this entry does not implement task registration or execution"
+        }
+      },
+      "authorization": {
+        "operation_id": "authorized",
+        "payload": {
+          "registration_operation_id": "registered",
+          "draft": {
+            "format": "lite-task-draft/1",
+            "request": {
+              "goal": "Write a welcoming introduction",
+              "allowed_paths": [
+                "docs/welcome.md"
+              ],
+              "acceptance": {
+                "positive": [
+                  "Describe the project in one paragraph"
+                ],
+                "negative": [
+                  "Do not change any executable or configuration"
+                ]
+              }
+            },
+            "context": {
+              "project_id": "lite-fixture",
+              "authority_revision": 0,
+              "authority_sha256": "d03c69d6986002e576df6afa4a4092af575f1b9092300a394e3637fddf19bcf9",
+              "baseline_sha": "973ba46a8a72b69fb6cd9d822d78c51f1f237271",
+              "guide": {
+                "path": ".ai-org/versions/0.2.1-preview/BOOTSTRAP.md",
+                "sha256": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+                "version": "0.2.1-preview"
+              },
+              "scope": [
+                {
+                  "path": "docs/welcome.md",
+                  "exists": true,
+                  "sha256": "e3d7e69d78650dadebeb3696cf3fbb59fbcfa07510344123ae1279d6bad51d22",
+                  "mode": 420
+                }
+              ]
+            },
+            "work_package": {
+              "id": "WP-DOC-a764294db67027e9d3d8",
+              "project_id": "lite-fixture",
+              "kind": "spec",
+              "title": "Write a welcoming introduction",
+              "objective": "Write a welcoming introduction",
+              "deliverables": [
+                "docs/welcome.md"
+              ],
+              "goal_refs": [
+                "GOAL-a764294db67027e9d3d8"
+              ],
+              "requirement_refs": [
+                "REQ-a764294db67027e9d3d8"
+              ],
+              "accountable_role": "role-owner",
+              "implementer": null,
+              "reviewer": null,
+              "acceptor": null,
+              "merger": null,
+              "dependencies": [],
+              "authorization_ref": null,
+              "baseline_sha": "973ba46a8a72b69fb6cd9d822d78c51f1f237271",
+              "spec_refs": [
+                {
+                  "path": ".ai-org/versions/0.2.1-preview/BOOTSTRAP.md",
+                  "sha256": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+                  "version": "0.2.1-preview"
+                }
+              ],
+              "inputs": [],
+              "allowed_paths": [
+                "docs/welcome.md"
+              ],
+              "forbidden_paths": [
+                ".git/",
+                ".ai-org/"
+              ],
+              "external_effects": [],
+              "positive_criteria": [
+                "Describe the project in one paragraph"
+              ],
+              "negative_criteria": [
+                "Do not change any executable or configuration"
+              ],
+              "risk": "medium",
+              "rollback": "Preserve worktree; revert reviewed commit",
+              "test_strategy": "Proposed git diff --check plus review of explicit acceptance criteria; not run",
+              "state": "planned",
+              "revision": 0,
+              "blocking_conditions": [
+                "Risk classification and execution authorization have not been confirmed"
+              ],
+              "assignment_ref": null,
+              "checkpoint_ref": null,
+              "handoff_refs": [],
+              "submitted_sha": null,
+              "evidence_refs": [],
+              "review_refs": [],
+              "required_milestones": [
+                "review_passed",
+                "spec_ratified",
+                "archived"
+              ],
+              "milestones": {
+                "review_passed": {
+                  "status": "pending",
+                  "subject_sha": null,
+                  "evidence_refs": [],
+                  "signer": null,
+                  "reason": null
+                },
+                "spec_ratified": {
+                  "status": "pending",
+                  "subject_sha": null,
+                  "evidence_refs": [],
+                  "signer": null,
+                  "reason": null
+                },
+                "archived": {
+                  "status": "pending",
+                  "subject_sha": null,
+                  "evidence_refs": [],
+                  "signer": null,
+                  "reason": null
+                }
+              },
+              "change_reason": null
+            },
+            "proposed_checks": [
+              {
+                "argv": [
+                  "git",
+                  "diff",
+                  "--check"
+                ],
+                "basis": "existing Git baseline",
+                "status": "not_run",
+                "coverage": "tracked diff only; new file contents require separate acceptance review"
+              },
+              {
+                "kind": "acceptance-review",
+                "basis": "user criteria",
+                "status": "not_run"
+              }
+            ],
+            "test_results": null,
+            "risk_assessment": "unconfirmed",
+            "execution_authorized": false,
+            "registered": false,
+            "provider_live": false,
+            "authority_written": false,
+            "operational_files_created": [],
+            "next_action": "Review draft classification; this entry does not implement task registration or execution"
+          },
+          "work_package_sha256": "3b452ad3fd0d82538a74290ce6951d0e82a2076b7b4d009c2db2af96c38f8e7b",
+          "work_package_revision": 0,
+          "decision_ref": "fixture-owner-decision:one-document",
+          "expires_at": "2026-12-04T05:32:36Z",
+          "environment_refs": [
+            "host-local"
+          ],
+          "confirmed_risk": "medium"
+        }
+      },
+      "submission": {
+        "operation_id": "submit",
+        "payload": {
+          "assignment_id": "assignment-51e5556e70254699b3bcc5bb1a9a5b16",
+          "epoch": 1,
+          "token": 1,
+          "lease_expires_at": "2026-12-04T05:20:36Z",
+          "workspace_id": "workspace-88cd792a2ee843dbb4e186fe3fc47e52",
+          "path": "docs/welcome.md",
+          "sha256": "a8f7e88c9cfe9cecd38c3f06bcb337261f1430f1ce22bbe49c496c2817ca0b05"
+        }
+      }
+    },
+    "input_sha256": "5907a75fd1d07ce6ea0a6f086f7474f8209eb6d3ff2b77bda34c111fbd4b66d2",
+    "exit_code": 0,
+    "stdout": "{\n  \"format\": \"lite-delivery-export/1\",\n  \"binding\": {\n    \"format\": \"worker-delivery-binding/1\",\n    \"wp_id\": \"WP-DOC-a764294db67027e9d3d8\",\n    \"wp_revision\": 4,\n    \"assignment_id\": \"assignment-51e5556e70254699b3bcc5bb1a9a5b16\",\n    \"worker_id\": \"worker-a\",\n    \"workspace_id\": \"workspace-88cd792a2ee843dbb4e186fe3fc47e52\",\n    \"epoch\": 1,\n    \"token\": 1,\n    \"path\": \"docs/welcome.md\",\n    \"artifact_sha256\": \"a8f7e88c9cfe9cecd38c3f06bcb337261f1430f1ce22bbe49c496c2817ca0b05\",\n    \"baseline_sha\": \"973ba46a8a72b69fb6cd9d822d78c51f1f237271\",\n    \"authority_sha256\": \"cd685c5a93976a28e8c09d0ca8c0e3f406e4728c6173a4a8e840a09165b9ddd1\",\n    \"submit_operation_id\": \"submit\",\n    \"submit_revision\": 10,\n    \"provenance\": \"synthetic_fixture\",\n    \"scope\": \"document-artifact\"\n  },\n  \"authority_sha256\": \"cd685c5a93976a28e8c09d0ca8c0e3f406e4728c6173a4a8e840a09165b9ddd1\",\n  \"content_base64\": \"V2VsY29tZSB0byBhIHByb2plY3Qgd2l0aCBhbiBleHBsaWNpdCBkZWxpdmVyeSBib3VuZGFyeS4K\",\n  \"evidence_level\": \"synthetic_fixture\",\n  \"provider_live\": false,\n  \"engineering_accepted\": false,\n  \"acceptance_status\": \"awaiting_independent_collector_and_gate\",\n  \"authority_written\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "-B",
+      "-S",
+      "<PRIVATE_EVIDENCE>/run-y_colknh/T/source/scripts/v4_lite.py",
+      "prepare-quality",
+      "--root",
+      "<PRIVATE_EVIDENCE>/run-y_colknh/C/tmp/tmpcigbhbhz/project",
+      "--input",
+      "<PRIVATE_EVIDENCE>/run-y_colknh/C/tmp/tmpcigbhbhz/cli-input-2.json"
+    ],
+    "input": {
+      "format": "lite-quality-request/1",
+      "delivery": {
+        "registration": {
+          "operation_id": "registered",
+          "payload": {
+            "format": "lite-task-draft/1",
+            "request": {
+              "goal": "Write a welcoming introduction",
+              "allowed_paths": [
+                "docs/welcome.md"
+              ],
+              "acceptance": {
+                "positive": [
+                  "Describe the project in one paragraph"
+                ],
+                "negative": [
+                  "Do not change any executable or configuration"
+                ]
+              }
+            },
+            "context": {
+              "project_id": "lite-fixture",
+              "authority_revision": 0,
+              "authority_sha256": "d03c69d6986002e576df6afa4a4092af575f1b9092300a394e3637fddf19bcf9",
+              "baseline_sha": "973ba46a8a72b69fb6cd9d822d78c51f1f237271",
+              "guide": {
+                "path": ".ai-org/versions/0.2.1-preview/BOOTSTRAP.md",
+                "sha256": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+                "version": "0.2.1-preview"
+              },
+              "scope": [
+                {
+                  "path": "docs/welcome.md",
+                  "exists": true,
+                  "sha256": "e3d7e69d78650dadebeb3696cf3fbb59fbcfa07510344123ae1279d6bad51d22",
+                  "mode": 420
+                }
+              ]
+            },
+            "work_package": {
+              "id": "WP-DOC-a764294db67027e9d3d8",
+              "project_id": "lite-fixture",
+              "kind": "spec",
+              "title": "Write a welcoming introduction",
+              "objective": "Write a welcoming introduction",
+              "deliverables": [
+                "docs/welcome.md"
+              ],
+              "goal_refs": [
+                "GOAL-a764294db67027e9d3d8"
+              ],
+              "requirement_refs": [
+                "REQ-a764294db67027e9d3d8"
+              ],
+              "accountable_role": "role-owner",
+              "implementer": null,
+              "reviewer": null,
+              "acceptor": null,
+              "merger": null,
+              "dependencies": [],
+              "authorization_ref": null,
+              "baseline_sha": "973ba46a8a72b69fb6cd9d822d78c51f1f237271",
+              "spec_refs": [
+                {
+                  "path": ".ai-org/versions/0.2.1-preview/BOOTSTRAP.md",
+                  "sha256": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+                  "version": "0.2.1-preview"
+                }
+              ],
+              "inputs": [],
+              "allowed_paths": [
+                "docs/welcome.md"
+              ],
+              "forbidden_paths": [
+                ".git/",
+                ".ai-org/"
+              ],
+              "external_effects": [],
+              "positive_criteria": [
+                "Describe the project in one paragraph"
+              ],
+              "negative_criteria": [
+                "Do not change any executable or configuration"
+              ],
+              "risk": "medium",
+              "rollback": "Preserve worktree; revert reviewed commit",
+              "test_strategy": "Proposed git diff --check plus review of explicit acceptance criteria; not run",
+              "state": "planned",
+              "revision": 0,
+              "blocking_conditions": [
+                "Risk classification and execution authorization have not been confirmed"
+              ],
+              "assignment_ref": null,
+              "checkpoint_ref": null,
+              "handoff_refs": [],
+              "submitted_sha": null,
+              "evidence_refs": [],
+              "review_refs": [],
+              "required_milestones": [
+                "review_passed",
+                "spec_ratified",
+                "archived"
+              ],
+              "milestones": {
+                "review_passed": {
+                  "status": "pending",
+                  "subject_sha": null,
+                  "evidence_refs": [],
+                  "signer": null,
+                  "reason": null
+                },
+                "spec_ratified": {
+                  "status": "pending",
+                  "subject_sha": null,
+                  "evidence_refs": [],
+                  "signer": null,
+                  "reason": null
+                },
+                "archived": {
+                  "status": "pending",
+                  "subject_sha": null,
+                  "evidence_refs": [],
+                  "signer": null,
+                  "reason": null
+                }
+              },
+              "change_reason": null
+            },
+            "proposed_checks": [
+              {
+                "argv": [
+                  "git",
+                  "diff",
+                  "--check"
+                ],
+                "basis": "existing Git baseline",
+                "status": "not_run",
+                "coverage": "tracked diff only; new file contents require separate acceptance review"
+              },
+              {
+                "kind": "acceptance-review",
+                "basis": "user criteria",
+                "status": "not_run"
+              }
+            ],
+            "test_results": null,
+            "risk_assessment": "unconfirmed",
+            "execution_authorized": false,
+            "registered": false,
+            "provider_live": false,
+            "authority_written": false,
+            "operational_files_created": [],
+            "next_action": "Review draft classification; this entry does not implement task registration or execution"
+          }
+        },
+        "authorization": {
+          "operation_id": "authorized",
+          "payload": {
+            "registration_operation_id": "registered",
+            "draft": {
+              "format": "lite-task-draft/1",
+              "request": {
+                "goal": "Write a welcoming introduction",
+                "allowed_paths": [
+                  "docs/welcome.md"
+                ],
+                "acceptance": {
+                  "positive": [
+                    "Describe the project in one paragraph"
+                  ],
+                  "negative": [
+                    "Do not change any executable or configuration"
+                  ]
+                }
+              },
+              "context": {
+                "project_id": "lite-fixture",
+                "authority_revision": 0,
+                "authority_sha256": "d03c69d6986002e576df6afa4a4092af575f1b9092300a394e3637fddf19bcf9",
+                "baseline_sha": "973ba46a8a72b69fb6cd9d822d78c51f1f237271",
+                "guide": {
+                  "path": ".ai-org/versions/0.2.1-preview/BOOTSTRAP.md",
+                  "sha256": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+                  "version": "0.2.1-preview"
+                },
+                "scope": [
+                  {
+                    "path": "docs/welcome.md",
+                    "exists": true,
+                    "sha256": "e3d7e69d78650dadebeb3696cf3fbb59fbcfa07510344123ae1279d6bad51d22",
+                    "mode": 420
+                  }
+                ]
+              },
+              "work_package": {
+                "id": "WP-DOC-a764294db67027e9d3d8",
+                "project_id": "lite-fixture",
+                "kind": "spec",
+                "title": "Write a welcoming introduction",
+                "objective": "Write a welcoming introduction",
+                "deliverables": [
+                  "docs/welcome.md"
+                ],
+                "goal_refs": [
+                  "GOAL-a764294db67027e9d3d8"
+                ],
+                "requirement_refs": [
+                  "REQ-a764294db67027e9d3d8"
+                ],
+                "accountable_role": "role-owner",
+                "implementer": null,
+                "reviewer": null,
+                "acceptor": null,
+                "merger": null,
+                "dependencies": [],
+                "authorization_ref": null,
+                "baseline_sha": "973ba46a8a72b69fb6cd9d822d78c51f1f237271",
+                "spec_refs": [
+                  {
+                    "path": ".ai-org/versions/0.2.1-preview/BOOTSTRAP.md",
+                    "sha256": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+                    "version": "0.2.1-preview"
+                  }
+                ],
+                "inputs": [],
+                "allowed_paths": [
+                  "docs/welcome.md"
+                ],
+                "forbidden_paths": [
+                  ".git/",
+                  ".ai-org/"
+                ],
+                "external_effects": [],
+                "positive_criteria": [
+                  "Describe the project in one paragraph"
+                ],
+                "negative_criteria": [
+                  "Do not change any executable or configuration"
+                ],
+                "risk": "medium",
+                "rollback": "Preserve worktree; revert reviewed commit",
+                "test_strategy": "Proposed git diff --check plus review of explicit acceptance criteria; not run",
+                "state": "planned",
+                "revision": 0,
+                "blocking_conditions": [
+                  "Risk classification and execution authorization have not been confirmed"
+                ],
+                "assignment_ref": null,
+                "checkpoint_ref": null,
+                "handoff_refs": [],
+                "submitted_sha": null,
+                "evidence_refs": [],
+                "review_refs": [],
+                "required_milestones": [
+                  "review_passed",
+                  "spec_ratified",
+                  "archived"
+                ],
+                "milestones": {
+                  "review_passed": {
+                    "status": "pending",
+                    "subject_sha": null,
+                    "evidence_refs": [],
+                    "signer": null,
+                    "reason": null
+                  },
+                  "spec_ratified": {
+                    "status": "pending",
+                    "subject_sha": null,
+                    "evidence_refs": [],
+                    "signer": null,
+                    "reason": null
+                  },
+                  "archived": {
+                    "status": "pending",
+                    "subject_sha": null,
+                    "evidence_refs": [],
+                    "signer": null,
+                    "reason": null
+                  }
+                },
+                "change_reason": null
+              },
+              "proposed_checks": [
+                {
+                  "argv": [
+                    "git",
+                    "diff",
+                    "--check"
+                  ],
+                  "basis": "existing Git baseline",
+                  "status": "not_run",
+                  "coverage": "tracked diff only; new file contents require separate acceptance review"
+                },
+                {
+                  "kind": "acceptance-review",
+                  "basis": "user criteria",
+                  "status": "not_run"
+                }
+              ],
+              "test_results": null,
+              "risk_assessment": "unconfirmed",
+              "execution_authorized": false,
+              "registered": false,
+              "provider_live": false,
+              "authority_written": false,
+              "operational_files_created": [],
+              "next_action": "Review draft classification; this entry does not implement task registration or execution"
+            },
+            "work_package_sha256": "3b452ad3fd0d82538a74290ce6951d0e82a2076b7b4d009c2db2af96c38f8e7b",
+            "work_package_revision": 0,
+            "decision_ref": "fixture-owner-decision:one-document",
+            "expires_at": "2026-12-04T05:32:36Z",
+            "environment_refs": [
+              "host-local"
+            ],
+            "confirmed_risk": "medium"
+          }
+        },
+        "submission": {
+          "operation_id": "submit",
+          "payload": {
+            "assignment_id": "assignment-51e5556e70254699b3bcc5bb1a9a5b16",
+            "epoch": 1,
+            "token": 1,
+            "lease_expires_at": "2026-12-04T05:20:36Z",
+            "workspace_id": "workspace-88cd792a2ee843dbb4e186fe3fc47e52",
+            "path": "docs/welcome.md",
+            "sha256": "a8f7e88c9cfe9cecd38c3f06bcb337261f1430f1ce22bbe49c496c2817ca0b05"
+          }
+        }
+      },
+      "quality": {
+        "trusted_root": "<PRIVATE_EVIDENCE>/run-y_colknh/C/tmp/tmpcigbhbhz/quality",
+        "scratch_root": "<PRIVATE_EVIDENCE>/run-y_colknh/C/tmp/tmpcigbhbhz/scratch",
+        "run_id": "cli-document-quality",
+        "capsule": {
+          "subject": {
+            "commit": "6e422c2a052a9ee0ced76077b71d5befc3cb404d",
+            "tree": "4abc1eb6708f6f517bf01d735232fa5e9e019880",
+            "manifest_sha256": "3e60e42591308a2faae29206b0b1047e766720af502fd5eca94ab83ee98aa820"
+          },
+          "manifest": {
+            "artifact.txt": {
+              "sha256": "a8f7e88c9cfe9cecd38c3f06bcb337261f1430f1ce22bbe49c496c2817ca0b05",
+              "mode": "100644"
+            },
+            "check.py": {
+              "sha256": "31fe5496ec802a3028197f41574455172b354f142f85da099bba0d273d0cb4c0",
+              "mode": "100644"
+            },
+            "delivery-binding.json": {
+              "sha256": "5de997d307429950194a2f417c7237abeeddc8c125762761d308c15f022bf37f",
+              "mode": "100644"
+            }
+          },
+          "commit_object": "tree 4abc1eb6708f6f517bf01d735232fa5e9e019880\nauthor Synthetic Delivery Capsule <fixture@example.invalid> 1796361457 +0000\ncommitter Synthetic Delivery Capsule <fixture@example.invalid> 1796361457 +0000\n\nSynthetic document verification capsule; not a Worker code commit\n",
+          "entrypoint": "check.py"
+        },
+        "oracle": {
+          "format": "document-acceptance-oracle/1",
+          "wp_id": "WP-DOC-a764294db67027e9d3d8",
+          "wp_revision": 4,
+          "criteria_ref": "synthetic-independent-spec:welcome-document",
+          "tests": [
+            {
+              "id": "document-acceptance",
+              "required": true,
+              "input": "",
+              "expected_exit": 0,
+              "expected_stdout_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timeout_seconds": 5,
+              "skip_reason": null
+            }
+          ]
+        },
+        "reviewed": {
+          "binding_sha256": "5de997d307429950194a2f417c7237abeeddc8c125762761d308c15f022bf37f",
+          "capsule_sha256": "de0e51a4ef582b367024db742edc383e1f15135490555e6ab003b7cf2e5dfb08",
+          "oracle_sha256": "0dcb5c3c783074ec6999de791a6186ba6ff2f178f383ad103bec6f3d64ad9b37",
+          "collector_sha256": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f"
+        },
+        "python_version": "3.9.6"
+      }
+    },
+    "input_sha256": "81d5b8dde980e8b05ee9df5ce7c63545302f3f0aed1b2e9498e1d444dc3d14e4",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "{\"error\": \"independent oracle identity/pin mismatch\"}\n"
+  },
+  {
+    "argv": [
+      "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "-B",
+      "-S",
+      "<PRIVATE_EVIDENCE>/run-y_colknh/T/source/scripts/v4_lite.py",
+      "prepare-quality",
+      "--root",
+      "<PRIVATE_EVIDENCE>/run-y_colknh/C/tmp/tmpcigbhbhz/project",
+      "--input",
+      "<PRIVATE_EVIDENCE>/run-y_colknh/C/tmp/tmpcigbhbhz/cli-input-3.json"
+    ],
+    "input": {
+      "format": "lite-quality-request/1",
+      "delivery": {
+        "registration": {
+          "operation_id": "registered",
+          "payload": {
+            "format": "lite-task-draft/1",
+            "request": {
+              "goal": "Write a welcoming introduction",
+              "allowed_paths": [
+                "docs/welcome.md"
+              ],
+              "acceptance": {
+                "positive": [
+                  "Describe the project in one paragraph"
+                ],
+                "negative": [
+                  "Do not change any executable or configuration"
+                ]
+              }
+            },
+            "context": {
+              "project_id": "lite-fixture",
+              "authority_revision": 0,
+              "authority_sha256": "d03c69d6986002e576df6afa4a4092af575f1b9092300a394e3637fddf19bcf9",
+              "baseline_sha": "973ba46a8a72b69fb6cd9d822d78c51f1f237271",
+              "guide": {
+                "path": ".ai-org/versions/0.2.1-preview/BOOTSTRAP.md",
+                "sha256": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+                "version": "0.2.1-preview"
+              },
+              "scope": [
+                {
+                  "path": "docs/welcome.md",
+                  "exists": true,
+                  "sha256": "e3d7e69d78650dadebeb3696cf3fbb59fbcfa07510344123ae1279d6bad51d22",
+                  "mode": 420
+                }
+              ]
+            },
+            "work_package": {
+              "id": "WP-DOC-a764294db67027e9d3d8",
+              "project_id": "lite-fixture",
+              "kind": "spec",
+              "title": "Write a welcoming introduction",
+              "objective": "Write a welcoming introduction",
+              "deliverables": [
+                "docs/welcome.md"
+              ],
+              "goal_refs": [
+                "GOAL-a764294db67027e9d3d8"
+              ],
+              "requirement_refs": [
+                "REQ-a764294db67027e9d3d8"
+              ],
+              "accountable_role": "role-owner",
+              "implementer": null,
+              "reviewer": null,
+              "acceptor": null,
+              "merger": null,
+              "dependencies": [],
+              "authorization_ref": null,
+              "baseline_sha": "973ba46a8a72b69fb6cd9d822d78c51f1f237271",
+              "spec_refs": [
+                {
+                  "path": ".ai-org/versions/0.2.1-preview/BOOTSTRAP.md",
+                  "sha256": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+                  "version": "0.2.1-preview"
+                }
+              ],
+              "inputs": [],
+              "allowed_paths": [
+                "docs/welcome.md"
+              ],
+              "forbidden_paths": [
+                ".git/",
+                ".ai-org/"
+              ],
+              "external_effects": [],
+              "positive_criteria": [
+                "Describe the project in one paragraph"
+              ],
+              "negative_criteria": [
+                "Do not change any executable or configuration"
+              ],
+              "risk": "medium",
+              "rollback": "Preserve worktree; revert reviewed commit",
+              "test_strategy": "Proposed git diff --check plus review of explicit acceptance criteria; not run",
+              "state": "planned",
+              "revision": 0,
+              "blocking_conditions": [
+                "Risk classification and execution authorization have not been confirmed"
+              ],
+              "assignment_ref": null,
+              "checkpoint_ref": null,
+              "handoff_refs": [],
+              "submitted_sha": null,
+              "evidence_refs": [],
+              "review_refs": [],
+              "required_milestones": [
+                "review_passed",
+                "spec_ratified",
+                "archived"
+              ],
+              "milestones": {
+                "review_passed": {
+                  "status": "pending",
+                  "subject_sha": null,
+                  "evidence_refs": [],
+                  "signer": null,
+                  "reason": null
+                },
+                "spec_ratified": {
+                  "status": "pending",
+                  "subject_sha": null,
+                  "evidence_refs": [],
+                  "signer": null,
+                  "reason": null
+                },
+                "archived": {
+                  "status": "pending",
+                  "subject_sha": null,
+                  "evidence_refs": [],
+                  "signer": null,
+                  "reason": null
+                }
+              },
+              "change_reason": null
+            },
+            "proposed_checks": [
+              {
+                "argv": [
+                  "git",
+                  "diff",
+                  "--check"
+                ],
+                "basis": "existing Git baseline",
+                "status": "not_run",
+                "coverage": "tracked diff only; new file contents require separate acceptance review"
+              },
+              {
+                "kind": "acceptance-review",
+                "basis": "user criteria",
+                "status": "not_run"
+              }
+            ],
+            "test_results": null,
+            "risk_assessment": "unconfirmed",
+            "execution_authorized": false,
+            "registered": false,
+            "provider_live": false,
+            "authority_written": false,
+            "operational_files_created": [],
+            "next_action": "Review draft classification; this entry does not implement task registration or execution"
+          }
+        },
+        "authorization": {
+          "operation_id": "authorized",
+          "payload": {
+            "registration_operation_id": "registered",
+            "draft": {
+              "format": "lite-task-draft/1",
+              "request": {
+                "goal": "Write a welcoming introduction",
+                "allowed_paths": [
+                  "docs/welcome.md"
+                ],
+                "acceptance": {
+                  "positive": [
+                    "Describe the project in one paragraph"
+                  ],
+                  "negative": [
+                    "Do not change any executable or configuration"
+                  ]
+                }
+              },
+              "context": {
+                "project_id": "lite-fixture",
+                "authority_revision": 0,
+                "authority_sha256": "d03c69d6986002e576df6afa4a4092af575f1b9092300a394e3637fddf19bcf9",
+                "baseline_sha": "973ba46a8a72b69fb6cd9d822d78c51f1f237271",
+                "guide": {
+                  "path": ".ai-org/versions/0.2.1-preview/BOOTSTRAP.md",
+                  "sha256": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+                  "version": "0.2.1-preview"
+                },
+                "scope": [
+                  {
+                    "path": "docs/welcome.md",
+                    "exists": true,
+                    "sha256": "e3d7e69d78650dadebeb3696cf3fbb59fbcfa07510344123ae1279d6bad51d22",
+                    "mode": 420
+                  }
+                ]
+              },
+              "work_package": {
+                "id": "WP-DOC-a764294db67027e9d3d8",
+                "project_id": "lite-fixture",
+                "kind": "spec",
+                "title": "Write a welcoming introduction",
+                "objective": "Write a welcoming introduction",
+                "deliverables": [
+                  "docs/welcome.md"
+                ],
+                "goal_refs": [
+                  "GOAL-a764294db67027e9d3d8"
+                ],
+                "requirement_refs": [
+                  "REQ-a764294db67027e9d3d8"
+                ],
+                "accountable_role": "role-owner",
+                "implementer": null,
+                "reviewer": null,
+                "acceptor": null,
+                "merger": null,
+                "dependencies": [],
+                "authorization_ref": null,
+                "baseline_sha": "973ba46a8a72b69fb6cd9d822d78c51f1f237271",
+                "spec_refs": [
+                  {
+                    "path": ".ai-org/versions/0.2.1-preview/BOOTSTRAP.md",
+                    "sha256": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+                    "version": "0.2.1-preview"
+                  }
+                ],
+                "inputs": [],
+                "allowed_paths": [
+                  "docs/welcome.md"
+                ],
+                "forbidden_paths": [
+                  ".git/",
+                  ".ai-org/"
+                ],
+                "external_effects": [],
+                "positive_criteria": [
+                  "Describe the project in one paragraph"
+                ],
+                "negative_criteria": [
+                  "Do not change any executable or configuration"
+                ],
+                "risk": "medium",
+                "rollback": "Preserve worktree; revert reviewed commit",
+                "test_strategy": "Proposed git diff --check plus review of explicit acceptance criteria; not run",
+                "state": "planned",
+                "revision": 0,
+                "blocking_conditions": [
+                  "Risk classification and execution authorization have not been confirmed"
+                ],
+                "assignment_ref": null,
+                "checkpoint_ref": null,
+                "handoff_refs": [],
+                "submitted_sha": null,
+                "evidence_refs": [],
+                "review_refs": [],
+                "required_milestones": [
+                  "review_passed",
+                  "spec_ratified",
+                  "archived"
+                ],
+                "milestones": {
+                  "review_passed": {
+                    "status": "pending",
+                    "subject_sha": null,
+                    "evidence_refs": [],
+                    "signer": null,
+                    "reason": null
+                  },
+                  "spec_ratified": {
+                    "status": "pending",
+                    "subject_sha": null,
+                    "evidence_refs": [],
+                    "signer": null,
+                    "reason": null
+                  },
+                  "archived": {
+                    "status": "pending",
+                    "subject_sha": null,
+                    "evidence_refs": [],
+                    "signer": null,
+                    "reason": null
+                  }
+                },
+                "change_reason": null
+              },
+              "proposed_checks": [
+                {
+                  "argv": [
+                    "git",
+                    "diff",
+                    "--check"
+                  ],
+                  "basis": "existing Git baseline",
+                  "status": "not_run",
+                  "coverage": "tracked diff only; new file contents require separate acceptance review"
+                },
+                {
+                  "kind": "acceptance-review",
+                  "basis": "user criteria",
+                  "status": "not_run"
+                }
+              ],
+              "test_results": null,
+              "risk_assessment": "unconfirmed",
+              "execution_authorized": false,
+              "registered": false,
+              "provider_live": false,
+              "authority_written": false,
+              "operational_files_created": [],
+              "next_action": "Review draft classification; this entry does not implement task registration or execution"
+            },
+            "work_package_sha256": "3b452ad3fd0d82538a74290ce6951d0e82a2076b7b4d009c2db2af96c38f8e7b",
+            "work_package_revision": 0,
+            "decision_ref": "fixture-owner-decision:one-document",
+            "expires_at": "2026-12-04T05:32:36Z",
+            "environment_refs": [
+              "host-local"
+            ],
+            "confirmed_risk": "medium"
+          }
+        },
+        "submission": {
+          "operation_id": "submit",
+          "payload": {
+            "assignment_id": "assignment-51e5556e70254699b3bcc5bb1a9a5b16",
+            "epoch": 1,
+            "token": 1,
+            "lease_expires_at": "2026-12-04T05:20:36Z",
+            "workspace_id": "workspace-88cd792a2ee843dbb4e186fe3fc47e52",
+            "path": "docs/welcome.md",
+            "sha256": "a8f7e88c9cfe9cecd38c3f06bcb337261f1430f1ce22bbe49c496c2817ca0b05"
+          }
+        }
+      },
+      "quality": {
+        "trusted_root": "<PRIVATE_EVIDENCE>/run-y_colknh/C/tmp/tmpcigbhbhz/quality",
+        "scratch_root": "<PRIVATE_EVIDENCE>/run-y_colknh/C/tmp/tmpcigbhbhz/scratch",
+        "run_id": "cli-document-quality",
+        "capsule": {
+          "subject": {
+            "commit": "0000000000000000000000000000000000000000",
+            "tree": "4abc1eb6708f6f517bf01d735232fa5e9e019880",
+            "manifest_sha256": "3e60e42591308a2faae29206b0b1047e766720af502fd5eca94ab83ee98aa820"
+          },
+          "manifest": {
+            "artifact.txt": {
+              "sha256": "a8f7e88c9cfe9cecd38c3f06bcb337261f1430f1ce22bbe49c496c2817ca0b05",
+              "mode": "100644"
+            },
+            "check.py": {
+              "sha256": "31fe5496ec802a3028197f41574455172b354f142f85da099bba0d273d0cb4c0",
+              "mode": "100644"
+            },
+            "delivery-binding.json": {
+              "sha256": "5de997d307429950194a2f417c7237abeeddc8c125762761d308c15f022bf37f",
+              "mode": "100644"
+            }
+          },
+          "commit_object": "tree 4abc1eb6708f6f517bf01d735232fa5e9e019880\nauthor Synthetic Delivery Capsule <fixture@example.invalid> 1796361457 +0000\ncommitter Synthetic Delivery Capsule <fixture@example.invalid> 1796361457 +0000\n\nSynthetic document verification capsule; not a Worker code commit\n",
+          "entrypoint": "check.py"
+        },
+        "oracle": {
+          "format": "document-acceptance-oracle/1",
+          "wp_id": "WP-DOC-a764294db67027e9d3d8",
+          "wp_revision": 4,
+          "criteria_ref": "synthetic-independent-spec:welcome-document",
+          "tests": [
+            {
+              "id": "document-acceptance",
+              "required": true,
+              "input": "",
+              "expected_exit": 0,
+              "expected_stdout_sha256": "a8f7e88c9cfe9cecd38c3f06bcb337261f1430f1ce22bbe49c496c2817ca0b05",
+              "timeout_seconds": 5,
+              "skip_reason": null
+            }
+          ]
+        },
+        "reviewed": {
+          "binding_sha256": "5de997d307429950194a2f417c7237abeeddc8c125762761d308c15f022bf37f",
+          "capsule_sha256": "de0e51a4ef582b367024db742edc383e1f15135490555e6ab003b7cf2e5dfb08",
+          "oracle_sha256": "0dcb5c3c783074ec6999de791a6186ba6ff2f178f383ad103bec6f3d64ad9b37",
+          "collector_sha256": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f"
+        },
+        "python_version": "3.9.6"
+      }
+    },
+    "input_sha256": "ada9a30735f55cb7b7f8c0df18496b107f4fcc6f8d4f3eee148d46e4e5a798fe",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "{\"error\": \"reviewed capsule pin mismatch\"}\n"
+  }
+]

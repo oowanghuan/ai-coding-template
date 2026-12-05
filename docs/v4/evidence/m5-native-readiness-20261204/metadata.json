@@ -1,0 +1,175 @@
+{
+  "identity": "/root/native_readiness",
+  "scope": "read-only installed CLI metadata and explicit existing local Docker socket; no model/container mutations",
+  "started_at": "2026-12-04T04:00:30.725870+00:00",
+  "finished_at": "2026-12-04T04:00:34.247378+00:00",
+  "binaries": [
+    {
+      "name": "codex",
+      "invoked": "<HOME>/.local/bin/codex",
+      "resolved": "<HOME>/.codex/packages/standalone/releases/0.173.0-aarch64-apple-darwin/bin/codex",
+      "size": 290131264,
+      "sha256": "c1b28ffe0db1902e6b4e0c8c7df8c028cd0f4509e248ed13e0008bd3923df6f2"
+    },
+    {
+      "name": "claude",
+      "invoked": "<HOME>/.local/bin/claude",
+      "resolved": "<HOME>/.local/share/claude/versions/2.1.336",
+      "size": 410002496,
+      "sha256": "5ff7d132ea6b4c7bed79e6d51d617585a7e3dd24b69bec55904fbed685e47772"
+    },
+    {
+      "name": "docker",
+      "invoked": "/usr/local/bin/docker",
+      "resolved": "/Applications/Docker.app/Contents/Resources/bin/docker",
+      "size": 33193040,
+      "sha256": "d47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9"
+    }
+  ],
+  "socket": {
+    "path": "<HOME>/.docker/run/docker.sock",
+    "exists": true,
+    "is_socket": true
+  },
+  "environment_keys": [
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "PATH"
+  ],
+  "commands": [
+    {
+      "name": "codex-version",
+      "argv": [
+        "<HOME>/.codex/packages/standalone/releases/0.173.0-aarch64-apple-darwin/bin/codex",
+        "--version"
+      ],
+      "started_at": "2026-12-04T04:00:30.725870+00:00",
+      "finished_at": "2026-12-04T04:00:30.738499+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "0ca9f75a053f36e362471d0643e8810a6714ea2c9e496ac83243264b4a4e1ea6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "codex-help",
+      "argv": [
+        "<HOME>/.codex/packages/standalone/releases/0.173.0-aarch64-apple-darwin/bin/codex",
+        "--help"
+      ],
+      "started_at": "2026-12-04T04:00:30.738513+00:00",
+      "finished_at": "2026-12-04T04:00:30.748749+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "d38f0c75ef44deb9f6f3f40c3bed05aefc44e36905432361c4254a1d799a50bc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "codex-exec-help",
+      "argv": [
+        "<HOME>/.codex/packages/standalone/releases/0.173.0-aarch64-apple-darwin/bin/codex",
+        "exec",
+        "--help"
+      ],
+      "started_at": "2026-12-04T04:00:30.748760+00:00",
+      "finished_at": "2026-12-04T04:00:30.758333+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "34ddfe0641ace4caaad89106468d9121bfa81978990eba230dc810985d00310d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "claude-version",
+      "argv": [
+        "<HOME>/.local/share/claude/versions/2.1.336",
+        "--version"
+      ],
+      "started_at": "2026-12-04T04:00:30.758341+00:00",
+      "finished_at": "2026-12-04T04:00:32.967302+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "0319cdd4a3eb5a170666fb2394d767f55657f7dae9c38e3baac7f61b97d4ebbe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "claude-help",
+      "argv": [
+        "<HOME>/.local/share/claude/versions/2.1.336",
+        "--help"
+      ],
+      "started_at": "2026-12-04T04:00:32.967329+00:00",
+      "finished_at": "2026-12-04T04:00:33.034308+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "cdcbe5f3291e36264e6a47fccc7aeace14187203b7992446dcd4a1bbf8977bcc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "docker-client-version",
+      "argv": [
+        "/Applications/Docker.app/Contents/Resources/bin/docker",
+        "--version"
+      ],
+      "started_at": "2026-12-04T04:00:33.034322+00:00",
+      "finished_at": "2026-12-04T04:00:33.047974+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "adc0d6b24e68c6337a4b4ebb9283e951b644a7a5a0c83eaa90b7220e20a83e6b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "docker-server-version",
+      "argv": [
+        "/Applications/Docker.app/Contents/Resources/bin/docker",
+        "--config",
+        "<HOME>/.codex/v4-project-lead/wp301-evidence/m5-readiness-20261204/empty-docker-config",
+        "--host",
+        "unix://<HOME>/.docker/run/docker.sock",
+        "version",
+        "--format",
+        "{{json .}}"
+      ],
+      "started_at": "2026-12-04T04:00:33.047987+00:00",
+      "finished_at": "2026-12-04T04:00:33.060961+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "3b79ce4918c19cf8650f0eb729fd8c4219da4e2f8525cb4fdbdc624c370f1c3c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "docker-security",
+      "argv": [
+        "/Applications/Docker.app/Contents/Resources/bin/docker",
+        "--config",
+        "<HOME>/.codex/v4-project-lead/wp301-evidence/m5-readiness-20261204/empty-docker-config",
+        "--host",
+        "unix://<HOME>/.docker/run/docker.sock",
+        "info",
+        "--format",
+        "{{json .SecurityOptions}}"
+      ],
+      "started_at": "2026-12-04T04:00:33.060978+00:00",
+      "finished_at": "2026-12-04T04:00:33.074888+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "4ee116007ae00bf2c86ad040e719a37b68c0dd08160d5667bf9458b7a5678566",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pinned-image-presence",
+      "argv": [
+        "/Applications/Docker.app/Contents/Resources/bin/docker",
+        "--config",
+        "<HOME>/.codex/v4-project-lead/wp301-evidence/m5-readiness-20261204/empty-docker-config",
+        "--host",
+        "unix://<HOME>/.docker/run/docker.sock",
+        "image",
+        "inspect",
+        "--format",
+        "{{.Id}} {{.Architecture}} {{.Os}} {{json .RepoDigests}}",
+        "docker.io/library/python@sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101"
+      ],
+      "started_at": "2026-12-04T04:00:33.074902+00:00",
+      "finished_at": "2026-12-04T04:00:34.247331+00:00",
+      "exit_code": 1,
+      "stdout_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "stderr_sha256": "8b9b62b854bd40575f0e48aea9a2bb3f54b0e94a28ac64a67c95204c56abee99"
+    }
+  ],
+  "model_calls": 0,
+  "docker_mutations": 0,
+  "credential_reads_requested": 0,
+  "candidate_imports": 0
+}

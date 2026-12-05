@@ -1,0 +1,64 @@
+{
+  "source_commit": "fa97be611f81ac6d9752ddc402f5936ddc40ad0f",
+  "run": "run-y_colknh",
+  "source_inputs": 85,
+  "all_git_inputs_match": true,
+  "cli_tests": {
+    "run": 6,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "existing_gate_negative_fixture_tests": {
+    "run": 2,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "actual_gates": {
+    "negative": {
+      "status": "failed",
+      "reasons": [
+        "case:document-acceptance:observed-check-failed"
+      ],
+      "wp_id": "WP-DOC-72e8f23f33679109b5ce",
+      "wp_revision": 4,
+      "subject": {
+        "commit": "f9d5d8142432e98911415a1a5c453835cbfa49d2",
+        "manifest_sha256": "4e518ed49f50edf581ab60f8cf6ff350b9d170e6ec9ce0f5b1da610840227939",
+        "tree": "74876e2e4f0faf18a21f1d8015dd1354183e98ba"
+      }
+    },
+    "positive": {
+      "status": "passed",
+      "reasons": [],
+      "wp_id": "WP-DOC-a1eb97f228ccf6063635",
+      "wp_revision": 4,
+      "subject": {
+        "commit": "c854c86b230bd7f3babffccce11139b8e6276151",
+        "manifest_sha256": "b7edca14fd5bf2acb8f846e83e9089c8a24d524447b563eaae2eee2e3884b157",
+        "tree": "97ccb4865bdbb7ac59b9886855561bad4ad268e3"
+      }
+    }
+  },
+  "candidate_stage_canaries": [
+    10,
+    10,
+    10
+  ],
+  "actual_collector_subject_canaries": [
+    5,
+    5
+  ],
+  "frozen_unchanged": true,
+  "provider_calls": 0,
+  "host_candidate_imports": 0,
+  "engineering_accepted": false,
+  "initial_unexpected_failures": 0,
+  "original_receipts_preserved": true,
+  "original_authority_bytes_unchanged": true,
+  "scope": "Author synthetic actual CLI export-to-quality-plan-to-Gate integration; no independent acceptance or native execution",
+  "fixture_transport": "Original synthetic project bytes copied through protected T to fresh candidate C solely for A01 test transport; authority hash unchanged; only pre-existing lock mode restored for cooperative inspect. This is not a second runtime store or Project Lead migration.",
+  "trust_semantics": "Independent expected output was specified before executing/capturing the fixture. Reviewed hashes remain controller inputs, not authenticated approvals. Protected source and controller configs are separate from writable C. Only previously independently reviewed collector f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f executed outside candidate sandbox; helper/CLI and Gate ran within A01.",
+  "sanitization": "Private paths replaced. Embedded hashes refer to raw bytes; redacted evidence cannot be replayed against raw pins. FILE-MANIFEST contains both digests."
+}

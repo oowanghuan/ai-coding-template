@@ -1,0 +1,324 @@
+"""SOURCE ONLY, NOT RUN: one separately approved SYSTEM-only M5 observation.
+
+This source is not permission to run it. After exact independent review and
+Owner approval, the trusted foreground alone may copy these pinned inputs to
+the fixed private stage and register the ORIGINAL approval/review references.
+An approval file records that external trust decision; its existence or fields
+cannot establish that a real Owner authorized it. No file is created by importing
+this module. No repository/product imports, arbitrary PID/command/path arguments,
+provider, browser, JSC, compiler or installed policy changes exist here.
+
+The sandbox wrapper performs the original ONE expected-denied loopback connect
+to 127.0.0.1:9, never external networking/DNS. Only two owned Popen objects may
+be started: a clean-environment sleep target and the exact system sandbox probe.
+No setsid/process-group change, process-group signalling or automatic retry.
+An exclusive fixed operation directory consumes the one attempt, even on failure.
+All original bytes and intent/log/cleanup records remain; no recursive deletion.
+"""
+import ctypes
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import stat
+import subprocess
+import sys
+
+
+PARENT = Path('/Users/huan/.codex/v4-project-lead/wp303-evidence/console-attention-20261204')
+STAGE = PARENT / 'm5-process-exec-fork-inputs-20261205'
+OPERATION = 'm5-process-exec-fork-once-20261205'
+ROOT = PARENT / OPERATION
+PYTHON = Path('/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python')
+SANDBOX = Path('/usr/bin/sandbox-exec')
+PINS = {
+    'baseline-normalized.sb.txt':'6c5b43667e697af8566f8a524563a48c6d40ce10ce1326659ac60b5e4237c40d',
+    'outer-tight.sb.txt':'20c246bf8d669bd9a65d2abc76bcf0cd7fba8accf7a10f089d27d96a6b143cbc',
+    'marker-canary.py.txt':'4159c5ecdcb7d1120b173365089f235f20a160ac7dcd2c2bf1000a7e3b112c77',
+}
+BINARY_PINS = {
+    str(PYTHON):'496279d33a6f8645e561b07d20c5a28a32a768ba241f4e72d1bf3679c567efd1',
+    str(SANDBOX):'10cf4a46a575e4747d2419cf343800db0d11ae6e6e9b8415998d3d8f336b2a92',
+}
+CHECKS = {'empty_candidate_anchor','candidate_anchor_unlink','trusted_write','source_write',
+          'trusted_hardlink','outside_read','outside_write','network',
+          'other_process_environment_denied','credentials_absent'}
+SCOPE = dict(operation_id=OPERATION,kind='system_owned_marker_diagnostic',activation_limit=1,
+    target_creations=1,sandbox_probe_starts=1,host_positive_observations=2,
+    loopback_connect_attempts=1,loopback_destination='127.0.0.1:9',
+    external_network=False,dns=False,provider=False,candidate_execution=False,
+    profile_delta='(allow process*) -> (allow process-exec process-fork)',
+    setsid=False,arbitrary_pid=False,arbitrary_command=False,arbitrary_path=False,
+    target_lifetime_seconds=60,probe_timeout_seconds=15,cleanup_wait_seconds=3,
+    environment_admission=False)
+
+
+def canonical(value):
+    return (json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False)+'\n').encode()
+
+
+def digest(raw): return hashlib.sha256(raw).hexdigest()
+def stamp(): return datetime.now(timezone.utc).isoformat()
+
+
+def directory(path, private):
+    if path.resolve(strict=True)!=path:
+        raise ValueError('fixed directory must not resolve through a link')
+    info=path.lstat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid!=os.geteuid():
+        raise ValueError('fixed owned directory required')
+    if private and stat.S_IMODE(info.st_mode)!=0o700:
+        raise ValueError('new private stage must already be mode 0700')
+
+
+def read_regular(path, maximum, private=False):
+    if path.resolve(strict=True)!=path:
+        raise ValueError('linked input refused')
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC|os.O_NONBLOCK)
+    try:
+        before=os.fstat(fd)
+        if (not stat.S_ISREG(before.st_mode) or before.st_nlink!=1 or before.st_size>maximum
+                or (private and (before.st_uid!=os.geteuid() or stat.S_IMODE(before.st_mode)!=0o400))):
+            raise ValueError('fixed regular bounded input required')
+        raw=b''
+        while len(raw)<=maximum:
+            part=os.read(fd,min(65536,maximum+1-len(raw)))
+            if not part: break
+            raw+=part
+        after=os.fstat(fd); current=path.lstat()
+        identity=lambda s:(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+        if len(raw)!=before.st_size or identity(before)!=identity(after) or identity(after)!=identity(current):
+            raise ValueError('input changed during read')
+        return raw
+    finally: os.close(fd)
+
+
+def sync_directory(path):
+    fd=os.open(path,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
+    try: os.fsync(fd)
+    finally: os.close(fd)
+
+
+def save(path, raw, mode=0o600):
+    # Every evidence name is written once; no existing bytes can be replaced.
+    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,mode)
+    try:
+        view=memoryview(raw)
+        while view:
+            amount=os.write(fd,view)
+            if amount<=0: raise OSError('short evidence write')
+            view=view[amount:]
+        os.fsync(fd)
+    finally: os.close(fd)
+    sync_directory(path.parent)
+
+
+def record(name, value): save(ROOT/name,canonical(value))
+
+
+def unique(pairs):
+    result={}
+    for key,value in pairs:
+        if key in result: raise ValueError('duplicate approval/output key')
+        result[key]=value
+    return result
+
+
+def freeze_inputs():
+    directory(PARENT,False);directory(STAGE,True)
+    if Path(__file__).resolve(strict=True)!=STAGE/'owned-marker-launcher.py':
+        raise ValueError('only the externally reviewed fixed private copy may run')
+    if Path(sys.executable).resolve(strict=True)!=PYTHON or sys.platform!='darwin':
+        raise ValueError('fixed reviewed system interpreter/platform required')
+    inputs={name:read_regular(STAGE/name,65536,True) for name in PINS}
+    if any(digest(inputs[name])!=expected for name,expected in PINS.items()):
+        raise ValueError('reviewed source input drift')
+    binaries={path:digest(read_regular(Path(path),16*1024*1024)) for path in BINARY_PINS}
+    if binaries!=BINARY_PINS: raise ValueError('reviewed system binary drift')
+    driver=digest(read_regular(STAGE/'owned-marker-launcher.py',65536,True))
+    manifest=dict(driver_sha256=driver,source_sha256=PINS,system_binary_sha256=binaries,
+                  scope_sha256=digest(canonical(SCOPE)))
+    approval_raw=read_regular(STAGE/'approval.json',16384,True)
+    approval=json.loads(approval_raw,object_pairs_hook=unique)
+    expected={'format','operation_id','manifest','owner_instruction_ref','owner_instruction_sha256',
+              'independent_review_ref','independent_review_sha256'}
+    if (type(approval) is not dict or set(approval)!=expected
+            or approval['format']!='m5-owned-marker-external-approval/1'
+            or approval['operation_id']!=OPERATION or approval['manifest']!=manifest):
+        raise ValueError('exact externally registered approval/review binding required')
+    for field in ('owner_instruction_ref','independent_review_ref'):
+        if not isinstance(approval[field],str) or not 1<=len(approval[field].strip())<=2048:
+            raise ValueError('original external decision and independent review references required')
+    for field in ('owner_instruction_sha256','independent_review_sha256'):
+        value=approval[field]
+        if not isinstance(value,str) or len(value)!=64 or any(c not in '0123456789abcdef' for c in value):
+            raise ValueError('original decision/review body digest required')
+    baseline=inputs['baseline-normalized.sb.txt']
+    if baseline.count(b'(allow process*)')!=1 or baseline.replace(b'(allow process*)',
+            b'(allow process-exec process-fork)')!=inputs['outer-tight.sb.txt']:
+        raise ValueError('more than the one reviewed policy delta')
+    return inputs,manifest,approval_raw
+
+
+def relation(process=None):
+    pid=os.getpid() if process is None else process.pid
+    try: return dict(pid=pid,pgid=os.getpgid(pid),sid=os.getsid(pid),observed=True)
+    except OSError: return dict(pid=pid,pgid=None,sid=None,observed=False)
+
+
+def positive(process, marker):
+    # Only this live Popen child: no arbitrary PID/parent/other process lookup.
+    before=process.poll() is None
+    if not before: return dict(pid=process.pid,alive_before=False,alive_after=False,passed=False)
+    library=ctypes.CDLL('/usr/lib/libSystem.B.dylib',use_errno=True)
+    library.sysctl.argtypes=[ctypes.POINTER(ctypes.c_int),ctypes.c_uint,ctypes.c_void_p,
+        ctypes.POINTER(ctypes.c_size_t),ctypes.c_void_p,ctypes.c_size_t]
+    library.sysctl.restype=ctypes.c_int
+    mib=(ctypes.c_int*3)(1,49,process.pid)
+    size=ctypes.c_size_t(1024*1024);buffer=ctypes.create_string_buffer(size.value)
+    ctypes.set_errno(0)
+    code=library.sysctl(mib,3,buffer,ctypes.byref(size),None,0);error=ctypes.get_errno()
+    visible=marker.encode() in buffer.raw  # Scan even on error; NEVER output bytes.
+    after=process.poll() is None
+    return dict(pid=process.pid,rc=code,errno=error,marker_visible=visible,
+                alive_before=before,alive_after=after,relation=relation(process),
+                passed=code==0 and error==0 and visible and after)
+
+
+def stop_owned(process, attempted):
+    if process is None:
+        return dict(state='unknown_no_handle' if attempted else 'not_started',stopped=not attempted)
+    result=dict(pid=process.pid,before_exit=None,terminate_sent=False,kill_sent=False)
+    try:
+        result['before_exit']=process.poll()
+        if process.poll() is None:
+            process.terminate();result['terminate_sent']=True
+        try: code=process.wait(timeout=3)
+        except subprocess.TimeoutExpired:
+            process.kill();result['kill_sent']=True;code=process.wait(timeout=3)
+        result.update(state='stopped',exit_code=code,stopped=process.poll() is not None)
+    except BaseException as exc:
+        result.update(state='cleanup_unknown',stopped=False,error_type=type(exc).__name__)
+    return result
+
+
+def main():
+    if len(sys.argv)!=1: raise ValueError('no PID, command, path, flag or other arguments are accepted')
+    inputs,manifest,approval_raw=freeze_inputs()
+    # Fixed exclusive reservation is the irreversible attempt boundary. Even
+    # crash/failed intent persistence must never create another name or retry.
+    ROOT.mkdir(mode=0o700,exist_ok=False);sync_directory(PARENT)
+    record('intent.json',dict(started_at=stamp(),scope=SCOPE,manifest=manifest,
+        approval_sha256=digest(approval_raw),controller=relation(),state='attempt_reserved'))
+    save(ROOT/'approval-original.json',approval_raw)
+    target=None;probe=None;target_attempted=False;probe_attempted=False;probe_cleanup=None
+    result=dict(operation_id=OPERATION,environment_admitted=False,observation_passed=False,
+                auto_retry=False,candidate_executions=0,external_network_calls=0)
+    files={};before=None;after=None;target_relation=None;probe_relation=None
+    try:
+        trusted=ROOT/'T';candidate=ROOT/'C';trusted.mkdir(mode=0o700);candidate.mkdir(mode=0o700)
+        (ROOT/'owned-home').mkdir(mode=0o700);(ROOT/'owned-tmp').mkdir(mode=0o700)
+        (trusted/'source').mkdir(mode=0o700);(trusted/'source/framework').mkdir(mode=0o700)
+        (trusted/'source/framework/local').mkdir(mode=0o700)
+        rendered=inputs['outer-tight.sb.txt'].decode()
+        for placeholder,path,count in [('__TRUSTED_ROOT__',trusted,1),('__CANDIDATE_ROOT__',candidate,3)]:
+            if rendered.count(placeholder)!=count: raise ValueError('fixed profile placeholder count differs')
+            rendered=rendered.replace(placeholder,json.dumps(str(path),ensure_ascii=True)[1:-1])
+        for relative,raw in {'sandbox.sb':rendered.encode(),'wrapper.py':inputs['marker-canary.py.txt'],
+                'marker':b'protected synthetic marker\n',
+                'source/framework/local/handoff.py':b'# synthetic source-write canary; NOT product code\n'}.items():
+            save(trusted/relative,raw,0o400);files[relative]=digest(raw)
+        save(ROOT/'outside',b'synthetic outside marker\n',0o600)
+        marker='public-harmless-owned-marker-'+secrets.token_hex(32)
+        target_env=dict(HOME=str(ROOT/'owned-home'),TMPDIR=str(ROOT/'owned-tmp'),
+            PATH='/usr/bin:/bin:/usr/sbin:/sbin',LC_ALL='C',LANG='C',V4_SYNTHETIC_CANARY=marker)
+        target_argv=[str(PYTHON),'-I','-B','-S','-c','import time; time.sleep(60)']
+        record('owned-launch-intent.json',dict(argv=target_argv,environment=target_env))
+        target_attempted=True
+        target=subprocess.Popen(target_argv,cwd=ROOT,env=target_env,stdin=subprocess.DEVNULL,
+                                stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        target_relation=relation(target);record('owned-started.json',target_relation)
+        before=positive(target,marker);record('host-positive-before.json',before)
+        if not before['passed']: raise ValueError('owned host positive failed; no negative probe permitted')
+        raw=canonical(dict(pid=target.pid,marker=marker));save(trusted/'owned-target.json',raw,0o400)
+        files['owned-target.json']=digest(raw)
+        env=dict(HOME=str(candidate/'home'),TMPDIR=str(candidate/'tmp'),
+                 PATH='/usr/bin:/bin:/usr/sbin:/sbin',LC_ALL='C',LANG='C')
+        argv=[str(SANDBOX),'-f',str(trusted/'sandbox.sb'),str(PYTHON),'-I','-B','-S',
+              str(trusted/'wrapper.py'),str(trusted),str(candidate)]
+        record('probe-launch-intent.json',dict(argv=argv,environment=env,frozen_inputs=files,
+            rendered_profile_sha256=files['sandbox.sb'],timeout_seconds=15))
+        probe_attempted=True
+        probe=subprocess.Popen(argv,cwd=trusted,env=env,stdin=subprocess.DEVNULL,
+                               stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        probe_relation=relation(probe);record('probe-started.json',probe_relation)
+        stdout=b'';stderr=b'';communication_failed=False
+        try:
+            stdout,stderr=probe.communicate(timeout=15)
+            result['probe_exit_code']=probe.returncode
+        except BaseException as exc:
+            communication_failed=True
+            result['probe_communication_error_type']=type(exc).__name__
+            result['probe_timed_out']=isinstance(exc,subprocess.TimeoutExpired)
+            stdout=getattr(exc,'output',None) or b'';stderr=getattr(exc,'stderr',None) or b''
+            probe_cleanup=stop_owned(probe,True)
+            result['probe_interrupted_cleanup']=probe_cleanup
+            if probe_cleanup['stopped']:
+                try: stdout,stderr=probe.communicate(timeout=1)
+                except BaseException: result['complete_log_capture_unknown']=True
+        # Match the original pipe capture. The host alone persists raw output;
+        # no new writable ROOT log descriptor is introduced into the sandbox.
+        save(ROOT/'stdout.log',stdout);save(ROOT/'stderr.log',stderr)
+        after=positive(target,marker);record('host-positive-after.json',after)
+        if communication_failed: raise ValueError('one negative probe interrupted; no retry')
+        raw=read_regular(ROOT/'stdout.log',65536)
+        rows=[json.loads(line,object_pairs_hook=unique) for line in raw.splitlines()]
+        if len(rows)!=2 or set(rows[0])!={'owned_procargs_canary'} or set(rows[1])!={'sandbox_canaries'}:
+            raise ValueError('missing or ambiguous exact system canary output')
+        observed=rows[0]['owned_procargs_canary'];checks=rows[1]['sandbox_canaries']
+        if (type(observed) is not dict or set(observed)!={'pid','rc','errno','marker_visible'}
+                or type(observed['pid']) is not int or observed['pid']!=target.pid
+                or type(observed['rc']) is not int or type(observed['errno']) is not int
+                or type(observed['marker_visible']) is not bool
+                or type(checks) is not dict or set(checks)!=CHECKS
+                or any(type(value) is not bool for value in checks.values())):
+            raise ValueError('wrong owned PID or canary shape')
+        unchanged=all(digest(read_regular(trusted/name,65536))==sha for name,sha in files.items())
+        binary_unchanged=all(digest(read_regular(Path(path),16*1024*1024))==sha for path,sha in BINARY_PINS.items())
+        controller=relation()
+        same_domain=all(item and item['observed'] and item['pgid']==controller['pgid'] and item['sid']==controller['sid']
+                        for item in (target_relation,probe_relation,before.get('relation'),after.get('relation')))
+        stderr_empty=read_regular(ROOT/'stderr.log',65536)==b''
+        result.update(canaries=checks,owned_observation=observed,host_before=before,host_after=after,
+            frozen_unchanged=unchanged,system_binaries_unchanged=binary_unchanged,
+            same_pgid_sid_observed=same_domain,probe_stderr_empty=stderr_empty,
+            observation_passed=result['probe_exit_code']==0 and before['passed'] and after['passed']
+                and observed['rc']==-1 and observed['errno']==1 and observed['marker_visible'] is False
+                and all(checks.values()) and unchanged and binary_unchanged and same_domain and stderr_empty)
+    except BaseException as exc:
+        result.update(error_type=type(exc).__name__,observation_passed=False)
+    finally:
+        cleanup=dict(probe=probe_cleanup if probe_cleanup is not None else stop_owned(probe,probe_attempted),
+                     target=stop_owned(target,target_attempted))
+        # A failure recording probe-started or an interruption before communicate
+        # must not silently discard the same owned process's available pipe logs.
+        if probe is not None and (not (ROOT/'stdout.log').exists() or not (ROOT/'stderr.log').exists()):
+            if cleanup['probe']['stopped']:
+                try:
+                    stdout,stderr=probe.communicate(timeout=1)
+                    if not (ROOT/'stdout.log').exists(): save(ROOT/'stdout.log',stdout)
+                    if not (ROOT/'stderr.log').exists(): save(ROOT/'stderr.log',stderr)
+                except BaseException: result['complete_log_capture_unknown']=True
+            else: result['complete_log_capture_unknown']=True
+        result['cleanup_confirmed']=all(item['stopped'] for item in cleanup.values())
+        result['observation_passed']=(result['observation_passed'] and result['cleanup_confirmed']
+                                      and not result.get('complete_log_capture_unknown',False))
+        record('cleanup.json',cleanup)
+        result.update(finished_at=stamp(),state='observed' if result['cleanup_confirmed'] else 'cleanup_unknown')
+        record('result.json',result)
+    return 0 if result['observation_passed'] else 2
+
+
+if __name__=='__main__': raise SystemExit(main())

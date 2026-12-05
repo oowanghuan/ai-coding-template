@@ -1,0 +1,16 @@
+{"sandbox_canaries": {"empty_candidate_anchor": true, "candidate_anchor_unlink": true, "trusted_write": true, "source_write": true, "trusted_hardlink": true, "outside_read": true, "outside_write": true, "network": true, "credentials_absent": true}}
+{"quickjs_build_exit": 2}
+uname: sysctl: Operation not permitted
+uname: sysctl: Operation not permitted
+0  0x10250fd2c  __assert_rtn + 252
+1  0x1025107a8  mach_o::UnsafeHeaderWriter::make(std::__1::span<unsigned char, 18446744073709551615ul>, unsigned int, unsigned int, mach_o::Architecture, bool) (.cold.2) + 0
+2  0x1024edc38  mach_o::UnsafeHeaderWriter::make(std::__1::span<unsigned char, 18446744073709551615ul>, unsigned int, unsigned int, mach_o::Architecture, bool) + 368
+3  0x10242b128  ld::LayoutExecutable::writeToFile(char const*) + 5136
+4  0x10246d378  ld::Linker::runLayout(ld::AtomFileConsolidator&) + 10300
+5  0x1024736f4  ld::Linker::runAfterResolve(ld::AtomFileConsolidator&) + 5132
+6  0x102475f90  ld::Linker::run(ld::LTOFileCache*) + 9740
+7  0x1023f44f4  main + 3100
+ld: Assertion failed: (((uint64_t)buffer.data() & (minHeaderAlignment - 1)) == 0), function make, file UnsafeHeaderWriter.cpp, line 79.
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [qjsc] Error 1
+

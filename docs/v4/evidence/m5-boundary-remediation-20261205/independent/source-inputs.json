@@ -1,0 +1,108 @@
+{
+  "review_sha": "8160eb786f6b3a2092c9ffeee1fc039a99884578",
+  "reviewer": "/root/independent_issue15",
+  "observed_at": "2026-12-05T10:22:38.432683+00:00",
+  "inputs": [
+    {
+      "path": "docs/v4/evidence/m5-boundary-remediation-20261205/AUTHOR.md",
+      "git_blob": "d586be9469284add034b6969d2ab295191c3f318",
+      "sha256": "07f99afbdb21366c3d92fe36123fb91cf02a61f170589612d168413eaf001f44",
+      "bytes": 4902,
+      "working_tree_matches": true
+    },
+    {
+      "path": "docs/v4/evidence/m5-boundary-remediation-20261205/README.md",
+      "git_blob": "baaf3cec49f8d1260a41f377fa2d275071064d63",
+      "sha256": "7783c3f27ff787cb562bcfe8925dfcad95c4c434b85001b5f294104507dcfe5d",
+      "bytes": 2822,
+      "working_tree_matches": true
+    },
+    {
+      "path": "docs/v4/evidence/m5-boundary-remediation-20261205/SOURCE_BINDING.json",
+      "git_blob": "4c4566bf09244a7196288826be7c5f483e7f79be",
+      "sha256": "fbb648c10a7820c36ef61a0f1328ed1fb782cb2da45c2b2a0099b137df607146",
+      "bytes": 2746,
+      "working_tree_matches": true
+    },
+    {
+      "path": "docs/v4/evidence/m5-boundary-remediation-20261205/baseline-normalized.sb.txt",
+      "git_blob": "4179adb423b1dd527f4681e28fd82e49e03c69ab",
+      "sha256": "6c5b43667e697af8566f8a524563a48c6d40ce10ce1326659ac60b5e4237c40d",
+      "bytes": 796,
+      "working_tree_matches": true
+    },
+    {
+      "path": "docs/v4/evidence/m5-boundary-remediation-20261205/candidate/LAUNCH_PLAN.json",
+      "git_blob": "59e29b73919f64cdcdbd8d481ff085290dffff28",
+      "sha256": "7969b1488d9221f10c7d7ed41912f1856f9540e85655f0d19933b91b4507f380",
+      "bytes": 5430,
+      "working_tree_matches": true
+    },
+    {
+      "path": "docs/v4/evidence/m5-boundary-remediation-20261205/candidate/owned-marker-launcher.py.txt",
+      "git_blob": "f18a49812da969da6fb1c475b9a7bd2985a89b5c",
+      "sha256": "59cf908da26681f476f99c51b82346a64449a665e38d584656bb15c474817ed1",
+      "bytes": 18932,
+      "working_tree_matches": true
+    },
+    {
+      "path": "docs/v4/evidence/m5-boundary-remediation-20261205/marker-canary.py.txt",
+      "git_blob": "0f448e28fedfbfbcf723422cbe5e1dcab0eb80e2",
+      "sha256": "4159c5ecdcb7d1120b173365089f235f20a160ac7dcd2c2bf1000a7e3b112c77",
+      "bytes": 1867,
+      "working_tree_matches": true
+    },
+    {
+      "path": "docs/v4/evidence/m5-boundary-remediation-20261205/outer-tight.sb.txt",
+      "git_blob": "a185ccbf6bb2f6fec502aa41eb12fedd022aabff",
+      "sha256": "20c246bf8d669bd9a65d2abc76bcf0cd7fba8accf7a10f089d27d96a6b143cbc",
+      "bytes": 813,
+      "working_tree_matches": true
+    }
+  ],
+  "original_raw_inputs": {
+    "sandbox.sb": {
+      "sha256": "7cc2516b133b51f46b0e1b55b85263d904a4f675715bf14d22d21c5eb5330e3a",
+      "bytes": 1170
+    },
+    "wrapper.py": {
+      "sha256": "7d2eab728e70ce4c6975a22afc1641d6ac96aca87e8508dc011d42bb4ce11386",
+      "bytes": 2718
+    },
+    "stdout.log": {
+      "sha256": "91c2d99009e92ea219caf8a5e11f136718806022ffae0c719cba0ce469600e96",
+      "bytes": 378
+    },
+    "owned-positive-control.json": {
+      "sha256": "72bfc7bdc04c66e4d66b9d056e08aa854afff18cdb88ba183a21986ee7f402f7",
+      "bytes": 773
+    },
+    "owned-cleanup.json": {
+      "sha256": "c8526fdca7a58184dd56acca0170e55000f3d203a5c9c065479b0953d28d8e30",
+      "bytes": 91
+    },
+    "result.json": {
+      "sha256": "35fa470e5f5420f1e8acb0bbe732d0f40020b46531c41f428a294d11f6558652",
+      "bytes": 15303
+    }
+  },
+  "system_binary_sha256": {
+    "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python": "496279d33a6f8645e561b07d20c5a28a32a768ba241f4e72d1bf3679c567efd1",
+    "/usr/bin/sandbox-exec": "10cf4a46a575e4747d2419cf343800db0d11ae6e6e9b8415998d3d8f336b2a92"
+  },
+  "checks": {
+    "git_objects_and_worktree_equal": true,
+    "original_raw_hashes_equal": true,
+    "normalization_exact": true,
+    "single_policy_delta_exact": true,
+    "canary_derivation_and_oracle_change_exact": true,
+    "plan_driver_and_source_pins_equal": true,
+    "scope_hash_equal": true,
+    "python_ast_parsed": 2,
+    "candidate_imports": 0,
+    "candidate_executions": 0,
+    "probe_starts": 0,
+    "tests_run": 0,
+    "policy_changes": 0
+  }
+}

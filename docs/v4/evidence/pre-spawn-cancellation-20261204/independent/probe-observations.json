@@ -1,0 +1,58 @@
+[
+  {
+    "independent_cancelled_probe": "test_completed_recovery_rejects_new_operation_identity",
+    "same_operation_replayed": true,
+    "new_operation_rejected": true,
+    "state_unchanged": true
+  },
+  {
+    "independent_cancelled_probe": "test_declared_external_effects_never_reach_observer",
+    "observer_calls": 0,
+    "unknown_preserved": true,
+    "external_effects_not_fabricated": true
+  },
+  {
+    "independent_cancelled_probe": "test_durable_cancellation_lost_response_recovers_without_spawn",
+    "spawn_calls": 0,
+    "durable_cancellation_readback": true,
+    "original_unknown_retained": true
+  },
+  {
+    "independent_cancelled_probe": "test_higher_fence_restores_actual_bytes_and_delivers_once",
+    "old_token": 1,
+    "new_token": 2,
+    "restored_tracked_bytes": true,
+    "restored_untracked_bytes": true,
+    "logical_delivery_count": 1,
+    "engineering_accepted": false
+  },
+  {
+    "independent_cancelled_probe": "test_new_executor_and_journal_cannot_rearm_shared_reservation",
+    "spawn_calls": 0,
+    "new_journal_attempt_rejected": true,
+    "reservation_unchanged": true
+  },
+  {
+    "independent_cancelled_probe": "test_observation_changes_after_first_read_cannot_commit",
+    "first_observation_calls": 1,
+    "changed_receipt_rejected": true,
+    "store_unknown_unchanged": true
+  },
+  {
+    "independent_cancelled_probe": "test_other_unknown_is_preserved_without_observation",
+    "observer_calls": 0,
+    "unknown_count": 2,
+    "store_unchanged": true
+  },
+  {
+    "independent_cancelled_probe": "test_store_commit_failure_preserves_unknown_then_original_retry_recovers",
+    "failed_commit_preserved_unknown": true,
+    "retry_recovery_ready": true,
+    "original_checkpoint_preserved": true
+  },
+  {
+    "independent_cancelled_probe": "test_unrelated_reservation_does_not_hide_unique_cancelled_reservation",
+    "unique_overlap": true,
+    "unrelated_reservation_retained": true
+  }
+]

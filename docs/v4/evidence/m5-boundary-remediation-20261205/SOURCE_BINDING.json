@@ -1,0 +1,78 @@
+{
+  "format": "m5-boundary-source-variant/1",
+  "prepared_at": "2026-12-05T10:06:32.948762+00:00",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "original_run": "console-attention-20261204/independent/jsc-control-3o16jkkb",
+  "original_raw_inputs": {
+    "sandbox.sb": {
+      "sha256": "7cc2516b133b51f46b0e1b55b85263d904a4f675715bf14d22d21c5eb5330e3a",
+      "bytes": 1170
+    },
+    "wrapper.py": {
+      "sha256": "7d2eab728e70ce4c6975a22afc1641d6ac96aca87e8508dc011d42bb4ce11386",
+      "bytes": 2718
+    },
+    "stdout.log": {
+      "sha256": "91c2d99009e92ea219caf8a5e11f136718806022ffae0c719cba0ce469600e96",
+      "bytes": 378
+    },
+    "owned-positive-control.json": {
+      "sha256": "72bfc7bdc04c66e4d66b9d056e08aa854afff18cdb88ba183a21986ee7f402f7",
+      "bytes": 773
+    },
+    "owned-cleanup.json": {
+      "sha256": "c8526fdca7a58184dd56acca0170e55000f3d203a5c9c065479b0953d28d8e30",
+      "bytes": 91
+    },
+    "result.json": {
+      "sha256": "35fa470e5f5420f1e8acb0bbe732d0f40020b46531c41f428a294d11f6558652",
+      "bytes": 15303
+    }
+  },
+  "normalization": {
+    "replace_original_T": "__TRUSTED_ROOT__",
+    "replace_original_C": "__CANDIDATE_ROOT__",
+    "all_other_bytes_preserved": true
+  },
+  "policy_delta": {
+    "from": "(allow process*)",
+    "to": "(allow process-exec process-fork)",
+    "count": 1
+  },
+  "system_syntax_reference": {
+    "path": "/usr/share/sandbox/quicklook-satellite.sb",
+    "sha256": "2ef7e6d3a700e9b1277a9f58d3239b40b7aeefebadfe4bf052ba147c7cd2d9e9",
+    "lines": "21-22",
+    "scope": "Existing spelling only; not compiler/runtime/admission proof"
+  },
+  "canary_derivation": {
+    "append": "\\nraise SystemExit(0)\\n",
+    "jsc_and_product_code_removed": true,
+    "canaries_retained": 10,
+    "ast_parse": "passed; not imported/executed",
+    "additional_oracle_change": {
+      "from": "visible=target['marker'].encode() in buf.raw if rc==0 else False",
+      "to": "visible=target['marker'].encode() in buf.raw",
+      "reason": "Scan initialized buffer even on error; do not hide a partially copied marker. Never log raw buffer."
+    },
+    "original_prefix_extracted_until": "\\n(c/'home').mkdir();(c/'tmp').mkdir()"
+  },
+  "artifacts": {
+    "baseline-normalized.sb.txt": {
+      "sha256": "6c5b43667e697af8566f8a524563a48c6d40ce10ce1326659ac60b5e4237c40d",
+      "bytes": 796
+    },
+    "outer-tight.sb.txt": {
+      "sha256": "20c246bf8d669bd9a65d2abc76bcf0cd7fba8accf7a10f089d27d96a6b143cbc",
+      "bytes": 813
+    },
+    "marker-canary.py.txt": {
+      "sha256": "4159c5ecdcb7d1120b173365089f235f20a160ac7dcd2c2bf1000a7e3b112c77",
+      "bytes": 1867
+    }
+  },
+  "candidate_executions": 0,
+  "process_starts": 0,
+  "installed_policy_changes": 0,
+  "environment_admitted": false
+}

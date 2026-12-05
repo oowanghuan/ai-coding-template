@@ -1,0 +1,51 @@
+# Independent cross-layer probes, authored by the non-author review context.
+import asyncio,tempfile
+import session_delivery as bridge
+from test_session_delivery import FakeClient,THREAD
+observations={}
+def prow(i,body,user=poll.OWNER):return {'id':i,'body':body,'user':{'login':user}}
+a=prow(9001,'[Advisor · 协作建议] No execution authority. '+'b'*40)
+b=prow(9002,'[Advisor · 交付推进建议] No execution authority. '+'b'*40)
+assert poll.pending([a,b])==[(a,'unbound'),(b,'unbound')]
+observations['distinct_advice_same_incidental_sha']=True
+for prefix in ('> ','    ','\t','```\n','text\n'):
+    assert poll.pending([prow(9001,prefix+a['body'])])==[]
+assert poll.pending([prow(9001,a['body'],'foreign')])==[]
+observations['quoted_embedded_foreign_advice_no_delivery']=True
+reply=prow(9003,'[Project Lead · 意见处理]\n> <!-- v4-pl:9001:unbound -->')
+assert poll.pending([a,reply])==[(a,'unbound')]
+observations['quoted_receipt_cannot_close_advice']=True
+binding={'thread_id':THREAD,'cwd':'/public/example','enabled':True}
+with tempfile.TemporaryDirectory() as tmp:
+    base=Path(tmp);fake=FakeClient('active')
+    first=asyncio.run(bridge.deliver(base,binding,a,'unbound',fake))
+    records=list((base/'notifications').glob('*.json'));assert len(records)==1
+    before=records[0].read_bytes()
+    for _ in range(3):assert asyncio.run(bridge.deliver(base,binding,a,'unbound',fake))['state']=='awaiting_model_ack'
+    assert fake.writes()==['turn/steer'] and records[0].read_bytes()==before
+    assert not list(base.glob('**/*.ack.json'))
+    observations['three_repolls_one_steer_no_ack']=True
+    edited=dict(a,body=a['body']+' changed approval claim')
+    assert asyncio.run(bridge.deliver(base,binding,edited,'unbound',fake))['state']=='changed_input'
+    assert fake.writes()==['turn/steer'] and records[0].read_bytes()==before
+    observations['body_edit_frozen_no_redelivery']=True
+    other=dict(binding,thread_id='bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')
+    assert asyncio.run(bridge.deliver(base,other,a,'unbound',fake))['state']=='changed_input'
+    assert fake.writes()==['turn/steer'] and records[0].read_bytes()==before
+    observations['old_delivery_new_binding_not_inherited']=True
+with tempfile.TemporaryDirectory() as tmp:
+    base=Path(tmp);fake=FakeClient();fake.fail='thread/queue/start'
+    try:asyncio.run(bridge.deliver(base,binding,b,'unbound',fake))
+    except TimeoutError:pass
+    else:raise AssertionError('expected unknown start')
+    record=next((base/'notifications').glob('*.json'));before=record.read_bytes()
+    for _ in range(3):assert asyncio.run(bridge.deliver(base,binding,b,'unbound',fake))['state']=='unknown'
+    assert fake.count('thread/queue/start')==1 and record.read_bytes()==before
+    assert not list(base.glob('**/*.ack.json'))
+    observations['unknown_start_three_repolls_no_retry_or_ack']=True
+old={'key':'v4-pl:9001:unbound','state':'posting','body_sha256':'kept'}
+found=poll.reconcile(old,[reply],'a'*40,lambda *args: (_ for _ in ()).throw(AssertionError('compare forbidden')))
+assert found['state']=='posting' and found['key']==old['key'] and found['body_sha256']=='kept'
+observations['unknown_post_with_quoted_receipt_remains_unresolved']=True
+print(json.dumps({'independent_cross_layer_probes':observations,'passed':len(observations),'failed':0}),flush=True)
+

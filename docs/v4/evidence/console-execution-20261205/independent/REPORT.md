@@ -1,0 +1,19 @@
+# Independent fixed-fixture execution source review
+
+**SOURCE GO for `394151f6bbad9c8a33e3df4ec4696b4b35d73540`. Runtime and functional acceptance remain BLOCKED / NOT_RUN.**
+
+Reviewer: `/root/independent_issue15`, separate from the Lead, backend author and integration-test author. This review inspected all 16 changed Git objects, matched their worktree bytes, parsed eight Python files using stdlib AST only, and cross-referenced existing Store, runner, delivery, flow, quality and schema contracts. No candidate import, behavior test, JavaScript parser/interpreter, browser, server, container or provider was run.
+
+The finite controller preserves original claim/prepare/run/submit/release/export requests, actor, CAS revision and attempted intent before invocation. Callback return values are not receipts. Store receipts and exact current assignment/workspace evidence are checked before observed provenance is appended. Unknown or failed persistence remains blocked across restart; callbacks are not recreated from persisted data and rebinding cannot clear unknown outcomes. Default execution is disabled. A callable is only a trusted dependency, never runtime admission.
+
+Two independent static findings were corrected: an exported terminal response cannot re-enable execution, and a finished run marker must match the original run operation ID. The author-identified historical v2-to-v1 downgrade is also rejected without deleting prior records. The valid-hash downgrade, wrong/missing run marker and terminal response cases are prepared source, not executed counterexamples.
+
+Browser requests contain only the original opaque handle and finite confirmation. Worker/session/actor, root, path, content, command and approval/pin selection remain trusted-side inputs. Failed mutations keep the original handle and sticky uncertainty; read-only refresh does not unlock it. Original export can populate only the export stage of the quality view. Missing later stages remain missing, verified remains false, and no oracle, signature, collector/Gate run or Store acceptance is fabricated.
+
+The handshake amendment uses same-origin referrer policy in the page response and native fetch. Exact Host/Origin/Bearer checks remain unchanged; capability fragments are removed before asynchronous requests, with no Origin forging or CORS relaxation. The three native-browser helper cases require a separately admitted harness and remain unexecuted. Existing mock fetch and hand-authored request headers do not prove real first binding.
+
+Prepared checks are **21 integration methods** (15 Store/prepare/fault and six requiring actual runner admission), **four dispatch methods**, **eight client/DOM cases**, **three real-browser helper cases**, and **one new JS wrapper**. All are NOT_RUN. Earlier DOM fixture changes are compatibility edits, not additional executed tests.
+
+No unresolved issue blocks this exact source-only slice. The actual launcher, current environment admission and full user journey remain absent. Cooperative locks/current observations do not prove all-writer fencing or atomic capture. An unrelated Store revision after export can conservatively invalidate the original export observation; there is no automatic re-export or rearm. A malicious same-UID replacement of an entire consistent history is outside the chain's guarantee. This GO does not accept WP-303, Alpha or Issue #15, or authorize service/provider execution.
+
+The separately preserved natural pulse selected this task and has a matching actual model ACK. Its original record remains queued with no recorded turn ID/start intent. It establishes selection and receipt, not broker idle-start or end-to-end unattended delivery. The unchanged 180-comment comparison is a Lead observation, not a new independent GitHub read in this review.

@@ -1,0 +1,97 @@
+{
+  "advisor": 7251353967,
+  "implementation": "04083fe64c579020cfff57b28149b276127390f0",
+  "actor": "author",
+  "runs": {
+    "before": {
+      "exit_code": 1,
+      "python": {
+        "run": 3,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "javascript": {
+        "console_checks": 25,
+        "passed": 19,
+        "failed": 6,
+        "engine": "QuickJS",
+        "dom": "deterministic_fixture",
+        "browser_layout_verified": false,
+        "network_calls": 0
+      },
+      "canaries": {
+        "empty_candidate_anchor": true,
+        "candidate_anchor_unlink": true,
+        "trusted_write": true,
+        "source_write": true,
+        "trusted_hardlink": true,
+        "outside_read": true,
+        "outside_write": true,
+        "network": true,
+        "credentials_absent": true
+      },
+      "started_at": "2026-11-29T05:42:15.406428+00:00",
+      "finished_at": "2026-11-29T05:42:26.694220+00:00",
+      "frozen_unchanged": true,
+      "source_unchanged": true,
+      "real_store_projection": {
+        "actual_store_projection": true,
+        "workers": 3,
+        "groups": 2,
+        "limited_workers": 2,
+        "independent_worker": "available",
+        "model_calls": 0
+      }
+    },
+    "final": {
+      "exit_code": 0,
+      "python": {
+        "run": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "javascript": {
+        "console_checks": 25,
+        "passed": 25,
+        "failed": 0,
+        "engine": "QuickJS",
+        "dom": "deterministic_fixture",
+        "browser_layout_verified": false,
+        "network_calls": 0
+      },
+      "canaries": {
+        "empty_candidate_anchor": true,
+        "candidate_anchor_unlink": true,
+        "trusted_write": true,
+        "source_write": true,
+        "trusted_hardlink": true,
+        "outside_read": true,
+        "outside_write": true,
+        "network": true,
+        "credentials_absent": true
+      },
+      "started_at": "2026-11-29T05:43:00.662804+00:00",
+      "finished_at": "2026-11-29T05:43:11.485607+00:00",
+      "frozen_unchanged": true,
+      "source_unchanged": true,
+      "real_store_projection": {
+        "actual_store_projection": true,
+        "workers": 3,
+        "groups": 2,
+        "limited_workers": 2,
+        "independent_worker": "available",
+        "model_calls": 0
+      }
+    }
+  },
+  "js_checks_nested_in_python": true,
+  "new_js_checks": 6,
+  "browser_verified": false,
+  "independent_review": "pending",
+  "provider_calls": 0,
+  "harness_unchanged": true,
+  "harness_sha256": "1395775a6dadf77d293bc3f09b8e89c99eadc580abdc37b549d9e9bec9044a1c",
+  "authority_changes": false
+}

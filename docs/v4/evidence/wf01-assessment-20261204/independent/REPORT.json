@@ -1,0 +1,214 @@
+{
+  "format": "v4-independent-wf01-proposal-review/1",
+  "verifier": "/root/independent_issue15",
+  "author": "/root",
+  "reviewed_at": "2026-12-04T06:11:04.818899+00:00",
+  "baseline_sha": "bd7393f76120743f2f90d5affe964396cadc8799",
+  "initial_sha": "5939c86bfd5d6a9e24271e174f63490638ed3d72",
+  "initial_decision": "REVISE",
+  "final_sha": "0161e874e8b3b06ea341337712445a0d70482032",
+  "decision": "GO",
+  "scope": "Architecture proposal only; not implementation, deployment, authorization or runtime acceptance.",
+  "changed_files": [
+    "docs/v4/NODE_ONBOARDING.md",
+    "docs/v4/V4_ACCEPTANCE_PLAN.md",
+    "docs/v4/V4_ARCHITECTURE.md"
+  ],
+  "exact_input_sha256": {
+    "docs/v4/V4_ARCHITECTURE.md": "47e4963ba59adf9fe52e84683647b6732bc361fc8cd41cbea2b5948d4ed1af20",
+    "docs/v4/NODE_ONBOARDING.md": "87654c9847ac0d00772161e75e86867fb60cb8b3f93e9f98f908ac7926bcfccc",
+    "docs/v4/V4_ACCEPTANCE_PLAN.md": "7f59475dc33743cfae48600c6a19e1bebe4e5f9d9209867c6418f122d9cf3753",
+    "schemas/protocol.schema.json": "b68e2410d419a49dc2c86eb671c076a88112b23a3fe8b9dd21754b8721782fcc",
+    "framework/core/protocol.py": "7d4a73ca454dd1791f7ad76b1fb005edb7755cd38b6f3f79bf3358f81e724626",
+    "framework/local/store.py": "4733dd8bde188e4d660d2db7bbb5b5834be98681ad1fe360f17387f3a21393cc",
+    "framework/local/storage.py": "a10ff6d277ab12886adf673c69c5a23ce7b55788ae7d1682d4b379104ae55051",
+    "framework/local/lifecycle.py": "2cc98efc8ded021a827fb32e97f41929601e2b5f61241bf023e869adb7635ee1",
+    "framework/local/handoff.py": "c7e40599fbbf438a342d360adbfce5d9ae51b240a08fa4eca11b22ee30de666f",
+    "framework/adapters/registry.py": "75023687943b7b86fbf979ea6b4c08a230f96b193892728c74e1265af4382ce6",
+    "framework/adapters/runspec.py": "5e799b9601d12b4a57f038b9afaae71a9fc44ac51394e1417c13bdbe130c5a96",
+    "framework/adapters/invocation.py": "2365e80524e3d04e5c689e39d9d4fad28bfb84d9a75e1892668b436f44dac043",
+    "framework/adapters/store_binding.py": "a8ecc044245119d6ed37ab40995f5dcec71f96dc2f2369ac11ae19f3f88bc7c2",
+    "framework/adapters/factory.py": "1b93dff2041fae1bddb761c713a5a5e7d38435d2e76c32551b80e4b3b9dea48e",
+    "docs/v4/OWNER_DECISIONS.md": "14bc40fe197946ae0cfd74dbdeaccfc91d9d3d7af656f65674e057a9c32e2201",
+    "docs/v4/V4_WORK_PACKAGES.md": "a47a13a264f1e0bed830698c350215ac6cf57ed402d8f3af1ebc026749a71bb4"
+  },
+  "source_modified_by_verifier": false,
+  "tests_executed": 0,
+  "candidate_executions": 0,
+  "provider_calls": 0,
+  "native_ipc_calls": 0,
+  "implementation_changed": false,
+  "closed_finding": "WF01-R1",
+  "checks": [
+    {
+      "id": "scope_and_existing_ledger",
+      "result": "reviewed",
+      "conclusion": "Only three existing documents changed. The task continues original WP-301 and ledger section 16.48; no new task authority or service was created.",
+      "inputs": [
+        "docs/v4/V4_ARCHITECTURE.md",
+        "docs/v4/NODE_ONBOARDING.md",
+        "docs/v4/V4_ACCEPTANCE_PLAN.md"
+      ]
+    },
+    {
+      "id": "host_device_capacity",
+      "result": "reviewed",
+      "conclusion": "The actual Host schema contains only id/environment. Capacity validation counts reserved/active Assignments per Worker. Device identity and aggregate capacity remain proposals, with an explicit alias-overcommit negative case.",
+      "inputs": [
+        "schemas/protocol.schema.json",
+        "framework/core/protocol.py"
+      ]
+    },
+    {
+      "id": "sessions_and_execution",
+      "result": "reviewed",
+      "conclusion": "dispatch-next creates pending-provider-context with model_calls=0. The registry has 12 tri-state capabilities and default real start is unsupported. Factory binding does not upgrade validation_level.",
+      "inputs": [
+        "framework/local/store.py",
+        "framework/adapters/registry.py",
+        "framework/adapters/factory.py"
+      ]
+    },
+    {
+      "id": "account_profile_tool_conflicts",
+      "result": "reviewed",
+      "conclusion": "Device/Host/slots, Profile/Session, Account/credential/quota and Tool instances are distinguished. Proposed complete conflict sets include trusted aliases and shared current-account state; these constraints are explicitly not implemented.",
+      "inputs": [
+        "docs/v4/V4_ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "atomic_resource_binding",
+      "result": "reviewed",
+      "conclusion": "One selected authority commits the task Assignment and all required resource bindings together; partial reservation cannot issue a permit. Existing flock, Store and launch reservations are not represented as distributed locks.",
+      "inputs": [
+        "framework/local/storage.py",
+        "framework/local/store.py",
+        "framework/adapters/invocation.py",
+        "docs/v4/V4_ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "identity_and_cross_project_scope",
+      "result": "reviewed",
+      "conclusion": "Existing local auth_identity and selection references do not authenticate remote nodes. The proposal requires trusted identities, tenant/project scope, one resource identity domain, config/boot generation and protected credentials; mode 0600 or configuration files are not proof.",
+      "inputs": [
+        "framework/local/lifecycle.py",
+        "framework/adapters/store_binding.py",
+        "docs/v4/V4_ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "single_authority_od02",
+      "result": "reviewed",
+      "conclusion": "Issue plus a fixed single writer is a recommendation; Owner has not selected it. The proposal claims no Issue CAS, offline permits, dual primary or automatic failover. The control-branch alternative still requires exact-parent competition evidence.",
+      "inputs": [
+        "docs/v4/OWNER_DECISIONS.md",
+        "docs/v4/V4_ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "unknown_manual_fallback",
+      "result": "reviewed",
+      "conclusion": "WF01-R1 is fixed at 0161e874: unknown writer or write outcome requires read-only/manual reconciliation; both manual and automatic permits wait for former-writer fencing and reconciliation.",
+      "inputs": [
+        "docs/v4/V4_ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "fencing_recovery_and_effects",
+      "result": "reviewed",
+      "conclusion": "Lease expiry or process exit never implies all writers stopped. Original operation identities are retained; unknown external effects are not reissued. A local token is not external exactly-once proof. This matches the existing limited handoff and irreversible reservation boundaries.",
+      "inputs": [
+        "framework/local/handoff.py",
+        "framework/adapters/invocation.py",
+        "framework/adapters/store_binding.py"
+      ]
+    },
+    {
+      "id": "migration_and_rollback",
+      "result": "reviewed",
+      "conclusion": "Explicit protocol versioning, rejection of unknown mandatory constraints, drain, in-flight/unknown reconciliation and retention of epochs/operation history are required. Downgrade cannot drop constraints or revive old authority.",
+      "inputs": [
+        "docs/v4/V4_ARCHITECTURE.md",
+        "docs/v4/NODE_ONBOARDING.md",
+        "docs/v4/V4_ACCEPTANCE_PLAN.md"
+      ]
+    },
+    {
+      "id": "two_node_admission_and_matrix",
+      "result": "reviewed",
+      "conclusion": "Two nodes initially receive one verified slot per device. Readiness includes physical health, scope, non-admin identity, versioned setup, exact launcher, boot/heartbeat, drain/revoke and rollback. WF-C1 through WF-C11 are all not_run, with blocked conditions explicit.",
+      "inputs": [
+        "docs/v4/NODE_ONBOARDING.md",
+        "docs/v4/V4_ACCEPTANCE_PLAN.md"
+      ]
+    },
+    {
+      "id": "consumer_boundaries",
+      "result": "reviewed",
+      "conclusion": "Infrastructure owns execution/resource facts; Coding owns WP/Git/Gate/signoff; Runtime owns SOP/tool selection; business owns acceptance. The current WP/Git runspec is not presented as a generic business-task contract.",
+      "inputs": [
+        "docs/v4/V4_ARCHITECTURE.md",
+        "framework/adapters/runspec.py"
+      ]
+    },
+    {
+      "id": "authority_and_scope_limits",
+      "result": "reviewed",
+      "conclusion": "OD-09 local Lite and native implementation remains authorized without repeated approval. OD-02, cross-node deployment, new business-account scope and fees remain separate. B is not authorized or substituted for native admission.",
+      "inputs": [
+        "docs/v4/V4_ARCHITECTURE.md",
+        "docs/v4/OWNER_DECISIONS.md"
+      ]
+    },
+    {
+      "id": "natural_pulse",
+      "result": "reviewed",
+      "conclusion": "Exact bd7393f ledger bytes and all 164 comment ID/body pairs match the cached evidence. Queue/ACK fields agree; other queue entries took precedence, which is not idle-start evidence.",
+      "inputs": [
+        "natural-pulse-audit/AUDIT.json"
+      ]
+    }
+  ],
+  "natural_pulse": {
+    "verifier": "/root/independent_issue15",
+    "audited_at": "2026-12-04T06:11:04.674921+00:00",
+    "source_head": "bd7393f76120743f2f90d5affe964396cadc8799",
+    "document_sha256": "a47a13a264f1e0bed830698c350215ac6cf57ed402d8f3af1ebc026749a71bb4",
+    "exact_git_document_hash_verified": true,
+    "raw_hashes": {
+      "run-result.json": "b176b8bb0ef6a1af8dabcaa45ec34d0a58d377452f0602484e6d7d6f1122a877",
+      "continuation.json": "84dd48d58df0837c1d647c9f85aea4a1a8e0299d7ccb2469c0a4217c793e84c3",
+      "ack.json": "51efa778dab9f78c4e7c1098ad2245a17af02d35e739a1511df05238ef7921e4"
+    },
+    "run_input_sha256": "f8bef142727ffcb31523ed6611fe1da3ace3a0ce0f793407329fdfa081fb81d3",
+    "checkpoint_sha256": "273eb40a559d508c342c06d43add00ebc81678ad643e33993f1fc3fd69e6a904",
+    "checkpoint_cache": "wp303-evidence/quality-go-20261204/issue3-final.json",
+    "checkpoint_cache_sha256": "2a34f491ed2066af303c2da1b9b1729352b3c1d65b350a8d89221c8a2c5be937",
+    "checkpoint_read_at": "2026-12-04T05:43:29.063517+00:00",
+    "full_comment_count": 164,
+    "all_comment_ids_and_bodies_unchanged_since_checkpoint": true,
+    "ready_task": "wp301-wf01-contract-assessment",
+    "dependency_done": "wp303-quality-cli",
+    "pending": 0,
+    "queued_at": "2026-12-04T05:55:12.606725+00:00",
+    "ack_at": "2026-12-04T05:55:26.535091+00:00",
+    "ack_completed": false,
+    "ack_identity_matches": true,
+    "recorded_outcome": {
+      "state": "queued",
+      "event": "v4-continue:099a077607d2ca08bde107c66d21144d4c8cdd398ce5904f5df321b349fed8c3",
+      "reason": "other queue entries take precedence"
+    },
+    "conclusion": "Scheduled task-state selection after CLI dependency done, unchanged164comment cache, matching queued/ACK records; other queue entries took precedence. No idle-start/unattended/whole#15 acceptance proof; verifier did not ACK or query IPC."
+  },
+  "limitations": [
+    "Static independent proposal review only; no tests or runtime resource-constraint validation.",
+    "All WF-C1 through WF-C11 remain not_run/blocked pending authority selection, physical readiness and exact admission.",
+    "OD-02 remains proposed; no new deployment, provider, business-account or schema implementation permission.",
+    "Future concrete adapter admission must retain the original WF-01 platform permission, account consent and data/frequency boundaries; no service was invoked."
+  ],
+  "wf01_input_comment_sha256": "b6995cac21799b4c7989627694c5098d2b5f9974322416e5fafda05e885df83b",
+  "working_copy_note": "Final read-only hash check: all three proposal files and runtime/policy inputs still match the exact review commit. V4_WORK_PACKAGES.md has subsequent parent integration edits; ledger input hashes in this review refer to the immutable reviewed Git object, not the later working copy."
+}

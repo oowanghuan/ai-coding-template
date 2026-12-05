@@ -1,0 +1,95 @@
+import copy
+from unittest.mock import patch
+import test_task_registration as registration_fixture
+from framework.local import task_registration
+from framework.local.store import Store
+
+class IndependentRegistrationTests(unittest.TestCase):
+    setUp = registration_fixture.RegistrationTests.setUp
+    draft = registration_fixture.RegistrationTests.draft
+    register = registration_fixture.RegistrationTests.register
+    assert_unchanged = registration_fixture.RegistrationTests.assert_unchanged
+
+    def test_committed_replay_requires_no_git_or_scope_files(self):
+        draft = self.draft()
+        first = self.register(draft)
+        raw = self.state_path.read_bytes()
+        (self.root / 'docs/welcome.md').unlink()
+        with patch.object(task_registration, 'append_planned', side_effect=AssertionError('must not validate replay')):
+            result = self.register(draft)
+        self.assertTrue(result['replayed'])
+        self.assertEqual(result['operation'], first['operation'])
+        self.assertEqual(raw, self.state_path.read_bytes())
+
+    def race(self, changed):
+        draft = self.draft()
+        rival = copy.deepcopy(registration_fixture.fixture.REQUEST)
+        rival['goal'] = 'Different checked document task'
+        rival = self.draft(rival) if changed else draft
+        original = task_registration.clean_baseline
+        calls = [0]
+        captured = []
+        def concurrent(*args):
+            original(*args)
+            calls[0] += 1
+            if calls[0] == 2:
+                captured.append(self.register(rival))
+        with patch.object(task_registration, 'clean_baseline', concurrent):
+            if changed:
+                with self.assertRaisesRegex(ValueError, 'different intent'):
+                    self.register(draft)
+            else:
+                self.assertTrue(self.register(draft)['replayed'])
+        state = Store(self.root).inspect()['state']
+        self.assertEqual(len(captured), 1)
+        self.assertEqual(state['revision'], draft['context']['authority_revision'] + 1)
+        self.assertEqual(len(state['snapshot']['work_packages']), 2)
+        self.assertEqual(state['snapshot']['work_packages'][-1], rival['work_package'])
+        self.assertEqual(state['operations']['register-document'], captured[0]['operation'])
+
+    def test_same_operation_racing_commit_returns_original_receipt(self):
+        self.race(False)
+
+    def test_different_intent_racing_commit_is_preserved_and_rejected(self):
+        self.race(True)
+
+    def test_hardlink_created_after_last_preview_rejected(self):
+        draft = self.draft()
+        original = task_registration.clean_baseline
+        calls = [0]
+        def changed(*args):
+            calls[0] += 1
+            if calls[0] == 2:
+                os.link(self.root / 'docs/welcome.md', self.root / 'docs/alias.md')
+            return original(*args)
+        with patch.object(task_registration, 'clean_baseline', changed), self.assertRaisesRegex(ValueError, 'scope changed'):
+            self.register(draft)
+        self.assert_unchanged()
+
+    def test_missing_parent_replaced_by_symlink_after_preview_rejected(self):
+        request = copy.deepcopy(registration_fixture.fixture.REQUEST)
+        request['allowed_paths'] = ['docs/new/leaf.md']
+        draft = self.draft(request)
+        target = self.root / 'outside'; target.mkdir()
+        original = task_registration.clean_baseline
+        calls = [0]
+        def changed(*args):
+            calls[0] += 1
+            if calls[0] == 2:
+                (self.root / 'docs/new').symlink_to(target, target_is_directory=True)
+            return original(*args)
+        with patch.object(task_registration, 'clean_baseline', changed), self.assertRaisesRegex(ValueError, 'symlink'):
+            self.register(draft)
+        self.assert_unchanged()
+        self.assertFalse((target / 'leaf.md').exists())
+
+    def test_actor_change_cannot_replay_committed_owner_operation(self):
+        draft = self.draft()
+        self.register(draft)
+        raw = self.state_path.read_bytes()
+        with self.assertRaisesRegex(ValueError, 'different intent'):
+            self.register(draft, actor='fixture-worker')
+        self.assertEqual(raw, self.state_path.read_bytes())
+
+independent = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(IndependentRegistrationTests))
+print(json.dumps({'independent_run':independent.testsRun,'failures':len(independent.failures),'errors':len(independent.errors),'skipped':len(independent.skipped)}),flush=True)

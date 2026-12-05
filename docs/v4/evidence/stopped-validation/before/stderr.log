@@ -1,0 +1,17 @@
+test_slow_stopped_validation_keeps_independent_worker_running (test_stopped_checkpoint_concurrency.StoppedCheckpointConcurrencyTests) ... FAIL
+
+======================================================================
+FAIL: test_slow_stopped_validation_keeps_independent_worker_running (test_stopped_checkpoint_concurrency.StoppedCheckpointConcurrencyTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/stopped-validation/run-u3ke3ora/T/source/tests/adapters/test_stopped_checkpoint_concurrency.py", line 56, in test_slow_stopped_validation_keeps_independent_worker_running
+    self.assertEqual(observed['state'], 'running')
+AssertionError: 'stopped' != 'running'
+- stopped
++ running
+
+
+----------------------------------------------------------------------
+Ran 1 test in 12.268s
+
+FAILED (failures=1)

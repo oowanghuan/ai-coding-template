@@ -1,0 +1,16 @@
+test_preserved_invocation_recovers_to_higher_fence_and_one_delivery (test_reconciliation.ReconciliationTests) ... ERROR
+
+======================================================================
+ERROR: test_preserved_invocation_recovers_to_higher_fence_and_one_delivery (test_reconciliation.ReconciliationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-nwm9xa1t/T/source/tests/adapters/test_reconciliation.py", line 48, in test_preserved_invocation_recovers_to_higher_fence_and_one_delivery
+    handoff.prepare_handoff(self.root, new, 'principal-c', self.state()['revision'], 'takeover')
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-nwm9xa1t/T/source/framework/local/handoff.py", line 392, in prepare_handoff
+    raise ValueError('checkpoint modifications exceed new scope')
+ValueError: checkpoint modifications exceed new scope
+
+----------------------------------------------------------------------
+Ran 1 test in 8.905s
+
+FAILED (errors=1)

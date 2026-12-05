@@ -1,0 +1,83 @@
+{
+  "format": "v4-independent-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "role": "non-author model source reviewer",
+  "reviewed_commit": "6c7054090c872bb86988bd4c1efe1cdf58a9aa9c",
+  "prior_R2_commit": "06cadf4f719b3f88776df5f9dd3e7d3a037df4d7",
+  "completed_at": "2026-12-04T22:19:33.781571+00:00",
+  "decision": "GO_SOURCE_ONLY",
+  "behavioral_acceptance": "NOT_RUN",
+  "deployment": "NOT_DEPLOYED",
+  "runtime_admission": "BLOCKED",
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "tests_executed": 0,
+  "IPC_calls": 0,
+  "model_calls": 0,
+  "provider_calls": 0,
+  "installed_writes": 0,
+  "source_edits_by_reviewer": 0,
+  "scope": "Optional v2 goal-review observation and one bounded PMO control notification when no declared task is currently eligible; existing broker controls remain authoritative.",
+  "findings": [
+    {
+      "id": "GOAL-R1",
+      "initial": "REVISE",
+      "issue": "Reading public task extra purpose field could bypass the internal WP004 reconciliation-grant selector.",
+      "resolution": "Public task purpose is rejected; purpose derives only from internal goal_selection. Prepared grant-only-WP303 injection case added.",
+      "final": "SOURCE_FIXED_NOT_RUN"
+    },
+    {
+      "id": "GOAL-R2",
+      "initial": "REVISE",
+      "issue": "Blocker/release-condition prose changes could change fingerprints despite unchanged evidence.",
+      "resolution": "Exclude blocked_reason, minimum_unblock and next_check.condition text from the target fingerprint; retain required explanatory fields. Prepared unchanged-evidence prose case added.",
+      "final": "SOURCE_FIXED_NOT_RUN"
+    },
+    {
+      "id": "GOAL-R3",
+      "initial": "REVISE",
+      "issue": "Duplicate task evidence references counted as a new goal basis despite no new fact.",
+      "resolution": "Only new goal task_basis normalizes evidence refs with sorted(set(...)); original task progress/two-slot behavior is unchanged. Prepared duplicate-reference case added.",
+      "final": "SOURCE_FIXED_NOT_RUN"
+    }
+  ],
+  "assessments": [
+    {
+      "area": "finite control work, no fabricated ready",
+      "result": "Reconciliation uses a reserved internal control ID/purpose, not an item inserted into the public task list. It requires explicit existing goal grant covering WP004, running control, zero eligible tasks and original session/control/resource gates."
+    },
+    {
+      "area": "goal and acceptance",
+      "result": "Missing/stale/insufficient declared goal evidence or information/decomposition gaps request bounded PMO reconciliation. Fully described unchanged blockers can produce legitimate_wait. Complete declaration remains completion_verified false, never engineering acceptance."
+    },
+    {
+      "area": "deduplication",
+      "result": "One goal pulse per normalized fingerprint across all historical batches; ACK, new HEAD, batch, clock, checkpoint/milestone/next-action prose, blocker/release-condition prose and duplicate evidence refs do not by themselves refill the same observation. Declared due-gap transition is separately represented once."
+    },
+    {
+      "area": "old authorization and task bounds",
+      "result": "Explicit original goal authorization is still independently checked against Owner comment identity/hash and original local config. Without it, v1 expiry/numeric caps remain. Ordinary ready task priority, persistent cooldown and two same-progress slots remain; no grant or budget is manufactured by review."
+    },
+    {
+      "area": "unknown and queued recovery",
+      "result": "Every unacknowledged prior record remains a global blocker before new selection. Unknown add/start is reconciled without replay. Known queued goal requires same batch/head/authorization/fingerprint and exact queued ID/client/input; latest queue and binding are reread after resource/control checks before a single start intent."
+    },
+    {
+      "area": "single session and deployment",
+      "result": "Existing session binding, pending event priority, unresolved operations, resource gates and final stop checks remain. Candidate files are archival source only; installed three-file hashes were read and match baseline."
+    }
+  ],
+  "prepared_test_methods": 26,
+  "old_tests_rerun": 0,
+  "remaining_source_blockers": [],
+  "limits": [
+    "Source-only conclusion; all 26 fake-RPC methods and inherited regression fixtures are NOT_RUN. No deployment or natural pulse was tested.",
+    "The structured fingerprint is not semantic understanding or verification that evidence refs are real/new. Stable role/category/criterion/evidence changes still require actual justification by the authorized Lead.",
+    "Legitimate wait is based on declared ledger coverage/conditions, not independent hardware/provider/resource observation. Conditions are never executed as commands.",
+    "No atomic compare-and-swap queue start exists in the inherited IPC contract; final readbacks reduce but do not eliminate a post-read race.",
+    "Queued work made stale by head/authority changes is preserved for foreground reconciliation, not silently discarded or re-created.",
+    "Current M5/B1 isolation failures are not resolved; B2 diagnostics and any launcher approval are separate.",
+    "Ready tasks already exhausted under original no-progress protection do not gain slots through PMO control work. This finite zero-ready slice is not the full objective loop or full S15.",
+    "Old tests assuming finite all-done means completed or no-evidence all-blocked can never request PMO must be revised explicitly in future admitted regression; historical results cannot be reused as new behavior proof."
+  ]
+}

@@ -1,0 +1,11 @@
+uname: sysctl: Operation not permitted
+uname: sysctl: Operation not permitted
+0  0x101090194  __assert_rtn + 72
+1  0x10108fcc8  mach_o::HeaderWriter::make(std::__1::span<unsigned char, 18446744073709551615ul>, unsigned int, unsigned int, mach_o::Architecture, bool) (.cold.2) + 0
+2  0x100f75c60  mach_o::HeaderWriter::make(std::__1::span<unsigned char, 18446744073709551615ul>, unsigned int, unsigned int, mach_o::Architecture, bool) + 368
+3  0x1010466d0  ld::LayoutExecutable::writeToFile(char const*) + 4588
+4  0x1010571dc  ld::Linker::run() + 8592
+5  0x100fe60f4  main + 1924
+ld: Assertion failed: (((uint64_t)buffer.data() & (minHeaderAlignment - 1)) == 0), function make, file HeaderWriter.cpp, line 78.
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [qjsc] Error 1

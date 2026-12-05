@@ -1,0 +1,319 @@
+test_attempted_spawn_exception_has_no_cancellation_receipt (test_cancelled_launch.CancelledLaunchTests) ... ERROR
+test_cancelled_empty_domain_recovers_and_original_unknown_is_preserved (test_cancelled_launch.CancelledLaunchTests) ... FAIL
+test_cancelled_receipt_from_other_invocation_is_not_reusable (test_cancelled_launch.CancelledLaunchTests) ... FAIL
+test_changed_cancellation_identity_or_attempted_flag_is_rejected (test_cancelled_launch.CancelledLaunchTests) ... FAIL
+test_fresh_executor_reads_durable_receipt_without_process_handle (test_cancelled_launch.CancelledLaunchTests) ... FAIL
+test_legacy_reason_without_new_cancellation_receipt_remains_unknown (test_cancelled_launch.CancelledLaunchTests) ... FAIL
+test_lost_cancellation_write_does_not_guess_from_original_intent (test_cancelled_launch.CancelledLaunchTests) ... FAIL
+test_missing_or_conflicting_reservation_cannot_prove_empty_domain (test_cancelled_launch.CancelledLaunchTests) ... FAIL
+
+======================================================================
+ERROR: test_attempted_spawn_exception_has_no_cancellation_receipt (test_cancelled_launch.CancelledLaunchTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 97, in test_attempted_spawn_exception_has_no_cancellation_receipt
+    record = self.start(job)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_store_binding.py", line 70, in start
+    return job['registry'].start('synthetic',operation_id=operation,authority=job['authority'],**job['request'])
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/registry.py", line 112, in start
+    return self._invoke(identity, 'start', operation_id=operation_id, authority=authority,
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/registry.py", line 104, in _invoke
+    value = getattr(executor, action)(**kwargs)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/invocation.py", line 250, in start
+    if self.authorize(copy.deepcopy(authority), copy.deepcopy(proposal)) is not True:
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/factory.py", line 60, in authorize
+    return self.boundary_valid() and super().authorize(authority, proposal)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/store_binding.py", line 86, in authorize
+    try: self._check(self.store._read(), authority, proposal)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/store_binding.py", line 80, in _check
+    if verify_workspace(self.store.root, workspace) != self.cwd:
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/local/runner.py", line 44, in verify_workspace
+    registered = git(root, 'worktree', 'list', '--porcelain').decode()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/local/runner.py", line 19, in git
+    p = subprocess.run(['/usr/bin/git', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false',
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1152, in _execute_mock_call
+    raise effect
+OSError: ambiguous launch
+
+======================================================================
+FAIL: test_cancelled_empty_domain_recovers_and_original_unknown_is_preserved (test_cancelled_launch.CancelledLaunchTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 53, in test_cancelled_empty_domain_recovers_and_original_unknown_is_preserved
+    job, record, preserved = self.prepared()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 38, in prepared
+    job, record = self.cancelled()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 31, in cancelled
+    record = self.start(job)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_store_binding.py", line 70, in start
+    return job['registry'].start('synthetic',operation_id=operation,authority=job['authority'],**job['request'])
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/registry.py", line 112, in start
+    return self._invoke(identity, 'start', operation_id=operation_id, authority=authority,
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/registry.py", line 104, in _invoke
+    value = getattr(executor, action)(**kwargs)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/invocation.py", line 250, in start
+    if self.authorize(copy.deepcopy(authority), copy.deepcopy(proposal)) is not True:
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 27, in deny_second
+    return authorize(authority, proposal) if len(calls) == 1 else False
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/factory.py", line 60, in authorize
+    return self.boundary_valid() and super().authorize(authority, proposal)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/store_binding.py", line 86, in authorize
+    try: self._check(self.store._read(), authority, proposal)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/store_binding.py", line 80, in _check
+    if verify_workspace(self.store.root, workspace) != self.cwd:
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/local/runner.py", line 44, in verify_workspace
+    registered = git(root, 'worktree', 'list', '--porcelain').decode()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/local/runner.py", line 19, in git
+    p = subprocess.run(['/usr/bin/git', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false',
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1152, in _execute_mock_call
+    raise effect
+AssertionError: cancelled invocation must never spawn
+
+======================================================================
+FAIL: test_cancelled_receipt_from_other_invocation_is_not_reusable (test_cancelled_launch.CancelledLaunchTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 139, in test_cancelled_receipt_from_other_invocation_is_not_reusable
+    job, record, _ = self.prepared(); observer = CancelledLaunchObserver(job['executor'])
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 38, in prepared
+    job, record = self.cancelled()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 31, in cancelled
+    record = self.start(job)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_store_binding.py", line 70, in start
+    return job['registry'].start('synthetic',operation_id=operation,authority=job['authority'],**job['request'])
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/registry.py", line 112, in start
+    return self._invoke(identity, 'start', operation_id=operation_id, authority=authority,
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/registry.py", line 104, in _invoke
+    value = getattr(executor, action)(**kwargs)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/invocation.py", line 250, in start
+    if self.authorize(copy.deepcopy(authority), copy.deepcopy(proposal)) is not True:
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 27, in deny_second
+    return authorize(authority, proposal) if len(calls) == 1 else False
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/factory.py", line 60, in authorize
+    return self.boundary_valid() and super().authorize(authority, proposal)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/store_binding.py", line 86, in authorize
+    try: self._check(self.store._read(), authority, proposal)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/store_binding.py", line 80, in _check
+    if verify_workspace(self.store.root, workspace) != self.cwd:
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/local/runner.py", line 44, in verify_workspace
+    registered = git(root, 'worktree', 'list', '--porcelain').decode()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/local/runner.py", line 19, in git
+    p = subprocess.run(['/usr/bin/git', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false',
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1152, in _execute_mock_call
+    raise effect
+AssertionError: cancelled invocation must never spawn
+
+======================================================================
+FAIL: test_changed_cancellation_identity_or_attempted_flag_is_rejected (test_cancelled_launch.CancelledLaunchTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 114, in test_changed_cancellation_identity_or_attempted_flag_is_rejected
+    job, record, _ = self.prepared(); path = job['executor']._path(record['invocation_id'])
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 38, in prepared
+    job, record = self.cancelled()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 31, in cancelled
+    record = self.start(job)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_store_binding.py", line 70, in start
+    return job['registry'].start('synthetic',operation_id=operation,authority=job['authority'],**job['request'])
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/registry.py", line 112, in start
+    return self._invoke(identity, 'start', operation_id=operation_id, authority=authority,
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/registry.py", line 104, in _invoke
+    value = getattr(executor, action)(**kwargs)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/invocation.py", line 250, in start
+    if self.authorize(copy.deepcopy(authority), copy.deepcopy(proposal)) is not True:
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 27, in deny_second
+    return authorize(authority, proposal) if len(calls) == 1 else False
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/factory.py", line 60, in authorize
+    return self.boundary_valid() and super().authorize(authority, proposal)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/store_binding.py", line 86, in authorize
+    try: self._check(self.store._read(), authority, proposal)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/store_binding.py", line 80, in _check
+    if verify_workspace(self.store.root, workspace) != self.cwd:
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/local/runner.py", line 44, in verify_workspace
+    registered = git(root, 'worktree', 'list', '--porcelain').decode()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/local/runner.py", line 19, in git
+    p = subprocess.run(['/usr/bin/git', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false',
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1152, in _execute_mock_call
+    raise effect
+AssertionError: cancelled invocation must never spawn
+
+======================================================================
+FAIL: test_fresh_executor_reads_durable_receipt_without_process_handle (test_cancelled_launch.CancelledLaunchTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 81, in test_fresh_executor_reads_durable_receipt_without_process_handle
+    job, record, _ = self.prepared(); old = job['executor']
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 38, in prepared
+    job, record = self.cancelled()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 31, in cancelled
+    record = self.start(job)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_store_binding.py", line 70, in start
+    return job['registry'].start('synthetic',operation_id=operation,authority=job['authority'],**job['request'])
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/registry.py", line 112, in start
+    return self._invoke(identity, 'start', operation_id=operation_id, authority=authority,
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/registry.py", line 104, in _invoke
+    value = getattr(executor, action)(**kwargs)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/invocation.py", line 250, in start
+    if self.authorize(copy.deepcopy(authority), copy.deepcopy(proposal)) is not True:
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 27, in deny_second
+    return authorize(authority, proposal) if len(calls) == 1 else False
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/factory.py", line 60, in authorize
+    return self.boundary_valid() and super().authorize(authority, proposal)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/store_binding.py", line 86, in authorize
+    try: self._check(self.store._read(), authority, proposal)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/store_binding.py", line 80, in _check
+    if verify_workspace(self.store.root, workspace) != self.cwd:
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/local/runner.py", line 44, in verify_workspace
+    registered = git(root, 'worktree', 'list', '--porcelain').decode()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/local/runner.py", line 19, in git
+    p = subprocess.run(['/usr/bin/git', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false',
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1152, in _execute_mock_call
+    raise effect
+AssertionError: cancelled invocation must never spawn
+
+======================================================================
+FAIL: test_legacy_reason_without_new_cancellation_receipt_remains_unknown (test_cancelled_launch.CancelledLaunchTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 90, in test_legacy_reason_without_new_cancellation_receipt_remains_unknown
+    job, record, _ = self.prepared(); path = job['executor']._path(record['invocation_id'])
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 38, in prepared
+    job, record = self.cancelled()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 31, in cancelled
+    record = self.start(job)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_store_binding.py", line 70, in start
+    return job['registry'].start('synthetic',operation_id=operation,authority=job['authority'],**job['request'])
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/registry.py", line 112, in start
+    return self._invoke(identity, 'start', operation_id=operation_id, authority=authority,
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/registry.py", line 104, in _invoke
+    value = getattr(executor, action)(**kwargs)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/invocation.py", line 250, in start
+    if self.authorize(copy.deepcopy(authority), copy.deepcopy(proposal)) is not True:
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 27, in deny_second
+    return authorize(authority, proposal) if len(calls) == 1 else False
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/factory.py", line 60, in authorize
+    return self.boundary_valid() and super().authorize(authority, proposal)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/store_binding.py", line 86, in authorize
+    try: self._check(self.store._read(), authority, proposal)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/store_binding.py", line 80, in _check
+    if verify_workspace(self.store.root, workspace) != self.cwd:
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/local/runner.py", line 44, in verify_workspace
+    registered = git(root, 'worktree', 'list', '--porcelain').decode()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/local/runner.py", line 19, in git
+    p = subprocess.run(['/usr/bin/git', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false',
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1152, in _execute_mock_call
+    raise effect
+AssertionError: cancelled invocation must never spawn
+
+======================================================================
+FAIL: test_lost_cancellation_write_does_not_guess_from_original_intent (test_cancelled_launch.CancelledLaunchTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 131, in test_lost_cancellation_write_does_not_guess_from_original_intent
+    with self.assertRaises(OSError): self.start(job)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_store_binding.py", line 70, in start
+    return job['registry'].start('synthetic',operation_id=operation,authority=job['authority'],**job['request'])
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/registry.py", line 112, in start
+    return self._invoke(identity, 'start', operation_id=operation_id, authority=authority,
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/registry.py", line 104, in _invoke
+    value = getattr(executor, action)(**kwargs)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/invocation.py", line 260, in start
+    self.reservations.reserve(record, cwd=self.cwd, journal_root=self.root)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/store_binding.py", line 148, in reserve
+    _, workspace, worker = self._check(state, record['authority'], proposal, fresh=True)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/store_binding.py", line 80, in _check
+    if verify_workspace(self.store.root, workspace) != self.cwd:
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/local/runner.py", line 44, in verify_workspace
+    registered = git(root, 'worktree', 'list', '--porcelain').decode()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/local/runner.py", line 19, in git
+    p = subprocess.run(['/usr/bin/git', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false',
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1152, in _execute_mock_call
+    raise effect
+AssertionError: no spawn
+
+======================================================================
+FAIL: test_missing_or_conflicting_reservation_cannot_prove_empty_domain (test_cancelled_launch.CancelledLaunchTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 103, in test_missing_or_conflicting_reservation_cannot_prove_empty_domain
+    job, record, _ = self.prepared(); path = job['executor'].reservations.root/'launches.json'
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 38, in prepared
+    job, record = self.cancelled()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 31, in cancelled
+    record = self.start(job)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_store_binding.py", line 70, in start
+    return job['registry'].start('synthetic',operation_id=operation,authority=job['authority'],**job['request'])
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/registry.py", line 112, in start
+    return self._invoke(identity, 'start', operation_id=operation_id, authority=authority,
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/registry.py", line 104, in _invoke
+    value = getattr(executor, action)(**kwargs)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/invocation.py", line 250, in start
+    if self.authorize(copy.deepcopy(authority), copy.deepcopy(proposal)) is not True:
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/tests/adapters/test_cancelled_launch.py", line 27, in deny_second
+    return authorize(authority, proposal) if len(calls) == 1 else False
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/factory.py", line 60, in authorize
+    return self.boundary_valid() and super().authorize(authority, proposal)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/store_binding.py", line 86, in authorize
+    try: self._check(self.store._read(), authority, proposal)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/adapters/store_binding.py", line 80, in _check
+    if verify_workspace(self.store.root, workspace) != self.cwd:
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/local/runner.py", line 44, in verify_workspace
+    registered = git(root, 'worktree', 'list', '--porcelain').decode()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-20261204/run-20nianq0/T/source/framework/local/runner.py", line 19, in git
+    p = subprocess.run(['/usr/bin/git', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false',
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1152, in _execute_mock_call
+    raise effect
+AssertionError: cancelled invocation must never spawn
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.042s
+
+FAILED (failures=7, errors=1)

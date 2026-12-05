@@ -1,0 +1,78 @@
+{
+  "subject_sha": "3c3bf1019063dc10e196c778510d29259f0981e4",
+  "observed_at": "2026-12-04T08:40:09.458554+00:00",
+  "inputs": [
+    {
+      "path": "apps/resource-console/README.md",
+      "sha256": "6682fe08d171ef56cd9c981d2b1876896d20e98b5c7bd64ec1877fe5a90c6b62",
+      "bytes": 5713
+    },
+    {
+      "path": "apps/resource-console/app.js",
+      "sha256": "687822e2dd2b48825d02ee833f865648e11cdcd648a306a7d962d32ba34c9b5f",
+      "bytes": 12681
+    },
+    {
+      "path": "apps/resource-console/index.html",
+      "sha256": "d88191669690da4fdcef36251c916a767929c3f5611082dda94cc6194925e612",
+      "bytes": 9911
+    },
+    {
+      "path": "apps/resource-console/styles.css",
+      "sha256": "4a75beaaf808eec5eee2e7094c9161d0f637977a5a7071bbd344d4bd97eb8888",
+      "bytes": 9785
+    },
+    {
+      "path": "apps/resource-console/task-flow.js",
+      "sha256": "4953d661449ec99856e78adddeeedbee028411a0214da2e8068bcd43f5204271",
+      "bytes": 13130
+    },
+    {
+      "path": "framework/lite/console_flow.py",
+      "sha256": "cd08369970772f6cae92976c5f87b5c187119f9e432b588f2a34ebf592139b05",
+      "bytes": 18464,
+      "stdlib_ast_parse": "passed"
+    },
+    {
+      "path": "tests/console/attention_checks.js",
+      "sha256": "2e7965788e8b33b3feaf83044d5e67884a8f2c8bfdea7b80c5228f1105756cea",
+      "bytes": 8298
+    },
+    {
+      "path": "tests/console/console_checks.js",
+      "sha256": "72bef7c87913bdf10e09175cb70bfa8b7e5fbf5a0dd8c116ff58c9959940ca58",
+      "bytes": 11826
+    },
+    {
+      "path": "tests/console/flow_checks.js",
+      "sha256": "fb4ac1c148094607bd4d16d095f73b1d722c722468104dc905784f042ee3e293",
+      "bytes": 12429
+    },
+    {
+      "path": "tests/console/test_console.py",
+      "sha256": "237c75f408df0653da749c3c19c17c8721b930060e33fa128dfd12f5fc623239",
+      "bytes": 8410,
+      "stdlib_ast_parse": "passed"
+    },
+    {
+      "path": "tests/console/test_flow.py",
+      "sha256": "c18cc591d53846cd0c4a9ec148b9fd3d5333bc4997b63098cbb9c856e5177b41",
+      "bytes": 13709,
+      "stdlib_ast_parse": "passed"
+    }
+  ],
+  "candidate_imports": 0,
+  "python_behavior_execution": 0,
+  "javascript_execution": 0,
+  "javascript_parser_execution": 0,
+  "browser_activation": 0,
+  "server_activation": 0,
+  "new_containers": 0,
+  "static_validation": "Python AST, HTML unique ids/local assets and git diff --check only; JS reviewed as text",
+  "prepared_cases": {
+    "backend_methods": 11,
+    "flow_callback_and_form_checks": 16,
+    "additional_full_blocker_detail_cases": 4
+  },
+  "runtime": "BLOCKED; prepared tests are not results"
+}

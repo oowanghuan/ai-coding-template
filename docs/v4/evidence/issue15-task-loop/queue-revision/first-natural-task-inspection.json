@@ -1,0 +1,49 @@
+{
+  "started_at": "2026-12-04T04:10:04.635213+00:00",
+  "finished_at": "2026-12-04T04:10:17.255950+00:00",
+  "trigger": "com.ai-coding-template.v4.project-lead",
+  "status": "waiting",
+  "comments_read": 150,
+  "pending": 0,
+  "runner_sha256": "0254ed1990984f5c2da5ae2e224056e1b7d8d54e2130338a0b6bd7811117e918",
+  "notification_bridge_sha256": "f2e399049a093737d653d83c5807a56cb09a318f078b1abcc939557fd819fa7b",
+  "work_state": {
+    "state": "observed",
+    "observed_at": "2026-12-04T04:10:09.016903+00:00",
+    "source_head": "46d70c9099777076ab2067962ffc0eeed50187bf",
+    "document_sha256": "bef56792c0de0e38720a882677b7a63f585ab680de5c56a4a8058616a7bb9370",
+    "tasks": {
+      "ready": [
+        "wp302-stopped-observer"
+      ],
+      "blocked": [
+        {
+          "id": "issue15-exact-candidate",
+          "reason": "Exact source GO 7389971928 on eb15be6; OD-11 independent verifier executing A01 matrix before fixed-file promotion",
+          "owner": "Project Lead"
+        },
+        {
+          "id": "issue15-natural-delivery",
+          "reason": "dependencies not done: issue15-exact-candidate",
+          "owner": "Project Lead"
+        },
+        {
+          "id": "wp303-native-first-delivery",
+          "reason": "Project Lead/Owner: real-provider launcher admission and independent resources required; ordinary frontend development remains authorized",
+          "owner": "Project Lead"
+        }
+      ],
+      "done": [],
+      "all_done": false
+    },
+    "activation_blockers": [],
+    "note": "Task inspection is not activation, model ACK, execution or acceptance"
+  },
+  "continuation": {
+    "state": "deferred",
+    "reason": "existing thread active; no queue writes"
+  },
+  "scope": "natural scheduled task-state inspection while existing Lead active; not autonomous task delivery",
+  "raw_result_sha256": "d8780107e6eab53db7daf3c05b7765f47897700c8e46c269384a281fbac67724",
+  "manual_trigger": false
+}

@@ -82,3 +82,28 @@ def check_install_journal(root):
     path = safe_path(root, '.ai-org/install-journal.json')
     if path.exists() and load_json(path)['state'] not in ('committed', 'rolled_back'):
         raise ValueError('installation outcome unknown; reconcile before authority writes')
+
+
+@contextlib.contextmanager
+def workspace_work_lock(root, workspace_id):
+    """Exclude concurrent restore writers without holding the project authority.
+
+    Nonblocking, single-host/cooperative scope only. Never remove the inode:
+    waiters must not acquire a different lock after a crash or retry. This is
+    file-work exclusion, not execution authority or a new persistent state store.
+    """
+    name = hashlib.sha256(workspace_id.encode('utf-8')).hexdigest()
+    directory = safe_path(root, '.ai-org/workspace-locks')
+    directory.mkdir(mode=0o700, exist_ok=True)
+    path = safe_path(root, '.ai-org/workspace-locks/' + name)
+    fd = os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600)
+    try:
+        if os.fstat(fd).st_nlink != 1 or not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ValueError('invalid workspace lock file')
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise ValueError('workspace file work already in progress') from None
+        yield
+    finally:
+        os.close(fd)

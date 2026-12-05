@@ -1,0 +1,69 @@
+test_additional_unknown_operation_is_not_erased (test_reconciliation.ReconciliationTests) ... ok
+test_changed_durable_observation_does_not_commit_snapshot (test_reconciliation.ReconciliationTests) ... ok
+test_concurrent_same_workspace_recovery_fails_without_second_observation (test_reconciliation.ReconciliationTests) ... ok
+test_declared_external_effects_require_dedicated_reconciliation (test_reconciliation.ReconciliationTests) ... ERROR
+test_default_or_raw_model_observation_cannot_construct_controller (test_reconciliation.ReconciliationTests) ... FAIL
+test_late_writer_after_final_capture_blocks_release (test_reconciliation.ReconciliationTests) ... ok
+test_lost_commit_response_replays_without_new_checkpoint_or_observer (test_reconciliation.ReconciliationTests) ... ok
+test_main_process_exit_without_preservation_never_releases (test_reconciliation.ReconciliationTests) ... FAIL
+test_observer_exception_preserves_original_unknown (test_reconciliation.ReconciliationTests) ... ok
+test_preserved_invocation_recovers_to_higher_fence_and_one_delivery (test_reconciliation.ReconciliationTests) ... ok
+test_real_revocation_remains_timely_during_slow_capture (test_reconciliation.ReconciliationTests) ... ok
+test_same_task_metadata_change_during_observation_does_not_overwrite (test_reconciliation.ReconciliationTests) ... ok
+test_slow_observer_keeps_other_worker_running_and_retains_heartbeat (test_reconciliation.ReconciliationTests) ... ok
+test_tampered_final_artifact_refuses_receipt_replay (test_reconciliation.ReconciliationTests) ... ok
+test_unresolved_or_misbound_observations_preserve_unknown (test_reconciliation.ReconciliationTests) ... ok
+
+======================================================================
+ERROR: test_declared_external_effects_require_dedicated_reconciliation (test_reconciliation.ReconciliationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-jvcoaubx/T/source/tests/adapters/test_reconciliation.py", line 145, in test_declared_external_effects_require_dedicated_reconciliation
+    job, record = self.prepared_recovery()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-jvcoaubx/T/source/tests/adapters/test_reconciliation.py", line 81, in prepared_recovery
+    job, record = self.finished()
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-jvcoaubx/T/source/tests/adapters/test_preservation.py", line 46, in finished
+    job=self.job();record=self.start(job);self.finish(job,record);return job,record
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-jvcoaubx/T/source/tests/adapters/test_preservation.py", line 39, in job
+    job,d,opts=self.prepare_factory(program=program)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-jvcoaubx/T/source/tests/adapters/test_factory.py", line 27, in prepare_factory
+    job = self.bound(program=program)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-jvcoaubx/T/source/tests/adapters/test_store_binding.py", line 46, in bound
+    credentials = self.claim(letter)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-jvcoaubx/T/source/tests/lifecycle/test_lifecycle.py", line 65, in claim
+    return self.result('claim',dict(wp_id=wp or 'WP-'+letter.upper(),worker_id='worker-'+letter,session_id='session-'+letter,lease_seconds=600),actor='principal-'+letter,at=at)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-jvcoaubx/T/source/tests/lifecycle/test_lifecycle.py", line 59, in result
+    def result(self,action,payload,**kwargs):return self.change(action,payload,**kwargs)['operation']['result']
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-jvcoaubx/T/source/tests/lifecycle/test_lifecycle.py", line 58, in change
+    return self.store.change(action,payload,actor,self.state()['revision'],op or 'operation-'+str(self.sequence),at=at,fault=fault)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-jvcoaubx/T/source/framework/local/store.py", line 195, in change
+    return self._commit_change(state, result, action, actor, operation_id,
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-jvcoaubx/T/source/framework/local/store.py", line 204, in _commit_change
+    raise ValueError('; '.join(errors))
+ValueError: authorization-scope:WP-A
+
+======================================================================
+FAIL: test_default_or_raw_model_observation_cannot_construct_controller (test_reconciliation.ReconciliationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-jvcoaubx/T/source/tests/adapters/test_reconciliation.py", line 100, in test_default_or_raw_model_observation_cannot_construct_controller
+    self.assertEqual(job['registry'].describe('synthetic')['capabilities']['recovery'], 'unsupported')
+AssertionError: 'unknown' != 'unsupported'
+- unknown
++ unsupported
+
+
+======================================================================
+FAIL: test_main_process_exit_without_preservation_never_releases (test_reconciliation.ReconciliationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-jvcoaubx/T/source/tests/adapters/test_reconciliation.py", line 104, in test_main_process_exit_without_preservation_never_releases
+    self.refused(job, record)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-jvcoaubx/T/source/tests/adapters/test_reconciliation.py", line 91, in refused
+    self.assertEqual(before, self.store.path.read_bytes())
+AssertionError: b'{"d[1020 chars]ider-start:inv-8b1b21a69f530e83a1312c5da2c6784[11371 chars]}}\n' != b'{"d[1020 chars]ider-observed:inv-8b1b21a69f530e83a1312c5da2c6[12487 chars]}}\n'
+
+----------------------------------------------------------------------
+Ran 15 tests in 78.722s
+
+FAILED (failures=2, errors=1)

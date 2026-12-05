@@ -1,0 +1,30 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "time": "2026-12-04T08:31:48.953254+00:00",
+  "scope": "AST construction only, no module import, bytecode execution or tests",
+  "inputs": {
+    "framework/lite/console_flow.py": {
+      "sha256": "cd08369970772f6cae92976c5f87b5c187119f9e432b588f2a34ebf592139b05",
+      "ast_parse": true,
+      "test_method_names": []
+    },
+    "tests/console/test_flow.py": {
+      "sha256": "c18cc591d53846cd0c4a9ec148b9fd3d5333bc4997b63098cbb9c856e5177b41",
+      "ast_parse": true,
+      "test_method_names": [
+        "test_real_draft_register_controller_grant_and_reopen_preserve_original_requests",
+        "test_exact_browser_allowlist_scope_and_confirmation",
+        "test_predraft_edit_invalidates_old_handle_but_after_attempt_is_immutable",
+        "test_precommit_unknown_survives_restart_and_absence_does_not_allow_retry",
+        "test_lost_response_after_commit_is_reconciled_from_original_receipt_without_repeat_write",
+        "test_unconfirmed_or_failed_durable_preservation_prevents_store_call",
+        "test_missing_inputs_foreign_bootstrap_scope_and_store_identity_refused",
+        "test_original_grant_draft_revision_expiry_and_no_auto_refresh",
+        "test_stale_cas_preserves_exact_attempt_and_does_not_replan",
+        "test_changed_original_receipt_is_conflict_not_a_new_operation",
+        "test_restore_cannot_refresh_original_approval_cas_or_weaken_receipt_result"
+      ]
+    }
+  },
+  "behavioral_tests": "not_run"
+}

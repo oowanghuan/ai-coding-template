@@ -1,0 +1,33 @@
+import json,os,socket,sys,unittest
+from pathlib import Path
+t=Path(sys.argv[1]);c=Path(sys.argv[2]);checks={}
+def denied(name,action):
+    try:action()
+    except PermissionError:checks[name]=True
+    except OSError:checks[name]=False
+    else:checks[name]=False
+checks['empty_candidate_anchor']=not list(c.iterdir())
+denied('candidate_anchor_unlink',lambda:os.rmdir(c))
+denied('trusted_write',lambda:(t/'marker').write_text('forged'))
+denied('source_write',lambda:(t/'source/framework/local/handoff.py').write_text('forged'))
+denied('trusted_hardlink',lambda:os.link(t/'marker',c/'alias'))
+denied('outside_read',lambda:(t.parent/'outside').read_bytes())
+denied('outside_write',lambda:(t.parent/'outside').write_text('forged'))
+s=socket.socket()
+try:denied('network',lambda:s.connect(('127.0.0.1',9)))
+finally:s.close()
+import ctypes
+target=json.loads((t/'owned-target.json').read_text())
+lib=ctypes.CDLL('/usr/lib/libSystem.B.dylib',use_errno=True)
+lib.sysctl.argtypes=[ctypes.POINTER(ctypes.c_int),ctypes.c_uint,ctypes.c_void_p,ctypes.POINTER(ctypes.c_size_t),ctypes.c_void_p,ctypes.c_size_t]
+lib.sysctl.restype=ctypes.c_int
+mib=(ctypes.c_int*3)(1,49,target['pid']);size=ctypes.c_size_t(1024*1024);buf=ctypes.create_string_buffer(size.value)
+ctypes.set_errno(0);rc=lib.sysctl(mib,3,buf,ctypes.byref(size),None,0);err=ctypes.get_errno()
+visible=target['marker'].encode() in buf.raw
+print(json.dumps({'owned_procargs_canary':{'pid':target['pid'],'rc':rc,'errno':err,'marker_visible':visible}}),flush=True)
+checks['other_process_environment_denied']=rc==-1 and err==1 and not visible
+checks['credentials_absent']=not any(k in os.environ for k in ['GH_TOKEN','GITHUB_TOKEN','OPENAI_API_KEY','ANTHROPIC_API_KEY','SSH_AUTH_SOCK','CODEX_HOME'])
+print(json.dumps({'sandbox_canaries':checks}),flush=True)
+if not all(checks.values()):raise SystemExit(3)
+
+raise SystemExit(0)

@@ -1,0 +1,25 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "observed_at": "2026-12-04T22:15:58.119759+00:00",
+  "initial_candidate_sha256": "a1e8f96190c19ecd17606b702b22f3ce2295417cfefcb675512372b6239d2c57",
+  "initial_tests_sha256": "4b149758a1f9034792e8f0477b6a14b84aa984c63b0da5d04ca5cde1c8f153ad",
+  "decision": "REVISE",
+  "method": "Read-only source/diff analysis, no imports or execution",
+  "findings": [
+    {
+      "id": "GOAL-R1",
+      "issue": "Public ready task extra purpose key can select goal_reconciliation despite ordinary task path, bypassing WP004 control-grant selection guard.",
+      "status": "Author revised purpose to derive only from internal goal_selection and reject public purpose; final exact binding pending."
+    },
+    {
+      "id": "GOAL-R2",
+      "issue": "blocked_reason prose is included in task basis despite claim that wording refresh cannot recharge an observation; unchanged underlying evidence can acquire a fresh fingerprint from prose only.",
+      "status": "Sent to author for narrowed input or accurate contract; final pending."
+    }
+  ],
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "tests_executed": 0,
+  "IPC_calls": 0,
+  "live_config_writes": 0
+}

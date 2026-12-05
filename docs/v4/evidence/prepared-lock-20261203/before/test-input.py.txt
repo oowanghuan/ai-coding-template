@@ -1,0 +1,36 @@
+"""Prepared recovery lock/race integration in isolated fixed-process fixtures."""
+import time
+import unittest
+from unittest.mock import patch
+
+import test_preservation_concurrency as fixtures
+from framework.local import handoff
+from framework.local.runner import prepare
+
+
+class PreparedRecoveryConcurrencyTests(unittest.TestCase):
+    for _name in ('setUp', 'initial', 'state', 'change', 'result', 'enable', 'event',
+                  'claim', 'stop_owned', 'bound', 'start', 'finish', 'running_independent'):
+        locals()[_name] = getattr(fixtures.PreservationConcurrencyTests, _name)
+    del _name
+
+    def prepared(self):
+        credentials = self.result('claim', dict(wp_id='WP-A', worker_id='worker-a',
+            session_id='session-a', lease_seconds=600, execution_domain='direct-local-only'), actor='principal-a')
+        prepare(self.root, credentials, 'principal-a', self.state()['revision'], 'prepare-old')
+        handoff.checkpoint(self.root, credentials, 'principal-a', remaining=['continue local work'])
+        return credentials
+
+    def recover(self, credentials, revision=None):
+        return handoff.recover_prepared(self.root, credentials, 'principal-a',
+            self.state()['revision'] if revision is None else revision, 'recover-prepared')
+
+    def test_slow_prepared_recovery_keeps_independent_worker_running(self):
+        credentials = self.prepared(); other, active = self.running_independent()
+        original = handoff.checked_checkpoint
+        def slow(*args, **kwargs): time.sleep(3.2); return original(*args, **kwargs)
+        try:
+            with patch.object(handoff, 'checked_checkpoint', side_effect=slow): self.recover(credentials)
+            self.assertEqual(other['registry'].status('synthetic', active['invocation_id'])['state'], 'running')
+        finally:
+            other['registry'].stop('synthetic', active['invocation_id']); self.finish(other, active)

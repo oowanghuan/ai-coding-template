@@ -1,0 +1,46 @@
+{
+  "source_sha": "d02054fa4d12e4046b87afdd0e922301f9c0dfa2",
+  "baseline": "b787bd6687fa9352cc6cdd01be7be3ad4ffe135b",
+  "observed_at": "2026-12-04T13:28:28.635617+00:00",
+  "inputs": [
+    {
+      "path": "apps/resource-console/README.md",
+      "sha256": "0ef8389646b28cc689523895c1881b98091432b7ee437c0613963c12ccbf74cf",
+      "bytes": 6156
+    },
+    {
+      "path": "apps/resource-console/task-flow.js",
+      "sha256": "2ea66bac01af146eb107ceff0a2618e02901e7052e2c0c5b02719a45064d1498",
+      "bytes": 13451
+    },
+    {
+      "path": "tests/console/flow_checks.js",
+      "sha256": "5e9d1ed556c5b953937ab5fbd8f8936ae00df729dcbce3e564d4726f5744d715",
+      "bytes": 15381
+    },
+    {
+      "path": "tests/console/test_console.py",
+      "sha256": "35e9625d0e572f10394450bbf86f3bced9e4c1aa3d685bdb3946b2a97156aba8",
+      "bytes": 8410,
+      "stdlib_ast_parse": "passed"
+    }
+  ],
+  "validation": "Git diff --check and wrapper stdlib AST only; JavaScript read as text",
+  "candidate_imports": 0,
+  "behavioral_tests": 0,
+  "javascript_parser_execution": 0,
+  "browser_server_container_activation": 0,
+  "flow_checks_prepared": 20,
+  "new_checks": {
+    "preview_key_order_positive": 1,
+    "status_key_order_positive": 1,
+    "preview_changed_criteria_negative_group": 9,
+    "status_changed_criteria_negative_group": 9
+  },
+  "all_behavioral_cases": "not_run",
+  "advisor_id": 7407503201,
+  "advisor_body_sha256": "90ffdb30edd40f15d52c025da5311bacbd53b72232e44df5e3fbde0667b350e9",
+  "full_issue_read": 171,
+  "previous170_bodies_unchanged": true,
+  "ack_received_at": "2026-12-04T13:26:15.469405+00:00"
+}

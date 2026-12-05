@@ -1,5 +1,6 @@
 """Pure validation of declared snapshots, not an authority, scheduler or evidence Gate."""
 import json
+from functools import lru_cache
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -60,8 +61,15 @@ def overlap(a, b):
     return within(a, b) or within(b, a)
 
 
-def schema_errors(snapshot):
-    schema = load_json(SCHEMA_PATH)
+@lru_cache(maxsize=4)
+def _schema_validator(schema_json):
+    """Cache only a validated schema definition, never data or authorization.
+
+    The exact canonical schema content is the key, so edits recompile even when
+    path/mtime are unchanged. Every call still validates the current snapshot;
+    validate() still evaluates time-dependent policy at its supplied observation.
+    """
+    schema = json.loads(schema_json)
     Draft202012Validator.check_schema(schema)
     checker = FormatChecker()
 
@@ -70,7 +78,13 @@ def schema_errors(snapshot):
         return bool(timestamp(value))
 
     # Empty registry has no remote retrieval callback. All references are local $defs.
-    validator = Draft202012Validator(schema, format_checker=checker, registry=Registry())
+    return Draft202012Validator(schema, format_checker=checker, registry=Registry())
+
+
+def schema_errors(snapshot):
+    # Strict parsing still rejects malformed/duplicate-key schema documents.
+    schema = load_json(SCHEMA_PATH)
+    validator = _schema_validator(json.dumps(schema, sort_keys=True, separators=(',', ':'), ensure_ascii=False))
     return sorted('schema:' + '/'.join(map(str, e.absolute_path)) + ': ' + e.message
                   for e in validator.iter_errors(snapshot))
 

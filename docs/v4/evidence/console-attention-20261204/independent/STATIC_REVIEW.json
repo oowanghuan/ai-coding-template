@@ -1,0 +1,81 @@
+{
+  "format": "v4-independent-console-static-plan/1",
+  "verifier": "/root/independent_issue15",
+  "baseline_sha": "153579fec986e02f23a6c2f581cf8901094ecf69",
+  "at": "2026-12-04T06:35:35.418432+00:00",
+  "method": "Static code and user-flow analysis only; cases not executed yet",
+  "source_inputs": {
+    "apps/resource-console/model.js": "af2b82be2ab00a5a189effe69334a8b24f23c692b3a7fa92c219c05b1be8daed",
+    "apps/resource-console/app.js": "007db158006d4f2e4caae732906d3d0e96b6fecb745770efc6012d8ddca11989",
+    "apps/resource-console/index.html": "d8c8e5d8684754f33ab39ed679a8fc3906db7d8d81ae23391f8d59314f5c5b2a",
+    "apps/resource-console/README.md": "f2f2591451acf8c656255c9c0df23ffbbc9a27415c82a301d01c9e67f0738e1e",
+    "tests/console/console_checks.js": "380b5fb853e7d0782863795dbb7464fe64df47d12550a530797492a29f81aca3",
+    "tests/console/test_console.py": "1faa716476a18f7b7e11c3ecbfbb9af9aae5391f6c59c19b3af7cb4d71cb6995"
+  },
+  "cases": [
+    {
+      "id": "A1",
+      "setup": "Set all runtime Worker statuses to available; set one authenticated=false or authorized=false or referenced quota group limited=true.",
+      "baseline": "Attention count uses only Worker.status and can remain zero.",
+      "acceptance": "Surface recorded contradiction/unknown checks without recalculating dispatch eligibility."
+    },
+    {
+      "id": "A2",
+      "setup": "Set project.paused=true or budget exhausted/unknown; include nonempty consistency_errors.",
+      "baseline": "Only source-strip text explains project state; attention count remains Worker-only.",
+      "acceptance": "A persistent overall explanation links to specific recorded reason and next verification; available count stays labelled record only."
+    },
+    {
+      "id": "A3",
+      "setup": "Delete or replace project.paused, wrapper consistency_errors, task.blocking_conditions and checkpoint.unknown_operations with a wrong scalar/object type.",
+      "baseline": "paused becomes false; list fallbacks produce empty arrays/zero unknown operations.",
+      "acceptance": "Missing/malformed is unknown/unreadable or reject import; it must not become confirmed absence."
+    },
+    {
+      "id": "A4",
+      "setup": "One WP has blockers and one checkpoint has unknown operations; all workers otherwise available.",
+      "baseline": "WP blockers require opening detail; checkpoint unknowns live only in recovery panel.",
+      "acceptance": "Visible attention summary identifies affected WP/checkpoint and a static next check; no clear/start/accept action."
+    },
+    {
+      "id": "A5",
+      "setup": "Place synthetic canaries in credential_ref, auth_identity and unknown-operation payload; add markup in visible text.",
+      "baseline": "Existing projection intentionally excludes credential identities and uses textContent.",
+      "acceptance": "New summary never expands excluded fields or operation payload; visible markup remains literal text."
+    },
+    {
+      "id": "A6",
+      "setup": "Import snapshot A with warnings, open details; import B without recorded warnings; fail C; clear while async D is pending.",
+      "baseline": "Existing handlers preserve previous snapshot on failure and generation-fence late results.",
+      "acceptance": "Attention/card/detail/source state remain from the same snapshot; success removes A residue, failure retains B label, clear/late D cannot restore old data."
+    },
+    {
+      "id": "A7",
+      "setup": "Explicit empty arrays and positive observations for every displayed check.",
+      "baseline": "No warning count is not an execution decision.",
+      "acceptance": "UI says only no recorded issues/unknowns found in this snapshot, never executable, authorized or safe-to-start."
+    }
+  ],
+  "limits": [
+    "Existing available statistic already says recorded available and requires scheduler recheck; do not claim the old UI has no qualification.",
+    "No human UX expert or real browser/layout/accessibility audit performed.",
+    "Current slice stays read-only projection, never full policy/schema validation or scheduler authorization."
+  ],
+  "draft_read_results": {
+    "scope": "Static review only, pending immutable Git freeze and execution",
+    "initial_available_caveat": "Baseline HTML already says recorded available and current admission needs controller recheck; this change improves direct location and tri-state facts.",
+    "projection": "All new attention objects are derived allowlisted records, never schedule or authorize; project states preserve null/unknown.",
+    "sensitive_records": "Unknown-operation payload and controller consistency error content excluded; nonprotocol blocker objects not expanded.",
+    "bounded_rendering": "Attention 50-source cap, task blocker 20-record cap, row count 5000 cap and importer 2 MiB cap remain; no claim of performance/browser layout benchmark.",
+    "snapshot_consistency": "Single projected view feeds attention and original details; invalid import preserves previous view, generation fences late clear; must execute independent probes.",
+    "no_new_static_blocker": true,
+    "limits": [
+      "Only a model independent design/code review",
+      "No real browser, human expert, keyboard/screen-reader or layout verification",
+      "No production Store or scheduler acceptance",
+      "No authority expiry interpretation; this UI is snapshot-only"
+    ]
+  },
+  "exact_final_commit": "c17928870b1ca62d9bd311c1cbac61bbb8014bb6",
+  "final_source_only_decision": "GO; functional execution blocked, no behavioral pass claimed"
+}

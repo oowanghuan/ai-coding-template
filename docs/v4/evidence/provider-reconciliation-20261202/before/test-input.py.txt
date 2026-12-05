@@ -1,0 +1,63 @@
+"""Trusted-observer integration fixtures, not native execution-domain admission."""
+import hashlib
+import unittest
+
+import test_preservation as fixtures
+from framework.local import handoff
+from framework.recovery.checkpoint import load_snapshot
+
+
+class ReconciliationTests(unittest.TestCase):
+    for _name in ('setUp', 'initial', 'state', 'change', 'result', 'enable', 'event',
+                  'claim', 'stop_owned', 'bound', 'start', 'finish', 'prepare_factory',
+                  'bind', 'job', 'preserve', 'finished'):
+        locals()[_name] = getattr(fixtures.PreservationTests, _name)
+    del _name
+
+    def controller(self, job, observer=None):
+        from framework.adapters.reconciliation import RecoveryController
+        return RecoveryController(job['executor'], observer=observer or self.observer)
+
+    @staticmethod
+    def observer(request):
+        # Explicit synthetic domain observation; not inferred from child exit.
+        from framework.local.storage import fingerprint
+        return dict(format='provider-recovery-observation/1', request_sha256=fingerprint(request),
+                    writers='sealed_and_stopped', external_effects='confirmed_absent',
+                    evidence_ref='synthetic-domain-observation', evidence_sha256='a' * 64)
+
+    def test_preserved_invocation_recovers_to_higher_fence_and_one_delivery(self):
+        job, record = self.finished()
+        first = self.preserve(job, record, remaining=['finish task'])
+        controller = self.controller(job)
+        result = controller.reconcile(invocation_id=record['invocation_id'], operation_id='reconcile')
+        self.assertTrue(result['recovery_ready'])
+        self.assertFalse(result['execution_authorized'])
+        self.assertFalse(result['engineering_accepted'])
+        final = load_snapshot(self.root / result['path'], result['manifest_sha256'])
+        self.assertEqual(final['context']['unknown_operations'], [])
+        old = load_snapshot(self.root / first['path'], first['manifest_sha256'])
+        self.assertEqual(len(old['context']['unknown_operations']), 1)
+        before = self.store.path.read_bytes()
+        self.assertEqual(result, controller.reconcile(invocation_id=record['invocation_id'], operation_id='reconcile'))
+        self.assertEqual(before, self.store.path.read_bytes())
+        with self.assertRaises(ValueError): self.store.guard(job['authority'], 'principal-a')
+        with self.assertRaises(ValueError): self.start(job, operation='restart')
+        new = self.claim('c', wp='WP-A')
+        self.assertGreater(new['token'], job['authority']['token'])
+        handoff.prepare_handoff(self.root, new, 'principal-c', self.state()['revision'], 'takeover')
+        target = self.root / self.state()['workspaces'][new['workspace_id']]['path']
+        self.assertEqual((target / 'src/base.txt').read_text(), 'dirty tracked')
+        self.assertEqual((target / 'src/a/new.txt').read_text(), 'unfinished untracked')
+        payload = dict(new, path='src/a/new.txt', sha256=hashlib.sha256(b'unfinished untracked').hexdigest())
+        delivered = self.change('submit', payload, actor='principal-c', op='deliver')
+        self.assertFalse(delivered['operation']['result']['accepted'])
+        before = self.store.path.read_bytes()
+        replay = self.change('submit', payload, actor='principal-c', op='deliver')
+        self.assertTrue(replay['replayed'])
+        self.assertEqual(before, self.store.path.read_bytes())
+        self.assertEqual(len(self.state()['deliveries']), 1)
+        with self.assertRaises(ValueError): self.change('submit', payload, actor='principal-c', op='another')
+        # Lost-response reconciliation remains a receipt read after takeover.
+        self.assertEqual(result, controller.reconcile(invocation_id=record['invocation_id'], operation_id='reconcile'))
+        self.assertEqual(before, self.store.path.read_bytes())

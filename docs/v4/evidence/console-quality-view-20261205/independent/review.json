@@ -1,0 +1,83 @@
+{
+  "format": "v4-independent-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "role": "non-author model source reviewer",
+  "reviewed_commit": "a2a1e8409e7318fdf6796b45282c16df407651c6",
+  "baseline": "244467383fe0a773c15dd84214c9da370ea52b59",
+  "completed_at": "2026-12-04T22:11:56.438785+00:00",
+  "decision": "GO_SOURCE_ONLY",
+  "runtime_admission": "BLOCKED",
+  "functional_acceptance": "NOT_RUN",
+  "candidate_imports": 0,
+  "candidate_python_executions": 0,
+  "javascript_executions": 0,
+  "javascript_parser_executions": 0,
+  "behavioral_tests_executed": 0,
+  "browser_sessions": 0,
+  "server_starts": 0,
+  "container_starts": 0,
+  "provider_calls": 0,
+  "implementation_changes_by_reviewer": 0,
+  "methods": [
+    "Read 12 changed files and exact Git objects",
+    "Read existing receipt, Store/schema, client and Gate interface contracts; do not run them",
+    "Parse 6 Python files with stdlib AST only; JavaScript read as text only",
+    "Compare all 12 final source bytes against immutable Git blobs and working tree"
+  ],
+  "initial_finding": {
+    "id": "QUALITY-R1",
+    "decision": "REVISE",
+    "source_sha256": "d4241dd214c6936e0354ff88d224c1a575afc3e28aeb1089ac49c15f6439646c",
+    "issue": "Explicit JSON null for export, capsule or trust was treated as absent, producing missing rather than invalid supplied observation.",
+    "resolution": "All provided structured artifacts must be dictionaries before stage processing; export/capsule/trust null negative cases added to prepared test source.",
+    "fixed_source_sha256": "669b8767c078791a09bd8865ce3e3aa6fadbbe4b4343f347f42e9abd491cdd1a",
+    "status": "SOURCE_FIXED_NOT_RUN"
+  },
+  "assessments": [
+    {
+      "area": "original identity",
+      "conclusion": "Fixed trusted project/task and original registration receipt intent/result link; export/submit/capsule/plan/evidence/trust references are checked where supplied. No second approval or Gate authority is created."
+    },
+    {
+      "area": "missing and malformed",
+      "conclusion": "Missing stages remain missing; incomplete dependencies stay unverified; unknown collector and source-change observations remain explicit. Supplied malformed structured bytes are rejected, not silently missing."
+    },
+    {
+      "area": "bounded projection",
+      "conclusion": "Fixed artifact key allowlist and per-file/aggregate byte limits; strict duplicate/nonfinite parsing; only public task identity, stage statuses/reason enums and recorded counts returned. No artifact paths or raw diagnostics exposed."
+    },
+    {
+      "area": "bootstrap ingress",
+      "conclusion": "Browser sends only original handle. Trusted-only byte ingress remains unavailable as a route; complete original registration/CAS is checked before projecting its original operation_id/payload. Captured authority identity/digest and repeated Store/status/provenance observations detect cooperative change."
+    },
+    {
+      "area": "quality reads and recovery",
+      "conclusion": "Artifacts are in-memory observations, not durable authority; restart returns missing until trusted supply. Changed authority makes supplied observations stale. Reading quality does not retry mutations or clear prior transport/client uncertainty."
+    },
+    {
+      "area": "client and DOM",
+      "conclusion": "Task reads/mutations clear prior quality; returned project/task/original registration are checked. Reported pass remains explicitly not independently verified; unknown collector and report counts remain labelled as records. WP revision is not compared to Store revision."
+    },
+    {
+      "area": "no self-acceptance",
+      "conclusion": "Every stage verified remains false, engineering_acceptance not_verified, authority_written/provider_live false. No collector/Gate/signature execution, acceptance write or worker start is introduced."
+    }
+  ],
+  "prepared_not_run": {
+    "projector_methods": 13,
+    "bootstrap_http_dispatch_methods": 4,
+    "javascript_client_DOM_checks": 8,
+    "python_wrapper_for_JS_checks": 1,
+    "old_behavioral_tests_rerun": 0
+  },
+  "remaining_source_blockers": [],
+  "limitations": [
+    "SOURCE GO is not functional verification or runtime admission. M5 A01 and B1 failures remain blocking; B2 approval/review is separate.",
+    "Report linkage checks do not verify report truth, logs, execution commands, OS protection, oracle validity, signatures or Gate correctness. Conflicting reported statuses remain unverified source records.",
+    "Caller-supplied hashes establish byte consistency, not independent approval or freshness against an arbitrary live writer.",
+    "Store byte/status rereads are cooperative observations, not an atomic cross-file snapshot or protection against malicious coherent rollback.",
+    "Trusted quality observations are not automatically loaded or persisted after restart; no arbitrary browser path loader is supplied.",
+    "Prepared fixture tests include hand-built report records, not executed collector/Gate evidence; dispatch tests do not start HTTP sockets and DOM fixtures do not prove browser behavior/layout.",
+    "No full frontend, Lite/Alpha, native execution or Issue15 acceptance follows from this source slice."
+  ]
+}

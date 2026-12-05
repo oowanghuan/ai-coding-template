@@ -1,0 +1,31 @@
+{
+  "codex": {
+    "version": "0.172.0",
+    "ignore_user_config_preserves_auth_home": true,
+    "ignore_rules_flag": true,
+    "ephemeral_flag": true,
+    "sandbox_cli_supports_arbitrary_custom_sbpl": false,
+    "last_field_scope": "not exposed in inspected help; not a proof about all undocumented interfaces",
+    "no_global_tool_disable_proven": true
+  },
+  "claude": {
+    "version": "2.1.334",
+    "safe_mode_keeps_managed_settings_and_managed_plugin_hooks": true,
+    "bare_keeps_managed_plugin_hooks_and_disables_oauth": true,
+    "tools_empty_only_documented_builtin_tool_selection": true,
+    "strict_mcp_config_supported": true,
+    "no_chrome_supported": true,
+    "no_session_persistence_supported": true,
+    "max_turns_visible_in_help": false,
+    "note": "Current help does not list max-turns; legacy recipe compatibility requires separate no-model argument parsing verification before execution. No such task invocation was made."
+  },
+  "docker_sandbox": {
+    "legacy_help_exit_code": 1,
+    "legacy_command_removed": true,
+    "sbx_found_in_path": false,
+    "new_sbx_default_codex_command_bypasses_internal_sandbox": true,
+    "not_authorized_or_installed": true
+  },
+  "model_calls": 0,
+  "runtime_tool_catalog_observed": false
+}

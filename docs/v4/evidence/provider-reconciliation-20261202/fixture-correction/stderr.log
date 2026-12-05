@@ -1,0 +1,33 @@
+test_additional_unknown_operation_is_not_erased (test_reconciliation.ReconciliationTests) ... ok
+test_changed_durable_observation_does_not_commit_snapshot (test_reconciliation.ReconciliationTests) ... ok
+test_concurrent_same_workspace_recovery_fails_without_second_observation (test_reconciliation.ReconciliationTests) ... ok
+test_declared_external_effects_require_dedicated_reconciliation (test_reconciliation.ReconciliationTests) ... ok
+test_default_or_raw_model_observation_cannot_construct_controller (test_reconciliation.ReconciliationTests) ... ok
+test_late_writer_after_final_capture_blocks_release (test_reconciliation.ReconciliationTests) ... ok
+test_lost_commit_response_replays_without_new_checkpoint_or_observer (test_reconciliation.ReconciliationTests) ... ok
+test_main_process_exit_without_preservation_never_releases (test_reconciliation.ReconciliationTests) ... ok
+test_observer_exception_preserves_original_unknown (test_reconciliation.ReconciliationTests) ... ok
+test_preserved_invocation_recovers_to_higher_fence_and_one_delivery (test_reconciliation.ReconciliationTests) ... ok
+test_real_revocation_remains_timely_during_slow_capture (test_reconciliation.ReconciliationTests) ... ok
+test_same_task_metadata_change_during_observation_does_not_overwrite (test_reconciliation.ReconciliationTests) ... ok
+test_slow_observer_keeps_other_worker_running_and_retains_heartbeat (test_reconciliation.ReconciliationTests) ... ok
+test_store_identity_change_cannot_replay_old_receipt (test_reconciliation.ReconciliationTests) ... FAIL
+test_tampered_final_artifact_refuses_receipt_replay (test_reconciliation.ReconciliationTests) ... ok
+test_unresolved_or_misbound_observations_preserve_unknown (test_reconciliation.ReconciliationTests) ... ok
+
+======================================================================
+FAIL: test_store_identity_change_cannot_replay_old_receipt (test_reconciliation.ReconciliationTests)
+----------------------------------------------------------------------
+ValueError: invalid local state: 'different-store' does not match '^[0-9a-f]{32}$'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-hsbsskna/T/source/tests/adapters/test_reconciliation.py", line 251, in test_store_identity_change_cannot_replay_old_receipt
+    with self.assertRaisesRegex(ValueError, 'Store identity changed'): self.recover(job, record)
+AssertionError: "Store identity changed" does not match "invalid local state: 'different-store' does not match '^[0-9a-f]{32}$'"
+
+----------------------------------------------------------------------
+Ran 16 tests in 87.161s
+
+FAILED (failures=1)
