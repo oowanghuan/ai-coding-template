@@ -2311,6 +2311,20 @@ B2仍仅为此前精确单次诊断请批，未获新回复、未执行；原B1�
 完整页面暂无可测试URL，18:00交付风险未解除；B2不能再被理解为该时间目标的直接解锁路径。
 下一触发是准确准入/原请批回复/真正新评审证据，不以本次三项源码GO开启运行。
 
+## 16.63 2026-12-05：已处理检查点与后续条件对齐
+
+回应[Advisor7435017009](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7435017009)。
+§16.62及回执7434702580已在15:09处理15:00节点，但四个gap的机器字段仍指向该过期时间；
+本次修正仅为原账本状态对齐，不是新增运行、验收或任务进展。
+四项next_check.condition分别引用已检查状态及本项的准入/原请批回复/真实证据变化条件，
+not_before均设null；当前没有另一个已落实的定时复核安排，不填写虚构时间。
+原15:00时间和实际检查结果保留在§16.60–62及原事件中，未删除历史或重投通知。
+
+标准库JSON差异检查确认只改四项next_check；items、task_basis、证据引用、授权与状态均不变，
+仍12done/4blocked/0ready、goal incomplete。静态核对候选仅对非null到期时间生成due_gaps；
+未导入/执行候选，不宣称已观察到线上重复唤醒或本次已验证消除。候选仍未提升。
+去重记录、原ACK、激活额度及安装配置语义保持；不新建任务、调度、探针或重复OD09/10/11请批。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2772,8 +2786,8 @@ B2仍仅为此前精确单次诊断请批，未获新回复、未执行；原B1�
         "minimum_unblock": "Completion REVISE addressed in candidate30ce558 with exact non-author SOURCE GO;31 prepared NOT_RUN; installed files unchanged. After exact execution admission independently rerun, separately verify promotion/rollback and genuine idle/no-comment delivery, quota recovery and S15.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Relevant source/review/admission or Owner decision changes; next bounded checkpoint at2026-12-05 15:00 UTC+7 after missed12:00 checkpoint",
-          "not_before": "2026-12-05T08:00:00Z"
+          "condition": "15:00 checkpoint reconciled at15:09 UTC+7 in16.62; no new runtime evidence. Recheck on exact candidate isolated-review/admission, promotion/rollback or genuine natural-delivery/quota-recovery evidence, or Owner stop/scope change; source GO alone does not unblock S15.",
+          "not_before": null
         },
         "task_ids": [
           "issue15-natural-delivery",
@@ -2793,8 +2807,8 @@ B2仍仅为此前精确单次诊断请批，未获新回复、未执行；原B1�
         "minimum_unblock": "Admit exact execution domain/launcher; prove all original writers stopped and reconcile unknown effects. One extra B2 diagnostic is awaiting explicit approval and cannot itself admit the domain.",
         "owner_decision_required": true,
         "next_check": {
-          "condition": "Relevant source/review/admission or Owner decision changes; next bounded checkpoint at2026-12-05 15:00 UTC+7 after missed12:00 checkpoint",
-          "not_before": "2026-12-05T08:00:00Z"
+          "condition": "15:00 checkpoint reconciled at15:09 UTC+7 in16.62; M5/B1 failures unchanged. Recheck on exact execution-domain admission, all-original-writers-stop/unknown-effect evidence, or reply to the original exact B2 request. B2 diagnosis alone does not admit recovery; no repeated probe.",
+          "not_before": null
         },
         "task_ids": [
           "wp302-stopped-observer"
@@ -2813,8 +2827,8 @@ B2仍仅为此前精确单次诊断请批，未获新回复、未执行；原B1�
         "minimum_unblock": "Independently admit exact native/provider launcher and complete candidate domain under existing authority before real CLI task/Gate; current synthetic runner hard-requires Darwin/sandbox-exec, which Linux B2 cannot supply. No repeated blanket OD09/10/11 approval.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Relevant source/review/admission or Owner decision changes; next bounded checkpoint at2026-12-05 15:00 UTC+7 after missed12:00 checkpoint",
-          "not_before": "2026-12-05T08:00:00Z"
+          "condition": "15:00 checkpoint reconciled at15:09 UTC+7 in16.62; no native first-task admission. Recheck on exact native/provider launcher and complete candidate-domain admission or actual first-task/Gate evidence under existing authority. Linux B2 cannot run the unchanged Darwin runner.",
+          "not_before": null
         },
         "task_ids": [
           "wp303-native-first-delivery"
@@ -2835,8 +2849,8 @@ B2仍仅为此前精确单次诊断请批，未获新回复、未执行；原B1�
         "minimum_unblock": "First admit an exact browser/service domain for bounded HTTP/DOM cases; separately admit the complete Darwin candidate/runner domain for actual execution/export. Current runner cannot run unchanged on Linux. B2 is optional network diagnosis only, not a direct unblock or an admitted harness.",
         "owner_decision_required": true,
         "next_check": {
-          "condition": "Relevant source/review/admission or Owner decision changes; next bounded checkpoint at2026-12-05 15:00 UTC+7 after missed12:00 checkpoint",
-          "not_before": "2026-12-05T08:00:00Z"
+          "condition": "15:00 checkpoint reconciled at15:09 UTC+7 in16.62; browser/service and Darwin runner remain unadmitted. Recheck on exact browser/service harness admission or actual native-browser results, and separately exact Darwin execution/export admission/results. A reply to B2 only informs its limited diagnostic scope.",
+          "not_before": null
         },
         "task_ids": [
           "wp303-console-attention"
