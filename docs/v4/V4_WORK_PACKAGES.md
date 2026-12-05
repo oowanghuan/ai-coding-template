@@ -2356,6 +2356,24 @@ SOURCE 复核并公开具体单次请批，已在本会话提出准确请求，�
 结果另记，不将 source-only 计作运行交付。当前有限片段13done/4blocked/0ready、目标incomplete；
 源码项完成，具体诊断决定纳入原console-behavior阻塞，没有注册未经授权的Ready运行项。
 
+## 16.65 2026-12-06：M5 单次方案 Advisor 限定 GO 与逾期状态
+
+[Advisor7436536375](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7436536375)
+确认准确源码 `8160eb786f6b3a2092c9ffeee1fc039a99884578` 的八个 Git blob 与非作者清单一致，
+限定 GO 仅表示可将该固定方案交 Owner 作单次诊断裁定，无新增源码修改要求。
+本事件已实际 ACK；本轮处理完整读取 #3 共196条，前195条正文未变，原请求7436429656尚无
+Owner 对这项准确诊断的批准。源码结论不替代授权、运行结果或完整域准入。
+
+继续原 console-behavior 裁定点，不重开已经关闭的过期检查条件修订，不重复申请 OD-09/10/11，
+不复用已消耗的 B1 探针授权；Linux B2 仍是另一事项。实际核对私有 stage 与单次 operation
+目录均不存在，探针执行次数仍为零。批准后只可按原清单保全一次结果并独立核对；暂缓则保留
+原阻塞，不改 ID 重试或自动启动产品。
+
+原12月5日18:00 UTC+7完整前端目标已经逾期，未交付完整可操作页面；不能继续仅标记为
+“延期风险”。M5修订生效、browser/service、Darwin runner、真实两CLI首任务及#15自然交付/
+额度恢复仍待验。当前13done/4blocked/0ready、目标incomplete不变；本节仅登记评审及真实
+交付状态，没有新运行进展，也没有更改安装broker、审批、去重、ACK或激活预算。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
