@@ -47,7 +47,7 @@ async function main(){
     const calls=[];const send=V4LocalBridge.createSender(async(url,options)=>{calls.push({url,options});return response(describe());},origin,token);
     await send('describe',{});await rejects(()=>send('provide_authorization',{}));
     check(calls.length===1,'unexpected action sent');const options=calls[0].options;
-    check(options.method==='POST'&&options.credentials==='omit'&&options.redirect==='error'&&options.mode==='same-origin'&&options.cache==='no-store'&&options.referrerPolicy==='no-referrer','unsafe fetch policy');
+    check(options.method==='POST'&&options.credentials==='omit'&&options.redirect==='error'&&options.mode==='same-origin'&&options.cache==='no-store'&&options.referrerPolicy==='same-origin','unsafe fetch policy');
     check(options.body===JSON.stringify({action:'describe',payload:{}}),'unexpected payload');
   });
   await test('HTTP failure redirect and incorrect content type are rejected without replay',async()=>{

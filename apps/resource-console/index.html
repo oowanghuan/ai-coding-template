@@ -50,7 +50,7 @@
       <section id="panel-recovery" class="panel" hidden><div class="panel-heading"><div><h2>检查点与恢复</h2><p>保存成果不代表执行者已停止，也不自动授予接管权限。</p></div></div><div id="checkpoint-cards" class="cards"></div></section>
     </div>
     <section id="panel-task-flow" class="panel" hidden aria-labelledby="flow-title">
-      <div class="panel-heading"><div><h2 id="flow-title">首个文档任务</h2><p>在固定的合成项目中准备任务。登记和有限授权分别确认，执行资源尚未接入。</p></div></div>
+      <div class="panel-heading"><div><h2 id="flow-title">首个文档任务</h2><p>在固定的合成项目中准备文档任务，分别查看登记、已有批准、执行和质量记录。</p></div></div>
       <div class="flow-body">
         <p id="flow-connection" class="flow-notice" role="status">可信控制器未连接；当前不能预览、登记或写入授权。</p>
         <p class="muted">本入口仍待运行验收。导入快照或查看演示不会选择操作项目，也不会建立执行权限。</p>
@@ -72,6 +72,16 @@
         </form>
         <p id="flow-message" role="status" aria-live="polite">未连接时不会发送请求。</p>
         <section aria-labelledby="flow-result-title"><h3 id="flow-result-title">当前任务与原操作结果</h3><dl id="flow-result"></dl></section>
+        <section aria-labelledby="flow-execution-title">
+          <h3 id="flow-execution-title">固定合成任务</h3>
+          <p>仅运行可信控制器预先指定的文档示例，不调用模型供应商。提交成果和导出记录均不代表验收完成。</p>
+          <div class="actions flow-actions">
+            <button id="flow-execution-refresh" class="button secondary" type="button" disabled>读取执行状态</button>
+            <button id="flow-execute" class="button primary" type="button" disabled>运行已授权的合成任务</button>
+          </div>
+          <p id="flow-execution-message" role="status" aria-live="polite">执行入口尚未配置；不会启动任务。</p>
+          <dl id="flow-execution-result"></dl>
+        </section>
         <section aria-labelledby="flow-quality-title">
           <h3 id="flow-quality-title">成果与质量记录</h3>
           <p>查看当前任务的导出、质量计划和验收报告记录。记录通过不代表已经独立验收；此入口不会执行任务或运行验收。</p>

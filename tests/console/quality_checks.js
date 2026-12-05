@@ -78,7 +78,7 @@ async function main(){let passed=0,failed=0;
       replaceChildren(...x){this.children=x;}append(...x){this.children.push(...x);}addEventListener(n,f){this.listeners[n]=f;}
       fire(n){return this.listeners[n]({preventDefault:()=>{}});}}
     const ids=['flow-connection','flow-paths','flow-goal','flow-positive','flow-negative','flow-inputs','flow-preview','flow-register',
-      'flow-authorize','flow-refresh','flow-message','flow-result','flow-form','flow-quality-refresh','flow-quality-message','flow-quality-result'];
+      'flow-authorize','flow-refresh','flow-message','flow-result','flow-form','flow-quality-refresh','flow-quality-message','flow-quality-result','flow-execution-refresh','flow-execute','flow-execution-message','flow-execution-result'];
     const nodes=Object.fromEntries(ids.map(id=>{check(CONSOLE_HTML.includes('id="'+id+'"'),'missing element');return [id,new Element()];}));
     globalThis.document={getElementById:id=>nodes[id],createElement:()=>new Element()};
     const f=fixture(),q=quality();q.stages.gate={state:'recorded',reported_status:'passed',verified:false,reasons:['gate_not_rerun']};

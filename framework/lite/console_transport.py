@@ -34,12 +34,13 @@ RESOURCE_TYPES = {
     '/local-bridge.js': 'text/javascript; charset=utf-8',
     '/styles.css': 'text/css; charset=utf-8',
 }
-ACTIONS = frozenset(('describe', 'draft', 'register', 'authorize', 'status', 'quality-status'))
-READ_ACTIONS = frozenset(('describe', 'status', 'quality-status'))
+ACTIONS = frozenset(('describe', 'draft', 'register', 'authorize', 'status', 'quality-status',
+                     'execution-status', 'execute-fixture'))
+READ_ACTIONS = frozenset(('describe', 'status', 'quality-status', 'execution-status'))
 SECURITY_HEADERS = {
     'Cache-Control': 'no-store', 'Pragma': 'no-cache',
     'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY',
-    'Referrer-Policy': 'no-referrer', 'Cross-Origin-Resource-Policy': 'same-origin',
+    'Referrer-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin',
     'Cross-Origin-Opener-Policy': 'same-origin',
     'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; "
         "img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; "
@@ -105,6 +106,9 @@ def public_flow(value):
 
 
 def public_result(action, value):
+    if action in ('execution-status', 'execute-fixture'):
+        public_execution(value)
+        return
     if action == 'quality-status':
         public_quality(value)
         return
@@ -153,6 +157,37 @@ def public_quality(value):
             raise ValueError('quality counts')
 
 
+def public_execution(value):
+    exact(value, 'format source project_id handle wp_id configured stage reconciliation_required '
+        'invocation_available can_execute delivery engineering_accepted provider_live execution_admission')
+    if (value['format'] != 'lite-console-execution/1' or value['source'] != 'synthetic_fixture'
+            or value['engineering_accepted'] is not False or value['provider_live'] is not False
+            or value['execution_admission'] != 'not_asserted'
+            or value['stage'] not in ('not_configured', 'ready', 'claimed', 'prepared', 'ran',
+                                     'submitted', 'released', 'exported', 'blocked')):
+        raise ValueError('execution projection')
+    for key in ('project_id', 'wp_id'):
+        text(value[key], limit=128)
+    if type(value['handle']) is not str or not re.fullmatch('[0-9a-f]{32}', value['handle']):
+        raise ValueError('execution handle')
+    for key in ('configured', 'reconciliation_required', 'invocation_available', 'can_execute'):
+        if type(value[key]) is not bool:
+            raise ValueError('execution boolean')
+    delivery = value['delivery']; exact(delivery, 'submitted exported sha256')
+    if any(type(delivery[key]) is not bool for key in ('submitted', 'exported')):
+        raise ValueError('delivery boolean')
+    if delivery['sha256'] is not None and (type(delivery['sha256']) is not str or not re.fullmatch('[0-9a-f]{64}', delivery['sha256'])):
+        raise ValueError('delivery fingerprint')
+    if (delivery['exported'] and not delivery['submitted']) or (delivery['submitted'] and delivery['sha256'] is None):
+        raise ValueError('delivery contradiction')
+    if value['can_execute'] and (not value['configured'] or not value['invocation_available'] or value['reconciliation_required']):
+        raise ValueError('execution contradiction')
+    if value['can_execute'] and value['stage'] in ('not_configured', 'blocked', 'exported'):
+        raise ValueError('terminal or blocked execution')
+    if value['stage'] == 'exported' and not delivery['exported']:
+        raise ValueError('export contradiction')
+
+
 def pairs_object(pairs):
     value = {}
     for key, item in pairs:
@@ -173,10 +208,10 @@ def request_payload(action, payload):
         exact(payload, 'goal allowed_paths acceptance')
         text(payload['goal']); strings(payload['allowed_paths']); acceptance(payload['acceptance'])
     else:
-        exact(payload, 'handle' if action in ('status', 'quality-status') else 'handle confirm')
+        exact(payload, 'handle' if action in ('status', 'quality-status', 'execution-status') else 'handle confirm')
         if type(payload['handle']) is not str or not re.fullmatch('[0-9a-f]{32}', payload['handle']):
             raise ValueError('handle')
-        if action not in ('status', 'quality-status') and payload['confirm'] is not True:
+        if action not in ('status', 'quality-status', 'execution-status') and payload['confirm'] is not True:
             raise ValueError('confirmation')
 
 
@@ -291,7 +326,10 @@ class ConsoleTransport:
                 # Detach the projection before adding the transport-only restriction.
                 result = json.loads(json.dumps(result, ensure_ascii=True, allow_nan=False))
                 public_result(action, result)
-                if self._blocked and action != 'quality-status':
+                if self._blocked and action in ('execution-status', 'execute-fixture'):
+                    result['reconciliation_required'] = True
+                    result['can_execute'] = False
+                elif self._blocked and action != 'quality-status':
                     view = result['flow'] if action == 'describe' else result
                     if view is not None:
                         view['reconciliation_required'] = True
@@ -305,8 +343,8 @@ class ConsoleTransport:
                 public_result(action, json.loads(response)['result'])
                 return self._response(200, response, mutation_possible=mutation_possible)
             except Exception:
-                if action == 'quality-status':
+                if action in ('quality-status', 'execution-status'):
                     # Failed read cannot clear or create a mutation outcome.
-                    return self._error(409, 'quality_observation_unavailable')
+                    return self._error(409, 'quality_observation_unavailable' if action == 'quality-status' else 'execution_observation_unavailable')
                 self._blocked = True
                 return self._error(409, 'reconciliation_required', True, mutation_possible=mutation_possible)

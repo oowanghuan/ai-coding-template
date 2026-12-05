@@ -122,3 +122,57 @@ Prepared checks: 13 projection methods, 4 real fixture/bootstrap/HTTP-dispatch
 methods, and 8 client/DOM cases; all **not_run** on the unadmitted M5. Dispatch
 tests do not start a socket, and DOM fixtures do not prove browser layout. No
 service or candidate execution is enabled by this source change.
+
+## Fixed synthetic execution bridge (source only)
+
+The trusted bootstrap may inject one fixed fixture with
+`configure_fixture_execution(worker_id, session_id, actor, path, content, invoke, ...)`.
+There is no default invocation callback and no browser configuration route.
+Supplying a callable establishes a dependency, **not environment admission**:
+the entire candidate and each operation must still run inside an independently
+reviewed boundary. The original M5 profile and B1 failure remain unresolved.
+`execute_fixture_operation` is a future fixed dispatcher, not an admission
+checker, CLI launcher or generic shell executor.
+
+The page sends only `execution-status {handle}` or
+`execute-fixture {handle, confirm:true}`. The controller preserves each original
+claim/prepare/run/submit/release/export request, actor, CAS revision and attempt
+in the existing immutable input chain before invocation. Store remains the task
+authority; callback return values are not evidence. A start/run receipt must be
+backed by the corresponding actual workspace phase. An attempted operation
+without a verified durable observation stays blocked, including after restart;
+the controller does not replay it under a new ID.
+
+Legacy flow records remain readable. Once execution is configured, a v2 envelope
+wraps the unchanged flow and its execution provenance in the same directory and
+lock. A restored controller does not reconstruct the invocation dependency.
+The public status excludes worker/session/actor identities, paths, content and credentials; an
+export is explicitly synthetic and unaccepted. Exported terminal status cannot
+enable another execution request. Lost responses retain the original handle
+and keep browser writes locked even after read-only reconciliation.
+
+An observed original export can feed the existing read-only quality projection
+when no explicit trusted quality observation was supplied. This uses the actual
+captured bytes and original delivery requests. An unknown export is not shown as
+missing. Capsule/plan/collector/Gate stages remain absent until independently
+provided; the bridge does not invent an oracle, signature or Store acceptance.
+
+Prepared execution integration, transport and client cases remain **not_run**.
+No current service, browser or worker is enabled. The first usable startup still
+requires a concrete reviewed launcher and actual execution-domain admission.
+
+## Browser-generated first handshake (source revision)
+
+The page response and the real fetch both use `same-origin` referrer policy.
+For this non-CORS POST, `no-referrer` would serialize Origin as `null`; the
+same-origin policy preserves the expected Origin on the same-origin request
+([Fetch Standard](https://fetch.spec.whatwg.org/#append-a-request-origin-header)).
+Exact Origin/Host and capability checks remain unchanged. The client removes
+the capability fragment before its first request; it never forges an Origin
+header or enables CORS.
+
+`tests/console/browser_handshake_cases.py` prepares three real-browser cases:
+the native first describe succeeds, native no-referrer/null Origin is refused,
+and a foreign-origin native request is refused. These cases require a separately
+admitted browser/server harness and are **NOT_RUN**; they do not start services.
+Mock-fetch/hand-authored HTTP-header cases do not prove a browser handshake.

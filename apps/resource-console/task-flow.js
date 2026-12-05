@@ -83,15 +83,37 @@
       requireValue(Object.values(value.counts).every(x=>Number.isSafeInteger(x)&&x>=0));}
     return clone(value);
   }
+  function executionView(value,flow){
+    exact(value,['format','source','project_id','handle','wp_id','configured','stage','reconciliation_required',
+      'invocation_available','can_execute','delivery','engineering_accepted','provider_live','execution_admission']);
+    requireValue(value.format==='lite-console-execution/1'&&value.source==='synthetic_fixture'&&
+      value.project_id===flow.project_id&&value.handle===flow.handle&&value.wp_id===flow.wp_id&&
+      value.engineering_accepted===false&&value.provider_live===false&&value.execution_admission==='not_asserted');
+    requireValue(['not_configured','ready','claimed','prepared','ran','submitted','released','exported','blocked'].includes(value.stage));
+    for(const key of ['configured','reconciliation_required','invocation_available','can_execute'])requireValue(typeof value[key]==='boolean');
+    exact(value.delivery,['submitted','exported','sha256']);
+    requireValue(typeof value.delivery.submitted==='boolean'&&typeof value.delivery.exported==='boolean');
+    requireValue(value.delivery.sha256===null||(typeof value.delivery.sha256==='string'&&/^[0-9a-f]{64}$/.test(value.delivery.sha256)));
+    requireValue(!value.delivery.exported||value.delivery.submitted);
+    requireValue(!value.delivery.submitted||value.delivery.sha256!==null);
+    requireValue(value.stage!=='exported'||value.delivery.exported);
+    requireValue(!value.can_execute||(value.configured&&value.invocation_available&&!value.reconciliation_required));
+    requireValue(!value.can_execute||!['not_configured','blocked','exported'].includes(value.stage));
+    return clone(value);
+  }
   function createClient(send,onChange=()=>{}){
     requireValue(typeof send==='function'&&typeof onChange==='function');
     let binding=null,flow=null,busy=false,dirty=false,uncertain=false,started=false,uncertainAction=null,readVerified=false;
     let message='尚未核对可信控制器。';
     let quality=null,qualityMessage='请先登记任务并核对原操作。';
+    let execution=null,executionMessage='执行入口尚未配置；不会启动任务。';
     function snapshot(){
       const locked=!readVerified||uncertain||!!(flow&&(flow.reconciliation_required||flow.consistency_error_count));
       const editable=!!binding&&!locked&&(!flow||(flow.registration.status==='absent'&&!flow.authorization.input_available));
-      return clone({binding,flow,busy,dirty,uncertain,message,quality,qualityMessage,
+      return clone({binding,flow,busy,dirty,uncertain,message,quality,qualityMessage,execution,executionMessage,
+        canReadExecution:!!flow&&!busy&&!dirty,
+        canExecute:!!execution&&execution.can_execute&&readVerified&&!busy&&!dirty&&!locked&&
+          !!flow&&flow.authorization.receipt_status==='committed'&&flow.authorization.current_state==='granted',
         canQuality:!!flow&&readVerified&&!busy&&!dirty&&flow.registration.status==='committed',editable:editable&&!busy,
         canPreview:editable&&!busy,canRegister:!busy&&!locked&&!dirty&&!!flow&&flow.writable_phase==='register',
         canAuthorize:!busy&&!locked&&!dirty&&!!flow&&flow.writable_phase==='authorize',canRefresh:started&&!busy});
@@ -104,6 +126,7 @@
     async function request(action,payload){
       requireValue(!busy);busy=true;message='正在核对原请求，请等待结果。';
       quality=null;qualityMessage='任务记录正在变化或重新核对，请重新读取质量记录。';
+      execution=null;executionMessage='请重新读取执行状态；登记和批准本身不启动任务。';
       if(!notify()){busy=false;return snapshot();}
       try{
         const response=await send(action,clone(payload));
@@ -148,6 +171,26 @@
       finally{busy=false;notify();}
       return snapshot();
     }
+    async function executionRequest(run){
+      requireValue(run?snapshot().canExecute:snapshot().canReadExecution);
+      busy=true;execution=null;executionMessage=run?'正在运行固定合成任务，请勿重复提交。':'正在读取原执行记录。';
+      if(run){quality=null;qualityMessage='执行结果尚待核对，请稍后重新读取质量记录。';}
+      if(!notify()){busy=false;return snapshot();}
+      try{
+        const value=await send(run?'execute-fixture':'execution-status',run?{handle:flow.handle,confirm:true}:{handle:flow.handle});
+        execution=executionView(value,flow);
+        if(run){readVerified=false;message='已收到执行记录。请核对原操作以刷新任务与授权状态，再读取质量记录。';}
+        executionMessage=execution.reconciliation_required?'原执行存在未确定结果，请由可信控制器核对；不会自动重试。':
+          execution.stage==='not_configured'?'执行入口尚未配置；不会启动任务。':
+          execution.delivery.exported?'已有导出记录；工程验收尚未核验。':
+          '已读取原执行记录；是否允许实际运行由可信执行入口再次检查。';
+      }catch(error){
+        if(run){uncertain=true;uncertainAction='execute-fixture';readVerified=false;
+          message='执行请求结果未知。保留原任务句柄，请核对原操作；不会再次发起执行。';}
+        execution=null;executionMessage='未取得可核对的原执行结果，请检查原记录；不会自动重新执行。';
+      }finally{busy=false;notify();}
+      return snapshot();
+    }
     return Object.freeze({snapshot,
       connect:()=>{requireValue(!started);started=true;return request('describe',{});},
       edit:()=>{requireValue(snapshot().editable);dirty=true;message='内容已修改，请重新预览后再登记。';notify();},
@@ -166,6 +209,8 @@
       register:()=>{requireValue(snapshot().canRegister);return request('register',{handle:flow.handle,confirm:true});},
       authorize:()=>{requireValue(snapshot().canAuthorize);return request('authorize',{handle:flow.handle,confirm:true});},
       readQuality,
+      readExecution:()=>executionRequest(false),
+      executeFixture:()=>executionRequest(true),
       refresh:()=>{requireValue(snapshot().canRefresh);return request(flow&&uncertainAction!=='draft'?'status':'describe',flow&&uncertainAction!=='draft'?{handle:flow.handle}:{});}
     });
   }
@@ -189,6 +234,16 @@
       $('flow-inputs').disabled=!s.editable;$('flow-preview').disabled=!s.canPreview;
       $('flow-register').disabled=!s.canRegister;$('flow-authorize').disabled=!s.canAuthorize;$('flow-refresh').disabled=!s.canRefresh;
       $('flow-message').textContent=s.message;$('flow-result').replaceChildren();
+      $('flow-execution-refresh').disabled=!s.canReadExecution;$('flow-execute').disabled=!s.canExecute;
+      $('flow-execution-message').textContent=s.executionMessage;$('flow-execution-result').replaceChildren();
+      if(s.execution){const e=s.execution;
+        const stages={not_configured:'未配置执行入口',ready:'等待执行请求',claimed:'已认领',prepared:'工作目录已准备',
+          ran:'已记录运行结束',submitted:'已提交成果',released:'已释放认领',exported:'已导出成果记录',blocked:'需要核对或解除阻塞'};
+        [['任务',e.wp_id],['原执行阶段',stages[e.stage]],['结果需核对',e.reconciliation_required?'是':'未报告未知结果'],
+          ['成果提交',e.delivery.submitted?'有提交记录':'未观察到'],['成果导出',e.delivery.exported?'有导出记录':'未观察到'],
+          ['成果指纹',e.delivery.sha256||'未观察到'],['工程验收','未验收；合成任务不调用模型供应商']]
+          .forEach(([key,value])=>$('flow-execution-result').append(node('dt',key),node('dd',value)));
+      }
       $('flow-quality-refresh').disabled=!s.canQuality;
       $('flow-quality-message').textContent=s.qualityMessage;$('flow-quality-result').replaceChildren();
       if(s.quality){const q=s.quality;
@@ -212,7 +267,7 @@
         ['批准原操作',f.authorization.operation_id||'控制器未提供'],
         ['批准回执',f.authorization.receipt_status==='committed'?'已记录提交':'未观察到提交'],
         ['授权记录状态',f.authorization.current_state||'未观察到'],['记录的到期时间',f.authorization.expires_at||'未观察到'],
-        ['需核对的一致性问题',f.consistency_error_count],['执行边界','未检查执行准入；本入口不启动 Worker']
+        ['需核对的一致性问题',f.consistency_error_count],['执行边界','登记和批准本身不启动 Worker；执行状态须另行核对']
       ].forEach(([key,value])=>{$('flow-result').append(node('dt',key),node('dd',value));});}
     }
     const client=createClient(send,render);
@@ -226,6 +281,8 @@
     $('flow-authorize').addEventListener('click',()=>act(()=>client.authorize()));
     $('flow-refresh').addEventListener('click',()=>act(()=>client.refresh()));
     $('flow-quality-refresh').addEventListener('click',()=>act(()=>client.readQuality()));
+    $('flow-execution-refresh').addEventListener('click',()=>act(()=>client.readExecution()));
+    $('flow-execute').addEventListener('click',()=>act(()=>client.executeFixture()));
     return client.connect();
   }
   globalThis.V4TaskFlow=Object.freeze({createClient,bindTrustedAdapter});

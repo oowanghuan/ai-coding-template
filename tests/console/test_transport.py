@@ -186,7 +186,7 @@ class ConsoleTransportTests(unittest.TestCase):
             self.assertEqual(headers['Content-Length'], str(len(response['body'])))
             self.assertEqual(headers['Connection'], 'close')
             self.assertEqual(headers['X-Content-Type-Options'], 'nosniff')
-            self.assertEqual(headers['Referrer-Policy'], 'no-referrer')
+            self.assertEqual(headers['Referrer-Policy'], 'same-origin')
             self.assertIn("frame-ancestors 'none'", headers['Content-Security-Policy'])
             self.assertFalse(any(name.lower().startswith('access-control-') for name in headers))
             self.assertNotIn(TOKEN.encode(), response['body'])

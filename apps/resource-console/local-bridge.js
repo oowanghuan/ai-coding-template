@@ -30,11 +30,14 @@
     requireValue(Number(origin.split(':').pop())>=1024&&Number(origin.split(':').pop())<=65535);
     requireValue(typeof capability==='string'&&/^[0-9a-f]{64}$/.test(capability));
     return async function send(action,payload){
-      requireValue(['describe','draft','register','authorize','status','quality-status'].includes(action));
+      requireValue(['describe','draft','register','authorize','status','quality-status','execution-status','execute-fixture'].includes(action));
       // No retries, credential cookies, redirects, URL capabilities or storage.
       // A failed request propagates to V4TaskFlow's original-handle/unknown logic.
       const response=await fetchFunction(origin+'/api/flow',{
-        method:'POST',mode:'same-origin',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
+        // Fetch may serialize Origin as null for same-origin POST under
+        // no-referrer. Keep the precise-origin contract without sending any
+        // cross-origin referrer; the capability fragment was already removed.
+        method:'POST',mode:'same-origin',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'same-origin',
         headers:{'Content-Type':'application/json','Authorization':'Bearer '+capability},
         body:JSON.stringify({action,payload})
       });

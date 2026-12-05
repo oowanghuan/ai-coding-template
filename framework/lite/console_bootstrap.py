@@ -15,10 +15,13 @@ that a malicious actor has not replaced an entire internally consistent history.
 Each complete version is immutable. The small atomic head is a provenance tip,
 not task state. Unknown tails, temporary head files, gaps and changed bytes are
 refused without cleanup or retries. A complete recovered attempted request with
-no Store receipt stays blocked by ConsoleFlow. No provider, worker or service is
-started here. ``writable_phase`` denotes the next request stage, not admission;
+no Store receipt stays blocked by ConsoleFlow. No service or provider is started
+here. Fixed fixture execution additionally requires an explicitly supplied trusted
+invocation dependency; that dependency does not prove environment admission.
+``writable_phase`` denotes the next request stage, not admission;
 Store validates project pause/budget, scope and expiry again on the actual write.
 """
+import base64
 import copy
 import fcntl
 import hashlib
@@ -30,6 +33,7 @@ import stat
 import threading
 
 from framework.lite.console_flow import ConsoleFlow
+from framework.lite.console_execution import ConsoleExecution
 from framework.lite.console_quality import project_quality_view
 from framework.local.storage import root_path
 
@@ -88,6 +92,7 @@ class ConsoleBootstrap:
         self._tip = None
         self._latest = None
         self._flow = None
+        self._execution = None
         self._quality_observation = None
         if type(fresh) is not bool:
             raise ValueError('explicit boolean fresh mode required')
@@ -122,12 +127,15 @@ class ConsoleBootstrap:
                 original = None
             else:
                 self._tip, self._latest = self._read_chain()
-                original = copy.deepcopy(self._latest)
+                original = copy.deepcopy(self._flow_inputs())
             self._flow = ConsoleFlow(root=self._root, project_id=project_id, actor=actor,
                 allowed_paths=copy.deepcopy(allowed_paths), bootstrap_id=bootstrap_id,
-                original_inputs=original, preserve=self._preserve, fresh=fresh)
+                original_inputs=original, preserve=self._preserve_flow, fresh=fresh)
             # Reconcile restored receipt/attempt relationships without mutation.
             self._flow.handle('describe', {})
+            self._execution = ConsoleExecution(root=self._root, flow_inputs=self._flow_inputs,
+                flow_status=lambda payload: self._flow.handle('status', payload),
+                original=copy.deepcopy(self._execution_inputs()), preserve=self._preserve_execution)
         except BaseException:
             self.close()
             raise
@@ -234,6 +242,7 @@ class ConsoleBootstrap:
             raise ValueError('missing sequence, unknown tail or unexpected provenance entry')
         previous = _digest(header)
         latest = None
+        seen_execution_envelope = False
         for sequence in range(1, head['sequence'] + 1):
             raw = self._read(self._version_name(sequence))
             record = _decode(raw)
@@ -242,6 +251,15 @@ class ConsoleBootstrap:
                     or record['sequence'] != sequence or record['previous_sha256'] != previous
                     or not isinstance(record['inputs'], dict)):
                 raise ValueError('original input chain is inconsistent')
+            inputs = record['inputs']
+            if inputs.get('format') == 'console-bootstrap-inputs/2':
+                if (set(inputs) != {'format', 'flow', 'execution'} or type(inputs['flow']) is not dict
+                        or inputs['flow'].get('format') != 'console-flow-inputs/1'
+                        or type(inputs['execution']) is not dict):
+                    raise ValueError('damaged historical execution envelope')
+                seen_execution_envelope = True
+            elif inputs.get('format') != 'console-flow-inputs/1' or seen_execution_envelope:
+                raise ValueError('unknown or downgraded original input history')
             previous = _digest(raw)
             latest = record['inputs']
         if previous != head['sha256'] or self._read(HEAD) != head_raw or self._read(HEADER) != header:
@@ -257,6 +275,37 @@ class ConsoleBootstrap:
         except BaseException:
             self._failed = True
             raise
+
+    def _flow_inputs(self):
+        """Legacy flow bytes remain intact; v2 only wraps additional provenance."""
+        value = self._latest
+        if type(value) is not dict:
+            raise ValueError('original flow inputs missing')
+        if value.get('format') == 'console-flow-inputs/1':
+            return copy.deepcopy(value)
+        if (value.get('format') != 'console-bootstrap-inputs/2'
+                or set(value) != {'format', 'flow', 'execution'}
+                or type(value['flow']) is not dict or value['flow'].get('format') != 'console-flow-inputs/1'
+                or type(value['execution']) is not dict):
+            raise ValueError('unknown or damaged bootstrap input envelope; no legacy fallback')
+        return copy.deepcopy(value['flow'])
+
+    def _execution_inputs(self):
+        self._flow_inputs()  # Also validates v2; never silently treats malformed v2 as v1.
+        return copy.deepcopy(self._latest['execution']) if self._latest['format'] == 'console-bootstrap-inputs/2' else None
+
+    def _preserve_flow(self, inputs):
+        if self._latest is not None and self._latest.get('format') == 'console-bootstrap-inputs/2':
+            # A registered/authorized flow cannot be replaced once execution is bound.
+            if inputs != self._flow_inputs():
+                raise ValueError('original flow is immutable after fixture execution binding')
+            return self._preserve(dict(format='console-bootstrap-inputs/2', flow=copy.deepcopy(inputs),
+                                       execution=self._execution_inputs()))
+        return self._preserve(inputs)
+
+    def _preserve_execution(self, inputs):
+        return self._preserve(dict(format='console-bootstrap-inputs/2', flow=self._flow_inputs(),
+                                   execution=copy.deepcopy(inputs)))
 
     def _preserve(self, inputs):
         # ConsoleFlow calls only under this controller's reentrant lifecycle lock.
@@ -309,6 +358,10 @@ class ConsoleBootstrap:
             self._check_current()
             if action == 'quality-status':
                 return self._quality_status(copy.deepcopy(payload), self._quality_observation)
+            if action == 'execution-status':
+                return self._execution.status(copy.deepcopy(payload))
+            if action == 'execute-fixture':
+                return self._execution.execute(copy.deepcopy(payload))
             return self._flow.handle(action, copy.deepcopy(payload))
 
     def _authority_bytes(self):
@@ -352,12 +405,27 @@ class ConsoleBootstrap:
         state = json.loads(raw.decode('utf-8'), object_pairs_hook=_unique)
         if state['store_id'] != self._flow.binding['store_id'] or state['revision'] != before['revision']:
             raise ValueError('authority identity changed')
-        original = self._latest['registration']
+        original = self._flow_inputs()['registration']
         inputs = dict(original_delivery_requests=None, artifacts={}, expected_hashes={})
         if observation is not None:
             if observation['authority_sha256'] != _digest(raw) or observation['handle'] != payload['handle']:
                 raise ValueError('quality observation stale; trusted refresh required')
             inputs = observation['inputs']
+        elif self._execution.inputs is not None and any(
+                row['request']['step'] == 'export' for row in self._execution.inputs['operations']):
+            # An existing export attempt must be reconciled, never represented
+            # as missing. capture checks the original observed requests again.
+            original_export = self._execution.capture(handle=payload['handle'])
+            captured = original_export['captured']
+            if captured['authority_sha256'] != _digest(raw):
+                raise ValueError('export and quality authority observations differ')
+            exported = _canonical(dict(format='lite-delivery-export/1', binding=captured['binding'],
+                authority_sha256=captured['authority_sha256'],
+                content_base64=base64.b64encode(captured['delivery_bytes']).decode('ascii'),
+                evidence_level='synthetic_fixture', provider_live=False, engineering_accepted=False,
+                acceptance_status='awaiting_independent_collector_and_gate', authority_written=False))
+            inputs = dict(original_delivery_requests=original_export['original_delivery_requests'],
+                          artifacts={'export': exported}, expected_hashes={'export': _digest(exported)})
         result = project_quality_view(project_id=self._binding['project_id'], wp_id=before['wp_id'],
             registration_request={key: copy.deepcopy(original[key]) for key in ('operation_id', 'payload')},
             authority_bytes=raw, **inputs)
@@ -406,8 +474,34 @@ class ConsoleBootstrap:
         with self._mutex:
             self._alive()
             self._check_current()
-            return copy.deepcopy(dict(format='console-original-provenance/1',
-                                      head=self._tip, inputs=self._latest))
+            value = dict(format='console-original-provenance/1', head=self._tip, inputs=self._flow_inputs())
+            execution = self._execution_inputs()
+            if execution is not None:
+                value['execution'] = execution
+            return copy.deepcopy(value)
+
+    def configure_fixture_execution(self, *, worker_id, session_id, actor, path, content, invoke,
+                                    lease_seconds=180, timeout=20):
+        """Trusted fixed fixture and admitted-launcher dependency, NEVER browser RPC.
+
+        callable(invoke) establishes only an injected dependency, not OS admission.
+        The trusted caller must separately supply the reviewed actual environment;
+        current failed M5 isolation is not made safe by this method or its fields.
+        Restoration requires the identical binding and a fresh trusted callback;
+        no callback is persisted or recreated from data/boolean/environment flags.
+        """
+        self._alive()
+        with self._mutex:
+            self._alive(); self._check_current()
+            return self._execution.configure(worker_id=worker_id, session_id=session_id, actor=actor,
+                path=path, content=content, invoke=invoke, lease_seconds=lease_seconds, timeout=timeout)
+
+    def captured_fixture_delivery(self, *, handle):
+        """Trusted byte handoff for existing quality tooling; not a public route."""
+        self._alive()
+        with self._mutex:
+            self._alive(); self._check_current()
+            return self._execution.capture(handle=handle)
 
     def close(self):
         if os.getpid() != self._pid:

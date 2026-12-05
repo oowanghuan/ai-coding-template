@@ -164,7 +164,7 @@ async function main(){
       replaceChildren(...nodes){this.children=nodes;}append(...nodes){this.children.push(...nodes);}addEventListener(name,fn){this.listeners[name]=fn;}
       fire(name){return this.listeners[name]({preventDefault:()=>{}});}
     }
-    const ids=['flow-connection','flow-paths','flow-goal','flow-positive','flow-negative','flow-inputs','flow-preview','flow-register','flow-authorize','flow-refresh','flow-message','flow-result','flow-form','flow-quality-refresh','flow-quality-message','flow-quality-result'];
+    const ids=['flow-connection','flow-paths','flow-goal','flow-positive','flow-negative','flow-inputs','flow-preview','flow-register','flow-authorize','flow-refresh','flow-message','flow-result','flow-form','flow-quality-refresh','flow-quality-message','flow-quality-result','flow-execution-refresh','flow-execute','flow-execution-message','flow-execution-result'];
     const nodes=Object.fromEntries(ids.map(id=>{check(CONSOLE_HTML.includes('id="'+id+'"'),'missing markup');return [id,new Element()];}));
     globalThis.document={getElementById:id=>nodes[id],createElement:()=>new Element()};
     const f=fake();await V4TaskFlow.bindTrustedAdapter(f.send);rejects(()=>V4TaskFlow.bindTrustedAdapter(f.send));
