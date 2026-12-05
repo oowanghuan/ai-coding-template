@@ -2325,6 +2325,37 @@ not_before均设null；当前没有另一个已落实的定时复核安排，不
 未导入/执行候选，不宣称已观察到线上重复唤醒或本次已验证消除。候选仍未提升。
 去重记录、原ACK、激活额度及安装配置语义保持；不新建任务、调度、探针或重复OD09/10/11请批。
 
+## 16.64 2026-12-05：继续推进 M5 外层隔离的最小修复
+
+Owner 再次前台要求“还没继续吗？”。前两轮完成意见处理和状态对齐，未解除运行阻塞；
+有限集合零 Ready 不能替代对剩余技术工作的检查。本轮沿 OD-09/11 实际准备新的有限源码项，
+复用既有作者及独立 Reviewer，不创建原生会话、不重充续做额度。
+
+准确 SOURCE：`8160eb786f6b3a2092c9ffeee1fc039a99884578`，见
+[最小修复及单次诊断包](evidence/m5-boundary-remediation-20261205/README.md)。
+原失败 outer profile 没有 allow sysctl-read，宽泛 process* 与 target others 拒绝并存；
+不能混用 inner runner 的 sysctl 许可解释失败。仅将 process* 收窄为 process-exec/process-fork，
+其他规则按原件保持。根因仍是假设，未声称策略已编译或系统调用已被阻断。
+
+实物包括原输入哈希、准确单行变体、保留十项的 system-only canary、固定单次控制器及执行清单。
+控制器仅查询自己的无凭据目标；前后 host 正对照，同 PID/PGID/SID，不改变进程组；
+独占原意图目录、有限超时、只回收两个自有 Popen，对未知结果不自动重试。包含一次预期被拒的
+127.0.0.1:9 connect，无外网/DNS/provider。独立审查要求扫描错误返回后的 buffer，并修正清理
+异常可能跳过另一目标、超时后重复清理的问题；保留原 PIPE 捕获，避免引入日志 FD 比较变量。
+
+标准库 AST、JSON、manifest 哈希和单行策略差异核对通过；未导入或运行任何候选。
+[非作者准确源码复核](evidence/m5-boundary-remediation-20261205/independent/REPORT.md)为 SOURCE GO，
+无剩余源码阻断；该结论仅支持向 Owner 提交单次方案，不是执行授权。执行次数为零，
+未建立私有 stage、approval 或 operation 目录。
+原 M5/B1 失败及 B1 单次授权已使用的事实不变；本源码工作不需要重批 OD-09/10/11，
+具体额外 M5 单次系统诊断须在准确独立复核后请求明确批准，不能复用此前 B1 探针授权。
+
+即使该具体环境 canary 通过，也不是通用 A01 或 browser/runner/CLI 准入，不能直接启动完整页面。
+原 18:00 UTC+7 完整前端目标无法承诺，当前仍无完整可操作 URL。计划下一步是完成这份准确
+SOURCE 复核并公开具体单次请批，已在本会话提出准确请求，等待实际回复；执行及完整域准入
+结果另记，不将 source-only 计作运行交付。当前有限片段13done/4blocked/0ready、目标incomplete；
+源码项完成，具体诊断决定纳入原console-behavior阻塞，没有注册未经授权的Ready运行项。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2757,21 +2788,50 @@ not_before均设null；当前没有另一个已落实的定时复核安排，不
           "docs/v4/evidence/console-fixture-launcher-20261205/README.md"
         ]
       }
+    },
+    {
+      "id": "wp301-m5-boundary-remediation-source",
+      "wp_id": "WP-301",
+      "status": "done",
+      "state": "done",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [],
+      "next_action": "Source package delivered at8160eb786f6b3a2092c9ffeee1fc039a99884578 with exact non-author SOURCE GO. No runtime authorization/admission inferred. The specific one-shot M5 owned-marker diagnostic is now awaiting Owner reply; no stage/approval/operation created and no execution. Runtime continuation remains under original blocked items.",
+      "acceptance": [
+        "Original failed OUTER profile is accurately distinguished from inner runner and preserved; candidate policy has only the stated narrowing",
+        "Fixed system-only one-attempt controller preserves own-target controls, process-group relationships, exact inputs and unknown/cleanup evidence; no unrelated PID/secret inspection or general executor",
+        "Exact non-author source review with zero executions; concrete subsequent probe scope and approval boundary explicit, no claim of admission or frontend acceptance"
+      ],
+      "updated_at": "2026-12-05T10:23:42.637403+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "8160eb786f6b3a2092c9ffeee1fc039a99884578",
+        "milestone": "Concrete minimal policy variant, strict owned-marker oracle and fixed one-attempt controller delivered; independent exact SOURCE GO, zero executions. Original M5/B1 failures remain.",
+        "evidence_refs": [
+          "docs/v4/evidence/m5-boundary-remediation-20261205/AUTHOR.md",
+          "docs/v4/evidence/m5-boundary-remediation-20261205/SOURCE_BINDING.json",
+          "docs/v4/evidence/m5-boundary-remediation-20261205/candidate/LAUNCH_PLAN.json",
+          "docs/v4/evidence/m5-boundary-remediation-20261205/independent/REPORT.md"
+        ]
+      }
     }
   ],
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "b2d462bcfd9076d472f473cc52e9710c16624899d2f51c5814e63f2e5ccf4343",
+    "task_basis_sha256": "268783e477d01539025d568f53459b13f2ce4c197355f872ffbded0d16c59d3b",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
       "docs/v4/evidence/console-quality-view-20261205/README.md",
       "docs/v4/evidence/m5-preflight-20261204/README.md",
       "docs/v4/evidence/console-execution-20261205/README.md",
-      "docs/v4/evidence/console-fixture-launcher-20261205/README.md"
+      "docs/v4/evidence/console-fixture-launcher-20261205/README.md",
+      "docs/v4/evidence/m5-boundary-remediation-20261205/independent/REPORT.md"
     ],
-    "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1662-2026-12-05三项advisor源码go与运行平台核对",
+    "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
       {
         "id": "goal-task-loop",
@@ -2843,13 +2903,14 @@ not_before均设null；当前没有另一个已落实的定时复核安排，不
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/console-bridge-20261205/README.md",
           "docs/v4/evidence/console-quality-view-20261205/README.md",
-          "docs/v4/evidence/console-fixture-launcher-20261205/README.md"
+          "docs/v4/evidence/console-fixture-launcher-20261205/README.md",
+          "docs/v4/evidence/m5-boundary-remediation-20261205/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "First admit an exact browser/service domain for bounded HTTP/DOM cases; separately admit the complete Darwin candidate/runner domain for actual execution/export. Current runner cannot run unchanged on Linux. B2 is optional network diagnosis only, not a direct unblock or an admitted harness.",
+        "minimum_unblock": "Exact M5 system-only diagnostic source8160eb7 independently reviewed; await Owner decision on this specific one-shot observation, then if approved record the actual result/cleanup. Even a pass does not admit complete browser/service or Darwin runner domain; those exact harnesses and real behavior evidence remain necessary. Linux B2 is not a direct unblock.",
         "owner_decision_required": true,
         "next_check": {
-          "condition": "15:00 checkpoint reconciled at15:09 UTC+7 in16.62; browser/service and Darwin runner remain unadmitted. Recheck on exact browser/service harness admission or actual native-browser results, and separately exact Darwin execution/export admission/results. A reply to B2 only informs its limited diagnostic scope.",
+          "condition": "On Owner reply to the exact8160eb7 M5 one-shot request, corresponding actual observation if authorized, or new exact browser/service and Darwin runner admission/behavior evidence. Original15:00 was reconciled; no probe retry or execution inferred from source GO.",
           "not_before": null
         },
         "task_ids": [
