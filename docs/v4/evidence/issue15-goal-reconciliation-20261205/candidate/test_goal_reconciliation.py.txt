@@ -148,13 +148,108 @@ class GoalReconciliationTests(unittest.TestCase):
         self.assertEqual(self.run_pulse()['state'],'stalled')
         self.assertEqual(len(self.client.writes()),2)
 
-    def test_goal_declared_complete_is_separate_from_verified_acceptance(self):
+    def test_declared_complete_first_requires_traceable_independent_acceptance_review(self):
         self.plan['items'][0].update(status='done',state='accepted')
         self.reviewed_wait(assessment='complete',gaps=[])
         result=self.run_pulse()
-        self.assertEqual(result['state'],'goal_declared_complete')
+        self.assert_reconciliation(result)
+        goal=c.goal_snapshot(self.plan,self.time)
+        self.assertEqual(goal['state'],'awaiting_independent_acceptance')
+        self.assertFalse(goal['completion_verified'])
+
+    def test_declared_complete_same_facts_do_not_repeat_pending_acceptance_notification(self):
+        self.plan['items'][0].update(status='done',state='accepted')
+        self.reviewed_wait(assessment='complete',gaps=[])
+        result=self.run_pulse();self.assert_reconciliation(result);self.ack(result);self.advance()
+        self.head='b'*40;self.plan['batch_id']='same-facts-new-batch'
+        for _ in range(3):
+            result=self.run_pulse();self.assertEqual(result['state'],'stalled');self.advance()
         self.assertFalse(result['completion_verified'])
+        self.assertEqual(self.client.writes(),['thread/queue/add','thread/queue/start'])
+
+    def test_completed_finite_control_still_observes_pending_acceptance_once(self):
+        self.plan['items'][0].update(status='done',state='accepted')
+        self.plan['control']='completed';self.reviewed_wait(assessment='complete',gaps=[])
+        inspected=c.inspect_work(self.base,self.api,self.time)
+        self.assertEqual(inspected['goal_reconciliation']['state'],'awaiting_independent_acceptance')
+        self.assertNotIn('public control completed',inspected['activation_blockers'])
+        result=self.run_pulse();self.assert_reconciliation(result);self.ack(result);self.advance()
+        self.assertEqual(self.run_pulse()['state'],'stalled')
+        self.plan['control']='running'
+        self.assertEqual(self.run_pulse()['state'],'stalled')
+        self.assertEqual(self.client.writes(),['thread/queue/add','thread/queue/start'])
+
+    def test_completed_pending_acceptance_cannot_override_owner_pause_or_public_stops(self):
+        self.plan['items'][0].update(status='done',state='accepted')
+        self.plan['control']='completed';self.reviewed_wait(assessment='complete',gaps=[])
+        self.cfg['owner_paused']=True;c.atomic(self.base/'continuation-config.json',self.cfg)
+        self.assertIn('Owner pause',self.run_pulse()['reason'])
+        self.assertIn('Owner pause',c.inspect_work(self.base,self.api,self.time)['activation_blockers'])
+        self.cfg['owner_paused']=False;c.atomic(self.base/'continuation-config.json',self.cfg)
+        for control in ('paused','blocked'):
+            self.plan['control']=control
+            with self.subTest(control=control):
+                self.assertEqual(self.run_pulse()['state'],'blocked')
+                self.assertIn('public control '+control,c.inspect_work(self.base,self.api,self.time)['activation_blockers'])
         self.assertEqual(self.client.writes(),[])
+
+    def test_completed_control_does_not_activate_general_decomposition(self):
+        self.plan['items'][0].update(status='done',state='accepted')
+        self.plan['control']='completed'  # Missing goal evidence is NOT acceptance pending.
+        result=self.run_pulse()
+        self.assertEqual(result['state'],'blocked')
+        self.assertEqual(result['goal_reconciliation']['state'],'decomposition_needed')
+        self.assertEqual(self.client.writes(),[])
+
+    def test_exact_registered_independent_acceptance_stops_only_for_unchanged_scope_and_events(self):
+        # SYNTHETIC trusted-foreground attestation and Issue events, NOT actual
+        # product acceptance or automatic registration from public prose.
+        self.plan['items'][0].update(status='done',state='accepted')
+        self.reviewed_wait(assessment='complete',gaps=[])
+        result=self.run_pulse();self.ack(result);self.advance()
+        request=existing.row(124,'[Project Lead · 请评审] 受审 SHA '+self.head+'，请验收完整目标。')
+        review=existing.row(125,'[Advisor · 评审] 请求 124，受审 SHA '+self.head+
+            '。完整目标工程验收通过，无待满足条件、无排除项。独立上下文原证据：synthetic-context.')
+        self.ledger.extend([request,review])
+        receipt=dict(version=1,kind='full_goal_engineering',subject_sha=self.head,
+            scope_sha256=c.goal_acceptance_scope(self.plan),
+            independence_evidence_ref='synthetic-only:OD06-context-evidence',
+            request=dict(comment_id=124,body_sha256=c.digest(request['body'])),
+            review=dict(comment_id=125,body_sha256=c.digest(review['body'])))
+        self.cfg.update(goal_acceptance_receipt=receipt,owner_ledger_sha256=c.owner_ledger_fingerprint(self.ledger))
+        c.atomic(self.base/'continuation-config.json',self.cfg)
+        result=self.run_pulse()
+        self.assertEqual(result['state'],'independent_acceptance_recorded')
+        self.assertTrue(result['completion_verified'])
+        self.assertEqual(result['goal_reconciliation']['review_comment_id'],125)
+        writes=list(self.client.writes());self.advance()
+        self.assertEqual(self.run_pulse()['state'],'independent_acceptance_recorded')
+        self.assertEqual(self.client.writes(),writes)
+        # A source-only attestation or changed original body does not qualify,
+        # even after the existing Owner-ledger read cache is legitimately refreshed.
+        self.cfg['goal_acceptance_receipt']['kind']='source_go'
+        c.atomic(self.base/'continuation-config.json',self.cfg)
+        self.assertEqual(self.run_pulse()['state'],'stalled')
+        self.cfg['goal_acceptance_receipt']['kind']='full_goal_engineering'
+        review['body']+=' Edited after registration.'
+        self.cfg['owner_ledger_sha256']=c.owner_ledger_fingerprint(self.ledger)
+        c.atomic(self.base/'continuation-config.json',self.cfg)
+        self.assertEqual(self.run_pulse()['state'],'stalled')
+        self.assertEqual(self.client.writes(),writes)
+        review['body']=review['body'][:-len(' Edited after registration.')]
+        self.cfg['owner_ledger_sha256']=c.owner_ledger_fingerprint(self.ledger)
+        c.atomic(self.base/'continuation-config.json',self.cfg)
+        # Content changes at the same acceptance_ref necessarily change Git HEAD;
+        # even a documentation-only commit is not silently covered by old acceptance.
+        old_head=self.head;self.head='c'*40
+        observed=c.goal_acceptance_observation(self.plan,c.goal_snapshot(self.plan,self.time),self.cfg,self.api,self.head)
+        self.assertFalse(observed['completion_verified'])
+        self.head=old_head
+        scope=c.goal_acceptance_scope(self.plan)
+        self.plan['items'][0]['acceptance'].append('Additional full-goal criterion')
+        self.assertNotEqual(c.goal_acceptance_scope(self.plan),scope)
+        observed=c.goal_acceptance_observation(self.plan,c.goal_snapshot(self.plan,self.time),self.cfg,self.api,self.head)
+        self.assertFalse(observed['completion_verified'])
 
     def test_completion_cannot_hide_unfinished_tasks_or_gaps(self):
         self.reviewed_wait(assessment='complete',gaps=[])

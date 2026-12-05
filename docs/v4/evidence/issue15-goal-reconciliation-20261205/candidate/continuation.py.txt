@@ -149,7 +149,7 @@ def goal_snapshot(plan,at):
     review=goal_review_checked(plan);basis=task_basis(plan);due=[]
     if review is None:state,reason='decomposition_needed','goal_evidence_missing'
     elif review['task_basis_sha256']!=basis:state,reason='decomposition_needed','goal_review_basis_changed'
-    elif review['assessment']=='complete':state,reason='goal_declared_complete','independent_acceptance_not_verified'
+    elif review['assessment']=='complete':state,reason='awaiting_independent_acceptance','independent_acceptance_not_verified'
     elif review['assessment']=='unknown':state,reason='decomposition_needed','goal_scope_or_evidence_unknown'
     else:
         pending={item['id'] for item in plan['items'] if item['status']!='done'}
@@ -164,6 +164,8 @@ def goal_snapshot(plan,at):
     if review is not None:
         semantic={key:review[key] for key in ('assessment','acceptance_ref','alternatives_ref')}
         semantic['evidence_refs']=sorted(review['evidence_refs']);semantic['gaps']=[]
+        if review['assessment']=='complete':
+            semantic['acceptance_scope_sha256']=goal_acceptance_scope(plan)
         for gap in sorted(review['gaps'],key=lambda value:value['id']):
             row={key:value for key,value in gap.items() if key not in ('evidence_refs','task_ids','next_check','minimum_unblock')}
             row.update(evidence_refs=sorted(gap['evidence_refs']),task_ids=sorted(gap['task_ids']))
@@ -175,11 +177,77 @@ def goal_snapshot(plan,at):
                 completion_verified=False,assessment_evidence='missing' if review is None else 'declared_not_verified')
 
 
+def goal_acceptance_scope(plan):
+    """Stable declared full-goal scope, including criteria, not just a path."""
+    review=goal_review_checked(plan)
+    return digest(canonical(dict(repository=REPO,acceptance_ref=review['acceptance_ref'],
+        task_basis_sha256=task_basis(plan),evidence_refs=sorted(review['evidence_refs']),
+        criteria=[dict(id=item['id'],wp_id=item['wp_id'],acceptance=sorted(set(item['acceptance'])))
+                  for item in sorted(plan['items'],key=lambda item:item['id'])])))
+
+
+def goal_acceptance_observation(plan,goal,cfg,api,head):
+    """Trusted foreground attestation + unchanged original event pointers.
+
+    Never infer independent identity or engineering acceptance from a public flag,
+    account, role prefix or SOURCE GO. Only a trusted foreground, after actual
+    OD-06 identity/full-goal acceptance checks, may register this optional receipt
+    in the EXISTING config. This broker neither creates nor renews it. The exact
+    subject HEAD also freezes the referenced acceptance-plan file contents; even
+    a later documentation commit requires foreground reconciliation.
+    """
+    if goal['state']!='awaiting_independent_acceptance':return goal
+    result=dict(goal,acceptance_event='not_registered')
+    receipt=cfg.get('goal_acceptance_receipt')
+    if receipt is None:return result
+    result['acceptance_event']='registered_pointer_invalid_or_changed'
+    fields={'version','kind','subject_sha','scope_sha256','request','review','independence_evidence_ref'}
+    if (type(receipt) is not dict or set(receipt)!=fields or type(receipt['version']) is not int
+            or receipt['version']!=1 or receipt['kind']!='full_goal_engineering'
+            or receipt['subject_sha']!=head or receipt['scope_sha256']!=goal_acceptance_scope(plan)
+            or not isinstance(receipt['independence_evidence_ref'],str)
+            or not receipt['independence_evidence_ref'].strip()):return result
+    for name in ('request','review'):
+        pointer=receipt[name]
+        if (type(pointer) is not dict or set(pointer)!={'comment_id','body_sha256'}
+                or type(pointer['comment_id']) is not int or pointer['comment_id']<=0
+                or not isinstance(pointer['body_sha256'],str)
+                or re.fullmatch('[0-9a-f]{64}',pointer['body_sha256']) is None):return result
+    # Reuse the unchanged original broker's role/SHA/request identity protocol.
+    # Local import avoids its top-level continuation import cycle.
+    from poll import validate_rows, role_body, review_subjects, cites, REQUEST_ROLES
+    pages=api('repos/'+REPO+'/issues/3/comments?per_page=100',paginate=True)
+    rows=[row for page in pages for row in page];validate_rows(rows)
+    found={row['id']:row for row in rows};matched={}
+    for name in ('request','review'):
+        pointer=receipt[name];row=found.get(pointer['comment_id'])
+        if (row is None or row['user']['login']!='oowanghuan'
+                or digest(row['body'])!=pointer['body_sha256']):return result
+        matched[name]=row
+    request=matched['request'];review=matched['review']
+    if (request['id']>=review['id'] or not role_body(request['body']).startswith(REQUEST_ROLES)
+            or not role_body(review['body']).startswith('[Advisor · 评审]')
+            or not cites(review['body'],request['id'])
+            or review_subjects(request['body'])!=[head] or review_subjects(review['body'])!=[head]):return result
+    result.update(state='independent_acceptance_recorded',completion_verified=True,
+        acceptance_event='trusted_foreground_attestation_original_pointers_unchanged',
+        assessment_evidence='registered_full_goal_engineering_acceptance',
+        request_comment_id=request['id'],review_comment_id=review['id'],subject_sha=head)
+    return result
+
+
+def reconciliation_control(plan,goal):
+    # Finite-list completion is not an Owner stop. Its sole permitted new
+    # activation is the original once-per-facts pending-acceptance observation.
+    return plan['control']=='running' or (plan['control']=='completed'
+        and goal['state']=='awaiting_independent_acceptance')
+
+
 def reconciliation_selection(selected):
     """A control-plane PMO observation, NOT an inserted/fabricated Ready item."""
     goal=selected['goal'];grant=selected['grant']
-    if selected['plan']['version']!=2 or goal['state']!='decomposition_needed':return None
-    if not grant or 'WP-004' not in grant['allowed_wps'] or selected['plan']['control']!='running':return None
+    if selected['plan']['version']!=2 or goal['state'] not in ('decomposition_needed','awaiting_independent_acceptance'):return None
+    if not grant or 'WP-004' not in grant['allowed_wps'] or not reconciliation_control(selected['plan'],goal):return None
     return dict(id=RECONCILIATION_ID,wp_id='WP-004',authorization_expires_at=None,
                 purpose='goal_reconciliation',next_action='Reconcile final goals, blocker evidence and safe authorized alternatives'),goal['fingerprint']
 
@@ -292,9 +360,10 @@ def remote(base,api,at):
         if plan['version']!=2 or plan['authorization_ref']!=grant['id'] or any(x['wp_id'] not in grant['allowed_wps'] for x in plan['items']):raise ValueError('public goal differs from registered Owner grant')
     elif plan['version']!=1:raise ValueError('public goal cannot renew legacy authorization')
     if plan['control'] not in ('running','completed'):return None,blocked('public batch '+plan['control'])
+    goal=goal_acceptance_observation(plan,goal_snapshot(plan,at),cfg,api,head)
     if api(ref)['object']['sha']!=head:return None,blocked('branch advanced while reading ready authority')
     return dict(cfg=cfg,plan=plan,head=head,ref=ref,document_sha256=digest(text),tasks=task_snapshot(plan,at),grant=grant,
-                goal=goal_snapshot(plan,at)),None
+                goal=goal),None
 
 
 def ack_for(directory,record):
@@ -322,13 +391,15 @@ def inspect_work(base,api,at=None):
         if not goal_grant(cfg) and not cfg.get('expires_at'):reasons.append('no local authorization registration')
         elif local_expired(cfg,at):reasons.append('legacy authorization expired')
         if expired(plan['expires_at'],at):reasons.append('public task plan expired')
-        if plan['control']!='running':reasons.append('public control '+plan['control'])
         grant=goal_grant(cfg)
         if plan['version']==2 and (not grant or grant['id']!=plan['authorization_ref']):reasons.append('goal authorization not registered')
         if grant and (plan['version']!=2 or any(x['wp_id'] not in grant['allowed_wps'] for x in plan['items'])):reasons.append('task scope differs from registered goal')
         if not owner_ledger_matches(api,cfg):reasons.append('Owner ledger or grant source requires reconciliation')
+        goal=goal_acceptance_observation(plan,goal_snapshot(plan,at),cfg,api,head)
+        if not reconciliation_control(plan,goal):reasons.append('public control '+plan['control'])
+        if api(ref)['object']['sha']!=head:raise ValueError('branch changed during goal acceptance observation')
         return dict(state='observed',observed_at=at.isoformat(),source_head=head,document_sha256=digest(text),
-                    tasks=task_snapshot(plan,at),goal_reconciliation=goal_snapshot(plan,at),activation_blockers=reasons,
+                    tasks=task_snapshot(plan,at),goal_reconciliation=goal,activation_blockers=reasons,
                     note='Task inspection is not activation, model ACK, execution or acceptance')
     except Exception as exc:
         return dict(state='unavailable',observed_at=at.isoformat(),reason=str(exc)[:500])
@@ -411,8 +482,8 @@ async def pulse(base,api,client,binding,at=None):
         if plan['version']==1:
             return {'state':'no_ready_work' if tasks['all_done'] else 'stalled' if tasks['blocked'] else 'no_ready_work','tasks':tasks,'waiting':tasks['blocked']}
         goal=selected['goal']
-        if goal['state'] in ('legitimate_wait','goal_declared_complete'):
-            return dict(state=goal['state'],tasks=tasks,goal_reconciliation=goal,completion_verified=False)
+        if goal['state'] in ('legitimate_wait','independent_acceptance_recorded'):
+            return dict(state=goal['state'],tasks=tasks,goal_reconciliation=goal,completion_verified=goal['completion_verified'])
         goal_selection=reconciliation_selection(selected)
         if goal_selection is None:
             return blocked('goal evidence requires reconciliation; automatic PMO scope/control unavailable',tasks=tasks,goal_reconciliation=goal)
@@ -476,6 +547,8 @@ async def pulse(base,api,client,binding,at=None):
           'Perform one bounded PMO reconciliation: identify remaining criteria/critical path; for every blocker preserve reason, evidence, milestone impact, responsible role, '
           'minimal unblock action, whether an actual Owner decision is needed, and the next observation condition. '
           'Check safe alternative or independent work under existing authorization; register a genuinely executable task only when its prerequisites are established. '
+          'If completion is declared, preserve a traceable request for exact full-goal independent engineering acceptance; SOURCE GO, public completion flags and this ACK do not discharge it. '
+          'Never automatically register an acceptance receipt from a comment; the trusted foreground must first verify the original independent context and complete scope. '
           'If none exists, record legitimate waiting with exact evidence and only a concrete minimal Owner decision when necessary. '
           'This notification grants no candidate execution, provider call, environment probe, new session, permission change, fee, deployment, main merge or release. '
           'Do not invent Ready work, repeat unchanged probes/tests, reopen handled comments or resend unknown operations. '
