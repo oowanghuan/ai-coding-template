@@ -30,6 +30,7 @@ WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f�
 公开认领同步滞后及错过12:00检查点已承认，见§16.60；18:00完整可操作前端仍有实质
 延期风险，当前不能提供运行URL。可信固定启动组合10180918已落源码（§16.61），
 准确运行域、实际browser/runner harness与工程验收仍未通过；不以有限SOURCE完成代表产品完成。
+三项Advisor源码GO及15:09运行平台分拆见§16.62：Linux B2不能跑现有Darwin runner。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
@@ -2283,6 +2284,33 @@ B2仍仅为此前精确单次诊断请批，未获新回复、未执行；原B1�
 线上目标对账候选尚未提升；零Ready时不能保证仅凭这个时间字段自动唤醒，属于#15未验范围，
 没有为时间承诺新增调度或伪造Ready。
 
+## 16.62 2026-12-05：三项Advisor源码GO与运行平台核对
+
+15:09 UTC+7实际接收三条通知并逐条ACK，完整读取#3共191条，原188条正文未变；
+当前Git/PR头5168af8一致、工作区原先干净、身份与原绑定一致，外部操作日志无未知写入。
+此为15:00计划检查点的实际后续核对，未称准点自动唤醒；没有新Owner授权。
+
+| Advisor事件 | 准确源码与限定结论 | 本轮处理 |
+|---|---|---|
+| [7433442874](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7433442874) | 394151f6bbad9c8a33e3df4ec4696b4b35d73540：首次握手、固定合成执行/导出SOURCE GO | 7426111019策略冲突源码关闭；7429391163成果同步缺口关闭，错过12:00记录保留。21+4 Python/8JS/3helper仍NOT_RUN |
+| [7433444475](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7433444475) | 30ce558ea4dbd726566135933037ae78fa3948a5：目标完成分支SOURCE GO | 7426116290源码关闭；31fake-IPC仍NOT_RUN，未部署、未实际登记全目标验收 |
+| [7433446111](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7433446111) | 10180918d84210f852cc7659fe0028ba6ae445d6：固定启动组合SOURCE GO | 19方法/3段browser仍NOT_RUN；补下列平台分拆，不重开已关闭意见 |
+
+| 待取证路径 | 实际平台合同 | 当前已准入边界 | 最小解除条件及责任 |
+|---|---|---|---|
+| 浏览器/HTTP服务、登记/授权、只读质量 | server为固定loopback标准库HTTP；Bootstrap依赖POSIX fcntl等，browser helper依赖外部真实Page。可另评估Linux/POSIX，尚非验证过的平台支持承诺 | 无：M5原A01失败；B1失败；B2未执行且不带浏览器/服务准入 | Lead准备准确代码/资产/真实browser-service harness，由独立Reviewer准入及取证；只能验证所跑范围，不代替真实runner |
+| 固定fixture实际run→submit/export及第三段browser旅程 | console_execution.py:67–75委托runner.run；runner.py:115–116硬拒非darwin或缺sandbox-exec，:156–158调用该macOS二进制 | 无：M5虽符合OS要求，但外层凭据隔离失败未解除；Linux B不能原样运行此路径 | Lead/Reviewer须先建立准确完整Darwin候选域与固定launcher准入，再执行/独立复跑。存在二进制不是准入证据 |
+| B2单次网络诊断 | 原固定linux/arm64 Python镜像、network none；仅观察网络视图，原namespace EPERM独立保留 | 未获新增批准、未执行；原B1一次授权已使用 | 若Owner回复原准确B2请批才可执行；即使结果正常，也不解除Darwin runner或完整浏览器/服务准入 |
+
+本表是只读代码/既有证据核对，既有native_readiness上下文独立复核平台事实；没有运行候选、
+探针、服务、browser或新容器，没有新增Linux后端、跨域转发或改变sandbox/权限。
+不采用fake runner替换来声称完整旅程成功，不重复B1或请批OD09/10/11。
+
+原安装poll/continuation/session_delivery哈希未变；候选隔离复跑、准确提升回退及零ready自然
+解阻仍待证。当前12done/4blocked/0ready、目标incomplete；相同状态不伪造新任务或激活额度。
+完整页面暂无可测试URL，18:00交付风险未解除；B2不能再被理解为该时间目标的直接解锁路径。
+下一触发是准确准入/原请批回复/真正新评审证据，不以本次三项源码GO开启运行。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2389,7 +2417,7 @@ B2仍仅为此前精确单次诊断请批，未获新回复、未执行；原B1�
         "No synthetic evidence promoted to native acceptance"
       ],
       "updated_at": "2026-12-03T17:00:00Z",
-      "blocked_reason": "Project Lead: current exact real-provider and candidate boundary admission unresolved; current M5 profile failed owned environment isolation and B one-shot failed. B approval was used, not awaiting a repeated A approval.",
+      "blocked_reason": "Project Lead: exact real-provider/CLI and full candidate boundary remain unadmitted. M5 outer domain failed and B1 single probe failed; current synthetic runner is Darwin-only, so even Linux B2 success cannot substitute for native first-task or Gate evidence.",
       "progress": {
         "checkpoint": "515d2a7d926fb4487878bb82c740ee28577b3913",
         "milestone": "Original OD-09 implementation continues; existing scoped GO preserved",
@@ -2545,7 +2573,7 @@ B2仍仅为此前精确单次诊断请批，未获新回复、未执行；原B1�
         "Non-author exact-source review and independent edge-case verification; browser layout explicitly unverified"
       ],
       "updated_at": "2026-12-04T13:29:33.976295+00:00",
-      "blocked_reason": "Project Lead: Advisor7407503201 explicitly closes7404884423 detail source issue at3c3bf10; behavior still not_run. Current M5 A01 and spent one-shot B failed; no product runtime/browser admission. Functional acceptance remains BLOCKED.",
+      "blocked_reason": "Project Lead: browser/service candidate domain has no current exact admission (M5 original A01 failed; B1 failed). Actual fixture execution additionally requires Darwin/sandbox-exec; Linux B2 diagnosis cannot admit or exercise that path. Existing source GO and prepared helpers remain NOT_RUN.",
       "progress": {
         "checkpoint": "3c3bf1019063dc10e196c778510d29259f0981e4",
         "milestone": "Advisor missing/malformed blocker detail contradiction corrected; 4 full detail cases prepared/not_run, exact source reviewed; runtime remains BLOCKED",
@@ -2645,7 +2673,7 @@ B2仍仅为此前精确单次诊断请批，未获新回复、未执行；原B1�
       "authorization_ref": "OD-10",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Advisor7426116290 completion-branch REVISE addressed at30ce558 with non-author exact SOURCE GO. Unverified complete gets original once-per-facts PMO; trusted foreground full-goal acceptance pointers must remain exactly valid before quiet closure.31 prepared methods NOT_RUN; installed files/config unchanged. Behavior, promotion and S15 remain under issue15-natural-delivery.",
+      "next_action": "Advisor7433444475 SOURCE GO for30ce558 closes completion-branch7426116290.31 methods NOT_RUN; installed files unchanged. Exact isolated rerun, promotion/rollback and natural zero-ready reconciliation remain under original issue15-natural-delivery.",
       "acceptance": [
         "Existing mechanism checks unfinished goal gaps even with zero new comments/ready tasks",
         "Blocker ownership, minimal release action and changed evidence are explicit; unchanged waits are quiet",
@@ -2673,7 +2701,7 @@ B2仍仅为此前精确单次诊断请批，未获新回复、未执行；原B1�
       "depends_on": [
         "wp303-quality-view-source"
       ],
-      "next_action": "Exact 394151f source independently reviewed: original Store/runner fixed fixture execution and original export/quality projection, durable unknown effects and browser-generated handshake policy. 21+4 Python methods,8JS,3browser helpers prepared NOT_RUN. Startup composition successor is now delivered at10180918; actual admitted runtime and original four acceptance blockers remain.",
+      "next_action": "Advisor7433442874 SOURCE GO for394151f closes handshake7426111019 and published-progress gap7429391163 within source scope; all behavior remains NOT_RUN. Continue original runtime blockers, not replay closed feedback.",
       "acceptance": [
         "Original registration and finite approval flow connects in source to existing fixed synthetic runner and original delivery receipts, without arbitrary browser execution inputs",
         "Durable original intent/unknown effects and stale binding rejection; no retry with replacement operation or fabricated acceptance",
@@ -2700,7 +2728,7 @@ B2仍仅为此前精确单次诊断请批，未获新回复、未执行；原B1�
       "depends_on": [
         "wp303-fixture-execution-source"
       ],
-      "next_action": "Exact10180918 trusted fixed fixture startup composition, original authorization and quality ingress delivered in source; non-author exact SOURCE GO.19 prepared launcher methods and3 native browser stages NOT_RUN. Actual domain/launcher admission and full browser/runner quality acceptance remain in original blocked items; no fabricated source successor.",
+      "next_action": "Advisor7433446111 SOURCE GO for10180918.19 methods/3browser stages NOT_RUN. Platform matrix in16.62: current runner requires Darwin/sandbox-exec; Linux B2 cannot validate it. Both browser/service and actual runner remain unadmitted; no source reopening or new budget.",
       "acceptance": [
         "Concrete fixed startup assembly reuses existing bootstrap/server/runner and original Store; no arbitrary browser or CLI execution surface",
         "Lifecycle, immutable original references and unknown outcomes remain preserved with actual missing harness/admission explicitly recorded",
@@ -2729,7 +2757,7 @@ B2仍仅为此前精确单次诊断请批，未获新回复、未执行；原B1�
       "docs/v4/evidence/console-execution-20261205/README.md",
       "docs/v4/evidence/console-fixture-launcher-20261205/README.md"
     ],
-    "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1661-2026-12-05可信固定启动组合源码交付",
+    "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1662-2026-12-05三项advisor源码go与运行平台核对",
     "gaps": [
       {
         "id": "goal-task-loop",
@@ -2782,7 +2810,7 @@ B2仍仅为此前精确单次诊断请批，未获新回复、未执行；原B1�
           "docs/v4/evidence/m5-preflight-20261204/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Establish exact independently admitted native boundary and existing authorization before real first-task execution/Gate. No repeat ordinary A/OD09 approval; new external execution remains separately scoped.",
+        "minimum_unblock": "Independently admit exact native/provider launcher and complete candidate domain under existing authority before real CLI task/Gate; current synthetic runner hard-requires Darwin/sandbox-exec, which Linux B2 cannot supply. No repeated blanket OD09/10/11 approval.",
         "owner_decision_required": false,
         "next_check": {
           "condition": "Relevant source/review/admission or Owner decision changes; next bounded checkpoint at2026-12-05 15:00 UTC+7 after missed12:00 checkpoint",
@@ -2804,7 +2832,7 @@ B2仍仅为此前精确单次诊断请批，未获新回复、未执行；原B1�
           "docs/v4/evidence/console-fixture-launcher-20261205/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Concrete startup source is present; independently admit exact complete code/assets/domain and instantiate a real browser/runner harness, then run prepared cases and original independent quality path. Current helper/context objects are not admission. B2 is separately pending optional diagnosis, not functional acceptance.",
+        "minimum_unblock": "First admit an exact browser/service domain for bounded HTTP/DOM cases; separately admit the complete Darwin candidate/runner domain for actual execution/export. Current runner cannot run unchanged on Linux. B2 is optional network diagnosis only, not a direct unblock or an admitted harness.",
         "owner_decision_required": true,
         "next_check": {
           "condition": "Relevant source/review/admission or Owner decision changes; next bounded checkpoint at2026-12-05 15:00 UTC+7 after missed12:00 checkpoint",

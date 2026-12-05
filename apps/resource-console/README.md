@@ -225,3 +225,13 @@ a service/browser or supplies output content/acceptance pins through the page.
 The future admitted harness owns the actual server loop, page/context/browser,
 cleanup and independent Store/receipt observations. These stages and the new
 launcher tests are **NOT_RUN**; there is still no admitted runtime or usable URL.
+
+Platform scope, reconciled with Advisor 7433446111: the fixed execution dispatcher
+calls the current `framework.local.runner.run`, which requires Darwin and
+`/usr/bin/sandbox-exec`. A Linux B2 network diagnostic cannot run or admit that
+path. Browser/HTTP-only validation may be prepared separately for a suitable
+reviewed POSIX environment, but no such current boundary has been admitted.
+That narrower validation would not establish the runner, export or full journey.
+The present M5 outer-boundary failure remains blocking even though macOS has
+the required executable. No Linux backend, remote bridge or platform fallback
+is introduced by the startup composition or this clarification.
