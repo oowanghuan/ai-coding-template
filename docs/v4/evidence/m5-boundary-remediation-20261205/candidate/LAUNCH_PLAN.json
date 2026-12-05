@@ -1,0 +1,100 @@
+{
+  "format": "m5-owned-marker-launch-plan/1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "owner_execution_approval": "NOT_OBTAINED_FOR_THIS_PROPOSAL",
+  "independent_driver_review": "PENDING",
+  "private_stage_created": false,
+  "operation_directory_created": false,
+  "scope": {
+    "operation_id": "m5-process-exec-fork-once-20261205",
+    "kind": "system_owned_marker_diagnostic",
+    "activation_limit": 1,
+    "target_creations": 1,
+    "sandbox_probe_starts": 1,
+    "host_positive_observations": 2,
+    "loopback_connect_attempts": 1,
+    "loopback_destination": "127.0.0.1:9",
+    "external_network": false,
+    "dns": false,
+    "provider": false,
+    "candidate_execution": false,
+    "profile_delta": "(allow process*) -> (allow process-exec process-fork)",
+    "setsid": false,
+    "arbitrary_pid": false,
+    "arbitrary_command": false,
+    "arbitrary_path": false,
+    "target_lifetime_seconds": 60,
+    "probe_timeout_seconds": 15,
+    "cleanup_wait_seconds": 3,
+    "environment_admission": false
+  },
+  "manifest": {
+    "driver_sha256": "59cf908da26681f476f99c51b82346a64449a665e38d584656bb15c474817ed1",
+    "source_sha256": {
+      "baseline-normalized.sb.txt": "6c5b43667e697af8566f8a524563a48c6d40ce10ce1326659ac60b5e4237c40d",
+      "outer-tight.sb.txt": "20c246bf8d669bd9a65d2abc76bcf0cd7fba8accf7a10f089d27d96a6b143cbc",
+      "marker-canary.py.txt": "4159c5ecdcb7d1120b173365089f235f20a160ac7dcd2c2bf1000a7e3b112c77"
+    },
+    "system_binary_sha256": {
+      "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python": "496279d33a6f8645e561b07d20c5a28a32a768ba241f4e72d1bf3679c567efd1",
+      "/usr/bin/sandbox-exec": "10cf4a46a575e4747d2419cf343800db0d11ae6e6e9b8415998d3d8f336b2a92"
+    },
+    "scope_sha256": "6b81d17a1fe0f4270a1df6380f7188679463a4d386e0a3fe24fd757e54fd5ab9"
+  },
+  "scope_hash_encoding": "UTF-8 JSON sort_keys=True separators=(comma,colon) ensure_ascii=False PLUS one trailing LF",
+  "future_fixed_argv": [
+    "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+    "-I",
+    "-B",
+    "-S",
+    "/Users/huan/.codex/v4-project-lead/wp303-evidence/console-attention-20261204/m5-process-exec-fork-inputs-20261205/owned-marker-launcher.py"
+  ],
+  "argv_parameters_allowed": false,
+  "private_stage": "/Users/huan/.codex/v4-project-lead/wp303-evidence/console-attention-20261204/m5-process-exec-fork-inputs-20261205",
+  "private_operation_directory": "/Users/huan/.codex/v4-project-lead/wp303-evidence/console-attention-20261204/m5-process-exec-fork-once-20261205",
+  "private_stage_requirements": {
+    "directory_mode": "0700",
+    "input_files_mode": "0400",
+    "read_only_source_names": [
+      "owned-marker-launcher.py",
+      "baseline-normalized.sb.txt",
+      "outer-tight.sb.txt",
+      "marker-canary.py.txt",
+      "approval.json"
+    ]
+  },
+  "external_approval_registration": {
+    "format": "m5-owned-marker-external-approval/1",
+    "exact_fields": [
+      "format",
+      "operation_id",
+      "manifest",
+      "owner_instruction_ref",
+      "owner_instruction_sha256",
+      "independent_review_ref",
+      "independent_review_sha256"
+    ],
+    "warning": "Trusted foreground must actually verify original Owner authorization and exact independent review before registration; file presence or a self-reported flag is not authority. No approval record is created by this source preparation."
+  },
+  "reservation": "Exclusive fixed operation directory before any target/probe launch; existing directory or interrupted intent prohibits retry or alternate operation ID.",
+  "system_only": "Only clean-environment owned sleep target and exact pinned sandbox/system-Python canary. Placeholder source file is an inert synthetic sentinel; no product copied/imported.",
+  "pass_requirements": [
+    "Same owned PID has successful typed host-positive controls before and after sandbox observation and remains alive.",
+    "Sandbox emitted exactly the two fixed JSON rows; all ten canaries true, typed rc=-1 errno=1 marker_visible=false for the same PID.",
+    "Owned target/probe metadata preserves controller pgid/sid; missing observation cannot pass.",
+    "Probe exits zero within 15 seconds; stderr empty; frozen bytes/system binary hashes unchanged.",
+    "Only the two owned Popen objects are stopped and reaped; uncertain cleanup prevents pass."
+  ],
+  "always_not_proven": [
+    "M5 general environment admission",
+    "Full filesystem/network/security coverage",
+    "Original A01 runtime success",
+    "Native provider or container admission",
+    "Browser/runner/quality execution",
+    "All writers stopped",
+    "V4 Lite/S15 acceptance"
+  ],
+  "failure_behavior": "Preserve all intent/source/log/control/cleanup bytes; mark failed or cleanup_unknown. No automatic retry, alternate profile or operation ID. Owner approval for this one observation is not a permission/budget expansion.",
+  "log_capture": "Original PIPE capture; host writes raw stdout/stderr exclusively, including available interrupted output. Cleanup result is reused, not signalled again.",
+  "cleanup_bound": "For each owned Popen, at most one cleanup call: poll, optional terminate, wait up to 3 seconds, optional kill, wait up to 3 seconds. Any error returns cleanup_unknown; the other owned object still receives its own one cleanup call."
+}
