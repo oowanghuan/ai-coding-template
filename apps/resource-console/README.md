@@ -176,3 +176,52 @@ the native first describe succeeds, native no-referrer/null Origin is refused,
 and a foreign-origin native request is refused. These cases require a separately
 admitted browser/server harness and are **NOT_RUN**; they do not start services.
 Mock-fetch/hand-authored HTTP-header cases do not prove a browser handshake.
+
+## Trusted fixed-fixture startup composition (source only)
+
+`framework.lite.console_fixture_launcher.open_fixture_console` is the trusted
+product composition over the existing assets, bootstrap and loopback server.
+Its root, project/actor binding, original-input directory, fixed fixture and
+port come from a reviewed trusted caller, never an HTTP request or CLI string.
+It uses an already installed synthetic Store and existing worker/session records;
+it does not create a second authority, provider account or model session.
+
+An explicit serving-boundary lifetime dependency is required before startup.
+Providing a context manager is a dependency contract, **not proof of admission**;
+the complete candidate, imported modules, assets, Store and original-input
+directory must actually be inside the separately reviewed execution boundary.
+The present M5/B1 failure is not waived. The implementation has no self-admitting
+environment flag, default host fallback, automatic browser opening or new job.
+Execution is disabled unless the trusted caller separately supplies and binds
+the reviewed fixed invocation dependency.
+
+The startup context holds the bootstrap lock until the server has closed. Its
+session exposes a one-use fragment URL to the trusted caller; do not print it,
+put it in a query, persist it, or include it in public evidence. The session can
+serve bounded requests and stop accepting further requests. This lifecycle is
+not evidence that an already launched worker or every external writer stopped.
+Exiting does not reset the Store, delete original provenance or retry an unknown
+operation. Reopening uses the original binding/history, with no automatic
+authorization or execution rearm.
+
+The intended user journey has separate trusted steps. The browser drafts and
+registers the fixed document task. The trusted caller reads the original request
+and supplies an independently approved finite authorization through
+`provide_authorization`; it does not infer approval from a click. The browser
+then confirms that existing authorization. Only after that does the trusted
+caller explicitly enable the already bound fixed fixture; the browser may
+request execution and read its original export. Capsule, oracle, collector,
+Gate and independent acceptance remain separate existing quality mechanisms.
+The trusted session forwards `capture_delivery` and `provide_quality_observation`
+to those existing interfaces: original requests, protected artifact bytes, caller
+pins and exact authority digest are retained. It creates no pins, grant or
+signature, and does not run quality tools. Quality observations remain in memory;
+reopening requires the trusted caller to supply them again after reconciliation.
+
+`tests/console/browser_fixture_journey.py` prepares those three native-browser
+stages using actual served scripts, normal DOM input/clicks and native fetch.
+The original first-handshake helper is reused. No helper creates a grant, starts
+a service/browser or supplies output content/acceptance pins through the page.
+The future admitted harness owns the actual server loop, page/context/browser,
+cleanup and independent Store/receipt observations. These stages and the new
+launcher tests are **NOT_RUN**; there is still no admitted runtime or usable URL.
