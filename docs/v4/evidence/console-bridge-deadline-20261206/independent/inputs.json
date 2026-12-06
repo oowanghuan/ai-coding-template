@@ -1,0 +1,70 @@
+{
+  "review_sha": "c9bd60ff6c4434661947240590db4d31d769af89",
+  "initial_review_sha": "d4cbfcad9c1bbcc8942cf85ae191f4e6055929d8",
+  "reviewer": "/root/independent_issue15",
+  "non_author": true,
+  "observed_at": "2026-12-06T09:09:09.240971+00:00",
+  "verdict": "SOURCE_GO",
+  "runtime_verdict": "BLOCKED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "apps/resource-console/local-bridge.js",
+      "git_blob": "6613c85866864ee384b6482bb0fd32b17835ed1a",
+      "sha256": "f6941fc41d5f37308b1075e5ee827699f29b360d130ded18a2b7940de55e96b2",
+      "bytes": 6006,
+      "working_tree_matches": true
+    },
+    {
+      "path": "tests/console/bridge_checks.js",
+      "git_blob": "473dcc4effaae28d87556d898e8d5dfa0ddb3dbf",
+      "sha256": "e741cf06851d7816285b5ee7eb73f8a317a52d3e5d69227b4ab64d72b43acf5e",
+      "bytes": 17691,
+      "working_tree_matches": true
+    },
+    {
+      "path": "tests/console/test_console.py",
+      "git_blob": "733946381c0980cee6e2e836fb93a1d04827b362",
+      "sha256": "d533563de39c427a57a43c172678d8b6911d609c171dce4185de1cbda0ebe65e",
+      "bytes": 10416,
+      "working_tree_matches": true
+    }
+  ],
+  "context_inputs": [
+    {
+      "path": "apps/resource-console/task-flow.js",
+      "sha256": "2b0614320e9e6785e0b9b503b87afa0f5e54add645ee9775c3e1363ab5aa6001",
+      "bytes": 23614,
+      "scope": "read-only integration contract, unchanged by this fix"
+    },
+    {
+      "path": "framework/lite/console_server.py",
+      "sha256": "1d127b4a3262ef8a6b1432a9ce14a402141ab3b4a2dbe0d3dc3b7a659b3579d5",
+      "bytes": 11406,
+      "scope": "read-only integration contract, unchanged by this fix"
+    }
+  ],
+  "static_checks": {
+    "exact_git_and_worktree_match": true,
+    "original_two_js_blobs_unchanged": true,
+    "wrapper_only_9_to_16_change": true,
+    "prepared_cases_text_count": 16,
+    "python_ast_files": 1,
+    "javascript_parses": 0
+  },
+  "runtime_counts": {
+    "candidate_imports": 0,
+    "candidate_executions": 0,
+    "tests_run": 0,
+    "native_browser_runs": 0,
+    "http_requests": 0,
+    "actual_timer_waits": 0
+  },
+  "finding": {
+    "id": "BRIDGE-DEADLINE-R1",
+    "initial_status": "REVISE_INTEGRATION_COUNT",
+    "original": "Python wrapper expected 9 cases while changed script prepares 16.",
+    "resolved_at": "c9bd60ff6c4434661947240590db4d31d769af89",
+    "resolution": "Only corresponding wrapper expectation changed to 16; historical nine-case evidence untouched."
+  },
+  "unresolved_source_blockers": []
+}

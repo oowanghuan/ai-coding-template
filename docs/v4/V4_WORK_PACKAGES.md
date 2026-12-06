@@ -27,8 +27,8 @@ WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f�
 随后Advisor7426111019要求首次握手修订，7426116290要求未验完成分支复核，历史GO不覆盖这些问题。
 12月5日固定合成执行/导出接线与握手修订394151f已获非作者SOURCE GO，全部行为not_run；
 完成分支修订30ce558亦获非作者SOURCE GO，候选未部署。质量展示原a2a1e84获Advisor7426113674限定GO。
-公开认领同步滞后及错过12:00检查点已承认，见§16.60；18:00完整可操作前端仍有实质
-延期风险，当前不能提供运行URL。可信固定启动组合10180918已落源码（§16.61），
+公开认领同步滞后及错过12:00检查点已承认，见§16.60；12月5日18:00完整可操作前端
+目标已逾期未交付（§16.65），当前不能提供完整流程运行URL。可信固定启动组合10180918已落源码（§16.61），
 准确运行域、实际browser/runner harness与工程验收仍未通过；不以有限SOURCE完成代表产品完成。
 三项Advisor源码GO及15:09运行平台分拆见§16.62：Linux B2不能跑现有Darwin runner。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
@@ -2374,6 +2374,30 @@ Owner 对这项准确诊断的批准。源码结论不替代授权、运行结�
 额度恢复仍待验。当前13done/4blocked/0ready、目标incomplete不变；本节仅登记评审及真实
 交付状态，没有新运行进展，也没有更改安装broker、审批、去重、ACK或激活预算。
 
+## 16.66 2026-12-06：继续已有源码工作，修复前端永久等待
+
+Owner 要求持续工作后，沿 OD-09/11 对首个固定文档旅程作有界源码检查。启动器及执行回执
+检查未确认新缺陷；连接桥发现具体问题：fetch、响应流或失败后的 reader.cancel 永久 pending，
+会使原 task-flow 的 catch/finally 无法到达，busy 不释放、核对原操作按钮也一直禁用。
+服务端请求读取超时不约束完整浏览器响应。非作者先确认该源码反例，未冒称运行复现。
+
+准确源码 `c9bd60ff6c4434661947240590db4d31d769af89`（初版d4cbfca）已获
+[非作者SOURCE GO](evidence/console-bridge-deadline-20261206/independent/REPORT.md)。
+现有连接桥使用单个120秒总等待期限与AbortController/Promise.race，不逐块续期；取消不阻塞
+返回，迟到fetch不能再读取body，迟到结果不能更新flow。沿用原未知结果锁与原handle，不重发。
+超时仅表示页面没有获得结果，不表示后端停止、未写入或可安全重复执行；浏览器timer也不是
+页面挂起时的墙钟保证。请求字段、权限、Store、runner及broker不变。
+
+原9项加7项prepared用例共16项，覆盖fetch/流/cancel挂起、迟到响应、timer清理、登记和执行
+unknown后的只读核对。独立评审发现Python入口仍固定期待9项（BRIDGE-DEADLINE-R1），
+已在准确提交同步16并关闭该源码问题。实际验证为Git/hash/文本控制流和wrapper标准库AST；
+JS parser、候选导入、测试运行、browser/HTTP均0，所有行为NOT_RUN。
+
+本项为Owner前台推进的实际源码修复，不是自然续做或S15验收；有限片段14done/4blocked/0ready，
+目标incomplete。原M5具体单次请批仍待回复，没有因此启动探针或改变权限。准确运行域及
+完整前端旅程阻塞保持，原18:00逾期也不因这项源码交付消失。空Ready集合不是剩余技术工作
+已耗尽的证明；本轮通过有限检查找到具体缺陷，但不凭检查本身增加完成度或伪造后继任务。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2834,12 +2858,38 @@ Owner 对这项准确诊断的批准。源码结论不替代授权、运行结�
           "docs/v4/evidence/m5-boundary-remediation-20261205/independent/REPORT.md"
         ]
       }
+    },
+    {
+      "id": "wp303-bridge-deadline-source",
+      "wp_id": "WP-303",
+      "status": "done",
+      "state": "done",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [],
+      "next_action": "SOURCE delivered atc9bd60ff6c4434661947240590db4d31d769af89 with non-author SOURCE GO; fixed120s total wait and unknown preservation.16 prepared cases NOT_RUN. Independently execute them and actual native-browser/HTTP cases only after exact domain admission; this source item does not authorize a probe or release original runtime blockers.",
+      "acceptance": [
+        "Pending fetch/body/cancel cannot indefinitely prevent the client failure/unknown path; one total deadline, no per-chunk renewal",
+        "Unknown register/execute retains original handle and blocks replay after readonly reconciliation; timeout never proves backend stopped or absent effects",
+        "Exact non-author SOURCE review with prepared NOT_RUN cases; preserve old admission failures and pending single M5 decision"
+      ],
+      "updated_at": "2026-12-06T09:10:07.998821+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "c9bd60ff6c4434661947240590db4d31d769af89",
+        "milestone": "Finite bridge wait implemented; independent wrapper-count finding9->16 corrected and exact three-file SOURCE GO. No candidate execution or test run.",
+        "evidence_refs": [
+          "docs/v4/evidence/console-bridge-deadline-20261206/README.md",
+          "docs/v4/evidence/console-bridge-deadline-20261206/independent/REPORT.md"
+        ]
+      }
     }
   ],
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "268783e477d01539025d568f53459b13f2ce4c197355f872ffbded0d16c59d3b",
+    "task_basis_sha256": "7c5120a68e3d61cd913d769d7b3aae073adf7a64de688e18c21b681e66ba64bc",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -2847,7 +2897,8 @@ Owner 对这项准确诊断的批准。源码结论不替代授权、运行结�
       "docs/v4/evidence/m5-preflight-20261204/README.md",
       "docs/v4/evidence/console-execution-20261205/README.md",
       "docs/v4/evidence/console-fixture-launcher-20261205/README.md",
-      "docs/v4/evidence/m5-boundary-remediation-20261205/independent/REPORT.md"
+      "docs/v4/evidence/m5-boundary-remediation-20261205/independent/REPORT.md",
+      "docs/v4/evidence/console-bridge-deadline-20261206/independent/REPORT.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -2922,7 +2973,8 @@ Owner 对这项准确诊断的批准。源码结论不替代授权、运行结�
           "docs/v4/evidence/console-bridge-20261205/README.md",
           "docs/v4/evidence/console-quality-view-20261205/README.md",
           "docs/v4/evidence/console-fixture-launcher-20261205/README.md",
-          "docs/v4/evidence/m5-boundary-remediation-20261205/README.md"
+          "docs/v4/evidence/m5-boundary-remediation-20261205/README.md",
+          "docs/v4/evidence/console-bridge-deadline-20261206/README.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Exact M5 system-only diagnostic source8160eb7 independently reviewed; await Owner decision on this specific one-shot observation, then if approved record the actual result/cleanup. Even a pass does not admit complete browser/service or Darwin runner domain; those exact harnesses and real behavior evidence remain necessary. Linux B2 is not a direct unblock.",
@@ -2932,7 +2984,8 @@ Owner 对这项准确诊断的批准。源码结论不替代授权、运行结�
           "not_before": null
         },
         "task_ids": [
-          "wp303-console-attention"
+          "wp303-console-attention",
+          "wp303-bridge-deadline-source"
         ]
       }
     ]
