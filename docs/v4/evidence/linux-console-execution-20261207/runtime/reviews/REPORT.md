@@ -1,0 +1,11 @@
+# Independent pre-execution review: Linux fixed synthetic suite
+
+**Scoped GO** for one author attempt using controller `c6b480252dea90ceae4374c65b3d2f28d660ca052d5e7c26f838ac2b935001ce` and manifest `2beb173c6c00eac922c34b9d59051047077bd7a4b60072feae0da2ecb2c755d3`. The independent slot remains reserved until the actual author outcome is reconciled. Reviewer: `/root/independent_issue15`.
+
+I independently verified all 62 manifest entries, matched all 58 repository inputs to commit `7b29053143dd470eb3aa09c785b3340a8d6e7ea2` and recomputed their Git blob identities. The frozen suite contract and controller name list agree exactly: 14 Linux runner cases, 13 Linux console integration cases and 15 existing preflight/fault cases, total 42. The harness selects only those three classes; it does not discover or execute the old entire local-test suite.
+
+The controller preserves the previously reviewed nonce-owned, never-started staging/container-image process and exact read-only, nonroot, network-none, no-host-mount/no-host-port limits. Changes are confined to the separate operation identity, fixed inputs/expected results and a 180-second candidate attachment bound. Original identity/unknown-effect handling and cleanup remain. No image pull/build/RUN or permission change is introduced.
+
+The harness rejects missing, duplicate, skipped, failed or expected-failed cases; preserves bounded real failure tracebacks and captured stdout/stderr with hashes and explicit truncation; checks source invariance, fixture cleanup and the final PID set. `fixture_actual_execution` derives from the specified unmocked real fixed-child case passing, not an additional external process monitor. Test-selection flags are not admission evidence. One literal network-denial canary remains; this is not a claim of zero network attempts.
+
+All review activity was source/text/hash/Git-object/stdlb AST inspection. Candidate imports, runtime tests and Docker mutations by the reviewer: **0**. Actual Docker/preflight/test/cleanup conditions still must pass. The scope does not cover provider/model CLIs, installation, a generic Worker, future fixture-app work, full browser/engineering acceptance, V4 delivery or Issue #15 completion. Exact pins and case IDs are in the adjacent JSON.

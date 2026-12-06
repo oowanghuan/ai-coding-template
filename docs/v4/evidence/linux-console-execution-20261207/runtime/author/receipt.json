@@ -1,0 +1,245 @@
+{
+  "browser_execution": false,
+  "captured_stderr": "",
+  "captured_stdout": "",
+  "cleanup_confirmed": true,
+  "elapsed_seconds": 9.623,
+  "engineering_accepted": false,
+  "errors": 0,
+  "execution_admitted": false,
+  "expected_failures": 0,
+  "failed": 0,
+  "fixture_actual_execution": true,
+  "format": "v4-linux-execution-validation/1",
+  "generic_worker_admitted": false,
+  "http_execution": false,
+  "input_hashes_unchanged": true,
+  "installation_performed": false,
+  "passed": 42,
+  "provider_live": false,
+  "raw_failure_tracebacks": [],
+  "raw_failure_tracebacks_truncated": false,
+  "raw_output_limit_bytes_per_stream": 16384,
+  "remaining_children_gone": true,
+  "skipped": 0,
+  "source_scope": "fixed_synthetic_linux_only",
+  "source_sha": "7b29053143dd470eb3aa09c785b3340a8d6e7ea2",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "temporary_fixture_cleanup": true,
+  "test_count": 42,
+  "unexpected_successes": 0,
+  "unit_cases": [
+    {
+      "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_bounds_nan_bool_and_content_are_rejected_without_write",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_direct_local_namespace_refused_without_original_receipt_change",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_injected_cleanup_error_returns_unknown_not_confirmed",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_injected_group_uncertainty_never_publishes_finished",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_injected_popen_failure_retains_unknown_and_original_intent",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_linked_output_is_preserved_and_not_executed",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_non_linux_and_worker_drift_refuse_before_run_intent",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_original_darwin_gate_still_refuses_before_store_write",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_real_fixed_argv_clean_environment_and_large_stdin",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_real_fixed_child_receipt_and_replay_without_second_spawn",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_real_process_started_fault_stops_before_unobserved_run",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_real_revocation_preserves_original_operation_and_stops",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_real_timeout_waits_owned_child_and_refuses_replay",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_stale_revision_is_not_replanned",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_actual_run_lost_response_cannot_be_retried_after_reopen",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_actual_submit_lost_response_retains_delivery_without_automatic_release",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_browser_cannot_select_backend_or_supply_command_or_identity",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_changed_content_fingerprint_is_rejected_before_fixed_run",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_clean_reopen_observes_completed_delivery_without_reexecution",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_default_and_configuration_have_no_execution_effect",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_export_rejects_other_backend_markers_after_real_completed_delivery",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_linux_dispatch_failure_never_falls_back_to_darwin",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_original_dispatcher_keeps_its_darwin_route_on_linux",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_owner_pause_after_real_run_blocks_submit_and_does_not_clear_unknown",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_real_linux_journey_preserves_original_requests_and_exports_without_acceptance",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_real_run_with_changed_backend_cannot_submit",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_real_run_with_changed_operation_id_cannot_submit",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_browser_cannot_supply_execution_configuration_or_change_original_handle",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_configuration_cannot_replace_original_registration_or_grant",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_expired_authorization_and_absent_role_cannot_reach_invocation",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_failed_attempt_persistence_happens_before_invocation",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_fake_run_fault_is_not_real_runner_success_or_permission_to_retry",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_foreign_worker_session_actor_path_and_changed_configuration_fail_closed",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_invoke_self_reported_success_without_actual_store_effect_is_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_lost_claim_response_preserves_real_receipt_and_never_reclaims",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_lost_prepare_response_retains_real_worktree_without_running",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_original_authorization_and_fixed_configuration_do_not_execute_by_themselves",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_owner_pause_and_revoked_grant_cannot_reach_invocation",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_ready_reopen_keeps_original_binding_but_never_recreates_invocation",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_unconfigured_status_and_missing_invocation_never_start_a_worker",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_unknown_before_claim_is_preserved_and_not_reissued_on_reopen",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_valid_hash_chain_cannot_downgrade_execution_v2_to_legacy_v1_tail",
+      "outcome": "passed",
+      "passed": true
+    }
+  ],
+  "worker_execution_scope": "pinned_synthetic_helper_only"
+}

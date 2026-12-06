@@ -37,7 +37,7 @@ WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f�
 重启不重批、过期拒绝，作者和非作者各3/3通过；执行/导出/Gate及完整前端仍未交付。
 12月7日§16.71补齐两条历史回执，20:55自然轮次pending0且忙会话保护生效。
 Worker盘点/准确版本计划47da35c的19项单测及3项CLI实际检查，作者与独立复跑均通过（§16.72）。
-当前正在实现Linux固定合成执行接线；前端完整交付仍未完成。
+Linux固定合成执行接线7b290531已实际验证：作者/非作者各42/42；正在验证完整启动入口和真实浏览器旅程（§16.73），前端完整交付仍未完成。
 Ubuntu前台有限CLI基线与原并发失败另记OD-13，尚未接入Linux framework Runner或完整产品。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
@@ -2599,6 +2599,37 @@ operation/CAS、保全与导出；不删除Darwin门禁、不绕external保护�
 先完成具体代码和准确非作者源码审查，再准确运行域验证，随后串实际HTTP/browser执行与质量旅程。
 整体验收仍incomplete；提供可用入口并实际验收前不得称网站已交付。
 
+## 16.73 2026-12-07：Linux执行接线已实跑，继续交付完整本地网站
+
+产品准确源码`7b29053143dd470eb3aa09c785b3340a8d6e7ea2`新增固定Linux合成runner，
+以显式可信dispatcher接入原ConsoleExecution与delivery；保留原Darwin/external保护，
+浏览器不能提供backend/actor/path/command。原Store claim→prepare→run-begin→submit→release→export
+的operation/CAS/回执不变。非作者准确六文件SOURCE GO后，运行包另经独立准确审查。
+
+实际作者与非作者各 **42/42**：14项新runner、13项新Linuxconsole、15项原故障回归，
+零失败/错误/跳过/预期失败；39项环境预检通过。原固定子进程实际写入/导出正例、超时、
+撤权、丢响应、unknown与重启不重跑均在该有限隔离域检查；fixture实际执行字段来自
+准确未mock的测试断言，不伪称额外OS观察器。作者9.623秒、独立9.369秒是harness时间。
+输入62文件未变，test/never-started seed/原nonce派生镜像全部确认删除。
+
+[源码与实际验证证据](evidence/linux-console-execution-20261207/README.md)，输入manifest
+`2beb173c6c00eac922c34b9d59051047077bd7a4b60072feae0da2ecb2c755d3`，controller
+`c6b480252dea90ceae4374c65b3d2f28d660ca052d5e7c26f838ac2b935001ce`。
+这不是真实Codex/Ubuntu宿主任务、HTTP/browser、签名/Gate或完整产品验收。
+
+Owner要求的完整网站正在继续：新增产品启动组合源码
+`a0de05eaf0ae19e4a94257cc462ab6233098e56a`，复用原安装plan/apply/回执、Store和
+ConsoleFixtureLauncher，固定合成项目/资源/文档；启动时先持久原15分钟有限决定，
+浏览器分别确认登记/授权/执行。正常恢复不换ID或续期，缺失/partial/unknown不自动修复。
+原初始空fixture预算metadata通过既有安装计划验证/回执落地，未直改已安装Store，
+不把合成预算冒充真实模型额度。此两文件11项测试尚未运行，准确源码审查正在进行。
+
+下一步是准确新包中的11项app检查及真实浏览器register→authorize→execute→export和
+clean restart，直接调用产品入口而非让用户拼Store或注入决定。其后由我们完成可信本地
+访问入口及持久化验证，提供实际URL给Owner。所有组件由项目方搭建，用户不承担接线。
+质量collector当前仍需Darwin边界，Linux页面中的导出/测试结果不得冒充独立Gate通过；
+该完整质量连接与真实CLI Worker仍须继续落实，不以本次42项关闭原总体阻塞或#15。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3234,28 +3265,56 @@ operation/CAS、保全与导出；不删除Darwin门禁、不绕external保护�
     {
       "id": "wp303-linux-synthetic-execution-source",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "in_progress",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-worker-setup-preflight-validation"
       ],
-      "next_action": "Implement explicit fixed Linux synthetic runner plus trusted ConsoleExecution dispatcher and behavior tests, preserving original Store claim/prepare/run-begin/submit/release/export requests, CAS and unknowns. Keep Darwin/external protections intact; no browser actor/path/command/backend/pins and no generic executor. Obtain exact non-author SOURCE review, then register finite isolated execution and actual HTTP/browser journey. Owner requires us to assemble and deliver the complete working local website; do not ask them to wire components. SOURCE work creates no runtime admission, SSH/provider invocation, new model session, fees, protected merge or release.",
+      "next_action": "Exact7b290531 source plus finite isolated runtime delivered: author and independent42/42 (14newrunner+13newconsole+15existingfault),39preflight, inputs unchanged and original cleanup confirmed. Continue assembled app/browser/hosting delivery; no generic/Ubuntu-provider/engineering acceptance.",
       "acceptance": [
         "Concrete Linux fixed synthetic runner and explicit dispatcher reuse original Store and immutable operation provenance",
         "Prepared positive/negative/timeout/lost-response/restart behavior cases and exact independent SOURCE review; all unrun cases remain marked NOT_RUN",
         "Next exact runtime and browser delivery steps remain explicit; no full website/Ubuntu Worker/Store acceptance claim from source"
       ],
-      "updated_at": "2026-12-06T21:38:24.299649+00:00",
+      "updated_at": "2026-12-06T21:54:51.787100+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "66fcdf07fac36c62274cf532cb9b9b117193c4a5",
-        "milestone": "Existing agents implementing runner and original console wiring after exact19+3 setup validation. Owner clarified complete assembled local website delivery responsibility; no user assembly required.",
+        "checkpoint": "7b29053143dd470eb3aa09c785b3340a8d6e7ea2",
+        "milestone": "Explicit Linux fixed helper integrated through original Store/console/export; exact non-author SOURCE and separately reviewed actual42-case author/independent verification passed. No HTTP/browser/provider/Gate tested here.",
         "evidence_refs": [
-          "docs/v4/V4_WORK_PACKAGES.md#1672-2026-12-07worker盘点实际验证与完整本地网站交付责任",
-          "docs/v4/evidence/worker-setup-validation-20261207/README.md"
+          "docs/v4/evidence/linux-console-execution-20261207/README.md",
+          "docs/v4/evidence/linux-console-execution-20261207/runtime/independent/REPORT.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-assembled-console-browser",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "in_progress",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-linux-synthetic-execution-source"
+      ],
+      "next_action": "Complete assembled fixed local website journey from product open_synthetic_app sourcea0de05e: exact non-author source review, freeze11app cases plus nativebrowser registration/finiteapproval/Linuxexecution/export and cleanrestart into separately reviewed isolated package. Run author and independent, retain originalplans/Store/decisions/unknowns and page-only screenshots without capability. Then implement/review actual bounded localhost access and persistence; Owner receives workingURL, no manualassembly. No implicitprovider/model sessions, fabricatedqualitysignatures, fee, mainmerge or release; existingM5/B1failures remain. Export is not Gate accepted; Linux quality/realWorker integration remains explicit.",
+      "acceptance": [
+        "Product caller assembles original installation/Store/launcher and preserves original finite decision beforeeffects; no auto renewal/regrant/reexecution",
+        "Exact isolated author/non-author app and actualbrowser outcomes with real originalStore receipts and cleanup; no ignoredfailures or selfreportedacceptance",
+        "Complete localhost hosting source/boundary and persistence are reviewable before activation; provide actualURL only once working; fullquality/CLI scope remains honest"
+      ],
+      "updated_at": "2026-12-06T21:54:51.787100+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
+        "milestone": "Product app source and11prepared tests committed; actualbrowser harness prepared using productcaller, not manualStore assembly. Non-author source review and separate runtime packaging in progress; no app/browser run yet.",
+        "evidence_refs": [
+          "docs/v4/V4_WORK_PACKAGES.md#1673-2026-12-07linux执行接线已实跑继续交付完整本地网站",
+          "docs/v4/evidence/linux-console-execution-20261207/README.md"
         ]
       }
     }
@@ -3263,7 +3322,7 @@ operation/CAS、保全与导出；不删除Darwin门禁、不绕external保护�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "b83d2ae752510001a92549bfbc6e35fffa958643cb5437265bef2704000df7fc",
+    "task_basis_sha256": "d4112c9e140f89925737039e29f6b8832727ab645ff8f667c28b37faf467f5b8",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -3275,7 +3334,8 @@ operation/CAS、保全与导出；不删除Darwin门禁、不绕external保护�
       "docs/v4/evidence/console-bridge-deadline-20261206/independent/REPORT.md",
       "docs/v4/evidence/bridge-runtime-20261206/independent/REPORT.md",
       "docs/v4/evidence/worker-setup-preflight-20261207/README.md",
-      "docs/v4/evidence/worker-setup-validation-20261207/README.md"
+      "docs/v4/evidence/worker-setup-validation-20261207/README.md",
+      "docs/v4/evidence/linux-console-execution-20261207/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -3338,7 +3398,7 @@ operation/CAS、保全与导出；不删除Darwin门禁、不绕external保护�
         "minimum_unblock": "Exact finite Ubuntu native CLI baseline ran under OD13 and passed its independent external oracle; original two-way batch failed artifact location and remains failed. This does not integrate the Darwin-only framework Runner or establish Store first-task/Gate/two-provider delivery. Implement and independently validate Linux integration without repeated blanket OD09 approvals.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Setup exact19 unit plus3 actualCLI cases independently passed in isolated container. Linux synthetic runner/ConsoleExecution source now in progress; subsequent exact runtime/browser integration required. Actual Ubuntu provider/Store first-task not yet established.",
+          "condition": "Linux fixed synthetic Store/runner/export now independently42/42. Need exactrealUbuntu CLI bridge/first-task and independentquality; synthetichelper isnotCodexWorker.",
           "not_before": null
         },
         "task_ids": [
@@ -3365,10 +3425,10 @@ operation/CAS、保全与导出；不删除Darwin门禁、不绕external保护�
           "docs/v4/evidence/browser-approval-runtime-20261206/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Original16 Node cases, exact five native registration cases and exact e22d3123 three finite approval cases passed author/independent. Remaining actual fixture execution/export/Gate requires exact runner domain admission; the existing runner is Darwin-only and cannot run unchanged in the successful Linux browser container. No repeat blanket Owner approval required.",
+        "minimum_unblock": "Deliver actual assembled localwebsite with boundedhosting and persistentoriginalStore; currentLinux fixedexecution passed42cases independently but browser/app/quality/realProvider not yetcomplete. Existing16Node+5browser+3approval remain scopedhistorical evidence, no repeatblanketapproval.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Owner requires complete assembled local website and acceptance URL, not user wiring. Implement Linux synthetic runner/dispatcher then exact isolated execution and actual HTTP/browser execution/export/quality/recovery. Component/source GO alone is insufficient.",
+          "condition": "FixedLinux Store/runner/export42tests passed author and independent; productassembledapp a0de05e plus11preparedtests and nativebrowser harness next. ActualHTTP/browser execution, user-accessible hosting, Linuxquality/Gate and realCLI remain; userdoesnotassemble.",
           "not_before": null
         },
         "task_ids": [
@@ -3377,7 +3437,8 @@ operation/CAS、保全与导出；不删除Darwin门禁、不绕external保护�
           "wp303-bridge16-node-validation",
           "wp303-browser-registration-runtime",
           "wp303-browser-finite-approval",
-          "wp303-linux-synthetic-execution-source"
+          "wp303-linux-synthetic-execution-source",
+          "wp303-assembled-console-browser"
         ]
       }
     ]

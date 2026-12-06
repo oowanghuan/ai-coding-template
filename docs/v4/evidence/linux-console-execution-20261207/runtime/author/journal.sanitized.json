@@ -1,0 +1,1189 @@
+{
+  "format": "v4-linux-execution-runtime/1",
+  "role": "author",
+  "started_at": "2026-12-06T21:49:23.469540+00:00",
+  "controller_sha256": "c6b480252dea90ceae4374c65b3d2f28d660ca052d5e7c26f838ac2b935001ce",
+  "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "manifest_sha256": "2beb173c6c00eac922c34b9d59051047077bd7a4b60072feae0da2ecb2c755d3",
+  "inputs": {
+    "format": "v4-linux-execution-inputs/1",
+    "sha256": {
+      "container-preflight.py": "3859d97f0e4ecdd5d0ce995fb4c6757ee1a680882828d1e721cb07860ad33f11",
+      "linux-execution-harness.py": "f0ad5c3439820f3d15088892eecb3b2c27dea06040b18d234ada023fcbf376c7",
+      "readonly-sentinel.txt": "a610e373f47075563db32a1cddb73852eac91cdc5f6c5bb30e53911cea8a3fab",
+      "source/examples/protocol/in-progress.json": "7cf2fad959882203f00b74d8f15a79e4a6f1a8c524dfb7eaf5468a81e061013e",
+      "source/framework/adapters/__init__.py": "21092ba6faff3e8eec72838825c0e5c34e4937d284190429cec5ab9af592bc2a",
+      "source/framework/adapters/cancelled_launch.py": "2561973db792628301ba27525e45ffa571d36c987ab41051cd2e3a572a524ae3",
+      "source/framework/adapters/control.py": "03637aad3e9bf1214a011f8ec0ab09d27ed2f24a7134bbdad2891a95353d2f8f",
+      "source/framework/adapters/entries.py": "3dd40fc0261568c798a0ce6f2fb65a03c84e5fdd99ea25e39e36a8409856e855",
+      "source/framework/adapters/factory.py": "1b93dff2041fae1bddb761c713a5a5e7d38435d2e76c32551b80e4b3b9dea48e",
+      "source/framework/adapters/invocation.py": "2365e80524e3d04e5c689e39d9d4fad28bfb84d9a75e1892668b436f44dac043",
+      "source/framework/adapters/preservation.py": "ac10e640bd2979c85b93c0d107b39f3728932ee0adaedc51bc4dc61ee7c1ceca",
+      "source/framework/adapters/reconciliation.py": "997e8b4173dca6b0f654a19eece169bc75b41147f9271138aade9f43d95022b9",
+      "source/framework/adapters/registry.py": "75023687943b7b86fbf979ea6b4c08a230f96b193892728c74e1265af4382ce6",
+      "source/framework/adapters/results.py": "8c9bf0774369c187a5d02ca53d7764760f9a067cb61599088293b7bc9805f534",
+      "source/framework/adapters/runspec.py": "5e799b9601d12b4a57f038b9afaae71a9fc44ac51394e1417c13bdbe130c5a96",
+      "source/framework/adapters/store_binding.py": "a8ecc044245119d6ed37ab40995f5dcec71f96dc2f2369ac11ae19f3f88bc7c2",
+      "source/framework/core/protocol.py": "7d4a73ca454dd1791f7ad76b1fb005edb7755cd38b6f3f79bf3358f81e724626",
+      "source/framework/governance/core.py": "615991140e0fa38d8309daba17dc307b035ff0eb6420202cb055d57d38862b32",
+      "source/framework/governance/evaluate.py": "119fe4e2e36d8e1a4f994f72252ea8947f84d84e683ab7a778f386d8564ef25a",
+      "source/framework/lite/__init__.py": "0fca230f3a13c7b68ac9649054bb94f905540f982d2764e0780793d12b821fdd",
+      "source/framework/lite/console_bootstrap.py": "8850e01047f33553cb855376078ad6c2a85a71530b80c046bf1e0ccb0b228b9a",
+      "source/framework/lite/console_execution.py": "8f98f864b8caebacbee90d07652975dbd5d64de30a4fa812bba4f9eb4ca0ee15",
+      "source/framework/lite/console_fixture_launcher.py": "6e8fdb296a770df7c6fe1017d40109374683497ff1c8d509d17aa2f632ae7c98",
+      "source/framework/lite/console_flow.py": "cd08369970772f6cae92976c5f87b5c187119f9e432b588f2a34ebf592139b05",
+      "source/framework/lite/console_quality.py": "669b8767c078791a09bd8865ce3e3aa6fadbbe4b4343f347f42e9abd491cdd1a",
+      "source/framework/lite/console_server.py": "1d127b4a3262ef8a6b1432a9ce14a402141ab3b4a2dbe0d3dc3b7a659b3579d5",
+      "source/framework/lite/console_transport.py": "b6a290dd0a88247171ed1187144a59e24db005ea77ae92790dce6e79e97b6743",
+      "source/framework/lite/delivery.py": "e3440bc77db3f15d097e88af8429581ea870b5a34afa40e6f7dee032d9b88b67",
+      "source/framework/lite/quality_handoff.py": "1b6bdec9e8087b42b0c58b034d087ec97d4d99478ec8bf175d2c4d4608be63b2",
+      "source/framework/local/bootstrap.py": "05d4810f9a748d9785a76598ea2bbd91a3b414d16cec43b71bff506b1c58afa8",
+      "source/framework/local/external.py": "7d7cb874a054c8e86a0d81f640010d2b9bec6a1b0972ad9c4d21643c45675cd7",
+      "source/framework/local/handoff.py": "c7e40599fbbf438a342d360adbfce5d9ae51b240a08fa4eca11b22ee30de666f",
+      "source/framework/local/intake.py": "b2c724b3c7e91f19be39476ba0a85cc6dbd051ea5fb15ccd4ee80fc4f4729f17",
+      "source/framework/local/launch_driver.py": "91fd5c807d0e760c354c54ddaec316ad5771c8a5ad9e1af84d8a8e017259d60d",
+      "source/framework/local/lifecycle.py": "2cc98efc8ded021a827fb32e97f41929601e2b5f61241bf023e869adb7635ee1",
+      "source/framework/local/linux_fixture_runner.py": "f0c018f8735ff13143ebb604b9f0ac8d2215b2a76a69586c7e8ebd0e16bd2c03",
+      "source/framework/local/node_setup.py": "0bc34acbcdc868e8cd5927acf492f5e1a142f8289c01d853f49f03dc48fb2577",
+      "source/framework/local/runner.py": "c6b06a0fd06f543f25d576cd583df9a22c06b070f501368d7eb9a522aefb74df",
+      "source/framework/local/storage.py": "a10ff6d277ab12886adf673c69c5a23ce7b55788ae7d1682d4b379104ae55051",
+      "source/framework/local/store.py": "4733dd8bde188e4d660d2db7bbb5b5834be98681ad1fe360f17387f3a21393cc",
+      "source/framework/local/task_authorization.py": "6b5b86673d7f5645067d965c4c7b3d3e1ec90755fed733b1dc828d270301886b",
+      "source/framework/local/task_registration.py": "ebbfedcbb6cbf7443fd59117a86c062c13fcc5ea469786b070869506cb9b6504",
+      "source/framework/local/worker_process.py": "05188893d5f9d87f3bd9d7c44e3e82be8c7c53293d538c02742fd8204dfee97d",
+      "source/framework/quality/collector.py": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+      "source/framework/quality/gate.py": "1e445d0b8407a68bce5d01615e2705528894d700f6ebd3432e4dae59e21cc398",
+      "source/framework/recovery/admission.py": "94724a7317d649550bfd5e0076c6ad2712bd0834411898e19b44206019a8dddb",
+      "source/framework/recovery/checkpoint.py": "587d77708c6c3b237684f5390ba8f9b7ddbf9170d9a6fba6c3ce3f67d288b844",
+      "source/schemas/evidence.schema.json": "5d042d52b3aba58d6b19565a13e176cdbee93191feb76c4b9a88c9dd686186f9",
+      "source/schemas/governance.schema.json": "b90631154b8fa1f040c2fb3dc3c4d1272a952ae77da17dfad583f9ab3e25cbb7",
+      "source/schemas/install-plan.schema.json": "b276d52b899267c431274a11e8d0880d72ffda43a399ba94cf1c2235d8f7ebdb",
+      "source/schemas/local-state.schema.json": "aae186335a1817c572e381c28982ebcdb701184606668774c91b5c74cc4789c9",
+      "source/schemas/protocol.schema.json": "b68e2410d419a49dc2c86eb671c076a88112b23a3fe8b9dd21754b8721782fcc",
+      "source/scripts/install_claude_tools.py": "db33efd523d66e0bd74f334c262d874a4d347befc84ca2a0db8c4deac979b86d",
+      "source/templates/project/BOOTSTRAP.md": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+      "source/templates/project/planned.json": "5b8bc2c8156c564dcf9361411c28c5c9ca745add73e2510363d32b892659a3e9",
+      "source/tests/console/test_bootstrap.py": "f59fdca05dd47dc39be1338c1e1fe2f67e9617aecb5cd3c5c0ff1885e4612875",
+      "source/tests/console/test_execution_flow.py": "8ec40aed4e9df0d054c0860d0fc13d12a9562c45fcf3417388b1e39746b6381d",
+      "source/tests/console/test_linux_execution_flow.py": "ef5cacace3106967bd8037500a52c70282e9a2336977417b92e6defb9a87157a",
+      "source/tests/local/test_linux_fixture_runner.py": "a14d285eea96a78cd1b56c5e3a2c446fd45d05a2ab51070e2f3e2e3abbe183f0",
+      "source/tests/local/test_local.py": "e16ce23b606089ca09528fa52cc5a4cab58cb066872fd06da18fed0804019eec",
+      "source/tests/worker_demo/test_lite_intake.py": "fd70e40ee96f71881b06bdec83386b3ac77653d77861cb73189dee6a213d1ca5",
+      "suite-contract.json": "018116cfe70e87bebe102ce102446d233265e07b1219c6e13f209a4ddf3d5ac1"
+    }
+  },
+  "state": "tests_observed",
+  "steps": [
+    {
+      "index": 0,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "image",
+        "inspect",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:23.479334+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "create",
+        "--name",
+        "v4-linux-execution-20261207-author-input",
+        "--label",
+        "v4.operation=v4-linux-execution-20261207-author-input",
+        "--label",
+        "v4.setup.nonce=d6f25435362349d5a8fe2b0503744dc2",
+        "--pull=never",
+        "--network=none",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:23.552185+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "ac5019c551df0a65aa89fb9bb9fa65c742885c23daad101f56f71e8e93da0a51",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "inspect",
+        "ca79a13da7d8a24f05bc84625301224953d95bcd8a68ce892d7792460cf1540e"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:23.591641+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "8892b0e44ab800c807276aecd037fd493152f3075099cfa6b74c3d519ec36bcb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "cp",
+        "-",
+        "ca79a13da7d8a24f05bc84625301224953d95bcd8a68ce892d7792460cf1540e:/"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:23.615380+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "inspect",
+        "ca79a13da7d8a24f05bc84625301224953d95bcd8a68ce892d7792460cf1540e"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:23.654650+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "8892b0e44ab800c807276aecd037fd493152f3075099cfa6b74c3d519ec36bcb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "diff",
+        "ca79a13da7d8a24f05bc84625301224953d95bcd8a68ce892d7792460cf1540e"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:23.672356+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "4894b7ed48405ebf59345817478a6e385c78e2f4f382f46466d90ffec3ddc128",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 6,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "commit",
+        "ca79a13da7d8a24f05bc84625301224953d95bcd8a68ce892d7792460cf1540e"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:24.020614+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "78015bc2abd13b34d8b380bae81e3c34a478b0bc0c4b19aecb88b208e62bfefb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 7,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "image",
+        "inspect",
+        "sha256:e2b77c84d75becc47cafb390a749e512cea1c5d4eb6037d3d5aed386d23e0ba1"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:24.913303+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "4c8b29fa2e632b9c29b52b7d708e6d162da7913fb831e5ef07ec9fd7f89313de",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 8,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "inspect",
+        "ca79a13da7d8a24f05bc84625301224953d95bcd8a68ce892d7792460cf1540e"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:24.939405+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "8892b0e44ab800c807276aecd037fd493152f3075099cfa6b74c3d519ec36bcb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 9,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "create",
+        "--name",
+        "v4-linux-execution-20261207-author",
+        "--label",
+        "v4.operation=v4-linux-execution-20261207-author",
+        "--pull=never",
+        "--label",
+        "v4.setup.nonce=d6f25435362349d5a8fe2b0503744dc2",
+        "--network=none",
+        "--read-only",
+        "--user",
+        "65534:65534",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=64",
+        "--memory=512m",
+        "--memory-swap=512m",
+        "--cpus=1",
+        "--shm-size=64m",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777",
+        "--hostname",
+        "v4-linux-execution",
+        "--workdir",
+        "/tmp",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "--env",
+        "PATH=/usr/bin:/bin",
+        "--env",
+        "HOME=/tmp/home",
+        "--env",
+        "TMPDIR=/tmp",
+        "--env",
+        "LANG=C.UTF-8",
+        "--env",
+        "LC_ALL=C.UTF-8",
+        "--env",
+        "HOSTNAME=v4-linux-execution",
+        "--env",
+        "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright",
+        "--env",
+        "PYTHONUNBUFFERED=1",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONNOUSERSITE=1",
+        "sha256:e2b77c84d75becc47cafb390a749e512cea1c5d4eb6037d3d5aed386d23e0ba1",
+        "-I",
+        "-B",
+        "/input/container-preflight.py",
+        "2beb173c6c00eac922c34b9d59051047077bd7a4b60072feae0da2ecb2c755d3"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:24.957531+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "b5913f57adc879cd9267ce67ebd5d7417e54336610ad1681c5d535d6bd8dea63",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 10,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "inspect",
+        "2d8d6b42accfbeb9cdb436e2d5d3722ffcec50a8667ed95c5cdfe89132f5505c"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:24.990914+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "5895ce181d9ecce1f8fd31d7bf4c4ef3cb07c4249cafd7cf0e332b5a1c3e29ba",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 11,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "inspect",
+        "2d8d6b42accfbeb9cdb436e2d5d3722ffcec50a8667ed95c5cdfe89132f5505c"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:25.012292+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "5895ce181d9ecce1f8fd31d7bf4c4ef3cb07c4249cafd7cf0e332b5a1c3e29ba",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 12,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "start",
+        "--attach",
+        "2d8d6b42accfbeb9cdb436e2d5d3722ffcec50a8667ed95c5cdfe89132f5505c"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:25.031939+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "03033f9c83f635fb9c34c9ffe9a14593df34cb5bba8c51991baa38f98c24eab9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 13,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "inspect",
+        "2d8d6b42accfbeb9cdb436e2d5d3722ffcec50a8667ed95c5cdfe89132f5505c"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:34.785772+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "2fa73271feb175f3a3cf7048c44f292366b7c7fcd6ed87be2c3a31e9ada3ef3a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 14,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "inspect",
+        "2d8d6b42accfbeb9cdb436e2d5d3722ffcec50a8667ed95c5cdfe89132f5505c"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:34.809312+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "2fa73271feb175f3a3cf7048c44f292366b7c7fcd6ed87be2c3a31e9ada3ef3a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 15,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "rm",
+        "2d8d6b42accfbeb9cdb436e2d5d3722ffcec50a8667ed95c5cdfe89132f5505c"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:34.828570+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "b5913f57adc879cd9267ce67ebd5d7417e54336610ad1681c5d535d6bd8dea63",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 16,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "inspect",
+        "ca79a13da7d8a24f05bc84625301224953d95bcd8a68ce892d7792460cf1540e"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:34.851837+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "8892b0e44ab800c807276aecd037fd493152f3075099cfa6b74c3d519ec36bcb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 17,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "rm",
+        "ca79a13da7d8a24f05bc84625301224953d95bcd8a68ce892d7792460cf1540e"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:34.871177+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "ac5019c551df0a65aa89fb9bb9fa65c742885c23daad101f56f71e8e93da0a51",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 18,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "image",
+        "inspect",
+        "sha256:e2b77c84d75becc47cafb390a749e512cea1c5d4eb6037d3d5aed386d23e0ba1"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:34.893671+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "4c8b29fa2e632b9c29b52b7d708e6d162da7913fb831e5ef07ec9fd7f89313de",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 19,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "image",
+        "rm",
+        "sha256:e2b77c84d75becc47cafb390a749e512cea1c5d4eb6037d3d5aed386d23e0ba1"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:49:34.921901+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "da267d72830999988c5e0ec2e8e55b813d9a4e8dced3766e60546c1059521e8f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cid": "2d8d6b42accfbeb9cdb436e2d5d3722ffcec50a8667ed95c5cdfe89132f5505c",
+  "seed_cid": "ca79a13da7d8a24f05bc84625301224953d95bcd8a68ce892d7792460cf1540e",
+  "derived_image": "sha256:e2b77c84d75becc47cafb390a749e512cea1c5d4eb6037d3d5aed386d23e0ba1",
+  "ownership_nonce": "d6f25435362349d5a8fe2b0503744dc2",
+  "tests_passed": true,
+  "cleanup_confirmed": true,
+  "stopped_observed": true,
+  "candidate_host_imported": false,
+  "archive_sha256": "9b42e9a9b11196ed1216bdc46e86b0688b3d6f54e31a92fafff771a0f56c453c",
+  "seed_create_intent": true,
+  "seed_diff": [
+    "A /input",
+    "A /input/container-preflight.py",
+    "A /input/input-manifest.json",
+    "A /input/linux-execution-harness.py",
+    "A /input/readonly-sentinel.txt",
+    "A /input/source",
+    "A /input/source/schemas",
+    "A /input/source/schemas/evidence.schema.json",
+    "A /input/source/schemas/governance.schema.json",
+    "A /input/source/schemas/install-plan.schema.json",
+    "A /input/source/schemas/local-state.schema.json",
+    "A /input/source/schemas/protocol.schema.json",
+    "A /input/source/scripts",
+    "A /input/source/scripts/install_claude_tools.py",
+    "A /input/source/templates",
+    "A /input/source/templates/project",
+    "A /input/source/templates/project/BOOTSTRAP.md",
+    "A /input/source/templates/project/planned.json",
+    "A /input/source/tests",
+    "A /input/source/tests/worker_demo",
+    "A /input/source/tests/worker_demo/test_lite_intake.py",
+    "A /input/source/tests/console",
+    "A /input/source/tests/console/test_linux_execution_flow.py",
+    "A /input/source/tests/console/test_bootstrap.py",
+    "A /input/source/tests/console/test_execution_flow.py",
+    "A /input/source/tests/local",
+    "A /input/source/tests/local/test_linux_fixture_runner.py",
+    "A /input/source/tests/local/test_local.py",
+    "A /input/source/examples",
+    "A /input/source/examples/protocol",
+    "A /input/source/examples/protocol/in-progress.json",
+    "A /input/source/framework",
+    "A /input/source/framework/core",
+    "A /input/source/framework/core/protocol.py",
+    "A /input/source/framework/governance",
+    "A /input/source/framework/governance/core.py",
+    "A /input/source/framework/governance/evaluate.py",
+    "A /input/source/framework/lite",
+    "A /input/source/framework/lite/quality_handoff.py",
+    "A /input/source/framework/lite/__init__.py",
+    "A /input/source/framework/lite/console_bootstrap.py",
+    "A /input/source/framework/lite/console_quality.py",
+    "A /input/source/framework/lite/console_transport.py",
+    "A /input/source/framework/lite/delivery.py",
+    "A /input/source/framework/lite/console_execution.py",
+    "A /input/source/framework/lite/console_fixture_launcher.py",
+    "A /input/source/framework/lite/console_flow.py",
+    "A /input/source/framework/lite/console_server.py",
+    "A /input/source/framework/local",
+    "A /input/source/framework/local/bootstrap.py",
+    "A /input/source/framework/local/external.py",
+    "A /input/source/framework/local/intake.py",
+    "A /input/source/framework/local/launch_driver.py",
+    "A /input/source/framework/local/storage.py",
+    "A /input/source/framework/local/store.py",
+    "A /input/source/framework/local/task_registration.py",
+    "A /input/source/framework/local/worker_process.py",
+    "A /input/source/framework/local/handoff.py",
+    "A /input/source/framework/local/lifecycle.py",
+    "A /input/source/framework/local/linux_fixture_runner.py",
+    "A /input/source/framework/local/node_setup.py",
+    "A /input/source/framework/local/runner.py",
+    "A /input/source/framework/local/task_authorization.py",
+    "A /input/source/framework/quality",
+    "A /input/source/framework/quality/collector.py",
+    "A /input/source/framework/quality/gate.py",
+    "A /input/source/framework/recovery",
+    "A /input/source/framework/recovery/admission.py",
+    "A /input/source/framework/recovery/checkpoint.py",
+    "A /input/source/framework/adapters",
+    "A /input/source/framework/adapters/runspec.py",
+    "A /input/source/framework/adapters/__init__.py",
+    "A /input/source/framework/adapters/cancelled_launch.py",
+    "A /input/source/framework/adapters/preservation.py",
+    "A /input/source/framework/adapters/results.py",
+    "A /input/source/framework/adapters/store_binding.py",
+    "A /input/source/framework/adapters/control.py",
+    "A /input/source/framework/adapters/entries.py",
+    "A /input/source/framework/adapters/factory.py",
+    "A /input/source/framework/adapters/invocation.py",
+    "A /input/source/framework/adapters/reconciliation.py",
+    "A /input/source/framework/adapters/registry.py",
+    "A /input/suite-contract.json"
+  ],
+  "seed_never_started_observed": true,
+  "test_create_intent": true,
+  "boundary_inspect_passed": true,
+  "container_attach_exit_code": 0,
+  "exit_observation": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-06T21:49:25.056404803Z",
+    "FinishedAt": "2026-12-06T21:49:34.769010377Z"
+  },
+  "receipt": {
+    "browser_execution": false,
+    "captured_stderr": "",
+    "captured_stdout": "",
+    "cleanup_confirmed": true,
+    "elapsed_seconds": 9.623,
+    "engineering_accepted": false,
+    "errors": 0,
+    "execution_admitted": false,
+    "expected_failures": 0,
+    "failed": 0,
+    "fixture_actual_execution": true,
+    "format": "v4-linux-execution-validation/1",
+    "generic_worker_admitted": false,
+    "http_execution": false,
+    "input_hashes_unchanged": true,
+    "installation_performed": false,
+    "passed": 42,
+    "provider_live": false,
+    "raw_failure_tracebacks": [],
+    "raw_failure_tracebacks_truncated": false,
+    "raw_output_limit_bytes_per_stream": 16384,
+    "remaining_children_gone": true,
+    "skipped": 0,
+    "source_scope": "fixed_synthetic_linux_only",
+    "source_sha": "7b29053143dd470eb3aa09c785b3340a8d6e7ea2",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "temporary_fixture_cleanup": true,
+    "test_count": 42,
+    "unexpected_successes": 0,
+    "unit_cases": [
+      {
+        "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_bounds_nan_bool_and_content_are_rejected_without_write",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_direct_local_namespace_refused_without_original_receipt_change",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_injected_cleanup_error_returns_unknown_not_confirmed",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_injected_group_uncertainty_never_publishes_finished",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_injected_popen_failure_retains_unknown_and_original_intent",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_linked_output_is_preserved_and_not_executed",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_non_linux_and_worker_drift_refuse_before_run_intent",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_original_darwin_gate_still_refuses_before_store_write",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_real_fixed_argv_clean_environment_and_large_stdin",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_real_fixed_child_receipt_and_replay_without_second_spawn",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_real_process_started_fault_stops_before_unobserved_run",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_real_revocation_preserves_original_operation_and_stops",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_real_timeout_waits_owned_child_and_refuses_replay",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_fixture_runner.LinuxFixtureRunnerTests.test_stale_revision_is_not_replanned",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_actual_run_lost_response_cannot_be_retried_after_reopen",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_actual_submit_lost_response_retains_delivery_without_automatic_release",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_browser_cannot_select_backend_or_supply_command_or_identity",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_changed_content_fingerprint_is_rejected_before_fixed_run",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_clean_reopen_observes_completed_delivery_without_reexecution",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_default_and_configuration_have_no_execution_effect",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_export_rejects_other_backend_markers_after_real_completed_delivery",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_linux_dispatch_failure_never_falls_back_to_darwin",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_original_dispatcher_keeps_its_darwin_route_on_linux",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_owner_pause_after_real_run_blocks_submit_and_does_not_clear_unknown",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_real_linux_journey_preserves_original_requests_and_exports_without_acceptance",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_real_run_with_changed_backend_cannot_submit",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_execution_flow.LinuxExecutionFlowTests.test_real_run_with_changed_operation_id_cannot_submit",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_browser_cannot_supply_execution_configuration_or_change_original_handle",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_configuration_cannot_replace_original_registration_or_grant",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_expired_authorization_and_absent_role_cannot_reach_invocation",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_failed_attempt_persistence_happens_before_invocation",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_fake_run_fault_is_not_real_runner_success_or_permission_to_retry",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_foreign_worker_session_actor_path_and_changed_configuration_fail_closed",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_invoke_self_reported_success_without_actual_store_effect_is_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_lost_claim_response_preserves_real_receipt_and_never_reclaims",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_lost_prepare_response_retains_real_worktree_without_running",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_original_authorization_and_fixed_configuration_do_not_execute_by_themselves",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_owner_pause_and_revoked_grant_cannot_reach_invocation",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_ready_reopen_keeps_original_binding_but_never_recreates_invocation",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_unconfigured_status_and_missing_invocation_never_start_a_worker",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_unknown_before_claim_is_preserved_and_not_reissued_on_reopen",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_execution_flow.ExecutionPreflightAndFaultTests.test_valid_hash_chain_cannot_downgrade_execution_v2_to_legacy_v1_tail",
+        "outcome": "passed",
+        "passed": true
+      }
+    ],
+    "worker_execution_scope": "pinned_synthetic_helper_only"
+  },
+  "preflight": {
+    "candidate_loaded": false,
+    "checks": {
+      "assigned_addresses_only_loopback": true,
+      "bounded_directory_entries": true,
+      "bounded_total_input": true,
+      "bounded_writable_tmpfs_types": true,
+      "effective_caps_zero": true,
+      "exact_input_hashes": true,
+      "exact_recursive_input_set": true,
+      "explicit_clean_environment": true,
+      "fixed_directory_shape": true,
+      "fixed_entry_and_manifest_pin": true,
+      "fixed_nonroot_identity": true,
+      "fixed_readonly_sentinel": true,
+      "host_paths_and_sockets_absent": true,
+      "inputs_still_fixed": true,
+      "ipv4_route_header": true,
+      "ipv4_routes_only_lo": true,
+      "ipv6_route_shape": true,
+      "ipv6_routes_only_lo": true,
+      "linux_runtime": true,
+      "literal_connect_unreachable": true,
+      "manifest_fixed_required_files": true,
+      "manifest_fixed_scope": true,
+      "manifest_hash_shape": true,
+      "manifest_pinned": true,
+      "manifest_safe_paths": true,
+      "manifest_shape": true,
+      "no_credential_variables": true,
+      "no_host_home_mountpoints": true,
+      "no_linked_input_directories": true,
+      "no_new_privileges": true,
+      "no_unknown_input_files": true,
+      "preflight_only_self_pid_one": true,
+      "proc_dev_16_unsigned_counters": true,
+      "proc_dev_headers": true,
+      "proc_dev_row_shape": true,
+      "proc_dev_unique_names": true,
+      "proc_only_lo_or_observed_idle_tunnels": true,
+      "root_and_input_readonly": true,
+      "sentinel_denied_unchanged": true
+    },
+    "chromium_inner_sandbox_verified": false,
+    "failure": null,
+    "format": "v4-linux-execution-container-preflight/1",
+    "native_boundary_admitted": false,
+    "nested_namespace_tested": false,
+    "observations": {
+      "architecture": "aarch64",
+      "assigned_addresses": [
+        {
+          "address": "127.0.0.1",
+          "interface": "lo"
+        },
+        {
+          "address": "::1",
+          "interface": "lo"
+        }
+      ],
+      "environment_names": [
+        "HOME",
+        "HOSTNAME",
+        "LANG",
+        "LC_ALL",
+        "PATH",
+        "PLAYWRIGHT_BROWSERS_PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONNOUSERSITE",
+        "PYTHONUNBUFFERED",
+        "TMPDIR"
+      ],
+      "gid": 65534,
+      "ipv4_routes": [],
+      "ipv6_routes": [
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000001",
+          "80",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00000000",
+          "00000002",
+          "00000000",
+          "80200001",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ]
+      ],
+      "literal_connect_result": "ENETUNREACH",
+      "pid": 1,
+      "platform": "linux",
+      "preflight_visible_pids": [
+        "1"
+      ],
+      "proc_counters": {
+        "erspan0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gretap0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6tnl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "lo": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "sit0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "tunl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "python": "3.12.3",
+      "sentinel_write_error": "EACCES",
+      "uid": 65534,
+      "writable_mountpoints": [
+        "/tmp",
+        "/dev/shm"
+      ]
+    },
+    "passed": true
+  },
+  "inputs_unchanged": true,
+  "cleanup": {
+    "v4-linux-execution-20261207-author": {
+      "cid": "2d8d6b42accfbeb9cdb436e2d5d3722ffcec50a8667ed95c5cdfe89132f5505c",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-linux-execution-20261207-author-input": {
+      "cid": "ca79a13da7d8a24f05bc84625301224953d95bcd8a68ce892d7792460cf1540e",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:e2b77c84d75becc47cafb390a749e512cea1c5d4eb6037d3d5aed386d23e0ba1",
+      "removed": true
+    }
+  },
+  "finished_at": "2026-12-06T21:49:34.945206+00:00"
+}

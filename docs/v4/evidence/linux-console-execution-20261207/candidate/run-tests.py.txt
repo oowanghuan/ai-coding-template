@@ -1,0 +1,319 @@
+"""Trusted finite controller: reviewed fixed Linux execution tests, no host candidate import.
+
+Only author / independent, each once; original operation identities are retained. Package data in a never-started container;
+no host bind/volume, network, credentials, image pull, service or model. All
+effect intents and unknown outcomes retain their original container identity.
+"""
+from pathlib import Path
+import hashlib
+import io
+import json
+import os
+import pwd
+import re
+import selectors
+import signal
+import stat
+import subprocess
+import sys
+import tarfile
+import time
+import uuid
+from datetime import datetime, timezone
+
+ACCOUNT_HOME = Path(pwd.getpwuid(os.getuid()).pw_dir)
+BASE = ACCOUNT_HOME / '.codex/v4-project-lead/wp303-evidence/linux-execution-runtime-20261207'
+INPUT = BASE / 'inputs'
+IMAGE = 'sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4'
+BASE_LAYERS = ['sha256:9a354992483c962fa69075527e7a2690fd9103f53d2c10af083fb31f24335256', 'sha256:4aff305cca15d79431846eb83b1b8b9a5b33f4e84bd0be540fd5354d984562cd', 'sha256:b1a98b49c3c5e9cb6691107911ae403a9474ac804572abc91d3d20e5b6e961a9', 'sha256:faf6422597f2274f88b687bd7f735de7361d44be3f1b55e3151826f7ef4ca105', 'sha256:76fd4ec9d33d54dda2a1e0b76a7b01ea75c15344e734b17825e17bbbd27f43a7', 'sha256:86fd9cfb17fac5cc8f535b4559491e54cf5cc973894357164fb9155f58f9c41f', 'sha256:de78c07a7b96c4981a5bbc6034c012964bf0bfa6ce1ea45ec8dc53c1907c9f65']
+BASE_CONFIG = {'Cmd': ['/bin/bash'], 'Env': ['PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'LANG=C.UTF-8', 'LC_ALL=C.UTF-8', 'PLAYWRIGHT_BROWSERS_PATH=/ms-playwright'], 'Labels': {'org.opencontainers.image.version': '24.04'}}
+DOCKER = '/usr/local/bin/docker'
+DOCKER_SHA = 'd47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9'
+SOCKET = ACCOUNT_HOME / '.docker/run/docker.sock'
+PIN = '2beb173c6c00eac922c34b9d59051047077bd7a4b60072feae0da2ecb2c755d3'
+EXPECTED_TESTS = ['test_linux_fixture_runner.LinuxFixtureRunnerTests.test_bounds_nan_bool_and_content_are_rejected_without_write', 'test_linux_fixture_runner.LinuxFixtureRunnerTests.test_direct_local_namespace_refused_without_original_receipt_change', 'test_linux_fixture_runner.LinuxFixtureRunnerTests.test_injected_cleanup_error_returns_unknown_not_confirmed', 'test_linux_fixture_runner.LinuxFixtureRunnerTests.test_injected_group_uncertainty_never_publishes_finished', 'test_linux_fixture_runner.LinuxFixtureRunnerTests.test_injected_popen_failure_retains_unknown_and_original_intent', 'test_linux_fixture_runner.LinuxFixtureRunnerTests.test_linked_output_is_preserved_and_not_executed', 'test_linux_fixture_runner.LinuxFixtureRunnerTests.test_non_linux_and_worker_drift_refuse_before_run_intent', 'test_linux_fixture_runner.LinuxFixtureRunnerTests.test_original_darwin_gate_still_refuses_before_store_write', 'test_linux_fixture_runner.LinuxFixtureRunnerTests.test_real_fixed_argv_clean_environment_and_large_stdin', 'test_linux_fixture_runner.LinuxFixtureRunnerTests.test_real_fixed_child_receipt_and_replay_without_second_spawn', 'test_linux_fixture_runner.LinuxFixtureRunnerTests.test_real_process_started_fault_stops_before_unobserved_run', 'test_linux_fixture_runner.LinuxFixtureRunnerTests.test_real_revocation_preserves_original_operation_and_stops', 'test_linux_fixture_runner.LinuxFixtureRunnerTests.test_real_timeout_waits_owned_child_and_refuses_replay', 'test_linux_fixture_runner.LinuxFixtureRunnerTests.test_stale_revision_is_not_replanned', 'test_linux_execution_flow.LinuxExecutionFlowTests.test_actual_run_lost_response_cannot_be_retried_after_reopen', 'test_linux_execution_flow.LinuxExecutionFlowTests.test_actual_submit_lost_response_retains_delivery_without_automatic_release', 'test_linux_execution_flow.LinuxExecutionFlowTests.test_browser_cannot_select_backend_or_supply_command_or_identity', 'test_linux_execution_flow.LinuxExecutionFlowTests.test_changed_content_fingerprint_is_rejected_before_fixed_run', 'test_linux_execution_flow.LinuxExecutionFlowTests.test_clean_reopen_observes_completed_delivery_without_reexecution', 'test_linux_execution_flow.LinuxExecutionFlowTests.test_default_and_configuration_have_no_execution_effect', 'test_linux_execution_flow.LinuxExecutionFlowTests.test_export_rejects_other_backend_markers_after_real_completed_delivery', 'test_linux_execution_flow.LinuxExecutionFlowTests.test_linux_dispatch_failure_never_falls_back_to_darwin', 'test_linux_execution_flow.LinuxExecutionFlowTests.test_original_dispatcher_keeps_its_darwin_route_on_linux', 'test_linux_execution_flow.LinuxExecutionFlowTests.test_owner_pause_after_real_run_blocks_submit_and_does_not_clear_unknown', 'test_linux_execution_flow.LinuxExecutionFlowTests.test_real_linux_journey_preserves_original_requests_and_exports_without_acceptance', 'test_linux_execution_flow.LinuxExecutionFlowTests.test_real_run_with_changed_backend_cannot_submit', 'test_linux_execution_flow.LinuxExecutionFlowTests.test_real_run_with_changed_operation_id_cannot_submit', 'test_execution_flow.ExecutionPreflightAndFaultTests.test_browser_cannot_supply_execution_configuration_or_change_original_handle', 'test_execution_flow.ExecutionPreflightAndFaultTests.test_configuration_cannot_replace_original_registration_or_grant', 'test_execution_flow.ExecutionPreflightAndFaultTests.test_expired_authorization_and_absent_role_cannot_reach_invocation', 'test_execution_flow.ExecutionPreflightAndFaultTests.test_failed_attempt_persistence_happens_before_invocation', 'test_execution_flow.ExecutionPreflightAndFaultTests.test_fake_run_fault_is_not_real_runner_success_or_permission_to_retry', 'test_execution_flow.ExecutionPreflightAndFaultTests.test_foreign_worker_session_actor_path_and_changed_configuration_fail_closed', 'test_execution_flow.ExecutionPreflightAndFaultTests.test_invoke_self_reported_success_without_actual_store_effect_is_refused', 'test_execution_flow.ExecutionPreflightAndFaultTests.test_lost_claim_response_preserves_real_receipt_and_never_reclaims', 'test_execution_flow.ExecutionPreflightAndFaultTests.test_lost_prepare_response_retains_real_worktree_without_running', 'test_execution_flow.ExecutionPreflightAndFaultTests.test_original_authorization_and_fixed_configuration_do_not_execute_by_themselves', 'test_execution_flow.ExecutionPreflightAndFaultTests.test_owner_pause_and_revoked_grant_cannot_reach_invocation', 'test_execution_flow.ExecutionPreflightAndFaultTests.test_ready_reopen_keeps_original_binding_but_never_recreates_invocation', 'test_execution_flow.ExecutionPreflightAndFaultTests.test_unconfigured_status_and_missing_invocation_never_start_a_worker', 'test_execution_flow.ExecutionPreflightAndFaultTests.test_unknown_before_claim_is_preserved_and_not_reissued_on_reopen', 'test_execution_flow.ExecutionPreflightAndFaultTests.test_valid_hash_chain_cannot_downgrade_execution_v2_to_legacy_v1_tail']
+ENV = dict(PATH='/usr/bin:/bin', HOME='/tmp/home', TMPDIR='/tmp', LANG='C.UTF-8',
+           LC_ALL='C.UTF-8', HOSTNAME='v4-linux-execution', PLAYWRIGHT_BROWSERS_PATH='/ms-playwright',
+           PYTHONUNBUFFERED='1', PYTHONDONTWRITEBYTECODE='1', PYTHONNOUSERSITE='1')
+REQUIRED = {'source/templates/project/planned.json', 'source/framework/adapters/runspec.py', 'source/framework/recovery/admission.py', 'container-preflight.py', 'source/framework/quality/gate.py', 'source/framework/lite/console_quality.py', 'source/framework/local/handoff.py', 'source/framework/adapters/control.py', 'source/framework/adapters/cancelled_launch.py', 'source/framework/lite/console_server.py', 'source/framework/core/protocol.py', 'source/framework/lite/console_execution.py', 'readonly-sentinel.txt', 'source/tests/local/test_linux_fixture_runner.py', 'source/framework/local/intake.py', 'linux-execution-harness.py', 'source/framework/adapters/registry.py', 'source/framework/quality/collector.py', 'source/schemas/evidence.schema.json', 'source/framework/adapters/invocation.py', 'source/tests/console/test_linux_execution_flow.py', 'source/tests/local/test_local.py', 'source/framework/local/external.py', 'source/framework/recovery/checkpoint.py', 'source/framework/adapters/reconciliation.py', 'source/framework/local/storage.py', 'source/framework/adapters/store_binding.py', 'source/framework/lite/console_bootstrap.py', 'source/framework/local/bootstrap.py', 'source/framework/local/node_setup.py', 'source/tests/console/test_bootstrap.py', 'source/examples/protocol/in-progress.json', 'source/scripts/install_claude_tools.py', 'source/framework/lite/quality_handoff.py', 'source/framework/lite/console_transport.py', 'source/framework/local/store.py', 'source/framework/lite/__init__.py', 'source/framework/adapters/entries.py', 'source/schemas/install-plan.schema.json', 'source/framework/local/task_authorization.py', 'suite-contract.json', 'source/framework/adapters/preservation.py', 'source/framework/lite/console_fixture_launcher.py', 'source/framework/local/linux_fixture_runner.py', 'source/tests/worker_demo/test_lite_intake.py', 'source/framework/lite/console_flow.py', 'source/schemas/governance.schema.json', 'source/framework/adapters/factory.py', 'source/templates/project/BOOTSTRAP.md', 'source/schemas/protocol.schema.json', 'source/framework/lite/delivery.py', 'source/framework/governance/evaluate.py', 'source/framework/local/launch_driver.py', 'source/tests/console/test_execution_flow.py', 'source/framework/local/task_registration.py', 'source/framework/local/worker_process.py', 'source/schemas/local-state.schema.json', 'source/framework/adapters/results.py', 'source/framework/adapters/__init__.py', 'source/framework/local/runner.py', 'source/framework/local/lifecycle.py', 'source/framework/governance/core.py'}
+
+
+def sha(data): return hashlib.sha256(data).hexdigest()
+def now(): return datetime.now(timezone.utc).isoformat()
+
+
+def frozen():
+    if INPUT.is_symlink(): raise ValueError('linked input directory')
+    paths = list(INPUT.rglob('*'))
+    if any(p.is_symlink() or not (p.is_file() or p.is_dir()) for p in paths):
+        raise ValueError('unsafe staged input')
+    files = {p.relative_to(INPUT).as_posix(): p for p in paths if p.is_file()}
+    if set(files) != REQUIRED | {'input-manifest.json'}: raise ValueError('unexpected input set')
+    for p in files.values():
+        st = p.stat()
+        if st.st_nlink != 1 or st.st_size > 262144: raise ValueError('input shape/size')
+    raw = files['input-manifest.json'].read_bytes()
+    if sha(raw) != PIN: raise ValueError('reviewed manifest pin differs')
+    manifest = json.loads(raw)
+    if set(manifest) != {'format', 'sha256'} or manifest['format'] != 'v4-linux-execution-inputs/1' or set(manifest['sha256']) != REQUIRED:
+        raise ValueError('manifest scope')
+    for key in REQUIRED:
+        if sha(files[key].read_bytes()) != manifest['sha256'][key]: raise ValueError('frozen input drift')
+    return manifest
+
+
+def main():
+    if len(sys.argv) != 2 or sys.argv[1] not in ('author', 'independent'):
+        raise ValueError('fixed once-only role')
+    if Path(__file__).resolve() != BASE / 'run-tests.py': raise ValueError('outside controller path')
+    role = sys.argv[1]; manifest = frozen()
+    config = BASE / 'docker-config'; home = BASE / 'cli-home'
+    si = SOCKET.stat()
+    if (not stat.S_ISSOCK(si.st_mode) or si.st_uid != os.geteuid()
+            or sha(Path(DOCKER).read_bytes()) != DOCKER_SHA
+            or config.is_symlink() or home.is_symlink()
+            or set(p.name for p in config.iterdir()) != {'config.json'}
+            or (config/'config.json').is_symlink() or (config/'config.json').read_bytes() != b'{}\n'
+            or list(home.iterdir())): raise ValueError('controller dependency/config drift')
+    run = BASE / (role + '-run'); run.mkdir(mode=0o700, exist_ok=False)
+    name = 'v4-linux-execution-20261207-' + role
+    seed_name = name + '-input'
+    nonce = uuid.uuid4().hex
+    env = dict(HOME=str(home), PATH='/usr/bin:/bin:/usr/sbin:/sbin', LANG='C')
+    journal = dict(format='v4-linux-execution-runtime/1', role=role, started_at=now(),
+        controller_sha256=sha(Path(__file__).read_bytes()), image=IMAGE, manifest_sha256=PIN,
+        inputs=manifest, state='intent', steps=[], cid=None, seed_cid=None, derived_image=None,
+        ownership_nonce=nonce, tests_passed=False,
+        cleanup_confirmed=False, stopped_observed=False, candidate_host_imported=False)
+    cid = seed = derived = base_image = None
+    interrupted = False
+    cleaning = False
+
+    def stop_requested(signum, frame):
+        nonlocal interrupted
+        interrupted = True
+
+    signal.signal(signal.SIGTERM, stop_requested)
+    signal.signal(signal.SIGINT, stop_requested)
+
+    def save():
+        t = run/'journal.tmp'
+        with t.open('w') as f:
+            json.dump(journal,f,ensure_ascii=False,indent=2); f.write('\n'); f.flush(); os.fsync(f.fileno())
+        os.replace(t,run/'journal.json')
+
+    def call(args, timeout=15, input_path=None):
+        if interrupted and not cleaning: raise InterruptedError('stop requested before next effect')
+        if input_path is not None and input_path != run/'inputs.tar': raise ValueError('fixed archive stdin only')
+        step = dict(index=len(journal['steps']), argv=[DOCKER,'--host','unix://'+str(SOCKET),
+            '--config',str(config)]+args, state='intent',at=now())
+        journal['steps'].append(step); save()
+        out,err=bytearray(),bytearray(); proc=None; code=None; source=None
+        try:
+            source=input_path.open('rb') if input_path else None
+            proc=subprocess.Popen(step['argv'],stdin=source if source else subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env)
+            deadline=time.monotonic()+timeout
+            with selectors.DefaultSelector() as sel:
+                sel.register(proc.stdout,selectors.EVENT_READ,out);sel.register(proc.stderr,selectors.EVENT_READ,err)
+                while sel.get_map():
+                    if interrupted and not cleaning: raise InterruptedError('stop requested; retain original operation')
+                    if time.monotonic()>deadline: raise TimeoutError('original Docker operation outcome requires reconciliation')
+                    for key,_ in sel.select(min(.2,max(0,deadline-time.monotonic()))):
+                        chunk=os.read(key.fileobj.fileno(),16384)
+                        if not chunk: sel.unregister(key.fileobj)
+                        else:
+                            key.data.extend(chunk)
+                            if len(out)+len(err)>2*1024*1024: raise ValueError('bounded Docker output exceeded')
+                code=proc.wait(timeout=max(.01,deadline-time.monotonic()))
+            step.update(state='returned',exit_code=code)
+        except BaseException as exc:
+            code=None
+            step.update(state='unknown_or_failed',exit_code=None,error_type=type(exc).__name__)
+        finally:
+            if source is not None: source.close()
+            if proc is not None:
+                step['client_cleanup_errors']=[]
+                try:
+                    if proc.poll() is None: proc.kill()
+                except BaseException as exc: step['client_cleanup_errors'].append(type(exc).__name__)
+                try: proc.wait(timeout=5)
+                except BaseException as exc: step['client_cleanup_errors'].append(type(exc).__name__)
+                for f in (proc.stdout,proc.stderr):
+                    try: f.close()
+                    except BaseException as exc: step['client_cleanup_errors'].append(type(exc).__name__)
+                if step['client_cleanup_errors']: code=None
+            for suffix,data in [('stdout',out),('stderr',err)]:
+                with (run/('%02d.%s.log'%(step['index'],suffix))).open('xb') as f:
+                    f.write(data);f.flush();os.fsync(f.fileno())
+                step[suffix+'_sha256']=sha(data)
+            save()
+        return code,bytes(out)
+
+    def inspect(identifier, image=False):
+        code,raw=call((['image','inspect'] if image else ['inspect'])+[identifier])
+        if code!=0: raise ValueError('original container observation unavailable')
+        values=json.loads(raw)
+        if len(values)!=1: raise ValueError('ambiguous original container')
+        return values[0]
+
+    def owned(v, seed_object=False):
+        n=seed_name if seed_object else name
+        return (v['Name']=='/'+n and v['Image']==(IMAGE if seed_object else derived) and
+                v['Config']['Labels'].get('v4.operation')==n and
+                v['Config']['Labels'].get('v4.setup.nonce')==nonce and
+                re.fullmatch('[0-9a-f]{64}',v['Id']) is not None)
+
+    def normalized_config(config):
+        return {k:v for k,v in config.items() if v not in (None,'',[],{})}
+
+    def derived_ok(v):
+        config=dict(base_image['Config']);config['Labels']=dict(config.get('Labels') or {},**{'v4.operation':seed_name,'v4.setup.nonce':nonce,'desktop.docker.io/ports.scheme':'v2'})
+        return (v['Id']!=IMAGE and v['Os']==base_image['Os'] and v['Architecture']==base_image['Architecture']
+            and v['RootFS']['Type']=='layers' and len(v['RootFS']['Layers'])==len(base_image['RootFS']['Layers'])+1
+            and v['RootFS']['Layers'][:-1]==base_image['RootFS']['Layers']
+            and normalized_config(v['Config'])==normalized_config(config))
+
+    def seed_boundary(v):
+        h=v['HostConfig']
+        if (not owned(v,True) or v['State']['Running'] or v['State']['Restarting'] or v['State']['Status']!='created'
+            or v['State']['Pid']!=0 or v['State']['StartedAt']!='0001-01-01T00:00:00Z'
+            or h['Privileged'] or h['NetworkMode']!='none' or v['Mounts'] or h.get('Binds')
+            or h.get('VolumesFrom') or v['Config'].get('Volumes') or h.get('PortBindings')
+            or h.get('Devices') or h.get('DeviceRequests') or h['PidMode'] not in ('','private')
+            or h['IpcMode'] not in ('','private') or h.get('CapAdd') or set(h['CapDrop'])!={'ALL'}):
+            raise ValueError('seed must be original never-started object with no host access')
+
+    def boundary(v):
+        h=v['HostConfig'];c=v['Config']; expected=['-I','-B','/input/container-preflight.py',PIN]
+        if (not owned(v) or v['State']['Running'] or c['User']!='65534:65534'
+            or c['Hostname']!='v4-linux-execution' or c['Entrypoint']!=['/usr/bin/python3'] or c['Cmd']!=expected
+            or sorted(c['Env'])!=sorted(k+'='+val for k,val in ENV.items())
+            or h['NetworkMode']!='none' or not h['ReadonlyRootfs'] or h['Privileged']
+            or h['PidMode'] not in ('','private') or h['IpcMode'] not in ('','private')
+            or h.get('CapAdd') or set(h['CapDrop'])!={'ALL'}
+            or set(h['SecurityOpt']) not in ({'no-new-privileges:true'},{'no-new-privileges'})
+            or h['PidsLimit']!=64 or h['Memory']!=536870912 or h['MemorySwap']!=536870912
+            or h['NanoCpus']!=1000000000 or h['ShmSize']!=67108864
+            or h.get('PortBindings') or h.get('Devices') or h.get('DeviceRequests')
+            or h.get('Binds') or h.get('VolumesFrom') or c.get('Volumes') or v['Mounts']
+            or h.get('Tmpfs')!={'/tmp':'rw,noexec,nosuid,nodev,size=128m,mode=1777'}
+            or h['RestartPolicy']['Name']!='no'): raise ValueError('exact no-host-mount boundary differs; never start')
+
+    save()
+    try:
+        # Deterministic regular-file archive; no host chmod or bind mount.
+        # UID0 / modes are data packaging inside the new image, not host policy.
+        dirs={'input'}
+        for key in REQUIRED|{'input-manifest.json'}:
+            dirs.update(str(p) for p in (Path('input')/key).parents if str(p)!='.')
+        with (run/'inputs.tar').open('xb') as stream:
+            with tarfile.open(fileobj=stream,mode='w',format=tarfile.USTAR_FORMAT) as archive:
+                for directory in sorted(dirs):
+                    info=tarfile.TarInfo(directory);info.type=tarfile.DIRTYPE;info.mode=0o755;archive.addfile(info)
+                for key in sorted(REQUIRED|{'input-manifest.json'}):
+                    data=(INPUT/key).read_bytes();expected=PIN if key=='input-manifest.json' else manifest['sha256'][key]
+                    if sha(data)!=expected: raise ValueError('input bytes changed before archive')
+                    info=tarfile.TarInfo('input/'+key);info.mode=0o444;info.size=len(data);archive.addfile(info,io.BytesIO(data))
+            stream.flush();os.fsync(stream.fileno())
+        journal['archive_sha256']=sha((run/'inputs.tar').read_bytes());save();frozen()
+        base_image=inspect(IMAGE,True)
+        if (base_image['Id']!=IMAGE or base_image['Os']!='linux' or base_image['Architecture']!='arm64'
+            or base_image['RootFS']!={'Type':'layers','Layers':BASE_LAYERS}
+            or normalized_config(base_image['Config'])!=BASE_CONFIG):
+            raise ValueError('exact cached base missing')
+        journal['seed_create_intent']=True;save()
+        code,raw=call(['create','--name',seed_name,'--label','v4.operation='+seed_name,
+            '--label','v4.setup.nonce='+nonce,'--pull=never','--network=none',
+            '--cap-drop=ALL','--security-opt=no-new-privileges:true',IMAGE])
+        if code!=0 or not re.fullmatch(b'[0-9a-f]{64}\n?',raw):
+            journal['state']='seed_create_unknown_or_failed';raise ValueError('seed create not confirmed; never retry')
+        seed=raw.decode().strip();journal['seed_cid']=seed;save();seed_boundary(inspect(seed))
+        frozen();code,_=call(['cp','-',seed+':/'],input_path=run/'inputs.tar')
+        if code!=0: raise ValueError('input copy unknown or failed; seed never starts')
+        frozen();seed_boundary(inspect(seed));code,raw=call(['diff',seed])
+        if code!=0: raise ValueError('seed diff unavailable')
+        permitted={'/input'}
+        for f in REQUIRED|{'input-manifest.json'}:
+            path=Path('/input')/f;permitted.add(str(path));permitted.update(str(p) for p in path.parents if str(p)!='/')
+        lines=raw.decode().splitlines()
+        if not lines or any(not line.startswith('A ') or line[2:] not in permitted for line in lines):
+            raise ValueError('seed changed outside fixed added input paths')
+        journal['seed_diff']=lines;save()
+        code,raw=call(['commit',seed],timeout=30)
+        if code!=0 or not re.fullmatch(b'sha256:[0-9a-f]{64}\n?',raw):
+            journal['state']='commit_unknown_or_failed';raise ValueError('derived image unknown; never retry')
+        derived=raw.decode().strip();journal['derived_image']=derived;save()
+        if not derived_ok(inspect(derived,True)): raise ValueError('derived exact base/config/layers differ')
+        seed_boundary(inspect(seed));journal['seed_never_started_observed']=True;save()
+        command=['create','--name',name,'--label','v4.operation='+name,'--pull=never',
+            '--label','v4.setup.nonce='+nonce,
+            '--network=none','--read-only','--user','65534:65534','--cap-drop=ALL',
+            '--security-opt=no-new-privileges:true','--pids-limit=64','--memory=512m',
+            '--memory-swap=512m','--cpus=1','--shm-size=64m',
+            '--tmpfs','/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777',
+            '--hostname','v4-linux-execution','--workdir','/tmp','--entrypoint','/usr/bin/python3']
+        for key,val in ENV.items(): command+=['--env',key+'='+val]
+        command += [derived,'-I','-B','/input/container-preflight.py',PIN]
+        journal['test_create_intent']=True;save();code,raw=call(command)
+        if code!=0 or not re.fullmatch(b'[0-9a-f]{64}\n?',raw):
+            journal['state']='create_unknown_or_failed';raise ValueError('create not confirmed; never retry')
+        cid=raw.decode().strip();journal['cid']=cid;save();boundary(inspect(cid))
+        frozen();boundary(inspect(cid));journal['boundary_inspect_passed']=True;save()
+        code,raw=call(['start','--attach',cid],timeout=180);journal['container_attach_exit_code']=code
+        observed=inspect(cid);journal['exit_observation']=observed['State']
+        if code!=0 or observed['State']['Running'] or observed['State']['ExitCode']!=0:
+            raise ValueError('preflight/tests failed or incomplete')
+        rows=[json.loads(line) for line in raw.decode().splitlines() if line.startswith('{')]
+        pre=[x for x in rows if x.get('format')=='v4-linux-execution-container-preflight/1']
+        results=[x for x in rows if x.get('format')=='v4-linux-execution-validation/1']
+        if len(pre)!=1 or pre[0].get('passed') is not True or len(results)!=1:
+            raise ValueError('missing bounded result')
+        result=results[0]
+        if (result.get('test_count')!=42 or result.get('passed')!=42 or result.get('failed')!=0 or result.get('errors')!=0
+            or result.get('skipped')!=0
+            or result.get('expected_failures')!=0 or result.get('unexpected_successes')!=0
+            or result.get('fixture_actual_execution') is not True or result.get('input_hashes_unchanged') is not True
+            or result.get('cleanup_confirmed') is not True): raise ValueError('incomplete fixed cases')
+        if (len(result.get('unit_cases',[]))!=42 or {r.get('name') for r in result['unit_cases']}!=set(EXPECTED_TESTS)
+            or not all(r.get('passed') is True for r in result['unit_cases'])
+            or any(result.get(k) is not False for k in ('browser_execution','http_execution','provider_live','engineering_accepted','generic_worker_admitted','installation_performed','execution_admitted'))):
+            raise ValueError('fixed individual outcomes required')
+        frozen();journal.update(state='tests_observed',tests_passed=True,receipt=result,preflight=pre[0],inputs_unchanged=True)
+    except BaseException as exc:
+        journal.update(error_type=type(exc).__name__,error=str(exc))
+        if journal['state']=='intent': journal['state']='failed'
+    finally:
+        cleaning=True;journal['cleanup']={}
+        for identity,fallback,is_seed in [(cid,name,False),(seed,seed_name,True)]:
+            try:
+                if not journal.get('seed_create_intent' if is_seed else 'test_create_intent'):
+                    journal['cleanup'][fallback]=dict(not_created=True,removed=True,stopped=True);continue
+                value=inspect(identity if identity is not None else fallback)
+                if not owned(value,is_seed): raise ValueError('cleanup original nonce ownership mismatch')
+                original=value['Id']
+                if value['State']['Running']:
+                    call(['stop','--time=2',original],timeout=10);value=inspect(original)
+                stopped=not value['State']['Running'] and not value['State']['Restarting']
+                if not stopped: raise ValueError('original container still running')
+                code,_=call(['rm',original]);journal['cleanup'][fallback]=dict(cid=original,stopped=stopped,removed=code==0)
+            except BaseException as exc:
+                journal['cleanup'][fallback]=dict(removed=False,error_type=type(exc).__name__)
+        try:
+            if not all(journal['cleanup'][n].get('removed') is True for n in (name,seed_name)):
+                raise ValueError('retain derived image while any original container cleanup unresolved')
+            if derived is None:
+                code,raw=call(['image','ls','--no-trunc','--quiet','--filter','label=v4.setup.nonce='+nonce])
+                ids=raw.decode().splitlines()
+                if code!=0 or len(ids)!=1: raise ValueError('unknown derived image requires original reconciliation')
+                derived=ids[0]
+            if not derived_ok(inspect(derived,True)): raise ValueError('refuse removing unowned derived image')
+            code,_=call(['image','rm',derived]);journal['cleanup']['derived_image']=dict(image=derived,removed=code==0)
+        except BaseException as exc:
+            journal['cleanup']['derived_image']=dict(removed=False,error_type=type(exc).__name__)
+        journal['cleanup_confirmed']=len(journal['cleanup'])==3 and all(r.get('removed') is True for r in journal['cleanup'].values())
+        journal['stopped_observed']=all(journal['cleanup'][n].get('stopped') is True for n in (name,seed_name))
+        journal['finished_at']=now();save()
+    return 0 if journal['tests_passed'] and journal['cleanup_confirmed'] else 2
+
+
+if __name__=='__main__': raise SystemExit(main())
