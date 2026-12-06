@@ -1,0 +1,244 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "non_author": true,
+  "verdict": "GO_three_finite_synthetic_approval_browser_cases",
+  "source_sha": "e22d3123f3054e883baacb38d8f398ceff3ef204",
+  "controller_sha256": "7f4f40c1c0fc4559a56c360ba56e84d8467f7a9c8669a5de2c904279cac8559a",
+  "manifest_sha256": "1722c5ad2a7aa461281fa491659ed96d1521f537042fffc324bbb30f8b8762a8",
+  "runtime_image_id": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "started_at": "2026-12-06T16:37:10.290367+00:00",
+  "finished_at": "2026-12-06T16:37:12.183186+00:00",
+  "controller_exit_code": 0,
+  "container_exit_code": 0,
+  "container_id": "1984c3e4baf5c5cfcdf13905861eceef8121a7e5c389a30d3136eb6285e8c5ad",
+  "preflight_checks_passed": 39,
+  "inputs_unchanged": 66,
+  "stderr_bytes": 0,
+  "receipt": {
+    "authorization_created": true,
+    "browser_execution": true,
+    "browser_version": "156.0.8078.4",
+    "cases": [
+      {
+        "case": "native_ui_original_finite_authorization",
+        "native_request": {
+          "action": "authorize",
+          "http_status": 200,
+          "method": "POST",
+          "origin": "http://127.0.0.1:18843",
+          "payload_fields": [
+            "confirm",
+            "handle"
+          ],
+          "payload_matches_original_handle": true
+        },
+        "passed": true
+      },
+      {
+        "case": "clean_restart_without_regrant",
+        "passed": true,
+        "renewal": false
+      },
+      {
+        "attempted_original_preserved": true,
+        "authorization_created": false,
+        "case": "expired_original_authorization_refused",
+        "passed": true
+      }
+    ],
+    "chromium_inner_sandbox_enabled": false,
+    "cleanup_confirmed": true,
+    "engineering_accepted": false,
+    "execution_admission": "not_asserted",
+    "expired_native_request": {
+      "action": "authorize",
+      "http_status": 409,
+      "method": "POST",
+      "origin": "http://127.0.0.1:18846",
+      "payload_fields": [
+        "confirm",
+        "handle"
+      ],
+      "payload_matches_original_handle": true
+    },
+    "expired_original_expires_at": "2026-12-06T16:36:11Z",
+    "expired_original_transport": [
+      {
+        "http_status": 409,
+        "public_error": {
+          "error": "reconciliation_required",
+          "ok": false,
+          "reconciliation_required": true
+        },
+        "request_handle": "8cdad3c1a85542f78c35582542995199",
+        "request_matches_confirm_shape": true,
+        "response_bytes": {
+          "bytes_base64": "eyJvayI6ZmFsc2UsImVycm9yIjoicmVjb25jaWxpYXRpb25fcmVxdWlyZWQiLCJyZWNvbmNpbGlhdGlvbl9yZXF1aXJlZCI6dHJ1ZX0=",
+          "sha256": "3fea06e9736978207b0d24af2dc6a36d099ca51f5fef05cd9e8ab050ae1f4e2f"
+        },
+        "response_sha256": "3fea06e9736978207b0d24af2dc6a36d099ca51f5fef05cd9e8ab050ae1f4e2f"
+      }
+    ],
+    "expired_response_observed_at": "2026-12-06T16:37:11Z",
+    "expiry_scope": "already_expired_before_confirmation_not_cross_validation_window",
+    "failed": 0,
+    "format": "v4-browser-approval-journey/1",
+    "http_execution": true,
+    "lifecycle": {
+      "bootstraps_closed": 4,
+      "bootstraps_opened": 4,
+      "browsers_closed": 3,
+      "browsers_started": 3,
+      "observed_child_count": 20,
+      "observed_children_gone": true,
+      "reaped_exited_children": 6,
+      "threads_joined": 3,
+      "threads_started": 3
+    },
+    "passed": 3,
+    "playwright_version": "1.64.1",
+    "provider_live": false,
+    "recovery_scope": "normal_clean_restart_only",
+    "restart_native_request": {
+      "action": "status",
+      "http_status": 200,
+      "method": "POST",
+      "origin": "http://127.0.0.1:18845",
+      "payload_fields": [
+        "handle"
+      ],
+      "payload_matches_original_handle": true
+    },
+    "source_scope": "finite_synthetic_approval_clean_restart_expiry_refusal",
+    "worker_execution": false
+  },
+  "independent_evidence_validation": [
+    {
+      "case": "native_ui_original_finite_authorization",
+      "state_sha256": "c8b02704c7eecd97da4d9d294a36086dd02fe70712f5535f829070fbb0b20f72",
+      "before_state_sha256": "123566d27523b68e365ee8453fb7639a1fa01b8ba7483bde4426092f3f78b191",
+      "revision": 2,
+      "operation_count": 2,
+      "authorization_operation_id": "fixture-durable-grant",
+      "authorization_request_sha256": "fb6e9f4afac2dbd9f0b5beaf07f490f5214c70f9ef798fa12344b0018c7b63bb",
+      "expires_at": "2026-12-06T16:52:10Z",
+      "grant_count": 1,
+      "chain_versions": 5,
+      "head_sha256": "bf1a1e91ca5ac2c34001f1394ffb6103ba819be72c21e304ab274d0e8026d0d4",
+      "original_attempted": [
+        "registration",
+        "authorization"
+      ],
+      "independent_stdlib_validation": true
+    },
+    {
+      "case": "clean_restart_without_regrant",
+      "state_sha256": "c8b02704c7eecd97da4d9d294a36086dd02fe70712f5535f829070fbb0b20f72",
+      "before_state_sha256": "c8b02704c7eecd97da4d9d294a36086dd02fe70712f5535f829070fbb0b20f72",
+      "revision": 2,
+      "operation_count": 2,
+      "authorization_operation_id": "fixture-durable-grant",
+      "authorization_request_sha256": "fb6e9f4afac2dbd9f0b5beaf07f490f5214c70f9ef798fa12344b0018c7b63bb",
+      "expires_at": "2026-12-06T16:52:10Z",
+      "grant_count": 1,
+      "chain_versions": 5,
+      "head_sha256": "bf1a1e91ca5ac2c34001f1394ffb6103ba819be72c21e304ab274d0e8026d0d4",
+      "original_attempted": [
+        "registration",
+        "authorization"
+      ],
+      "independent_stdlib_validation": true
+    },
+    {
+      "case": "expired_original_authorization_refused",
+      "state_sha256": "6be24d50aba19e93c8fc3699a6351d6f1c1d5a300f6d504fa4b45c84b5c60132",
+      "before_state_sha256": "6be24d50aba19e93c8fc3699a6351d6f1c1d5a300f6d504fa4b45c84b5c60132",
+      "revision": 1,
+      "operation_count": 1,
+      "authorization_operation_id": "fixture-durable-grant",
+      "authorization_request_sha256": "dddf84b1ae6579be4cc73beb019bdcf5731cc1c9a811a0c64bdd17d598b27ae3",
+      "expires_at": "2026-12-06T16:36:11Z",
+      "grant_count": 0,
+      "chain_versions": 5,
+      "head_sha256": "3c09b21bbf68552e23b60c3c74e808fa339f61fb4ccd091bd519ce5dd5968811",
+      "original_attempted": [
+        "registration",
+        "authorization"
+      ],
+      "independent_stdlib_validation": true
+    },
+    {
+      "case": "expired_original_reopened_read_only",
+      "state_sha256": "6be24d50aba19e93c8fc3699a6351d6f1c1d5a300f6d504fa4b45c84b5c60132",
+      "before_state_sha256": "6be24d50aba19e93c8fc3699a6351d6f1c1d5a300f6d504fa4b45c84b5c60132",
+      "revision": 1,
+      "operation_count": 1,
+      "authorization_operation_id": "fixture-durable-grant",
+      "authorization_request_sha256": "dddf84b1ae6579be4cc73beb019bdcf5731cc1c9a811a0c64bdd17d598b27ae3",
+      "expires_at": "2026-12-06T16:36:11Z",
+      "grant_count": 0,
+      "chain_versions": 5,
+      "head_sha256": "3c09b21bbf68552e23b60c3c74e808fa339f61fb4ccd091bd519ce5dd5968811",
+      "original_attempted": [
+        "registration",
+        "authorization"
+      ],
+      "independent_stdlib_validation": true
+    }
+  ],
+  "registered_approved_and_restored_bytes_identical": true,
+  "expired_and_reopened_bytes_identical": true,
+  "step_log_hashes_verified": [
+    {
+      "index": 0,
+      "command": "create",
+      "exit_code": 0,
+      "stdout_sha256": "54ab8aeb92ad3b6cdff4544c9bf433f8cb24d95f42a8a0752f1b8ae4cb36f790",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "command": "inspect",
+      "exit_code": 0,
+      "stdout_sha256": "e0615cedf1cb46b5b28419611ef5ece8f4ad799ba1567841cd555b4facb63c4b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "command": "start",
+      "exit_code": 0,
+      "stdout_sha256": "4e2c641bdbe0b1c081cb1e9b54f236083c97d83fe1b3b4f4953a14ae309f9413",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "command": "inspect",
+      "exit_code": 0,
+      "stdout_sha256": "fea5b19884a1062821709525ed5f5b62b3114ce60a3d245b4a59467ac4584a84",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "command": "inspect",
+      "exit_code": 0,
+      "stdout_sha256": "fea5b19884a1062821709525ed5f5b62b3114ce60a3d245b4a59467ac4584a84",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "command": "rm",
+      "exit_code": 0,
+      "stdout_sha256": "54ab8aeb92ad3b6cdff4544c9bf433f8cb24d95f42a8a0752f1b8ae4cb36f790",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cleanup_confirmed": true,
+  "prior_failed_author_run_preserved": true,
+  "limitations": [
+    "synthetic fixture grant, not real Owner authorization",
+    "already expired before confirmation; no cross-validation-window race",
+    "normal clean restart and readonly attempted recovery; no unknown-effect reconciliation clearance",
+    "no worker/provider/execution/Gate/full Lite/S15 acceptance",
+    "Chromium inner sandbox false; fixed outer container boundary"
+  ]
+}

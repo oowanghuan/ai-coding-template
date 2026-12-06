@@ -33,7 +33,8 @@ WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f�
 三项Advisor源码GO及15:09运行平台分拆见§16.62：Linux B2不能跑现有Darwin runner。
 12月6日OD-12授权实际测试，独立Node容器域完成连接桥原16项：作者及非作者各16/16通过，
 详见§16.67；这16项不再是NOT_RUN。随后§16.68独立容器中的真实browser/HTTP首段5项
-作者与非作者各5/5通过：连接、拒绝非法来源、草拟登记、正常重启恢复；有限批准/执行/完整前端仍未验。
+作者与非作者各5/5通过：连接、拒绝非法来源、草拟登记、正常重启恢复。§16.69新增有限批准、
+重启不重批、过期拒绝，作者和非作者各3/3通过；执行/导出/Gate及完整前端仍未交付。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
@@ -2472,6 +2473,36 @@ invalid canonical lifecycle；评论轮询活跃并不代表任务检查健康�
 页面有限批准确认、过期拒绝及正常重启不重批。先准备新准确harness并独立核对，当前五项GO
 不自动准入后续代码；原有OD-09范围不重复请批，合成测试决定不能冒充真实Owner业务授权。
 
+## 16.69 2026-12-06：自然续做完成页面原有限批准的三项实际验证
+
+发布前完整回读205条，原204条未变；新增Advisor[7460828804](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7460828804)
+仅签认上轮97261f4五项指定容器浏览器场景，未独立执行、未扩大当前授权。已前台处理并沿用
+其限定结论，不重跑已闭环五项；本节新增三项另有准确审查和独立实际运行。
+
+16:25原LaunchAgent在Issue #3全部204条未变时选中此前登记的有限批准Ready项。
+上一turn已于16:15结束，原绑定会话16:25实际开始新turn并收到精确pulse，模型随后ACK。
+原journal仍queued，没有显式queue/start accepted；实际新turn与启动机制归因分开记录。
+[自然证据](evidence/browser-approval-runtime-20261206/pulse-observation/REPORT.md)不补造中间回执。
+
+准确运行源`e22d3123f3054e883baacb38d8f398ceff3ef204`，66固定输入，沿已有OD-09/11：
+原test_bootstrap合成fixture提供原decision/actor/scope/CAS/expiry，浏览器仅原handle+confirm。
+作者及非作者独立各3/3真实Chromium/HTTP场景通过、0失败：原授权恰一次实际回执、正常
+重启不重批不续期、过期原授权409且Store无新增操作/grant、原尝试链保留并持续禁写。
+[结果](evidence/browser-approval-runtime-20261206/README.md)及[独立报告](evidence/browser-approval-runtime-20261206/independent/REPORT.md)
+保留原Store/请求链字节、准确执行前GO、39前置检查和实际cleanup；每次3browser/3thread/
+4bootstrap关闭，自有容器停止删除。无Worker/provider/真实业务账户或工程签认。
+
+首轮17aa8a6实际2pass/1fail原件保留：浏览器409已到，但DevTools取body失败；原bridge
+拒非200并abort。修订仅用原运输层原样返回的固定公共error原字节交叉核对，真实native409、
+页面禁写、Store/原请求断言不放宽；产品源码和上轮五项harness未改。失败不改判通过。
+过期只测确认前已过期，正常重启不是未知效果恢复；外层Linux容器域不准入Darwin runner。
+
+本有限项done/accepted，现21项为17done/4blocked/0ready，整体incomplete；不制造Ready
+维持脉冲。下一安全检查点为真实fixture执行/导出/Gate所需准确原生runner边界和已有恢复
+缺口，由PL在原范围内解阻，尚无该边界的可执行准入。没有重复Owner请批、改预算/ACK、
+创建会话、改权限、发布宿主服务、增加费用、合main或release。本次自然选择到独立交付
+是#15的一次有限进展证据，仍未覆盖完整连续交付、额度恢复或S15关闭。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2526,8 +2557,8 @@ invalid canonical lifecycle；评论轮询活跃并不代表任务检查健康�
         "Independent acceptance",
         "All-done stops activation"
       ],
-      "updated_at": "2026-12-04T05:21:55.353005+00:00",
-      "blocked_reason": "Project Lead: two scoped dependent tasks delivered; queued/other-entry precedence and Owner foreground questions do not prove unattended idle start. Remaining S15/quota/recovery acceptance is incomplete.",
+      "updated_at": "2026-12-06T16:38:42.393464+00:00",
+      "blocked_reason": "Project Lead: 16:25 natural run with unchanged204comments selected finite approval, actual new native turn/ACK and independently tested delivery now observed. Explicit broker queue/start acceptance still absent; full goal delivery, quota/recovery and S15 acceptance remain incomplete.",
       "progress": {
         "checkpoint": "fa97be611f81ac6d9752ddc402f5936ddc40ad0f",
         "milestone": "Quality-handoff then CLI independently delivered after separate scheduled pending0 selections; second all160comment bodies unchanged; not full unattended/idle acceptance",
@@ -2733,8 +2764,8 @@ invalid canonical lifecycle；评论轮询活跃并不代表任务检查健康�
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
         "Non-author exact-source review and independent edge-case verification; browser layout explicitly unverified"
       ],
-      "updated_at": "2026-12-04T13:29:33.976295+00:00",
-      "blocked_reason": "Project Lead: exact97261f4 isolated native browser/HTTP registration and clean-restart five cases passed independently. Full console acceptance remains blocked on finite approval, execution/export/Gate and remaining UI/fault cases; Darwin/native domain remains unadmitted. Limited browser GO is not a host-facing service or general execution admission.",
+      "updated_at": "2026-12-06T16:38:42.393464+00:00",
+      "blocked_reason": "Project Lead: exact five native registration cases and three finite approval cases passed independently; full console task execution/export/Gate remains blocked on independently admitted actual runner domain. Current unchanged runner requires Darwin/sandbox-exec and cannot run in this Linux browser container; failed M5/B1 remain unadmitted.",
       "progress": {
         "checkpoint": "3c3bf1019063dc10e196c778510d29259f0981e4",
         "milestone": "Advisor missing/malformed blocker detail contradiction corrected; 4 full detail cases prepared/not_run, exact source reviewed; runtime remains BLOCKED",
@@ -3021,29 +3052,30 @@ invalid canonical lifecycle；评论轮询活跃并不代表任务检查健康�
     {
       "id": "wp303-browser-finite-approval",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-browser-registration-runtime"
       ],
-      "next_action": "Prepare source extension of the existing exact browser harness for finite approval: reuse tests/console/test_bootstrap.py fixed synthetic fixture and original request plus browser_fixture_journey.confirm_previously_supplied_authorization. Trusted fixture owns synthetic decision/actor/scope/CAS/expiry; browser only original handle and confirmation. Verify actual original Store receipt, expired-decision refusal and clean restart without regrant/renewal. Obtain exact non-author harness/input/domain review before author execution and independent rerun; current five-case GO does not cover this extension. No worker invocation, provider, host port/service, permission change, new session, fees or Store engineering acceptance.",
+      "next_action": "Finite synthetic approval delivered at exact e22d3123: author and non-author3/3 real native cases, original request/Store/chain checked and all containers cleaned. Preserve original failure; no worker/provider/Store engineering acceptance. Full execution and Gate remain separately blocked.",
       "acceptance": [
         "Browser confirms only the original finite synthetic request supplied through trusted bootstrap; original operation/CAS/decision/expiry retained, no browser-selected authority fields",
         "Expired original approval is refused and cannot be renewed or replaced silently; clean restart preserves original request/receipt without regrant",
         "Exact new harness review precedes isolated actual browser/HTTP test and independent rerun; all effects/evidence and owned cleanup recorded; no worker/provider execution"
       ],
-      "updated_at": "2026-12-06T16:10:47.449640+00:00",
+      "updated_at": "2026-12-06T16:38:42.393464+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "97261f4311eb5be01e9539c315f96d95f20c2851",
-        "milestone": "Registered next real gap after five native registration/restart cases passed; existing finite-approval helper and original synthetic fixture identified; new runtime not yet reviewed/run",
+        "checkpoint": "e22d3123f3054e883baacb38d8f398ceff3ef204",
+        "milestone": "Native finite original approval, unchanged clean restart and expired409 refusal independently rerun3/3; original Store/request bytes preserved; naturally selected without new Issue comments",
         "evidence_refs": [
-          "docs/v4/evidence/browser-runtime-20261206/README.md",
-          "tests/console/test_bootstrap.py",
-          "tests/console/browser_fixture_journey.py"
+          "docs/v4/evidence/browser-approval-runtime-20261206/README.md",
+          "docs/v4/evidence/browser-approval-runtime-20261206/author/RESULT.json",
+          "docs/v4/evidence/browser-approval-runtime-20261206/independent/REPORT.md",
+          "docs/v4/evidence/browser-approval-runtime-20261206/pulse-observation/REPORT.md"
         ]
       }
     }
@@ -3051,7 +3083,7 @@ invalid canonical lifecycle；评论轮询活跃并不代表任务检查健康�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "dbd5de846e276fc16a2404f3245c31cbe67c66698124d798093e184a4ae24c51",
+    "task_basis_sha256": "3350f30292f31f0e2988896214c5c19b0fc75fea67c0abc97d6113434eb5b652",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -3072,10 +3104,11 @@ invalid canonical lifecycle；评论轮询活跃并不代表任务检查健康�
         "kind": "technical",
         "evidence_refs": [
           "docs/v4/evidence/issue15-task-loop/README.md",
-          "docs/v4/evidence/issue15-goal-reconciliation-20261205/README.md"
+          "docs/v4/evidence/issue15-goal-reconciliation-20261205/README.md",
+          "docs/v4/evidence/browser-approval-runtime-20261206/pulse-observation/REPORT.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Completion REVISE addressed in candidate30ce558 with exact non-author SOURCE GO;31 prepared NOT_RUN; installed files unchanged. After exact execution admission independently rerun, separately verify promotion/rollback and genuine idle/no-comment delivery, quota recovery and S15.",
+        "minimum_unblock": "Actual no-new-comment finite task selection, native new turn/ACK and delivery recorded on Dec6. Keep broker explicit start-acceptance absence distinct. Remaining candidate promotion/rollback, quota/recovery and complete S15 need actual exact-boundary review/execution evidence; original31 candidate tests remain NOT_RUN.",
         "owner_decision_required": false,
         "next_check": {
           "condition": "15:00 checkpoint reconciled at15:09 UTC+7 in16.62; no new runtime evidence. Recheck on exact candidate isolated-review/admission, promotion/rollback or genuine natural-delivery/quota-recovery evidence, or Owner stop/scope change; source GO alone does not unblock S15.",
@@ -3139,13 +3172,14 @@ invalid canonical lifecycle；评论轮询活跃并不代表任务检查健康�
           "docs/v4/evidence/m5-boundary-remediation-20261205/README.md",
           "docs/v4/evidence/console-bridge-deadline-20261206/README.md",
           "docs/v4/evidence/bridge-runtime-20261206/README.md",
-          "docs/v4/evidence/browser-runtime-20261206/README.md"
+          "docs/v4/evidence/browser-runtime-20261206/README.md",
+          "docs/v4/evidence/browser-approval-runtime-20261206/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Original16 simulated Node cases and exact97261f4 five real native browser/HTTP registration/clean-restart cases passed in author and independent runs. Next finite approval requires its own exact harness/domain review; full task execution/export/Gate additionally needs separately admitted Darwin/native resources. No repeated OD12 approval, no inheritance of pure-JS/browser GO to untested execution.",
+        "minimum_unblock": "Original16 Node cases, exact five native registration cases and exact e22d3123 three finite approval cases passed author/independent. Remaining actual fixture execution/export/Gate requires exact runner domain admission; the existing runner is Darwin-only and cannot run unchanged in the successful Linux browser container. No repeat blanket Owner approval required.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Continue ready finite approval source under existing scope, then exact review before runtime. Reconcile actual full-flow execution/Gate and fault recovery evidence when domain conditions change; preserve original failed M5/B1 and prior browser test-construction failures.",
+          "condition": "New exact runner boundary/source proposal and independent admission, followed by actual execution/export/Gate and interruption evidence. Limited browser approval is done; do not rerun it or reuse consumed B1 just to manufacture continuation.",
           "not_before": null
         },
         "task_ids": [
