@@ -1,0 +1,218 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "non_author": true,
+  "runtime_review_sha": "97261f4311eb5be01e9539c315f96d95f20c2851",
+  "verdict": "GO_LIMITED_FIVE_REAL_BROWSER_HTTP_REGISTRATION_RESTART_CASES",
+  "started_at": "2026-12-06T16:05:01.516825+00:00",
+  "finished_at": "2026-12-06T16:05:02.771110+00:00",
+  "controller_sha256": "ea0344e69992618ef69a6d03c878dda8e90c36ab7d5ba45d1e56688e7c1fc3a3",
+  "manifest_sha256": "39bcf2f1a0eb368e96a7a6bed3c6e1101bcf13feae17c56d233c545cf4b33bd4",
+  "runtime_image_id": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "container_id": "6f8f1317b2b21be215b41a756b6e1b8369eb20e5433cc3f5d0ba9d5f46f1337f",
+  "controller_exit_code": 0,
+  "container_exit_code": 0,
+  "stderr_bytes": 0,
+  "preflight_checks_true": 39,
+  "cases_passed": 5,
+  "cases_failed": 0,
+  "receipt": {
+    "authorization_created": false,
+    "browser_execution": true,
+    "browser_version": "156.0.8078.4",
+    "cases": [
+      {
+        "case": "first_native_fetch_binding",
+        "passed": true
+      },
+      {
+        "capability_sent": false,
+        "case": "browser_opaque_null_origin_rejected",
+        "passed": true
+      },
+      {
+        "case": "browser_foreign_origin_rejected",
+        "passed": true
+      },
+      {
+        "case": "native_ui_draft_register",
+        "passed": true
+      },
+      {
+        "case": "clean_restart_original_provenance",
+        "passed": true
+      }
+    ],
+    "chromium_inner_sandbox_enabled": false,
+    "cleanup_confirmed": true,
+    "engineering_accepted": false,
+    "failed": 0,
+    "foreign_origin_observation": {
+      "native_request": {
+        "browser_headers_available": true,
+        "browser_reported_capability_present": false,
+        "browser_reported_origin": null,
+        "case": "browser_foreign_origin_rejected",
+        "fetch_settled": "rejected",
+        "request_observed": true
+      },
+      "original_transport": [
+        {
+          "capability_sent": false,
+          "http_status": 403,
+          "method": "POST",
+          "origin": "http://127.0.0.1:18744"
+        }
+      ]
+    },
+    "format": "v4-browser-journey/1",
+    "http_execution": true,
+    "lifecycle": {
+      "bootstraps_closed": 2,
+      "bootstraps_opened": 2,
+      "browsers_closed": 2,
+      "browsers_started": 2,
+      "observed_child_count": 13,
+      "observed_children_gone": true,
+      "reaped_exited_children": 4,
+      "threads_joined": 3,
+      "threads_started": 3
+    },
+    "null_origin_observation": {
+      "native_request": {
+        "browser_headers_available": true,
+        "browser_reported_capability_present": false,
+        "browser_reported_origin": null,
+        "case": "browser_opaque_null_origin_rejected",
+        "fetch_settled": "rejected",
+        "request_observed": true
+      },
+      "original_transport": [
+        {
+          "capability_sent": false,
+          "http_status": 403,
+          "method": "POST",
+          "origin": "null"
+        }
+      ]
+    },
+    "original_request_chain_sha256": "c8b70e1a8d0ead1a536fdc71aecdec925b1ec7cc8dccfd7bccd9d0bf6b5e2d79",
+    "original_state_sha256": "d6f264c41bf654317abfc9230a6808fa8170d710e6dbebb00e66ce3018e54702",
+    "passed": 5,
+    "playwright_version": "1.64.1",
+    "provider_live": false,
+    "recovery_scope": "normal_clean_restart_only",
+    "restart_listener_changed": true,
+    "source_scope": "handshake_register_clean_restart",
+    "worker_execution": false
+  },
+  "independent_evidence_validation": {
+    "all_original_log_hashes_match": true,
+    "all_encoded_state_and_chain_hashes_match": true,
+    "registered_and_restored_state_bytes_identical": true,
+    "registered_and_restored_chain_bytes_identical": true,
+    "complete_three_version_chain_hash_links_valid": true,
+    "initial_revision": 0,
+    "registered_revision": 1,
+    "exactly_one_original_registration_operation": true,
+    "registration_intent_and_complete_result_recomputed": true,
+    "authorization_assignment_delivery_counts": [
+      0,
+      0,
+      0
+    ],
+    "original_handle": "bfc2fe7276994253acca96322b32e3dc",
+    "registration_operation_id": "console:fixture-browser-console:register",
+    "work_package_id": "WP-DOC-2d6fc54a72f93ecff123",
+    "all_63_input_hashes_unchanged": true,
+    "screenshot_raw_base64_png_hashes_match": true
+  },
+  "steps": [
+    {
+      "index": 0,
+      "operation": "create",
+      "exit_code": 0,
+      "state": "returned"
+    },
+    {
+      "index": 1,
+      "operation": "inspect",
+      "exit_code": 0,
+      "state": "returned"
+    },
+    {
+      "index": 2,
+      "operation": "start",
+      "exit_code": 0,
+      "state": "returned"
+    },
+    {
+      "index": 3,
+      "operation": "inspect",
+      "exit_code": 0,
+      "state": "returned"
+    },
+    {
+      "index": 4,
+      "operation": "inspect",
+      "exit_code": 0,
+      "state": "returned"
+    },
+    {
+      "index": 5,
+      "operation": "rm",
+      "exit_code": 0,
+      "state": "returned"
+    }
+  ],
+  "cleanup_confirmed": true,
+  "prior_author_runs_preserved": [
+    {
+      "run": "author-run",
+      "journal_sha256": "0ed2adebaa030a7740b1f719a812d3c3ac74a28a72045b9c112a0e0744bd7d9f",
+      "stdout_sha256": "5c20130140cc1dc1445a6cf6872e9634b032e87105ff362dcd6e06095da7c0e5",
+      "passed_cases": 1,
+      "failed": 1,
+      "failure_case": "browser_null_origin_rejected",
+      "outer_cleanup_confirmed": true,
+      "harness_cleanup_confirmed": false
+    },
+    {
+      "run": "author-r2-run",
+      "journal_sha256": "3e6fb520ebb46dffb75cbe21198e8fcaa419d8b4f8df6a2c76903b2330173e50",
+      "stdout_sha256": "8f2f503073619d52d4803525e9e53dd2249d07508110dd997565d3e3d046739a",
+      "passed_cases": 1,
+      "failed": 1,
+      "failure_case": "browser_null_origin_rejected",
+      "outer_cleanup_confirmed": true,
+      "harness_cleanup_confirmed": false
+    },
+    {
+      "run": "author-r3-run",
+      "journal_sha256": "57a63a12168c04167d7146cd6463489f8cac0fa38aec9f4cf8721f27fdd80a28",
+      "stdout_sha256": "2654cf7100d2c760781d3376e66b8aebca394459cb0a0a53060aa30f05b684c8",
+      "passed_cases": 1,
+      "failed": 1,
+      "failure_case": "browser_opaque_null_origin_rejected",
+      "outer_cleanup_confirmed": true,
+      "harness_cleanup_confirmed": false
+    },
+    {
+      "run": "author-r4-run",
+      "journal_sha256": "d7c4b070c70a6f7867f3862c0aa31326ee2fbdcd2ce26daabde1ecfe58d15ebf",
+      "stdout_sha256": "7398912dda97fd61c56d374f445fc68088e0ee5f650e26ff19b72b86d0697615",
+      "passed_cases": 5,
+      "failed": 0,
+      "failure_case": null,
+      "outer_cleanup_confirmed": true,
+      "harness_cleanup_confirmed": true
+    }
+  ],
+  "limitations": [
+    "Normal close/reopen only, restored listener changed from18743to18745; no same-port rebind or unknown-effect recovery claim.",
+    "Opaque-null and foreign negative browser requests carry no bearer; valid-bearer/wrong-origin is not newly tested here.",
+    "Browser DevTools Origin metadata observed None while original server saw actual null/foreignOrigin; diagnostic metadata is not substituted for wire evidence.",
+    "Chromium inner sandbox disabled explicitly; admission is only the exact reviewed outer Docker domain.",
+    "No grant, worker/provider, model, output execution, independent engineering acceptance, M5/B1 admission or complete Lite/S15.",
+    "Screenshot is one actual fixed viewport, not a full visual/accessibility audit."
+  ]
+}

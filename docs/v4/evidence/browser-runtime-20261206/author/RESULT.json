@@ -1,0 +1,439 @@
+{
+  "format": "v4-browser-runtime/1",
+  "role": "author-r4",
+  "started_at": "2026-12-06T16:04:14.802598+00:00",
+  "finished_at": "2026-12-06T16:04:16.028783+00:00",
+  "controller_sha256": "ea0344e69992618ef69a6d03c878dda8e90c36ab7d5ba45d1e56688e7c1fc3a3",
+  "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "manifest_sha256": "39bcf2f1a0eb368e96a7a6bed3c6e1101bcf13feae17c56d233c545cf4b33bd4",
+  "state": "tests_observed",
+  "cid": "421d96e32f609fb87ac137666ee3d3de7b81c8322d578090f501da3c1e5a5559",
+  "cleanup_confirmed": true,
+  "tests_passed": true,
+  "boundary_inspect_passed": true,
+  "container_attach_exit_code": 0,
+  "exit_observation": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-06T16:04:14.880500047Z",
+    "FinishedAt": "2026-12-06T16:04:15.932783381Z"
+  },
+  "inputs_unchanged": true,
+  "receipt": {
+    "authorization_created": false,
+    "browser_execution": true,
+    "browser_version": "156.0.8078.4",
+    "cases": [
+      {
+        "case": "first_native_fetch_binding",
+        "passed": true
+      },
+      {
+        "capability_sent": false,
+        "case": "browser_opaque_null_origin_rejected",
+        "passed": true
+      },
+      {
+        "case": "browser_foreign_origin_rejected",
+        "passed": true
+      },
+      {
+        "case": "native_ui_draft_register",
+        "passed": true
+      },
+      {
+        "case": "clean_restart_original_provenance",
+        "passed": true
+      }
+    ],
+    "chromium_inner_sandbox_enabled": false,
+    "cleanup_confirmed": true,
+    "engineering_accepted": false,
+    "failed": 0,
+    "foreign_origin_observation": {
+      "native_request": {
+        "browser_headers_available": true,
+        "browser_reported_capability_present": false,
+        "browser_reported_origin": null,
+        "case": "browser_foreign_origin_rejected",
+        "fetch_settled": "rejected",
+        "request_observed": true
+      },
+      "original_transport": [
+        {
+          "capability_sent": false,
+          "http_status": 403,
+          "method": "POST",
+          "origin": "http://127.0.0.1:18744"
+        }
+      ]
+    },
+    "format": "v4-browser-journey/1",
+    "http_execution": true,
+    "lifecycle": {
+      "bootstraps_closed": 2,
+      "bootstraps_opened": 2,
+      "browsers_closed": 2,
+      "browsers_started": 2,
+      "observed_child_count": 14,
+      "observed_children_gone": true,
+      "reaped_exited_children": 4,
+      "threads_joined": 3,
+      "threads_started": 3
+    },
+    "null_origin_observation": {
+      "native_request": {
+        "browser_headers_available": true,
+        "browser_reported_capability_present": false,
+        "browser_reported_origin": null,
+        "case": "browser_opaque_null_origin_rejected",
+        "fetch_settled": "rejected",
+        "request_observed": true
+      },
+      "original_transport": [
+        {
+          "capability_sent": false,
+          "http_status": 403,
+          "method": "POST",
+          "origin": "null"
+        }
+      ]
+    },
+    "original_request_chain_sha256": "1865ae53d82ff98d2d57877f1991c4f004dc6368763dfb34b9651c60e338bfa1",
+    "original_state_sha256": "f803632358e3c4ce707c4dbfaef7ed26daf9481c5416e4ac396b023580c8d758",
+    "passed": 5,
+    "playwright_version": "1.64.1",
+    "provider_live": false,
+    "recovery_scope": "normal_clean_restart_only",
+    "restart_listener_changed": true,
+    "source_scope": "handshake_register_clean_restart",
+    "worker_execution": false
+  },
+  "preflight": {
+    "candidate_loaded": false,
+    "checks": {
+      "assigned_addresses_only_loopback": true,
+      "bounded_directory_entries": true,
+      "bounded_total_input": true,
+      "bounded_writable_tmpfs_types": true,
+      "effective_caps_zero": true,
+      "exact_input_hashes": true,
+      "exact_recursive_input_set": true,
+      "explicit_clean_environment": true,
+      "fixed_directory_shape": true,
+      "fixed_entry_and_manifest_pin": true,
+      "fixed_nonroot_identity": true,
+      "fixed_readonly_sentinel": true,
+      "host_paths_and_sockets_absent": true,
+      "inputs_still_fixed": true,
+      "ipv4_route_header": true,
+      "ipv4_routes_only_lo": true,
+      "ipv6_route_shape": true,
+      "ipv6_routes_only_lo": true,
+      "linux_runtime": true,
+      "literal_connect_unreachable": true,
+      "manifest_fixed_required_files": true,
+      "manifest_fixed_scope": true,
+      "manifest_hash_shape": true,
+      "manifest_pinned": true,
+      "manifest_safe_paths": true,
+      "manifest_shape": true,
+      "no_credential_variables": true,
+      "no_host_home_mountpoints": true,
+      "no_linked_input_directories": true,
+      "no_new_privileges": true,
+      "no_unknown_input_files": true,
+      "preflight_only_self_pid_one": true,
+      "proc_dev_16_unsigned_counters": true,
+      "proc_dev_headers": true,
+      "proc_dev_row_shape": true,
+      "proc_dev_unique_names": true,
+      "proc_only_lo_or_observed_idle_tunnels": true,
+      "root_and_input_readonly": true,
+      "sentinel_denied_unchanged": true
+    },
+    "chromium_inner_sandbox_verified": false,
+    "failure": null,
+    "format": "v4-browser-container-preflight/1",
+    "native_boundary_admitted": false,
+    "nested_namespace_tested": false,
+    "observations": {
+      "architecture": "aarch64",
+      "assigned_addresses": [
+        {
+          "address": "127.0.0.1",
+          "interface": "lo"
+        },
+        {
+          "address": "::1",
+          "interface": "lo"
+        }
+      ],
+      "environment_names": [
+        "HOME",
+        "HOSTNAME",
+        "LANG",
+        "LC_ALL",
+        "PATH",
+        "PLAYWRIGHT_BROWSERS_PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONNOUSERSITE",
+        "PYTHONUNBUFFERED",
+        "TMPDIR"
+      ],
+      "gid": 65534,
+      "ipv4_routes": [],
+      "ipv6_routes": [
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000001",
+          "80",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00000000",
+          "00000002",
+          "00000000",
+          "80200001",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ]
+      ],
+      "literal_connect_result": "ENETUNREACH",
+      "pid": 1,
+      "platform": "linux",
+      "preflight_visible_pids": [
+        "1"
+      ],
+      "proc_counters": {
+        "erspan0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gretap0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6tnl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "lo": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "sit0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "tunl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "python": "3.12.3",
+      "sentinel_write_error": "EROFS",
+      "uid": 65534,
+      "writable_mountpoints": [
+        "/tmp",
+        "/dev/shm"
+      ]
+    },
+    "passed": true
+  },
+  "screenshot_sha256": "d222fdd0711b6afd71190495752389abc7724a031a2be90724919d823d1dee94",
+  "stopped_observed": true,
+  "source_sha": "97261f4311eb5be01e9539c315f96d95f20c2851",
+  "projection_of_private_journal": true,
+  "journal_sha256": "d7c4b070c70a6f7867f3862c0aa31326ee2fbdcd2ce26daabde1ecfe58d15ebf",
+  "tool_observation": {
+    "session_id": 40242,
+    "chunk_id": "496ca6",
+    "exit_code": 0
+  }
+}

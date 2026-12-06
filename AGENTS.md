@@ -72,6 +72,19 @@ test path, not admission of the failed M5 profile, Darwin runner, real browser o
 other suites. Preserve the original failures and use the recorded exact inputs,
 local endpoint and independent execution-boundary review when recovering it.
 
+A separately reviewed browser/HTTP package at `97261f4311eb5be01e9539c315f96d95f20c2851`
+subsequently passed five real Chromium cases in author and independent runs:
+handshake, two actual server rejections, draft/register, and clean restart with
+original Store/request bytes. See `docs/v4/evidence/browser-runtime-20261206/README.md`.
+Its outer offline container is the boundary; Chromium's inner sandbox is disabled.
+This admits only that exact finite test package, not grants, worker/provider
+execution, the Darwin runner, other suites or a host-facing interactive service.
+Validate changed public ready fragments with the installed trusted continuation
+parser before publishing: projection `status=done` requires canonical
+`state=accepted/closed`; keep specific Owner decisions separate from its supported
+parent authorization reference. The four failed and restored natural poll rounds
+are recorded in the same evidence directory.
+
 Do not merge main, release, add fees, deploy another host, change permissions, or
 take over unrelated projects without the corresponding authorization. Keep
 historical scoped GO conclusions tied to their original SHA; component checks,
