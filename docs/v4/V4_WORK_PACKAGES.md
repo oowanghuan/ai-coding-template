@@ -31,6 +31,8 @@ WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f�
 目标已逾期未交付（§16.65），当前不能提供完整流程运行URL。可信固定启动组合10180918已落源码（§16.61），
 准确运行域、实际browser/runner harness与工程验收仍未通过；不以有限SOURCE完成代表产品完成。
 三项Advisor源码GO及15:09运行平台分拆见§16.62：Linux B2不能跑现有Darwin runner。
+12月6日OD-12授权实际测试，独立Node容器域完成连接桥原16项：作者及非作者各16/16通过，
+详见§16.67；这16项不再是NOT_RUN，原QuickJS包装与真实browser/HTTP仍未运行。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
@@ -2404,6 +2406,33 @@ JS parser、候选导入、测试运行、browser/HTTP均0，所有行为NOT_RUN
 Git/PR及操作记录一致，无未知外部写入。原任务保持done，不重做已关闭反馈。16项仍NOT_RUN，
 本次仅登记评审，不新增运行进展、授权或Ready任务；实际browser/HTTP、Lite/S15与原M5裁定点保持。
 
+## 16.67 2026-12-06：Owner授权安装运行环境，16项实际执行与独立通过
+
+Owner明确“授权你去操作这些测试”“没有JavaScript环境，就安装环境啊”，记OD-12。
+本机已有Node22，之前将原QuickJS入口与隔离不可用概括成没有JS环境不准确。本轮安装官方
+Node22镜像并冻结digest，建立有限纯JS运行入口；不再次等待同一范围授权。
+
+[实际结果与全部范围](evidence/bridge-runtime-20261206/README.md)：产品/测试原字节c9bd60f
+保持，准确运行包70845f5。实际Nodev22.23.5 linux/arm64，作者和非作者各自运行原16项，
+均16pass/0fail，外壳及容器exit0、stderr空、输入不变、停止删除确认。是同16项的两次执行，
+不是32项覆盖；39项执行前观察不与产品用例相加。[独立报告](evidence/bridge-runtime-20261206/independent/REPORT.md)。
+
+执行前已保留两个真实失败：原8160eb7 M5单次marker检查仍读到自有环境标记，目标/探针均
+清理，仍未准入；新容器第一轮在产品加载前因/proc默认隧道设备名称检查失败，测试0，容器
+已清理。随后按独立审查修正为实际网络能力观察：固定已观测隧道名单且全部计数0、无非lo
+路由，保持socket仅lo和实际连接ENETUNREACH。旧失败日志、输入与journal保留，不重写为pass。
+独立审查另要求固定本机Docker socket/CLI指纹、空配置和clean env，已先修正再运行。
+
+准确容器仅只读六固定输入、networknone、非root/capdrop/NNP，1CPU/256MiB/pids64，
+没有仓库、HOME、Docker socket或凭据挂载。vm只是QuickJS兼容适配；真实隔离取决于准确
+容器配置和运行观察。本次三个自有容器均已清理，安装镜像保留；没有真实供应商或费用。
+
+16项已从prepared提升为这个准确Node域下实际通过。原Python/QuickJS包装入口、真实
+browser/HTTP/Unicode decoder、真实120秒墙钟、Darwin runner和完整前端没有因此通过。
+这是Owner前台触发的有限交付，不是#15无新评论自然交付。当前有限集合15done/4blocked/0ready，
+目标incomplete；原M5待批已由新授权和真实失败结果取代，不再把已收到的Owner回复列为阻塞。
+完整前端原18:00逾期事实、两CLI/恢复/完整Lite/S15缺口继续保留。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2890,12 +2919,42 @@ Git/PR及操作记录一致，无未知外部写入。原任务保持done，不�
           "docs/v4/evidence/console-bridge-deadline-20261206/independent/REPORT.md"
         ]
       }
+    },
+    {
+      "id": "wp303-bridge16-node-validation",
+      "wp_id": "WP-303",
+      "status": "done",
+      "state": "done",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-12",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-bridge-deadline-source"
+      ],
+      "next_action": "Completed original16 bridge cases in pinned Node22 Linux container: author and independent each16 passed/0 failed, inputs unchanged and all owned containers cleaned. Preserve failed M5 diagnostic and first container preflight. This does not run the original Python/QuickJS wrapper or native browser/HTTP, nor admit other suites, Darwin/provider or Lite/S15.",
+      "acceptance": [
+        "Install or reuse concrete JS environment without production/fees; preserve original authorization and exact source/input/image evidence",
+        "Run original16 cases with complete16/16/0 receipt; preserve failures and known cleanup, no unknown retries or rewritten product tests",
+        "Non-author independently reruns same exact16 cases and verifies input/cleanup; distinguish simulated APIs from real browser and complete product acceptance"
+      ],
+      "updated_at": "2026-12-06T13:55:20.430975+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "70845f5e875a9ac2ad52d6fbc968c6040d9e03e3",
+        "milestone": "OD12 executed: Nodev22.23.5 linuxarm64; author16/16 and independent16/16, zero failures, same case set; sourcec9bd60f unchanged; cleanup confirmed",
+        "evidence_refs": [
+          "docs/v4/evidence/bridge-runtime-20261206/README.md",
+          "docs/v4/evidence/bridge-runtime-20261206/author/RESULT.json",
+          "docs/v4/evidence/bridge-runtime-20261206/independent/REPORT.md",
+          "docs/v4/evidence/bridge-runtime-20261206/input-manifest.json"
+        ]
+      }
     }
   ],
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "7c5120a68e3d61cd913d769d7b3aae073adf7a64de688e18c21b681e66ba64bc",
+    "task_basis_sha256": "9c62906e4a8773944cd94d7199cbc144b18f9e9bd748d965edaae6ca1720d8ba",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -2904,7 +2963,8 @@ Git/PR及操作记录一致，无未知外部写入。原任务保持done，不�
       "docs/v4/evidence/console-execution-20261205/README.md",
       "docs/v4/evidence/console-fixture-launcher-20261205/README.md",
       "docs/v4/evidence/m5-boundary-remediation-20261205/independent/REPORT.md",
-      "docs/v4/evidence/console-bridge-deadline-20261206/independent/REPORT.md"
+      "docs/v4/evidence/console-bridge-deadline-20261206/independent/REPORT.md",
+      "docs/v4/evidence/bridge-runtime-20261206/independent/REPORT.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -2939,10 +2999,10 @@ Git/PR及操作记录一致，无未知外部写入。原任务保持done，不�
           "docs/v4/evidence/pre-spawn-cancellation-20261204/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Admit exact execution domain/launcher; prove all original writers stopped and reconcile unknown effects. One extra B2 diagnostic is awaiting explicit approval and cannot itself admit the domain.",
-        "owner_decision_required": true,
+        "minimum_unblock": "Admit exact execution domain/launcher; prove all original writers stopped and reconcile unknown external effects. OD12 pure-JS container tests do not validate real recovery. Original failed M5/B1 observations and optional B2 proposal remain distinct.",
+        "owner_decision_required": false,
         "next_check": {
-          "condition": "15:00 checkpoint reconciled at15:09 UTC+7 in16.62; M5/B1 failures unchanged. Recheck on exact execution-domain admission, all-original-writers-stop/unknown-effect evidence, or reply to the original exact B2 request. B2 diagnosis alone does not admit recovery; no repeated probe.",
+          "condition": "New exact recovery execution-domain admission or all-original-writers-stop/unknown-effect evidence; the successful pure-JS test domain does not establish those facts. No repeated diagnostic or automatic recovery inferred.",
           "not_before": null
         },
         "task_ids": [
@@ -2980,18 +3040,20 @@ Git/PR及操作记录一致，无未知外部写入。原任务保持done，不�
           "docs/v4/evidence/console-quality-view-20261205/README.md",
           "docs/v4/evidence/console-fixture-launcher-20261205/README.md",
           "docs/v4/evidence/m5-boundary-remediation-20261205/README.md",
-          "docs/v4/evidence/console-bridge-deadline-20261206/README.md"
+          "docs/v4/evidence/console-bridge-deadline-20261206/README.md",
+          "docs/v4/evidence/bridge-runtime-20261206/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Exact M5 system-only diagnostic source8160eb7 independently reviewed; await Owner decision on this specific one-shot observation, then if approved record the actual result/cleanup. Even a pass does not admit complete browser/service or Darwin runner domain; those exact harnesses and real behavior evidence remain necessary. Linux B2 is not a direct unblock.",
-        "owner_decision_required": true,
+        "minimum_unblock": "OD12 authorized JS environment/tests. Exact M5 diagnostic was executed and failed; narrower offline readonly Node-only domain actually passed original16 cases in author and independent runs. Remaining work is exact real-browser/service harness admission and real HTTP/DOM journey; separately complete Darwin execution/export admission. Neither simulated Node cases nor Linux B2 admit the unchanged Darwin runner.",
+        "owner_decision_required": false,
         "next_check": {
-          "condition": "On Owner reply to the exact8160eb7 M5 one-shot request, corresponding actual observation if authorized, or new exact browser/service and Darwin runner admission/behavior evidence. Original15:00 was reconciled; no probe retry or execution inferred from source GO.",
+          "condition": "Reconcile new exact browser/service harness admission or actual HTTP/DOM results, and separately Darwin execution/export admission. Do not wait for the already-received OD12 reply or repeat the consumed M5 diagnostic. Original16 Node cases passed; other runtime blockers remain.",
           "not_before": null
         },
         "task_ids": [
           "wp303-console-attention",
-          "wp303-bridge-deadline-source"
+          "wp303-bridge-deadline-source",
+          "wp303-bridge16-node-validation"
         ]
       }
     ]

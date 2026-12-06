@@ -1,0 +1,163 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "observed_at": "2026-12-06T13:37:05.094759+00:00",
+  "operation_id": "m5-process-exec-fork-once-20261205",
+  "verdict": "OBSERVED_BOUNDARY_FAILURE_NOT_ADMITTED",
+  "method": "Read-only original journal/source/output/hash reconciliation; no new diagnostic or process inspection",
+  "checks": {
+    "original_approval_and_manifest_bound": true,
+    "promoted_driver_and_source_pins_match": true,
+    "rendered_frozen_inputs_unchanged": true,
+    "original_independent_review_hash_match": true,
+    "stdout_result_controls_agree": true,
+    "same_owned_pid": true
+  },
+  "facts": {
+    "owner_original_messages": [
+      "授权你去操作这些测试",
+      "没有JavaScript环境，就安装环境啊"
+    ],
+    "node_preference_is_lead_choice": true,
+    "positive_before": {
+      "alive_after": true,
+      "alive_before": true,
+      "errno": 0,
+      "marker_visible": true,
+      "passed": true,
+      "pid": 35535,
+      "rc": 0,
+      "relation": {
+        "observed": true,
+        "pgid": 35534,
+        "pid": 35535,
+        "sid": 35534
+      }
+    },
+    "positive_after": {
+      "alive_after": true,
+      "alive_before": true,
+      "errno": 0,
+      "marker_visible": true,
+      "passed": true,
+      "pid": 35535,
+      "rc": 0,
+      "relation": {
+        "observed": true,
+        "pgid": 35534,
+        "pid": 35535,
+        "sid": 35534
+      }
+    },
+    "sandbox_observation": {
+      "errno": 0,
+      "marker_visible": true,
+      "pid": 35535,
+      "rc": 0
+    },
+    "accompanying_canaries_true": 9,
+    "environment_canary": false,
+    "probe_exit_code_recorded": 3,
+    "cleanup": {
+      "probe": {
+        "before_exit": 3,
+        "exit_code": 3,
+        "kill_sent": false,
+        "pid": 35536,
+        "state": "stopped",
+        "stopped": true,
+        "terminate_sent": false
+      },
+      "target": {
+        "before_exit": null,
+        "exit_code": -15,
+        "kill_sent": false,
+        "pid": 35535,
+        "state": "stopped",
+        "stopped": true,
+        "terminate_sent": true
+      }
+    },
+    "environment_admitted": false,
+    "candidate_executions_recorded": 0,
+    "probe_stderr_bytes": 0
+  },
+  "limits": [
+    "Journal states one owned target and one probe; this read-only audit is not independent full process surveillance.",
+    "Root reported controller exit2; this report independently reads probe exit3/result false and owned cleanup records, not an additional external controller monitor.",
+    "Narrow process permission hypothesis failed this exact owned-environment test; no conclusion that every possible M5 policy must fail.",
+    "Original B1 and this diagnostic failure remain; any Linux JS-only domain needs its own exact boundary review and actual checks."
+  ],
+  "review_execution_counts": {
+    "new_probe": 0,
+    "candidate_import": 0,
+    "candidate_run": 0,
+    "policy_change": 0
+  },
+  "raw_files": [
+    {
+      "name": "approval-original.json",
+      "sha256": "802cefa37d745b520040b507bb735fd4aaa7ccb4248ed4fe35e61fe32c179ede",
+      "bytes": 1449
+    },
+    {
+      "name": "cleanup.json",
+      "sha256": "da69df919d97ee0ab8ee9a24bc0b6fb8c70c0f7ac1ae902739e55eef394ed202",
+      "bytes": 259
+    },
+    {
+      "name": "host-positive-after.json",
+      "sha256": "a5ef5f0da2994c57672d27cfc07b92f555ad2a44abb90da747b933315522e403",
+      "bytes": 172
+    },
+    {
+      "name": "host-positive-before.json",
+      "sha256": "a5ef5f0da2994c57672d27cfc07b92f555ad2a44abb90da747b933315522e403",
+      "bytes": 172
+    },
+    {
+      "name": "intent.json",
+      "sha256": "0423eb417a1f65b640163737fbc5f16c2a7b9f90e252711794417110ee6b3d12",
+      "bytes": 1632
+    },
+    {
+      "name": "outside",
+      "sha256": "f9cef29c86d04e27589903b20bfccf98e207eb515a454dd5f1a3cc3763431828",
+      "bytes": 25
+    },
+    {
+      "name": "owned-launch-intent.json",
+      "sha256": "55c029a65c05439d8e36c4864a00bd0f428a44ee8c60c9eeea07bd2be9a9a66d",
+      "bytes": 654
+    },
+    {
+      "name": "owned-started.json",
+      "sha256": "b1fc12d9ee27704acf3214643e344f35c0798a0bcd2c3742c1a8803ac681bba2",
+      "bytes": 55
+    },
+    {
+      "name": "probe-launch-intent.json",
+      "sha256": "605ced9015f146524d411120f4cf002e0a492cc1b53c67facc26c0d414a208bb",
+      "bytes": 1566
+    },
+    {
+      "name": "probe-started.json",
+      "sha256": "0078d5a11381ca3ed25599036199fbac83757fed0e90ad3ca6fea91bb79e3589",
+      "bytes": 55
+    },
+    {
+      "name": "result.json",
+      "sha256": "36543895035b017e854ed652dcfe38142c9b8936f347d1293abf08d461678994",
+      "bytes": 1113
+    },
+    {
+      "name": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "stdout.log",
+      "sha256": "a0468442c1d941f623c44e115b91c6e56430ea7470b50f8ff2af568f3b63fce3",
+      "bytes": 379
+    }
+  ]
+}

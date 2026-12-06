@@ -64,6 +64,14 @@ See `docs/v4/evidence/console-attention-20261204/README.md` and
 require an exact independently admitted boundary before resuming candidate
 execution. This does not disable the trusted fixed broker or erase prior records.
 
+On 2026-12-06, Owner OD-12 authorized the sixteen bridge tests and necessary JS
+environment preparation. A separate, exact Node22 offline/read-only container
+package ran those sixteen cases successfully in author and independent runs;
+see `docs/v4/evidence/bridge-runtime-20261206/README.md`. This is a limited pure-JS
+test path, not admission of the failed M5 profile, Darwin runner, real browser or
+other suites. Preserve the original failures and use the recorded exact inputs,
+local endpoint and independent execution-boundary review when recovering it.
+
 Do not merge main, release, add fees, deploy another host, change permissions, or
 take over unrelated projects without the corresponding authorization. Keep
 historical scoped GO conclusions tied to their original SHA; component checks,

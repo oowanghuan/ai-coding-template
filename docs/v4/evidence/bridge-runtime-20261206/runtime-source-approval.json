@@ -1,0 +1,44 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "time": "2026-12-06T13:50:01.565912+00:00",
+  "commit": "70845f5e875a9ac2ad52d6fbc968c6040d9e03e3",
+  "verdict": "GO_EXACT_AUTHOR_R2_JS_ONLY_RUN_UNDER_OD12",
+  "inputs": [
+    {
+      "path": "docs/v4/evidence/bridge-runtime-20261206/candidate/run-bridge-tests.py.txt",
+      "sha256": "23e4ee436c6ca40bf51f0a47712c9863d956ed4180925ea70865d5d216846f16",
+      "bytes": 11071
+    },
+    {
+      "path": "docs/v4/evidence/bridge-runtime-20261206/candidate/container-preflight.cjs",
+      "sha256": "762d31c570c8f0f91976dc835126e3917371a4c43c508a6ca3d171bfb43e2f14",
+      "bytes": 11003
+    },
+    {
+      "path": "docs/v4/evidence/bridge-runtime-20261206/candidate/node-bridge-adapter.cjs",
+      "sha256": "1a985d56082812f95102948fe9f058f711f9fff994716a5eb75eb8832962f8a7",
+      "bytes": 5093
+    }
+  ],
+  "manifest_sha256": "4a7d83deb5b5a8b6a82273e19258eac40c6bc7843e277793b47468764927c2fd",
+  "previous_known_failure": {
+    "journal_sha256": "c800ab840b45874ba0eff3f808e0d3aad92fa49366f0345f240387919071d290",
+    "stdout_sha256": "ec7eda0a2651946ea3f5df3e3dff421a9014362c76f83bea867e73a6c0e1cc52",
+    "tests_loaded": false,
+    "container_exited_and_removed": true
+  },
+  "network_measurement_revision": [
+    "Fixed nine observed tunnel names only; strict unique bounded netdev with sixteen unsigned64 counters all zero for nonlo",
+    "Bounded valid IPv4 and IPv6 route records; every route interface lo, missing or malformed fails",
+    "Original socket-only-lo + Docker networknone + actual unreachable literal connect retained",
+    "Original caps/NNP/nonroot/readonly/PID/resource/input gates unchanged"
+  ],
+  "new_attempt_reason": "Known completed and cleaned failed preflight, now revised exact measurement; no unknown operation replay",
+  "counts": {
+    "candidate_imports": 0,
+    "candidate_executions": 0,
+    "js_parses": 0,
+    "containers_started_by_reviewer": 0
+  },
+  "runtime_admission": "Pending exact preflight; not M5/B1/native/browser general admission"
+}
