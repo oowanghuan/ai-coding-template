@@ -36,7 +36,8 @@ WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f�
 作者与非作者各5/5通过：连接、拒绝非法来源、草拟登记、正常重启恢复。§16.69新增有限批准、
 重启不重批、过期拒绝，作者和非作者各3/3通过；执行/导出/Gate及完整前端仍未交付。
 12月7日§16.71补齐两条历史回执，20:55自然轮次pending0且忙会话保护生效。
-Worker盘点/准确版本计划47da35c获非作者SOURCE GO；19项运行测试未执行，后继准确隔离验证ready。
+Worker盘点/准确版本计划47da35c的19项单测及3项CLI实际检查，作者与独立复跑均通过（§16.72）。
+当前正在实现Linux固定合成执行接线；前端完整交付仍未完成。
 Ubuntu前台有限CLI基线与原并发失败另记OD-13，尚未接入Linux framework Runner或完整产品。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
@@ -2569,6 +2570,35 @@ wp303-worker-setup-preflight-validation：先固定准确输入、复用已有�
 Linux framework Runner、真实Store首任务/导出/Gate、完整前端仍未交付；此源码项
 不用Linux运行条件作前置阻塞，后继运行条件需真实核验。没有新增Owner裁定请求。
 
+## 16.72 2026-12-07：Worker盘点实际验证与完整本地网站交付责任
+
+原始自然21:10 UTC轮次在Issue #3保持211条且无新增评论时选中
+`wp303-worker-setup-preflight-validation`；原生新turn收到模型输入并实际ACK。
+没有观察到显式start-acceptance，不能把queue日志补写成启动证明；
+[自然轮次](evidence/worker-setup-validation-20261207/pulse-observation/REPORT.md)保留这些区别。
+
+准确产品`47da35c9dfe0751b5789b435dbd2a78f25767e51`，输入manifest
+`f1ca7e865dc102d56406c6204c4f20ef1db380c710d5eb6b86fb28907501afa4`，
+外部固定controller `6fc578567f1467b8c59f0d8b50eca9ceb4a4e15e20cbe9ce1773e7655901ea9f`。
+准确输入/运行域先经非作者审查，再执行作者及独立两次实际验证：各19/19单测、
+3/3实际CLI，零失败/错误/跳过，39项运行域检查通过；输入未变、原容器与派生镜像清理确认。
+第一次R1在封装镜像元数据检查失败，候选执行0；原失败和随后准确镜像清理分别保全。
+Docker Desktop附加固定label后R2只接受该准确label，未放宽为任意配置。
+
+CLI结果是容器内collect成功、两项plan按实际缺项正确blocked；不是Ubuntu宿主观察、
+安装成功或Worker准入。[完整证据与非作者报告](evidence/worker-setup-validation-20261207/README.md)。
+原M5/B1失败、旧授权消耗和unknown记录均保留，不新增会话/供应商调用/费用/合并/发布。
+
+Owner本轮明确：由Project Lead完整搭建并交付可操作的本地网站，用户只做最终验收，
+不得要求用户手工拼组件、改路径或启动各层。`file://`仍为静态入口；交付要提供实际HTTP入口、
+创建任务→确认授权→执行→日志/产物→真实质量结果，以及中断恢复。独立检查或合成结果必须
+明确标识，不能冒充真实Codex Worker或工程验收。上述工作属于既有WP-303目标，不要求重复批准。
+
+下一有限实现已在进行：Linux固定合成runner及原ConsoleExecution可信分发接线，复用原Store、
+operation/CAS、保全与导出；不删除Darwin门禁、不绕external保护、不接收浏览器命令/路径/身份。
+先完成具体代码和准确非作者源码审查，再准确运行域验证，随后串实际HTTP/browser执行与质量旅程。
+整体验收仍incomplete；提供可用入口并实际验收前不得称网站已交付。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3175,28 +3205,57 @@ Linux framework Runner、真实Store首任务/导出/Gate、完整前端仍未�
     {
       "id": "wp303-worker-setup-preflight-validation",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-worker-setup-preflight-source"
       ],
-      "next_action": "Validate the accepted47da35c setup preflight slice: freeze the three exact source/test files plus necessary package init files and a bounded stdlib unittest/CLI harness. Reuse the existing fixed isolated Python container pattern (browser-approval-runtime-20261206/candidate/container-preflight.py and original manifests), verify an already cached exact image and actual no-network/no-credentials/no-host-mount/no-host-port/nonroot limits; do not assume prior browser GO admits new inputs. Obtain non-author exact harness/input/domain review before any candidate execution, then author run and independent rerun of the19 prepared cases, preserve raw failures/results/input hashes and cleanup. If this exact domain cannot be established, record the concrete technical blocker without running candidate. Container observations are not Ubuntu host observations. No SSH, remote installation/login, worker/provider invocation, permission change, image pull, new model session, fees or Store engineering acceptance. Original M5/B1 failures and original consumed scopes remain preserved; this is existing OD09 isolated validation, not a new operational notification grant.",
+      "next_action": "Finite exact container validation delivered: author and independent each19/19 unit methods plus3/3 actual CLI cases, no failures/errors/skips, unchanged inputs and cleanup confirmed. Preserve original R1 packaging failure and separate reconciliation. Continue Linux execution integration; no Ubuntu-host/install/Worker/Alpha acceptance.",
       "acceptance": [
         "Exact non-author input/harness/domain approval before execution; immutable source manifests and no credentials/network/host paths available to candidate",
         "Author and non-author actual results for the19 prepared methods and finite CLI behavior, including missing source/unknown, existing entries, stale observations and original receipt refusal; preserve failures without changing oracle",
         "Raw output and process/container cleanup retained; no installation/registration/runtime/Ubuntu-host/Alpha claim from unit cases; update the original task ledger with result and next bounded Linux integration work"
       ],
-      "updated_at": "2026-12-06T21:01:50.599123+00:00",
+      "updated_at": "2026-12-06T21:38:24.299649+00:00",
       "blocked_reason": "",
       "progress": {
         "checkpoint": "47da35c9dfe0751b5789b435dbd2a78f25767e51",
-        "milestone": "Predecessor SOURCE accepted,19 prepared cases remain NOT_RUN. Concrete next work is exact isolated test packaging/review and finite execution, using existing pattern without inherited admission.",
+        "milestone": "Exact input/harness/domain reviewed before execution.19 unit methods and3 CLI smokes each passed author and non-author; R1 failed before candidate and original effects reconciled; no source change or installation.",
         "evidence_refs": [
-          "docs/v4/evidence/worker-setup-preflight-20261207/independent/review.json",
-          "docs/v4/evidence/browser-approval-runtime-20261206/candidate/container-preflight.py"
+          "docs/v4/evidence/worker-setup-validation-20261207/README.md",
+          "docs/v4/evidence/worker-setup-validation-20261207/independent/REPORT.md",
+          "docs/v4/evidence/worker-setup-validation-20261207/pulse-observation/REPORT.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-linux-synthetic-execution-source",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "in_progress",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-worker-setup-preflight-validation"
+      ],
+      "next_action": "Implement explicit fixed Linux synthetic runner plus trusted ConsoleExecution dispatcher and behavior tests, preserving original Store claim/prepare/run-begin/submit/release/export requests, CAS and unknowns. Keep Darwin/external protections intact; no browser actor/path/command/backend/pins and no generic executor. Obtain exact non-author SOURCE review, then register finite isolated execution and actual HTTP/browser journey. Owner requires us to assemble and deliver the complete working local website; do not ask them to wire components. SOURCE work creates no runtime admission, SSH/provider invocation, new model session, fees, protected merge or release.",
+      "acceptance": [
+        "Concrete Linux fixed synthetic runner and explicit dispatcher reuse original Store and immutable operation provenance",
+        "Prepared positive/negative/timeout/lost-response/restart behavior cases and exact independent SOURCE review; all unrun cases remain marked NOT_RUN",
+        "Next exact runtime and browser delivery steps remain explicit; no full website/Ubuntu Worker/Store acceptance claim from source"
+      ],
+      "updated_at": "2026-12-06T21:38:24.299649+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "66fcdf07fac36c62274cf532cb9b9b117193c4a5",
+        "milestone": "Existing agents implementing runner and original console wiring after exact19+3 setup validation. Owner clarified complete assembled local website delivery responsibility; no user assembly required.",
+        "evidence_refs": [
+          "docs/v4/V4_WORK_PACKAGES.md#1672-2026-12-07worker盘点实际验证与完整本地网站交付责任",
+          "docs/v4/evidence/worker-setup-validation-20261207/README.md"
         ]
       }
     }
@@ -3204,7 +3263,7 @@ Linux framework Runner、真实Store首任务/导出/Gate、完整前端仍未�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "8c244c06e33681872088a41800872aa220ba844edcf8bcc8158b2c6d7279c419",
+    "task_basis_sha256": "b83d2ae752510001a92549bfbc6e35fffa958643cb5437265bef2704000df7fc",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -3215,7 +3274,8 @@ Linux framework Runner、真实Store首任务/导出/Gate、完整前端仍未�
       "docs/v4/evidence/m5-boundary-remediation-20261205/independent/REPORT.md",
       "docs/v4/evidence/console-bridge-deadline-20261206/independent/REPORT.md",
       "docs/v4/evidence/bridge-runtime-20261206/independent/REPORT.md",
-      "docs/v4/evidence/worker-setup-preflight-20261207/README.md"
+      "docs/v4/evidence/worker-setup-preflight-20261207/README.md",
+      "docs/v4/evidence/worker-setup-validation-20261207/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -3278,13 +3338,14 @@ Linux framework Runner、真实Store首任务/导出/Gate、完整前端仍未�
         "minimum_unblock": "Exact finite Ubuntu native CLI baseline ran under OD13 and passed its independent external oracle; original two-way batch failed artifact location and remains failed. This does not integrate the Darwin-only framework Runner or establish Store first-task/Gate/two-provider delivery. Implement and independently validate Linux integration without repeated blanket OD09 approvals.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Setup collect/plan SOURCE47da35c accepted; next exact isolated19-case validation registered ready. Then bounded Linux Runner/Store/typed artifact integration and independent domain/first-task validation; installed/login/baseline evidence alone is not full Worker admission.",
+          "condition": "Setup exact19 unit plus3 actualCLI cases independently passed in isolated container. Linux synthetic runner/ConsoleExecution source now in progress; subsequent exact runtime/browser integration required. Actual Ubuntu provider/Store first-task not yet established.",
           "not_before": null
         },
         "task_ids": [
           "wp303-native-first-delivery",
           "wp303-worker-setup-preflight-source",
-          "wp303-worker-setup-preflight-validation"
+          "wp303-worker-setup-preflight-validation",
+          "wp303-linux-synthetic-execution-source"
         ]
       },
       {
@@ -3307,7 +3368,7 @@ Linux framework Runner、真实Store首任务/导出/Gate、完整前端仍未�
         "minimum_unblock": "Original16 Node cases, exact five native registration cases and exact e22d3123 three finite approval cases passed author/independent. Remaining actual fixture execution/export/Gate requires exact runner domain admission; the existing runner is Darwin-only and cannot run unchanged in the successful Linux browser container. No repeat blanket Owner approval required.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "New exact runner boundary/source proposal and independent admission, followed by actual execution/export/Gate and interruption evidence. Limited browser approval is done; do not rerun it or reuse consumed B1 just to manufacture continuation.",
+          "condition": "Owner requires complete assembled local website and acceptance URL, not user wiring. Implement Linux synthetic runner/dispatcher then exact isolated execution and actual HTTP/browser execution/export/quality/recovery. Component/source GO alone is insufficient.",
           "not_before": null
         },
         "task_ids": [
@@ -3315,7 +3376,8 @@ Linux framework Runner、真实Store首任务/导出/Gate、完整前端仍未�
           "wp303-bridge-deadline-source",
           "wp303-bridge16-node-validation",
           "wp303-browser-registration-runtime",
-          "wp303-browser-finite-approval"
+          "wp303-browser-finite-approval",
+          "wp303-linux-synthetic-execution-source"
         ]
       }
     ]

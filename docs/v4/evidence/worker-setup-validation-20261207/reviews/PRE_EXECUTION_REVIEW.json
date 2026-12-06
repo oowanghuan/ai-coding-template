@@ -1,0 +1,66 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at_utc": "2026-12-06T21:24:00.171362+00:00",
+  "conclusion": "SCOPED_PRE_EXECUTION_GO",
+  "authorized_next_action": "One author attempt through exact outside controller, with independent slot retained pending reconciliation of author outcome; this review itself performs no execution",
+  "product_git_commit": "47da35c9dfe0751b5789b435dbd2a78f25767e51",
+  "controller_sha256": "4096b2e766086126b793c91f2ea78d9870dba8929a810c97d6f4a45edb726196",
+  "manifest_sha256": "f1ca7e865dc102d56406c6204c4f20ef1db380c710d5eb6b86fb28907501afa4",
+  "input_hashes": {
+    "container-preflight.py": "c52fdc3394589b406c5c0a4ef864c48c5e37f39c6c1b6fc890bdbe7c57c6d370",
+    "readonly-sentinel.txt": "78f7a4b6af2dc41e033369bad01e342bb6fca8f1c12dbdd6351debecf5f50f90",
+    "source/framework/local/node_setup.py": "0bc34acbcdc868e8cd5927acf492f5e1a142f8289c01d853f49f03dc48fb2577",
+    "source/scripts/v4_worker_setup.py": "08251ce41a14ec81ebaf619c10a903d6874398cb67c3ea4eeec1c9481126bde1",
+    "source/tests/onboarding/test_node_setup.py": "ed4ae60692a17710c0f6bfd8476e3f3b1bce28bc4c4d9d9ba97c896d65b0642d",
+    "worker-setup-harness.py": "2c41eed213491a7ff697fdab5f32900c98a3d766548f24ee663aaa54f85ef868"
+  },
+  "cached_base_image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "cached_image_inspect_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+  "docker_binary_sha256": "d47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9",
+  "scope": [
+    "Exactly 19 original prepared unit methods, fixed unique identities and no failures/errors/skips/expected failures, plus exactly three finite CLI subprocess observations",
+    "Host stdlib controller packages fixed regular files only; immutable bytes tar uses directory0755/file0444 within image, no host chmod or candidate imports",
+    "Per-role exclusive operation directory and original persisted nonce for seed/test/image ownership; no destructive ownership inferred solely from colliding names",
+    "Stopped seed is inspected created/Pid0/zeroStartedAt/notRunning before and after copying/commit; no seed start/build/RUN/pull",
+    "Derived image must match exact cached base config plus original labels, all seven base layers plus one; candidate preflight pins copied input bytes before loading",
+    "Actual test container read-only root, uid/gid65534, private PID/IPC, network none, capdropALL/NNP, no bind/volume/hostpath/hostport, oneCPU/512MiB/64pids/128MiBtmp+64MiBshm; exact Docker inspect before start",
+    "Candidate start-attach bounded60s; each Docker observation/effect has finite timeout and capped2MiB combined output; CLI children10s plus finite owned cleanup",
+    "Original container identities reconciled after unknown effects; stop/rm only matching original nonce; both container removals required before deleting matching derived image; unknown remains failed, no auto retry",
+    "One literal192.0.2.1:9 negative network canary, no DNS or usable external connection expected; not zero network attempts",
+    "Input before/after hashes, raw logs, exact unique per-case results and actual cleanup required for success"
+  ],
+  "source_review_findings": [
+    {
+      "id": "VAL-R1",
+      "initial": "Fixed name/label could authorize cleanup of an older colliding container after create failure",
+      "resolved": "Fresh persisted original nonce required for every owned object; name collision alone cannot authorize cleanup"
+    },
+    {
+      "id": "VAL-R2",
+      "initial": "Copy into read-only root unavailable; first draft never executed",
+      "resolved": "Never-started seed plus fixed derived image; actual candidate root remains read-only and no host mount"
+    },
+    {
+      "id": "VAL-R3",
+      "initial": "Docker client cleanup errors could interrupt logging/remaining cleanup",
+      "resolved": "Individual poll/kill/wait/close errors retained; loop attempts each owned container and image kept if either unresolved"
+    }
+  ],
+  "checks_performed": [
+    "Full non-author manual source review of controller/preflight/harness and original19tests",
+    "Stdlib AST only; literal constants compared against recorded cached-image inspect",
+    "Six manifest entries rehashed and original three source files compared byte-for-byte with47da35c Git objects",
+    "Actual fixed Docker binary hash, socket type, empty CLI HOME and config bytes inspected read-only"
+  ],
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "container_mutations_by_reviewer": 0,
+  "tests_run": 0,
+  "unresolved_source_findings": [],
+  "limitations": [
+    "Conditional boundary approval, not runtime success; actual inspection/preflight/cleanup must still pass",
+    "No Ubuntu host observation or installation/registration/provider/Worker/Linuxrunner/fullV4/S15 acceptance",
+    "Persistent controller journals protect known operations; unknown effects must be reconciled without a new role/nonce retry",
+    "Base image and Docker daemon are trusted execution dependencies; no claim of general exploit immunity or nested namespace admission"
+  ]
+}

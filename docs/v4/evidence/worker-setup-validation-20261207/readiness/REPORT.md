@@ -1,0 +1,15 @@
+# Read-only runtime and packaging review
+
+At 2026-12-06 21:11 UTC, the explicit existing local Unix Docker endpoint returned client/server 29.10.1 and API 1.57. The binary fingerprint and socket owner matched the prior fixed controller. Cached image `sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4` was present as Linux/arm64. The saved image metadata, fixed configuration and seven ordered base layers appear in observation.json and derived-packaging-contract.json. Only metadata reads occurred.
+
+The least-change runtime uses this fixed cached Python image without launching browser or Playwright. The previous outside-repository browser controller supplies a pattern for explicit endpoint/config, frozen inputs, original intent/CID journals, pre-start container inspection and exact owned cleanup. It is not itself the new test controller, and historical browser GO is not new input admission. Current validation requires a separately frozen and independently reviewed exact controller, harness and input set.
+
+## Source-only packaging assessment
+
+A never-started seed container may receive only fixed `/input` data and be committed to a local derived image. This permits read-only rootfs test inputs with no host bind mount. It is finite test preparation within the authorized task, not permission to execute candidates or broaden worker admission. No seed/commit action was performed by this review.
+
+Keep seed image configuration unchanged except explicitly fixed operation labels; apply the final runtime settings only on the test container. Require the exact seven base layers as an ordered prefix and one added input layer. Prefix equality alone does not prove layer contents: constrain the copy/archive to ordinary files and directories under `/input`, reject traversal, links and special files, check seed `docker diff` against that path allowlist, then verify the exact manifest inside the final domain before candidate loading. Preserve original operation IDs, seed/test/image identity and failures; never retry unknown effects with new IDs. Cleanup only owned test, seed and derived image, retaining the base.
+
+No simpler equally restrictive alternative was established: runtime stdin-to-tmpfs leaves inputs writable without another trusted setup step, and a named volume adds a separate fill/mount lifecycle. This reasoning does not assert a tested Docker archive API failure; no copy into a read-only container was attempted here.
+
+The proposed execution contract retains network-none, read-only root/input, nonroot identity, dropped capabilities, no-new-privileges, default seccomp, no host credentials/sockets/ports/PID/IPC, bounded temporary space and resource/time limits. Metadata collected inside a future container must be labelled container observations, not Ubuntu-host readiness. At this observation the three product files remained source-reviewed at `47da35c9dfe0751b5789b435dbd2a78f25767e51`, with 19 prepared tests and zero runs; later runtime results belong in their own records.

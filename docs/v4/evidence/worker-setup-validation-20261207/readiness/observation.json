@@ -1,0 +1,103 @@
+{
+  "format": "v4-public-runtime-readiness/1",
+  "observed_at": "2026-12-06T21:11:56.329183+00:00",
+  "scope": "Read-only metadata; no image/container mutation or candidate execution. Not new execution admission.",
+  "docker_binary_sha256": "d47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9",
+  "explicit_local_unix_endpoint": true,
+  "socket_is_unix": true,
+  "socket_owner_matches": true,
+  "docker": {
+    "Client": {
+      "Version": "29.10.1",
+      "ApiVersion": "1.57",
+      "Os": "darwin",
+      "Arch": "arm64"
+    },
+    "Server": {
+      "Version": "29.10.1",
+      "ApiVersion": "1.57",
+      "Os": "linux",
+      "Arch": "arm64"
+    }
+  },
+  "image": {
+    "Id": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+    "Os": "linux",
+    "Architecture": "arm64",
+    "Size": 3761251225,
+    "RootFS": {
+      "Layers": [
+        "sha256:9a354992483c962fa69075527e7a2690fd9103f53d2c10af083fb31f24335256",
+        "sha256:4aff305cca15d79431846eb83b1b8b9a5b33f4e84bd0be540fd5354d984562cd",
+        "sha256:b1a98b49c3c5e9cb6691107911ae403a9474ac804572abc91d3d20e5b6e961a9",
+        "sha256:faf6422597f2274f88b687bd7f735de7361d44be3f1b55e3151826f7ef4ca105",
+        "sha256:76fd4ec9d33d54dda2a1e0b76a7b01ea75c15344e734b17825e17bbbd27f43a7",
+        "sha256:86fd9cfb17fac5cc8f535b4559491e54cf5cc973894357164fb9155f58f9c41f",
+        "sha256:de78c07a7b96c4981a5bbc6034c012964bf0bfa6ce1ea45ec8dc53c1907c9f65"
+      ],
+      "Type": "layers"
+    },
+    "Config": {
+      "Cmd": [
+        "/bin/bash"
+      ],
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "LANG=C.UTF-8",
+        "LC_ALL=C.UTF-8",
+        "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright"
+      ],
+      "Labels": {
+        "org.opencontainers.image.version": "24.04"
+      }
+    }
+  },
+  "prior_trusted_controller": {
+    "record": "browser-approval-runtime-20261206/run-browser-tests.py",
+    "sha256": "7f4f40c1c0fc4559a56c360ba56e84d8467f7a9c8669a5de2c904279cac8559a",
+    "scope": "Historical outside-repository controller reference, not current validation controller."
+  },
+  "readonly_commands": [
+    {
+      "operation": "version",
+      "arguments": [
+        "version",
+        "--format",
+        "{{json .}}"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "3b79ce4918c19cf8650f0eb729fd8c4219da4e2f8525cb4fdbdc624c370f1c3c"
+    },
+    {
+      "operation": "images",
+      "arguments": [
+        "image",
+        "ls",
+        "--no-trunc",
+        "--format",
+        "{{json .}}"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d709c88cced7667eabb1727bd0fda50a89cb07542e328fe39908ca82f8b7ff5b"
+    },
+    {
+      "operation": "image",
+      "arguments": [
+        "image",
+        "inspect",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331"
+    }
+  ],
+  "redactions": [
+    "Absolute endpoint/config/home/controller paths omitted.",
+    "Unrelated cached image names and complete client/server diagnostics omitted."
+  ],
+  "source_sha256": {
+    "private_observation": "f90ba02cd1744a241ca146ab2100b95fa1721f38ece7b3076f31d33130df1110",
+    "image_inspect": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+    "docker_version": "3b79ce4918c19cf8650f0eb729fd8c4219da4e2f8525cb4fdbdc624c370f1c3c"
+  }
+}
