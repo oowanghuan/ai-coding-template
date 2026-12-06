@@ -135,3 +135,16 @@ harness and observed evidence are in
 [the recovery evidence](../../docs/v4/evidence/broker-recovery-20261201/README.md).
 Existing installed configuration remains outside Git. Natural delivery, actual
 model ACK, handling and publication are separate live acceptance requirements.
+
+The 2026-12-07 recovery found that two foreground replies had been published but
+were still pending to the installed consumer: a review request lacked the exact
+event marker, and `处理结果` was not a supported receipt role. For a new handling
+reply, use `[Project Lead · 意见处理]` followed immediately by the original exact
+`<!-- v4-pl:COMMENT_ID:SUBJECT_SHA_OR_unbound -->` marker lines. Before publishing,
+check the proposed header against the **installed trusted** parser's pure receipt
+functions; after publishing, read every Issue page and reconcile the original
+events with the same pure selector before refreshing the Owner-read fingerprint.
+Neither operation runs a poll or sends a notification. Do not infer handled from
+ACK, a successful POST, or prose alone; do not broaden parsing to accept arbitrary
+HTML as a repair. Preserve the original replies and observe the next natural run.
+See [the actual recovery](../../docs/v4/evidence/worker-setup-preflight-20261207/recovery/REPORT.md).

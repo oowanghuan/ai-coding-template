@@ -1,0 +1,88 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at_utc": "2026-12-06T20:59:27.430813+00:00",
+  "git_commit": "47da35c9dfe0751b5789b435dbd2a78f25767e51",
+  "conclusion": "SOURCE_GO",
+  "scope": "Exactly three files: bounded node observation, deterministic installation proposals, pure original-plan reconciliation and CLI presentation",
+  "method": "Non-author manual source and prepared-test inspection; stdlib AST parsing and byte/hash/Git-object comparisons only",
+  "inputs": {
+    "framework/local/node_setup.py": {
+      "sha256": "0bc34acbcdc868e8cd5927acf492f5e1a142f8289c01d853f49f03dc48fb2577",
+      "bytes": 18302,
+      "git_object": "47da35c9dfe0751b5789b435dbd2a78f25767e51:framework/local/node_setup.py",
+      "stdlib_ast_parse": "passed",
+      "candidate_imported": false
+    },
+    "scripts/v4_worker_setup.py": {
+      "sha256": "08251ce41a14ec81ebaf619c10a903d6874398cb67c3ea4eeec1c9481126bde1",
+      "bytes": 5012,
+      "git_object": "47da35c9dfe0751b5789b435dbd2a78f25767e51:scripts/v4_worker_setup.py",
+      "stdlib_ast_parse": "passed",
+      "candidate_imported": false
+    },
+    "tests/onboarding/test_node_setup.py": {
+      "sha256": "ed4ae60692a17710c0f6bfd8476e3f3b1bce28bc4c4d9d9ba97c896d65b0642d",
+      "bytes": 14189,
+      "git_object": "47da35c9dfe0751b5789b435dbd2a78f25767e51:tests/onboarding/test_node_setup.py",
+      "stdlib_ast_parse": "passed",
+      "candidate_imported": false
+    }
+  },
+  "revision_history": [
+    {
+      "commit": "921cced4781476eb4686cc219901c13e49740c9d",
+      "conclusion": "REVISE",
+      "finding": "SETUP-R1: missing dpkg database incorrectly copied as missing state to each selected package",
+      "record": "initial-review.json"
+    },
+    {
+      "commit": "47da35c9dfe0751b5789b435dbd2a78f25767e51",
+      "conclusion": "SOURCE_GO",
+      "resolution": "ENOENT source maps to unknown/source_missing package facts; existing database missing selected record remains missing; dedicated prepared regression added"
+    }
+  ],
+  "reviewed_contracts": [
+    "Fixed release/dpkg/meminfo sources with bounded reads and nonregular/symlink/changed-file/error handling; finite fixed lstat tool locations; no PATH execution or arbitrary input paths",
+    "Strict allowlisted output fields, malformed quoting/status preserved as unknown, source absence distinguished from package absence",
+    "Unverified existing CLI preserved; Claude selection remains unknown; wrong-kind/nonexecutable/unresolved symlink dependency observations block proposal",
+    "Exact release catalog and complete observation included in canonical intent/plan fingerprints; no latest resolution, installation, download or package manager",
+    "Deterministic proposal operation ID, exact reconstruction of original proposal, changed observation preserves original operation during reconciliation; every provided receipt including committed requires reconciliation",
+    "Authentication/registration unknown, execution not checked, schedulable false; existing Linux Worker runner not admitted",
+    "CLI collect/plan, human output and optional JSON, no manual input file or secret-bearing raw exception output"
+  ],
+  "prepared_test_methods": [
+    "test_exact_release_plan_is_deterministic_data_and_not_installation",
+    "test_missing_unknown_version_and_latest_do_not_select_release",
+    "test_existing_binary_or_symlink_is_preserved_not_verified_installed",
+    "test_unknown_location_is_not_absence",
+    "test_missing_dependency_cannot_request_unpinned_package_install",
+    "test_unsupported_or_unknown_system_and_other_cli_do_not_gain_admission",
+    "test_changed_observation_retains_original_operation_when_reconciled",
+    "test_original_unknown_or_committed_receipt_never_replans_or_asserts_effects",
+    "test_wrong_receipt_or_rehashed_artifact_modification_rejected",
+    "test_poisoned_extra_fields_or_fact_types_rejected_even_if_rehashed",
+    "test_fixed_reader_rejects_file_size_before_read_and_never_executes",
+    "test_user_symlink_metadata_and_poisoned_program_are_never_executed",
+    "test_fixed_reader_rejects_links_nonregular_and_preserves_read_failure_kinds",
+    "test_fixed_reader_changed_source_is_not_a_stable_observation",
+    "test_collect_uses_fixed_sources_and_drops_unselected_system_metadata",
+    "test_malformed_quotes_and_missing_dpkg_status_remain_unknown",
+    "test_missing_package_database_is_not_evidence_of_package_absence",
+    "test_nonexecutable_wrong_kind_and_unresolved_symlink_dependency_block",
+    "test_cli_collect_and_plan_need_no_input_file_or_json_edit"
+  ],
+  "tests_prepared": 19,
+  "tests_run": 0,
+  "candidate_imports": 0,
+  "candidate_execution": 0,
+  "SSH_calls": 0,
+  "model_calls": 0,
+  "unresolved_source_findings": [],
+  "limitations": [
+    "SOURCE_GO is not runtime authorization or behavior-test evidence",
+    "Operation ID and reconciliation are pure data/semantics only: no durable intent journal, installation receipts, automatic history discovery, installer, rollback executor or PMO store implemented",
+    "Observation fingerprints do not attest node identity, establish an atomic whole-system snapshot or prove executable version/authentication; symlink dependencies conservatively block",
+    "Catalog is the explicitly labelled historical exact artifact record supplied by Lead, not a current upstream lookup or independent compatibility/admission result",
+    "No installation, Worker registration, Ubuntu runner integration, first-task delivery or full V4/Issue15 acceptance claimed"
+  ]
+}

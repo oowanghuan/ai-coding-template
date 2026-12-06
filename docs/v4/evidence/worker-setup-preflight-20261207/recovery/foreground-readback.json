@@ -1,0 +1,37 @@
+{
+  "format": "v4-worker-setup-foreground-recovery/1",
+  "parser_observation": {
+    "at": "2026-12-06T20:47:21.102450+00:00",
+    "checker": "installed trusted readonly review_selection; no poll/no transport",
+    "comments": 210,
+    "prior_209_unchanged": true,
+    "pending": 0,
+    "audit": {
+      "unhandled": [],
+      "unclassified_role_mentions": []
+    },
+    "fingerprint": "28d84496d29318b76f99253e715e3527ca127bc88ad7921d3b5056e048b689ad"
+  },
+  "parser_observation_raw_sha256": "9b22330522f32afecf355400ed8655ff7bced8ce7be5322938b0451f7bee7dc2",
+  "current_full_input_sha256": "2b554471578b5bc0400d3046525fd281c6a56d54a340df1dc5c4409029e89cdc",
+  "independent_saved_input_comparison": {
+    "before_count": 209,
+    "after_count": 210,
+    "changed_prior_ids": [],
+    "added_ids": [
+      7464648786
+    ]
+  },
+  "config_comparison": {
+    "before_sha256": "b5a56862d2c6a471ee6bd2ee3cdfa7da3a2286e7ac4936fcb89d23e8a9302f44",
+    "after_sha256": "290101a2213f7a4131d08237010214d3e59d68119d7d1859f580157bb777f5d1",
+    "changed_top_level_keys": [
+      "owner_ledger_sha256"
+    ],
+    "registered_fingerprint_matches_readback": true
+  },
+  "actor": "Project Lead foreground performed publication/parser/lock-protected refresh; native_readiness only read preserved evidence",
+  "manual_poll_calls": 0,
+  "natural_recovery_observed": false,
+  "limitation": "Foreground readback is not proof of a subsequent scheduled run, activation, model ACK or task completion."
+}

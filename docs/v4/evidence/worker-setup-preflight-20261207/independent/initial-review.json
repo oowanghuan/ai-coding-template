@@ -1,0 +1,21 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at_utc": "2026-12-06T20:57:54.184321+00:00",
+  "git_commit": "921cced4781476eb4686cc219901c13e49740c9d",
+  "scope": "SOURCE ONLY; fixed read-only observation and pure proposal/reconciliation",
+  "conclusion": "REVISE",
+  "candidate_executions": 0,
+  "tests_run": 0,
+  "prepared_test_methods": 18,
+  "finding": {
+    "id": "SETUP-R1",
+    "file": "framework/local/node_setup.py",
+    "description": "Missing /var/lib/dpkg/status yields missing/not_found copied to every package, incorrectly treating unavailable source as known package absence. Preserve unknown package state with source-missing reason. Add source-ENOENT prepared case.",
+    "status": "sent to author and Lead"
+  },
+  "inputs": {
+    "framework/local/node_setup.py": "094158e83e44693ebf3a5d0aeb207027ed6c8a17df1e5c66356a088659e9977e",
+    "scripts/v4_worker_setup.py": "08251ce41a14ec81ebaf619c10a903d6874398cb67c3ea4eeec1c9481126bde1",
+    "tests/onboarding/test_node_setup.py": "9128c5863cf9b770216d93563181a1e97828dff69fbb15804442dad8feec9a25"
+  }
+}

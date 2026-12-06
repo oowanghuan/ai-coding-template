@@ -35,6 +35,9 @@ WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f�
 详见§16.67；这16项不再是NOT_RUN。随后§16.68独立容器中的真实browser/HTTP首段5项
 作者与非作者各5/5通过：连接、拒绝非法来源、草拟登记、正常重启恢复。§16.69新增有限批准、
 重启不重批、过期拒绝，作者和非作者各3/3通过；执行/导出/Gate及完整前端仍未交付。
+12月7日§16.71补齐两条历史回执，20:55自然轮次pending0且忙会话保护生效。
+Worker盘点/准确版本计划47da35c获非作者SOURCE GO；19项运行测试未执行，后继准确隔离验证ready。
+Ubuntu前台有限CLI基线与原并发失败另记OD-13，尚未接入Linux framework Runner或完整产品。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
 最终目标：用户能用同一套供应商无关协议建立研发组织，从目标、任务分配、并行实现、独立评审到可验证交付；会话消失后保全成果并接管。V4 发布须按声明支持的 Profile 完成验收计划，不能用组件数量、PR 数量或文档完成度代表产品完成。
@@ -2531,6 +2534,41 @@ unknown/not_run；不公开地址、登录账户或凭据，不复制旧认证�
 incomplete。完整一站式工具以干净Ubuntu无需手改JSON完成真实首任务为目标，不能以
 本次就绪记录或后续plan-only工具替代最终验收。
 
+## 16.71 2026-12-07：修复已处理意见阻塞，交付Worker盘点/计划源码
+
+Advisor[7464440508](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7464440508)
+指出§16.70 ready项缺认领证据。实际ACK、完整209条回读及原208条正文一致对账后，
+原11轮自然日志说明任务始终可见，但两条已处理意见的回执格式未被安装消费者识别，
+续做停在Advisor/Owner events first。规范[回执7464648786](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7464648786)
+引用原处理补准确角色/event标记；210条全读后仅刷新原已读指纹，原预算/ACK/绑定未变。
+20:55 UTC实际自然轮次pending0、无activation blocker，当前会话忙而deferred/no queue writes。
+[恢复证据](evidence/worker-setup-preflight-20261207/recovery/REPORT.md)区分原阻塞、前台修复和
+自然检查恢复；未手动poll、重投或制造激活。本次源码由Advisor事件后的前台工作交付，
+不算无新评论自动认领，也不关闭#15。
+
+实际完成原有限源码项：framework/local/node_setup.py、scripts/v4_worker_setup.py、
+tests/onboarding/test_node_setup.py。固定非敏感有限观察→确定性准确版本计划→原计划
+纯对账，collect/plan不要求手填JSON，不执行PATH程序、安装、认证或登记。
+已安装/登录/登记/执行准入分层；常见链接入口未核验仍保留并提示关联核对，缺失
+包数据库是unknown/source_missing，不能引导用户重复安装。
+首版921cced因后一问题收到非作者REVISE，修订
+`47da35c9dfe0751b5789b435dbd2a78f25767e51`获准确非作者SOURCE GO。
+[报告及输入](evidence/worker-setup-preflight-20261207/README.md)保留初版意见与19项
+prepared测试；实际测试0/import0，仅标准库AST语法检查。确定性operation只是提案
+标识，未实现持久意图/安装回执、自动历史发现或恢复执行器，不能把反复plan当恢复。
+
+此前Owner前台要求的Ubuntu安装、登录及有限开发基线，按OD-13补记：单任务54.984秒、
+外部oracle6/6；两CLI确实重叠约50.62秒，但原批次产物位置失败；另审位置诊断各6/6
+不改原失败。CPU四进程约302秒、最高报告76°C，非长期上限证明。
+[实测与非作者原报告](evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md)
+保留旧盘点、失败及范围；这条前台工作不能充当接入助手实现或自然续做证据。
+
+现23项18done/4blocked/1ready，整体incomplete。新ready为
+wp303-worker-setup-preflight-validation：先固定准确输入、复用已有隔离Python模式并
+非作者审查运行域，再作者/独立验证19项；不可把前次浏览器GO直接移用于新输入。
+Linux framework Runner、真实Store首任务/导出/Gate、完整前端仍未交付；此源码项
+不用Linux运行条件作前置阻塞，后继运行条件需真实核验。没有新增Owner裁定请求。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3110,27 +3148,55 @@ incomplete。完整一站式工具以干净Ubuntu无需手改JSON完成真实首
     {
       "id": "wp303-worker-setup-preflight-source",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Implement the first source-only slice of the Owner-requested one-stop Ubuntu Worker setup assistant: framework/local/node_setup.py, scripts/v4_worker_setup.py and tests/onboarding/test_node_setup.py. Bounded read-only system/tool observation and deterministic installation-plan data only; user does not hand-edit JSON. Reuse existing installation operation/receipt recovery semantics without expanding project-plan/1 paths or creating another PMO/Store. Fixed observation sources, explicit missing/unknown and exact reviewed-version requirements; no arbitrary paths, shell, PATH command execution, credential/config/environment contents or implicit latest downloads. Show installed/authenticated/registered/execution-admitted separately; existing Darwin runner means Linux execution unsupported until separate implementation/review. Test prepared positive/negative/idempotent planning and changed-observation cases; obtain non-author exact SOURCE review. This item does not import/run candidate, SSH/apt/install/sudo/login/start services/containers/providers, change permissions, create sessions or declare Worker ready. Actual isolated test execution and remote deployment require their own exact reviewed inputs/boundary; no new blanket Owner authorization for ordinary source work.",
+      "next_action": "Finite SOURCE scope accepted at47da35c after independent review. Do not rerun closed browser cases or infer setup execution from source GO. Next registered item validates the exact19 prepared cases in a separately reviewed isolated boundary.",
       "acceptance": [
         "One coherent preflight/plan entry for the existing project, with bounded fixed observations and no secrets or arbitrary execution inputs",
         "Deterministic plan preserves unknown/missing/conflict states, exact version/source requirements and original operation intent; repeated or changed input cannot silently overwrite/renew",
         "Ubuntu inventory never grants Linux runner support, model auth, project write ownership or schedulability; exact non-author source review and prepared tests keep runtime NOT_RUN"
       ],
-      "updated_at": "2026-12-06T18:00:42.747274+00:00",
+      "updated_at": "2026-12-06T21:01:50.599123+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "9460cd11345cbf621262f1af2fac653bebbb9715",
-        "milestone": "Owner requests one-stop Worker initialization and supplies first Ubuntu node; actual readonly SSH inventory recorded. New tool and Linux runner not implemented; source item is finite and needs no remote mutation.",
+        "checkpoint": "47da35c9dfe0751b5789b435dbd2a78f25767e51",
+        "milestone": "Bounded collect/plan CLI and original-plan reconciliation delivered; missing dpkg source corrected to unknown after non-author REVISE. Exact non-author SOURCE GO;19 prepared behavior tests NOT_RUN. Deterministic proposal ID is not durable installation/receipt recovery; no runtime admission or Worker acceptance.",
         "evidence_refs": [
-          "docs/v4/NODE_ONBOARDING.md",
-          "docs/v4/evidence/ubuntu-worker-setup-20261207/NODE_READINESS.md",
-          "docs/v4/evidence/ubuntu-worker-setup-20261207/readonly-observation.json"
+          "docs/v4/evidence/worker-setup-preflight-20261207/README.md",
+          "docs/v4/evidence/worker-setup-preflight-20261207/independent/REPORT.md",
+          "docs/v4/evidence/worker-setup-preflight-20261207/independent/review.json"
+        ]
+      }
+    },
+    {
+      "id": "wp303-worker-setup-preflight-validation",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-worker-setup-preflight-source"
+      ],
+      "next_action": "Validate the accepted47da35c setup preflight slice: freeze the three exact source/test files plus necessary package init files and a bounded stdlib unittest/CLI harness. Reuse the existing fixed isolated Python container pattern (browser-approval-runtime-20261206/candidate/container-preflight.py and original manifests), verify an already cached exact image and actual no-network/no-credentials/no-host-mount/no-host-port/nonroot limits; do not assume prior browser GO admits new inputs. Obtain non-author exact harness/input/domain review before any candidate execution, then author run and independent rerun of the19 prepared cases, preserve raw failures/results/input hashes and cleanup. If this exact domain cannot be established, record the concrete technical blocker without running candidate. Container observations are not Ubuntu host observations. No SSH, remote installation/login, worker/provider invocation, permission change, image pull, new model session, fees or Store engineering acceptance. Original M5/B1 failures and original consumed scopes remain preserved; this is existing OD09 isolated validation, not a new operational notification grant.",
+      "acceptance": [
+        "Exact non-author input/harness/domain approval before execution; immutable source manifests and no credentials/network/host paths available to candidate",
+        "Author and non-author actual results for the19 prepared methods and finite CLI behavior, including missing source/unknown, existing entries, stale observations and original receipt refusal; preserve failures without changing oracle",
+        "Raw output and process/container cleanup retained; no installation/registration/runtime/Ubuntu-host/Alpha claim from unit cases; update the original task ledger with result and next bounded Linux integration work"
+      ],
+      "updated_at": "2026-12-06T21:01:50.599123+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "47da35c9dfe0751b5789b435dbd2a78f25767e51",
+        "milestone": "Predecessor SOURCE accepted,19 prepared cases remain NOT_RUN. Concrete next work is exact isolated test packaging/review and finite execution, using existing pattern without inherited admission.",
+        "evidence_refs": [
+          "docs/v4/evidence/worker-setup-preflight-20261207/independent/review.json",
+          "docs/v4/evidence/browser-approval-runtime-20261206/candidate/container-preflight.py"
         ]
       }
     }
@@ -3138,7 +3204,7 @@ incomplete。完整一站式工具以干净Ubuntu无需手改JSON完成真实首
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "ebf3a3edbb828159eeeba0f80a52d78618e7e2cb2f8fd6b8e6e52a0d596c1477",
+    "task_basis_sha256": "8c244c06e33681872088a41800872aa220ba844edcf8bcc8158b2c6d7279c419",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -3148,7 +3214,8 @@ incomplete。完整一站式工具以干净Ubuntu无需手改JSON完成真实首
       "docs/v4/evidence/console-fixture-launcher-20261205/README.md",
       "docs/v4/evidence/m5-boundary-remediation-20261205/independent/REPORT.md",
       "docs/v4/evidence/console-bridge-deadline-20261206/independent/REPORT.md",
-      "docs/v4/evidence/bridge-runtime-20261206/independent/REPORT.md"
+      "docs/v4/evidence/bridge-runtime-20261206/independent/REPORT.md",
+      "docs/v4/evidence/worker-setup-preflight-20261207/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -3160,13 +3227,14 @@ incomplete。完整一站式工具以干净Ubuntu无需手改JSON完成真实首
         "evidence_refs": [
           "docs/v4/evidence/issue15-task-loop/README.md",
           "docs/v4/evidence/issue15-goal-reconciliation-20261205/README.md",
-          "docs/v4/evidence/browser-approval-runtime-20261206/pulse-observation/REPORT.md"
+          "docs/v4/evidence/browser-approval-runtime-20261206/pulse-observation/REPORT.md",
+          "docs/v4/evidence/worker-setup-preflight-20261207/recovery/REPORT.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Actual no-new-comment finite task selection, native new turn/ACK and delivery recorded on Dec6. Keep broker explicit start-acceptance absence distinct. Remaining candidate promotion/rollback, quota/recovery and complete S15 need actual exact-boundary review/execution evidence; original31 candidate tests remain NOT_RUN.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "15:00 checkpoint reconciled at15:09 UTC+7 in16.62; no new runtime evidence. Recheck on exact candidate isolated-review/admission, promotion/rollback or genuine natural-delivery/quota-recovery evidence, or Owner stop/scope change; source GO alone does not unblock S15.",
+          "condition": "Dec7 canonical foreground receipts cleared two already-handled pending opinions; actual20:55 UTC natural run pending0, ready observed, deferred existing thread active/no queue writes. Check later genuine no-new-comment selection/delivery; do not count this Advisor-triggered foreground source work or replay old advice.",
           "not_before": null
         },
         "task_ids": [
@@ -3202,18 +3270,21 @@ incomplete。完整一站式工具以干净Ubuntu无需手改JSON完成真实首
         "evidence_refs": [
           "docs/v4/evidence/native-boundary-20261203/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
-          "docs/v4/evidence/ubuntu-worker-setup-20261207/NODE_READINESS.md"
+          "docs/v4/evidence/ubuntu-worker-setup-20261207/NODE_READINESS.md",
+          "docs/v4/evidence/worker-setup-preflight-20261207/README.md",
+          "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Independently admit exact native/provider launcher and complete candidate domain under existing authority before real CLI task/Gate; current synthetic runner hard-requires Darwin/sandbox-exec, which Linux B2 cannot supply. No repeated blanket OD09/10/11 approval.",
+        "minimum_unblock": "Exact finite Ubuntu native CLI baseline ran under OD13 and passed its independent external oracle; original two-way batch failed artifact location and remains failed. This does not integrate the Darwin-only framework Runner or establish Store first-task/Gate/two-provider delivery. Implement and independently validate Linux integration without repeated blanket OD09 approvals.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Owner has supplied first Ubuntu node and requested one-stop setup. Continue bounded setup preflight/plan source now; exact Linux launcher isolation/CLI readiness and real first-task/Gate remain separate technical gates. Remote inventory alone does not admit execution.",
+          "condition": "Setup collect/plan SOURCE47da35c accepted; next exact isolated19-case validation registered ready. Then bounded Linux Runner/Store/typed artifact integration and independent domain/first-task validation; installed/login/baseline evidence alone is not full Worker admission.",
           "not_before": null
         },
         "task_ids": [
           "wp303-native-first-delivery",
-          "wp303-worker-setup-preflight-source"
+          "wp303-worker-setup-preflight-source",
+          "wp303-worker-setup-preflight-validation"
         ]
       },
       {
