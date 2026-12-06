@@ -172,16 +172,27 @@ def collect():
         for paragraph in text.split('\n\n'):
             fields = {}
             duplicate = False
+            named_targets = set()
             for line in paragraph.splitlines():
                 key, separator, value = line.partition(': ')
                 if separator and key in ('Package', 'Status', 'Version'):
                     duplicate |= key in fields
                     fields[key] = value
+                    if key == 'Package' and value in packages:
+                        named_targets.add(value)
+            # A later non-target Package field must not hide an earlier target.
+            # Every selected name in an ambiguous paragraph stays unknown even
+            # if a subsequent paragraph has an otherwise valid record for it.
+            if duplicate:
+                for name in named_targets:
+                    packages[name] = _fact(reason='malformed_metadata')
+                seen.update(named_targets)
+                continue
             name = fields.get('Package')
             if name not in packages:
                 continue
             value = fields.get('Version', '')
-            if duplicate or name in seen:
+            if name in seen:
                 packages[name] = _fact(reason='malformed_metadata')
             elif fields.get('Status') == 'install ok installed' and re.fullmatch('[0-9A-Za-z.+:~_-]{1,100}', value):
                 packages[name] = _fact('present', value, 'observed')

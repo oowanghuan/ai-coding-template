@@ -195,6 +195,32 @@ class NodeSetupTests(unittest.TestCase):
         for name in setup.PACKAGES:
             self.assertEqual(result['packages'][name], setup._fact(reason='source_missing'))
 
+    def test_ambiguous_package_names_preserve_every_mentioned_target_as_unknown(self):
+        valid_git = 'Package: git\nStatus: install ok installed\nVersion: 2.53.0\n'
+        for names in (('git', 'other'), ('other', 'git'), ('git', 'python3'), ('git', 'git')):
+            ambiguous = ''.join('Package: ' + name + '\n' for name in names)
+            ambiguous += 'Status: install ok installed\nVersion: 2.53.0\n'
+            for database in (ambiguous, ambiguous + '\n' + valid_git, valid_git + '\n' + ambiguous):
+                with self.subTest(names=names, database=database):
+                    values = {'release': ('ID=ubuntu\nVERSION_ID=26.04\n', None),
+                              'memory': ('MemTotal: 7000000 kB\n', None),
+                              'packages': (database, None)}
+                    with patch.object(setup, '_fixed_bytes', side_effect=lambda key: values[key]), \
+                         patch.object(setup, '_path_fact', return_value=setup._fact('missing', reason='not_found')):
+                        result = setup.collect()
+                    for name in set(names) & set(setup.PACKAGES):
+                        self.assertEqual(result['packages'][name], setup._fact(reason='malformed_metadata'))
+
+    def test_valid_database_without_target_retains_missing_semantics(self):
+        values = {'release': ('ID=ubuntu\nVERSION_ID=26.04\n', None),
+                  'memory': ('MemTotal: 7000000 kB\n', None),
+                  'packages': ('Package: unrelated\nStatus: install ok installed\nVersion: 1.0\n', None)}
+        with patch.object(setup, '_fixed_bytes', side_effect=lambda key: values[key]), \
+             patch.object(setup, '_path_fact', return_value=setup._fact('missing', reason='not_found')):
+            result = setup.collect()
+        for name in setup.PACKAGES:
+            self.assertEqual(result['packages'][name], setup._fact('missing', reason='not_found'))
+
     def test_nonexecutable_wrong_kind_and_unresolved_symlink_dependency_block(self):
         for kind, mode in [('regular', 0o644), ('other', 0o755), ('symlink', 0o777)]:
             facts = observation()
