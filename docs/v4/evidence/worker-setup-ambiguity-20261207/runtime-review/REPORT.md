@@ -1,0 +1,7 @@
+# Independent pre-execution review: dpkg ambiguity revision
+
+**Scoped GO** for one author attempt with controller `8b41178d010174ca63a17506609d6fc68d8525a5a76fd464492168241dadb259`, manifest `6a1f6de2b92cf0affff61aa46b2b205b3936ff5dce6221b13a18c732652412d6` and product source `040f6abb7509837915cfc2c4029da0d375588b20`. The independent slot remains reserved until author outcomes are reconciled.
+
+I independently checked the full incremental diff against reviewed worker-setup R2: six manifest entries, exact Git bytes for all three product inputs, and all 21 expected method names agree between source, harness and controller. The preflight/sentinel are unchanged. The controller retains the exact cached-image, nonce-owned never-started seed/local commit, nonroot read-only network-none/no-host-mount bounds, 60-second attachment and original-identity cleanup. Separate names/directories preserve previous results. The harness adds two exact regressions and bounded failure/output excerpts without weakening test/cleanup/hash acceptance.
+
+Failure trace/output excerpts are length-limited, with whole captured-buffer hashes where supplied; they must not be described as complete raw streams. No candidate was imported or executed by this review. Actual21/21 plus3CLI results, preflight and cleanup still must be observed. Original19-case runtime conclusions retain their original47da35c scope. This is not installer/Worker/provider/browser admission or full V4/Issue15 acceptance.

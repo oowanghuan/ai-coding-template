@@ -1,0 +1,64 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at_utc": "2026-12-06T21:55:10.959671+00:00",
+  "conclusion": "SOURCE_GO",
+  "commit": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
+  "scope": "Two files only: explicitly synthetic fixed local application composition and11prepared in-process session-adapter tests",
+  "inputs": {
+    "framework/lite/console_fixture_app.py": {
+      "git_object": "a0de05eaf0ae19e4a94257cc462ab6233098e56a:framework/lite/console_fixture_app.py",
+      "sha256": "dc5451ac679cd7f6da78936b82a58d839ee897427d6195be2a80952016c44e2c",
+      "bytes": 15582,
+      "stdlib_ast_parse": "passed",
+      "tests_prepared": 0,
+      "tests_run": 0
+    },
+    "tests/console/test_fixture_app.py": {
+      "git_object": "a0de05eaf0ae19e4a94257cc462ab6233098e56a:tests/console/test_fixture_app.py",
+      "sha256": "d631bda07b6a641453c87f88be2cd7aa2a49408e5ae4192e194c175973846ce3",
+      "bytes": 12217,
+      "stdlib_ast_parse": "passed",
+      "tests_prepared": 11,
+      "tests_run": 0
+    }
+  },
+  "review_method": "Manual non-author complete source/test review with existing launcher/bootstrap/Store boundary cross-read; stdlib AST/hash/exact Git-object comparison only",
+  "checked_contracts": [
+    "Actual trusted boundary dependency enters before fresh initialization; unsupported platform/missing boundary refuse and no default environment admission",
+    "Fresh base exclusive; startup original fixed15minute synthetic decision saved before Store effects, no overwrite of existing/partial installation",
+    "Initial empty project-plan payload alone sets synthetic zero-provider budget available; existing verifier, recalculated pins and original apply/journal used, no post-install budget/state rewrite",
+    "Recovery validates original startup identity/times, installation plan/receipt and fixed worker registration; no new plan/operation/decision/expiry or implicit repair",
+    "Original browser register/authorize/execute confirmations remain distinct; sync only supplies original finite authorization inputs and explicitly binds fixed Linux callable",
+    "Lost/incomplete operation remains unresolved; sync failure sticky, unknown invocation not cured by callback rebind, no auto claim/run or acceptance",
+    "No arbitrary browser root/actor/backend/content/provider/command injection; fixture storage/assets/lifetime remain trusted caller choices",
+    "Capability fragment remains once-only in original session, forwarded without new log/transport route; original loopback Host/Origin/capability policies retained"
+  ],
+  "prepared_test_methods": [
+    "test_installed_original_plan_and_worker_receipt_without_grant_or_execution",
+    "test_clean_initialization_recovery_preserves_original_expiry_and_bytes",
+    "test_missing_installation_input_refused_without_repair",
+    "test_missing_boundary_has_no_initialization_effect",
+    "test_boundary_entry_failure_precedes_all_fixture_writes",
+    "test_sync_only_supplies_original_request_then_binds_without_execution",
+    "test_clean_restart_reuses_grant_without_renewal_or_new_operation",
+    "test_injected_registration_unknown_does_not_generate_authorization",
+    "test_injected_execution_unknown_survives_restart_without_callback_binding",
+    "test_already_expired_original_decision_is_not_renewed",
+    "test_sync_failure_is_sticky_without_repeating_preservation"
+  ],
+  "tests_prepared": 11,
+  "tests_run": 0,
+  "candidate_imports": 0,
+  "candidate_execution": 0,
+  "SSH_calls": 0,
+  "new_services_started": 0,
+  "unresolved_source_findings": [],
+  "limitations": [
+    "SOURCE_GO does not authorize application/server/browser execution; next exact frozen package/domain needs separate review",
+    "11prepared tests use actual intended Git/bootstrap/Store plus transparent in-process session adapter and explicit invocation failure injection; no browser/HTTP/worker observed yet",
+    "Budget available and decision_ref are fixed synthetic zero-provider metadata, not live model quota or real project Owner approval",
+    "Immutable provenance here means no automatic replacement by this code, not hostile same-user tamper-proof evidence or distributed writer fencing",
+    "Fixed output does not guarantee arbitrary user acceptance criteria; independent quality/Gate acceptance remains unverified",
+    "This callable composition is not a portable one-stop Worker installer, login/registration deployment, general Linux CLI adapter, complete V4 orIssue15 acceptance"
+  ]
+}

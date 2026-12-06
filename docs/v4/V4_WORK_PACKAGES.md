@@ -2622,13 +2622,34 @@ Owner要求的完整网站正在继续：新增产品启动组合源码
 ConsoleFixtureLauncher，固定合成项目/资源/文档；启动时先持久原15分钟有限决定，
 浏览器分别确认登记/授权/执行。正常恢复不换ID或续期，缺失/partial/unknown不自动修复。
 原初始空fixture预算metadata通过既有安装计划验证/回执落地，未直改已安装Store，
-不把合成预算冒充真实模型额度。此两文件11项测试尚未运行，准确源码审查正在进行。
+不把合成预算冒充真实模型额度。此两文件已获准确非作者SOURCE GO；11项测试尚未运行，真实浏览器准确包另审中。
 
 下一步是准确新包中的11项app检查及真实浏览器register→authorize→execute→export和
 clean restart，直接调用产品入口而非让用户拼Store或注入决定。其后由我们完成可信本地
 访问入口及持久化验证，提供实际URL给Owner。所有组件由项目方搭建，用户不承担接线。
 质量collector当前仍需Darwin边界，Linux页面中的导出/测试结果不得冒充独立Gate通过；
 该完整质量连接与真实CLI Worker仍须继续落实，不以本次42项关闭原总体阻塞或#15。
+
+## 16.74 2026-12-07：Advisor新增dpkg歧义反例修订与原运行GO
+
+实际模型收到并ACK `v4-pl:7465475546:unbound` 与 `v4-pl:7465480818:unbound`，
+全量读取Issue #3至214条。前者关闭旧source_missing意见及ready停滞，但新增
+`Package: git`随后`Package: other`覆盖目标名的静态反例；后者仅认可47da35c在
+ce92f40证据中的19单测/3CLI运行范围，明确不覆盖此新歧义，也不关闭Lite/S15。
+
+准确修订`040f6abb7509837915cfc2c4029da0d375588b20`保留每段所有目标包名；
+重复所选字段时将涉及目标一律记unknown/malformed_metadata并保留seen冲突。
+前后其他有效段不能覆盖歧义。有效数据库确实没有该包仍为missing/not_found。
+新增两个方法，覆盖12种包名/段序组合及真正缺包反例；不把subtests算作额外方法。
+
+非作者准确SOURCE GO及新输入/域审查后，作者/非作者各 **21/21单测＋3/3CLI**，
+39项环境预检、输入未变与原对象清理通过。[修订和实际证据](evidence/worker-setup-ambiguity-20261207/README.md)。
+原19项GO继续绑定47da35c，不追改为新版21项。实际stderr保留3处原regex的
+SyntaxWarning，不声称无warning；当前Python3.12.3中所有断言通过。
+
+该意见已具体处理并按新准确SHA请复核，不因此中断完整本地网站工作，不重放已关闭
+通知、不重置授权/预算。§16.73 Linux42项、a0de05e应用SOURCE和后继浏览器包保持
+各自准确输入/范围；本次盘点修订不偷换正在冻结的浏览器包。
 
 <!-- v4-continuation-ready:v1 -->
 ```json
@@ -3215,21 +3236,20 @@ clean restart，直接调用产品入口而非让用户拼Store或注入决定�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Finite SOURCE scope accepted at47da35c after independent review. Do not rerun closed browser cases or infer setup execution from source GO. Next registered item validates the exact19 prepared cases in a separately reviewed isolated boundary.",
+      "next_action": "Narrow duplicatePackage revision040f6abb independently source-reviewed and actually21+3 verified; request Advisor re-review of newcounterexample. No replay of originalmissingDB/ready-stall closures; continue assembledwebsite.",
       "acceptance": [
         "One coherent preflight/plan entry for the existing project, with bounded fixed observations and no secrets or arbitrary execution inputs",
         "Deterministic plan preserves unknown/missing/conflict states, exact version/source requirements and original operation intent; repeated or changed input cannot silently overwrite/renew",
         "Ubuntu inventory never grants Linux runner support, model auth, project write ownership or schedulability; exact non-author source review and prepared tests keep runtime NOT_RUN"
       ],
-      "updated_at": "2026-12-06T21:01:50.599123+00:00",
+      "updated_at": "2026-12-06T22:04:23.082241+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "47da35c9dfe0751b5789b435dbd2a78f25767e51",
-        "milestone": "Bounded collect/plan CLI and original-plan reconciliation delivered; missing dpkg source corrected to unknown after non-author REVISE. Exact non-author SOURCE GO;19 prepared behavior tests NOT_RUN. Deterministic proposal ID is not durable installation/receipt recovery; no runtime admission or Worker acceptance.",
+        "checkpoint": "040f6abb7509837915cfc2c4029da0d375588b20",
+        "milestone": "Advisor7465475546 new duplicatePackage counterexample fixed after originalsource_missing closure. Non-author SOURCE GO plus separately admitted author/independent21unit+3CLI pass. Original47da35c19+3 GO retained, three SyntaxWarnings preserved; no hostinstallation.",
         "evidence_refs": [
           "docs/v4/evidence/worker-setup-preflight-20261207/README.md",
-          "docs/v4/evidence/worker-setup-preflight-20261207/independent/REPORT.md",
-          "docs/v4/evidence/worker-setup-preflight-20261207/independent/review.json"
+          "docs/v4/evidence/worker-setup-ambiguity-20261207/README.md"
         ]
       }
     },
@@ -3307,14 +3327,15 @@ clean restart，直接调用产品入口而非让用户拼Store或注入决定�
         "Exact isolated author/non-author app and actualbrowser outcomes with real originalStore receipts and cleanup; no ignoredfailures or selfreportedacceptance",
         "Complete localhost hosting source/boundary and persistence are reviewable before activation; provide actualURL only once working; fullquality/CLI scope remains honest"
       ],
-      "updated_at": "2026-12-06T21:54:51.787100+00:00",
+      "updated_at": "2026-12-06T22:04:23.082241+00:00",
       "blocked_reason": "",
       "progress": {
         "checkpoint": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
-        "milestone": "Product app source and11prepared tests committed; actualbrowser harness prepared using productcaller, not manualStore assembly. Non-author source review and separate runtime packaging in progress; no app/browser run yet.",
+        "milestone": "Product app a0de05e and11prepared tests committed with exact non-author SOURCE GO. Frozen new67-input package contains11app tests plus2actualbrowser product journeys; exact externalcontroller review in progress. No app/browser run yet; hosting source separately being assembled.",
         "evidence_refs": [
           "docs/v4/V4_WORK_PACKAGES.md#1673-2026-12-07linux执行接线已实跑继续交付完整本地网站",
-          "docs/v4/evidence/linux-console-execution-20261207/README.md"
+          "docs/v4/evidence/linux-console-execution-20261207/README.md",
+          "docs/v4/evidence/assembled-console-20261207/source-independent/REPORT.md"
         ]
       }
     }
@@ -3322,7 +3343,7 @@ clean restart，直接调用产品入口而非让用户拼Store或注入决定�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "d4112c9e140f89925737039e29f6b8832727ab645ff8f667c28b37faf467f5b8",
+    "task_basis_sha256": "00cd788a6555e409fe04be38420ffa9a693f557ded530939204b9cbd46cbf566",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",

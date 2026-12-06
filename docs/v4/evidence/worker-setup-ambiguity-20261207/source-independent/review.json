@@ -1,0 +1,53 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at_utc": "2026-12-06T21:57:41.142272+00:00",
+  "conclusion": "SOURCE_GO_NARROW_REVISION",
+  "commit": "040f6abb7509837915cfc2c4029da0d375588b20",
+  "advisor_event": "7465475546",
+  "scope": "Two-file incremental duplicate selected dpkg-field/identity repair; no runtime execution",
+  "inputs": {
+    "framework/local/node_setup.py": {
+      "git_object": "040f6abb7509837915cfc2c4029da0d375588b20:framework/local/node_setup.py",
+      "sha256": "912db6c56a6112d9dd5825aade43aa9f1e87442e93fb4867939d5e59b8c889eb",
+      "bytes": 18881,
+      "stdlib_ast_parse": "passed",
+      "prepared_methods": 0,
+      "methods_run": 0
+    },
+    "tests/onboarding/test_node_setup.py": {
+      "git_object": "040f6abb7509837915cfc2c4029da0d375588b20:tests/onboarding/test_node_setup.py",
+      "sha256": "392465e171ae8668bf3cea36ab67f39e4f3f8a1d2b24787654111209bedb8725",
+      "bytes": 16115,
+      "stdlib_ast_parse": "passed",
+      "prepared_methods": 21,
+      "methods_run": 0
+    }
+  },
+  "prior_failure": "A later Package: other field overwrote Package: git before duplicate handling, causing the target record to be ignored and falsely treated as missing",
+  "verified_source_reasoning": [
+    "Record each selected Package name while reading original paragraph, before final fields overwrite",
+    "Any duplicate selected field makes every named target unknown/malformed_metadata; add all these names to seen before continue",
+    "A valid preceding or following record cannot erase the ambiguity: either the duplicate branch overwrites it unknown, or later name-in-seen rejects it",
+    "Distinct target names and repeated same target both retained; duplicate Status/Version with a named target use same branch",
+    "Well-formed database containing only unrelated package retains original missing semantics"
+  ],
+  "prepared_tests": {
+    "total": 21,
+    "added_methods": [
+      "test_ambiguous_package_names_preserve_every_mentioned_target_as_unknown",
+      "test_valid_database_without_target_retains_missing_semantics"
+    ],
+    "ambiguity_variants": 12,
+    "all_run": 0
+  },
+  "method": "Manual non-author exact Git diff and surrounding loop inspection; stdlib AST/hash and Git/current-file equality only",
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "unresolved_findings_in_this_revision": [],
+  "limitations": [
+    "Previous19case runs remain factual scoped evidence of prior47da35c source and do not validate this new revision",
+    "New21methods+3CLI must be executed only after their exact input/harness/controller/domain review",
+    "This is targeted source handling, not a claim of complete Debian control-format parsing or install/Worker/runtime admission",
+    "Frozen browser package a0de05e and priorLinux42 inputs not modified by this review"
+  ]
+}
