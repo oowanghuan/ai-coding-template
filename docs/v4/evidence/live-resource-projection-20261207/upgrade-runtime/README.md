@@ -15,3 +15,7 @@ The original finite decision expired at **22:57:36Z**, without renewal. Both new
 This delivers the bounded local resource-view upgrade. It is not a permanent website, Ubuntu Codex integration, independent engineering acceptance, full Alpha/S15 or closure of Issue #15. Actual host lost-response recovery remains untested. The capability, private original archive and credentials are excluded from public records.
 
 [Independent actual-upgrade review](independent/REPORT.md) confirmed original process exit, actual Docker boundaries, sole original-volume attachments, unchanged helper/input hashes, and the held predecessor lock. It independently rehashed the private original tar; the after-restore equality observation is attributed to the reviewed observer, not a second live-tree capture.
+
+## Later terminal observation
+
+The original deadline stop is now observed: new container exited zero at 23:40:58.044128387Z; supervisor exited zero, the port is closed, original volume retained and no pending/unknown effects found. See [terminal records](deadline/README.md). This updates the earlier running checkpoint without restarting or renewing it.

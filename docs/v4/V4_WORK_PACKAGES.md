@@ -2754,6 +2754,34 @@ restore-only升级器。初版observer异常收尾REVISE已保全，修正后原
 剩余真实Worker/独立quality/Gate、真实恢复及完整S15仍由原goal_review保留；
 未新增供应商调用、费用、权限、主分支合并或发布，未重置审批/续做预算。
 
+## 16.79 2026-12-07：原期限终态已核验，零ready后的质量源码后继
+
+实际收件并ACK Advisor7467142979/7467144271/7467145685/7467147232；完整读取#3共229条，
+前三条分别保持156c原版有限宿主试用、be60同项目资源隔离验证、25831一次原卷升级的
+准确限定GO，不扩为真实丢响应、任意写者隔离、Owner使用或完整Alpha验收。
+第四条主动巡检与#15评论7425162845促使本次前台目标对账；这不是自然零ready触发
+自动拆解成功的证明，不能由本次Advisor通知替代P0该项验收。
+
+原监督会话32039现已实际退出0。只读Docker观察新CID于23:40:58.044128387 UTC
+正常退出0，old/new均exited、PID0；原卷保留仅两个已停附件。原PID4763/5160与新
+controller98949消失，本机18743无监听，原journal stopped且无pending/unknown。
+独立另做新鲜只读核对，结论一致。未重启服务或续执行授权；先前URL已停止服务。
+[原截止后的终态记录](evidence/live-resource-projection-20261207/upgrade-runtime/deadline/README.md)。
+
+对账发现有可安全推进的源码缺口，无需Owner一般研发再批。当前原卷rev1尚无已提交
+用户任务，不能把隔离旅程rev11的导出当成原卷交付；旧quality_handoff明确生成Darwin
+plan，evidence schema约束Darwin、Gate核验Seatbelt policy，现QUALITY_CHECKER只认
+PermissionError。Linux只读挂载/网络拒绝返回不同errno，且整容器隔离不证明候选不能
+改T/receipt/当前case根。因此不复用旧受审结论直接运行Linux collector、不修改平台
+标签来过关。真实Ubuntu CLI及质量执行仍需准确执行域；源码接口无需等待该运行域。
+
+最小后继已登记并实际推进 `wp303-linux-quality-capsule-source`（OD09，现有OD11
+作者/非作者上下文）：固定Linux文档checker与显式profile胶囊，保留原binding和真实
+Git subject/manifest，原Darwin API与checker不改；现旧quality-plan入口拒绝新wrapper，
+不伪造Darwin plan。只做源码与prepared正反用例并独立准确SOURCE复核；不改Gate/schema/
+collector执行、不新建Store/签认、不接真实provider、不把canary当准入。后续精确隔离
+验证与Linux collector/Gate受信receipt域仍单列，不把SOURCE完成记成质量通过。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3473,12 +3501,43 @@ restore-only升级器。初版observer异常收尾REVISE已保全，修正后原
           "docs/v4/evidence/live-resource-projection-20261207/upgrade-runtime/README.md"
         ]
       }
+    },
+    {
+      "id": "wp303-linux-quality-capsule-source",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "in_progress",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-quality-cli",
+        "wp303-linux-synthetic-execution-source"
+      ],
+      "next_action": "Implement SOURCE-only explicit Linux fixed-document capsule/checker over existing original export/binding/Git-manifest builder. Keep original Darwin API/checker unchanged. Linux entry exposes explicit profile wrapper rejected by current Darwin-only quality-plan helper, not a mislabeled Linux plan. No caller-supplied checker/argv, Store acceptance or schema/Gate/collector execution changes. Preserve independently specified oracle as later input; errno canaries must fail on successful unsafe effect/unexpected errno, never claim environment admission. Prepare compatibility/negative tests, obtain exact non-author SOURCE review. No candidate import/execution, hosting restart, renewal, provider/SSH/model session, fees/main merge/release. Then register separate exact isolated validation/domain-review successor in existing ledger.",
+      "acceptance": [
+        "Concrete Linux-profile capsule/checker source preserves original binding and real Git subject/manifest with fixed code; no replacement Store or authority",
+        "Darwin public API/checker bytes preserved; old quality handoff rejects Linux wrapper; no generic argv/checker or forged runtime profile",
+        "Prepared positive/negative tests and independent exact SOURCE review; runtime remains NOT_RUN until exact input/domain review"
+      ],
+      "updated_at": "2026-12-06T23:45:42.967100+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "25831e010f8b99632365f7e043d46b796a860669",
+        "milestone": "Goal reconciliation found a concrete safe source path: existing checker expects Darwin PermissionError; Linux readonly/network errno and protected case-root need explicit fixed profile. Current original hosted rev1 has no completed export; prior isolated rev11 remains separate. Implementation assigned to existing native_readiness context under OD11; root integrates, non-author reviews. No runtime launched.",
+        "evidence_refs": [
+          "docs/v4/LITE_QUALITY_CLI.md",
+          "framework/lite/quality_handoff.py",
+          "framework/quality/CONTRACT.md",
+          "docs/v4/evidence/live-resource-projection-20261207/upgrade-runtime/README.md"
+        ]
+      }
     }
   ],
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "783cce3f5cf596a5b71a5c091fff2403549c68465ac1e855155456e29391ac6b",
+    "task_basis_sha256": "499326cd7768d358ec93b40cd12115034023b2512c89016a522230ed2db29632",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -3588,7 +3647,7 @@ restore-only升级器。初版observer异常收尾REVISE已保全，修正后原
         "minimum_unblock": "Same-project live resources and original-volume local upgrade are now independently validated/delivered with5actualhost observations. Remaining full console needs real Ubuntu CLI and Linux independent quality/Gate; finite synthetic expired-authority view is not completeAlpha. No repeat blanket permission or user component assembly.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Continue existing authorized realWorker/quality integration scope after exact source/input/domain review; preserve original finite service cutoff and data. No synthetic grant renewal inferred from deployment.",
+          "condition": "Explicit Linux quality capsule SOURCE now in progress under OD09; then exact input/domain validation. Linux collector/schema/Gate and protected receipt/case domain remain separate missing prerequisites; do not relabel Darwin or restart expired host trial.",
           "not_before": null
         },
         "task_ids": [
@@ -3599,7 +3658,8 @@ restore-only升级器。初版observer异常收尾REVISE已保全，修正后原
           "wp303-browser-finite-approval",
           "wp303-linux-synthetic-execution-source",
           "wp303-assembled-console-browser",
-          "wp303-live-resources-validation"
+          "wp303-live-resources-validation",
+          "wp303-linux-quality-capsule-source"
         ]
       }
     ]

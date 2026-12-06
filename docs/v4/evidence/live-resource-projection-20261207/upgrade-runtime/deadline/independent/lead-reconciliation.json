@@ -1,0 +1,55 @@
+{
+  "format": "v4-upgrade-deadline-reconciliation/1",
+  "observed_at": "2026-12-06T23:42:21.124421+00:00",
+  "supervisor_tool_session": 32039,
+  "supervisor_exit_code": 0,
+  "tool_exit_chunk": "c97fa1",
+  "receipt": {
+    "cid": "2e156e22871441cf863842bd634bc9a9db583e96873871e4297edd6ee31f28f9",
+    "deadline": 1796600458,
+    "exit_code": 0,
+    "format": "v4-upgrade-service-exit/1",
+    "stopped": true,
+    "volume_preserved": true
+  },
+  "containers": [
+    {
+      "id": "8fb7b8daba0a330c092782da6767d395db25a6d0150dbaa95766398da9da2a6b",
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-06T22:42:38.285650503Z",
+        "FinishedAt": "2026-12-06T23:22:58.232678054Z"
+      }
+    },
+    {
+      "id": "2e156e22871441cf863842bd634bc9a9db583e96873871e4297edd6ee31f28f9",
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-06T23:23:00.720823458Z",
+        "FinishedAt": "2026-12-06T23:40:58.044128387Z"
+      }
+    }
+  ],
+  "original_volume_preserved": true,
+  "only_original_two_stopped_attachments": true,
+  "original_and_upgrade_controller_pids_absent": true,
+  "host_port_18743_has_no_listener": true,
+  "journal_stopped_no_pending_or_unknown": true,
+  "restart_or_authorization_renewal_performed": false
+}

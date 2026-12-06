@@ -1,6 +1,6 @@
 # Same-project live resources: validated and upgraded locally
 
-The exact resource source is `bdf8f55932ac6f3f83de19a9737a5ce6f1baa403` (10 files), unchanged in the frozen Git156c product inputs. The bounded original-volume local service upgrade **actually passed at 2026-12-06T23:23:01Z**. Its private entry was delivered to Owner; the original service deadline remains **23:40:58Z** and the original execution decision remains expired. See [actual upgrade observations](upgrade-runtime/README.md).
+The exact resource source is `bdf8f55932ac6f3f83de19a9737a5ce6f1baa403` (10 files), unchanged in the frozen Git156c product inputs. The bounded original-volume local service upgrade **actually passed at 2026-12-06T23:23:01Z**. Its private entry was delivered to Owner and later stopped normally at the original **23:40:58Z** deadline. The original execution decision remains expired; the old URL is no longer running. See [actual upgrade observations](upgrade-runtime/README.md).
 
 The fixed `resource-status {}` action returns only display fields for the same project as the task panel. It excludes raw Store/operation/grant data, credentials and unknown-operation contents. Missing runtime remains unknown; static worker registration does not establish online availability. The page refreshes after task actions or explicit refresh. Demo/import/clear selections invalidate stale responses. Mutation protocols and uncertainty handling remain unchanged.
 
