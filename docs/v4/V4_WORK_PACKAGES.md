@@ -3448,7 +3448,7 @@ restore-only升级器。初版observer异常收尾REVISE已保全，修正后原
       "id": "wp303-live-resources-validation",
       "wp_id": "WP-303",
       "status": "done",
-      "state": "completed",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
@@ -3478,7 +3478,7 @@ restore-only升级器。初版observer异常收尾REVISE已保全，修正后原
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "1a3b2f63e2fdbd2be10e83d99a35c20f55aa900049b0c443b03cb598275793e1",
+    "task_basis_sha256": "783cce3f5cf596a5b71a5c091fff2403549c68465ac1e855155456e29391ac6b",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
