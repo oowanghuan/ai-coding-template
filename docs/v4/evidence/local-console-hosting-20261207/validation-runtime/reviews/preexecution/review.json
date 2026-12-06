@@ -1,0 +1,42 @@
+{
+  "reviewer": "independent reviewer",
+  "time": "2026-12-06T22:24:46.279280+00:00",
+  "decision": "GO_ONE_AUTHOR_14_GUARD_TESTS",
+  "controller_sha256": "5f2931c85468ef7c6058baf1672cf359a5d18d7b0bb114cb94e59bb0cf731317",
+  "manifest_sha256": "c3a45ac3dbb03c0c33806b6376bede3cd48f746319aa8069931cf80167e96bb4",
+  "inputs": {
+    "container-preflight.py": "f907738a4d228045810e13df83d98bdc24a9679ee86ffb6b4b0fcc87dcbf18ed",
+    "hosting-validation-harness.py": "24417e09be2b4b3d4a623854dc1de83bbae9c61b7493cc1de4be722d432bad33",
+    "hosting.py": "9600a36e5eb1692a7fbacfd23ec0d86733e0b858562c5e3299447788fe5f88f5",
+    "loopback-proxy.py": "d059e9902ffe4516f22bf72fa3b42767a9cc3d67ef5f650f234bd721af5010cc",
+    "readonly-sentinel.txt": "43281ba0767d1acc7ccbdaa7ed10a4a98664b56134ba1766b0a0fca8a48fba1e",
+    "serve-fixture.py": "ae316fa39ecfdefd9084258349f99dab31df7585d19589c981545f401b83ede7",
+    "suite-contract.json": "b5b16ed37c12507ebb90682b8c48ec00801f538addef23977a82f5871de6a071",
+    "test_hosting_contract.py": "659519159060702b49336d9e7960285d42b49be51bab110de7c4277e9b63e17f",
+    "test_loopback_proxy.py": "4c2a4620f76d16029f7737ba55ee8823a09c625fe95b662e9ffd63d686274e71"
+  },
+  "findings_closed": [
+    {
+      "finding": "Controller BASE accidentally referenced old Linux test root",
+      "fix": "Exact separate local-console-hosting-20261207/validation root now used."
+    },
+    {
+      "finding": "Controller result format had duplicated validation token",
+      "fix": "Matches actual v4-hosting-validation/1 exactly."
+    }
+  ],
+  "scope": [
+    "Nine fake socket/forwarder tests and five runpy/mocked seed contract tests only.",
+    "No host candidate import; only original cached-image no-host-mount/volume/port isolated container.",
+    "Exact14methodIDs, all pass and no skips/errors/expectedfailures; unchanged9input hashes and cleanup required.",
+    "Originalseed nonce lifecycle, derivedconfig/layers, nonroot readonly networknone capdropNNP memory512CPU1pid64tmp128shm64 unchanged.",
+    "180sec attach and bounded output; no fake result acceptance, unknown effects retained."
+  ],
+  "actual_executions_this_review": 0,
+  "not_covered": [
+    "Actual named volume",
+    "Actual host loopback listener and Docker-exec relay",
+    "Service initialization/start/stop/restart",
+    "Provider or engineering acceptance"
+  ]
+}

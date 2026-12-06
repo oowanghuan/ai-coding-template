@@ -1,0 +1,200 @@
+"""Trusted host byte relay: fixed loopback route, no candidate import or logs.
+
+The caller owns the exact Docker boundary and durable forwarding journal. A
+successful socket send is transport observation only, never model/user ACK.
+Uncertain mutation forwarding stops this listener; there is no retry/rebind.
+"""
+import hashlib
+import hmac
+import json
+import re
+import socket
+import time
+
+ORIGIN = 'http://127.0.0.1:18743'
+HOST = '127.0.0.1:18743'
+TARGETS = {'/', '/index.html', '/model.js', '/demo.js', '/app.js', '/task-flow.js',
+           '/local-bridge.js', '/styles.css'}
+READ = {'describe', 'status', 'quality-status', 'execution-status'}
+WRITE = {'draft', 'register', 'authorize', 'execute-fixture'}
+HEADER_LIMIT = 16384
+BODY_LIMIT = 128 * 1024
+FORWARD_HEADERS = {'host', 'origin', 'content-type', 'content-length',
+                   'sec-fetch-site', 'sec-fetch-mode', 'sec-fetch-dest'}
+RESPONSE_LIMIT = 2 * 1024 * 1024
+RESPONSE_HEADERS = {'server', 'date', 'content-type', 'content-length', 'cache-control',
+    'pragma', 'x-content-type-options', 'x-frame-options', 'referrer-policy',
+    'cross-origin-resource-policy', 'cross-origin-opener-policy', 'content-security-policy', 'connection'}
+
+
+def _pairs(lines):
+    pairs = []; seen = set()
+    for line in lines:
+        name, separator, value = line.partition(b':')
+        if (not separator or not re.fullmatch(rb'[A-Za-z0-9-]+', name)
+                or any(n < 32 or n > 126 for n in value)):
+            raise ValueError('header shape')
+        key = name.decode().lower()
+        if key in seen:
+            raise ValueError('duplicate header')
+        seen.add(key); pairs.append((key, value.strip().decode('ascii')))
+    return pairs
+
+
+def _unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('duplicate JSON key')
+        result[key] = value
+    return result
+
+
+def request(connection, capability):
+    deadline = time.monotonic() + 5
+    data = bytearray()
+    while b'\r\n\r\n' not in data:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise ValueError('read timeout')
+        connection.settimeout(remaining)
+        chunk = connection.recv(min(4096, HEADER_LIMIT + 1 - len(data)))
+        if not chunk:
+            raise ValueError('incomplete headers')
+        data.extend(chunk)
+        if len(data) > HEADER_LIMIT:
+            raise ValueError('header budget')
+    head, body = bytes(data).split(b'\r\n\r\n', 1)
+    lines = head.split(b'\r\n')
+    if len(lines) > 65 or len(lines[0]) > 2048:
+        raise ValueError('header count')
+    match = re.fullmatch(rb'(GET|POST) ([!-~]+) HTTP/1\.[01]', lines[0])
+    if not match:
+        raise ValueError('method')
+    method, target = (part.decode('ascii') for part in match.groups())
+    if not (method == 'GET' and target in TARGETS or method == 'POST' and target == '/api/flow'):
+        raise ValueError('fixed route')
+    pairs = _pairs(lines[1:]); headers = dict(pairs)
+    if (headers.get('host') != HOST
+            or set(headers) & {'transfer-encoding', 'content-encoding', 'expect', 'upgrade'}):
+        raise ValueError('host/framing')
+    length = headers.get('content-length', '0')
+    if not re.fullmatch('[0-9]{1,9}', length) or int(length) > BODY_LIMIT:
+        raise ValueError('body budget')
+    size = int(length)
+    if method == 'GET' and size or method == 'POST' and 'content-length' not in headers:
+        raise ValueError('body framing')
+    while len(body) < size:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise ValueError('read timeout')
+        connection.settimeout(remaining)
+        chunk = connection.recv(min(65536, size - len(body)))
+        if not chunk:
+            raise ValueError('incomplete body')
+        body += chunk
+    if len(body) != size:
+        raise ValueError('extra pipelined bytes')
+    action = None
+    if method == 'POST':
+        if (headers.get('origin') != ORIGIN
+                or headers.get('content-type', '').lower() not in ('application/json', 'application/json; charset=utf-8')
+                or not hmac.compare_digest(headers.get('authorization', ''), 'Bearer ' + capability)):
+            raise ValueError('origin/capability')
+        value = json.loads(body.decode('utf-8'), object_pairs_hook=_unique,
+                           parse_constant=lambda _: (_ for _ in ()).throw(ValueError('nonfinite')))
+        if (type(value) is not dict or set(value) != {'action', 'payload'}
+                or type(value['action']) is not str or value['action'] not in READ | WRITE
+                or type(value['payload']) is not dict):
+            raise ValueError('request shape')
+        action = value['action']
+    # Forward only required original headers; never pass unrelated localhost
+    # cookies, proxy credentials or referrer data into the credentialless domain.
+    # Host/Origin/POST bearer/body remain original, not inferred or rewritten.
+    wire = (method + ' ' + target + ' HTTP/1.0\r\n').encode()
+    wire += b''.join((name + ': ' + val + '\r\n').encode('ascii') for name, val in pairs if name in FORWARD_HEADERS or method == 'POST' and name == 'authorization')
+    wire += b'Connection: close\r\n\r\n' + body
+    return wire, action, hashlib.sha256(body).hexdigest()
+
+
+def response(raw):
+    if len(raw) > RESPONSE_LIMIT + HEADER_LIMIT:
+        raise ValueError('response budget')
+    head, separator, body = raw.partition(b'\r\n\r\n')
+    lines = head.split(b'\r\n')
+    match = re.fullmatch(rb'HTTP/1\.0 ([0-9]{3}) [\x20-\x7e]{0,80}', lines[0])
+    if not separator or len(head) > HEADER_LIMIT or len(lines) > 65 or not match:
+        raise ValueError('response shape')
+    status = int(match[1])
+    if status not in {200, 400, 401, 403, 404, 405, 409, 411, 413, 415, 431, 500}:
+        raise ValueError('response status')
+    headers = dict(_pairs(lines[1:]))
+    length = headers.get('content-length', '')
+    if (not set(headers) <= RESPONSE_HEADERS or headers.get('connection') != 'close'
+            or not re.fullmatch('[0-9]{1,9}', length) or int(length) != len(body)
+            or len(body) > RESPONSE_LIMIT or headers.get('cache-control') != 'no-store'
+            or headers.get('x-content-type-options') != 'nosniff'):
+        raise ValueError('response framing/security')
+    # All values have passed ASCII/CRLF/duplicate rejection. No redirects/cookies.
+    return raw
+
+
+class Proxy:
+    def __init__(self, *, capability, forward, begin, delivered, uncertain):
+        if not re.fullmatch('[0-9a-f]{64}', capability):
+            raise ValueError('fixed capability')
+        self.capability = capability
+        self.forward, self.begin, self.delivered, self.uncertain = forward, begin, delivered, uncertain
+        self.stopped = False
+        self.listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        try:
+            # Reclaim only TIME_WAIT from the prior closed listener. Never set
+            # SO_REUSEPORT: an active listener conflict must still fail closed.
+            self.listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            self.listener.bind(('127.0.0.1', 18743))  # No alternate port or external bind.
+            self.listener.listen(8)
+            self.listener.settimeout(0.25)
+        except BaseException:
+            self.listener.close()
+            raise
+
+    def serve_once(self):
+        if self.stopped:
+            return
+        try:
+            connection, _ = self.listener.accept()
+        except socket.timeout:
+            return
+        dispatched = False
+        with connection:
+            try:
+                wire, action, body_sha = request(connection, self.capability)
+            except Exception:
+                try:
+                    connection.settimeout(1)
+                    connection.sendall(b'HTTP/1.0 400 Bad Request\r\nContent-Type: application/json\r\n'
+                        b'Content-Length: 39\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\n'
+                        b'Connection: close\r\n\r\n{"ok":false,"error":"request_rejected"}')
+                except OSError:
+                    pass
+                return
+            try:
+                if action in WRITE:
+                    dispatched = True  # Preservation uncertainty itself must stop forwarding.
+                    self.begin(action, body_sha)
+                raw = response(self.forward(wire))
+                connection.settimeout(5)
+                connection.sendall(raw)
+                if dispatched:
+                    self.delivered()
+            except BaseException:
+                if dispatched:
+                    self.stopped = True
+                    self.uncertain()
+                # Never reflect docker stderr, request, capability or candidate error.
+                return
+
+    def close(self):
+        self.stopped = True
+        self.capability = None
+        self.listener.close()

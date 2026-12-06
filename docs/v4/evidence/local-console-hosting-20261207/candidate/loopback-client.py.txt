@@ -1,0 +1,90 @@
+"""Fixed one-request container client. No candidate imports or selectable target."""
+import os
+import re
+import select
+import socket
+import sys
+import time
+
+ORIGIN = '127.0.0.1:18743'
+TARGETS = {'/', '/index.html', '/model.js', '/demo.js', '/app.js', '/task-flow.js',
+           '/local-bridge.js', '/styles.css'}
+LIMIT = 128 * 1024 + 16384 + 2048
+RESPONSE_LIMIT = 2 * 1024 * 1024 + 16384
+
+
+def main():
+    if sys.argv != ['/input/loopback-client.py']:
+        raise ValueError('fixed entry')
+    deadline = time.monotonic() + 5
+    chunks = bytearray()
+    while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0 or not select.select([0], [], [], remaining)[0]:
+            raise ValueError('input timeout')
+        block = os.read(0, min(65536, LIMIT + 1 - len(chunks)))
+        if not block:
+            break
+        chunks.extend(block)
+        if len(chunks) > LIMIT:
+            raise ValueError('input size')
+    head, separator, body = bytes(chunks).partition(b'\r\n\r\n')
+    lines = head.split(b'\r\n')
+    if not separator or len(head) > 16384 or len(lines) > 65 or len(lines[0]) > 2048:
+        raise ValueError('request shape')
+    match = re.fullmatch(rb'(GET|POST) ([!-~]+) HTTP/1\.0', lines[0])
+    if not match:
+        raise ValueError('request line')
+    method, target = (value.decode('ascii') for value in match.groups())
+    if not (method == 'GET' and target in TARGETS or method == 'POST' and target == '/api/flow'):
+        raise ValueError('fixed route')
+    headers = {}
+    for row in lines[1:]:
+        name, sep, value = row.partition(b':')
+        if (not sep or not re.fullmatch(rb'[A-Za-z0-9-]+', name)
+                or any(n < 32 or n > 126 for n in value)):
+            raise ValueError('header')
+        key = name.decode().lower()
+        if key in headers or key in ('transfer-encoding', 'content-encoding', 'expect', 'upgrade'):
+            raise ValueError('framing')
+        headers[key] = value.strip().decode('ascii')
+    allowed = {'host', 'origin', 'authorization', 'content-type', 'content-length',
+               'sec-fetch-site', 'sec-fetch-mode', 'sec-fetch-dest', 'connection'}
+    if not set(headers) <= allowed or method == 'GET' and 'authorization' in headers:
+        raise ValueError('unexpected forwarded header')
+    length = headers.get('content-length', '0')
+    if (headers.get('host') != ORIGIN or not re.fullmatch('[0-9]{1,9}', length)
+            or int(length) != len(body) or len(body) > 128 * 1024
+            or method == 'GET' and body or headers.get('connection') != 'close'):
+        raise ValueError('fixed framing')
+    if method == 'POST' and (headers.get('origin') != 'http://' + ORIGIN or 'content-length' not in headers):
+        raise ValueError('fixed origin')
+    deadline = time.monotonic() + 90
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as connection:
+        connection.settimeout(5)
+        connection.connect(('127.0.0.1', 18743))
+        connection.settimeout(max(0.001, deadline - time.monotonic()))
+        connection.sendall(chunks)
+        response = bytearray()
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise ValueError('response deadline')
+            connection.settimeout(remaining)
+            block = connection.recv(min(65536, RESPONSE_LIMIT + 1 - len(response)))
+            if not block:
+                break
+            response.extend(block)
+            if len(response) > RESPONSE_LIMIT:
+                raise ValueError('response size')
+    sys.stdout.buffer.write(response)
+    sys.stdout.buffer.flush()
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except BaseException:
+        # No raw request/header/body/socket exception content in logs.
+        sys.stderr.write('fixed_loopback_forward_failed\n')
+        raise SystemExit(2)

@@ -1,0 +1,17 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "at": "2026-12-06T22:34:35.502446+00:00",
+  "decision": "REVISE_BEFORE_LIVE_SERVICE",
+  "observer_sha256": "1c1dc909bc93275c455fde0540610be6942b74eb652bfb086e200a538d82e0d3",
+  "candidate_execution_count": 0,
+  "finding": "Immediate host same-port restart after active Connection:close HTTP responses can encounter prior socket TIME_WAIT; current Proxy binds without SO_REUSEADDR. This threatens the required clean sameCID restore and would consume original once-operation into unknown.",
+  "requested": "Review a minimal host-only SO_REUSEADDR fixedloopback configuration (not SO_REUSEPORT), preserving refusal of an active conflicting listener; or implement an explicitly bounded pre-restore waiting strategy without retrying a failed original start. Update exact pins/tests before running.",
+  "scope_reviewed": [
+    "prepare once/fresh once/restore once",
+    "GET and capability describe only; bad origin and old capability negative",
+    "four fixed original paths archive parsed in memory without extraction",
+    "sameCID/nonce/image/volume/expiry/record hashes",
+    "no task mutation or live lost-response simulation",
+    "URL confined to attached pipe and final local output"
+  ]
+}

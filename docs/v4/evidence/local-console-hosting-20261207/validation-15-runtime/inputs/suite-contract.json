@@ -1,0 +1,36 @@
+{
+  "format": "v4-hosting-validation-suites/1",
+  "source_sha": "hosting-R4-reuseaddr-SOURCE",
+  "suites": [
+    {
+      "module": "test_loopback_proxy",
+      "class": "ProxyTests",
+      "path": "test_loopback_proxy.py",
+      "methods": [
+        "test_arbitrary_routes_and_oversized_bodies_are_rejected",
+        "test_exact_origin_capability_and_body_are_forwarded_without_new_route",
+        "test_foreign_null_origin_wrong_capability_and_duplicate_headers_rejected",
+        "test_forward_timeout_preserves_unknown_and_never_retries",
+        "test_intent_precedes_forward_and_delivery_is_transport_only",
+        "test_post_forward_browser_disconnect_preserves_unknown",
+        "test_read_only_disconnect_does_not_claim_mutation_or_poison_next_request",
+        "test_response_rejects_cookie_redirect_duplicate_and_body_mismatch",
+        "test_time_wait_reuse_only_and_active_listener_conflict_closes_without_fallback",
+        "test_unrelated_localhost_cookies_and_proxy_credentials_never_cross_boundary"
+      ]
+    },
+    {
+      "module": "test_hosting_contract",
+      "class": "HostingContractTests",
+      "path": "test_hosting_contract.py",
+      "methods": [
+        "test_runpy_extra_arguments_are_rejected_before_reading_startup_input",
+        "test_runpy_passes_exact_serve_argv_zero_before_reading_startup_input",
+        "test_seed_identity_and_nonce_changes_never_become_new_originals",
+        "test_seed_observation_retains_each_stage_and_same_original_identity",
+        "test_seed_started_after_initial_observation_fails_before_or_after_commit"
+      ]
+    }
+  ],
+  "expected_test_count": 15
+}

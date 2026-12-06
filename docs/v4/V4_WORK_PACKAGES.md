@@ -37,7 +37,7 @@ WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f�
 重启不重批、过期拒绝，作者和非作者各3/3通过；执行/导出/Gate及完整前端仍未交付。
 12月7日§16.71补齐两条历史回执，20:55自然轮次pending0且忙会话保护生效。
 Worker盘点/准确版本计划47da35c的19项单测及3项CLI实际检查，作者与独立复跑均通过（§16.72）。
-Linux固定合成执行接线7b290531已实际验证：作者/非作者各42/42；完整启动入口实际11项和两条浏览器旅程作者/独立均通过（§16.75），本地hosting仍待验证，前端完整交付未完成。
+Linux固定合成执行接线7b290531已实际验证：作者/非作者各42/42；完整启动入口实际11项和两条浏览器旅程作者/独立均通过（§16.75），本地合成试用已提供并完成有限同卷重启观察（§16.76），完整前端/真实CLI/Gate仍未交付。
 Ubuntu前台有限CLI基线与原并发失败另记OD-13，尚未接入Linux framework Runner或完整产品。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
@@ -2673,6 +2673,36 @@ runpy入口、从未启动seed证据、每次启动重新预检三项意见已�
 固定合成旅程不等同于真实 Ubuntu Codex Worker、Linux quality/Gate、完整Alpha或S15。
 现有页头快照状态与下方真实任务状态并列，整站实时投影及可用性仍需完善。
 
+## 16.76 2026-12-07：已提供本地合成试用入口，继续同项目资源接线
+
+Advisor 7466335196/7466336531/7466337848分别给040f6abb的dpkg歧义修订、
+7b290531的固定Linux Store/导出链、a0de05e的隔离浏览器旅程限定GO。
+全分页前台读取并在7466358685统一处理；通知7466335196实际ACK，另两条前台处理
+不伪造通知ACK。原21＋3、42、11＋2与各自原失败/SHA保持，不扩大到Alpha/S15。
+
+本机 `127.0.0.1:18743` 已实际提供固定合成任务网页，能力入口只在Owner私密会话
+交付，不写入Git或Issue。一次prepare/fresh启动后实测页面200、原能力describe、
+错误Origin拒绝；随后停止原实例、同CID/同卷恢复，拒绝旧能力并确认七份原记录
+在停止前/停止后/恢复后的哈希相同。七项有限观察均通过，未消耗留给Owner的任务。
+原启动决定有效到 **2026-12-06 22:57:36 UTC**，恢复没有续期；服务约3500秒后自然
+停止，原卷保留。这是一次有期限的合成试用交付，不是长期服务或完整V4交付。
+[准确服务源码、保护测试及实际观察](evidence/local-console-hosting-20261207/README.md)。
+
+已审新域明确含准确受信宿主标准库控制器/loopback代理与独占Docker local卷，
+产品候选仍在只读、无外网/宿主挂载/凭据的非root容器；不沿用旧零宿主代码/零卷GO。
+原14保护检查作者/独立通过；新增同端口SO_REUSEADDR限定修订后同组15检查分别通过，
+各38实际预检与原对象清理确认，保留1条SyntaxWarning，不把重复运行计成29项。
+首次observer在效果前因系统Python的78硬链接被拒绝，原失败保留；仅准确系统路径、
+root所有权/no022与原哈希的例外另审后运行，其他输入仍要求单链接。
+实际丢响应负例未运行；原mock检查不能替代宿主未知效果恢复验收。
+
+资源总览的新准确源码`bdf8f55932ac6f3f83de19a9737a5ce6f1baa403`已有非作者
+SOURCE限定GO：只读白名单投影、同项目绑定及操作后刷新，手动导入/演示避免旧异步响应
+覆盖。10项Python/12项JS仅准备，原25项JS未重跑。当前运行包仍为a0de05e，代理未
+包含resource-status，不能声称这项已上线。[新源码及下一有限验证](evidence/live-resource-projection-20261207/README.md)。
+继续准确代理只读增量、隔离实测、原卷安全升级；真实Ubuntu Codex领活、Linux质量/Gate、
+额度恢复和完整无人干预交付仍是明确差距。没有Owner验收动作，#15保持开放。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2935,7 +2965,7 @@ runpy入口、从未启动seed证据、每次启动重新预检三项意见已�
         "Non-author exact-source review and independent edge-case verification; browser layout explicitly unverified"
       ],
       "updated_at": "2026-12-06T16:38:42.393464+00:00",
-      "blocked_reason": "Project Lead: fixed synthetic Linux execution/export and assembled browser11+2 now passed independently. Complete console still lacks validated user-accessible hosting/persistence, Linux quality/Gate, real CLI integration and coherent live resource projection; component progress does not close the full console acceptance. Original failed M5/B1 remain preserved.",
+      "blocked_reason": "Project Lead: bounded localhost synthetic trial with original persistence is delivered, but full console still needs validated same-project live resource view, realCLI and Linux independent quality/Gate. Exact existingM5/B1 failures remain preserved.",
       "progress": {
         "checkpoint": "3c3bf1019063dc10e196c778510d29259f0981e4",
         "milestone": "Advisor missing/malformed blocker detail contradiction corrected; 4 full detail cases prepared/not_run, exact source reviewed; runtime remains BLOCKED",
@@ -3335,30 +3365,58 @@ runpy入口、从未启动seed证据、每次启动重新预检三项意见已�
     {
       "id": "wp303-assembled-console-browser",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "in_progress",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-linux-synthetic-execution-source"
       ],
-      "next_action": "Complete already-authorized local website hosting over reviewed assembled app a0de05e. Browser author/non-author each11+2 now pass; preserve R1/R2 PID failures and R3 screenshot failure. Freeze and independently review exact hosting controller/inputs/loopback proxy/persistent volume, run14 prepared checks, then actual bounded prepare/start/GET/origin/stop/restart with original provenance unchanged. Deliver working localhost URL without user assembly; retain finite synthetic decision/expiry and explicit unfinished Linuxquality/Gate/realUbuntuCLI scope. No provider/model session, fees, main merge or release.",
+      "next_action": "Bounded synthetic browser and local hosting trial delivered. Preserve original service/volume/finite expiry; continue separately recorded live-resource validation and exact upgrade, not automatic renewal or full-product acceptance.",
       "acceptance": [
         "Product caller assembles original installation/Store/launcher and preserves original finite decision beforeeffects; no auto renewal/regrant/reexecution",
         "Exact isolated author/non-author app and actualbrowser outcomes with real originalStore receipts and cleanup; no ignoredfailures or selfreportedacceptance",
         "Complete localhost hosting source/boundary and persistence are reviewable before activation; provide actualURL only once working; fullquality/CLI scope remains honest"
       ],
-      "updated_at": "2026-12-06T22:22:42.866810+00:00",
+      "updated_at": "2026-12-06T22:46:08.165433+00:00",
       "blocked_reason": "",
       "progress": {
         "checkpoint": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
-        "milestone": "Actual assembled product11 app checks and2 native browser flows pass author and non-author at exact R4 package; source a0de05e unchanged, original Store/decision/receipts/restart preserved. R1/R2 failed PID64 and R3 artifact failure retained. Local hosting implementation reviewed with three fixes; exact hosting domain/test validation next; no user URL yet.",
+        "milestone": "Author/non-author11+2 actual browser passed; host proxy guards15 passed independently; reviewed one actual host prepare/fresh/stop/sameCIDrestore observation passed7 limited checks, original seven byte hashes/expiry unchanged. Private URL delivered; service3500s, original grant expires2026-12-06T22:57:36Z. FullV4/realCLI/Gate and actuallostresponse remain unaccepted.",
         "evidence_refs": [
           "docs/v4/V4_WORK_PACKAGES.md#1673-2026-12-07linux执行接线已实跑继续交付完整本地网站",
           "docs/v4/evidence/linux-console-execution-20261207/README.md",
           "docs/v4/evidence/assembled-console-20261207/source-independent/REPORT.md",
-          "docs/v4/evidence/assembled-console-20261207/README.md"
+          "docs/v4/evidence/assembled-console-20261207/README.md",
+          "docs/v4/evidence/local-console-hosting-20261207/README.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-live-resources-validation",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-assembled-console-browser"
+      ],
+      "next_action": "Validate accepted-source bdf8f55932ac6f3f83de19a9737a5ce6f1baa403 same-project readonly resource projection. Prepare exact new host-proxy READ resource-status with empty payload and readonly failure/no-latch tests; freeze10 Python+12 JS plus original25 JS and native same-project browser refresh/import generation cases. Obtain non-author exact source/input/domain review before candidate execution; use existing isolated cached domain, no provider or new model session. Only after actual author/independent results prepare reviewed original-volume upgrade: reconcile/stop original hosting writers, preserve Store/startup/requests/operations/expiry/unknowns, no fresh state or renewal. Do not modify currently frozen/running a0de package or grant. Report actual blockers; no fees/main merge/release.",
+      "acceptance": [
+        "Explicit bounded readonly DTO and same original project/revision; no raw credentials/operations/grants",
+        "Exact isolated author/non-author tests and browser refresh results; preserve unknown runtime and explicit import/demo choices",
+        "Reviewed original hosting lifecycle upgrade preserves volume and original decisions without renewal or unknown effect replay"
+      ],
+      "updated_at": "2026-12-06T22:46:08.165433+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "bdf8f55932ac6f3f83de19a9737a5ce6f1baa403",
+        "milestone": "Ten exact source files committed with non-author SOURCE GO.10Python+12JS prepared NOT_RUN; old25JS not rerun. Current hosted a0de source/proxy remain unchanged. Exact combined proxy/runtime and upgrade are next.",
+        "evidence_refs": [
+          "docs/v4/evidence/live-resource-projection-20261207/README.md"
         ]
       }
     }
@@ -3366,7 +3424,7 @@ runpy入口、从未启动seed证据、每次启动重新预检三项意见已�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "d80cc57ada7a71d3d2c780c3a43f9859a519cc7c357e31ffbcbdf318beea48f2",
+    "task_basis_sha256": "e27432c2a6bfc5a9779644f63cf220a3beb5d0c68aa6169e5bfb5013b83d1310",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -3466,13 +3524,14 @@ runpy入口、从未启动seed证据、每次启动重新预检三项意见已�
           "docs/v4/evidence/console-bridge-deadline-20261206/README.md",
           "docs/v4/evidence/bridge-runtime-20261206/README.md",
           "docs/v4/evidence/browser-runtime-20261206/README.md",
-          "docs/v4/evidence/browser-approval-runtime-20261206/README.md"
+          "docs/v4/evidence/browser-approval-runtime-20261206/README.md",
+          "docs/v4/evidence/local-console-hosting-20261207/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Deliver actual assembled localwebsite with boundedhosting and persistentoriginalStore; currentLinux fixedexecution passed42cases independently but browser/app/quality/realProvider not yetcomplete. Existing16Node+5browser+3approval remain scopedhistorical evidence, no repeatblanketapproval.",
+        "minimum_unblock": "Bounded original synthetic localhost trial is delivered with7 actual lifecycle observations and15guard checks; full console requires coherent live resources, real Ubuntu CLI and Linux independent quality/Gate. No repeat blanket permission or user component assembly.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Actual assembled product11+2 author/independent pass. Need reviewed actual localhost proxy/persistent volume lifecycle and user URL; Linuxquality/Gate, realCLI and complete live resource view remain.",
+          "condition": "Validate bdf8 resource read projection with exact proxy revision and safe original-volume upgrade; then actual realWorker/quality integration. Existing fixed trial is finite, not completeAlpha.",
           "not_before": null
         },
         "task_ids": [
@@ -3482,7 +3541,8 @@ runpy入口、从未启动seed证据、每次启动重新预检三项意见已�
           "wp303-browser-registration-runtime",
           "wp303-browser-finite-approval",
           "wp303-linux-synthetic-execution-source",
-          "wp303-assembled-console-browser"
+          "wp303-assembled-console-browser",
+          "wp303-live-resources-validation"
         ]
       }
     ]

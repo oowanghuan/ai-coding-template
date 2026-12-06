@@ -1,0 +1,13 @@
+# Final bounded hosting pre-execution review
+
+**GO for exact15guard author validation, followed by the exact finite service observer only after the successful result is reconciled.** Validation controller `25ad222e31ce1b92c523c79e85e70d4e438c16708728aeadcea27fd1277b0158`, manifest `0a0833d810060112d6cf8e9f77977700a905d58a000c8aa092e60e8aaef9fa6d`. Observer `ae3254f8b294e87d2b6b4e36fadb20cde7aea47211520dc90bf18431db3eed22`; hosting `57019abaf674170331163931ec5e17299e23836299fec879bf21a257a99aaa31`; proxy `82758777a7a488175dc5da3356e08dbfae23b85352d53c57765e98fe5078bb11`;63-file service manifest `e3eb950871a4006958f0b358b3df72dad990a82797fcf8fe4183c4dffb96f124`.
+
+The earlier TIME_WAIT issue is closed in source by host socket SO_REUSEADDR only. Fixed IPv4loopback18743, noSO_REUSEPORT/no alternate bind remain. Active listener conflict closes/refuses without fallback. The added fake case checks that exact setup; actual same-port restart must still pass in the observer. The validation controller changes only frozeninputs/pins/newslots/count15, retaining prior domain and cleanup.
+
+This explicitly admits the exact reviewed host stdlib relay/controller as a new bounded local-service domain, plus one exclusively labelled Docker local/data volume. Product framework remains in the exact nonroot readonly network-none container; no host directory/socket mounts, Docker ports, provider calls or credential reads are added. The Owner-requested local synthetic site scope is not inferred from a broker notification.
+
+The observer prepares once, starts fresh once, performs real GET/capability describe and invalidOrigin checks, hashes only four fixed archive sources in memory, stops, then restores the same CID/nonce/image/volume. Original startup/installation/Store/provenance and expiry must be identical; stale capability must fail. No task is drafted, registered, approved or executed by the observer. The second start remains supervised for its existing3500second lifetime; capability is delivered only through the livepipe/useroutput and is never archived.
+
+Failure handling retains original operations and unknown records and attempts only one original service stop; it does not relaunch with new identity or delete the volume. Promoted bytes must match exactpins and prior lifecycle records must be absent. An unsuccessful15test or service result is a blocker requiring original reconciliation, not automaticretry.
+
+Review is source/diff/hash/AST only. True lost-response service negative is explicitly NOT_RUN; existing mocked negatives do not prove it. Actual host GET/forwarding/volume ownership/cleanrestart are not yet passed at this review. This is not provider, arbitraryWorker, production, otherhost or complete V4 acceptance.

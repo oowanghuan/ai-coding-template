@@ -1,0 +1,34 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "at": "2026-12-06T22:38:47.512452+00:00",
+  "decision": "GO_EXACT_15_GUARD_AUTHOR_RUN_AND_CONDITIONAL_FINITE_SERVICE_OBSERVER",
+  "validation_controller_sha256": "25ad222e31ce1b92c523c79e85e70d4e438c16708728aeadcea27fd1277b0158",
+  "validation_manifest_sha256": "0a0833d810060112d6cf8e9f77977700a905d58a000c8aa092e60e8aaef9fa6d",
+  "observer_sha256": "ae3254f8b294e87d2b6b4e36fadb20cde7aea47211520dc90bf18431db3eed22",
+  "hosting_sha256": "57019abaf674170331163931ec5e17299e23836299fec879bf21a257a99aaa31",
+  "proxy_sha256": "82758777a7a488175dc5da3356e08dbfae23b85352d53c57765e98fe5078bb11",
+  "service_manifest_sha256": "e3eb950871a4006958f0b358b3df72dad990a82797fcf8fe4183c4dffb96f124",
+  "service_product_source": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
+  "review_executions": 0,
+  "conditions": [
+    "Run exact15guard author suite and reconcile original result; unknown/failure stops advancement.",
+    "Promote only exact reviewed outside hosting/proxy/observer bytes, retain original hashes and no prior lifecycle/unknown records.",
+    "One observer operation only: prepare1/fresh1/stop1/sameCIDrestore1; no unknown retry."
+  ],
+  "scope": [
+    "Actual host stdlib listener/controller execution is explicitly part of this new reviewed domain, not the old container-only domain.",
+    "Named Docker local volume /data is exclusive nonce-owned, no host path or credential/socket mount.",
+    "OnlyGET and describe, invalidOrigin and oldcapability negative; no draft/register/authorize/execute or expiry renewal.",
+    "Original4fixed paths read via bounded archive bytes with no extraction; Store/startup/install/provenance unchanged acrossstop/restore.",
+    "One-time URL stays in livepipe and final useroutput; no URL/body/header stored in journal.",
+    "Successful sameCID secondstart remains for original3500second bounded lifetime; original15min decision unchanged; observer supervisesownedstart process.",
+    "Failures retain originaljournal/IDs/volume, attempt onlyoriginalstop once; unknowncleanup not calledsuccess."
+  ],
+  "time_wait_fix": "Only fixed host socket SO_REUSEADDR; no SO_REUSEPORT, alternate port/address, or retry on active listener conflict. New fake test checks exactoption/bindorder/refusal, actual clean restart still must be observed.",
+  "not_covered": [
+    "Real lost-response negative NOT_RUN to avoid poisoning user persistent volume",
+    "No arbitrary workload/provider/production/otherhost deployment",
+    "No general Worker admission or engineering acceptance",
+    "Mockguard success not substitute for actual volume/HTTP/persistence observation"
+  ]
+}

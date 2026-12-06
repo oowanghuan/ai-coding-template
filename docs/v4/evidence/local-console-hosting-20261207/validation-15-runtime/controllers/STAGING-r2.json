@@ -1,0 +1,26 @@
+{
+  "format": "v4-hosting-validation-staging/1",
+  "revision": "R2_SOCKET_REUSEADDR_ONLY",
+  "manifest_sha256": "0a0833d810060112d6cf8e9f77977700a905d58a000c8aa092e60e8aaef9fa6d",
+  "controller_sha256": "25ad222e31ce1b92c523c79e85e70d4e438c16708728aeadcea27fd1277b0158",
+  "expected_tests": [
+    "test_loopback_proxy.ProxyTests.test_arbitrary_routes_and_oversized_bodies_are_rejected",
+    "test_loopback_proxy.ProxyTests.test_exact_origin_capability_and_body_are_forwarded_without_new_route",
+    "test_loopback_proxy.ProxyTests.test_foreign_null_origin_wrong_capability_and_duplicate_headers_rejected",
+    "test_loopback_proxy.ProxyTests.test_forward_timeout_preserves_unknown_and_never_retries",
+    "test_loopback_proxy.ProxyTests.test_intent_precedes_forward_and_delivery_is_transport_only",
+    "test_loopback_proxy.ProxyTests.test_post_forward_browser_disconnect_preserves_unknown",
+    "test_loopback_proxy.ProxyTests.test_read_only_disconnect_does_not_claim_mutation_or_poison_next_request",
+    "test_loopback_proxy.ProxyTests.test_response_rejects_cookie_redirect_duplicate_and_body_mismatch",
+    "test_loopback_proxy.ProxyTests.test_time_wait_reuse_only_and_active_listener_conflict_closes_without_fallback",
+    "test_loopback_proxy.ProxyTests.test_unrelated_localhost_cookies_and_proxy_credentials_never_cross_boundary",
+    "test_hosting_contract.HostingContractTests.test_runpy_extra_arguments_are_rejected_before_reading_startup_input",
+    "test_hosting_contract.HostingContractTests.test_runpy_passes_exact_serve_argv_zero_before_reading_startup_input",
+    "test_hosting_contract.HostingContractTests.test_seed_identity_and_nonce_changes_never_become_new_originals",
+    "test_hosting_contract.HostingContractTests.test_seed_observation_retains_each_stage_and_same_original_identity",
+    "test_hosting_contract.HostingContractTests.test_seed_started_after_initial_observation_fails_before_or_after_commit"
+  ],
+  "test_count": 15,
+  "executed": false,
+  "prior_14_inputs_and_runs_preserved": true
+}
