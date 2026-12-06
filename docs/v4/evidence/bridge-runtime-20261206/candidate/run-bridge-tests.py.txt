@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -19,6 +20,10 @@ INPUT = BASE / 'inputs'
 IMAGE = 'node@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694'
 IMAGE_ID = 'sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694'
 DOCKER = '/usr/local/bin/docker'
+DOCKER_SHA256 = 'd47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9'
+SOCKET = Path('/Users/huan/.docker/run/docker.sock')
+DOCKER_CONFIG = BASE / 'docker-config'
+CLI_HOME = BASE / 'cli-home'
 FILES = {'container-preflight.cjs', 'node-bridge-adapter.cjs', 'task-flow.js',
          'local-bridge.js', 'bridge_checks.js', 'readonly-sentinel.txt'}
 
@@ -49,11 +54,23 @@ def main():
         raise ValueError('trusted outside-repository controller required')
     role = sys.argv[1]
     pin, manifest = frozen_inputs()
+    socket_info = SOCKET.stat()
+    if (not stat.S_ISSOCK(socket_info.st_mode) or socket_info.st_uid != os.geteuid()
+            or sha(Path(DOCKER).read_bytes()) != DOCKER_SHA256
+            or DOCKER_CONFIG.is_symlink() or CLI_HOME.is_symlink()
+            or set(p.name for p in DOCKER_CONFIG.iterdir()) != {'config.json'}
+            or (DOCKER_CONFIG / 'config.json').is_symlink()
+            or (DOCKER_CONFIG / 'config.json').read_bytes() != b'{}\n'
+            or list(CLI_HOME.iterdir())):
+        raise ValueError('fixed local socket, Docker binary or empty CLI configuration differs')
+    cli_env = {'HOME': str(CLI_HOME), 'PATH': '/usr/bin:/bin:/usr/sbin:/sbin', 'LANG': 'C'}
     run = BASE / (role + '-run')
     run.mkdir(mode=0o700, exist_ok=False)
     name = 'v4-bridge16-20261206-' + role
     journal = dict(format='v4-bridge-runtime/1', role=role, started_at=now(),
         controller_sha256=sha(Path(__file__).read_bytes()), image=IMAGE,
+        docker_sha256=DOCKER_SHA256, endpoint='unix://' + str(SOCKET),
+        socket_identity=dict(device=socket_info.st_dev, inode=socket_info.st_ino, uid=socket_info.st_uid),
         manifest_sha256=pin, inputs=manifest, state='intent', steps=[],
         cid=None, cleanup_confirmed=False, tests_passed=False)
 
@@ -66,11 +83,12 @@ def main():
 
     def call(arguments, timeout=15):
         index = len(journal['steps'])
-        step = dict(index=index, argv=[DOCKER] + arguments, state='intent', at=now())
+        step = dict(index=index, argv=[DOCKER, '--host', 'unix://' + str(SOCKET),
+                    '--config', str(DOCKER_CONFIG)] + arguments, state='intent', at=now())
         journal['steps'].append(step); save()
         try:
             result = subprocess.run(step['argv'], stdin=subprocess.DEVNULL,
-                capture_output=True, timeout=timeout)
+                capture_output=True, timeout=timeout, env=cli_env)
             output, error = result.stdout, result.stderr
             step.update(state='returned', exit_code=result.returncode)
         except subprocess.TimeoutExpired as exc:
