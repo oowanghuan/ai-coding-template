@@ -1,0 +1,269 @@
+{
+  "reviewer": "independent reviewer",
+  "at": "2026-12-06T23:22:19.837199+00:00",
+  "verdict": "GO_ONE_EXACT_RESTORE_ONLY_UPGRADE_WITHIN_ORIGINAL_DEADLINE",
+  "source_pins": {
+    "hosting.py.txt": "183ff4f18ae1dbb07caf0aa40aa2b87b46b6355a0f96b7cb4c01ecfe664e6e07",
+    "hosting-observe.py.txt": "8e54b1dbe410a3667f57fd644b0529cf4848c74e9b7f48ef53368371777701bb",
+    "serve-fixture.py.txt": "8c489e75e2370477d788f4ea34b9b8eabe85a35b857d72d30ff780153fe6108d",
+    "loopback-proxy.py.txt": "5d2fa5aa143540fa54470e0149937d61f6831247758be3f5b4e915f9018529bc",
+    "test_upgrade_contract.py.txt": "c180c80e6aab73b0a428a4e831e8c84e700827463ff789c3ff395285dc3309b7"
+  },
+  "service_manifest_sha256": "185c748b50d8640df1874b64422fa7d48ee6d85f42afba7a228b5bc45600cdef",
+  "service_inputs_verified": 64,
+  "product_git_and_actual_R2_bound_files": 60,
+  "original_deadline_epoch": 1796600458,
+  "original_deadline_utc": "2026-12-06T23:40:58Z",
+  "guard_independent": {
+    "controller_sha256": "5e374a1e39d2db6be866594d2e4024b512949dedd0b4aa7d556884f1170b716f",
+    "manifest_sha256": "aac36c904f38de7907c1bddf0ea7086402c9f58ab8e890e55cc454390494865f",
+    "tests": 11,
+    "passed": 11,
+    "preflight_checks": 38,
+    "start": "2026-12-06T23:21:10.286347+00:00",
+    "finish": "2026-12-06T23:21:11.868971+00:00",
+    "inner_cleanup": true,
+    "outer_cleanup": true,
+    "tool_session": 82764,
+    "tool_chunks": [
+      "022218",
+      "8f8a8d"
+    ],
+    "tool_exit": 0
+  },
+  "real_upgrade_executed_by_reviewer": false,
+  "actual_service_validation": "pending root exact observer then independent read-only metadata reconciliation",
+  "conditions": [
+    "Execute only exact promoted pins; original processes and all preconditions are live gates, not satisfied by SOURCE GO.",
+    "Only original stop entry, original lock retained through archive/new lifetime; preserve original volume/history/expiry, restore once only.",
+    "No extension beyond original deadline, no retries after unknown, no forced supervisor kill or container-stop inference.",
+    "No credentials/provider/new grant/real lost-response probe."
+  ],
+  "known_limitations": [
+    "Cancellation may still complete authorized old-stop before later effects see STOP; never claim cancelled implies no effect.",
+    "Cooperative original lock is not protection from unrelated hostile same-owner Docker writers.",
+    "Guard cases are fake metadata/process controls, not actual-volume recovery acceptance."
+  ],
+  "public_provenance": [
+    {
+      "file": "guard-logs/00.stdout.log",
+      "raw_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "public_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331"
+    },
+    {
+      "file": "guard-logs/00.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/01.stdout.log",
+      "raw_sha256": "6e8ab39a4f17b03a1de533b0990217d12a9f5a83014e2bf61fd0c5ec2179f87e",
+      "public_sha256": "6e8ab39a4f17b03a1de533b0990217d12a9f5a83014e2bf61fd0c5ec2179f87e"
+    },
+    {
+      "file": "guard-logs/01.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/02.stdout.log",
+      "raw_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "public_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81"
+    },
+    {
+      "file": "guard-logs/02.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/03.stdout.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/03.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/04.stdout.log",
+      "raw_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "public_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81"
+    },
+    {
+      "file": "guard-logs/04.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/05.stdout.log",
+      "raw_sha256": "12d2444a268bda34f7c64e39db8d02c94cc92227e15d39fb27f3459540e4f982",
+      "public_sha256": "12d2444a268bda34f7c64e39db8d02c94cc92227e15d39fb27f3459540e4f982"
+    },
+    {
+      "file": "guard-logs/05.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/06.stdout.log",
+      "raw_sha256": "23a3b020f9bbb3b3ccb02aff6ccbcd08814e9ceb5977d3f0864ad35b59a31cc5",
+      "public_sha256": "23a3b020f9bbb3b3ccb02aff6ccbcd08814e9ceb5977d3f0864ad35b59a31cc5"
+    },
+    {
+      "file": "guard-logs/06.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/07.stdout.log",
+      "raw_sha256": "2b984ae3cf3efe113e673c0d9d7053b2e5818e673373e1bcb6b5eb2453926230",
+      "public_sha256": "2b984ae3cf3efe113e673c0d9d7053b2e5818e673373e1bcb6b5eb2453926230"
+    },
+    {
+      "file": "guard-logs/07.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/08.stdout.log",
+      "raw_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "public_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81"
+    },
+    {
+      "file": "guard-logs/08.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/09.stdout.log",
+      "raw_sha256": "5a2eede66476f98efe9a80531f0ab6b3fe3dbee09653747d192ac8e7854a1e11",
+      "public_sha256": "5a2eede66476f98efe9a80531f0ab6b3fe3dbee09653747d192ac8e7854a1e11"
+    },
+    {
+      "file": "guard-logs/09.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/10.stdout.log",
+      "raw_sha256": "273f638663091844283b4d09b3efc78e06a0a86a96e8924eaabc9bd8b9c2d72d",
+      "public_sha256": "273f638663091844283b4d09b3efc78e06a0a86a96e8924eaabc9bd8b9c2d72d"
+    },
+    {
+      "file": "guard-logs/10.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/11.stdout.log",
+      "raw_sha256": "273f638663091844283b4d09b3efc78e06a0a86a96e8924eaabc9bd8b9c2d72d",
+      "public_sha256": "273f638663091844283b4d09b3efc78e06a0a86a96e8924eaabc9bd8b9c2d72d"
+    },
+    {
+      "file": "guard-logs/11.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/12.stdout.log",
+      "raw_sha256": "2e30197477126854e016b7ac2b56b2214e8f34068267eb7076115308f6934699",
+      "public_sha256": "2e30197477126854e016b7ac2b56b2214e8f34068267eb7076115308f6934699"
+    },
+    {
+      "file": "guard-logs/12.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/13.stdout.log",
+      "raw_sha256": "f19d14439eeae11c3cde3a46736e31bd8e3de31a50ce18eb56e4241e530c892a",
+      "public_sha256": "f19d14439eeae11c3cde3a46736e31bd8e3de31a50ce18eb56e4241e530c892a"
+    },
+    {
+      "file": "guard-logs/13.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/14.stdout.log",
+      "raw_sha256": "f19d14439eeae11c3cde3a46736e31bd8e3de31a50ce18eb56e4241e530c892a",
+      "public_sha256": "f19d14439eeae11c3cde3a46736e31bd8e3de31a50ce18eb56e4241e530c892a"
+    },
+    {
+      "file": "guard-logs/14.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/15.stdout.log",
+      "raw_sha256": "5a2eede66476f98efe9a80531f0ab6b3fe3dbee09653747d192ac8e7854a1e11",
+      "public_sha256": "5a2eede66476f98efe9a80531f0ab6b3fe3dbee09653747d192ac8e7854a1e11"
+    },
+    {
+      "file": "guard-logs/15.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/16.stdout.log",
+      "raw_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "public_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81"
+    },
+    {
+      "file": "guard-logs/16.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/17.stdout.log",
+      "raw_sha256": "6e8ab39a4f17b03a1de533b0990217d12a9f5a83014e2bf61fd0c5ec2179f87e",
+      "public_sha256": "6e8ab39a4f17b03a1de533b0990217d12a9f5a83014e2bf61fd0c5ec2179f87e"
+    },
+    {
+      "file": "guard-logs/17.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/18.stdout.log",
+      "raw_sha256": "2b984ae3cf3efe113e673c0d9d7053b2e5818e673373e1bcb6b5eb2453926230",
+      "public_sha256": "2b984ae3cf3efe113e673c0d9d7053b2e5818e673373e1bcb6b5eb2453926230"
+    },
+    {
+      "file": "guard-logs/18.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-logs/19.stdout.log",
+      "raw_sha256": "7f49ee8fbd8eb03a145417b9793c09b2f8b44d22faba4a0f428cf7d2a414ffad",
+      "public_sha256": "7f49ee8fbd8eb03a145417b9793c09b2f8b44d22faba4a0f428cf7d2a414ffad"
+    },
+    {
+      "file": "guard-logs/19.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "guard-journal.json",
+      "raw_sha256": "99693d103a2ee2b69067c185096a86506b477a416567bde3fd7eaf2e7f98647e",
+      "public_sha256": "5cf3a2115be5d2ae033e5448409342ab0b7951b08543b543ac5c0e497649297e"
+    },
+    {
+      "file": "initial-review.json",
+      "raw_sha256": "6d49ae27b45f059fd0a816465fbaacc5504b26e01a9af21ed360c819dcca756a",
+      "public_sha256": "6d49ae27b45f059fd0a816465fbaacc5504b26e01a9af21ed360c819dcca756a"
+    },
+    {
+      "file": "guard-preexecution.json",
+      "raw_sha256": "4ecc436a1b830846c3d923f03f3bf08aa19d04797bf763d6273cd697ebb26653",
+      "public_sha256": "4ecc436a1b830846c3d923f03f3bf08aa19d04797bf763d6273cd697ebb26653"
+    },
+    {
+      "file": "guard-tool-observation.json",
+      "raw_sha256": "dda4bddce797afb42db0cd406d61d78dc1ba086318d3be8490011a9163c1919b",
+      "public_sha256": "dda4bddce797afb42db0cd406d61d78dc1ba086318d3be8490011a9163c1919b"
+    }
+  ]
+}

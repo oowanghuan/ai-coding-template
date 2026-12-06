@@ -1,0 +1,10 @@
+{
+  "verdict": "GO_ONE_ISOLATED_AUTHOR_GUARD_RUN",
+  "controller_sha256": "5e374a1e39d2db6be866594d2e4024b512949dedd0b4aa7d556884f1170b716f",
+  "manifest_sha256": "aac36c904f38de7907c1bddf0ea7086402c9f58ab8e890e55cc454390494865f",
+  "observer_sha256": "8e54b1dbe410a3667f57fd644b0529cf4848c74e9b7f48ef53368371777701bb",
+  "methods": 11,
+  "scope": "8 upgrade guards plus3 owned-supervisor cleanup fake cases. Same reviewed cached-image boundary/no host mount, no volumes/ports, no original service access. No real upgrade GO before actual results.",
+  "source_fix": "Every observer exception, including after delivery/attempted stop, preserves unknown then signals only its own Popen with SIGTERM and bounded220sec wait. No force kill; exit never proves container stop.",
+  "candidate_runs_by_reviewer": 0
+}

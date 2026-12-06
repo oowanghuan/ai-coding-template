@@ -1,0 +1,156 @@
+"""Prepared NOT_RUN: fixed upgrade guards with fake metadata and in-memory tar only.
+
+Future isolated harness must pin /input/hosting.py and this file. No Docker,
+HTTP, processes, original locks/volumes or candidate application imports.
+"""
+import importlib.util
+import io
+import tarfile
+import unittest
+from unittest.mock import patch, Mock
+
+spec = importlib.util.spec_from_file_location('fixed_upgrade','/input/hosting.py')
+hosting = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(hosting)
+
+
+class UpgradeContractTests(unittest.TestCase):
+    def rows(self):
+        executable='/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python'
+        return [f'4763 80092 Mon Dec 7 05:42:34 2026 {executable} -I -B {hosting.OLD_BASE}/hosting-observe.py',
+                f'5160 4763 Mon Dec 7 05:42:38 2026 {executable} -I -B {hosting.OLD_BASE}/hosting.py start']
+
+    def test_exact_original_process_pair_required(self):
+        hosting.assert_original_processes(self.rows())
+        for rows in [self.rows()[:1],self.rows()+self.rows()[:1],
+                     [self.rows()[0].replace('05:42:34','05:42:35'),self.rows()[1]],
+                     [self.rows()[0],self.rows()[1].replace('5160 4763','5160 1234')],
+                     [self.rows()[0],self.rows()[1].replace('hosting.py start','hosting.py stop')]]:
+            with self.subTest(rows=len(rows)),self.assertRaises(ValueError):
+                hosting.assert_original_processes(rows)
+
+    def archive(self,extra=None):
+        names=['fixture/startup.json','fixture/installation-plan.json',
+            'fixture/project/.ai-org/state.json','fixture/original-inputs/binding.json',
+            'fixture/original-inputs/head.json','fixture/original-inputs/request-00000001.json',
+            'fixture/original-inputs/request-00000002.json']
+        stream=io.BytesIO()
+        with tarfile.open(fileobj=stream,mode='w') as tar:
+            for name in names:
+                raw=(name+' retained').encode();info=tarfile.TarInfo(name);info.size=len(raw)
+                tar.addfile(info,io.BytesIO(raw))
+            if extra:
+                info=tarfile.TarInfo(extra[0]);info.type=extra[1]
+                if info.issym():info.linkname='/outside'
+                tar.addfile(info)
+        return stream.getvalue()
+
+    def test_full_history_not_only_first_receipt_is_preserved(self):
+        value=hosting.archive_records(self.archive())
+        self.assertEqual(len(value['files']),7)
+        name='fixture/original-inputs/request-00000002.json'
+        self.assertEqual(value['files'][name]['sha256'],hosting.digest((name+' retained').encode()))
+
+    def test_archive_links_traversal_duplicates_and_incomplete_history_refused(self):
+        for extra in [('fixture/link',tarfile.SYMTYPE),('fixture/../outside',tarfile.REGTYPE),
+                      ('fixture/startup.json',tarfile.REGTYPE),('other/name',tarfile.REGTYPE)]:
+            with self.subTest(extra=extra[0]),self.assertRaises(ValueError):
+                hosting.archive_records(self.archive(extra))
+        stream=io.BytesIO()
+        with tarfile.open(fileobj=stream,mode='w'):pass
+        with self.assertRaises(ValueError):hosting.archive_records(stream.getvalue())
+
+    def volume(self):
+        return dict(Name=hosting.VOLUME,Driver='local',Options=None,Scope='local',
+            Labels={'v4.operation':hosting.ORIGINAL_OPERATION,'v4.nonce':hosting.OLD_NONCE},
+            CreatedAt='2026-12-06T22:42:36Z')
+
+    def test_only_exact_stopped_predecessor_and_new_attachment_allowed(self):
+        new='d'*64;j=dict(cid=new,nonce='e'*32,volume_created_at='2026-12-06T22:42:36Z')
+        with patch.object(hosting,'inspect',return_value=self.volume()),\
+                patch.object(hosting,'call',return_value=(hosting.OLD_CID+'\n'+new+'\n').encode()),\
+                patch.object(hosting,'old_state',return_value={}) as old:
+            hosting.volume_check(j)
+            old.assert_called_once_with(False)
+        for attached in [new,hosting.OLD_CID,hosting.OLD_CID+'\n'+new+'\n'+'f'*64]:
+            with patch.object(hosting,'inspect',return_value=self.volume()),\
+                    patch.object(hosting,'call',return_value=attached.encode()),\
+                    patch.object(hosting,'old_state'),self.assertRaises(ValueError):
+                hosting.volume_check(j)
+
+    def test_running_predecessor_never_passes_volume_guard(self):
+        with patch.object(hosting,'inspect',return_value=self.volume()),\
+                patch.object(hosting,'call',return_value=hosting.OLD_CID.encode()),\
+                patch.object(hosting,'old_state',side_effect=ValueError('running original')):
+            with self.assertRaises(ValueError):hosting.volume_check(dict(cid=None))
+
+    def test_expired_original_deadline_cannot_start_or_renew(self):
+        j=dict(state='prepared',pending_effect=None,pending_relay=None,starts=0)
+        with patch.object(hosting,'load',return_value=j),patch.object(hosting,'frozen'),\
+                patch.object(hosting,'boundary'),patch.object(hosting.Path,'exists',return_value=False),\
+                patch.object(hosting.time,'time',return_value=hosting.ORIGINAL_DEADLINE),\
+                patch.object(hosting.subprocess,'Popen') as launch,patch.object(hosting,'save') as save:
+            with self.assertRaises(ValueError):hosting.start()
+            launch.assert_not_called();save.assert_not_called()
+        self.assertEqual(j['starts'],0)
+
+    def test_second_start_and_unknown_are_not_replayed(self):
+        for j in [dict(state='stopped',pending_effect=None,pending_relay=None,starts=1),
+                  dict(state='unknown',pending_effect='unresolved',pending_relay=None,starts=0)]:
+            with patch.object(hosting,'load',return_value=j),patch.object(hosting,'frozen'),\
+                    patch.object(hosting,'boundary'),patch.object(hosting.Path,'exists',return_value=False),\
+                    patch.object(hosting.time,'time',return_value=hosting.ORIGINAL_DEADLINE-60),\
+                    patch.object(hosting.subprocess,'Popen') as launch:
+                with self.assertRaises(ValueError):hosting.start()
+                launch.assert_not_called()
+
+    def test_original_full_archive_saved_before_new_lifecycle(self):
+        raw=self.archive();writes=[]
+        with patch.object(hosting,'old_state') as old,patch.object(hosting,'call',return_value=raw) as command,\
+                patch.object(hosting,'write_new',side_effect=lambda name,data:writes.append((name,data))),\
+                patch.object(hosting,'regular',return_value=b'{"state":"stopped"}'):
+            hosting.capture_original()
+        old.assert_called_once_with(False)
+        self.assertEqual(command.call_args.args[0],['cp',hosting.OLD_CID+':/data/fixture','-'])
+        self.assertEqual(writes[0],('original-fixture.tar',raw))
+        self.assertEqual([name for name,data in writes],['original-fixture.tar',
+            'original-fixture-manifest.json','predecessor-stopped-journal.json'])
+
+
+class SupervisorCleanupTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec=importlib.util.spec_from_file_location('fixed_upgrade_observer','/input/hosting-observe.py')
+        cls.observer=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.observer)
+
+    def test_pending_child_cleanup_preserves_unknown_before_signal_and_wait(self):
+        events=[];child=Mock();child.pid=123;child.poll.return_value=None
+        child.terminate.side_effect=lambda:events.append('terminate')
+        child.wait.side_effect=lambda **kw:events.append(('wait',kw['timeout']))
+        with patch.object(self.observer,'write_new',side_effect=lambda n,v:events.append(n)):
+            value=self.observer.cleanup_owned_supervisor(dict(child=child,stop_attempted=True))
+        self.assertEqual(events[:3],['hosting-observe-supervision-unknown.json','terminate',('wait',220)])
+        self.assertTrue(value['unknown']);self.assertTrue(value['supervisor_exited'])
+        self.assertFalse(value['container_stop_verified'])
+        child.terminate.assert_called_once();child.kill.assert_not_called()
+
+    def test_cleanup_errors_never_claim_container_stop_or_skip_remaining_wait(self):
+        child=Mock();child.pid=123;child.poll.return_value=None
+        child.terminate.side_effect=OSError('injected signal failure')
+        child.wait.side_effect=TimeoutError('injected owned wait timeout')
+        with patch.object(self.observer,'write_new'):
+            value=self.observer.cleanup_owned_supervisor(dict(child=child,stop_attempted=True))
+        self.assertFalse(value['supervisor_exited']);self.assertFalse(value['container_stop_verified'])
+        self.assertEqual(value['errors'],['terminate:OSError','wait:TimeoutError'])
+        child.wait.assert_called_once_with(timeout=220);child.kill.assert_not_called()
+
+    def test_already_exited_supervisor_is_not_signalled_or_domain_stop_evidence(self):
+        child=Mock();child.pid=123;child.poll.return_value=0
+        with patch.object(self.observer,'write_new'):
+            value=self.observer.cleanup_owned_supervisor(dict(child=child,stop_attempted=False))
+        child.terminate.assert_not_called();child.wait.assert_not_called()
+        self.assertTrue(value['supervisor_exited']);self.assertFalse(value['container_stop_verified'])
+
+
+if __name__=='__main__':unittest.main()

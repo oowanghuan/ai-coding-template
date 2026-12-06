@@ -2729,6 +2729,31 @@ R2只移除不支持参数，保留jitless、全部产品/测试断言/固定二
 旧冻结包/原CID/镜像/日志保留，旧服务截止与原grant不续期，不fresh、不新建Store，
 遇未知效果不换ID重试。仅在准确非作者升级边界审核后执行；当前尚未升级或提供新入口。
 
+## 16.78 2026-12-07：原卷资源总览升级实际交付
+
+在§16.77实际通过后冻结64服务输入（60产品文件逐字对应Git156c与R2运行），另审
+restore-only升级器。初版observer异常收尾REVISE已保全，修正后原8升级保护＋3异常收尾
+在既有无凭据/无网络/无挂载隔离域作者及独立各11/11通过，38预检与清理确认。
+保留原SyntaxWarning，未把模拟guard当真实停写/迁移证据。
+
+23:23:01 UTC 准确升级观察实际通过5项：新恢复代次、宿主页200、resource-status
+空参数经真实宿主代理200、异Origin拒绝、原完整树字节一致。先经原入口停旧服务，
+旧observer退出0、原两PID消失后持原生命周期锁；原卷40文件/25目录完整私有归档，
+新CID接同一卷，旧CID/镜像/日志及全部Store/startup/请求/授权保留，无fresh或续批。
+独立随后只读核对实际Docker边界、原卷仅旧停CID＋新运行CID、原锁占用、64输入和
+3助手哈希，并重算原tar；后置树相等归于实际observer，未冒称独立再次读取live树。
+
+入口已私密交给Owner，原执行决定仍于22:57:36 UTC到期，服务沿用原绝对截止
+23:40:58 UTC（12月7日06:40:58 UTC+7），新监督会话32039仍运行，未来终态未冒称已观察。
+本机原数据为revision1及原WP-BOOTSTRAP；隔离旅程revision11不可代替原卷事实。
+静态Worker仍unknown，未接入真实Ubuntu Codex，未签认工程验收。
+
+[升级11项与精确边界复审](evidence/live-resource-projection-20261207/upgrade-validation/README.md)
+和[5项实际服务观察/独立对账](evidence/live-resource-projection-20261207/upgrade-runtime/README.md)
+完成本有限项，26项变为22done/4blocked/0ready，整体incomplete、#15继续开放。
+剩余真实Worker/独立quality/Gate、真实恢复及完整S15仍由原goal_review保留；
+未新增供应商调用、费用、权限、主分支合并或发布，未重置审批/续做预算。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3422,28 +3447,30 @@ R2只移除不支持参数，保留jitless、全部产品/测试断言/固定二
     {
       "id": "wp303-live-resources-validation",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "in_progress",
+      "status": "done",
+      "state": "completed",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-assembled-console-browser"
       ],
-      "next_action": "Finish already-authorized exact original-volume live-resource upgrade after successful author/independent R2 runtime. Reconcile old hosting PID/CID/nonce/volume/unknowns; stop using original entry and require old observer exit plus original lifecycle lock; preserve stopped original Store/startup/request history bytes. Independently review fixed new image/restore-only container+proxy over same volume and bounded original service deadline. Preserve old frozen inputs/CID/image/journals, no fresh Store, grant renewal, unknown replay, provider/model session, fees/main merge/release. Execute only reviewed bounded upgrade, verify resource-status/real host relay and unchanged originals, then publish actual results or concrete blocker.",
+      "next_action": "Completed exact isolated validation and independently reviewed original-volume restore-only upgrade. Preserve running finite supervisor and original 23:40:58Z cutoff; no grant renewal. Remaining full product gaps stay in existing goal review.",
       "acceptance": [
         "Explicit bounded readonly DTO and same original project/revision; no raw credentials/operations/grants",
         "Exact isolated author/non-author tests and browser refresh results; preserve unknown runtime and explicit import/demo choices",
         "Reviewed original hosting lifecycle upgrade preserves volume and original decisions without renewal or unknown effect replay"
       ],
-      "updated_at": "2026-12-06T23:11:12.453666+00:00",
+      "updated_at": "2026-12-06T23:27:02.628094+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "f16e38e4622fb5beee26005e9197e65231f78dcd",
-        "milestone": "Exact79-input R2 actual author/independent10+21Python,12+25JS,2native browser flows passed;39preflight,5live observations,original restart bytes and cleanup confirmed. R1Node unsupportedflag failed retained. Current host service untouched; original grant expired. Original-volume upgrade source/boundary preparation now authorized next phase, not yet executed.",
+        "checkpoint": "be60a6be982986b38617d9d30ed3c25ef80713e8",
+        "milestone": "R2 author/independent31Python+37JS+2native journeys passed; separate11upgrade guards passed twice. Actual5host observations passed, original writers stopped,40files/25dirs unchanged on original volume, independent metadata/archive/lock reconciliation GO. New finite service delivered privately; original expiry/deadline preserved. FullAlpha/S15 incomplete.",
         "evidence_refs": [
           "docs/v4/evidence/live-resource-projection-20261207/README.md",
-          "docs/v4/evidence/live-resource-projection-20261207/runtime/README.md"
+          "docs/v4/evidence/live-resource-projection-20261207/runtime/README.md",
+          "docs/v4/evidence/live-resource-projection-20261207/upgrade-validation/README.md",
+          "docs/v4/evidence/live-resource-projection-20261207/upgrade-runtime/README.md"
         ]
       }
     }
@@ -3451,7 +3478,7 @@ R2只移除不支持参数，保留jitless、全部产品/测试断言/固定二
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "6f7ba3da58ee3cb340c6d7eec2211325b30de75e6df0a26a889c1b15a7cefe46",
+    "task_basis_sha256": "1a3b2f63e2fdbd2be10e83d99a35c20f55aa900049b0c443b03cb598275793e1",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -3464,7 +3491,8 @@ R2只移除不支持参数，保留jitless、全部产品/测试断言/固定二
       "docs/v4/evidence/bridge-runtime-20261206/independent/REPORT.md",
       "docs/v4/evidence/worker-setup-preflight-20261207/README.md",
       "docs/v4/evidence/worker-setup-validation-20261207/README.md",
-      "docs/v4/evidence/linux-console-execution-20261207/README.md"
+      "docs/v4/evidence/linux-console-execution-20261207/README.md",
+      "docs/v4/evidence/live-resource-projection-20261207/upgrade-runtime/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -3477,13 +3505,14 @@ R2只移除不支持参数，保留jitless、全部产品/测试断言/固定二
           "docs/v4/evidence/issue15-task-loop/README.md",
           "docs/v4/evidence/issue15-goal-reconciliation-20261205/README.md",
           "docs/v4/evidence/browser-approval-runtime-20261206/pulse-observation/REPORT.md",
-          "docs/v4/evidence/worker-setup-preflight-20261207/recovery/REPORT.md"
+          "docs/v4/evidence/worker-setup-preflight-20261207/recovery/REPORT.md",
+          "docs/v4/evidence/live-resource-projection-20261207/upgrade-runtime/README.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Actual no-new-comment finite task selection, native new turn/ACK and delivery recorded on Dec6. Keep broker explicit start-acceptance absence distinct. Remaining candidate promotion/rollback, quota/recovery and complete S15 need actual exact-boundary review/execution evidence; original31 candidate tests remain NOT_RUN.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Dec7 canonical foreground receipts cleared two already-handled pending opinions; actual20:55 UTC natural run pending0, ready observed, deferred existing thread active/no queue writes. Check later genuine no-new-comment selection/delivery; do not count this Advisor-triggered foreground source work or replay old advice.",
+          "condition": "Dec7 actual continued-work pulse ACK led through resource author/independent validation and original-volume delivery. Still require exact two-dependent-task unattended sequence, real quota stop/resume and completeS15; one delivered finite item does not close the goal.",
           "not_before": null
         },
         "task_ids": [
@@ -3552,13 +3581,14 @@ R2只移除不支持参数，保留jitless、全部产品/测试断言/固定二
           "docs/v4/evidence/bridge-runtime-20261206/README.md",
           "docs/v4/evidence/browser-runtime-20261206/README.md",
           "docs/v4/evidence/browser-approval-runtime-20261206/README.md",
-          "docs/v4/evidence/local-console-hosting-20261207/README.md"
+          "docs/v4/evidence/local-console-hosting-20261207/README.md",
+          "docs/v4/evidence/live-resource-projection-20261207/upgrade-runtime/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Bounded original synthetic localhost trial is delivered with7 actual lifecycle observations and15guard checks; full console requires coherent live resources, real Ubuntu CLI and Linux independent quality/Gate. No repeat blanket permission or user component assembly.",
+        "minimum_unblock": "Same-project live resources and original-volume local upgrade are now independently validated/delivered with5actualhost observations. Remaining full console needs real Ubuntu CLI and Linux independent quality/Gate; finite synthetic expired-authority view is not completeAlpha. No repeat blanket permission or user component assembly.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Validate bdf8 resource read projection with exact proxy revision and safe original-volume upgrade; then actual realWorker/quality integration. Existing fixed trial is finite, not completeAlpha.",
+          "condition": "Continue existing authorized realWorker/quality integration scope after exact source/input/domain review; preserve original finite service cutoff and data. No synthetic grant renewal inferred from deployment.",
           "not_before": null
         },
         "task_ids": [

@@ -1,0 +1,1069 @@
+{
+  "format": "v4-upgrade-guard-public-evidence/1",
+  "prepared_at": "2026-12-06T23:22:44.297923+00:00",
+  "scope": "8upgrade+3observer fake guards, not actual host upgrade",
+  "files": [
+    {
+      "path": "README.md",
+      "public_sha256": "6b26f013af74fd5fa249293c0ce44622b871f6d17274875a7a34ed613dcb3ce6",
+      "transformation": "editorial summary of original exact test records"
+    },
+    {
+      "path": "STAGING.json",
+      "source_record": "upgrade-validation/STAGING.json",
+      "raw_sha256": "c4517a517ef422b9846c3e7486baa50d25dc2ecf1295535a7741793659997926",
+      "public_sha256": "c4517a517ef422b9846c3e7486baa50d25dc2ecf1295535a7741793659997926",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author-tool-observation.json",
+      "source_record": "upgrade-validation/author-tool-observation.json",
+      "raw_sha256": "e4765fabb9cba0b23e5017d3ed795829c36cf6481f0baea3fb3743f23b0751ae",
+      "public_sha256": "e4765fabb9cba0b23e5017d3ed795829c36cf6481f0baea3fb3743f23b0751ae",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/archive-reference.json",
+      "source_record": "upgrade-validation/author-run/inputs.tar",
+      "raw_sha256": "f9125943f9f5eb3c2be21dfeb1489596071d723d1bbd368dc3ed15391e3928b0",
+      "public_sha256": "c9f8cb3cadf21eb0fc87abad9ec2b2981cbd40f3310f04a89c593b5ec5897bb8",
+      "transformation": "selected structured projection"
+    },
+    {
+      "path": "author/captured-warning.json",
+      "source_record": "upgrade-validation/author-run/journal.json",
+      "raw_sha256": "750c63296da0ad1f775a3f0a81d0832a8b1b525e07a9027ca86614a06daf207b",
+      "public_sha256": "1ae5bfc76fb90407d1caed75d52436598a90d296fd64ce22b13522898ce3522e",
+      "transformation": "selected structured projection"
+    },
+    {
+      "path": "author/journal.json",
+      "source_record": "upgrade-validation/author-run/journal.json",
+      "raw_sha256": "750c63296da0ad1f775a3f0a81d0832a8b1b525e07a9027ca86614a06daf207b",
+      "public_sha256": "b8c4995ad9b5e73110eaf62a3a46a41279b477db5080bcc04a4ec77e201e2766",
+      "transformation": "text redaction"
+    },
+    {
+      "path": "author/logs/00.stderr.log",
+      "source_record": "upgrade-validation/author-run/00.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/00.stdout.log",
+      "source_record": "upgrade-validation/author-run/00.stdout.log",
+      "raw_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "public_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/01.stderr.log",
+      "source_record": "upgrade-validation/author-run/01.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/01.stdout.log",
+      "source_record": "upgrade-validation/author-run/01.stdout.log",
+      "raw_sha256": "f5128c37959b0a927f78e87566ed05617c1f4b2461b3908f1dd96a339bbe1265",
+      "public_sha256": "f5128c37959b0a927f78e87566ed05617c1f4b2461b3908f1dd96a339bbe1265",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/02.stderr.log",
+      "source_record": "upgrade-validation/author-run/02.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/02.stdout.log",
+      "source_record": "upgrade-validation/author-run/02.stdout.log",
+      "raw_sha256": "2670abe8722ce7db133d09e36a8bf87527480183c51b73f8d62a0b0ca8bf4806",
+      "public_sha256": "2670abe8722ce7db133d09e36a8bf87527480183c51b73f8d62a0b0ca8bf4806",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/03.stderr.log",
+      "source_record": "upgrade-validation/author-run/03.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/03.stdout.log",
+      "source_record": "upgrade-validation/author-run/03.stdout.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/04.stderr.log",
+      "source_record": "upgrade-validation/author-run/04.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/04.stdout.log",
+      "source_record": "upgrade-validation/author-run/04.stdout.log",
+      "raw_sha256": "2670abe8722ce7db133d09e36a8bf87527480183c51b73f8d62a0b0ca8bf4806",
+      "public_sha256": "2670abe8722ce7db133d09e36a8bf87527480183c51b73f8d62a0b0ca8bf4806",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/05.stderr.log",
+      "source_record": "upgrade-validation/author-run/05.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/05.stdout.log",
+      "source_record": "upgrade-validation/author-run/05.stdout.log",
+      "raw_sha256": "2b15759cc73acd669a2795ba2cb9b7d0b5bfd89801f8868f8ea42859c0c0a972",
+      "public_sha256": "2b15759cc73acd669a2795ba2cb9b7d0b5bfd89801f8868f8ea42859c0c0a972",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/06.stderr.log",
+      "source_record": "upgrade-validation/author-run/06.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/06.stdout.log",
+      "source_record": "upgrade-validation/author-run/06.stdout.log",
+      "raw_sha256": "5f641c7313d763adcd4aa3da24c69d9b5b0c12e2dd41b02d516bbc06faf926f8",
+      "public_sha256": "5f641c7313d763adcd4aa3da24c69d9b5b0c12e2dd41b02d516bbc06faf926f8",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/07.stderr.log",
+      "source_record": "upgrade-validation/author-run/07.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/07.stdout.log",
+      "source_record": "upgrade-validation/author-run/07.stdout.log",
+      "raw_sha256": "bb7403ea22be18c755c9230cd55803a3a0fff139970244e9b364641eafe668fc",
+      "public_sha256": "bb7403ea22be18c755c9230cd55803a3a0fff139970244e9b364641eafe668fc",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/08.stderr.log",
+      "source_record": "upgrade-validation/author-run/08.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/08.stdout.log",
+      "source_record": "upgrade-validation/author-run/08.stdout.log",
+      "raw_sha256": "2670abe8722ce7db133d09e36a8bf87527480183c51b73f8d62a0b0ca8bf4806",
+      "public_sha256": "2670abe8722ce7db133d09e36a8bf87527480183c51b73f8d62a0b0ca8bf4806",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/09.stderr.log",
+      "source_record": "upgrade-validation/author-run/09.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/09.stdout.log",
+      "source_record": "upgrade-validation/author-run/09.stdout.log",
+      "raw_sha256": "b78f91915ced573c1db7a20dc70bb62dba39462a168b47c4015aaa182f3af77a",
+      "public_sha256": "b78f91915ced573c1db7a20dc70bb62dba39462a168b47c4015aaa182f3af77a",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/10.stderr.log",
+      "source_record": "upgrade-validation/author-run/10.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/10.stdout.log",
+      "source_record": "upgrade-validation/author-run/10.stdout.log",
+      "raw_sha256": "5a09b2e0167930b23b284bb4431fbad0b2d1ff55d562490d87b46bc6d0441148",
+      "public_sha256": "5a09b2e0167930b23b284bb4431fbad0b2d1ff55d562490d87b46bc6d0441148",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/11.stderr.log",
+      "source_record": "upgrade-validation/author-run/11.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/11.stdout.log",
+      "source_record": "upgrade-validation/author-run/11.stdout.log",
+      "raw_sha256": "5a09b2e0167930b23b284bb4431fbad0b2d1ff55d562490d87b46bc6d0441148",
+      "public_sha256": "5a09b2e0167930b23b284bb4431fbad0b2d1ff55d562490d87b46bc6d0441148",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/12.stderr.log",
+      "source_record": "upgrade-validation/author-run/12.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/12.stdout.log",
+      "source_record": "upgrade-validation/author-run/12.stdout.log",
+      "raw_sha256": "cc0ac3b08971b1b7c34e6b2e79e42ef69fce86f57d162021b918d61a53634572",
+      "public_sha256": "cc0ac3b08971b1b7c34e6b2e79e42ef69fce86f57d162021b918d61a53634572",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/13.stderr.log",
+      "source_record": "upgrade-validation/author-run/13.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/13.stdout.log",
+      "source_record": "upgrade-validation/author-run/13.stdout.log",
+      "raw_sha256": "8d7367e4b4c229e6fc3217a2ee551f84e4641d8fe3ae5d6350834fac4693a401",
+      "public_sha256": "8d7367e4b4c229e6fc3217a2ee551f84e4641d8fe3ae5d6350834fac4693a401",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/14.stderr.log",
+      "source_record": "upgrade-validation/author-run/14.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/14.stdout.log",
+      "source_record": "upgrade-validation/author-run/14.stdout.log",
+      "raw_sha256": "8d7367e4b4c229e6fc3217a2ee551f84e4641d8fe3ae5d6350834fac4693a401",
+      "public_sha256": "8d7367e4b4c229e6fc3217a2ee551f84e4641d8fe3ae5d6350834fac4693a401",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/15.stderr.log",
+      "source_record": "upgrade-validation/author-run/15.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/15.stdout.log",
+      "source_record": "upgrade-validation/author-run/15.stdout.log",
+      "raw_sha256": "b78f91915ced573c1db7a20dc70bb62dba39462a168b47c4015aaa182f3af77a",
+      "public_sha256": "b78f91915ced573c1db7a20dc70bb62dba39462a168b47c4015aaa182f3af77a",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/16.stderr.log",
+      "source_record": "upgrade-validation/author-run/16.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/16.stdout.log",
+      "source_record": "upgrade-validation/author-run/16.stdout.log",
+      "raw_sha256": "2670abe8722ce7db133d09e36a8bf87527480183c51b73f8d62a0b0ca8bf4806",
+      "public_sha256": "2670abe8722ce7db133d09e36a8bf87527480183c51b73f8d62a0b0ca8bf4806",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/17.stderr.log",
+      "source_record": "upgrade-validation/author-run/17.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/17.stdout.log",
+      "source_record": "upgrade-validation/author-run/17.stdout.log",
+      "raw_sha256": "f5128c37959b0a927f78e87566ed05617c1f4b2461b3908f1dd96a339bbe1265",
+      "public_sha256": "f5128c37959b0a927f78e87566ed05617c1f4b2461b3908f1dd96a339bbe1265",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/18.stderr.log",
+      "source_record": "upgrade-validation/author-run/18.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/18.stdout.log",
+      "source_record": "upgrade-validation/author-run/18.stdout.log",
+      "raw_sha256": "bb7403ea22be18c755c9230cd55803a3a0fff139970244e9b364641eafe668fc",
+      "public_sha256": "bb7403ea22be18c755c9230cd55803a3a0fff139970244e9b364641eafe668fc",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/19.stderr.log",
+      "source_record": "upgrade-validation/author-run/19.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/logs/19.stdout.log",
+      "source_record": "upgrade-validation/author-run/19.stdout.log",
+      "raw_sha256": "95c8f7b25b5c8966526e5be32fcd73468da1d0f9641518ebe4e16dba91dcd05a",
+      "public_sha256": "95c8f7b25b5c8966526e5be32fcd73468da1d0f9641518ebe4e16dba91dcd05a",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "author/outcome.json",
+      "source_record": "upgrade-validation/author-run/journal.json",
+      "raw_sha256": "750c63296da0ad1f775a3f0a81d0832a8b1b525e07a9027ca86614a06daf207b",
+      "public_sha256": "ea41d23e2111e7acc962103d967b2d5ff66c8afefc7ff75a86c320d065a3ea31",
+      "transformation": "selected structured projection"
+    },
+    {
+      "path": "author/preflight.json",
+      "source_record": "upgrade-validation/author-run/journal.json",
+      "raw_sha256": "750c63296da0ad1f775a3f0a81d0832a8b1b525e07a9027ca86614a06daf207b",
+      "public_sha256": "d2c891657ea09d70dd37aef635a0a03c71ae2eb8c58f2e1287b87b6a961ee701",
+      "transformation": "selected structured projection"
+    },
+    {
+      "path": "author/result.json",
+      "source_record": "upgrade-validation/author-run/journal.json",
+      "raw_sha256": "750c63296da0ad1f775a3f0a81d0832a8b1b525e07a9027ca86614a06daf207b",
+      "public_sha256": "66c4be471795d012af126f4cc1e720f16c840b0c67ef40c9e7bb37021b1561bd",
+      "transformation": "selected structured projection"
+    },
+    {
+      "path": "independent/archive-reference.json",
+      "source_record": "upgrade-validation/independent-run/inputs.tar",
+      "raw_sha256": "f9125943f9f5eb3c2be21dfeb1489596071d723d1bbd368dc3ed15391e3928b0",
+      "public_sha256": "2155ed2a171906ceab85394e8da70cbdff968b2f1d5d81eabf8148c9235149d0",
+      "transformation": "selected structured projection"
+    },
+    {
+      "path": "independent/captured-warning.json",
+      "source_record": "upgrade-validation/independent-run/journal.json",
+      "raw_sha256": "99693d103a2ee2b69067c185096a86506b477a416567bde3fd7eaf2e7f98647e",
+      "public_sha256": "1ae5bfc76fb90407d1caed75d52436598a90d296fd64ce22b13522898ce3522e",
+      "transformation": "selected structured projection"
+    },
+    {
+      "path": "independent/journal.json",
+      "source_record": "upgrade-validation/independent-run/journal.json",
+      "raw_sha256": "99693d103a2ee2b69067c185096a86506b477a416567bde3fd7eaf2e7f98647e",
+      "public_sha256": "63ce87eb2cb7a2249c93669be2fc2ba702366a326782f568f7a113c5cbcf767c",
+      "transformation": "text redaction"
+    },
+    {
+      "path": "independent/logs/00.stderr.log",
+      "source_record": "upgrade-validation/independent-run/00.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/00.stdout.log",
+      "source_record": "upgrade-validation/independent-run/00.stdout.log",
+      "raw_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "public_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/01.stderr.log",
+      "source_record": "upgrade-validation/independent-run/01.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/01.stdout.log",
+      "source_record": "upgrade-validation/independent-run/01.stdout.log",
+      "raw_sha256": "6e8ab39a4f17b03a1de533b0990217d12a9f5a83014e2bf61fd0c5ec2179f87e",
+      "public_sha256": "6e8ab39a4f17b03a1de533b0990217d12a9f5a83014e2bf61fd0c5ec2179f87e",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/02.stderr.log",
+      "source_record": "upgrade-validation/independent-run/02.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/02.stdout.log",
+      "source_record": "upgrade-validation/independent-run/02.stdout.log",
+      "raw_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "public_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/03.stderr.log",
+      "source_record": "upgrade-validation/independent-run/03.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/03.stdout.log",
+      "source_record": "upgrade-validation/independent-run/03.stdout.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/04.stderr.log",
+      "source_record": "upgrade-validation/independent-run/04.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/04.stdout.log",
+      "source_record": "upgrade-validation/independent-run/04.stdout.log",
+      "raw_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "public_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/05.stderr.log",
+      "source_record": "upgrade-validation/independent-run/05.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/05.stdout.log",
+      "source_record": "upgrade-validation/independent-run/05.stdout.log",
+      "raw_sha256": "12d2444a268bda34f7c64e39db8d02c94cc92227e15d39fb27f3459540e4f982",
+      "public_sha256": "12d2444a268bda34f7c64e39db8d02c94cc92227e15d39fb27f3459540e4f982",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/06.stderr.log",
+      "source_record": "upgrade-validation/independent-run/06.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/06.stdout.log",
+      "source_record": "upgrade-validation/independent-run/06.stdout.log",
+      "raw_sha256": "23a3b020f9bbb3b3ccb02aff6ccbcd08814e9ceb5977d3f0864ad35b59a31cc5",
+      "public_sha256": "23a3b020f9bbb3b3ccb02aff6ccbcd08814e9ceb5977d3f0864ad35b59a31cc5",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/07.stderr.log",
+      "source_record": "upgrade-validation/independent-run/07.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/07.stdout.log",
+      "source_record": "upgrade-validation/independent-run/07.stdout.log",
+      "raw_sha256": "2b984ae3cf3efe113e673c0d9d7053b2e5818e673373e1bcb6b5eb2453926230",
+      "public_sha256": "2b984ae3cf3efe113e673c0d9d7053b2e5818e673373e1bcb6b5eb2453926230",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/08.stderr.log",
+      "source_record": "upgrade-validation/independent-run/08.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/08.stdout.log",
+      "source_record": "upgrade-validation/independent-run/08.stdout.log",
+      "raw_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "public_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/09.stderr.log",
+      "source_record": "upgrade-validation/independent-run/09.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/09.stdout.log",
+      "source_record": "upgrade-validation/independent-run/09.stdout.log",
+      "raw_sha256": "5a2eede66476f98efe9a80531f0ab6b3fe3dbee09653747d192ac8e7854a1e11",
+      "public_sha256": "5a2eede66476f98efe9a80531f0ab6b3fe3dbee09653747d192ac8e7854a1e11",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/10.stderr.log",
+      "source_record": "upgrade-validation/independent-run/10.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/10.stdout.log",
+      "source_record": "upgrade-validation/independent-run/10.stdout.log",
+      "raw_sha256": "273f638663091844283b4d09b3efc78e06a0a86a96e8924eaabc9bd8b9c2d72d",
+      "public_sha256": "273f638663091844283b4d09b3efc78e06a0a86a96e8924eaabc9bd8b9c2d72d",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/11.stderr.log",
+      "source_record": "upgrade-validation/independent-run/11.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/11.stdout.log",
+      "source_record": "upgrade-validation/independent-run/11.stdout.log",
+      "raw_sha256": "273f638663091844283b4d09b3efc78e06a0a86a96e8924eaabc9bd8b9c2d72d",
+      "public_sha256": "273f638663091844283b4d09b3efc78e06a0a86a96e8924eaabc9bd8b9c2d72d",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/12.stderr.log",
+      "source_record": "upgrade-validation/independent-run/12.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/12.stdout.log",
+      "source_record": "upgrade-validation/independent-run/12.stdout.log",
+      "raw_sha256": "2e30197477126854e016b7ac2b56b2214e8f34068267eb7076115308f6934699",
+      "public_sha256": "2e30197477126854e016b7ac2b56b2214e8f34068267eb7076115308f6934699",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/13.stderr.log",
+      "source_record": "upgrade-validation/independent-run/13.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/13.stdout.log",
+      "source_record": "upgrade-validation/independent-run/13.stdout.log",
+      "raw_sha256": "f19d14439eeae11c3cde3a46736e31bd8e3de31a50ce18eb56e4241e530c892a",
+      "public_sha256": "f19d14439eeae11c3cde3a46736e31bd8e3de31a50ce18eb56e4241e530c892a",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/14.stderr.log",
+      "source_record": "upgrade-validation/independent-run/14.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/14.stdout.log",
+      "source_record": "upgrade-validation/independent-run/14.stdout.log",
+      "raw_sha256": "f19d14439eeae11c3cde3a46736e31bd8e3de31a50ce18eb56e4241e530c892a",
+      "public_sha256": "f19d14439eeae11c3cde3a46736e31bd8e3de31a50ce18eb56e4241e530c892a",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/15.stderr.log",
+      "source_record": "upgrade-validation/independent-run/15.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/15.stdout.log",
+      "source_record": "upgrade-validation/independent-run/15.stdout.log",
+      "raw_sha256": "5a2eede66476f98efe9a80531f0ab6b3fe3dbee09653747d192ac8e7854a1e11",
+      "public_sha256": "5a2eede66476f98efe9a80531f0ab6b3fe3dbee09653747d192ac8e7854a1e11",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/16.stderr.log",
+      "source_record": "upgrade-validation/independent-run/16.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/16.stdout.log",
+      "source_record": "upgrade-validation/independent-run/16.stdout.log",
+      "raw_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "public_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/17.stderr.log",
+      "source_record": "upgrade-validation/independent-run/17.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/17.stdout.log",
+      "source_record": "upgrade-validation/independent-run/17.stdout.log",
+      "raw_sha256": "6e8ab39a4f17b03a1de533b0990217d12a9f5a83014e2bf61fd0c5ec2179f87e",
+      "public_sha256": "6e8ab39a4f17b03a1de533b0990217d12a9f5a83014e2bf61fd0c5ec2179f87e",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/18.stderr.log",
+      "source_record": "upgrade-validation/independent-run/18.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/18.stdout.log",
+      "source_record": "upgrade-validation/independent-run/18.stdout.log",
+      "raw_sha256": "2b984ae3cf3efe113e673c0d9d7053b2e5818e673373e1bcb6b5eb2453926230",
+      "public_sha256": "2b984ae3cf3efe113e673c0d9d7053b2e5818e673373e1bcb6b5eb2453926230",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/19.stderr.log",
+      "source_record": "upgrade-validation/independent-run/19.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/logs/19.stdout.log",
+      "source_record": "upgrade-validation/independent-run/19.stdout.log",
+      "raw_sha256": "7f49ee8fbd8eb03a145417b9793c09b2f8b44d22faba4a0f428cf7d2a414ffad",
+      "public_sha256": "7f49ee8fbd8eb03a145417b9793c09b2f8b44d22faba4a0f428cf7d2a414ffad",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "independent/outcome.json",
+      "source_record": "upgrade-validation/independent-run/journal.json",
+      "raw_sha256": "99693d103a2ee2b69067c185096a86506b477a416567bde3fd7eaf2e7f98647e",
+      "public_sha256": "2043b403a2a85c60bf4ad5319acc5de12e09448d0bc698b0edbd0658e484e94c",
+      "transformation": "selected structured projection"
+    },
+    {
+      "path": "independent/preflight.json",
+      "source_record": "upgrade-validation/independent-run/journal.json",
+      "raw_sha256": "99693d103a2ee2b69067c185096a86506b477a416567bde3fd7eaf2e7f98647e",
+      "public_sha256": "d2c891657ea09d70dd37aef635a0a03c71ae2eb8c58f2e1287b87b6a961ee701",
+      "transformation": "selected structured projection"
+    },
+    {
+      "path": "independent/result.json",
+      "source_record": "upgrade-validation/independent-run/journal.json",
+      "raw_sha256": "99693d103a2ee2b69067c185096a86506b477a416567bde3fd7eaf2e7f98647e",
+      "public_sha256": "f2e568a874a2d3a28967cfa9555a4d956bc8ca4b868061737ebf5d754fd3444d",
+      "transformation": "selected structured projection"
+    },
+    {
+      "path": "inputs/container-preflight.py.txt",
+      "source_record": "upgrade-validation/inputs/container-preflight.py",
+      "raw_sha256": "3ea29d8f0775cb1231244730b77b45285fcfb8f61e190031674c271ab950945f",
+      "public_sha256": "3ea29d8f0775cb1231244730b77b45285fcfb8f61e190031674c271ab950945f",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "inputs/hosting-observe.py.txt",
+      "source_record": "upgrade-validation/inputs/hosting-observe.py",
+      "raw_sha256": "8e54b1dbe410a3667f57fd644b0529cf4848c74e9b7f48ef53368371777701bb",
+      "public_sha256": "8e54b1dbe410a3667f57fd644b0529cf4848c74e9b7f48ef53368371777701bb",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "inputs/hosting-validation-harness.py.txt",
+      "source_record": "upgrade-validation/inputs/hosting-validation-harness.py",
+      "raw_sha256": "3ef1577c78dbc77f21f18916df3c8e6cdded88bfe1c2ac8059c02d82afdbd9bb",
+      "public_sha256": "3ef1577c78dbc77f21f18916df3c8e6cdded88bfe1c2ac8059c02d82afdbd9bb",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "inputs/hosting.py.txt",
+      "source_record": "upgrade-validation/inputs/hosting.py",
+      "raw_sha256": "183ff4f18ae1dbb07caf0aa40aa2b87b46b6355a0f96b7cb4c01ecfe664e6e07",
+      "public_sha256": "183ff4f18ae1dbb07caf0aa40aa2b87b46b6355a0f96b7cb4c01ecfe664e6e07",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "inputs/input-manifest.json",
+      "source_record": "upgrade-validation/inputs/input-manifest.json",
+      "raw_sha256": "aac36c904f38de7907c1bddf0ea7086402c9f58ab8e890e55cc454390494865f",
+      "public_sha256": "aac36c904f38de7907c1bddf0ea7086402c9f58ab8e890e55cc454390494865f",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "inputs/readonly-sentinel.txt",
+      "source_record": "upgrade-validation/inputs/readonly-sentinel.txt",
+      "raw_sha256": "43281ba0767d1acc7ccbdaa7ed10a4a98664b56134ba1766b0a0fca8a48fba1e",
+      "public_sha256": "43281ba0767d1acc7ccbdaa7ed10a4a98664b56134ba1766b0a0fca8a48fba1e",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "inputs/suite-contract.json",
+      "source_record": "upgrade-validation/inputs/suite-contract.json",
+      "raw_sha256": "42fc71f2340f7fdb8b6a83f2e0b2b1c27f30bae1a11eb8bdd4463f793c83dcc1",
+      "public_sha256": "42fc71f2340f7fdb8b6a83f2e0b2b1c27f30bae1a11eb8bdd4463f793c83dcc1",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "inputs/test_upgrade_contract.py.txt",
+      "source_record": "upgrade-validation/inputs/test_upgrade_contract.py",
+      "raw_sha256": "c180c80e6aab73b0a428a4e831e8c84e700827463ff789c3ff395285dc3309b7",
+      "public_sha256": "c180c80e6aab73b0a428a4e831e8c84e700827463ff789c3ff395285dc3309b7",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/FILE-MANIFEST.json",
+      "source_record": "independent/upgrade-review/public-final/FILE-MANIFEST.json",
+      "raw_sha256": "ee37404a00b0d7600fc94a2df222deb71bd4d6340bbfd945b7beda1346605c6e",
+      "public_sha256": "ee37404a00b0d7600fc94a2df222deb71bd4d6340bbfd945b7beda1346605c6e",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/REPORT.md",
+      "source_record": "independent/upgrade-review/public-final/REPORT.md",
+      "raw_sha256": "93ab40f3affb7d23a375191900071173439bb4a7223f26ee138ada2694920a96",
+      "public_sha256": "93ab40f3affb7d23a375191900071173439bb4a7223f26ee138ada2694920a96",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-journal.json",
+      "source_record": "independent/upgrade-review/public-final/guard-journal.json",
+      "raw_sha256": "5cf3a2115be5d2ae033e5448409342ab0b7951b08543b543ac5c0e497649297e",
+      "public_sha256": "5cf3a2115be5d2ae033e5448409342ab0b7951b08543b543ac5c0e497649297e",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/00.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/00.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/00.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/00.stdout.log",
+      "raw_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "public_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/01.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/01.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/01.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/01.stdout.log",
+      "raw_sha256": "6e8ab39a4f17b03a1de533b0990217d12a9f5a83014e2bf61fd0c5ec2179f87e",
+      "public_sha256": "6e8ab39a4f17b03a1de533b0990217d12a9f5a83014e2bf61fd0c5ec2179f87e",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/02.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/02.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/02.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/02.stdout.log",
+      "raw_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "public_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/03.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/03.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/03.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/03.stdout.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/04.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/04.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/04.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/04.stdout.log",
+      "raw_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "public_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/05.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/05.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/05.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/05.stdout.log",
+      "raw_sha256": "12d2444a268bda34f7c64e39db8d02c94cc92227e15d39fb27f3459540e4f982",
+      "public_sha256": "12d2444a268bda34f7c64e39db8d02c94cc92227e15d39fb27f3459540e4f982",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/06.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/06.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/06.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/06.stdout.log",
+      "raw_sha256": "23a3b020f9bbb3b3ccb02aff6ccbcd08814e9ceb5977d3f0864ad35b59a31cc5",
+      "public_sha256": "23a3b020f9bbb3b3ccb02aff6ccbcd08814e9ceb5977d3f0864ad35b59a31cc5",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/07.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/07.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/07.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/07.stdout.log",
+      "raw_sha256": "2b984ae3cf3efe113e673c0d9d7053b2e5818e673373e1bcb6b5eb2453926230",
+      "public_sha256": "2b984ae3cf3efe113e673c0d9d7053b2e5818e673373e1bcb6b5eb2453926230",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/08.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/08.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/08.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/08.stdout.log",
+      "raw_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "public_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/09.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/09.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/09.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/09.stdout.log",
+      "raw_sha256": "5a2eede66476f98efe9a80531f0ab6b3fe3dbee09653747d192ac8e7854a1e11",
+      "public_sha256": "5a2eede66476f98efe9a80531f0ab6b3fe3dbee09653747d192ac8e7854a1e11",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/10.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/10.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/10.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/10.stdout.log",
+      "raw_sha256": "273f638663091844283b4d09b3efc78e06a0a86a96e8924eaabc9bd8b9c2d72d",
+      "public_sha256": "273f638663091844283b4d09b3efc78e06a0a86a96e8924eaabc9bd8b9c2d72d",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/11.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/11.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/11.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/11.stdout.log",
+      "raw_sha256": "273f638663091844283b4d09b3efc78e06a0a86a96e8924eaabc9bd8b9c2d72d",
+      "public_sha256": "273f638663091844283b4d09b3efc78e06a0a86a96e8924eaabc9bd8b9c2d72d",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/12.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/12.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/12.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/12.stdout.log",
+      "raw_sha256": "2e30197477126854e016b7ac2b56b2214e8f34068267eb7076115308f6934699",
+      "public_sha256": "2e30197477126854e016b7ac2b56b2214e8f34068267eb7076115308f6934699",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/13.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/13.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/13.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/13.stdout.log",
+      "raw_sha256": "f19d14439eeae11c3cde3a46736e31bd8e3de31a50ce18eb56e4241e530c892a",
+      "public_sha256": "f19d14439eeae11c3cde3a46736e31bd8e3de31a50ce18eb56e4241e530c892a",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/14.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/14.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/14.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/14.stdout.log",
+      "raw_sha256": "f19d14439eeae11c3cde3a46736e31bd8e3de31a50ce18eb56e4241e530c892a",
+      "public_sha256": "f19d14439eeae11c3cde3a46736e31bd8e3de31a50ce18eb56e4241e530c892a",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/15.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/15.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/15.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/15.stdout.log",
+      "raw_sha256": "5a2eede66476f98efe9a80531f0ab6b3fe3dbee09653747d192ac8e7854a1e11",
+      "public_sha256": "5a2eede66476f98efe9a80531f0ab6b3fe3dbee09653747d192ac8e7854a1e11",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/16.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/16.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/16.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/16.stdout.log",
+      "raw_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "public_sha256": "4b60215a451f2752542567d167603b298c6cf9e3c69f1c3fbb63cec668a49b81",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/17.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/17.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/17.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/17.stdout.log",
+      "raw_sha256": "6e8ab39a4f17b03a1de533b0990217d12a9f5a83014e2bf61fd0c5ec2179f87e",
+      "public_sha256": "6e8ab39a4f17b03a1de533b0990217d12a9f5a83014e2bf61fd0c5ec2179f87e",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/18.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/18.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/18.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/18.stdout.log",
+      "raw_sha256": "2b984ae3cf3efe113e673c0d9d7053b2e5818e673373e1bcb6b5eb2453926230",
+      "public_sha256": "2b984ae3cf3efe113e673c0d9d7053b2e5818e673373e1bcb6b5eb2453926230",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/19.stderr.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/19.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-logs/19.stdout.log",
+      "source_record": "independent/upgrade-review/public-final/guard-logs/19.stdout.log",
+      "raw_sha256": "7f49ee8fbd8eb03a145417b9793c09b2f8b44d22faba4a0f428cf7d2a414ffad",
+      "public_sha256": "7f49ee8fbd8eb03a145417b9793c09b2f8b44d22faba4a0f428cf7d2a414ffad",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-preexecution.json",
+      "source_record": "independent/upgrade-review/public-final/guard-preexecution.json",
+      "raw_sha256": "4ecc436a1b830846c3d923f03f3bf08aa19d04797bf763d6273cd697ebb26653",
+      "public_sha256": "4ecc436a1b830846c3d923f03f3bf08aa19d04797bf763d6273cd697ebb26653",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "reviews/final/guard-tool-observation.json",
+      "source_record": "independent/upgrade-review/public-final/guard-tool-observation.json",
+      "raw_sha256": "dda4bddce797afb42db0cd406d61d78dc1ba086318d3be8490011a9163c1919b",
+      "public_sha256": "e204708f02b9301b9dd3f91ec08ab21bdbb7289c33ecf541bfba215e4ca6b052",
+      "transformation": "text redaction"
+    },
+    {
+      "path": "reviews/final/initial-review.json",
+      "source_record": "independent/upgrade-review/public-final/initial-review.json",
+      "raw_sha256": "6d49ae27b45f059fd0a816465fbaacc5504b26e01a9af21ed360c819dcca756a",
+      "public_sha256": "1566399e8264c1bcef4a63baa7495f5bc2ca9212f759656c9eb8f33b8dc63288",
+      "transformation": "text redaction"
+    },
+    {
+      "path": "reviews/final/review.json",
+      "source_record": "independent/upgrade-review/public-final/review.json",
+      "raw_sha256": "569426616958c5d405b038748fab35c776aaf38b1e7fe7a865aa61483e8e7ec7",
+      "public_sha256": "c9ef9452b32e81329ad529d04d3abf355fa57979a04631add5d7775f7f87efff",
+      "transformation": "text redaction"
+    },
+    {
+      "path": "reviews/guard-preexecution.json",
+      "source_record": "independent/upgrade-review/guard-preexecution.json",
+      "raw_sha256": "4ecc436a1b830846c3d923f03f3bf08aa19d04797bf763d6273cd697ebb26653",
+      "public_sha256": "4ecc436a1b830846c3d923f03f3bf08aa19d04797bf763d6273cd697ebb26653",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "run-tests.py.txt",
+      "source_record": "upgrade-validation/run-tests.py",
+      "raw_sha256": "5e374a1e39d2db6be866594d2e4024b512949dedd0b4aa7d556884f1170b716f",
+      "public_sha256": "5e374a1e39d2db6be866594d2e4024b512949dedd0b4aa7d556884f1170b716f",
+      "transformation": "byte-identical"
+    }
+  ]
+}

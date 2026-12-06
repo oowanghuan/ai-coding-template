@@ -1,0 +1,775 @@
+"""Trusted outside-repository fixed local-console lifecycle; SOURCE NOT DEPLOYED.
+
+Promote only after exact source/domain review. INPUT_PIN binds the frozen
+app/assets/adapter package. It is not runtime admission. Never import
+candidate framework code here. prepare/start/stop are the only commands. This
+controller never pulls, mounts a host path, installs a service, calls a provider,
+resets an unknown operation, or removes the original data volume.
+"""
+import fcntl
+import hashlib
+import types
+import io
+import json
+import os
+from pathlib import Path
+import pwd
+import re
+import selectors
+import signal
+import stat
+import subprocess
+import sys
+import tarfile
+import time
+import uuid
+
+TASK_HOME = Path(pwd.getpwuid(os.getuid()).pw_dir)
+OLD_BASE = TASK_HOME / '.codex/v4-project-lead/wp303-evidence/local-console-hosting-20261207'
+BASE = TASK_HOME / '.codex/v4-project-lead/wp303-evidence/live-resource-projection-20261207/upgrade'
+INPUT = BASE / 'inputs'
+DOCKER = '/usr/local/bin/docker'
+DOCKER_SHA = 'd47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9'
+SOCKET = TASK_HOME / '.docker/run/docker.sock'
+IMAGE = 'sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4'
+INPUT_PIN = '185c748b50d8640df1874b64422fa7d48ee6d85f42afba7a228b5bc45600cdef'  # Exact SOURCE package only; still requires boundary review before promotion.
+PROXY_PIN = '5d2fa5aa143540fa54470e0149937d61f6831247758be3f5b4e915f9018529bc'
+ORIGINAL_OPERATION = 'v4-local-console-20261207'
+OPERATION = 'v4-local-console-resource-upgrade-20261207'
+NAME = OPERATION + '-app'
+SEED = OPERATION + '-input'
+VOLUME = ORIGINAL_OPERATION + '-data'
+ENV = dict(PATH='/usr/bin:/bin', HOME='/tmp/home', TMPDIR='/tmp', LANG='C.UTF-8',
+    LC_ALL='C.UTF-8', HOSTNAME='v4-local-console', PLAYWRIGHT_BROWSERS_PATH='/ms-playwright',
+    PYTHONUNBUFFERED='1', PYTHONDONTWRITEBYTECODE='1', PYTHONNOUSERSITE='1')
+STOP = [False]
+OLD_CID = '8fb7b8daba0a330c092782da6767d395db25a6d0150dbaa95766398da9da2a6b'
+OLD_NONCE = '42327b94ece7496d9a13bdfedb66ca41'
+OLD_IMAGE = 'sha256:6be2ecf62d416821c2765b70c1f2c57613d16efb3f14166777365a397fca7779'
+OLD_HOSTING_PIN = '57019abaf674170331163931ec5e17299e23836299fec879bf21a257a99aaa31'
+OLD_INPUT_PIN = 'e3eb950871a4006958f0b358b3df72dad990a82797fcf8fe4183c4dffb96f124'
+OLD_OBSERVER_PIN = '98a30fd9f9cc41aa9cf00d876ff9afa10da14b71cf64fdb33016418be53da8dc'
+OLD_OBSERVER_PID = 4763
+OLD_START_PID = 5160
+OLD_STARTED_AT = '2026-12-06T22:42:38.285650503Z'
+ORIGINAL_DEADLINE = 1796600458  # 2026-12-06T23:40:58Z; rounded down, never renewed.
+OLD_LOCK = [None]
+
+
+def digest(raw): return hashlib.sha256(raw).hexdigest()
+def canonical(value): return json.dumps(value, sort_keys=True, separators=(',', ':')).encode()
+
+
+def regular(path, limit):
+    if any(p.is_symlink() for p in (path, *path.parents)):
+        raise ValueError('linked trusted path')
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > limit:
+            raise ValueError('trusted file shape')
+        with os.fdopen(os.dup(fd), 'rb') as stream:
+            raw = stream.read(limit + 1)
+        after = os.fstat(fd)
+        if len(raw) > limit or (info.st_ino, info.st_size, info.st_mtime_ns) != (after.st_ino, after.st_size, after.st_mtime_ns):
+            raise ValueError('trusted input drift')
+        return raw
+    finally:
+        os.close(fd)
+
+
+def save(value):
+    temporary = BASE / 'journal.pending'
+    with os.fdopen(os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600), 'wb') as stream:
+        stream.write(canonical(value) + b'\n'); stream.flush(); os.fsync(stream.fileno())
+    os.replace(temporary, BASE / 'journal.json')
+    fd = os.open(BASE, os.O_RDONLY | os.O_DIRECTORY)
+    try: os.fsync(fd)
+    finally: os.close(fd)
+
+
+def mark_unknown(journal):
+    """Never let persistence failure bypass owned cleanup or enable restart."""
+    journal['state'] = 'unknown'
+    try:
+        save(journal)
+    except BaseException:
+        pass  # Retain journal.pending exactly; no unlink/replacement retry.
+    try:
+        path = BASE / 'unknown.flag'
+        with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600), 'wb') as stream:
+            stream.write(canonical({'operation': OPERATION, 'cid': journal.get('cid'),
+                'pending_effect': journal.get('pending_effect'), 'pending_relay': journal.get('pending_relay')}) + b'\n')
+            stream.flush(); os.fsync(stream.fileno())
+        fd = os.open(BASE, os.O_RDONLY | os.O_DIRECTORY)
+        try: os.fsync(fd)
+        finally: os.close(fd)
+    except BaseException:
+        pass  # Read-only/disk failure remains an operational blocker, never a GO.
+
+
+def frozen():
+    if INPUT_PIN == '0' * 64 or not re.fullmatch('[0-9a-f]{64}', INPUT_PIN):
+        raise ValueError('final input package is not frozen for execution')
+    raw = regular(INPUT / 'input-manifest.json', 131072)
+    if digest(raw) != INPUT_PIN:
+        raise ValueError('input manifest pin differs')
+    value = json.loads(raw)
+    if set(value) != {'format', 'sha256'} or value['format'] != 'v4-local-console-inputs/1':
+        raise ValueError('input manifest shape')
+    files = value['sha256']
+    required = {'container-preflight.py', 'serve-fixture.py', 'loopback-client.py', 'readonly-sentinel.txt',
+                'source/framework/lite/console_fixture_app.py'}
+    if type(files) is not dict or not 5 <= len(files) <= 128 or not required <= set(files):
+        raise ValueError('fixed package shape')
+    actual = set(); total = 0
+    for p in INPUT.rglob('*'):
+        if p.is_symlink() or not (p.is_dir() or p.is_file()):
+            raise ValueError('input kind')
+        if p.is_file(): actual.add(p.relative_to(INPUT).as_posix())
+    if actual != set(files) | {'input-manifest.json'}:
+        raise ValueError('unexpected input file')
+    for name, expected in files.items():
+        if (not re.fullmatch('[A-Za-z0-9_.\-/]{1,512}', name)
+                or any(part in ('', '.', '..') for part in name.split('/'))
+                or not re.fullmatch('[0-9a-f]{64}', expected)):
+            raise ValueError('input path/pin')
+        raw = regular(INPUT / name, 2 * 1024 * 1024); total += len(raw)
+        if digest(raw) != expected or total > 32 * 1024 * 1024:
+            raise ValueError('frozen bytes differ')
+    return files
+
+
+def prepare_cli_directories():
+    # Only new empty private Docker CLI configuration; never copy credentials.
+    for name in ('docker-config', 'cli-home'):
+        path = BASE / name
+        if any(parent.is_symlink() for parent in (path, *path.parents)):
+            raise ValueError('linked CLI configuration path')
+        if not path.exists(): path.mkdir(mode=0o700)
+        if not path.is_dir() or path.stat().st_uid != os.getuid():
+            raise ValueError('CLI configuration ownership differs')
+    path = BASE / 'docker-config/config.json'
+    if not path.exists():
+        with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600), 'wb') as stream:
+            stream.write(b'{}\n'); stream.flush(); os.fsync(stream.fileno())
+
+
+def dependencies():
+    if Path(__file__).resolve() != BASE / 'hosting.py':
+        raise ValueError('only exact outside-repository promotion path')
+    docker_path = Path(DOCKER)
+    fixed_target = Path('/Applications/Docker.app/Contents/Resources/bin/docker')
+    if not docker_path.is_symlink() or os.readlink(docker_path) != str(fixed_target):
+        raise ValueError('original fixed Docker link differs')
+    if digest(regular(fixed_target, 100 * 1024 * 1024)) != DOCKER_SHA:
+        raise ValueError('Docker binary pin')
+    info = SOCKET.stat()
+    if not stat.S_ISSOCK(info.st_mode) or info.st_uid != os.getuid():
+        raise ValueError('exact owned Docker socket')
+    if (regular(BASE / 'docker-config/config.json', 16) != b'{}\n'
+            or set(p.name for p in (BASE / 'docker-config').iterdir()) != {'config.json'}
+            or list((BASE / 'cli-home').iterdir())):
+        raise ValueError('clean isolated CLI configuration required')
+    if digest(regular(BASE / 'loopback-proxy.py', 65536)) != PROXY_PIN:
+        raise ValueError('reviewed host proxy pin differs')
+
+
+def argv(args):
+    return [DOCKER, '--host', 'unix://' + str(SOCKET), '--config', str(BASE / 'docker-config'), *args]
+
+
+def cli_env():
+    return dict(HOME=str(BASE / 'cli-home'), PATH='/usr/bin:/bin:/usr/sbin:/sbin', LANG='C')
+
+
+def call(args, data=b'', timeout=30, maximum=2 * 1024 * 1024 + 16384, old_stop=False):
+    """Fixed internal calls only; bounded input/output, owned CLI wait, no shell."""
+    process = None
+    out = bytearray(); err = bytearray(); position = 0
+    try:
+        command = ['/usr/bin/python3', '-I', '-B', str(OLD_BASE / 'hosting.py'), 'stop'] if old_stop and args == [] else argv(args)
+        process = subprocess.Popen(command, env=cli_env(), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True, close_fds=True)
+        with selectors.DefaultSelector() as selector:
+            for stream, kind in ((process.stdout, 'out'), (process.stderr, 'err')):
+                os.set_blocking(stream.fileno(), False); selector.register(stream, selectors.EVENT_READ, kind)
+            if data:
+                os.set_blocking(process.stdin.fileno(), False)
+                selector.register(process.stdin, selectors.EVENT_WRITE, 'in')
+            else:
+                process.stdin.close()
+            deadline = time.monotonic() + timeout
+            while selector.get_map():
+                left = deadline - time.monotonic()
+                if left <= 0:
+                    raise TimeoutError('fixed Docker call deadline')
+                for key, mask in selector.select(min(0.25, left)):
+                    if key.data == 'in':
+                        n = os.write(key.fd, data[position:position + 65536]); position += n
+                        if position == len(data):
+                            selector.unregister(key.fileobj); key.fileobj.close()
+                    else:
+                        chunk = os.read(key.fd, 65536)
+                        if not chunk:
+                            selector.unregister(key.fileobj); key.fileobj.close(); continue
+                        target = out if key.data == 'out' else err
+                        target.extend(chunk)
+                        if len(target) > (maximum if key.data == 'out' else 32768):
+                            raise ValueError('Docker output budget')
+            code = process.wait(timeout=max(0.001, deadline - time.monotonic()))
+        if code != 0:
+            raise ValueError('fixed Docker call failed')
+        return bytes(out)
+    finally:
+        if process is not None:
+            if process.poll() is None:
+                try: os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError: pass
+            process.wait(timeout=5)
+            for stream in (process.stdin, process.stdout, process.stderr):
+                if stream is not None: stream.close()
+        # Killing docker CLI is NOT evidence its daemon-side effect never happened.
+
+
+def inspect(identity, kind='container'):
+    args = ['image', 'inspect'] if kind == 'image' else ['volume', 'inspect'] if kind == 'volume' else ['inspect']
+    value = json.loads(call(args + [identity]))
+    if type(value) is not list or len(value) != 1:
+        raise ValueError('ambiguous original object')
+    return value[0]
+
+
+def volume_check(journal):
+    value = inspect(VOLUME, 'volume')
+    if (value['Name'] != VOLUME or value['Driver'] != 'local' or value.get('Options') not in (None, {})
+            or value['Scope'] != 'local' or value.get('Labels') != {'v4.operation': ORIGINAL_OPERATION, 'v4.nonce': OLD_NONCE}
+            or value['CreatedAt'] != '2026-12-06T22:42:36Z'):
+        raise ValueError('original owned volume differs')
+    attached = call(['ps', '-aq', '--filter', 'volume=' + VOLUME]).decode().splitlines()
+    allowed = {OLD_CID[:12], OLD_CID}
+    if journal.get('cid'): allowed.update({journal['cid'], journal['cid'][:12]})
+    required = {OLD_CID}
+    if journal.get('cid'): required.add(journal['cid'])
+    if (len(attached) != len(required) or not set(attached) <= allowed
+            or {x[:12] for x in attached} != {x[:12] for x in required}):
+        raise ValueError('volume attached to an unexpected container')
+    old_state(False)  # Retained predecessor can never be running beside this writer.
+    return value
+
+
+def boundary(journal, running=None):
+    value = inspect(journal['cid']); h = value['HostConfig']; c = value['Config']
+    if (value['Id'] != journal['cid'] or value['Name'] != '/' + NAME or value['Image'] != journal['derived_image']
+            or c['Labels'].get('v4.operation') != OPERATION or c['Labels'].get('v4.nonce') != journal['nonce']
+            or c['User'] != '65534:65534' or c['Hostname'] != 'v4-local-console'
+            or c['Entrypoint'] != ['/usr/bin/python3'] or c['Cmd'] != ['-I', '-B', '/input/container-preflight.py', INPUT_PIN]
+            or not c['OpenStdin'] or c['Tty'] or sorted(c['Env']) != sorted(k + '=' + v for k, v in ENV.items())
+            or h['NetworkMode'] != 'none' or not h['ReadonlyRootfs'] or h['Privileged']
+            or h['PidMode'] not in ('', 'private') or h['IpcMode'] not in ('', 'private')
+            or h.get('CapAdd') or set(h['CapDrop']) != {'ALL'}
+            or set(h['SecurityOpt']) not in ({'no-new-privileges:true'}, {'no-new-privileges'})
+            or h['PidsLimit'] != 64 or h['Memory'] != 536870912 or h['MemorySwap'] != 536870912
+            or h['NanoCpus'] != 1000000000 or h['ShmSize'] != 67108864
+            or h.get('PortBindings') or h.get('Devices') or h.get('DeviceRequests') or h.get('Binds')
+            or h.get('VolumesFrom') or c.get('Volumes')
+            or h.get('Tmpfs') != {'/tmp': 'rw,noexec,nosuid,nodev,size=128m,mode=1777'}
+            or h['LogConfig'] != {'Type': 'none', 'Config': {}} or h['RestartPolicy']['Name'] != 'no'):
+        raise ValueError('fixed container boundary differs')
+    mounts = value['Mounts']
+    if (len(mounts) != 1 or mounts[0]['Type'] != 'volume' or mounts[0]['Name'] != VOLUME
+            or mounts[0]['Destination'] != '/data' or mounts[0]['Driver'] != 'local' or mounts[0]['RW'] is not True):
+        raise ValueError('only original owned data volume permitted')
+    if running is not None and value['State']['Running'] is not running:
+        raise ValueError('original container running state differs')
+    volume_check(journal)
+    return value
+
+
+def effect(journal, label, args, data=b''):
+    if STOP[0]: raise ValueError('stop requested before next fixed effect')
+    journal['pending_effect'] = label; save(journal)
+    raw = call(args, data=data)
+    # Caller records concrete returned identity BEFORE clearing this intent.
+    return raw
+
+
+def seed_check(journal, stage):
+    """Fresh observation of the SAME seed, before and after commit as well."""
+    seed = inspect(journal['seed'])
+    if (seed['Id'] != journal['seed'] or seed['Name'] != '/' + SEED or seed['Image'] != IMAGE
+            or seed['State']['Status'] != 'created' or seed['State']['Restarting']
+            or seed['State']['Pid'] != 0 or seed['State']['Running'] or seed['Mounts']
+            or seed['State']['StartedAt'] != '0001-01-01T00:00:00Z'
+            or seed['Config']['Labels'].get('v4.nonce') != journal['nonce']
+            or seed['Config']['Labels'].get('v4.operation') != OPERATION
+            or seed['HostConfig']['Privileged'] or seed['HostConfig']['NetworkMode'] != 'none'
+            or seed['HostConfig'].get('Binds') or seed['HostConfig'].get('VolumesFrom')
+            or seed['HostConfig'].get('Devices') or seed['HostConfig'].get('DeviceRequests')
+            or seed['HostConfig'].get('PortBindings') or seed['HostConfig'].get('CapAdd')
+            or set(seed['HostConfig']['CapDrop']) != {'ALL'}):
+        raise ValueError('original seed must remain never-started')
+    journal.setdefault('seed_observations', []).append(dict(stage=stage, cid=seed['Id'],
+        status=seed['State']['Status'], pid=0, started_at=seed['State']['StartedAt'], running=False))
+    save(journal)
+
+
+def prepare():
+    if (BASE / 'journal.json').exists() or (BASE / 'journal.pending').exists():
+        raise ValueError('original lifecycle already exists; never reset')
+    files = frozen()
+    journal = dict(format='v4-local-console-hosting/1', operation=OPERATION, nonce=uuid.uuid4().hex,
+        state='preparing', input_pin=INPUT_PIN, pending_effect=None, pending_relay=None,
+        relay_sequence=0, starts=0, cid=None, seed=None, derived_image=None,
+        predecessor=dict(operation=ORIGINAL_OPERATION,cid=OLD_CID,nonce=OLD_NONCE,starts=2),
+        absolute_deadline=ORIGINAL_DEADLINE)
+    save(journal)
+    try:
+        base = inspect(IMAGE, 'image')
+        if base['Id'] != IMAGE or base['Os'] != 'linux' or base['Architecture'] != 'arm64' or base['Config'].get('Volumes'):
+            raise ValueError('exact cached immutable image required')
+        raw = effect(journal, 'seed-create', ['create', '--name', SEED, '--pull=never', '--network=none',
+            '--cap-drop=ALL', '--security-opt=no-new-privileges:true', '--label', 'v4.operation=' + OPERATION,
+            '--label', 'v4.nonce=' + journal['nonce'], IMAGE])
+        identity = raw.decode().strip()
+        if not re.fullmatch('[0-9a-f]{64}', identity): raise ValueError('seed identity unknown')
+        journal.update(seed=identity, pending_effect=None); save(journal)
+        seed_check(journal, 'created')
+        archive = io.BytesIO(); dirs = {'input', 'data'}
+        for key in set(files) | {'input-manifest.json'}:
+            dirs.update(str(p) for p in (Path('input') / key).parents if str(p) != '.')
+        with tarfile.open(fileobj=archive, mode='w', format=tarfile.USTAR_FORMAT) as tar:
+            for name in sorted(dirs):
+                info = tarfile.TarInfo(name); info.type = tarfile.DIRTYPE
+                info.uid = info.gid = 65534 if name == 'data' else 0
+                info.mode = 0o700 if name == 'data' else 0o755; tar.addfile(info)
+            for name in sorted(set(files) | {'input-manifest.json'}):
+                raw = regular(INPUT / name, 2 * 1024 * 1024)
+                if digest(raw) != (INPUT_PIN if name == 'input-manifest.json' else files[name]):
+                    raise ValueError('input changed during packaging')
+                info = tarfile.TarInfo('input/' + name); info.mode = 0o444; info.size = len(raw)
+                tar.addfile(info, io.BytesIO(raw))
+            marker = (ORIGINAL_OPERATION + '\n').encode(); info = tarfile.TarInfo('data/.volume-marker')
+            info.uid = info.gid = 65534; info.mode = 0o444; info.size = len(marker); tar.addfile(info, io.BytesIO(marker))
+        effect(journal, 'copy-fixed-inputs', ['cp', '-a', '-', identity + ':/'], archive.getvalue())
+        journal['pending_effect'] = None; save(journal)
+        permitted = {'/input', '/data', '/data/.volume-marker'}
+        for key in set(files) | {'input-manifest.json'}:
+            path = Path('/input') / key; permitted.add(str(path))
+            permitted.update(str(p) for p in path.parents if str(p) != '/')
+        rows = call(['diff', identity]).decode().splitlines()
+        if not rows or any(not row.startswith('A ') or row[2:] not in permitted for row in rows):
+            raise ValueError('seed changed outside fixed inputs/data marker')
+        seed_check(journal, 'before-commit')
+        raw = effect(journal, 'commit-fixed-image', ['commit', identity]); derived = raw.decode().strip()
+        if not re.fullmatch('sha256:[0-9a-f]{64}', derived): raise ValueError('derived image identity unknown')
+        journal.update(derived_image=derived, pending_effect=None); save(journal)
+        seed_check(journal, 'after-commit')
+        image = inspect(derived, 'image')
+        expected_config = dict(base['Config']); expected_config['Labels'] = dict(expected_config.get('Labels') or {},
+            **{'v4.operation': OPERATION, 'v4.nonce': journal['nonce'], 'desktop.docker.io/ports.scheme': 'v2'})
+        normalized = lambda v: {k: x for k, x in v.items() if x not in (None, '', [], {})}
+        if (image['Os'] != 'linux' or image['Architecture'] != 'arm64'
+                or image['RootFS']['Layers'][:-1] != base['RootFS']['Layers']
+                or len(image['RootFS']['Layers']) != len(base['RootFS']['Layers']) + 1
+                or normalized(image['Config']) != normalized(expected_config)):
+            raise ValueError('derived exact base/config differs')
+        volume = volume_check(journal)  # Existing exact volume only; never create/adopt a new one.
+        journal.update(volume_created_at=volume['CreatedAt']); save(journal)
+        args = ['create', '-i', '--name', NAME, '--pull=never', '--network=none', '--read-only',
+            '--user', '65534:65534', '--cap-drop=ALL', '--security-opt=no-new-privileges:true',
+            '--pids-limit=64', '--memory=512m', '--memory-swap=512m', '--cpus=1', '--shm-size=64m',
+            '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777', '--log-driver=none',
+            '--mount', 'type=volume,source=' + VOLUME + ',target=/data',
+            '--hostname', 'v4-local-console', '--workdir', '/tmp', '--entrypoint', '/usr/bin/python3',
+            '--label', 'v4.operation=' + OPERATION, '--label', 'v4.nonce=' + journal['nonce']]
+        for key, value in ENV.items(): args += ['--env', key + '=' + value]
+        args += [derived, '-I', '-B', '/input/container-preflight.py', INPUT_PIN]
+        raw = effect(journal, 'create-app', args); cid = raw.decode().strip()
+        if not re.fullmatch('[0-9a-f]{64}', cid): raise ValueError('app identity unknown')
+        journal.update(cid=cid, pending_effect=None); save(journal)
+        boundary(journal, False)
+        journal['state'] = 'prepared'; save(journal)
+    except BaseException:
+        mark_unknown(journal)
+        raise  # No new ID, implicit cleanup/retry, removal or volume adoption.
+
+
+def load(allow_live_writer=False):
+    if ((BASE / 'journal.pending').exists() and not allow_live_writer) or (BASE / 'unknown.flag').exists():
+        raise ValueError('journal publication or original forwarding outcome unknown')
+    journal = json.loads(regular(BASE / 'journal.json', 131072))
+    if journal['format'] != 'v4-local-console-hosting/1' or journal['operation'] != OPERATION or journal['input_pin'] != INPUT_PIN:
+        raise ValueError('original lifecycle binding differs')
+    return journal
+
+
+def stop():
+    journal = load(allow_live_writer=True)
+    boundary(journal)
+    if journal['state'] == 'stopped': return
+    if journal['state'] != 'serving':
+        raise ValueError('only an observed live original service accepts a stop request')
+    path = BASE / 'stop-request.json'
+    requested = canonical({'operation': OPERATION, 'cid': journal['cid'], 'start': journal['starts']}) + b'\n'
+    try:
+        with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600), 'wb') as stream:
+            stream.write(requested); stream.flush(); os.fsync(stream.fileno())
+    except FileExistsError:
+        if regular(path, 1024) != requested: raise ValueError('other stop request retained')
+    deadline = time.monotonic() + 120
+    while time.monotonic() < deadline:
+        observed = load(allow_live_writer=True)
+        if observed['state'] in ('stopped', 'unknown'):
+            boundary(observed, False)
+            if observed['state'] != 'stopped': raise ValueError('original stop retained unknown outcome')
+            return
+        time.sleep(0.25)
+    raise ValueError('stop not confirmed; no new signal or retry')
+
+
+def start():
+    journal = load(); frozen()
+    if journal['state'] not in ('prepared', 'stopped') or journal['pending_effect'] or journal['pending_relay']:
+        raise ValueError('original lifecycle must be known and stopped; reconcile unknowns first')
+    boundary(journal, False)
+    stop_path = BASE / 'stop-request.json'
+    if stop_path.exists():
+        expected = canonical({'operation': OPERATION, 'cid': journal['cid'], 'start': journal['starts']}) + b'\n'
+        if journal['state'] != 'stopped' or regular(stop_path, 1024) != expected:
+            raise ValueError('unreconciled stop request')
+        stop_path.rename(BASE / ('stop-request-completed-%04d.json' % journal['starts']))
+    if journal['starts'] != 0 or time.time() >= ORIGINAL_DEADLINE:
+        raise ValueError('single restore only within original service deadline')
+    mode = 'restore'
+    journal.update(state='starting', pending_effect='start-original-container', starts=journal['starts'] + 1,
+                   preflight_passed=False, preflight_start=None, container_stopped=False); save(journal)
+    attached = None; proxy = None
+    try:
+        if STOP[0]: raise ValueError('stop requested before original start')
+        attached = subprocess.Popen(argv(['start', '-ai', journal['cid']]), env=cli_env(),
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            start_new_session=True, close_fds=True)
+        attached.stdin.write(canonical({'mode':mode,'deadline_epoch':ORIGINAL_DEADLINE}) + b'\n'); attached.stdin.flush()
+        # Never use the normal command recorder for this attached stream: it
+        # carries a one-use capability. The backend has log-driver=none.
+        ready = None; observed_preflight = False; buffered = bytearray(); deadline = time.monotonic() + 45
+        os.set_blocking(attached.stdout.fileno(), False)
+        with selectors.DefaultSelector() as select:
+            select.register(attached.stdout, selectors.EVENT_READ)
+            while ready is None:
+                if time.monotonic() >= deadline or attached.poll() is not None:
+                    raise ValueError('backend readiness not confirmed')
+                for key, _ in select.select(0.25):
+                    chunk = os.read(key.fd, 16384)
+                    if not chunk: raise ValueError('backend startup ended')
+                    buffered.extend(chunk)
+                    if len(buffered) > 32768: raise ValueError('startup output budget')
+                    while b'\n' in buffered:
+                        line, _, rest = buffered.partition(b'\n'); buffered = bytearray(rest)
+                        value = json.loads(line)
+                        if value.get('format') == 'v4-local-console-container-preflight/1':
+                            if value.get('passed') is not True or observed_preflight:
+                                raise ValueError('current single container preflight required')
+                            observed_preflight = True
+                            journal.update(preflight_passed=True, preflight_start=journal['starts']); save(journal)
+                        elif value.get('format') == 'v4-local-console-ready/1':
+                            ready = value; break
+                        else:
+                            raise ValueError('unexpected backend startup output')
+        url = ready.get('url', '')
+        match = re.fullmatch(r'http://127\.0\.0\.1:18743/#v4-cap=([0-9a-f]{64})', url)
+        if (not match or ready.get('manifest_sha256') != INPUT_PIN or not observed_preflight
+                or journal.get('preflight_passed') is not True or journal.get('preflight_start') != journal['starts']
+                or ready.get('provider_live') is not False or ready.get('engineering_accepted') is not False):
+            raise ValueError('fixed ready response differs')
+        boundary(journal, True)
+        proxy_bytes = regular(BASE / 'loopback-proxy.py', 65536)
+        if digest(proxy_bytes) != PROXY_PIN: raise ValueError('proxy source changed')
+        module = types.ModuleType('trusted_fixed_loopback_proxy')
+        # Fixed reviewed host adapter bytes only; never load a stale .pyc or candidate module.
+        exec(compile(proxy_bytes, str(BASE / 'loopback-proxy.py'), 'exec'), module.__dict__)
+        def begin(action, body_sha):
+            if journal['pending_relay'] is not None: raise ValueError('original relay unresolved')
+            journal['relay_sequence'] += 1
+            journal['pending_relay'] = dict(sequence=journal['relay_sequence'], action=action, body_sha256=body_sha)
+            save(journal)
+        def delivered():
+            original = journal['pending_relay']
+            journal['last_transport_delivered'] = original
+            journal['pending_relay'] = None
+            try:
+                save(journal)
+            except BaseException:
+                journal['pending_relay'] = original
+                mark_unknown(journal)
+                raise
+        def uncertain():
+            mark_unknown(journal)
+        def forward(wire):
+            boundary(journal, True)
+            return call(['exec', '-i', journal['cid'], '/usr/bin/python3', '-I', '-B', '-S',
+                         '/input/loopback-client.py'], data=wire, timeout=100)
+        proxy = module.Proxy(capability=match[1], forward=forward, begin=begin,
+                             delivered=delivered, uncertain=uncertain)
+        if time.time() >= ORIGINAL_DEADLINE: raise ValueError('original service deadline passed')
+        journal.update(state='serving', pending_effect=None); save(journal)
+        print(url, flush=True)  # Local user delivery only. Caller MUST NOT archive stdout.
+        ready = None; url = None; match = None; buffered.clear()
+        deadline = time.monotonic() + max(0, ORIGINAL_DEADLINE - time.time())
+        while not STOP[0] and not proxy.stopped and time.monotonic() < deadline and time.time() < ORIGINAL_DEADLINE:
+            if stop_path.exists():
+                expected = canonical({'operation': OPERATION, 'cid': journal['cid'], 'start': journal['starts']}) + b'\n'
+                if regular(stop_path, 1024) != expected: raise ValueError('stop request differs')
+                break
+            if attached.poll() is not None: raise ValueError('backend exited during serving')
+            proxy.serve_once()
+    except BaseException:
+        mark_unknown(journal)
+        raise
+    finally:
+        cleanup_ok = True
+        if proxy is not None:
+            try: proxy.close()
+            except BaseException: cleanup_ok = False; mark_unknown(journal)
+        # A journal fsync error must never skip stopping an already verified
+        # owned container. Preserve uncertainty separately and continue cleanup.
+        try:
+            observed = boundary(journal)
+            if observed['State']['Running']:
+                journal['pending_effect'] = 'stop-original-container'
+                try: save(journal)
+                except BaseException: mark_unknown(journal)
+                call(['stop', '--time=5', journal['cid']], timeout=15)
+            boundary(journal, False)
+            journal['container_stopped'] = True
+        except BaseException:
+            cleanup_ok = False; mark_unknown(journal)
+        if attached is not None:
+            try:
+                if attached.poll() is None:
+                    try: attached.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(attached.pid, signal.SIGKILL)
+                        attached.wait(timeout=5)
+                        # Killing attach is not a backend stop observation.
+                        if not journal.get('container_stopped'): cleanup_ok = False
+            except BaseException:
+                cleanup_ok = False; mark_unknown(journal)
+            finally:
+                for stream in (attached.stdin, attached.stdout, attached.stderr):
+                    try: stream.close()
+                    except BaseException: cleanup_ok = False
+        if (cleanup_ok and journal.get('container_stopped') and journal['state'] != 'unknown'
+                and journal['pending_relay'] is None and not (BASE / 'unknown.flag').exists()):
+            journal['state'] = 'stopped'; journal['pending_effect'] = None
+            try: save(journal)
+            except BaseException: mark_unknown(journal)
+        else:
+            mark_unknown(journal)
+
+
+def old_state(running=None):
+    journal = dict(cid=OLD_CID,nonce=OLD_NONCE,derived_image=OLD_IMAGE)
+    value = inspect(journal['cid']); h = value['HostConfig']; c = value['Config']
+    if (value['Id'] != journal['cid'] or value['Name'] != '/' + ORIGINAL_OPERATION + '-app' or value['Image'] != journal['derived_image']
+            or c['Labels'].get('v4.operation') != ORIGINAL_OPERATION or c['Labels'].get('v4.nonce') != journal['nonce']
+            or c['User'] != '65534:65534' or c['Hostname'] != 'v4-local-console'
+            or c['Entrypoint'] != ['/usr/bin/python3'] or c['Cmd'] != ['-I', '-B', '/input/container-preflight.py', OLD_INPUT_PIN]
+            or not c['OpenStdin'] or c['Tty'] or sorted(c['Env']) != sorted(k + '=' + v for k, v in ENV.items())
+            or h['NetworkMode'] != 'none' or not h['ReadonlyRootfs'] or h['Privileged']
+            or h['PidMode'] not in ('', 'private') or h['IpcMode'] not in ('', 'private')
+            or h.get('CapAdd') or set(h['CapDrop']) != {'ALL'}
+            or set(h['SecurityOpt']) not in ({'no-new-privileges:true'}, {'no-new-privileges'})
+            or h['PidsLimit'] != 64 or h['Memory'] != 536870912 or h['MemorySwap'] != 536870912
+            or h['NanoCpus'] != 1000000000 or h['ShmSize'] != 67108864
+            or h.get('PortBindings') or h.get('Devices') or h.get('DeviceRequests') or h.get('Binds')
+            or h.get('VolumesFrom') or c.get('Volumes')
+            or h.get('Tmpfs') != {'/tmp': 'rw,noexec,nosuid,nodev,size=128m,mode=1777'}
+            or h['LogConfig'] != {'Type': 'none', 'Config': {}} or h['RestartPolicy']['Name'] != 'no'):
+        raise ValueError('fixed container boundary differs')
+    mounts = value['Mounts']
+    if (len(mounts) != 1 or mounts[0]['Type'] != 'volume' or mounts[0]['Name'] != VOLUME
+            or mounts[0]['Destination'] != '/data' or mounts[0]['Driver'] != 'local' or mounts[0]['RW'] is not True):
+        raise ValueError('only original owned data volume permitted')
+    if running is not None and value['State']['Running'] is not running:
+        raise ValueError('original container running state differs')
+    return value
+
+
+def write_new(name, raw):
+    path = BASE / name
+    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600), 'wb') as stream:
+        stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+    fd = os.open(BASE, os.O_RDONLY | os.O_DIRECTORY)
+    try: os.fsync(fd)
+    finally: os.close(fd)
+
+
+def original_journal():
+    if any((OLD_BASE / n).exists() for n in ('unknown.flag','journal.pending','hosting-observe-cleanup-unknown.json')):
+        raise ValueError('predecessor outcome unresolved')
+    value = json.loads(regular(OLD_BASE / 'journal.json', 131072))
+    if (value.get('format') != 'v4-local-console-hosting/1' or value.get('operation') != ORIGINAL_OPERATION
+            or value.get('cid') != OLD_CID or value.get('nonce') != OLD_NONCE
+            or value.get('input_pin') != OLD_INPUT_PIN or value.get('derived_image') != OLD_IMAGE
+            or value.get('starts') != 2):
+        raise ValueError('original predecessor identity changed')
+    return value
+
+
+def old_processes():
+    # Only the two observed original processes, never process-table enumeration.
+    value = subprocess.run(['/bin/ps','-p',str(OLD_OBSERVER_PID)+','+str(OLD_START_PID),
+        '-o','pid=,ppid=,lstart=,command='], env={'PATH':'/usr/bin:/bin','LANG':'C'},
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=5)
+    if value.returncode not in (0, 1) or len(value.stdout) > 8192 or len(value.stderr) > 1024:
+        raise ValueError('original process observation unavailable')
+    return value.stdout.decode('ascii').splitlines()
+
+
+def assert_original_processes(rows):
+    expected = {
+      OLD_OBSERVER_PID: (80092, 'Mon Dec 7 05:42:34 2026', str(OLD_BASE / 'hosting-observe.py')),
+      OLD_START_PID: (OLD_OBSERVER_PID, 'Mon Dec 7 05:42:38 2026', str(OLD_BASE / 'hosting.py') + ' start')}
+    found = set()
+    executable = '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python'
+    for row in rows:
+        fields = row.split(); pid = int(fields[0])
+        if pid not in expected or pid in found: raise ValueError('original process identity differs')
+        parent, born, command = expected[pid]
+        if (int(fields[1]) != parent or ' '.join(fields[2:7]) != born
+                or ' '.join(fields[7:]) != executable + ' -I -B ' + command):
+            raise ValueError('original process birth/command differs')
+        found.add(pid)
+    if found != set(expected): raise ValueError('original processes not both observed')
+
+
+def archive_records(raw):
+    # Full original tree, not the first empty-flow receipt. Never extract tar.
+    records = {}; dirs = set(); total = 0
+    with tarfile.open(fileobj=io.BytesIO(raw), mode='r:') as archive:
+        for member in archive:
+            name = member.name.rstrip('/')
+            if (len(records) + len(dirs) >= 2048 or not name.startswith('fixture')
+                    or name.split('/')[0] != 'fixture'
+                    or any(p in ('', '.', '..') for p in name.split('/'))
+                    or name in records or name in dirs or member.linkname):
+                raise ValueError('original archive path or duplicate')
+            if member.isdir(): dirs.add(name); continue
+            if not member.isreg() or not 0 <= member.size <= 4 * 1024 * 1024:
+                raise ValueError('original archive file shape')
+            total += member.size
+            if total > 24 * 1024 * 1024: raise ValueError('original archive total')
+            with archive.extractfile(member) as stream: content = stream.read(member.size + 1)
+            if len(content) != member.size: raise ValueError('original archive incomplete')
+            records[name] = dict(sha256=digest(content), bytes=len(content))
+    required = {'fixture/startup.json','fixture/installation-plan.json',
+        'fixture/project/.ai-org/state.json','fixture/original-inputs/binding.json',
+        'fixture/original-inputs/head.json','fixture/original-inputs/request-00000001.json'}
+    if not required <= set(records): raise ValueError('original fixture history incomplete')
+    return dict(files=records,directories=sorted(dirs))
+
+
+def capture_original():
+    old_state(False)
+    raw = call(['cp', OLD_CID + ':/data/fixture', '-'], timeout=30, maximum=32 * 1024 * 1024)
+    value = archive_records(raw)
+    write_new('original-fixture.tar', raw)
+    write_new('original-fixture-manifest.json', canonical(dict(
+        format='v4-upgrade-original-tree/1',cid=OLD_CID,volume=VOLUME,
+        archive_sha256=digest(raw),records=value)) + b'\n')
+    write_new('predecessor-stopped-journal.json', regular(OLD_BASE / 'journal.json',131072))
+    return value
+
+
+def retire_predecessor():
+    for name,pin in [('hosting.py',OLD_HOSTING_PIN),('hosting-observe.py',OLD_OBSERVER_PIN)]:
+        if digest(regular(OLD_BASE/name,65536)) != pin: raise ValueError('predecessor source pin drift')
+    python = Path('/usr/bin/python3'); info = python.stat()
+    if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022 or info.st_nlink != 78
+            or digest(python.read_bytes()) != 'ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd'):
+        raise ValueError('exact system Python differs')
+    j = original_journal()
+    if j['state'] != 'serving': raise ValueError('fixed live predecessor required')
+    actual = old_state(True)
+    if actual['State']['StartedAt'] != OLD_STARTED_AT: raise ValueError('old deadline generation changed')
+    assert_original_processes(old_processes())
+    volume = inspect(VOLUME,'volume')
+    if (volume.get('Labels') != {'v4.operation':ORIGINAL_OPERATION,'v4.nonce':OLD_NONCE}
+            or volume.get('CreatedAt') != '2026-12-06T22:42:36Z'
+            or volume.get('Driver') != 'local' or volume.get('Options') not in (None,{})):
+        raise ValueError('fixed predecessor volume differs')
+    attached = call(['ps','-aq','--filter','volume='+VOLUME]).decode().splitlines()
+    if attached not in ([OLD_CID],[OLD_CID[:12]]): raise ValueError('unexpected predecessor volume attachment')
+    write_new('upgrade-intent.json',canonical(dict(format='v4-original-volume-upgrade/1',
+        predecessor=ORIGINAL_OPERATION,cid=OLD_CID,nonce=OLD_NONCE,starts=2,volume=VOLUME,
+        original_deadline=ORIGINAL_DEADLINE,new_input_pin=INPUT_PIN,
+        old_observer_pid=OLD_OBSERVER_PID,old_start_pid=OLD_START_PID,restore_only=True)) + b'\n')
+    # Exactly the predecessor's established stop entry, no alternate signal.
+    call([],old_stop=True,timeout=150,maximum=32768)
+    deadline = time.monotonic() + 15
+    while time.monotonic() < deadline:
+        if (OLD_BASE/'hosting-observe-service-exit.json').exists() and not old_processes(): break
+        time.sleep(0.1)
+    else: raise ValueError('original observer exit not confirmed')
+    receipt = json.loads(regular(OLD_BASE/'hosting-observe-service-exit.json',4096))
+    if receipt != dict(format='v4-hosting-service-exit/1',cid=OLD_CID,stopped=True,exit_code=0,volume_preserved=True):
+        raise ValueError('predecessor observer exit differs')
+    fd = os.open(OLD_BASE/'hosting.lock',os.O_RDWR|os.O_NOFOLLOW)
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1: raise ValueError('predecessor lock shape')
+        fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except BaseException:
+        os.close(fd); raise
+    OLD_LOCK[0] = fd  # Held through new-container stop, so old start cannot race.
+    j = original_journal(); old_state(False)
+    if j['state'] != 'stopped' or j['pending_effect'] or j['pending_relay']:
+        raise ValueError('original effects not reconciled')
+    capture_original()
+    if time.time() + 60 >= ORIGINAL_DEADLINE: raise ValueError('original remaining lifetime insufficient')
+
+
+def main():
+    if len(sys.argv) != 2 or sys.argv[1] not in ('upgrade', 'stop'):
+        raise ValueError('fixed one-time upgrade or original new-instance stop only')
+    if Path(__file__).resolve() != BASE / 'hosting.py':
+        raise ValueError('exact outside-repository promotion path')
+    frozen()
+    if sys.argv[1] == 'upgrade': prepare_cli_directories()
+    dependencies()
+    if sys.argv[1] == 'stop':
+        stop(); return
+    if time.time() + 120 >= ORIGINAL_DEADLINE:
+        raise ValueError('insufficient original service window; no renewal')
+    fd = os.open(BASE / 'hosting.lock', os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1: raise ValueError('hosting lock shape')
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if any((BASE / p).exists() for p in ('journal.json','journal.pending','upgrade-intent.json','unknown.flag')):
+            raise ValueError('original upgrade already attempted; never retry/new ID')
+        try:
+            retire_predecessor()
+            prepare()
+            start()
+        except BaseException:
+            if (BASE/'upgrade-intent.json').exists() and not (BASE/'journal.json').exists():
+                write_new('upgrade-unknown.json',canonical(dict(format='v4-upgrade-unknown/1',
+                    predecessor=OLD_CID,reset=False,retried=False)) + b'\n')
+            raise
+    finally:
+        if OLD_LOCK[0] is not None: os.close(OLD_LOCK[0]); OLD_LOCK[0] = None
+        os.close(fd)
+
+
+if __name__ == '__main__':
+    def requested_stop(signum, frame): STOP[0] = True
+    signal.signal(signal.SIGTERM, requested_stop)
+    signal.signal(signal.SIGINT, requested_stop)
+    try:
+        main()
+    except BaseException as error:
+        print(json.dumps({'error': 'hosting_failed', 'type': type(error).__name__}), file=sys.stderr)
+        raise SystemExit(2)

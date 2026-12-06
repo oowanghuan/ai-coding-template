@@ -1,0 +1,17 @@
+# Original-volume upgrade guards — isolated test evidence
+
+The exact author run and independent replay each passed **11 fixed cases: eight upgrade guards and three supervisor-cleanup guards**, with **38 preflight checks**. Both runs retained all seven input hashes, reported zero failures/errors/skips, and confirmed inner fixture/process and exact outer container/seed/derived-image cleanup. These repetitions are not 22 distinct cases.
+
+Executed controller SHA256: `5e374a1e39d2db6be866594d2e4024b512949dedd0b4aa7d556884f1170b716f`. Manifest SHA256: `aac36c904f38de7907c1bddf0ea7086402c9f58ab8e890e55cc454390494865f`. Exact candidate source pins are in STAGING.json: hosting `183ff4f18ae1dbb07caf0aa40aa2b87b46b6355a0f96b7cb4c01ecfe664e6e07`, observer `8e54b1dbe410a3667f57fd644b0529cf4848c74e9b7f48ef53368371777701bb`, tests `c180c80e6aab73b0a428a4e831e8c84e700827463ff789c3ff395285dc3309b7`.
+
+The fixed cached Linux arm64 image used the existing stdlib test controller pattern: nonroot UID65534, readonly root, network-none, no host mounts, volumes or published ports, cap-drop/no-new-privileges, 1CPU/512MiB memory+swap/64PIDs/128MiB temporary storage/64MiB shared memory. The original single literal denied-connection preflight check remains; the candidate tests themselves perform no networking. No candidate imports occurred on the credentialed host.
+
+The tests use fake process/socket/Docker metadata and in-memory tar data. They check original process identity, complete history preservation, archive/path/link rejection, precise stopped predecessor/volume attachment observations, expired deadline refusal, no replay of second/unknown start, and retention of unknown cleanup outcomes. Supervisor signal/wait operations are mocked: the 220-second wait assertion is not an actual wait or native stop-domain proof. None of these cases stops the current service, touches the original volume, migrates state or executes an upgrade.
+
+Both runs captured one real Python SyntaxWarning at `/input/hosting.py:133` for the non-raw `\-` regex escape. It is preserved in original result/stdout and captured-warning.json, not omitted or counted as a warning-free run. The original hosting cutoff **2026-12-06T23:40:58Z** was neither renewed nor extended by these tests.
+
+All 40 original Docker stdout/stderr streams per run are retained, including empty streams. Private input tar archives are retained with published hashes/size. FILE-MANIFEST.json binds each raw/private record to its public redacted bytes; static code is suffixed `.txt` as evidence, not promoted to a trusted installed launcher. STAGING.executed=false remains its dated preparation statement, while the later journals and tool observations establish the actual run.
+
+This is a scoped guard validation, **not actual hosting/volume upgrade acceptance**. Actual old-writer stop, original volume identity, unchanged record history, new service start and unknown-effect reconciliation require their own observations. This evidence adds no authorization or deadline budget and does not change the task ledger.
+
+The [independent final report](reviews/final/REPORT.md) includes the initial source REVISE, exact guard pre-execution review, actual independent replay and a separately scoped one-attempt upgrade execution-boundary GO. That SOURCE/domain conclusion does not assert an upgrade happened or that its effects were accepted. The original review exports and their dated scopes remain intact; the outer manifest maps final published bytes.
