@@ -1,0 +1,778 @@
+{
+  "browser_execution": true,
+  "browser_version": "156.0.8078.4",
+  "cases": [
+    {
+      "case": "product_native_document_delivery",
+      "passed": true
+    },
+    {
+      "case": "product_clean_restart_preserves_original_delivery",
+      "passed": true
+    }
+  ],
+  "chromium_inner_sandbox_enabled": false,
+  "cleanup_confirmed": true,
+  "diagnostics": {
+    "browser_events": [
+      {
+        "elapsed_ms": 2338.508,
+        "event": "navigation_attempt",
+        "port": 18853
+      },
+      {
+        "elapsed_ms": 2345.53,
+        "event": "request",
+        "navigation": true,
+        "resource_type": "document",
+        "target": "/"
+      },
+      {
+        "elapsed_ms": 2347.314,
+        "event": "response",
+        "status": 200,
+        "target": "/"
+      },
+      {
+        "elapsed_ms": 2359.437,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "stylesheet",
+        "target": "/styles.css"
+      },
+      {
+        "elapsed_ms": 2359.544,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/model.js"
+      },
+      {
+        "elapsed_ms": 2359.603,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/demo.js"
+      },
+      {
+        "elapsed_ms": 2359.652,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/app.js"
+      },
+      {
+        "elapsed_ms": 2359.703,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/task-flow.js"
+      },
+      {
+        "elapsed_ms": 2359.754,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/local-bridge.js"
+      },
+      {
+        "elapsed_ms": 2438.663,
+        "event": "response",
+        "status": 200,
+        "target": "/styles.css"
+      },
+      {
+        "elapsed_ms": 2438.846,
+        "event": "response",
+        "status": 200,
+        "target": "/model.js"
+      },
+      {
+        "elapsed_ms": 2459.161,
+        "event": "response",
+        "status": 200,
+        "target": "/demo.js"
+      },
+      {
+        "elapsed_ms": 2459.295,
+        "event": "response",
+        "status": 200,
+        "target": "/app.js"
+      },
+      {
+        "elapsed_ms": 2535.458,
+        "event": "response",
+        "status": 200,
+        "target": "/task-flow.js"
+      },
+      {
+        "elapsed_ms": 2543.651,
+        "event": "response",
+        "status": 200,
+        "target": "/local-bridge.js"
+      },
+      {
+        "elapsed_ms": 2545.488,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2557.712,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2578.793,
+        "event": "navigation_and_binding_completed",
+        "port": 18853
+      },
+      {
+        "elapsed_ms": 2731.681,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2760.104,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2865.719,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2921.537,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2979.748,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 3032.113,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 3083.186,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 3160.852,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 3265.398,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 3327.252,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 3380.875,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 3952.431,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4033.885,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4043.798,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4129.742,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4207.982,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4774.486,
+        "event": "page_close"
+      },
+      {
+        "elapsed_ms": 5148.376,
+        "event": "navigation_attempt",
+        "port": 18854
+      },
+      {
+        "elapsed_ms": 5153.969,
+        "event": "request",
+        "navigation": true,
+        "resource_type": "document",
+        "target": "/"
+      },
+      {
+        "elapsed_ms": 5236.074,
+        "event": "response",
+        "status": 200,
+        "target": "/"
+      },
+      {
+        "elapsed_ms": 5251.438,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "stylesheet",
+        "target": "/styles.css"
+      },
+      {
+        "elapsed_ms": 5251.532,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/model.js"
+      },
+      {
+        "elapsed_ms": 5251.599,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/demo.js"
+      },
+      {
+        "elapsed_ms": 5251.804,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/app.js"
+      },
+      {
+        "elapsed_ms": 5251.898,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/task-flow.js"
+      },
+      {
+        "elapsed_ms": 5251.974,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/local-bridge.js"
+      },
+      {
+        "elapsed_ms": 5275.648,
+        "event": "response",
+        "status": 200,
+        "target": "/styles.css"
+      },
+      {
+        "elapsed_ms": 5366.51,
+        "event": "response",
+        "status": 200,
+        "target": "/model.js"
+      },
+      {
+        "elapsed_ms": 5454.069,
+        "event": "response",
+        "status": 200,
+        "target": "/demo.js"
+      },
+      {
+        "elapsed_ms": 5492.689,
+        "event": "response",
+        "status": 200,
+        "target": "/app.js"
+      },
+      {
+        "elapsed_ms": 5530.724,
+        "event": "response",
+        "status": 200,
+        "target": "/task-flow.js"
+      },
+      {
+        "elapsed_ms": 5577.237,
+        "event": "response",
+        "status": 200,
+        "target": "/local-bridge.js"
+      },
+      {
+        "elapsed_ms": 5580.9,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 5646.2,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 5667.883,
+        "event": "navigation_and_binding_completed",
+        "port": 18854
+      },
+      {
+        "elapsed_ms": 6004.803,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 6015.046,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 6065.625,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 6158.389,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 6246.877,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 6332.264,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 6746.724,
+        "event": "page_close"
+      }
+    ],
+    "cgroup_after": {
+      "memory.events": {
+        "counters": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0,
+          "sock_throttled": 0
+        },
+        "observed": true
+      },
+      "pids.events": {
+        "counters": {
+          "max": 0
+        },
+        "observed": true
+      }
+    },
+    "cgroup_before": {
+      "memory.events": {
+        "counters": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0,
+          "sock_throttled": 0
+        },
+        "observed": true
+      },
+      "pids.events": {
+        "counters": {
+          "max": 0
+        },
+        "observed": true
+      }
+    },
+    "dropped_browser_events": 0,
+    "dropped_transport_get": 0,
+    "transport_get": [
+      {
+        "body_bytes": 11330,
+        "elapsed_ms": 2341.982,
+        "layer": "transport_return",
+        "mime": "text/html; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/"
+      },
+      {
+        "body_bytes": 9785,
+        "elapsed_ms": 2361.365,
+        "layer": "transport_return",
+        "mime": "text/css; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/styles.css"
+      },
+      {
+        "body_bytes": 9260,
+        "elapsed_ms": 2434.323,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/model.js"
+      },
+      {
+        "body_bytes": 3186,
+        "elapsed_ms": 2443.726,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/demo.js"
+      },
+      {
+        "body_bytes": 12681,
+        "elapsed_ms": 2451.812,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/app.js"
+      },
+      {
+        "body_bytes": 23614,
+        "elapsed_ms": 2532.109,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/task-flow.js"
+      },
+      {
+        "body_bytes": 6006,
+        "elapsed_ms": 2540.583,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/local-bridge.js"
+      },
+      {
+        "body_bytes": 11330,
+        "elapsed_ms": 5189.044,
+        "layer": "transport_return",
+        "mime": "text/html; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/"
+      },
+      {
+        "body_bytes": 9785,
+        "elapsed_ms": 5273.687,
+        "layer": "transport_return",
+        "mime": "text/css; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/styles.css"
+      },
+      {
+        "body_bytes": 9260,
+        "elapsed_ms": 5363.903,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/model.js"
+      },
+      {
+        "body_bytes": 3186,
+        "elapsed_ms": 5451.843,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/demo.js"
+      },
+      {
+        "body_bytes": 12681,
+        "elapsed_ms": 5490.722,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/app.js"
+      },
+      {
+        "body_bytes": 23614,
+        "elapsed_ms": 5528.36,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/task-flow.js"
+      },
+      {
+        "body_bytes": 6006,
+        "elapsed_ms": 5575.268,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/local-bridge.js"
+      }
+    ]
+  },
+  "engineering_accepted": false,
+  "failed": 0,
+  "fixture_actual_execution": true,
+  "format": "v4-linux-browser-journey/1",
+  "http_execution": true,
+  "input_hashes_unchanged": true,
+  "lifecycle": {
+    "apps_exited": 2,
+    "apps_opened": 2,
+    "browsers_closed": 2,
+    "browsers_started": 2,
+    "threads_joined": 2,
+    "threads_started": 2
+  },
+  "native_http_trace": [
+    {
+      "action": "describe",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "draft",
+      "payload_fields": [
+        "acceptance",
+        "allowed_paths",
+        "goal"
+      ],
+      "status": 200
+    },
+    {
+      "action": "register",
+      "payload_fields": [
+        "confirm",
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "status",
+      "payload_fields": [
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "authorize",
+      "payload_fields": [
+        "confirm",
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "execution-status",
+      "payload_fields": [
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "execute-fixture",
+      "payload_fields": [
+        "confirm",
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "status",
+      "payload_fields": [
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "quality-status",
+      "payload_fields": [
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "describe",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "status",
+      "payload_fields": [
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "execution-status",
+      "payload_fields": [
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "quality-status",
+      "payload_fields": [
+        "handle"
+      ],
+      "status": 200
+    }
+  ],
+  "native_steps": [
+    {
+      "case": "first_native_fetch_binding",
+      "fragment_removed": true,
+      "origin_matches": true,
+      "status": 200
+    },
+    {
+      "case": "native_ui_draft_register",
+      "engineering_accepted": false,
+      "handle": "babfcbc92a5d4785822a3a146de934f6",
+      "registration_operation_id": "console:local-synthetic-console:register"
+    },
+    {
+      "authorization_operation_id": "synthetic-console:finite-document-grant",
+      "case": "native_ui_existing_finite_approval",
+      "engineering_accepted": false,
+      "handle": "babfcbc92a5d4785822a3a146de934f6"
+    },
+    {
+      "case": "native_ui_fixed_execution_export",
+      "engineering_accepted": false,
+      "export_sha256": "508933c08bd37516bbfaa1f936087160f346e046802652b57d1d4cbd9d44c90b",
+      "handle": "babfcbc92a5d4785822a3a146de934f6",
+      "quality_verified": false
+    },
+    {
+      "case": "first_native_fetch_binding",
+      "fragment_removed": true,
+      "origin_matches": true,
+      "status": 200
+    }
+  ],
+  "passed": 2,
+  "provider_live": false,
+  "quality_verified": false,
+  "screenshot": {
+    "file": "product-exported.png",
+    "page_only": true,
+    "sha256": "400a650bb3d875f068d955d29aa858acbad95dabe061cdbd3adce6995a7d8d40"
+  },
+  "source_sha": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
+  "unit_passed": 11,
+  "unit_test_count": 11,
+  "unit_tests": {
+    "actual_failure_tracebacks": "",
+    "cases": [
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_already_expired_original_decision_is_not_renewed",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_boundary_entry_failure_precedes_all_fixture_writes",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_clean_initialization_recovery_preserves_original_expiry_and_bytes",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_clean_restart_reuses_grant_without_renewal_or_new_operation",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_injected_execution_unknown_survives_restart_without_callback_binding",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_injected_registration_unknown_does_not_generate_authorization",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_installed_original_plan_and_worker_receipt_without_grant_or_execution",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_missing_boundary_has_no_initialization_effect",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_missing_installation_input_refused_without_repair",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_sync_failure_is_sticky_without_repeating_preservation",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_sync_only_supplies_original_request_then_binds_without_execution",
+        "passed": true
+      }
+    ],
+    "errors": 0,
+    "expected_failures": 0,
+    "failures": 0,
+    "skipped": 0,
+    "temporary_fixture_cleanup": true,
+    "test_count": 11,
+    "tracebacks_truncated": false,
+    "unexpected_successes": 0
+  }
+}

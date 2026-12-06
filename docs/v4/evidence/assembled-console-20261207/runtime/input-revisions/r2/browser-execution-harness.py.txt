@@ -1,0 +1,427 @@
+"""Prepared native UI journey through the actual assembled synthetic product.
+
+No host entry or execution permission is created by this file. A separately
+reviewed fixed Linux container/preflight must admit its complete lifetime.
+No fixture test class constructs a Store or grant here: console_fixture_app
+creates its own original installation and finite startup decision. All task
+mutations are actual browser actions. No providers, Gate signatures or live
+credentials; exported fixed text is not independent acceptance.
+"""
+import asyncio
+import base64
+from contextlib import contextmanager
+import hashlib
+import importlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import sys
+import threading
+import time
+import traceback
+import unittest
+from urllib.parse import urlsplit
+
+ROOT = Path('/input')
+SOURCE = ROOT / 'source'
+BASE = Path('/tmp/synthetic-product')
+PORTS = (18853, 18854)
+CASES = ('product_native_document_delivery', 'product_clean_restart_preserves_original_delivery')
+CAPABILITIES = []  # Ephemeral exact-value redaction only; never printed/persisted.
+
+
+def require(value, why):
+    if not value: raise AssertionError(why)
+
+
+def digest(value): return hashlib.sha256(value).hexdigest()
+
+
+def emit(value, maximum=1024*1024):
+    raw = json.dumps(value,sort_keys=True,separators=(',', ':'),ensure_ascii=False,allow_nan=False)
+    require(not any(cap in raw for cap in CAPABILITIES), 'capability_in_evidence')
+    require(len(raw.encode()) <= maximum, 'evidence_bound')
+    print(raw, flush=True)
+
+
+
+def diagnostic(result, collection, row, maximum=96):
+    # Append fixed selected facts only. Full queues are explicitly counted, not
+    # raised into the original request path; observation cannot change routing.
+    view = result['diagnostics']
+    row = dict(row, elapsed_ms=round((time.monotonic() - view['started_monotonic']) * 1000, 3))
+    rows = view[collection]
+    if len(rows) < maximum: rows.append(row)
+    else: view['dropped_' + collection] += 1
+
+
+def cgroup_events():
+    output = {}
+    for name in ('memory.events', 'pids.events'):
+        path = Path('/sys/fs/cgroup') / name
+        try:
+            with path.open('rb') as stream: raw = stream.read(4097)
+            require(len(raw) <= 4096, 'cgroup_event_bound')
+            lines = raw.decode('ascii').splitlines()
+            require(len(lines) <= 16, 'cgroup_event_rows')
+            rows = {}
+            allowed = ({'low','high','max','oom','oom_kill','oom_group_kill','sock_throttled'}
+                       if name == 'memory.events' else {'max'})
+            for line in lines:
+                parts = line.split()
+                require(len(parts) == 2 and parts[0] in allowed and parts[0] not in rows and
+                        re.fullmatch('[0-9]{1,20}', parts[1]), 'cgroup_event_shape')
+                rows[parts[0]] = int(parts[1])
+            require(rows and (name != 'pids.events' or 'max' in rows), 'cgroup_events_empty')
+            output[name] = dict(observed=True, counters=rows)
+        except BaseException as error:
+            output[name] = dict(observed=False, error_type=type(error).__name__)
+    return output
+
+
+def fixed_target(value, origin=None):
+    try:
+        parts = urlsplit(value)
+        if origin is not None and parts.scheme + '://' + parts.netloc != origin: return 'other-origin'
+        if parts.query: return 'other-target'
+        allowed = ('/', '/index.html', '/styles.css', '/app.js', '/model.js', '/demo.js',
+                   '/task-flow.js', '/local-bridge.js', '/api/flow', '/favicon.ico')
+        return parts.path if parts.path in allowed else 'other-target'
+    except BaseException:
+        return 'unclassified-target'
+
+
+@contextmanager
+def passive_transport(result):
+    from framework.lite.console_transport import ConsoleTransport
+    original = ConsoleTransport.handle_request
+    def observed(self, method, target, headers, body):
+        reply = None
+        try:
+            reply = original(self, method, target, headers, body)
+            return reply  # Return the identical object; no replacement result.
+        finally:
+            if method == 'GET':
+                row = dict(layer='transport_return', target=fixed_target(target),
+                           reply_observed=reply is not None)
+                if reply is not None:
+                    mime = reply['headers'].get('Content-Type')
+                    types = ('text/html; charset=utf-8','text/javascript; charset=utf-8',
+                             'text/css; charset=utf-8','application/json; charset=utf-8')
+                    row.update(status=reply['status'], mime=mime if mime in types else 'other',
+                               body_bytes=len(reply['body']))
+                diagnostic(result, 'transport_get', row, maximum=64)
+    ConsoleTransport.handle_request = observed
+    try: yield
+    finally: ConsoleTransport.handle_request = original
+
+
+def passive_browser(page, origin, result):
+    def request_seen(request):
+        diagnostic(result,'browser_events',dict(event='request',target=fixed_target(request.url,origin),
+            resource_type=request.resource_type if request.resource_type in
+                ('document','stylesheet','script','image','fetch','xhr','other') else 'other',
+            navigation=request.is_navigation_request()))
+    def response_seen(response):
+        diagnostic(result,'browser_events',dict(event='response',target=fixed_target(response.url,origin),
+                                               status=response.status))
+    def request_failed(request):
+        failure = request.failure
+        code = failure if isinstance(failure,str) and re.fullmatch('net::ERR_[A-Z0-9_]{1,64}',failure) else 'unclassified'
+        diagnostic(result,'browser_events',dict(event='requestfailed',target=fixed_target(request.url,origin),
+                                               category=code,navigation=request.is_navigation_request()))
+    page.on('request',request_seen)
+    page.on('response',response_seen)
+    page.on('requestfailed',request_failed)
+    page.on('crash',lambda *_:diagnostic(result,'browser_events',dict(event='page_crash')))
+    page.on('close',lambda *_:diagnostic(result,'browser_events',dict(event='page_close')))
+    page.on('download',lambda ignored:diagnostic(result,'browser_events',dict(event='download')))
+    page.on('framedetached',lambda frame:diagnostic(result,'browser_events',
+        dict(event='frame_detached',main_frame=frame == page.main_frame)))
+
+def frozen(pin):
+    raw = (ROOT / 'input-manifest.json').read_bytes()
+    require(digest(raw) == pin, 'manifest_changed')
+    expected = json.loads(raw)['sha256']
+    require(all(digest((ROOT / name).read_bytes()) == value for name,value in expected.items()), 'input_changed')
+    return expected
+
+
+class ReviewedContainerLifetime:
+    """Lifecycle guard inside the ALREADY admitted exact container.
+
+    These checks are mistake guards, not proof that this object admits an OS
+    boundary. The external controller and preflight establish that separately.
+    The app owns the original bootstrap/listener lifetime nested in this scope.
+    """
+    def __init__(self, pin): self.pin = pin; self.active = False
+    def __enter__(self):
+        require(not self.active and os.getpid() == 1 and sys.platform == 'linux', 'fixed_domain_entry')
+        frozen(self.pin); self.active = True
+        return self
+    def __exit__(self, *error):
+        frozen(self.pin); self.active = False
+        return False
+
+
+@contextmanager
+def serving(app, lifecycle):
+    failures = []
+    def target():
+        try: app.serve(max_requests=1024, deadline_seconds=100)
+        except BaseException as error: failures.append(error)
+    thread = threading.Thread(target=target, name='fixed-product-http', daemon=False)
+    thread.start(); lifecycle['threads_started'] += 1
+    try:
+        yield
+    finally:
+        app.request_stop()
+        thread.join(timeout=25)
+        require(not thread.is_alive(), 'product_service_thread_still_active')
+        lifecycle['threads_joined'] += 1
+        if failures: raise failures[0]
+
+
+def capability(app, port):
+    value = app.take_url()
+    prefix = 'http://127.0.0.1:' + str(port) + '/#v4-cap='
+    require(value.startswith(prefix), 'fixed_url_origin')
+    cap = value[len(prefix):]
+    require(re.fullmatch('[0-9a-f]{64}', cap) is not None, 'fixed_url_capability')
+    CAPABILITIES.append(cap)
+    return cap
+
+
+def files_snapshot(*, partial=False):
+    paths = [BASE / 'startup.json', BASE / 'installation-plan.json', BASE / 'project/.ai-org/state.json']
+    paths += sorted((BASE / 'original-inputs').glob('*.json'))
+    require(len(paths) <= 64, 'provenance_file_bound')
+    rows = {}
+    for path in paths:
+        if partial and not path.exists() and not path.is_symlink(): continue
+        info = path.lstat()
+        require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_size <= 128*1024,
+                'fixed_original_record_shape')
+        rows[str(path.relative_to(BASE))] = path.read_bytes()
+    return rows
+
+
+def evidence(case, app, *, verified):
+    rows = files_snapshot()
+    require(sum(len(value) for value in rows.values()) <= 512*1024, 'provenance_bytes_bound')
+    emit(dict(format='v4-linux-browser-original-evidence/1', case=case, verified=verified,
+        original_files={name:dict(sha256=digest(raw), bytes_base64=base64.b64encode(raw).decode())
+                        for name,raw in rows.items()}, provenance=app.original_provenance()))
+
+
+def native_trace(page, origin, trace):
+    # No headers, capability, raw URL, arbitrary response body or browser HAR.
+    def seen(response):
+        request = response.request
+        if response.url != origin + '/api/flow' or request.method != 'POST': return
+        value = json.loads(request.post_data)
+        require(value['action'] in ('describe','draft','register','status','authorize',
+                                   'execution-status','execute-fixture','quality-status'), 'unexpected_product_action')
+        require(len(trace) < 64, 'native_trace_bound')
+        trace.append(dict(action=value['action'], status=response.status,
+                          payload_fields=sorted(value['payload'])))
+    page.on('response', seen)
+
+
+async def reap_children():
+    deadline = time.monotonic() + 8
+    while True:
+        for _ in range(256):
+            try: child,_ = os.waitpid(-1,os.WNOHANG)
+            except ChildProcessError: break
+            if child == 0: break
+        if sorted(name for name in os.listdir('/proc') if name.isdigit()) == ['1']: return True
+        if time.monotonic() >= deadline: return False
+        await asyncio.sleep(0.1)
+
+
+async def journey(result, pin):
+    from playwright.async_api import async_playwright
+    from framework.lite.console_fixture_app import open_synthetic_app, CONTENT, GRANT_OPERATION
+    from framework.local.store import Store
+    from browser_handshake_cases import first_binding_with_browser_generated_origin
+    from browser_fixture_journey import (draft_and_register_fixed_document,
+        confirm_previously_supplied_authorization, execute_bound_fixture_and_read_export, _click)
+    lifecycle = result['lifecycle']
+    original = None; completed = None; startup = None; installed = None; handle = None
+    require(not BASE.exists(), 'fresh_product_fixture_required')
+    async with async_playwright() as playwright:
+        for index, port in enumerate(PORTS):
+            origin = 'http://127.0.0.1:' + str(port)
+            with open_synthetic_app(base=BASE, asset_root=SOURCE / 'apps/resource-console',
+                    serving_boundary=ReviewedContainerLifetime(pin), fresh=index == 0, port=port) as app:
+                lifecycle['apps_opened'] += 1
+                try:
+                    cap = capability(app, port)
+                    with serving(app, lifecycle):
+                        browser = await playwright.chromium.launch(headless=True,chromium_sandbox=False,timeout=20000)
+                        lifecycle['browsers_started'] += 1
+                        result['browser_execution'] = True
+                        result['browser_version'] = browser.version
+                        try:
+                            context = await browser.new_context(service_workers='block',viewport=dict(width=1280,height=1000))
+                            try:
+                                context.set_default_timeout(12000); context.set_default_navigation_timeout(12000)
+                                page = await context.new_page(); native_trace(page, origin, result['native_http_trace'])
+                                passive_browser(page,origin,result)
+                                diagnostic(result,'browser_events',dict(event='navigation_attempt',port=port))
+                                try:
+                                    step = await first_binding_with_browser_generated_origin(page, origin=origin, capability=cap)
+                                except BaseException:
+                                    diagnostic(result,'browser_events',dict(event='navigation_failed',port=port))
+                                    raise
+                                diagnostic(result,'browser_events',dict(event='navigation_and_binding_completed',port=port))
+                                result['native_steps'].append(step)
+                                result['http_execution'] = True
+                                if index == 0:
+                                    startup = (BASE / 'startup.json').read_bytes()
+                                    installed = (BASE / 'installation-plan.json').read_bytes()
+                                    registered = await draft_and_register_fixed_document(page, origin=origin)
+                                    handle = registered['handle']; result['native_steps'].append(registered)
+                                    # Product synchronization supplies the ORIGINAL finite inputs.
+                                    # The harness does not call provide_authorization or enable_fixture_execution.
+                                    approved = await confirm_previously_supplied_authorization(page,origin=origin,
+                                        handle=handle,operation_id=GRANT_OPERATION)
+                                    result['native_steps'].append(approved)
+                                    exported = await execute_bound_fixture_and_read_export(page,origin=origin,handle=handle)
+                                    result['native_steps'].append(exported)
+                                    original = app.original_provenance()
+                                    captured = app.capture_delivery(handle=handle)
+                                    require(captured['captured']['delivery_bytes'] == CONTENT.encode(), 'fixed_export_bytes')
+                                    state = Store(BASE / 'project').inspect()['state']
+                                    rows = original['execution']['operations']
+                                    require([r['request']['step'] for r in rows] == ['claim','prepare','run','submit','release','export'], 'six_original_steps')
+                                    require(all(r['attempted'] and r['observed'] for r in rows), 'all_steps_observed')
+                                    workspace = next(iter(state['workspaces'].values()))
+                                    run = workspace['run']
+                                    require(run['backend'] == 'linux-fixed-synthetic-demo' and run['exit_code'] == 0 and
+                                            run['operation_id'] == rows[2]['request']['operation_id'], 'actual_linux_worker_marker')
+                                    require(len(state['deliveries']) == 1 and
+                                            state['operations'][rows[3]['request']['operation_id']]['result']['accepted'] is False,
+                                            'one_unaccepted_original_delivery')
+                                    require((BASE / 'startup.json').read_bytes() == startup and
+                                            (BASE / 'installation-plan.json').read_bytes() == installed, 'startup_originals_preserved')
+                                    evidence(CASES[0], app, verified=True)
+                                    await page.screenshot(path='/tmp/product-exported.png',full_page=True)
+                                    require(Path('/tmp/product-exported.png').stat().st_size <= 2*1024*1024, 'page_screenshot_bound')
+                                    result['screenshot'] = dict(file='product-exported.png',
+                                        sha256=digest(Path('/tmp/product-exported.png').read_bytes()), page_only=True)
+                                    completed = files_snapshot()
+                                    result['fixture_actual_execution'] = True
+                                    result['cases'].append(dict(case=CASES[0],passed=True))
+                                else:
+                                    await page.locator('[data-tab="task-flow"]').click()
+                                    require(app.original_provenance() == original, 'restart_provenance_changed')
+                                    status = await _click(page,origin,'flow-refresh','status')
+                                    require(status['handle'] == handle and status['authorization']['operation_id'] == GRANT_OPERATION,
+                                            'restart_original_identity')
+                                    state = await _click(page,origin,'flow-execution-refresh','execution-status')
+                                    require(state['stage'] == 'exported' and not state['can_execute'], 'restart_must_not_execute')
+                                    require(await page.locator('#flow-execute').is_disabled(), 'restart_execution_disabled')
+                                    quality = await _click(page,origin,'flow-quality-refresh','quality-status')
+                                    require(quality['stages']['export']['state'] == 'recorded' and
+                                            not quality['stages']['export']['verified'] and
+                                            quality['engineering_acceptance'] == 'not_verified', 'restart_unverified_quality')
+                                    require(files_snapshot() == completed, 'restart_wrote_original_authority_or_inputs')
+                                    require(app.capture_delivery(handle=handle)['captured']['delivery_bytes'] == CONTENT.encode(),
+                                            'restart_capture_bytes')
+                                    evidence(CASES[1],app,verified=True)
+                                    result['cases'].append(dict(case=CASES[1],passed=True))
+                            finally:
+                                await context.close()
+                        finally:
+                            await browser.close(); lifecycle['browsers_closed'] += 1
+                finally:
+                    pass  # Product context performs actual listener/bootstrap cleanup.
+            lifecycle['apps_exited'] += 1  # Only after successful context exit.
+    require(await reap_children(), 'browser_or_worker_children_remaining')
+    require([row['case'] for row in result['cases']] == list(CASES), 'two_product_cases_required')
+    require(lifecycle['apps_opened'] == lifecycle['apps_exited'] == 2 and
+            lifecycle['threads_started'] == lifecycle['threads_joined'] == 2 and
+            lifecycle['browsers_started'] == lifecycle['browsers_closed'] == 2, 'complete_product_lifetimes')
+    result['cleanup_confirmed'] = True  # Original fixture intentionally retained for evidence; outer controller removes exact container.
+
+
+def unit_tests(result):
+    # These are original product tests, not a replacement browser controller.
+    # No old M5 flag is set. This selector alone never admits execution.
+    os.environ['V4_TEST_LINUX_CONSOLE_FIXTURE'] = '1'
+    module = importlib.import_module('test_fixture_app')
+    require(Path(module.__file__) == SOURCE / 'tests/console/test_fixture_app.py', 'unit_import_origin')
+    expected = json.loads((ROOT / 'app-test-contract.json').read_bytes())
+    loader = unittest.TestLoader()
+    require(expected['class'] == 'FixtureAppTests' and expected['count'] == 11 and
+            loader.getTestCaseNames(module.FixtureAppTests) == expected['methods'], 'exact_app_test_set')
+    original_tmp = set(os.listdir('/tmp'))
+    suite = loader.loadTestsFromTestCase(module.FixtureAppTests)
+    observed = unittest.TestResult()
+    suite.run(observed)
+    bad = {test.id().split(' (',1)[0] for test,_ in observed.failures + observed.errors + observed.skipped + observed.expectedFailures}
+    bad.update(test.id() for test in observed.unexpectedSuccesses)
+    trace = '\n'.join(text for _,text in observed.failures + observed.errors + observed.expectedFailures)
+    result['unit_test_count'] = observed.testsRun
+    result['unit_passed'] = sum('test_fixture_app.FixtureAppTests.' + name not in bad for name in expected['methods'])
+    result['unit_tests'] = dict(test_count=observed.testsRun, failures=len(observed.failures),
+        errors=len(observed.errors), skipped=len(observed.skipped), expected_failures=len(observed.expectedFailures),
+        unexpected_successes=len(observed.unexpectedSuccesses),
+        cases=[dict(name='test_fixture_app.FixtureAppTests.'+name,
+                    passed='test_fixture_app.FixtureAppTests.'+name not in bad) for name in expected['methods']],
+        actual_failure_tracebacks=trace[:32768], tracebacks_truncated=len(trace)>32768,
+        temporary_fixture_cleanup=set(os.listdir('/tmp')) == original_tmp)
+    require(observed.testsRun == 11 and not bad and result['unit_tests']['temporary_fixture_cleanup'],
+            'all_eleven_original_app_tests_required')
+
+
+def main():
+    result = dict(format='v4-linux-browser-journey/1',cases=[],native_steps=[],native_http_trace=[],
+        browser_execution=False,http_execution=False,fixture_actual_execution=False,
+        source_sha=None,unit_tests=None,unit_test_count=0,unit_passed=0,provider_live=False,engineering_accepted=False,quality_verified=False,chromium_inner_sandbox_enabled=False,
+        cleanup_confirmed=False,input_hashes_unchanged=False,
+        lifecycle=dict(apps_opened=0,apps_exited=0,threads_started=0,threads_joined=0,browsers_started=0,browsers_closed=0))
+    result['diagnostics'] = dict(started_monotonic=time.monotonic(),transport_get=[],browser_events=[],
+        dropped_transport_get=0,dropped_browser_events=0,cgroup_before=None,cgroup_after=None)
+    before = None
+    try:
+        require(os.getpid() == 1 and sys.platform == 'linux' and sys.flags.isolated and sys.flags.dont_write_bytecode,
+                'reviewed_fixed_container_entry_required')
+        require(len(sys.argv) == 2 and sys.argv[0] == '/input/browser-execution-harness.py' and
+                re.fullmatch('[0-9a-f]{64}',sys.argv[1]), 'fixed_entry_pin')
+        before = frozen(sys.argv[1])
+        result['source_sha'] = json.loads((ROOT / 'app-test-contract.json').read_bytes())['source_sha']
+        sys.path[:0] = [str(SOURCE),str(SOURCE / 'tests/console')]
+        unit_tests(result)
+        result['diagnostics']['cgroup_before'] = cgroup_events()
+        with passive_transport(result):
+            asyncio.run(journey(result,sys.argv[1]))
+    except BaseException as error:
+        raw = ''.join(traceback.format_exception(type(error),error,error.__traceback__))
+        for cap in CAPABILITIES: raw = raw.replace(cap,'[redacted-local-capability]')
+        result.update(failure_type=type(error).__name__,failure_traceback=raw[:16384])
+        try:
+            rows = files_snapshot(partial=True)
+            require(sum(len(value) for value in rows.values()) <= 512*1024, 'failure_original_bound')
+            emit(dict(format='v4-linux-browser-original-evidence/1',case='failure_unverified',verified=False,
+                original_files={name:dict(sha256=digest(value),bytes_base64=base64.b64encode(value).decode())
+                                for name,value in rows.items()}))
+        except BaseException:
+            result['failure_original_evidence_unavailable'] = True
+    finally:
+        result['diagnostics']['cgroup_after'] = cgroup_events()
+        result['diagnostics'].pop('started_monotonic', None)
+        try: result['input_hashes_unchanged'] = before is not None and frozen(sys.argv[1]) == before
+        except BaseException: pass
+    result['passed'] = sum(row['passed'] for row in result['cases'])
+    result['failed'] = 0 if 'failure_type' not in result and result['unit_test_count'] == result['unit_passed'] == 11 and result['passed'] == 2 and result['cleanup_confirmed'] and result['input_hashes_unchanged'] else 1
+    emit(result,256*1024)
+    return result['failed']
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

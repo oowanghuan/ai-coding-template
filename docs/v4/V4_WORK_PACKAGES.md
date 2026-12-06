@@ -37,7 +37,7 @@ WP-302启动前撤销734be77、WP-303导出9c10b02、通用质量衔接dcc896f�
 重启不重批、过期拒绝，作者和非作者各3/3通过；执行/导出/Gate及完整前端仍未交付。
 12月7日§16.71补齐两条历史回执，20:55自然轮次pending0且忙会话保护生效。
 Worker盘点/准确版本计划47da35c的19项单测及3项CLI实际检查，作者与独立复跑均通过（§16.72）。
-Linux固定合成执行接线7b290531已实际验证：作者/非作者各42/42；正在验证完整启动入口和真实浏览器旅程（§16.73），前端完整交付仍未完成。
+Linux固定合成执行接线7b290531已实际验证：作者/非作者各42/42；完整启动入口实际11项和两条浏览器旅程作者/独立均通过（§16.75），本地hosting仍待验证，前端完整交付未完成。
 Ubuntu前台有限CLI基线与原并发失败另记OD-13，尚未接入Linux framework Runner或完整产品。
 交接入口见[Project Lead交接汇总](PROJECT_LEAD_HANDOFF.md)。
 
@@ -2651,6 +2651,28 @@ SyntaxWarning，不声称无warning；当前Python3.12.3中所有断言通过。
 通知、不重置授权/预算。§16.73 Linux42项、a0de05e应用SOURCE和后继浏览器包保持
 各自准确输入/范围；本次盘点修订不偷换正在冻结的浏览器包。
 
+## 16.75 2026-12-07：实际完整合成浏览器旅程通过，继续本地网站交付
+
+准确产品 `a0de05eaf0ae19e4a94257cc462ab6233098e56a` 已完成实际浏览器验证：
+作者和非作者各 **11/11 应用检查＋2/2 原生浏览器旅程**。从真实产品启动入口进入，
+浏览器草拟、登记、确认原有限授权、执行固定文档子进程、查看原导出记录；正常重启后
+原 Store、决定、操作及导出字节保持，未续授权、重复执行或伪造独立质量签认。
+[准确源码与运行记录](evidence/assembled-console-20261207/README.md)。
+
+保留三次先前结果：R1 导航失败；R2 被动诊断观察到 HTML 200、PID 限额拒绝 12 次及
+Chromium pthread_create EAGAIN，内存事件为零；R3 仅将固定容器 PID 上限从64改256，
+产品11＋2通过，但退出后临时文件截图无法复制，外部控制器仍记失败。
+R4 在相同产品、用例和隔离资源下，仅改截图为有界 stdout 数据记录并严格校验；
+作者及独立完整通过，输入哈希未变，应用/浏览器/线程及原容器/派生镜像清理确认。
+各修订均在运行前准确非作者审核，不合并累加重复测试数量，不抹去原失败。
+
+完整网站仍在推进：本地启动器、固定 loopback 代理和独占持久卷已形成可审源码；
+runpy入口、从未启动seed证据、每次启动重新预检三项意见已修订。
+实际 hosting 输入、14项准备测试及新的宿主转发/持久卷边界正在分别审核验证，
+尚未向 Owner 交付可访问URL。Owner无需拼装组件；Project Lead负责完成联调与验收入口。
+固定合成旅程不等同于真实 Ubuntu Codex Worker、Linux quality/Gate、完整Alpha或S15。
+现有页头快照状态与下方真实任务状态并列，整站实时投影及可用性仍需完善。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2757,7 +2779,7 @@ SyntaxWarning，不声称无warning；当前Python3.12.3中所有断言通过。
         "No synthetic evidence promoted to native acceptance"
       ],
       "updated_at": "2026-12-03T17:00:00Z",
-      "blocked_reason": "Project Lead: exact real-provider/CLI and full candidate boundary remain unadmitted. M5 outer domain failed and B1 single probe failed; current synthetic runner is Darwin-only, so even Linux B2 success cannot substitute for native first-task or Gate evidence.",
+      "blocked_reason": "Project Lead: exact real-provider/CLI first-task and quality integration remain unverified. Explicit Linux fixed synthetic runner and assembled browser flows now pass independently; these do not establish native Ubuntu Codex Worker, two-provider or Gate acceptance. Original failed M5/B1 remain preserved.",
       "progress": {
         "checkpoint": "515d2a7d926fb4487878bb82c740ee28577b3913",
         "milestone": "Original OD-09 implementation continues; existing scoped GO preserved",
@@ -2913,7 +2935,7 @@ SyntaxWarning，不声称无warning；当前Python3.12.3中所有断言通过。
         "Non-author exact-source review and independent edge-case verification; browser layout explicitly unverified"
       ],
       "updated_at": "2026-12-06T16:38:42.393464+00:00",
-      "blocked_reason": "Project Lead: exact five native registration cases and three finite approval cases passed independently; full console task execution/export/Gate remains blocked on independently admitted actual runner domain. Current unchanged runner requires Darwin/sandbox-exec and cannot run in this Linux browser container; failed M5/B1 remain unadmitted.",
+      "blocked_reason": "Project Lead: fixed synthetic Linux execution/export and assembled browser11+2 now passed independently. Complete console still lacks validated user-accessible hosting/persistence, Linux quality/Gate, real CLI integration and coherent live resource projection; component progress does not close the full console acceptance. Original failed M5/B1 remain preserved.",
       "progress": {
         "checkpoint": "3c3bf1019063dc10e196c778510d29259f0981e4",
         "milestone": "Advisor missing/malformed blocker detail contradiction corrected; 4 full detail cases prepared/not_run, exact source reviewed; runtime remains BLOCKED",
@@ -3321,21 +3343,22 @@ SyntaxWarning，不声称无warning；当前Python3.12.3中所有断言通过。
       "depends_on": [
         "wp303-linux-synthetic-execution-source"
       ],
-      "next_action": "Complete assembled fixed local website journey from product open_synthetic_app sourcea0de05e: exact non-author source review, freeze11app cases plus nativebrowser registration/finiteapproval/Linuxexecution/export and cleanrestart into separately reviewed isolated package. Run author and independent, retain originalplans/Store/decisions/unknowns and page-only screenshots without capability. Then implement/review actual bounded localhost access and persistence; Owner receives workingURL, no manualassembly. No implicitprovider/model sessions, fabricatedqualitysignatures, fee, mainmerge or release; existingM5/B1failures remain. Export is not Gate accepted; Linux quality/realWorker integration remains explicit.",
+      "next_action": "Complete already-authorized local website hosting over reviewed assembled app a0de05e. Browser author/non-author each11+2 now pass; preserve R1/R2 PID failures and R3 screenshot failure. Freeze and independently review exact hosting controller/inputs/loopback proxy/persistent volume, run14 prepared checks, then actual bounded prepare/start/GET/origin/stop/restart with original provenance unchanged. Deliver working localhost URL without user assembly; retain finite synthetic decision/expiry and explicit unfinished Linuxquality/Gate/realUbuntuCLI scope. No provider/model session, fees, main merge or release.",
       "acceptance": [
         "Product caller assembles original installation/Store/launcher and preserves original finite decision beforeeffects; no auto renewal/regrant/reexecution",
         "Exact isolated author/non-author app and actualbrowser outcomes with real originalStore receipts and cleanup; no ignoredfailures or selfreportedacceptance",
         "Complete localhost hosting source/boundary and persistence are reviewable before activation; provide actualURL only once working; fullquality/CLI scope remains honest"
       ],
-      "updated_at": "2026-12-06T22:04:23.082241+00:00",
+      "updated_at": "2026-12-06T22:22:42.866810+00:00",
       "blocked_reason": "",
       "progress": {
         "checkpoint": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
-        "milestone": "Product app a0de05e and11prepared tests committed with exact non-author SOURCE GO. Frozen new67-input package contains11app tests plus2actualbrowser product journeys; exact externalcontroller review in progress. No app/browser run yet; hosting source separately being assembled.",
+        "milestone": "Actual assembled product11 app checks and2 native browser flows pass author and non-author at exact R4 package; source a0de05e unchanged, original Store/decision/receipts/restart preserved. R1/R2 failed PID64 and R3 artifact failure retained. Local hosting implementation reviewed with three fixes; exact hosting domain/test validation next; no user URL yet.",
         "evidence_refs": [
           "docs/v4/V4_WORK_PACKAGES.md#1673-2026-12-07linux执行接线已实跑继续交付完整本地网站",
           "docs/v4/evidence/linux-console-execution-20261207/README.md",
-          "docs/v4/evidence/assembled-console-20261207/source-independent/REPORT.md"
+          "docs/v4/evidence/assembled-console-20261207/source-independent/REPORT.md",
+          "docs/v4/evidence/assembled-console-20261207/README.md"
         ]
       }
     }
@@ -3343,7 +3366,7 @@ SyntaxWarning，不声称无warning；当前Python3.12.3中所有断言通过。
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "00cd788a6555e409fe04be38420ffa9a693f557ded530939204b9cbd46cbf566",
+    "task_basis_sha256": "d80cc57ada7a71d3d2c780c3a43f9859a519cc7c357e31ffbcbdf318beea48f2",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -3449,7 +3472,7 @@ SyntaxWarning，不声称无warning；当前Python3.12.3中所有断言通过。
         "minimum_unblock": "Deliver actual assembled localwebsite with boundedhosting and persistentoriginalStore; currentLinux fixedexecution passed42cases independently but browser/app/quality/realProvider not yetcomplete. Existing16Node+5browser+3approval remain scopedhistorical evidence, no repeatblanketapproval.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "FixedLinux Store/runner/export42tests passed author and independent; productassembledapp a0de05e plus11preparedtests and nativebrowser harness next. ActualHTTP/browser execution, user-accessible hosting, Linuxquality/Gate and realCLI remain; userdoesnotassemble.",
+          "condition": "Actual assembled product11+2 author/independent pass. Need reviewed actual localhost proxy/persistent volume lifecycle and user URL; Linuxquality/Gate, realCLI and complete live resource view remain.",
           "not_before": null
         },
         "task_ids": [

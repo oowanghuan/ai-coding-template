@@ -1,0 +1,43 @@
+{
+  "format": "v4-independent-preexecution-review/1",
+  "reviewer": "independent reviewer",
+  "author": false,
+  "reviewed_at": "2026-12-06T22:07:54.619823+00:00",
+  "decision": "GO_SCOPED_PREEXECUTION",
+  "source_sha": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
+  "controller_sha256": "8bbb81c63c9162f45f915ba30c64850f179ab79c7ba7bfa2e60a7f868744a4b3",
+  "manifest_sha256": "06db1d266cea00b3b43e5652d3366a8b813c91d8fef4a01395f8ea403c5c3c18",
+  "input_count": 67,
+  "git_bound_input_count": 63,
+  "candidate_executions": 0,
+  "candidate_imports_on_host": 0,
+  "method": [
+    "text review of full new harness and controller changed sections",
+    "exact diff against previously reviewed Linux execution controller/preflight",
+    "stdlib AST only",
+    "all frozen input SHA256 and original Git byte comparison"
+  ],
+  "approved_next_action": "One original author slot through exact trusted outside controller, preserving its nonce/journal and cleanup; independent execution requires subsequent original-result reconciliation.",
+  "checks": {
+    "fixed_image_endpoint_environment": true,
+    "never_started_seed_no_host_mount": true,
+    "exact_readonly_nonroot_network_none_boundary": true,
+    "preflight_before_candidate_import": true,
+    "original_app_entry_browser_native_fetch_dom": true,
+    "original_finite_grant_no_regrant_on_restart": true,
+    "six_original_worker_operations_and_unaccepted_delivery": true,
+    "original_startup_store_input_chain_restart_invariance": true,
+    "bounded_single_png_from_stopped_exact_cid": true,
+    "original_nonce_cleanup_and_unknown_preservation": true,
+    "eleven_original_unit_plus_two_native_cases_exact": true
+  },
+  "limits": [
+    "No execution has occurred during this review; AST is not behavioral validation.",
+    "Chromium inner sandbox is explicitly disabled; the reviewed complete container domain is the boundary.",
+    "One literal network-denial canary is attempted; loopback HTTP is used internally. No host port or host directory mount.",
+    "512MiB/64PIDs/128MiB tmp may constrain Chromium; failures cannot automatically authorize resource changes.",
+    "App installation/grant/budget are fixed zero-provider synthetic data, not real user authority or quota.",
+    "Original-evidence verified labels mean assertions about recorded bytes, not engineering acceptance; quality/Gate/provider remain false.",
+    "Scoped browser journey is not whole V4 Lite, natural autonomous delivery, Ubuntu deployment, native CLI admission or arbitrary worker isolation."
+  ]
+}
