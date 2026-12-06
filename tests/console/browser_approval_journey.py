@@ -16,6 +16,7 @@ import json
 import os
 from pathlib import Path
 import re
+import secrets
 import sys
 import time
 
@@ -92,6 +93,80 @@ async def _request_observation(response, *, origin, handle, action, status):
     _check(json.loads(request.post_data) == expected)
     return dict(action=action, method=request.method, origin=origin, http_status=response.status,
                 payload_fields=sorted(expected['payload']), payload_matches_original_handle=True)
+
+
+class _AuthorizationResponseObserver:
+    """Read one actual authorize result; return the original object unchanged."""
+    def __init__(self, transport, observations):
+        self.transport = transport
+        self.observations = observations
+
+    def handle_request(self, method, target, headers, body):
+        result = self.transport.handle_request(method, target, headers, body)
+        if method == 'POST' and target == '/api/flow' and len(body) <= 128 * 1024:
+            try:
+                request = json.loads(body)
+            except (ValueError, UnicodeError):
+                request = None
+            if isinstance(request, dict) and request.get('action') == 'authorize':
+                payload = request.get('payload')
+                handle = payload.get('handle') if isinstance(payload, dict) else None
+                valid_handle = isinstance(handle, str) and re.fullmatch('[0-9a-f]{32}', handle)
+                expected = dict(ok=False, error='reconciliation_required', reconciliation_required=True)
+                expected_raw = json.dumps(expected, separators=(',', ':')).encode('ascii')
+                # Only this exact fixed public error body is exportable. Never
+                # reflect another response, request payload, header or exception.
+                # Two rows suffice to fail exact-one; later calls cannot turn
+                # that failure back into success or grow diagnostic memory.
+                if len(self.observations) < 2:
+                    self.observations.append(dict(
+                        request_handle=handle if valid_handle else None,
+                        request_matches_confirm_shape=request == dict(action='authorize', payload=dict(handle=handle, confirm=True)),
+                        http_status=result['status'], public_error=expected if result['body'] == expected_raw else None,
+                        response_sha256=support._digest(result['body']),
+                        response_bytes=support._raw_record(result['body']) if result['body'] == expected_raw else None))
+        return result
+
+    def mark_delivery_unknown(self):
+        return self.transport.mark_delivery_unknown()
+
+
+async def _expired_browser_phase(playwright, controller, fixture, resources,
+                                  lifecycle, seen, stage, exercise, result):
+    """Approval-only serving instrumentation; old tested helper stays unchanged."""
+    from framework.lite.console_server import open_console_server
+    capability = secrets.token_hex(32)
+    observed = support._ObservedController(controller, fixture.state_path)
+    observed.authorization_responses = []
+    result['expired_original_transport'] = observed.authorization_responses
+    with open_console_server(controller=observed, origin=EXPIRED_ORIGIN,
+                             capability=capability, resources=resources) as server:
+        server.transport = _AuthorizationResponseObserver(server.transport, observed.authorization_responses)
+        with support._serving(server, lifecycle):
+            browser = await playwright.chromium.launch(headless=True, chromium_sandbox=False, timeout=20000)
+            result['browser_execution'] = True
+            lifecycle['browsers_started'] += 1
+            seen.update(support._owned_children())
+            try:
+                browser_version = browser.version
+                _check(isinstance(browser_version, str) and len(browser_version) <= 64)
+                result['browser_version'] = browser_version
+                context = await browser.new_context(service_workers='block', viewport=dict(width=1280, height=900))
+                try:
+                    def response_seen(response):
+                        if response.url.startswith(EXPIRED_ORIGIN + '/'):
+                            result['http_execution'] = True
+                    context.on('response', response_seen)
+                    context.set_default_timeout(10000)
+                    context.set_default_navigation_timeout(10000)
+                    page = await context.new_page()
+                    await exercise(page, context, observed, capability, stage)
+                    seen.update(support._owned_children())
+                finally:
+                    await context.close()
+            finally:
+                await browser.close()
+                lifecycle['browsers_closed'] += 1
 
 
 def _check_success(fixture, controller, request, before):
@@ -271,8 +346,17 @@ async def _journey(result, stage):
                     response = await pending.value
                     observation = await _request_observation(response, origin=EXPIRED_ORIGIN,
                         handle=registered['handle'], action='authorize', status=409)
-                    failure = await response.json()
-                    _check(failure == dict(ok=False, error='reconciliation_required', reconciliation_required=True))
+                    # The real bridge rejects non-200 before reading and aborts
+                    # its fetch. DevTools body availability is not an acceptance
+                    # requirement; retain original transport bytes independently.
+                    original_responses = observed.authorization_responses
+                    result['expired_original_transport'] = list(original_responses)
+                    _check(len(original_responses) == 1)
+                    recorded = original_responses[0]
+                    _check(recorded['http_status'] == 409 and recorded['request_handle'] == registered['handle'])
+                    _check(recorded['request_matches_confirm_shape'] is True)
+                    _check(recorded['public_error'] == dict(ok=False, error='reconciliation_required', reconciliation_required=True))
+                    _check(recorded['response_bytes'] is not None)
                     await page.wait_for_function("!document.getElementById('flow-refresh').disabled && document.getElementById('flow-message').textContent.startsWith('未取得可核验结果')")
                     _check(observed.actions == ['describe', 'draft', 'register', 'status', 'authorize'])
                     _check(expired.state_path.read_bytes() == before_raw)
@@ -311,8 +395,8 @@ async def _journey(result, stage):
                     result['expired_response_observed_at'] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
                     _evidence(CASES[2], expired, before_raw, failed_original, verified=True)
 
-                await support._browser_phase(playwright, controller, expired.state_path, resources,
-                    lifecycle, seen, stage, reject, result, origin=EXPIRED_ORIGIN)
+                await _expired_browser_phase(playwright, controller, expired, resources,
+                    lifecycle, seen, stage, reject, result)
             # Same failure case, no fourth browser or service: original attempt
             # remains sticky after a normal read-only bootstrap reopen.
             with _controller(expired, lifecycle, fresh=False) as restored:

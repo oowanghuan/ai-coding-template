@@ -1,6 +1,6 @@
 # 有限原授权的真实页面确认（2026-12-06）
 
-状态：SOURCE 准备完成，准确独立运行边界评审中；本增量尚未运行。
+状态：首轮实际运行2项通过、1项测试取证失败；准确修订待审查和复跑，尚未交付。
 本次自然续做选择已有 `wp303-browser-finite-approval`，沿 OD-09/11，不新增批准范围。
 
 准备三个场景：页面确认可信 fixture 提供的原合成授权；正常关闭重开不重批/续期；
@@ -20,3 +20,10 @@ actor、decision、路径、scope、CAS、expiry 均来自可信合成 fixture�
 
 [自然脉冲分层证据](pulse-observation/REPORT.md)已证明无新增评论时选任务、原生新turn和
 实际模型ACK；broker未保存显式queue/start accepted，启动机制归因未知。ACK不是完成。
+
+首轮 `17aa8a64cbdf8e5159dee855fed80d1477f8d879` 已先获得准确SOURCE/DOMAIN GO。
+实际批准与重启两项通过，过期确认已观测实际原生409，但 `response.json()` 取正文失败。
+原产品bridge拒绝非200后abort，不保证DevTools还能读取body；不能把这项失败改称通过。
+[失败原件](failures/author-r1/RESULT.json)保留2pass/1fail、真实合成grant已产生、完整harness
+清理未证；外层容器exit1且独立确认停止删除。修订只增加原运输层原样委托的窄观察，
+保留真实409、原handle/confirm、原错误字节与Store/请求链检查，不改产品拒绝行为。

@@ -1,7 +1,7 @@
 """Trusted finite Docker controller for the isolated browser/Store journey.
 
 Review and copy outside the repository before execution. The only argument is
-author or independent, each with its own exclusive attempt directory. Each identity has one attempt; preserve any failed attempt before a reviewed revision.
+author-r2 or independent, each with its own exclusive attempt directory. Each identity has one attempt; preserve any failed attempt before a reviewed revision.
 No image pull, arbitrary command, host execution, privilege or automatic retry.
 Chromium inner sandbox is disabled explicitly; the inspected outer container is the boundary.
 """
@@ -57,7 +57,7 @@ def frozen_inputs():
 
 
 def main():
-    if len(sys.argv) != 2 or sys.argv[1] not in ('author', 'independent'):
+    if len(sys.argv) != 2 or sys.argv[1] not in ('author-r2', 'independent'):
         raise ValueError('fixed execution identity required')
     if Path(__file__).resolve() != BASE / 'run-browser-tests.py':
         raise ValueError('trusted outside-repository controller required')

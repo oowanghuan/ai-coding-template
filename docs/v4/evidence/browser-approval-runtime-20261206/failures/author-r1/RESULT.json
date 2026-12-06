@@ -1,0 +1,463 @@
+{
+  "format": "v4-browser-runtime/1",
+  "role": "author",
+  "started_at": "2026-12-06T16:32:50.626304+00:00",
+  "finished_at": "2026-12-06T16:32:53.785693+00:00",
+  "controller_sha256": "af97b06097baff9616c7abe98d3c993eecb28cd8534bea4e59f31994596c2912",
+  "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "manifest_sha256": "676747d61d579d7d43c033c7d4677146ff230e95743b00000ec013af9c287a2a",
+  "state": "failed",
+  "cid": "93e49e8e8c1cf258ed20531eb4656e9d55085590f7db6b4e620d887083bbcc69",
+  "cleanup_confirmed": true,
+  "tests_passed": false,
+  "boundary_inspect_passed": true,
+  "container_attach_exit_code": 1,
+  "exit_observation": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 1,
+    "Error": "",
+    "StartedAt": "2026-12-06T16:32:51.852808083Z",
+    "FinishedAt": "2026-12-06T16:32:53.687378542Z"
+  },
+  "inputs_unchanged": null,
+  "error": "preflight or tests failed/incomplete",
+  "receipt": {
+    "authorization_created": true,
+    "browser_execution": true,
+    "browser_version": "156.0.8078.4",
+    "cases": [
+      {
+        "case": "native_ui_original_finite_authorization",
+        "native_request": {
+          "action": "authorize",
+          "http_status": 200,
+          "method": "POST",
+          "origin": "http://127.0.0.1:18843",
+          "payload_fields": [
+            "confirm",
+            "handle"
+          ],
+          "payload_matches_original_handle": true
+        },
+        "passed": true
+      },
+      {
+        "case": "clean_restart_without_regrant",
+        "passed": true,
+        "renewal": false
+      }
+    ],
+    "chromium_inner_sandbox_enabled": false,
+    "cleanup_confirmed": false,
+    "engineering_accepted": false,
+    "execution_admission": "not_asserted",
+    "expiry_scope": "already_expired_before_confirmation_not_cross_validation_window",
+    "failed": 1,
+    "failure_case": "expired_original_authorization_refused",
+    "failure_locations": [
+      {
+        "file": "browser-harness.py",
+        "line": 380
+      },
+      {
+        "file": "runners.py",
+        "line": 194
+      },
+      {
+        "file": "runners.py",
+        "line": 118
+      },
+      {
+        "file": "base_events.py",
+        "line": 687
+      },
+      {
+        "file": "browser-harness.py",
+        "line": 314
+      },
+      {
+        "file": "browser_runtime_journey.py",
+        "line": 274
+      },
+      {
+        "file": "browser-harness.py",
+        "line": 274
+      },
+      {
+        "file": "_generated.py",
+        "line": 22164
+      },
+      {
+        "file": "_network.py",
+        "line": 933
+      },
+      {
+        "file": "_network.py",
+        "line": 929
+      },
+      {
+        "file": "_network.py",
+        "line": 922
+      },
+      {
+        "file": "_connection.py",
+        "line": 78
+      },
+      {
+        "file": "_connection.py",
+        "line": 636
+      }
+    ],
+    "failure_type": "Error",
+    "format": "v4-browser-approval-journey/1",
+    "http_execution": true,
+    "lifecycle": {
+      "bootstraps_closed": 3,
+      "bootstraps_opened": 3,
+      "browsers_closed": 3,
+      "browsers_started": 3,
+      "observed_child_count": 0,
+      "observed_children_gone": false,
+      "reaped_exited_children": 0,
+      "threads_joined": 3,
+      "threads_started": 3
+    },
+    "passed": 2,
+    "playwright_version": "1.64.1",
+    "provider_live": false,
+    "recovery_scope": "normal_clean_restart_only",
+    "restart_native_request": {
+      "action": "status",
+      "http_status": 200,
+      "method": "POST",
+      "origin": "http://127.0.0.1:18845",
+      "payload_fields": [
+        "handle"
+      ],
+      "payload_matches_original_handle": true
+    },
+    "source_scope": "finite_synthetic_approval_clean_restart_expiry_refusal",
+    "worker_execution": false
+  },
+  "preflight": {
+    "candidate_loaded": false,
+    "checks": {
+      "assigned_addresses_only_loopback": true,
+      "bounded_directory_entries": true,
+      "bounded_total_input": true,
+      "bounded_writable_tmpfs_types": true,
+      "effective_caps_zero": true,
+      "exact_input_hashes": true,
+      "exact_recursive_input_set": true,
+      "explicit_clean_environment": true,
+      "fixed_directory_shape": true,
+      "fixed_entry_and_manifest_pin": true,
+      "fixed_nonroot_identity": true,
+      "fixed_readonly_sentinel": true,
+      "host_paths_and_sockets_absent": true,
+      "inputs_still_fixed": true,
+      "ipv4_route_header": true,
+      "ipv4_routes_only_lo": true,
+      "ipv6_route_shape": true,
+      "ipv6_routes_only_lo": true,
+      "linux_runtime": true,
+      "literal_connect_unreachable": true,
+      "manifest_fixed_required_files": true,
+      "manifest_fixed_scope": true,
+      "manifest_hash_shape": true,
+      "manifest_pinned": true,
+      "manifest_safe_paths": true,
+      "manifest_shape": true,
+      "no_credential_variables": true,
+      "no_host_home_mountpoints": true,
+      "no_linked_input_directories": true,
+      "no_new_privileges": true,
+      "no_unknown_input_files": true,
+      "preflight_only_self_pid_one": true,
+      "proc_dev_16_unsigned_counters": true,
+      "proc_dev_headers": true,
+      "proc_dev_row_shape": true,
+      "proc_dev_unique_names": true,
+      "proc_only_lo_or_observed_idle_tunnels": true,
+      "root_and_input_readonly": true,
+      "sentinel_denied_unchanged": true
+    },
+    "chromium_inner_sandbox_verified": false,
+    "failure": null,
+    "format": "v4-browser-container-preflight/1",
+    "native_boundary_admitted": false,
+    "nested_namespace_tested": false,
+    "observations": {
+      "architecture": "aarch64",
+      "assigned_addresses": [
+        {
+          "address": "127.0.0.1",
+          "interface": "lo"
+        },
+        {
+          "address": "::1",
+          "interface": "lo"
+        }
+      ],
+      "environment_names": [
+        "HOME",
+        "HOSTNAME",
+        "LANG",
+        "LC_ALL",
+        "PATH",
+        "PLAYWRIGHT_BROWSERS_PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONNOUSERSITE",
+        "PYTHONUNBUFFERED",
+        "TMPDIR"
+      ],
+      "gid": 65534,
+      "ipv4_routes": [],
+      "ipv6_routes": [
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000001",
+          "80",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00000000",
+          "00000002",
+          "00000000",
+          "80200001",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ]
+      ],
+      "literal_connect_result": "ENETUNREACH",
+      "pid": 1,
+      "platform": "linux",
+      "preflight_visible_pids": [
+        "1"
+      ],
+      "proc_counters": {
+        "erspan0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gretap0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6tnl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "lo": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "sit0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "tunl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "python": "3.12.3",
+      "sentinel_write_error": "EROFS",
+      "uid": 65534,
+      "writable_mountpoints": [
+        "/tmp",
+        "/dev/shm"
+      ]
+    },
+    "passed": true
+  },
+  "tool_observation": {
+    "session_id": 66959,
+    "final_chunk_id": "fbdf61",
+    "exit_code": 2
+  }
+}
