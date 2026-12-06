@@ -112,10 +112,51 @@
       groups:Array.from(groups.values()),authority:'snapshot_only',executionAuthorized:false};
     view.attention=attention(view);return view;
   }
+  function live(input,projectId) {
+    function ok(value){if(!value)throw Error('本机资源投影无效');}
+    function exact(value,keys){ok(object(value)&&Object.keys(value).sort().join('|')===keys.split(' ').sort().join('|'));}
+    function string(value,nullable=false){ok(nullable&&value===null||typeof value==='string'&&value.length>0&&value.length<=512&&!/[\u0000-\u001f\ud800-\udfff]/u.test(value));}
+    function count(value){ok(value===null||Number.isSafeInteger(value)&&value>=0);}
+    function tri(value){ok(value===null||typeof value==='boolean');}
+    function texts(value,max=128){ok(Array.isArray(value)&&value.length<=max);value.forEach(v=>string(v));}
+    function bounded(value){ok(Array.isArray(value)&&value.length<=128);rows(value,'本机投影');return value;}
+    exact(input,'format source project_id revision observed_at paused budget consistency_error_count workers tasks checkpoints read_only execution_authorized');
+    ok(input.format==='lite-console-resources/1'&&input.source==='synthetic_fixture'&&input.read_only===true&&input.execution_authorized===false);
+    string(input.project_id);ok(input.project_id===projectId);count(input.revision);ok(input.revision!==null);string(input.observed_at);
+    tri(input.paused);ok(['available','exhausted','unknown'].includes(input.budget));count(input.consistency_error_count);
+    const shown=v=>v===null?'未提供':v;
+    const workers=bounded(input.workers).map(w=>{
+      exact(w,'id status tool model provider host roles capabilities authenticated authorized limited tasks');string(w.id);
+      ok(typeof w.status==='string'&&Object.prototype.hasOwnProperty.call(states,w.status));
+      ['tool','model','provider','host'].forEach(k=>string(w[k],true));['roles','capabilities','tasks'].forEach(k=>texts(w[k]));
+      ['authenticated','authorized','limited'].forEach(k=>tri(w[k]));
+      return {id:w.id,status:w.status,label:states[w.status],tool:shown(w.tool),model:shown(w.model),provider:shown(w.provider),host:shown(w.host),
+        roles:w.roles.slice(),capabilities:w.capabilities.slice(),tasks:w.tasks.slice(),authenticated:w.authenticated,authorized:w.authorized,limited:w.limited,
+        providerRef:'未提供',mode:'未提供',quotaGroup:'未提供',retryAt:null,heartbeat:null,stopConfirmed:false,reason:'未提供'};
+    });
+    const tasks=bounded(input.tasks).map(t=>{
+      exact(t,'id title state worker blocker_count blockers_known blockers');string(t.id);string(t.title,true);string(t.worker,true);
+      ok(typeof t.state==='string'&&(Object.prototype.hasOwnProperty.call(taskStates,t.state)||t.state==='unknown'));
+      count(t.blocker_count);ok(typeof t.blockers_known==='boolean');texts(t.blockers,20);
+      ok(t.blocker_count===null?!t.blockers_known&&t.blockers.length===0:t.blockers.length<=t.blocker_count);
+      return {id:t.id,title:shown(t.title),state:t.state,label:taskStates[t.state]||'未知',worker:shown(t.worker),
+        blockerCount:t.blocker_count,blockersKnown:t.blockers_known,blockers:t.blockers.slice(),risk:'未提供',role:'未提供',
+        dependencies:[],baseline:'未提供',evidence:[],checkpoint:'未提供',milestones:[]};
+    });
+    const checkpoints=bounded(input.checkpoints).map(c=>{
+      exact(c,'id task unknown_count');string(c.id);string(c.task,true);count(c.unknown_count);
+      return {id:c.id,task:shown(c.task),unknown:c.unknown_count,unknownKnown:c.unknown_count!==null,created:null,
+        baseline:'未提供',next:[],remaining:[],evidence:[],locations:[]};
+    });
+    const view={project:input.project_id,profile:'未提供',backend:'未提供',revision:input.revision,observedAt:input.observed_at,
+      paused:input.paused,budget:input.budget,consistencyCount:input.consistency_error_count,consistencyKnown:input.consistency_error_count!==null,
+      consistencyErrors:input.consistency_error_count===null?null:[],workers,tasks,checkpoints,groups:[],authority:'observation_only',limitedProjection:true,executionAuthorized:false};
+    view.attention=attention(view);return view;
+  }
   function select(view, query, status) {
     const q=String(query||'').trim().toLowerCase();
     return view.workers.filter(w=>(!status||status==='all'||w.status===status) &&
       [w.id,w.tool,w.provider,w.model,w.host,...w.capabilities].join(' ').toLowerCase().includes(q));
   }
-  root.V4View = Object.freeze({project,select,states,taskStates});
+  root.V4View = Object.freeze({project,live,select,states,taskStates});
 })(globalThis);

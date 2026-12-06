@@ -35,6 +35,8 @@ import threading
 from framework.lite.console_flow import ConsoleFlow
 from framework.lite.console_execution import ConsoleExecution
 from framework.lite.console_quality import project_quality_view
+from framework.lite.console_resources import project_resources
+from framework.local.store import Store
 from framework.local.storage import root_path
 
 
@@ -356,6 +358,15 @@ class ConsoleBootstrap:
         with self._mutex:
             self._alive()
             self._check_current()
+            if action == 'resource-status':
+                if type(payload) is not dict or payload:
+                    raise ValueError('resource observation has no browser parameters')
+                before = self._authority_bytes()
+                observed = Store(self._root).inspect()
+                result = project_resources(observed, self._binding['project_id'])
+                if before != self._authority_bytes() or json.loads(before) != observed['state']:
+                    raise ValueError('resource authority changed during observation')
+                return result
             if action == 'quality-status':
                 return self._quality_status(copy.deepcopy(payload), self._quality_observation)
             if action == 'execution-status':

@@ -23,6 +23,8 @@ import json
 import re
 import threading
 
+from framework.lite.console_resources import validate_resources
+
 MAX_BODY = 128 * 1024
 MAX_RESPONSE = 262144
 RESOURCE_TYPES = {
@@ -35,8 +37,8 @@ RESOURCE_TYPES = {
     '/styles.css': 'text/css; charset=utf-8',
 }
 ACTIONS = frozenset(('describe', 'draft', 'register', 'authorize', 'status', 'quality-status',
-                     'execution-status', 'execute-fixture'))
-READ_ACTIONS = frozenset(('describe', 'status', 'quality-status', 'execution-status'))
+                     'execution-status', 'execute-fixture', 'resource-status'))
+READ_ACTIONS = frozenset(('describe', 'status', 'quality-status', 'execution-status', 'resource-status'))
 SECURITY_HEADERS = {
     'Cache-Control': 'no-store', 'Pragma': 'no-cache',
     'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY',
@@ -106,6 +108,9 @@ def public_flow(value):
 
 
 def public_result(action, value):
+    if action == 'resource-status':
+        validate_resources(value)
+        return
     if action in ('execution-status', 'execute-fixture'):
         public_execution(value)
         return
@@ -202,7 +207,7 @@ def no_number(_):
 
 
 def request_payload(action, payload):
-    if action == 'describe':
+    if action in ('describe', 'resource-status'):
         exact(payload, '')
     elif action == 'draft':
         exact(payload, 'goal allowed_paths acceptance')
@@ -329,7 +334,7 @@ class ConsoleTransport:
                 if self._blocked and action in ('execution-status', 'execute-fixture'):
                     result['reconciliation_required'] = True
                     result['can_execute'] = False
-                elif self._blocked and action != 'quality-status':
+                elif self._blocked and action not in ('quality-status', 'resource-status'):
                     view = result['flow'] if action == 'describe' else result
                     if view is not None:
                         view['reconciliation_required'] = True
@@ -343,6 +348,8 @@ class ConsoleTransport:
                 public_result(action, json.loads(response)['result'])
                 return self._response(200, response, mutation_possible=mutation_possible)
             except Exception:
+                if action == 'resource-status':
+                    return self._error(409, 'resource_observation_unavailable')
                 if action in ('quality-status', 'execution-status'):
                     # Failed read cannot clear or create a mutation outcome.
                     return self._error(409, 'quality_observation_unavailable' if action == 'quality-status' else 'execution_observation_unavailable')

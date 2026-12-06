@@ -36,7 +36,7 @@
     requireValue(Number(origin.split(':').pop())>=1024&&Number(origin.split(':').pop())<=65535);
     requireValue(typeof capability==='string'&&/^[0-9a-f]{64}$/.test(capability));
     return async function send(action,payload){
-      requireValue(['describe','draft','register','authorize','status','quality-status','execution-status','execute-fixture'].includes(action));
+      requireValue(['describe','draft','register','authorize','status','quality-status','execution-status','execute-fixture','resource-status'].includes(action));
       requireValue(typeof AbortController==='function'&&typeof setTimeout==='function'&&typeof clearTimeout==='function');
       const controller=new AbortController();let expired=false,reader=null,cancelled=false,released=false,timer;
       const lifetime={
@@ -89,7 +89,20 @@
     requireValue(query===''&&/^#v4-cap=[0-9a-f]{64}$/.test(fragment));
     const sender=createSender(browser.fetch.bind(browser),origin,fragment.slice('#v4-cap='.length));
     requireValue(flow&&typeof flow.bindTrustedAdapter==='function');
-    return flow.bindTrustedAdapter(sender);
+    const resources=globalThis.V4Resources;
+    const connected=await flow.bindTrustedAdapter(async(action,payload)=>{
+      const result=await sender(action,payload);
+      // A display read never changes the original task request's outcome or
+      // retries it. Resource failures have their own stale-observation notice.
+      if(resources&&action!=='describe'&&action!=='resource-status'){
+        try{Promise.resolve(resources.afterAction(result.project_id)).catch(()=>{});}catch(ignored){}
+      }
+      return result;
+    });
+    if(resources&&connected&&connected.binding){
+      try{await resources.bindTrustedAdapter(sender,connected.binding.project_id);}catch(ignored){}
+    }
+    return connected;
   }
   globalThis.V4LocalBridge=Object.freeze({createSender,attach});
   if(typeof window!=='undefined'&&typeof document!=='undefined'){

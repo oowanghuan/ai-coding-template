@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const $=id=>document.getElementById(id);
-  let view=null, tab='workers', generation=0;
+  let view=null, tab='workers', generation=0, sourceMode='empty', liveBinding=null;
   function el(tag, content, className) {
     const node=document.createElement(tag);
     if(content!==undefined) node.textContent=String(content);
@@ -18,6 +18,11 @@
     $('detail-body').replaceChildren(dl);$('detail').showModal();
   }
   function workerDetail(w) {
+    if(view.limitedProjection){detail(w.id,[['记录状态',w.label],['工具 / 模型',w.tool+' / '+w.model],
+      ['模型供应商',w.provider],['机器',w.host],['责任角色',display(w.roles)],['能力',display(w.capabilities)],
+      ['认证 / 授权',[w.authenticated,w.authorized].map(v=>v===null?'未知':v?'已记录有效':'未记录有效').join(' / ')],
+      ['额度记录',w.limited===null?'未知':w.limited?'受限':'未记录限制'],['当前工作包',display(w.tasks)],
+      ['展示范围','只读展示字段；未提供心跳、凭据或写者停止证明，不判断执行准入。']]);return;}
     detail(w.id,[['记录状态',w.label],['工具 / 模型',w.tool+' / '+w.model],['模型供应商',w.provider],
       ['接入引用',w.providerRef],['机器',w.host],['责任角色',display(w.roles)],['能力',display(w.capabilities)],['资源模式',w.mode],
       ['额度组',w.quotaGroup],['恢复时间',date(w.retryAt)],['最近心跳',date(w.heartbeat)],
@@ -31,12 +36,17 @@
   }
   function checkpointSummary(c) {return '未决操作：'+(c.unknown===null?'未知':c.unknown+' 项'+(c.unknownKnown?'':'（信息或格式未知）'));}
   function taskDetail(w) {
+    if(view.limitedProjection){detail(w.id,[['目标',w.title],['状态',w.label],['执行 Worker',w.worker],
+      ['阻塞',blockerSummary(w)+(w.blockers.length?'\n'+display(w.blockers):'')+(w.blockerCount>20?'\n仅显示前 20 项。':'')],
+      ['展示范围','此投影不包含原证据、签认或审批；交付质量请查看原任务面板。提交和导出不代表验收。']]);return;}
     detail(w.id,[['目标',w.title],['状态 / 风险',w.label+' / '+w.risk],['代码基线',w.baseline],['检查点',w.checkpoint],
       ['证据引用',display(w.evidence)],['阻塞',blockerSummary(w)+(w.blockers.length?'\n'+display(w.blockers):'')+(w.blockerCount>20?'\n仅显示前 20 项；其余请核对原记录。':'')],
       ['签认对象',w.milestones.map(m=>m.id+'：'+m.status+' / '+m.sha).join('\n')||'无记录'],
       ['验收边界','本页展示原记录；提交、评审、合入和工程验收分别判断，不互相替代。']]);
   }
   function checkpointDetail(c) {
+    if(view.limitedProjection){detail(c.id,[['工作包',c.task],['未决操作',checkpointSummary(c)],
+      ['展示范围','仅显示原记录计数；未返回未知操作内容和宿主路径。须在原受信控制器核对恢复，不据此接管。']]);return;}
     detail(c.id,[['工作包',c.task],['代码基线',c.baseline],['成果位置',display(c.locations)],['剩余工作',display(c.remaining)],
       ['未决操作',checkpointSummary(c)+'；操作内容不在此页展开，请核对原受信记录。'],['证据引用',display(c.evidence)],
       ['恢复前提','先核对实际 Git、原执行权、全部写者和未明外部操作。该页面不执行恢复或释放认领。']]);
@@ -89,12 +99,12 @@
     $('page-title').textContent={workers:'研发资源池',tasks:'工作包',recovery:'检查点与恢复',about:'项目接入','task-flow':'首个文档任务'}[tab];
   }
   function render(next,mode,filename) {
-    view=next;$('project-name').textContent=view.project;$('clear-button').hidden=false;$('clear-button').textContent='清除数据';
-    $('source-badge').textContent=mode==='demo'?'演示数据 · 合成场景':'已导入 · 只读快照';
+    sourceMode=mode;view=next;$('project-name').textContent=view.project;$('clear-button').hidden=false;$('clear-button').textContent='清除数据';
+    $('source-badge').textContent=mode==='live'?'本机项目 · 合成场景只读观测':mode==='demo'?'演示数据 · 合成场景':'已导入 · 只读快照';
     $('source-badge').className='chip '+(mode==='demo'?'warn':'neutral');
-    $('source-text').textContent=(mode==='demo'?'不代表本机在线资源。':filename+' · ')+
+    $('source-text').textContent=(mode==='live'?'同一任务控制器的资源记录；不证明在线或执行准入。':mode==='demo'?'不代表本机在线资源。':filename+' · ')+
       '观测时间：'+date(view.observedAt)+' · 状态版本：'+(view.revision===null?'未知':view.revision)+
-      ' · 不自动刷新'+(view.consistencyCount?' · 控制器报告 '+view.consistencyCount+' 项一致性问题':'')+
+      (mode==='live'?' · 操作后刷新，也可手动刷新':' · 不自动刷新')+(view.consistencyCount?' · 控制器报告 '+view.consistencyCount+' 项一致性问题':'')+
       (view.paused?' · 项目已暂停':'')+(view.budget!=='available'?' · 项目预算：'+view.budget:'');
     $('count-total').textContent=view.workers.length;
     $('count-providers').textContent=new Set(view.workers.map(w=>w.provider).filter(p=>p!=='未提供')).size+' 个已知模型供应商';
@@ -131,20 +141,20 @@
     if(!view.checkpoints.length)$('checkpoint-cards').append(el('p','没有检查点记录。','empty'));
     $('message').hidden=true;if($('detail').open)$('detail').close();showTab(tab);
   }
-  function demo() {generation++;$('snapshot-file').value='';render(V4View.project(V4Demo),'demo','');}
+  function demo() {generation++;sourceMode='demo';$('snapshot-file').value='';render(V4View.project(V4Demo),'demo','');}
   Object.entries(V4View.states).forEach(([id,label])=>{const option=el('option',label);option.value=id;$('status-filter').append(option);});
   $('search').addEventListener('input',()=>{if(view)workers();});$('status-filter').addEventListener('change',()=>{if(view)workers();});
   document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>showTab(button.dataset.tab)));
   $('demo-button').addEventListener('click',demo);$('empty-demo').addEventListener('click',demo);
   $('close-detail').addEventListener('click',()=>$('detail').close());
   $('clear-button').addEventListener('click',()=>{
-    generation++;view=null;$('snapshot-file').value='';$('clear-button').hidden=true;$('clear-button').textContent='清除数据';$('project-name').textContent='未连接项目';
+    generation++;sourceMode='manual';view=null;$('snapshot-file').value='';$('clear-button').hidden=true;$('clear-button').textContent='清除数据';$('project-name').textContent='未连接项目';
     $('source-badge').textContent='未加载数据';$('source-badge').className='chip neutral';$('source-text').textContent='数据已清除，请重新导入或查看演示。';
     ['worker-rows','quota-groups','task-cards','checkpoint-cards','detail-body','attention-project','attention-items'].forEach(id=>$(id).replaceChildren());$('attention-summary').textContent='';$('detail-title').textContent='资源详情';
     if($('detail').open)$('detail').close();$('message').hidden=true;showTab('workers');
   });
   $('snapshot-file').addEventListener('change',async event=>{
-    const file=event.target.files[0];if(!file)return;const current=++generation;
+    const file=event.target.files[0];if(!file)return;sourceMode='import';const current=++generation;
     try {
       if(file.size>2*1024*1024)throw Error('文件不能超过 2 MiB');
       $('clear-button').hidden=false;$('clear-button').textContent=view?'取消导入并清除':'取消导入';
@@ -156,6 +166,31 @@
     } finally {
       if(current===generation){$('snapshot-file').value='';$('clear-button').hidden=!view;$('clear-button').textContent='清除数据';}
     }
+  });
+  async function refreshLive(explicit=false) {
+    if(!liveBinding||(!explicit&&!['empty','live'].includes(sourceMode)))return;
+    sourceMode='live';const current=++generation,binding=liveBinding;
+    $('live-refresh').textContent='刷新本机项目';
+    try{
+      const input=await binding.send('resource-status',{});
+      if(current!==generation||sourceMode!=='live'||binding!==liveBinding)return;
+      const next=V4View.live(input,binding.project);
+      render(next,'live','');
+    }catch(error){
+      if(current!==generation||sourceMode!=='live'||binding!==liveBinding)return;
+      $('source-badge').textContent='本机读取失败 · 观测未更新';
+      $('message').textContent='未取得同一项目的可核验资源记录；保留上一次显示，可手动刷新。任务操作结果请查看原任务记录。';
+      $('message').hidden=false;
+    }
+  }
+  $('live-refresh').addEventListener('click',()=>refreshLive(true));
+  globalThis.V4Resources=Object.freeze({
+    bindTrustedAdapter:async(send,project)=>{
+      if(liveBinding||typeof send!=='function'||typeof project!=='string'||!project)throw Error('resource binding unavailable');
+      liveBinding={send,project};$('live-refresh').hidden=false;
+      await refreshLive(false);
+    },
+    afterAction:project=>{if(liveBinding&&project===liveBinding.project)return refreshLive(false);}
   });
   showTab('workers');
 })();
