@@ -1,0 +1,58 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "non_author": true,
+  "reviewed_at": "2026-12-06T18:02:20.397279+00:00",
+  "verdict": "GO_DOCS_ONLY",
+  "scope": "NODE_ONBOARDING section8, ledger section16.70 and new source-only item, dated Ubuntu readiness/observation documents. No implementation, runtime or host-admission review.",
+  "inputs": [
+    {
+      "path": "docs/v4/NODE_ONBOARDING.md",
+      "sha256": "f83edc187708d752a5f1cec4828a6ed6eec13b0439c0ce51f6e747ce0cf058b7",
+      "bytes": 14182
+    },
+    {
+      "path": "docs/v4/V4_WORK_PACKAGES.md",
+      "sha256": "c715060f307677c30e2453bfd16e4b36ff64a3ce0130221e78247264646a3efb",
+      "bytes": 279674
+    },
+    {
+      "path": "docs/v4/evidence/ubuntu-worker-setup-20261207/NODE_READINESS.md",
+      "sha256": "f21656dd7182acb25d8dbf29e13df6cbc91bf07fa5d8a71f040fce4292078a46",
+      "bytes": 1882
+    },
+    {
+      "path": "docs/v4/evidence/ubuntu-worker-setup-20261207/readonly-observation.json",
+      "sha256": "8fb2a6b4354beec6f0813346f990f6fdc63f617a96f282126549ed8a28e205e7",
+      "bytes": 1170
+    }
+  ],
+  "private_observation_sha256": "c4021abbeefc1bcc86313928240dc24906348417386e7c80a466d1101fbeec35",
+  "observation_check": "Public retained facts match Lead private summary; host_key is equivalent redacted wording. Two original exit0 tool receipt pointers exist. Reviewer did not SSH or independently rerun remote observations.",
+  "ledger_counts": {
+    "done": 17,
+    "blocked": 4,
+    "ready": 1
+  },
+  "ledger_total": 22,
+  "findings": [
+    "User goal is one-stop installation/configuration/registration/verification; first preflight/plan slice is explicitly not the final product",
+    "New finite task ready under OD09; implementation/tests not yet delivered, no authority or budget replenishment",
+    "Fixed bounded metadata and exact-version deterministic plan; missing/unknown/error distinct, no arbitrary commands/secrets/implicit latest",
+    "Installer effects reuse original operation/receipt recovery semantics without expanding project-plan/1 paths or creating PMO",
+    "Installation, login, registration, task eligibility and independently checked first task remain separate",
+    "Ubuntu OS/tool facts remain self-reported single snapshot; PATH absence is not whole-host absence",
+    "First-use SSH host-key observation is not independent trust verification",
+    "Darwin-only runner remains unsupported on Ubuntu pending Linux implementation/admission; namespace metadata is not isolation proof",
+    "No private address/login/password disclosed in these public observation documents"
+  ],
+  "unresolved_blocking_docs_findings": [],
+  "candidate_imports": 0,
+  "candidate_tests": 0,
+  "ssh_calls_by_reviewer": 0,
+  "services_started": 0,
+  "limitations": [
+    "Docs GO is not tool SOURCE GO, compatibility validation or Linux runner/Worker admission",
+    "Private observation record is Lead summary with tool pointers; no independent host verification claimed",
+    "No actual installer, provider, production or remote deployment authorized by this review"
+  ]
+}

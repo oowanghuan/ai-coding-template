@@ -2503,6 +2503,34 @@ invalid canonical lifecycle；评论轮询活跃并不代表任务检查健康�
 创建会话、改权限、发布宿主服务、增加费用、合main或release。本次自然选择到独立交付
 是#15的一次有限进展证据，仍未覆盖完整连续交付、额度恢复或S15关闭。
 
+## 16.70 2026-12-07：有限批准证据GO，承接一站式Ubuntu Worker接入要求
+
+Advisor[7461807746](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7461807746)
+对准确e22d3123/证据9460cd1给三项真实合成批准浏览器场景和一次有限续做记录限定GO。
+仅公开材料复核，不是Advisor宿主执行。原首轮失败、内层清理未证、queued缺显式start、
+两依赖任务连续无人干预/真实额度恢复未验均保留。通知已实际ACK；完整207条回读与
+前206条一致，无未处理返工。该项保持done，不重复测试，不把GO扩大为Worker/工程验收。
+
+Owner随后提供一台已装Ubuntu，明确要求“傻瓜式，一站式”的Worker初始化工具，并提供
+连接用于检查。按原规程完成两次前台只读SSH盘点：自报Ubuntu26.04.1、x86_64、4逻辑CPU、
+7223MiB内存，Git2.53.0/Python3.14.4可用，当前PATH未发现Node/Docker/Codex/Claude。
+[原节点就绪记录](evidence/ubuntu-worker-setup-20261207/NODE_READINESS.md)区分实际事实与
+unknown/not_run；不公开地址、登录账户或凭据，不复制旧认证，不安装或执行候选。主机
+指纹为首次记录，独立核验unknown。软件元数据和userns配置不构成运行准入。
+
+[接入规程§8](NODE_ONBOARDING.md#8-ubuntu-worker-接入助手2026-12-07新增产品要求尚未实现)
+将用户路径明确为检查→确认安装计划→安装/恢复→必要登录/项目连接→首任务验证→维护。
+当前没有一键安装器；首版一机一槽一CLI，沿原Store/登记/回执，不建第二协调者或PMO。
+既有Darwin runner仍不能直接跑Ubuntu；新Linux执行器/接入通道的实现与准入责任由PL承担，
+不能把它作为现场人员需要手工解决的依赖。
+
+登记下一有限SOURCE任务wp303-worker-setup-preflight-source：实际新增盘点/确定性计划
+实现和CLI入口、prepared测试与非作者源码审查。源工作可直接推进，不等待重复Owner
+审批，也不以SSH地址已给就部署服务或运行候选。本事件只闭环评审并完成现场盘点/需求
+落账；下一源码项尚未实现或执行，不能标已交付。现22项17done/4blocked/1ready，整体
+incomplete。完整一站式工具以干净Ubuntu无需手改JSON完成真实首任务为目标，不能以
+本次就绪记录或后续plan-only工具替代最终验收。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3066,11 +3094,11 @@ invalid canonical lifecycle；评论轮询活跃并不代表任务检查健康�
         "Expired original approval is refused and cannot be renewed or replaced silently; clean restart preserves original request/receipt without regrant",
         "Exact new harness review precedes isolated actual browser/HTTP test and independent rerun; all effects/evidence and owned cleanup recorded; no worker/provider execution"
       ],
-      "updated_at": "2026-12-06T16:38:42.393464+00:00",
+      "updated_at": "2026-12-06T18:00:42.747274+00:00",
       "blocked_reason": "",
       "progress": {
         "checkpoint": "e22d3123f3054e883baacb38d8f398ceff3ef204",
-        "milestone": "Native finite original approval, unchanged clean restart and expired409 refusal independently rerun3/3; original Store/request bytes preserved; naturally selected without new Issue comments",
+        "milestone": "Native finite original approval, unchanged clean restart and expired409 refusal independently rerun3/3; original Store/request bytes preserved; naturally selected without new Issue comments; Advisor7461807746 exact scoped evidence GO, no additional execution or revision",
         "evidence_refs": [
           "docs/v4/evidence/browser-approval-runtime-20261206/README.md",
           "docs/v4/evidence/browser-approval-runtime-20261206/author/RESULT.json",
@@ -3078,12 +3106,39 @@ invalid canonical lifecycle；评论轮询活跃并不代表任务检查健康�
           "docs/v4/evidence/browser-approval-runtime-20261206/pulse-observation/REPORT.md"
         ]
       }
+    },
+    {
+      "id": "wp303-worker-setup-preflight-source",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [],
+      "next_action": "Implement the first source-only slice of the Owner-requested one-stop Ubuntu Worker setup assistant: framework/local/node_setup.py, scripts/v4_worker_setup.py and tests/onboarding/test_node_setup.py. Bounded read-only system/tool observation and deterministic installation-plan data only; user does not hand-edit JSON. Reuse existing installation operation/receipt recovery semantics without expanding project-plan/1 paths or creating another PMO/Store. Fixed observation sources, explicit missing/unknown and exact reviewed-version requirements; no arbitrary paths, shell, PATH command execution, credential/config/environment contents or implicit latest downloads. Show installed/authenticated/registered/execution-admitted separately; existing Darwin runner means Linux execution unsupported until separate implementation/review. Test prepared positive/negative/idempotent planning and changed-observation cases; obtain non-author exact SOURCE review. This item does not import/run candidate, SSH/apt/install/sudo/login/start services/containers/providers, change permissions, create sessions or declare Worker ready. Actual isolated test execution and remote deployment require their own exact reviewed inputs/boundary; no new blanket Owner authorization for ordinary source work.",
+      "acceptance": [
+        "One coherent preflight/plan entry for the existing project, with bounded fixed observations and no secrets or arbitrary execution inputs",
+        "Deterministic plan preserves unknown/missing/conflict states, exact version/source requirements and original operation intent; repeated or changed input cannot silently overwrite/renew",
+        "Ubuntu inventory never grants Linux runner support, model auth, project write ownership or schedulability; exact non-author source review and prepared tests keep runtime NOT_RUN"
+      ],
+      "updated_at": "2026-12-06T18:00:42.747274+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "9460cd11345cbf621262f1af2fac653bebbb9715",
+        "milestone": "Owner requests one-stop Worker initialization and supplies first Ubuntu node; actual readonly SSH inventory recorded. New tool and Linux runner not implemented; source item is finite and needs no remote mutation.",
+        "evidence_refs": [
+          "docs/v4/NODE_ONBOARDING.md",
+          "docs/v4/evidence/ubuntu-worker-setup-20261207/NODE_READINESS.md",
+          "docs/v4/evidence/ubuntu-worker-setup-20261207/readonly-observation.json"
+        ]
+      }
     }
   ],
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "3350f30292f31f0e2988896214c5c19b0fc75fea67c0abc97d6113434eb5b652",
+    "task_basis_sha256": "ebf3a3edbb828159eeeba0f80a52d78618e7e2cb2f8fd6b8e6e52a0d596c1477",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -3146,17 +3201,19 @@ invalid canonical lifecycle；评论轮询活跃并不代表任务检查健康�
         "kind": "resource",
         "evidence_refs": [
           "docs/v4/evidence/native-boundary-20261203/README.md",
-          "docs/v4/evidence/m5-preflight-20261204/README.md"
+          "docs/v4/evidence/m5-preflight-20261204/README.md",
+          "docs/v4/evidence/ubuntu-worker-setup-20261207/NODE_READINESS.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Independently admit exact native/provider launcher and complete candidate domain under existing authority before real CLI task/Gate; current synthetic runner hard-requires Darwin/sandbox-exec, which Linux B2 cannot supply. No repeated blanket OD09/10/11 approval.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "15:00 checkpoint reconciled at15:09 UTC+7 in16.62; no native first-task admission. Recheck on exact native/provider launcher and complete candidate-domain admission or actual first-task/Gate evidence under existing authority. Linux B2 cannot run the unchanged Darwin runner.",
+          "condition": "Owner has supplied first Ubuntu node and requested one-stop setup. Continue bounded setup preflight/plan source now; exact Linux launcher isolation/CLI readiness and real first-task/Gate remain separate technical gates. Remote inventory alone does not admit execution.",
           "not_before": null
         },
         "task_ids": [
-          "wp303-native-first-delivery"
+          "wp303-native-first-delivery",
+          "wp303-worker-setup-preflight-source"
         ]
       },
       {
