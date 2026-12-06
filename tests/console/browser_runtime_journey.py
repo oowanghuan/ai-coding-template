@@ -70,8 +70,9 @@ async def _observe_negative(page, helper, observed, result, expected_origin, key
     finally:
         rows = observed.transport_rows[start:]
         result[key] = dict(native_request=outcome, original_transport=rows)
-    _require(outcome['request_observed'] is True and outcome['capability_sent'] is False)
-    _require(outcome['origin'] == expected_origin)
+    _require(outcome['request_observed'] is True)
+    # DevTools header metadata is diagnostic only: do not replace the actual
+    # transport's incoming wire observation with a presumed browser value.
     _require(rows == [dict(method='POST', origin=expected_origin,
                           capability_sent=False, http_status=403)])
     _require(observed.actions == ['describe'])

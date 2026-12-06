@@ -18,6 +18,19 @@ def _origin(value):
     assert match and 1024 <= int(match[1]) <= 65535
 
 
+async def _reported_headers(request, target_origin, foreign_origin):
+    """CDP diagnostics, not wire truth; original server observations decide."""
+    try:
+        origin = await request.header_value('origin')
+        authorization = await request.header_value('authorization')
+        return dict(browser_headers_available=True,
+            browser_reported_origin=origin if origin in (None, 'null', target_origin, foreign_origin) else 'other',
+            browser_reported_capability_present=authorization is not None)
+    except Exception:
+        return dict(browser_headers_available=False, browser_reported_origin='unavailable',
+                    browser_reported_capability_present=None)
+
+
 async def first_binding_with_browser_generated_origin(page, *, origin, capability):
     """Actual page scripts/native fetch generate headers; no hand-set Origin."""
     _origin(origin); assert re.fullmatch('[0-9a-f]{64}', capability)
@@ -91,11 +104,10 @@ async def opaque_origin_is_rejected(page, *, target_origin, foreign_origin):
           catch (_) {return 'rejected';}
         }''', target_origin)
     request = await pending.value
-    assert await request.header_value('origin') == 'null'
-    assert await request.header_value('authorization') is None
+    diagnostic = await _reported_headers(request, target_origin, foreign_origin)
     assert settled in ('resolved', 'rejected')
     return dict(case='browser_opaque_null_origin_rejected', request_observed=True,
-                origin='null', capability_sent=False, fetch_settled=settled)
+                fetch_settled=settled, **diagnostic)
 
 
 async def foreign_origin_is_rejected(page, *, target_origin, foreign_origin):
@@ -117,8 +129,7 @@ async def foreign_origin_is_rejected(page, *, target_origin, foreign_origin):
           catch (_) {return 'rejected';}
         }''', target_origin)
     request = await pending.value
-    assert await request.header_value('origin') == foreign_origin
-    assert await request.header_value('authorization') is None
+    diagnostic = await _reported_headers(request, target_origin, foreign_origin)
     assert settled in ('resolved', 'rejected')
     return dict(case='browser_foreign_origin_rejected', request_observed=True,
-                origin=foreign_origin, capability_sent=False, fetch_settled=settled)
+                fetch_settled=settled, **diagnostic)
