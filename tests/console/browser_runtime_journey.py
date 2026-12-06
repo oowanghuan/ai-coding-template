@@ -48,6 +48,49 @@ def _digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def _failure_locations(error):
+    """Bounded code locations only: no exception strings, source or locals."""
+    rows = []
+    traceback = error.__traceback__
+    while traceback is not None:
+        name = Path(traceback.tb_frame.f_code.co_filename).name
+        rows.append(dict(file=name if re.fullmatch(r'[A-Za-z0-9_.-]{1,80}', name)
+                         else 'unknown-source', line=traceback.tb_lineno))
+        rows = rows[-32:]
+        traceback = traceback.tb_next
+    return rows
+
+
+async def _observe_null_case(page, helper, capability, result):
+    """Observe the unchanged helper's one real response; never inject headers."""
+    responses = []
+
+    def response_seen(response):
+        if (not responses and response.url == ORIGIN + '/api/flow' and
+                response.request.method == 'POST'):
+            responses.append(response)
+
+    page.on('response', response_seen)
+    try:
+        await helper(page, origin=ORIGIN, capability=capability)
+    finally:
+        page.remove_listener('response', response_seen)
+        observation = dict(response_observed=bool(responses))
+        result['null_origin_observation'] = observation
+        if responses:
+            try:
+                response = responses[0]
+                origin = await response.request.header_value('origin')
+                site = await response.request.header_value('sec-fetch-site')
+                observation.update(
+                    origin=origin if origin in (None, 'null', ORIGIN, FOREIGN, RESTART_ORIGIN) else 'other',
+                    sec_fetch_site=site if site in (None, 'none', 'same-origin', 'same-site', 'cross-site') else 'other',
+                    http_status=response.status if type(response.status) is int and 100 <= response.status <= 599 else None)
+            except BaseException:
+                # Diagnostics must not replace the unchanged helper's failure.
+                observation['header_observation_unavailable'] = True
+
+
 def _emit(value, limit):
     text = json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False)
     _require(len(text.encode('utf-8')) <= limit)
@@ -206,6 +249,7 @@ async def _browser_phase(playwright, controller, state_path, resources, lifecycl
             try:
                 version = browser.version
                 _require(isinstance(version, str) and len(version) <= 64)
+                result['browser_version'] = version
                 context = await browser.new_context(service_workers='block',
                                                     viewport=dict(width=1280, height=900))
                 try:
@@ -305,7 +349,7 @@ async def _journey(result, stage):
                     _require(fixture.state_path.read_bytes() == initial_raw)
                     result['cases'].append(dict(case=current[0], passed=True))
                     current[0] = CASES[1]
-                    await null_origin_policy_is_rejected(page, origin=ORIGIN, capability=capability)
+                    await _observe_null_case(page, null_origin_policy_is_rejected, capability, result)
                     _require(observed.actions == ['describe'])
                     _require(fixture.state_path.read_bytes() == initial_raw)
                     result['cases'].append(dict(case=current[0], passed=True))
@@ -459,6 +503,7 @@ def main():
         result['failure_type'] = kind if kind in ('AssertionError', 'TimeoutError',
             'FileNotFoundError', 'ImportError', 'ModuleNotFoundError', 'OSError',
             'PermissionError', 'ValueError', 'RuntimeError', 'Error') else 'HarnessError'
+        result['failure_locations'] = _failure_locations(error)
     print(json.dumps(result, sort_keys=True, separators=(',', ':')), flush=True)
     return 0 if result['passed'] == 5 and result['failed'] == 0 and result['cleanup_confirmed'] else 1
 
