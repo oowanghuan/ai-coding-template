@@ -3397,7 +3397,7 @@ SOURCE限定GO：只读白名单投影、同项目绑定及操作后刷新，手
       "id": "wp303-live-resources-validation",
       "wp_id": "WP-303",
       "status": "ready",
-      "state": "ready",
+      "state": "in_progress",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
@@ -3410,11 +3410,11 @@ SOURCE限定GO：只读白名单投影、同项目绑定及操作后刷新，手
         "Exact isolated author/non-author tests and browser refresh results; preserve unknown runtime and explicit import/demo choices",
         "Reviewed original hosting lifecycle upgrade preserves volume and original decisions without renewal or unknown effect replay"
       ],
-      "updated_at": "2026-12-06T22:46:08.165433+00:00",
+      "updated_at": "2026-12-06T22:58:33.794189+00:00",
       "blocked_reason": "",
       "progress": {
         "checkpoint": "bdf8f55932ac6f3f83de19a9737a5ce6f1baa403",
-        "milestone": "Ten exact source files committed with non-author SOURCE GO.10Python+12JS prepared NOT_RUN; old25JS not rerun. Current hosted a0de source/proxy remain unchanged. Exact combined proxy/runtime and upgrade are next.",
+        "milestone": "Actual continuation pulse received/ACK at2026-12-06T22:55:31Z; all223 Issue comments reconciled unchanged. New isolated proxy resource-status READ/empty-payload source reviewed;21prepared proxy cases (15original+6new), no candidate run. Exact combined resource10Python/new12JS/original25JS/native browser package being frozen; current hosting inputs/volume/grant untouched.",
         "evidence_refs": [
           "docs/v4/evidence/live-resource-projection-20261207/README.md"
         ]
@@ -3424,7 +3424,7 @@ SOURCE限定GO：只读白名单投影、同项目绑定及操作后刷新，手
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "e27432c2a6bfc5a9779644f63cf220a3beb5d0c68aa6169e5bfb5013b83d1310",
+    "task_basis_sha256": "289199f071e06704e36b058fb3d9564bbb4398a3711f75a0ec99e5bf3acf1921",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
