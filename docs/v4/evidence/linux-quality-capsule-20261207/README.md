@@ -87,3 +87,7 @@ Previously successful isolated website exports belong to those test fixtures.
 The persistent original website volume's recorded revision-1 state is not that
 export and supplies no document delivery for this capsule. No evidence is moved
 between those identities.
+
+## Exact non-author source review
+
+Source commit `79cbaf447985f9fcedc9c97dcc7168e234c943de` received [independent SOURCE GO](independent/REPORT.md). All eleven methods remain NOT_RUN. The next finite task runs only the eight builder/compatibility and three mocked checker tests in an independently reviewed frozen isolated package. It does not execute the real Linux canaries; their protected case/plan/evidence domain and the later collector/Gate integration remain separate work.

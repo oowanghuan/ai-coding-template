@@ -2782,6 +2782,14 @@ Git subject/manifest，原Darwin API与checker不改；现旧quality-plan入口�
 collector执行、不新建Store/签认、不接真实provider、不把canary当准入。后续精确隔离
 验证与Linux collector/Gate受信receipt域仍单列，不把SOURCE完成记成质量通过。
 
+本轮已实际完成该最小源码切片：`79cbaf447985f9fcedc9c97dcc7168e234c943de`，
+[精确非作者SOURCE GO与11项prepared清单](evidence/linux-quality-capsule-20261207/README.md)。
+8项builder/兼容与3项mock均NOT_RUN，未将AST检查写成测试通过；旧Darwin五份相关
+源码/Schema逐字不变。源码任务done/accepted，依赖后继`wp303-linux-quality-capsule-validation`
+已ready，负责精确冻结/域审后的上述11项作者/独立隔离验证；真实Linuxcanary/collector/
+Gate另行准入，不夹入此次mock运行。28项为23done/4blocked/1ready，目标仍incomplete。
+本次由Advisor提醒后实际拆出并交付源码，不能据此宣称自然零ready自动拆解或#15闭环已验收。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3505,8 +3513,8 @@ collector执行、不新建Store/签认、不接真实provider、不把canary当
     {
       "id": "wp303-linux-quality-capsule-source",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "in_progress",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
@@ -3514,22 +3522,48 @@ collector执行、不新建Store/签认、不接真实provider、不把canary当
         "wp303-quality-cli",
         "wp303-linux-synthetic-execution-source"
       ],
-      "next_action": "Implement SOURCE-only explicit Linux fixed-document capsule/checker over existing original export/binding/Git-manifest builder. Keep original Darwin API/checker unchanged. Linux entry exposes explicit profile wrapper rejected by current Darwin-only quality-plan helper, not a mislabeled Linux plan. No caller-supplied checker/argv, Store acceptance or schema/Gate/collector execution changes. Preserve independently specified oracle as later input; errno canaries must fail on successful unsafe effect/unexpected errno, never claim environment admission. Prepare compatibility/negative tests, obtain exact non-author SOURCE review. No candidate import/execution, hosting restart, renewal, provider/SSH/model session, fees/main merge/release. Then register separate exact isolated validation/domain-review successor in existing ledger.",
+      "next_action": "SOURCE accepted at79cbaf. Continue dependent exact isolated builder/mock validation; do not execute real canaries or Linux collector/Gate without separate exact domain review.",
       "acceptance": [
         "Concrete Linux-profile capsule/checker source preserves original binding and real Git subject/manifest with fixed code; no replacement Store or authority",
         "Darwin public API/checker bytes preserved; old quality handoff rejects Linux wrapper; no generic argv/checker or forged runtime profile",
         "Prepared positive/negative tests and independent exact SOURCE review; runtime remains NOT_RUN until exact input/domain review"
       ],
-      "updated_at": "2026-12-06T23:45:42.967100+00:00",
+      "updated_at": "2026-12-06T23:55:12.024230+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "25831e010f8b99632365f7e043d46b796a860669",
-        "milestone": "Goal reconciliation found a concrete safe source path: existing checker expects Darwin PermissionError; Linux readonly/network errno and protected case-root need explicit fixed profile. Current original hosted rev1 has no completed export; prior isolated rev11 remains separate. Implementation assigned to existing native_readiness context under OD11; root integrates, non-author reviews. No runtime launched.",
+        "checkpoint": "79cbaf447985f9fcedc9c97dcc7168e234c943de",
+        "milestone": "Concrete fixed Linux checker/capsule and explicit profile wrapper implemented; original Darwin API/checker/quality helpers/schema unchanged. Independent exact SOURCE GO;11prepared(8builder/compatibility+3mock),0run. No quality plan/receipt/acceptance or runtime admission generated.",
         "evidence_refs": [
-          "docs/v4/LITE_QUALITY_CLI.md",
-          "framework/lite/quality_handoff.py",
-          "framework/quality/CONTRACT.md",
-          "docs/v4/evidence/live-resource-projection-20261207/upgrade-runtime/README.md"
+          "docs/v4/evidence/linux-quality-capsule-20261207/README.md",
+          "docs/v4/evidence/linux-quality-capsule-20261207/independent/REPORT.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-linux-quality-capsule-validation",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-linux-quality-capsule-source"
+      ],
+      "next_action": "Validate exact SOURCE79cbaf Linux capsule slice: freeze framework/lite/linux_quality_capsule.py, tests/quality/test_linux_quality_capsule.py and exact necessary dependencies/package inits plus bounded stdlib harness; reuse existing cached isolated Python controller pattern. Obtain non-author exact harness/input/domain review before candidate import/execution. Run11prepared methods (8actual owned-Git builder/compatibility +3mocked checker), then non-author rerun; preserve raw failures, input hashes and exact cleanup. V4_TEST_LINUX_DOCUMENT_CAPSULE selects tests only, not admission. No actual checker network/filesystem canary main, Linux collector/Gate execution, live original-volume access or website restart. Existing whole-container fixtures do not establish protected T/receipt/case runtime. No SSH/provider/new model session/image pull/permissions/fees/main merge/release. Record real results then reconcile concrete Linux collector/receipt-domain source successor under existing goal, not blanket waiting or fresh authority.",
+      "acceptance": [
+        "Exact frozen cached no-network/no-host-mount/no-host-port/nonroot test domain independently reviewed before running11methods; source/dependencies match pins",
+        "Author and independent actual results separately record real Git builder observations versus mocked checker cases, originals/failures and cleanup; no skipped test counted passed",
+        "Linux real canary/collector/Gate remain unadmitted; original Darwin API/regression, explicit wrapper rejection, no changed Store authority or expired trial restart"
+      ],
+      "updated_at": "2026-12-06T23:55:12.024230+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "79cbaf447985f9fcedc9c97dcc7168e234c943de",
+        "milestone": "Ready from exact non-author SOURCE GO.11cases prepared,0run; cached isolated builder/mock harness must be frozen and independently reviewed, no new Owner general-development decision required.",
+        "evidence_refs": [
+          "docs/v4/evidence/linux-quality-capsule-20261207/README.md",
+          "docs/v4/evidence/linux-quality-capsule-20261207/independent/REPORT.md"
         ]
       }
     }
@@ -3537,7 +3571,7 @@ collector执行、不新建Store/签认、不接真实provider、不把canary当
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "499326cd7768d358ec93b40cd12115034023b2512c89016a522230ed2db29632",
+    "task_basis_sha256": "5358dd6750d6cd9124d2ce70421268be8d1f0696dde7875f7d835ffed6ea638e",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -3551,7 +3585,8 @@ collector执行、不新建Store/签认、不接真实provider、不把canary当
       "docs/v4/evidence/worker-setup-preflight-20261207/README.md",
       "docs/v4/evidence/worker-setup-validation-20261207/README.md",
       "docs/v4/evidence/linux-console-execution-20261207/README.md",
-      "docs/v4/evidence/live-resource-projection-20261207/upgrade-runtime/README.md"
+      "docs/v4/evidence/live-resource-projection-20261207/upgrade-runtime/README.md",
+      "docs/v4/evidence/linux-quality-capsule-20261207/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -3641,13 +3676,14 @@ collector执行、不新建Store/签认、不接真实provider、不把canary当
           "docs/v4/evidence/browser-runtime-20261206/README.md",
           "docs/v4/evidence/browser-approval-runtime-20261206/README.md",
           "docs/v4/evidence/local-console-hosting-20261207/README.md",
-          "docs/v4/evidence/live-resource-projection-20261207/upgrade-runtime/README.md"
+          "docs/v4/evidence/live-resource-projection-20261207/upgrade-runtime/README.md",
+          "docs/v4/evidence/linux-quality-capsule-20261207/README.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Same-project live resources and original-volume local upgrade are now independently validated/delivered with5actualhost observations. Remaining full console needs real Ubuntu CLI and Linux independent quality/Gate; finite synthetic expired-authority view is not completeAlpha. No repeat blanket permission or user component assembly.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Explicit Linux quality capsule SOURCE now in progress under OD09; then exact input/domain validation. Linux collector/schema/Gate and protected receipt/case domain remain separate missing prerequisites; do not relabel Darwin or restart expired host trial.",
+          "condition": "Linux capsule SOURCE79cbaf accepted; exact11builder/mock isolated validation is ready. Real protected T/receipt/case domain and collector/schema/Gate integration remain separate; no old trial restart/renewal.",
           "not_before": null
         },
         "task_ids": [
@@ -3659,7 +3695,8 @@ collector执行、不新建Store/签认、不接真实provider、不把canary当
           "wp303-linux-synthetic-execution-source",
           "wp303-assembled-console-browser",
           "wp303-live-resources-validation",
-          "wp303-linux-quality-capsule-source"
+          "wp303-linux-quality-capsule-source",
+          "wp303-linux-quality-capsule-validation"
         ]
       }
     ]

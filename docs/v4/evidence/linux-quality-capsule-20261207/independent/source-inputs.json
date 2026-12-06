@@ -1,0 +1,70 @@
+{
+  "commit": "79cbaf447985f9fcedc9c97dcc7168e234c943de",
+  "changed_files": [
+    {
+      "path": "docs/v4/evidence/linux-quality-capsule-20261207/FILE-MANIFEST.json",
+      "git_blob": "6dd39ae871f64733d439762876a2316f0186dfc5",
+      "sha256": "4cfd7deee5323d3df15fa68c2fd4ef10b5ba3531fb692d97d750f39ea83c1ff9"
+    },
+    {
+      "path": "docs/v4/evidence/linux-quality-capsule-20261207/README.md",
+      "git_blob": "f885c07346802d052fadb89d78e7975213128d52",
+      "sha256": "145527940616f322ffd1dee29cec589edaf48d00b6226fda6c05f32c277b02ad"
+    },
+    {
+      "path": "docs/v4/evidence/linux-quality-capsule-20261207/SOURCE.json",
+      "git_blob": "bf306b17762c1afa55de579222afd9d4ae4076b2",
+      "sha256": "15bb04c237ae676b5dcdf7d0b66d8edf8d9dee4c0d0ece60d329d480acff5e32"
+    },
+    {
+      "path": "framework/lite/linux_quality_capsule.py",
+      "git_blob": "857ce9666ec80cbf8f3147c0e59391d7f548d77a",
+      "sha256": "71d9cd33c665bcd6d4c0616e5622414f351e489d17faacaa10a4cb81cf4b2ef9"
+    },
+    {
+      "path": "tests/quality/test_linux_quality_capsule.py",
+      "git_blob": "2402eecdf83907ab5c7655b599eee7a7105bb551",
+      "sha256": "a9cfce54bfb7ce3b6ce6ac510a9420aaa42e063619bfd7190a1cde63a90ec0b6"
+    }
+  ],
+  "unchanged_dependencies": [
+    {
+      "path": "scripts/run_worker_demo.py",
+      "sha256": "e1dcf96a63994869c770ab6bb954294218d529dced2e33b095c6c114bebd63c1",
+      "unchanged_from_parent": true
+    },
+    {
+      "path": "framework/lite/quality_handoff.py",
+      "sha256": "1b6bdec9e8087b42b0c58b034d087ec97d4d99478ec8bf175d2c4d4608be63b2",
+      "unchanged_from_parent": true
+    },
+    {
+      "path": "framework/quality/collector.py",
+      "sha256": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+      "unchanged_from_parent": true
+    },
+    {
+      "path": "framework/quality/gate.py",
+      "sha256": "1e445d0b8407a68bce5d01615e2705528894d700f6ebd3432e4dae59e21cc398",
+      "unchanged_from_parent": true
+    }
+  ],
+  "checker_source_sha256": "c9dd429f7089fed87917bf8a82c60a552b05db2029b2711e398676fa9231bfe0",
+  "prepared_test_classes": {
+    "LinuxDocumentCapsuleTests": [
+      "test_real_git_nested_capsule_preserves_original_bytes_and_explicit_profile",
+      "test_original_darwin_api_and_checker_are_unchanged",
+      "test_linux_wrapper_is_rejected_by_original_darwin_plan_entry",
+      "test_wrong_profile_unknown_fields_and_git_identity_refused",
+      "test_mismatched_capture_refused_before_files_or_git",
+      "test_existing_or_linked_roots_are_not_overwritten",
+      "test_changed_checker_artifact_and_extra_files_fail_validation",
+      "test_linked_artifact_and_failed_git_leave_preserved_nonretryable_construction"
+    ],
+    "LinuxDocumentCheckerUnitTests": [
+      "test_effect_specific_expected_errno_is_a_denial_observation_only",
+      "test_refused_connection_timeout_missing_path_and_wrong_errors_never_pass",
+      "test_wrong_platform_root_or_credential_presence_fail_before_any_effect"
+    ]
+  }
+}
