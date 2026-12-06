@@ -185,6 +185,16 @@ class NodeSetupTests(unittest.TestCase):
             self.assertEqual(result['facts']['release']['state'], 'unknown')
             self.assertEqual(result['packages']['git']['state'], 'unknown')
 
+    def test_missing_package_database_is_not_evidence_of_package_absence(self):
+        values = {'release': ('ID=ubuntu\nVERSION_ID="26.04"\n', None),
+                  'memory': ('MemTotal: 7000000 kB\n', None),
+                  'packages': (None, setup._fact('missing', reason='not_found'))}
+        with patch.object(setup, '_fixed_bytes', side_effect=lambda key: values[key]), \
+             patch.object(setup, '_path_fact', return_value=setup._fact('missing', reason='not_found')):
+            result = setup.collect()
+        for name in setup.PACKAGES:
+            self.assertEqual(result['packages'][name], setup._fact(reason='source_missing'))
+
     def test_nonexecutable_wrong_kind_and_unresolved_symlink_dependency_block(self):
         for kind, mode in [('regular', 0o644), ('other', 0o755), ('symlink', 0o777)]:
             facts = observation()

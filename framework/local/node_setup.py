@@ -25,7 +25,7 @@ LOCATIONS = {'git': ('git-system',), 'python': ('python-system',),
 PACKAGES = ('git', 'python3', 'bubblewrap')
 FACTS = ('system', 'architecture', 'distribution', 'release', 'logical_cpus', 'memory_bytes')
 REASONS = ('observed', 'not_found', 'access_denied', 'unsafe_source', 'read_error',
-           'malformed_metadata', 'source_changed', 'not_collected')
+           'malformed_metadata', 'source_changed', 'source_missing', 'not_collected')
 RELEASE = dict(cli='codex', version='0.174.0', system='Linux', architecture='x86_64',
     url='https://releases.openai.com/codex/releases/0.174.0/codex-package-x86_64-unknown-linux-musl.tar.gz',
     sha256='c354d08714521549f1b7f68de00c1eceab1672ef621f421e803ba056a7a51013', bytes=187892105,
@@ -163,7 +163,10 @@ def collect():
     packages = {name: _fact('missing', reason='not_found') for name in PACKAGES}
     text, error = _fixed_bytes('packages')
     if error:
-        packages = {name: copy.deepcopy(error) for name in PACKAGES}
+        # Missing package database is an unavailable observation source, not
+        # evidence that any selected package is absent from this machine.
+        unavailable = _fact(reason='source_missing') if error['state'] == 'missing' else error
+        packages = {name: copy.deepcopy(unavailable) for name in PACKAGES}
     else:
         seen = set()
         for paragraph in text.split('\n\n'):
