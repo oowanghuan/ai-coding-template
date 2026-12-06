@@ -2703,6 +2703,32 @@ SOURCE限定GO：只读白名单投影、同项目绑定及操作后刷新，手
 继续准确代理只读增量、隔离实测、原卷安全升级；真实Ubuntu Codex领活、Linux质量/Gate、
 额度恢复和完整无人干预交付仍是明确差距。没有Owner验收动作，#15保持开放。
 
+## 16.77 2026-12-07：资源总览实际验证通过，继续原卷升级
+
+22:55:31 UTC 实际收到并ACK自然任务续做脉冲 `v4-continue:bdf96764c94fe0832045d9cff2c280820d9c6b7aeed130a8592f4dc8e9a21e7c`，
+ready项为wp303-live-resources-validation。全分页223条与先前逐ID/body一致，
+当前原会话绑定、HEAD/远端、工作区与既有运行检查点已对账；未重放已处理Advisor意见。
+新精确代理源码f16e38e仅增resource-status只读空参数及六项拒绝/失败保护，
+原运行a0de包、卷与原授权未修改，原决定已按22:57:36 UTC到期。
+
+准确79输入/外层容器经非作者另审后，R1实际31项Python通过，但固定Node拒绝
+`--no-expose-wasm`，JS和browser为0，外层清理确认；不能将未进入旅程的innerfalse
+改成通过。原加载链经静态复核本就完整，没有为误报新增重复load。
+R2只移除不支持参数，保留jitless、全部产品/测试断言/固定二进制与原隔离资源。
+作者与独立各 **10资源Python＋21代理Python、12新JS＋25原JS、2原生浏览器旅程**
+全部通过，39实际预检、79输入哈希及内外清理确认；不累加重复运行成新测试数。
+实际Node为24.22.1，旧测试打印QuickJS仅是保留的历史标签。
+
+真实浏览器观测初始、登记、执行后及重启的同项目与状态修订；未观测运行的静态Worker
+保持unknown，手动演示/导入不会被后台读取覆盖。原Store操作/决定/交付字节在正常
+重启后保持，仍有一份未工程验收的合成交付。[全部运行与独立证据](evidence/live-resource-projection-20261207/runtime/README.md)。
+本次proxy仍是fake-I/O保护验证，真实browser直连容器内ConsoleServer，不冒充宿主升级验收。
+
+当前继续同一ready项后半段：准备另审的原卷升级，先以原入口停止并核对旧writers，
+保全停止后原Store/startup/完整请求历史，固定新输入以restore_only挂同一原卷。
+旧冻结包/原CID/镜像/日志保留，旧服务截止与原grant不续期，不fresh、不新建Store，
+遇未知效果不换ID重试。仅在准确非作者升级边界审核后执行；当前尚未升级或提供新入口。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3404,19 +3430,20 @@ SOURCE限定GO：只读白名单投影、同项目绑定及操作后刷新，手
       "depends_on": [
         "wp303-assembled-console-browser"
       ],
-      "next_action": "Validate accepted-source bdf8f55932ac6f3f83de19a9737a5ce6f1baa403 same-project readonly resource projection. Prepare exact new host-proxy READ resource-status with empty payload and readonly failure/no-latch tests; freeze10 Python+12 JS plus original25 JS and native same-project browser refresh/import generation cases. Obtain non-author exact source/input/domain review before candidate execution; use existing isolated cached domain, no provider or new model session. Only after actual author/independent results prepare reviewed original-volume upgrade: reconcile/stop original hosting writers, preserve Store/startup/requests/operations/expiry/unknowns, no fresh state or renewal. Do not modify currently frozen/running a0de package or grant. Report actual blockers; no fees/main merge/release.",
+      "next_action": "Finish already-authorized exact original-volume live-resource upgrade after successful author/independent R2 runtime. Reconcile old hosting PID/CID/nonce/volume/unknowns; stop using original entry and require old observer exit plus original lifecycle lock; preserve stopped original Store/startup/request history bytes. Independently review fixed new image/restore-only container+proxy over same volume and bounded original service deadline. Preserve old frozen inputs/CID/image/journals, no fresh Store, grant renewal, unknown replay, provider/model session, fees/main merge/release. Execute only reviewed bounded upgrade, verify resource-status/real host relay and unchanged originals, then publish actual results or concrete blocker.",
       "acceptance": [
         "Explicit bounded readonly DTO and same original project/revision; no raw credentials/operations/grants",
         "Exact isolated author/non-author tests and browser refresh results; preserve unknown runtime and explicit import/demo choices",
         "Reviewed original hosting lifecycle upgrade preserves volume and original decisions without renewal or unknown effect replay"
       ],
-      "updated_at": "2026-12-06T22:58:33.794189+00:00",
+      "updated_at": "2026-12-06T23:11:12.453666+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "bdf8f55932ac6f3f83de19a9737a5ce6f1baa403",
-        "milestone": "Actual continuation pulse received/ACK at2026-12-06T22:55:31Z; all223 Issue comments reconciled unchanged. New isolated proxy resource-status READ/empty-payload source reviewed;21prepared proxy cases (15original+6new), no candidate run. Exact combined resource10Python/new12JS/original25JS/native browser package being frozen; current hosting inputs/volume/grant untouched.",
+        "checkpoint": "f16e38e4622fb5beee26005e9197e65231f78dcd",
+        "milestone": "Exact79-input R2 actual author/independent10+21Python,12+25JS,2native browser flows passed;39preflight,5live observations,original restart bytes and cleanup confirmed. R1Node unsupportedflag failed retained. Current host service untouched; original grant expired. Original-volume upgrade source/boundary preparation now authorized next phase, not yet executed.",
         "evidence_refs": [
-          "docs/v4/evidence/live-resource-projection-20261207/README.md"
+          "docs/v4/evidence/live-resource-projection-20261207/README.md",
+          "docs/v4/evidence/live-resource-projection-20261207/runtime/README.md"
         ]
       }
     }
@@ -3424,7 +3451,7 @@ SOURCE限定GO：只读白名单投影、同项目绑定及操作后刷新，手
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "289199f071e06704e36b058fb3d9564bbb4398a3711f75a0ec99e5bf3acf1921",
+    "task_basis_sha256": "6f7ba3da58ee3cb340c6d7eec2211325b30de75e6df0a26a889c1b15a7cefe46",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",

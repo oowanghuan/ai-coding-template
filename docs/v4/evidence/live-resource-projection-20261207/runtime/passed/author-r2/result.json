@@ -1,0 +1,1256 @@
+{
+  "browser_execution": true,
+  "browser_version": "156.0.8078.4",
+  "cases": [
+    {
+      "case": "product_native_document_delivery",
+      "passed": true
+    },
+    {
+      "case": "product_clean_restart_preserves_original_delivery",
+      "passed": true
+    }
+  ],
+  "chromium_inner_sandbox_enabled": false,
+  "cleanup_confirmed": true,
+  "diagnostics": {
+    "browser_events": [
+      {
+        "elapsed_ms": 787.032,
+        "event": "navigation_attempt",
+        "port": 18853
+      },
+      {
+        "elapsed_ms": 793.337,
+        "event": "request",
+        "navigation": true,
+        "resource_type": "document",
+        "target": "/"
+      },
+      {
+        "elapsed_ms": 793.437,
+        "event": "response",
+        "status": 200,
+        "target": "/"
+      },
+      {
+        "elapsed_ms": 803.059,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "stylesheet",
+        "target": "/styles.css"
+      },
+      {
+        "elapsed_ms": 803.146,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/model.js"
+      },
+      {
+        "elapsed_ms": 803.188,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/demo.js"
+      },
+      {
+        "elapsed_ms": 803.225,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/app.js"
+      },
+      {
+        "elapsed_ms": 803.26,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/task-flow.js"
+      },
+      {
+        "elapsed_ms": 803.29,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/local-bridge.js"
+      },
+      {
+        "elapsed_ms": 889.566,
+        "event": "response",
+        "status": 200,
+        "target": "/styles.css"
+      },
+      {
+        "elapsed_ms": 891.537,
+        "event": "response",
+        "status": 200,
+        "target": "/model.js"
+      },
+      {
+        "elapsed_ms": 902.489,
+        "event": "response",
+        "status": 200,
+        "target": "/demo.js"
+      },
+      {
+        "elapsed_ms": 902.637,
+        "event": "response",
+        "status": 200,
+        "target": "/app.js"
+      },
+      {
+        "elapsed_ms": 903.465,
+        "event": "response",
+        "status": 200,
+        "target": "/task-flow.js"
+      },
+      {
+        "elapsed_ms": 914.944,
+        "event": "response",
+        "status": 200,
+        "target": "/local-bridge.js"
+      },
+      {
+        "elapsed_ms": 915.055,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 987.97,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 989.668,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1001.134,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1010.081,
+        "event": "navigation_and_binding_completed",
+        "port": 18853
+      },
+      {
+        "elapsed_ms": 1152.608,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1172.264,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1174.043,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1184.739,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1218.294,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1301.69,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1303.835,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1335.224,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1406.383,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1415.109,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1415.828,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1437.199,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1485.134,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1518.025,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1519.919,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1607.264,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1614.36,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1671.83,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1673.2,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1701.177,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 1722.391,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2106.176,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2107.265,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2137.499,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2153.388,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2200.853,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2202.42,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2272.914,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2274.841,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2371.825,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2372.425,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2492.133,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2552.873,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2627.892,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2718.069,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2780.507,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2818.341,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 2832.955,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 3023.606,
+        "event": "page_close"
+      },
+      {
+        "elapsed_ms": 3294.541,
+        "event": "navigation_attempt",
+        "port": 18854
+      },
+      {
+        "elapsed_ms": 3302.66,
+        "event": "request",
+        "navigation": true,
+        "resource_type": "document",
+        "target": "/"
+      },
+      {
+        "elapsed_ms": 3393.159,
+        "event": "response",
+        "status": 200,
+        "target": "/"
+      },
+      {
+        "elapsed_ms": 3405.316,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "stylesheet",
+        "target": "/styles.css"
+      },
+      {
+        "elapsed_ms": 3405.391,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/model.js"
+      },
+      {
+        "elapsed_ms": 3405.441,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/demo.js"
+      },
+      {
+        "elapsed_ms": 3405.489,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/app.js"
+      },
+      {
+        "elapsed_ms": 3405.534,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/task-flow.js"
+      },
+      {
+        "elapsed_ms": 3405.578,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "script",
+        "target": "/local-bridge.js"
+      },
+      {
+        "elapsed_ms": 3483.141,
+        "event": "response",
+        "status": 200,
+        "target": "/styles.css"
+      },
+      {
+        "elapsed_ms": 3509.08,
+        "event": "response",
+        "status": 200,
+        "target": "/model.js"
+      },
+      {
+        "elapsed_ms": 3541.19,
+        "event": "response",
+        "status": 200,
+        "target": "/demo.js"
+      },
+      {
+        "elapsed_ms": 3595.934,
+        "event": "response",
+        "status": 200,
+        "target": "/app.js"
+      },
+      {
+        "elapsed_ms": 3622.563,
+        "event": "response",
+        "status": 200,
+        "target": "/task-flow.js"
+      },
+      {
+        "elapsed_ms": 3648.1,
+        "event": "response",
+        "status": 200,
+        "target": "/local-bridge.js"
+      },
+      {
+        "elapsed_ms": 3651.369,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 3695.185,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 3696.556,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 3713.62,
+        "event": "navigation_and_binding_completed",
+        "port": 18854
+      },
+      {
+        "elapsed_ms": 3736.835,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4124.438,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4133.954,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4135.189,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4207.941,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4217.237,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4291.151,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4292.052,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4334.762,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4377.39,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4472.782,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4473.545,
+        "event": "request",
+        "navigation": false,
+        "resource_type": "fetch",
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4606.288,
+        "event": "response",
+        "status": 200,
+        "target": "/api/flow"
+      },
+      {
+        "elapsed_ms": 4909.501,
+        "event": "page_close"
+      }
+    ],
+    "cgroup_after": {
+      "memory.events": {
+        "counters": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0,
+          "sock_throttled": 0
+        },
+        "observed": true
+      },
+      "pids.events": {
+        "counters": {
+          "max": 0
+        },
+        "observed": true
+      }
+    },
+    "cgroup_before": {
+      "memory.events": {
+        "counters": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0,
+          "sock_throttled": 0
+        },
+        "observed": true
+      },
+      "pids.events": {
+        "counters": {
+          "max": 0
+        },
+        "observed": true
+      }
+    },
+    "dropped_browser_events": 0,
+    "dropped_transport_get": 0,
+    "transport_get": [
+      {
+        "body_bytes": 11415,
+        "elapsed_ms": 789.865,
+        "layer": "transport_return",
+        "mime": "text/html; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/"
+      },
+      {
+        "body_bytes": 9785,
+        "elapsed_ms": 804.57,
+        "layer": "transport_return",
+        "mime": "text/css; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/styles.css"
+      },
+      {
+        "body_bytes": 13310,
+        "elapsed_ms": 882.873,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/model.js"
+      },
+      {
+        "body_bytes": 3186,
+        "elapsed_ms": 888.252,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/demo.js"
+      },
+      {
+        "body_bytes": 15667,
+        "elapsed_ms": 894.245,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/app.js"
+      },
+      {
+        "body_bytes": 23614,
+        "elapsed_ms": 899.588,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/task-flow.js"
+      },
+      {
+        "body_bytes": 6691,
+        "elapsed_ms": 906.488,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/local-bridge.js"
+      },
+      {
+        "body_bytes": 11415,
+        "elapsed_ms": 3390.513,
+        "layer": "transport_return",
+        "mime": "text/html; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/"
+      },
+      {
+        "body_bytes": 9785,
+        "elapsed_ms": 3481.521,
+        "layer": "transport_return",
+        "mime": "text/css; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/styles.css"
+      },
+      {
+        "body_bytes": 13310,
+        "elapsed_ms": 3506.951,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/model.js"
+      },
+      {
+        "body_bytes": 3186,
+        "elapsed_ms": 3539.006,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/demo.js"
+      },
+      {
+        "body_bytes": 15667,
+        "elapsed_ms": 3593.912,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/app.js"
+      },
+      {
+        "body_bytes": 23614,
+        "elapsed_ms": 3620.43,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/task-flow.js"
+      },
+      {
+        "body_bytes": 6691,
+        "elapsed_ms": 3646.545,
+        "layer": "transport_return",
+        "mime": "text/javascript; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/local-bridge.js"
+      }
+    ]
+  },
+  "engineering_accepted": false,
+  "failed": 0,
+  "fixture_actual_execution": true,
+  "format": "v4-live-resource-journey/1",
+  "http_execution": true,
+  "input_hashes_unchanged": true,
+  "javascript_tests": {
+    "exit_code": 0,
+    "new_count": 12,
+    "node_sha256": "c8c5721679d8d1a09e9987e345d5f9a64899bb85f7a384783ba8a93e6e62348a",
+    "old_count": 25,
+    "output_truncated": false,
+    "passed": true,
+    "runtime": {
+      "arch": "arm64",
+      "engine": "Node",
+      "format": "v4-resource-js-runtime/1",
+      "legacy_console_receipt_engine_label": "QuickJS literal retained from original test; actual execution is Node",
+      "platform": "linux",
+      "version": "v24.22.1"
+    },
+    "stderr": "",
+    "stdout": "{\"format\":\"v4-resource-js-runtime/1\",\"engine\":\"Node\",\"version\":\"v24.22.1\",\"platform\":\"linux\",\"arch\":\"arm64\",\"legacy_console_receipt_engine_label\":\"QuickJS literal retained from original test; actual execution is Node\"}\nPASS N providers and shared quota remain distinct\nPASS unknown runtime never becomes available\nPASS unknown reset time is preserved\nPASS raw Store does not invent observation time\nPASS invalid format missing lists and duplicate identity rejected\nPASS display does not mutate authoritative input\nPASS unfamiliar adapter selected by capabilities\nPASS credential identities never enter display projection\nPASS milestones remain separate from submission\nPASS unknown worker state and prototype-like keys fail closed\nPASS non-string lifecycle statuses consistently become unknown\nPASS initial page is empty rather than fabricated live data\nPASS demo renders resource and quota cards with explicit synthetic label\nPASS search and status filters change visible resources\nPASS details open and close through actual handlers\nPASS task and recovery navigation shows separate sections\nPASS first success read exposes visible cancel action\nPASS cancelled first success result cannot alter empty page\nPASS first error read exposes visible cancel action\nPASS cancelled first error result cannot alter empty page\nPASS malformed status agrees across row detail totals and filters\nPASS file import uses text sinks and unknown timestamp\nPASS bad JSON reports failure without replacing previous snapshot\nPASS oversized files rejected before reading\nPASS clear cancels in-flight file result and removes displayed data\nLIVE PASS live DTO is bound to project and cannot carry raw private fields\nLIVE PASS missing runtime never becomes available and task remains paused\nLIVE PASS malformed enums, counts, duplicate IDs and extra nested payload fail closed\nLIVE PASS binding preserves explicit user view and exposes refresh\nLIVE PASS explicit live view renders same project real task and unknown worker\nLIVE PASS task action refresh updates revision only for bound project\nLIVE PASS delayed live success cannot replace user demo\nLIVE PASS delayed live failure cannot overwrite cleared page\nLIVE PASS file selection invalidates in-flight resource response\nLIVE PASS explicit live refresh invalidates delayed imported file\nLIVE PASS latest live request wins and wrong project is stale failure not replacement\nLIVE PASS bridge binds resources from validated task binding and display failure never retries mutation\n{\"live_resource_checks\":12,\"passed\":12,\"failed\":0,\"dom\":\"deterministic_fixture\",\"browser_verified\":false,\"network_calls\":0}\n{\"console_checks\":25,\"passed\":25,\"failed\":0,\"engine\":\"QuickJS\",\"dom\":\"deterministic_fixture\",\"browser_layout_verified\":false,\"network_calls\":0}\n"
+  },
+  "lifecycle": {
+    "apps_exited": 2,
+    "apps_opened": 2,
+    "browsers_closed": 2,
+    "browsers_started": 2,
+    "threads_joined": 2,
+    "threads_started": 2
+  },
+  "native_http_trace": [
+    {
+      "action": "describe",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "resource-status",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "draft",
+      "payload_fields": [
+        "acceptance",
+        "allowed_paths",
+        "goal"
+      ],
+      "status": 200
+    },
+    {
+      "action": "resource-status",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "register",
+      "payload_fields": [
+        "confirm",
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "resource-status",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "status",
+      "payload_fields": [
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "resource-status",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "authorize",
+      "payload_fields": [
+        "confirm",
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "resource-status",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "execution-status",
+      "payload_fields": [
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "resource-status",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "execute-fixture",
+      "payload_fields": [
+        "confirm",
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "resource-status",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "status",
+      "payload_fields": [
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "resource-status",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "quality-status",
+      "payload_fields": [
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "resource-status",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "quality-status",
+      "payload_fields": [
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "quality-status",
+      "payload_fields": [
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "resource-status",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "describe",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "resource-status",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "status",
+      "payload_fields": [
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "resource-status",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "execution-status",
+      "payload_fields": [
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "resource-status",
+      "payload_fields": [],
+      "status": 200
+    },
+    {
+      "action": "quality-status",
+      "payload_fields": [
+        "handle"
+      ],
+      "status": 200
+    },
+    {
+      "action": "resource-status",
+      "payload_fields": [],
+      "status": 200
+    }
+  ],
+  "native_steps": [
+    {
+      "case": "first_native_fetch_binding",
+      "fragment_removed": true,
+      "origin_matches": true,
+      "status": 200
+    },
+    {
+      "case": "native_ui_draft_register",
+      "engineering_accepted": false,
+      "handle": "da37b9bb496445eea5b353461776017d",
+      "registration_operation_id": "console:local-synthetic-console:register"
+    },
+    {
+      "authorization_operation_id": "synthetic-console:finite-document-grant",
+      "case": "native_ui_existing_finite_approval",
+      "engineering_accepted": false,
+      "handle": "da37b9bb496445eea5b353461776017d"
+    },
+    {
+      "case": "native_ui_fixed_execution_export",
+      "engineering_accepted": false,
+      "export_sha256": "508933c08bd37516bbfaa1f936087160f346e046802652b57d1d4cbd9d44c90b",
+      "handle": "da37b9bb496445eea5b353461776017d",
+      "quality_verified": false
+    },
+    {
+      "case": "native_manual_modes_preserved",
+      "demo_preserved": true,
+      "explicit_live_restored": true,
+      "import_preserved": true,
+      "timing_races_verified_by": "separate_deterministic_JS_only"
+    },
+    {
+      "case": "first_native_fetch_binding",
+      "fragment_removed": true,
+      "origin_matches": true,
+      "status": 200
+    }
+  ],
+  "passed": 2,
+  "provider_live": false,
+  "quality_verified": false,
+  "resource_observations": [
+    {
+      "available_count": 0,
+      "minimum_revision": 1,
+      "project": "local-synthetic-console",
+      "task": null,
+      "unknown_runtime": true
+    },
+    {
+      "available_count": 0,
+      "minimum_revision": 2,
+      "project": "local-synthetic-console",
+      "task": "WP-DOC-c2eac931c2d940294c36",
+      "unknown_runtime": true
+    },
+    {
+      "available_count": 0,
+      "minimum_revision": 11,
+      "project": "local-synthetic-console",
+      "task": "WP-DOC-c2eac931c2d940294c36",
+      "unknown_runtime": true
+    },
+    {
+      "available_count": 0,
+      "minimum_revision": 11,
+      "project": "local-synthetic-console",
+      "task": null,
+      "unknown_runtime": true
+    },
+    {
+      "available_count": 0,
+      "minimum_revision": 11,
+      "project": "local-synthetic-console",
+      "task": "WP-DOC-c2eac931c2d940294c36",
+      "unknown_runtime": true
+    }
+  ],
+  "screenshot": {
+    "file": "product-exported.png",
+    "page_only": true,
+    "sha256": "a977eaa42ba5164c46cfcbb867f5fc3174c10bcbbb789d840498074d5b658757"
+  },
+  "source_sha": "156c44f5bbcb83dfec3e59cb84fc8c07b1b4ad49",
+  "unit_passed": 31,
+  "unit_test_count": 31,
+  "unit_tests": {
+    "actual_failure_tracebacks": "",
+    "captured_stderr": "",
+    "captured_stdout": "",
+    "cases": [
+      {
+        "group": "resource",
+        "name": "test_resources.ResourceProjectionTests.test_blocker_display_is_bounded_without_losing_total",
+        "passed": true
+      },
+      {
+        "group": "resource",
+        "name": "test_resources.ResourceProjectionTests.test_existing_runtime_is_observed_without_deriving_admission",
+        "passed": true
+      },
+      {
+        "group": "resource",
+        "name": "test_resources.ResourceProjectionTests.test_explicit_allowlist_counts_and_static_worker_unknown",
+        "passed": true
+      },
+      {
+        "group": "resource",
+        "name": "test_resources.ResourceProjectionTests.test_fixed_project_duplicate_and_primary_bounds_fail_closed",
+        "passed": true
+      },
+      {
+        "group": "resource",
+        "name": "test_resources.ResourceProjectionTests.test_missing_facts_are_not_zero_or_clear",
+        "passed": true
+      },
+      {
+        "group": "resource",
+        "name": "test_resources.ResourceProjectionTests.test_transport_schema_refuses_extra_private_and_false_authority",
+        "passed": true
+      },
+      {
+        "group": "resource",
+        "name": "test_resources.ResourceTransportTests.test_exact_read_action_works_during_transport_unknown_without_latch_change",
+        "passed": true
+      },
+      {
+        "group": "resource",
+        "name": "test_resources.ResourceTransportTests.test_failed_read_and_invalid_payload_never_create_mutation_unknown",
+        "passed": true
+      },
+      {
+        "group": "resource",
+        "name": "test_resources.ResourceStoreTests.test_authority_drift_between_reads_refuses_projection",
+        "passed": true
+      },
+      {
+        "group": "resource",
+        "name": "test_resources.ResourceStoreTests.test_real_registration_visible_without_changing_original_store_or_inputs",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_loopback_proxy.ProxyTests.test_arbitrary_routes_and_oversized_bodies_are_rejected",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_loopback_proxy.ProxyTests.test_exact_origin_capability_and_body_are_forwarded_without_new_route",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_loopback_proxy.ProxyTests.test_foreign_null_origin_wrong_capability_and_duplicate_headers_rejected",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_loopback_proxy.ProxyTests.test_forward_timeout_preserves_unknown_and_never_retries",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_loopback_proxy.ProxyTests.test_intent_precedes_forward_and_delivery_is_transport_only",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_loopback_proxy.ProxyTests.test_post_forward_browser_disconnect_preserves_unknown",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_loopback_proxy.ProxyTests.test_read_only_disconnect_does_not_claim_mutation_or_poison_next_request",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_loopback_proxy.ProxyTests.test_resource_status_cannot_unlock_original_mutation_unknown",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_loopback_proxy.ProxyTests.test_resource_status_empty_payload_is_forwarded_as_read_only",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_loopback_proxy.ProxyTests.test_resource_status_forward_failure_does_not_set_or_clear_mutation_unknown",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_loopback_proxy.ProxyTests.test_resource_status_keeps_origin_capability_and_framing_guards",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_loopback_proxy.ProxyTests.test_resource_status_rejects_nonempty_or_nondict_payload_before_forward",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_loopback_proxy.ProxyTests.test_resource_status_response_loss_does_not_set_or_clear_mutation_unknown",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_loopback_proxy.ProxyTests.test_response_rejects_cookie_redirect_duplicate_and_body_mismatch",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_loopback_proxy.ProxyTests.test_time_wait_reuse_only_and_active_listener_conflict_closes_without_fallback",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_loopback_proxy.ProxyTests.test_unrelated_localhost_cookies_and_proxy_credentials_never_cross_boundary",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_hosting_contract.HostingContractTests.test_runpy_extra_arguments_are_rejected_before_reading_startup_input",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_hosting_contract.HostingContractTests.test_runpy_passes_exact_serve_argv_zero_before_reading_startup_input",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_hosting_contract.HostingContractTests.test_seed_identity_and_nonce_changes_never_become_new_originals",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_hosting_contract.HostingContractTests.test_seed_observation_retains_each_stage_and_same_original_identity",
+        "passed": true
+      },
+      {
+        "group": "proxy",
+        "name": "test_hosting_contract.HostingContractTests.test_seed_started_after_initial_observation_fails_before_or_after_commit",
+        "passed": true
+      }
+    ],
+    "errors": 0,
+    "expected_failures": 0,
+    "failures": 0,
+    "groups": {
+      "proxy": {
+        "count": 21,
+        "passed": 21
+      },
+      "resource": {
+        "count": 10,
+        "passed": 10
+      }
+    },
+    "output_truncated": false,
+    "skipped": 0,
+    "temporary_fixture_cleanup": true,
+    "test_count": 31,
+    "tracebacks_truncated": false,
+    "unexpected_successes": 0
+  }
+}

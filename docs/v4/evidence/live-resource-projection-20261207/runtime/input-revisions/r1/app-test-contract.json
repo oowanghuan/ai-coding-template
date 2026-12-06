@@ -1,0 +1,82 @@
+{
+  "format": "v4-live-resource-tests/1",
+  "source_sha": "156c44f5bbcb83dfec3e59cb84fc8c07b1b4ad49",
+  "suites": [
+    {
+      "module": "test_resources",
+      "cls": "ResourceProjectionTests",
+      "path": "source/tests/console/test_resources.py",
+      "methods": [
+        "test_blocker_display_is_bounded_without_losing_total",
+        "test_existing_runtime_is_observed_without_deriving_admission",
+        "test_explicit_allowlist_counts_and_static_worker_unknown",
+        "test_fixed_project_duplicate_and_primary_bounds_fail_closed",
+        "test_missing_facts_are_not_zero_or_clear",
+        "test_transport_schema_refuses_extra_private_and_false_authority"
+      ],
+      "group": "resource"
+    },
+    {
+      "module": "test_resources",
+      "cls": "ResourceTransportTests",
+      "path": "source/tests/console/test_resources.py",
+      "methods": [
+        "test_exact_read_action_works_during_transport_unknown_without_latch_change",
+        "test_failed_read_and_invalid_payload_never_create_mutation_unknown"
+      ],
+      "group": "resource"
+    },
+    {
+      "module": "test_resources",
+      "cls": "ResourceStoreTests",
+      "path": "source/tests/console/test_resources.py",
+      "methods": [
+        "test_authority_drift_between_reads_refuses_projection",
+        "test_real_registration_visible_without_changing_original_store_or_inputs"
+      ],
+      "group": "resource"
+    },
+    {
+      "module": "test_loopback_proxy",
+      "cls": "ProxyTests",
+      "path": "test_loopback_proxy.py",
+      "methods": [
+        "test_arbitrary_routes_and_oversized_bodies_are_rejected",
+        "test_exact_origin_capability_and_body_are_forwarded_without_new_route",
+        "test_foreign_null_origin_wrong_capability_and_duplicate_headers_rejected",
+        "test_forward_timeout_preserves_unknown_and_never_retries",
+        "test_intent_precedes_forward_and_delivery_is_transport_only",
+        "test_post_forward_browser_disconnect_preserves_unknown",
+        "test_read_only_disconnect_does_not_claim_mutation_or_poison_next_request",
+        "test_resource_status_cannot_unlock_original_mutation_unknown",
+        "test_resource_status_empty_payload_is_forwarded_as_read_only",
+        "test_resource_status_forward_failure_does_not_set_or_clear_mutation_unknown",
+        "test_resource_status_keeps_origin_capability_and_framing_guards",
+        "test_resource_status_rejects_nonempty_or_nondict_payload_before_forward",
+        "test_resource_status_response_loss_does_not_set_or_clear_mutation_unknown",
+        "test_response_rejects_cookie_redirect_duplicate_and_body_mismatch",
+        "test_time_wait_reuse_only_and_active_listener_conflict_closes_without_fallback",
+        "test_unrelated_localhost_cookies_and_proxy_credentials_never_cross_boundary"
+      ],
+      "group": "proxy"
+    },
+    {
+      "module": "test_hosting_contract",
+      "cls": "HostingContractTests",
+      "path": "test_hosting_contract.py",
+      "methods": [
+        "test_runpy_extra_arguments_are_rejected_before_reading_startup_input",
+        "test_runpy_passes_exact_serve_argv_zero_before_reading_startup_input",
+        "test_seed_identity_and_nonce_changes_never_become_new_originals",
+        "test_seed_observation_retains_each_stage_and_same_original_identity",
+        "test_seed_started_after_initial_observation_fails_before_or_after_commit"
+      ],
+      "group": "proxy"
+    }
+  ],
+  "python_count": 31,
+  "resource_count": 10,
+  "proxy_count": 21,
+  "new_js_count": 12,
+  "old_js_count": 25
+}

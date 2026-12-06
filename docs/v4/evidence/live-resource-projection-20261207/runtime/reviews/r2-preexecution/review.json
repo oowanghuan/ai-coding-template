@@ -1,0 +1,21 @@
+{
+  "reviewer": "independent reviewer",
+  "at": "2026-12-06T23:06:06.547991+00:00",
+  "verdict": "GO_ONE_AUTHOR_R2_ATTEMPT",
+  "controller_sha256": "be287f04de3dd87584fb102e9e05ba9be468ce509ac454095eec33d5980a1ac8",
+  "manifest_sha256": "c60fcec3dea39e2572c72cedb0c024946399264caf12f1b01f0f15e5c23b86ed",
+  "harness_sha256": "28f382172a8c343d753ef0b17159d711bd5bb8dc40b1d1a3bfdbb7464d11a2ce",
+  "previous_journal_sha256": "8758ba3ce5f7ca21b64370e3e5f17b310959c74edab9bbd3a23bbf21fc6e71e8",
+  "prior_result": {
+    "python_passed": 31,
+    "js_run": 0,
+    "native_browser_run": 0,
+    "node_exit": 9,
+    "node_error": "bad option: --no-expose-wasm",
+    "outer_cleanup_confirmed": true,
+    "inner_journey_cleanup_confirmed": false
+  },
+  "diff": "Exactly remove unsupported --no-expose-wasm from pinned Node argv, retain --jitless; controller only new immutable input pin/path, selfpath and role slots. Product, test assertions, preflight and Docker limits unchanged.",
+  "candidate_runs_by_reviewer": 0,
+  "scope": "One author-r2 run. Reconcile outcome before reserved independent-r2. Existing hosted service untouched."
+}

@@ -1,0 +1,32 @@
+{
+  "reviewer": "independent reviewer",
+  "at": "2026-12-06T23:02:51.886108+00:00",
+  "verdict": "GO_ONE_AUTHOR_ATTEMPT_EXACT_DOMAIN",
+  "controller_sha256": "68f6c34edda3bb48f7ca1e5ab50f41028f160d00dcdd575f1534e48b9cf246db",
+  "input_manifest_sha256": "1e7875f4bc14dcefa16fd7acbbc1974c167c70c753a2e7c167288bc167085236",
+  "harness_sha256": "05c5292b27a910887016500dd131e3a7891e03bf2f003585d1852847e7b6d25f",
+  "preflight_sha256": "e0d1e7d766d5e0710b8f1702e5f87a7ffc020404920cffc63123480c2bd3ff9e",
+  "node_adapter_sha256": "d0b4a3174d2a311e66fd5c1733a40f56b38b19f254c6879542e75701aab36ee7",
+  "source_binding_sha256": "3b0e0bd8139df4dc16d9642429534c9747b226692e22efc8f19d6121e954897a",
+  "inputs_verified": 79,
+  "git_bindings_verified": 74,
+  "product_git": "156c44f5bbcb83dfec3e59cb84fc8c07b1b4ad49",
+  "proxy_git": "f16e38e4622fb5beee26005e9197e65231f78dcd",
+  "prepared_scopes": {
+    "resource_python": 10,
+    "proxy_contract_python": 21,
+    "new_deterministic_js": 12,
+    "old_deterministic_js": 25,
+    "native_browser_journeys": 2
+  },
+  "candidate_runs_by_reviewer": 0,
+  "host_candidate_imports": 0,
+  "limitations": [
+    "One exact author attempt; independent slot only after actual reconciliation and parent instruction.",
+    "No update to hosted service or proxy.",
+    "Node deterministic DOM fixtures are not native browser race tests; legacy QuickJS summary label explicitly overridden by actual pinned Node receipt.",
+    "Native browser uses direct ConsoleServer inside test container; fake proxy suites do not prove live host proxy integration.",
+    "Chromium inner sandbox is disabled explicitly; reviewed Docker boundary is the isolation.",
+    "No provider, acceptance signature, full V4 acceptance, or permission expansion."
+  ]
+}
