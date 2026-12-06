@@ -135,7 +135,8 @@ def check_binding(state, request, at):
             or type(run.get('exit_code')) is not int or run['exit_code'] != 0
             or type(run.get('pid')) is not int or run['pid'] <= 0
             or run.get('path') != delivery['path'] or run.get('content_sha256') != delivery['sha256']
-            or run.get('unknown_operations') or run.get('backend') not in (None, 'fixed-synthetic-demo')):
+            or run.get('unknown_operations') or run.get('backend') not in (
+                None, 'fixed-synthetic-demo', 'linux-fixed-synthetic-demo')):
         raise ValueError('released synthetic assignment/workspace/submission binding mismatch')
     if (not any(within(delivery['path'], path) for path in assignment['allowed_paths'])
             or any(within(delivery['path'], path) for path in wp['forbidden_paths'])):

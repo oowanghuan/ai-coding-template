@@ -49,7 +49,38 @@ def execute_fixture_operation(invocation):
     credential-free boundary. This function intentionally has no CLI/server and
     does not read environment flags as proof of admission. Its return value is
     not a receipt: the orchestration independently checks Store after each call.
+    This original entry retains the Darwin runner; it never selects a Linux
+    fallback based on the host OS or a browser/configuration field.
     """
+    return _execute_fixture_operation(invocation, _darwin_fixture_run)
+
+
+def execute_linux_fixture_operation(invocation):
+    """Explicit fixed Linux synthetic entry for an independently admitted domain.
+
+    The complete controller/fixture/worker lifetime must already be inside the
+    exact reviewed, credential-free Linux boundary. This callable does not
+    establish that boundary and is never installed as a default invocation.
+    It accepts the original invocation contract, not a backend/command selector.
+    Only the fixed run step differs; original operations, CAS, claim/prepare,
+    submission and export keep their existing Store authority and provenance.
+    """
+    return _execute_fixture_operation(invocation, _linux_fixture_run)
+
+
+def _darwin_fixture_run(*args, **kwargs):
+    from framework.local.runner import run
+    return run(*args, **kwargs)
+
+
+def _linux_fixture_run(*args, **kwargs):
+    from framework.local.linux_fixture_runner import run
+    return run(*args, **kwargs)
+
+
+def _execute_fixture_operation(invocation, fixed_run):
+    # Private routing dependency selected by the two fixed entry points above;
+    # neither invocation JSON nor browser input can provide it. Not admission.
     exact(invocation, ('format', 'root', 'request', 'content'))
     if invocation['format'] != 'console-fixture-invocation/1':
         raise ValueError('unknown fixed invocation format')
@@ -65,12 +96,11 @@ def execute_fixture_operation(invocation):
         from framework.local.runner import prepare
         return prepare(root, payload, request['actor'], request['expected_revision'], request['operation_id'])
     if step == 'run':
-        from framework.local.runner import run
         content = invocation['content']
         if not isinstance(content, str) or hashlib.sha256(content.encode()).hexdigest() != payload['content_sha256']:
             raise ValueError('fixed synthetic content differs')
         credentials = {key: payload[key] for key in ('assignment_id', 'epoch', 'token')}
-        return run(root, credentials, request['actor'], payload['path'], content,
+        return fixed_run(root, credentials, request['actor'], payload['path'], content,
                    request['operation_id'], request['expected_revision'],
                    delay_seconds=payload['delay_seconds'], timeout=payload['timeout'])
     if step == 'export':
@@ -272,7 +302,8 @@ class ConsoleExecution:
                     or type(run.get('exit_code')) is not int or run['exit_code'] != 0
                     or run.get('path') != fixture['path']
                     or run.get('content_sha256') != hashlib.sha256(fixture['content'].encode()).hexdigest()
-                    or run.get('unknown_operations') or run.get('backend') not in (None, 'fixed-synthetic-demo')):
+                    or run.get('unknown_operations') or run.get('backend') not in (
+                        None, 'fixed-synthetic-demo', 'linux-fixed-synthetic-demo')):
                 raise ValueError('run intent is not a completed fixed synthetic run')
         elif step == 'submit':
             expected = dict(delivery_id=self.inputs['wp_id'], sha256=request['payload']['sha256'], accepted=False)

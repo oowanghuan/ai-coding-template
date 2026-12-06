@@ -141,9 +141,11 @@ class FixtureConsoleSession:
         This method never executes work and cannot clear sticky unknowns. The
         supplied invocation is an actual trusted dependency, NOT an admission
         attestation. After restart it must be explicitly supplied and bound again.
-        It must target the existing execute_fixture_operation through the reviewed
-        isolated adapter. If the entire app is already in that admitted domain,
-        the caller may explicitly supply that fixed function itself. This module
+        It must target execute_fixture_operation (the original Darwin runner) or
+        execute_linux_fixture_operation (the fixed Linux synthetic runner) through
+        the accurately reviewed isolated adapter. If the entire app is already
+        in that admitted domain, the caller may explicitly supply the selected
+        fixed function itself. Neither callable establishes admission. This module
         never imports it as a default callback or falls back to host execution.
         """
         self._alive()
