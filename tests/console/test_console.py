@@ -114,7 +114,7 @@ class ConsoleTests(unittest.TestCase):
             str(ROOT/'apps/resource-console')], capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         receipt = json.loads(result.stdout.splitlines()[-1])
-        self.assertEqual(receipt['bridge_checks'], 9)
+        self.assertEqual(receipt['bridge_checks'], 16)
         self.assertEqual(receipt['failed'], 0)
 
     def test_quality_client_and_unverified_report_labels(self):
