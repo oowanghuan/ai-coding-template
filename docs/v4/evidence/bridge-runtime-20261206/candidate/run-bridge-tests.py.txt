@@ -1,8 +1,9 @@
 """Trusted, finite Docker controller for the Owner-authorized sixteen JS cases.
 
 Review and copy outside the repository before execution. The only argument is
-author or independent, each with its own exclusive attempt directory. No image
-pull, arbitrary command, host code execution, privileged container or retries.
+author-r2 or independent, each with its own exclusive attempt directory. The
+original author run stopped before product loading and its bytes remain intact.
+No image pull, arbitrary command, host execution, privilege or automatic retry.
 The VM adapter is compatibility only; the inspected container is the boundary.
 """
 from pathlib import Path
@@ -16,7 +17,7 @@ import sys
 from datetime import datetime, timezone
 
 BASE = Path('/Users/huan/.codex/v4-project-lead/wp303-evidence/bridge-runtime-20261206')
-INPUT = BASE / 'inputs'
+INPUT = BASE / 'inputs-r2'
 IMAGE = 'node@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694'
 IMAGE_ID = 'sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694'
 DOCKER = '/usr/local/bin/docker'
@@ -48,7 +49,7 @@ def frozen_inputs():
 
 
 def main():
-    if len(sys.argv) != 2 or sys.argv[1] not in ('author', 'independent'):
+    if len(sys.argv) != 2 or sys.argv[1] not in ('author-r2', 'independent'):
         raise ValueError('fixed execution identity required')
     if Path(__file__).resolve() != BASE / 'run-bridge-tests.py':
         raise ValueError('trusted outside-repository controller required')

@@ -37,6 +37,76 @@ function mountFields() {
     return {point: fields[4], options: fields[5].split(',')};
   });
 }
+function procLines(path) {
+  // Fixed proc files may report size zero. Bound actual reads, not stat().size.
+  const buffer = Buffer.alloc(16385), fd = fs.openSync(path, 'r');
+  let used = 0;
+  try {
+    while (used < buffer.length) {
+      const count = fs.readSync(fd, buffer, used, buffer.length - used, null);
+      if (count === 0) break;
+      used += count;
+    }
+  } finally { fs.closeSync(fd); }
+  if (used > 16384) throw Error('proc_network_bound');
+  const raw = buffer.subarray(0, used).toString('utf8');
+  if (!/^[\x09\x0a\x20-\x7e]*$/.test(raw) || (raw !== '' && !raw.endsWith('\n')))
+    throw Error('proc_network_encoding');
+  const lines = raw === '' ? [] : raw.slice(0, -1).split('\n');
+  if (lines.length > 66 || lines.some(line => line.trim() === '' || line.length > 512))
+    throw Error('proc_network_rows');
+  return lines;
+}
+function decimal64(value) {
+  return /^[0-9]{1,20}$/.test(value) && BigInt(value) <= 18446744073709551615n;
+}
+function procNetwork() {
+  const tunnels = ['erspan0', 'gre0', 'gretap0', 'ip6_vti0', 'ip6gre0',
+    'ip6tnl0', 'ip_vti0', 'sit0', 'tunl0'];
+  const dev = procLines('/proc/net/dev');
+  check('proc_dev_headers', dev.length >= 3 && dev[0].replace(/\s/g, '') === 'Inter-|Receive|Transmit' &&
+    dev[1].split('|').map(part => part.trim().replace(/\s+/g, ' ')).join('|') ===
+      'face|bytes packets errs drop fifo frame compressed multicast|bytes packets errs drop fifo colls carrier compressed');
+  const counters = {}, seen = new Set();
+  for (const line of dev.slice(2)) {
+    const match = /^\s*([A-Za-z0-9_.-]{1,15}):\s*(.*?)\s*$/.exec(line);
+    check('proc_dev_row_shape', match !== null);
+    const name = match[1], values = match[2].split(/\s+/);
+    check('proc_dev_unique_rows', !seen.has(name)); seen.add(name);
+    check('proc_dev_16_unsigned_counters', values.length === 16 && values.every(decimal64));
+    counters[name] = values;
+  }
+  observations.proc_interfaces = [...seen].sort();
+  observations.proc_counters = counters; // Decimal strings avoid rounding uint64 values.
+  check('proc_only_lo_or_observed_idle_tunnels', seen.has('lo') && [...seen].every(name =>
+    name === 'lo' || (tunnels.includes(name) && counters[name].every(value => BigInt(value) === 0n))));
+
+  const ipv4 = procLines('/proc/net/route');
+  check('ipv4_route_header', ipv4.length >= 1 && ipv4[0].trim().split(/\s+/).join(' ') ===
+    'Iface Destination Gateway Flags RefCnt Use Metric Mask MTU Window IRTT');
+  const ipv4Rows = [];
+  for (const line of ipv4.slice(1)) {
+    const fields = line.trim().split(/\s+/);
+    check('ipv4_route_shape', fields.length === 11 && /^[A-Za-z0-9_.-]{1,15}$/.test(fields[0]) &&
+      [1, 2, 7].every(index => /^[0-9a-fA-F]{8}$/.test(fields[index])) &&
+      /^[0-9a-fA-F]{4,8}$/.test(fields[3]) && [4, 5, 6, 8, 9, 10].every(index => decimal64(fields[index])));
+    ipv4Rows.push(fields);
+  }
+  observations.ipv4_routes = ipv4Rows;
+  check('ipv4_routes_only_lo', ipv4Rows.every(fields => fields[0] === 'lo'));
+  const ipv6 = procLines('/proc/net/ipv6_route'), ipv6Rows = [];
+  for (const line of ipv6) {
+    const fields = line.trim().split(/\s+/);
+    check('ipv6_route_shape', fields.length === 10 &&
+      [0, 2, 4].every(index => /^[0-9a-fA-F]{32}$/.test(fields[index])) &&
+      [1, 3].every(index => /^[0-9a-fA-F]{2}$/.test(fields[index]) && parseInt(fields[index], 16) <= 128) &&
+      [5, 6, 7, 8].every(index => /^[0-9a-fA-F]{8}$/.test(fields[index])) &&
+      /^[A-Za-z0-9_.-]{1,15}$/.test(fields[9]));
+    ipv6Rows.push(fields);
+  }
+  observations.ipv6_routes = ipv6Rows;
+  check('ipv6_routes_only_lo', ipv6Rows.every(fields => fields[9] === 'lo'));
+}
 function refusedLiteralConnect() {
   return new Promise(resolve => {
     let settled = false;
@@ -77,6 +147,9 @@ async function main() {
   }
 
   observations.pid = process.pid;
+  observations.node_version = process.version;
+  observations.platform = process.platform;
+  observations.arch = process.arch;
   observations.uid = process.getuid();
   observations.gid = process.getgid();
   check('nonroot_fixed_identity', observations.uid === 65534 && process.geteuid() === 65534 &&
@@ -99,10 +172,7 @@ async function main() {
   check('socket_only_loopback', observations.socket_interfaces.join(',') === 'lo' &&
     interfaces.lo.length > 0 && interfaces.lo.every(address => address.internal === true &&
       (address.address === '127.0.0.1' || address.address === '::1')));
-  const netdev = fs.readFileSync('/proc/net/dev', 'utf8');
-  observations.proc_interfaces = netdev.split('\n').filter(line => line.includes(':'))
-    .map(line => line.split(':', 1)[0].trim()).sort();
-  check('proc_only_loopback', observations.proc_interfaces.join(',') === 'lo');
+  procNetwork();
   const mounts = mountFields();
   check('root_and_input_readonly', ['/', '/input'].every(point => {
     const rows = mounts.filter(row => row.point === point);
