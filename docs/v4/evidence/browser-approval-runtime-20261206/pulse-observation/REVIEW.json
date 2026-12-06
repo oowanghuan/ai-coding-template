@@ -1,0 +1,28 @@
+{
+  "format": "v4-pulse-readonly-audit/1",
+  "event": "v4-continue:266e007740015f90ce155b1176df04a84b07924de5918d0abc987ef741d9afb5",
+  "reviewer": "native_readiness",
+  "reviewed_at": "2026-12-06T16:29:00.997524+00:00",
+  "installed_continuation_sha256": "27562c19ae78f6e85f9c99c425bb8133dd771de00cf6766fca83b250b1273bcf",
+  "findings": {
+    "natural_task_selected": true,
+    "queue_add_receipt_saved": true,
+    "broker_queue_start_accepted_receipt": false,
+    "native_new_turn_observed": true,
+    "native_exact_pulse_user_input_unique_in_read_snapshot": true,
+    "model_ack_identity_matches": true,
+    "task_completed": false,
+    "atomic_idle_start_proved": false,
+    "S15_passed": false
+  },
+  "idle_evidence": "Previous native task_complete at16:15:49.550Z; installed path checks idle at303/332 and empty queue at305/333 before add. Poll does not retain raw status/queue replies; this is supporting evidence, not an atomic snapshot.",
+  "queue_reason_limit": "Line363 uses other queue entries take precedence for len(rows)!=1 OR different queued ID, including empty queue. Actual competing entries and who initiated the native turn remain unproved.",
+  "mutations": {
+    "poll": 0,
+    "ACK": 0,
+    "notifications": 0,
+    "cache": 0,
+    "budget": 0,
+    "new_sessions": 0
+  }
+}

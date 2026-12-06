@@ -1,0 +1,33 @@
+{
+  "source": "<PRIVATE_NATIVE_SESSION>/original-bound-thread.jsonl",
+  "projection_not_raw": true,
+  "snapshot_read_at": "2026-12-06T16:29:00.997394+00:00",
+  "note": "Append-only session read; fingerprints bind exact relevant raw lines, not an unstable full-file hash. No native RPC or session creation.",
+  "exact_user_pulse_count": 1,
+  "matches": [
+    {
+      "line": 10624,
+      "timestamp": "2026-12-06T16:25:18.484Z",
+      "raw_line_sha256": "ce11d6cdc8cf9e02cb40d75bc0e92c3bbbe36495c179403ef98de64f797195ce",
+      "text_sha256": "649518b81fd863a5b7d644e3cdd4578c5e2bd86cf9c99f8754d381c81b57eb82",
+      "reconstructed_input_sha256": "84569dde8b22baa4a2c5b4da1537773dece98eb8f1827e739217dba8e9cacb7c",
+      "input_matches_journal": true,
+      "message_id_sha256": "3d3723e14e695668d32cb3a658a6794a4c4e0b34411fc057065a3e9950452e20",
+      "turn_id_sha256": "9e1b81a9d78fd95c71367803f6bb4c26e15b0c218ae20777e8c6b6f9ee88b009",
+      "native_task_start": {
+        "line": 10622,
+        "timestamp": "2026-12-06T16:25:18.471Z",
+        "type": "task_started",
+        "turn_id_sha256": "9e1b81a9d78fd95c71367803f6bb4c26e15b0c218ae20777e8c6b6f9ee88b009",
+        "raw_line_sha256": "0423c3282a17d2b372702dbcb5a12d800b8bdd674eabdf626ecad4aa4c8f2759"
+      },
+      "previous_lifecycle_event": {
+        "line": 10621,
+        "timestamp": "2026-12-06T16:15:49.550Z",
+        "type": "task_complete",
+        "turn_id_sha256": "d8d1ee1c30ba87d1ee2070486a9595cffcfa3f1cb16d31ac93d5dcb6cabb782c",
+        "raw_line_sha256": "a45fa4f6cbc624cce2ef92b027f60ff8727763bcb706e7fd6a4885b3aefa0c6f"
+      }
+    }
+  ]
+}
