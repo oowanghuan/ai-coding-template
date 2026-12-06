@@ -66,7 +66,9 @@ async def opaque_origin_is_rejected(page, *, target_origin, foreign_origin):
     The separate blank fixture permits about: frames and the one target connect.
     This does not test a valid bearer with null Origin; transport unit cases
     cover that combination separately. No headers, responses or fetch are mocked.
-    A CSP/network/preflight failure is not an observed 403 and cannot pass.
+    The caller MUST independently require the original server's actual 403.
+    CORP can hide that response from page script and Playwright response events;
+    a fetch rejection alone is never evidence of rejection by the server.
     """
     _origin(target_origin); _origin(foreign_origin); assert target_origin != foreign_origin
     await page.goto(foreign_origin + '/')
@@ -81,18 +83,19 @@ async def opaque_origin_is_rejected(page, *, target_origin, foreign_origin):
     assert await element.get_attribute('sandbox') == 'allow-scripts'
     frame = await element.content_frame()
     assert frame is not None and frame.url == 'about:srcdoc'
-    async with page.expect_response(lambda response: response.url == target_origin + '/api/flow'
-            and response.request.method == 'POST' and response.request.frame == frame) as pending:
-        await frame.evaluate('''async origin => {
-          await fetch(origin+'/api/flow',{method:'POST',mode:'no-cors',credentials:'omit',
-            body:JSON.stringify({action:'describe',payload:{}})});
+    async with page.expect_request(lambda request: request.url == target_origin + '/api/flow'
+            and request.method == 'POST' and request.frame == frame) as pending:
+        settled = await frame.evaluate('''async origin => {
+          try {await fetch(origin+'/api/flow',{method:'POST',mode:'no-cors',credentials:'omit',
+            body:JSON.stringify({action:'describe',payload:{}})});return 'resolved';}
+          catch (_) {return 'rejected';}
         }''', target_origin)
-    response = await pending.value
-    assert await response.request.header_value('origin') == 'null'
-    assert await response.request.header_value('authorization') is None
-    assert response.status == 403
-    return dict(case='browser_opaque_null_origin_rejected', status=403,
-                origin='null', capability_sent=False)
+    request = await pending.value
+    assert await request.header_value('origin') == 'null'
+    assert await request.header_value('authorization') is None
+    assert settled in ('resolved', 'rejected')
+    return dict(case='browser_opaque_null_origin_rejected', request_observed=True,
+                origin='null', capability_sent=False, fetch_settled=settled)
 
 
 async def foreign_origin_is_rejected(page, *, target_origin, foreign_origin):
@@ -100,16 +103,22 @@ async def foreign_origin_is_rejected(page, *, target_origin, foreign_origin):
 
     It deliberately has no capability. Fetch metadata and exact Origin remain
     rejection gates; existing transport unit cases separately cover wrong Origin
-    with a valid capability. No request header is forged here.
+    with a valid capability. No request header is forged here. The caller MUST
+    independently require the original server's actual 403; CORP may prevent
+    response readability. Fetch rejection by itself does not pass this case.
     """
     _origin(target_origin); _origin(foreign_origin); assert target_origin != foreign_origin
     await page.goto(foreign_origin + '/')
-    async with page.expect_response(lambda r: r.url == target_origin + '/api/flow' and r.request.method == 'POST') as pending:
-        await page.evaluate('''async origin => {
-          await fetch(origin+'/api/flow',{method:'POST',mode:'no-cors',credentials:'omit',
-            referrerPolicy:'origin',body:JSON.stringify({action:'describe',payload:{}})});
+    async with page.expect_request(lambda request: request.url == target_origin + '/api/flow'
+            and request.method == 'POST' and request.frame == page.main_frame) as pending:
+        settled = await page.evaluate('''async origin => {
+          try {await fetch(origin+'/api/flow',{method:'POST',mode:'no-cors',credentials:'omit',
+            referrerPolicy:'origin',body:JSON.stringify({action:'describe',payload:{}})});return 'resolved';}
+          catch (_) {return 'rejected';}
         }''', target_origin)
-    response = await pending.value
-    assert (await response.request.all_headers()).get('origin') == foreign_origin
-    assert response.status == 403
-    return dict(case='browser_foreign_origin_rejected', status=403)
+    request = await pending.value
+    assert await request.header_value('origin') == foreign_origin
+    assert await request.header_value('authorization') is None
+    assert settled in ('resolved', 'rejected')
+    return dict(case='browser_foreign_origin_rejected', request_observed=True,
+                origin=foreign_origin, capability_sent=False, fetch_settled=settled)

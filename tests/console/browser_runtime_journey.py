@@ -61,37 +61,20 @@ def _failure_locations(error):
     return rows
 
 
-async def _observe_null_case(page, helper, result):
-    """Observe the actual opaque-frame response; never inject headers."""
-    responses = []
-
-    def response_seen(response):
-        if (not responses and response.url == ORIGIN + '/api/flow' and
-                response.request.method == 'POST'):
-            responses.append(response)
-
-    page.on('response', response_seen)
+async def _observe_negative(page, helper, observed, result, expected_origin, key):
+    """Correlate one native request with one actual original transport result."""
+    start = len(observed.transport_rows)
+    outcome = None
     try:
         outcome = await helper(page, target_origin=ORIGIN, foreign_origin=FOREIGN)
-        _require(outcome['capability_sent'] is False)
     finally:
-        page.remove_listener('response', response_seen)
-        observation = dict(response_observed=bool(responses))
-        result['null_origin_observation'] = observation
-        if responses:
-            try:
-                response = responses[0]
-                origin = await response.request.header_value('origin')
-                site = await response.request.header_value('sec-fetch-site')
-                authorization = await response.request.header_value('authorization')
-                observation.update(
-                    capability_sent=authorization is not None,
-                    origin=origin if origin in (None, 'null', ORIGIN, FOREIGN, RESTART_ORIGIN) else 'other',
-                    sec_fetch_site=site if site in (None, 'none', 'same-origin', 'same-site', 'cross-site') else 'other',
-                    http_status=response.status if type(response.status) is int and 100 <= response.status <= 599 else None)
-            except BaseException:
-                # Diagnostics must not replace the unchanged helper's failure.
-                observation['header_observation_unavailable'] = True
+        rows = observed.transport_rows[start:]
+        result[key] = dict(native_request=outcome, original_transport=rows)
+    _require(outcome['request_observed'] is True and outcome['capability_sent'] is False)
+    _require(outcome['origin'] == expected_origin)
+    _require(rows == [dict(method='POST', origin=expected_origin,
+                          capability_sent=False, http_status=403)])
+    _require(observed.actions == ['describe'])
 
 
 def _emit(value, limit):
@@ -225,6 +208,7 @@ class _ObservedController:
         self.state_path = state_path
         self.actions = []
         self.draft_unchanged = None
+        self.transport_rows = []
 
     def handle(self, action, payload):
         self.actions.append(action)
@@ -235,6 +219,28 @@ class _ObservedController:
         return result
 
 
+class _ObservedTransport:
+    """Delegate both original transport APIs unchanged; never mock a result."""
+    def __init__(self, actual, rows):
+        self.actual = actual
+        self.rows = rows
+
+    def handle_request(self, method, target, headers, body):
+        result = self.actual.handle_request(method, target, headers, body)
+        if method == 'POST' and target == '/api/flow':
+            pairs = [(name.lower(), value) for name, value in headers]
+            origins = [value for name, value in pairs if name == 'origin']
+            origin = origins[0] if len(origins) == 1 else None
+            self.rows.append(dict(method='POST',
+                origin=origin if origin in (None, 'null', ORIGIN, FOREIGN, RESTART_ORIGIN) else 'other',
+                capability_sent=any(name == 'authorization' for name, _ in pairs),
+                http_status=result['status']))
+        return result
+
+    def mark_delivery_unknown(self):
+        return self.actual.mark_delivery_unknown()
+
+
 async def _browser_phase(playwright, controller, state_path, resources, lifecycle,
                          seen_children, stage, exercise, result, origin=ORIGIN):
     from framework.lite.console_server import open_console_server
@@ -243,6 +249,7 @@ async def _browser_phase(playwright, controller, state_path, resources, lifecycl
     observed = _ObservedController(controller, state_path)
     with open_console_server(controller=observed, origin=origin,
                              capability=capability, resources=resources) as server:
+        server.transport = _ObservedTransport(server.transport, observed.transport_rows)
         with _serving(server, lifecycle):
             browser = await playwright.chromium.launch(
                 headless=True, chromium_sandbox=False, timeout=20000)
@@ -356,13 +363,15 @@ async def _journey(result, stage):
                             other = await context.new_page()
                             try:
                                 current[0] = CASES[1]
-                                await _observe_null_case(other, opaque_origin_is_rejected, result)
+                                await _observe_negative(other, opaque_origin_is_rejected,
+                                    observed, result, 'null', 'null_origin_observation')
                                 _require(observed.actions == ['describe'])
                                 _require(fixture.state_path.read_bytes() == initial_raw)
                                 result['cases'].append(dict(case=current[0], passed=True,
                                                            capability_sent=False))
                                 current[0] = CASES[2]
-                                await foreign_origin_is_rejected(other, target_origin=ORIGIN, foreign_origin=FOREIGN)
+                                await _observe_negative(other, foreign_origin_is_rejected,
+                                    observed, result, FOREIGN, 'foreign_origin_observation')
                             finally:
                                 await other.close()
                     _require(observed.actions == ['describe'])

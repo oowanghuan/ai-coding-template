@@ -57,3 +57,18 @@ Lead 的[手动只读解析记录](../ledger-parser-check.json)证明修正三�
 本报告独立读取最终提交的 20 条 JSON 并核对修正，不将上述 19 条记录冒充最终 20 条的
 准确解析实跑，也未再次调用安装解析器。后续自然轮次还须证明能读取修复后的远端文档，
 并分别记录任务检查、排队、模型 ACK、实际处理及交付，不能用手动解析通过替代它们。
+
+## 15:55 自然轮次追加核对
+
+以上“尚未观察自然恢复”为追加前的时间点记录。随后只读核对原调度自然产生的
+[15:55 结果投影](20261206T155505091434Z.json)：开始 15:55:05.091957，结束
+15:55:21.065826 UTC，原 LaunchAgent trigger 未变。`work_state=observed`，准确远端
+HEAD 为 `58f6b7b848b34c80c665d27f533e7529d15ae331`，文档 SHA256 为
+`d0978525ce50307a1c99c86f1e83306a2c363fc378b8e08f608765369180f4fb`，与本报告静态核对
+的最终 20 条文档完全一致。任务投影为 1 ready（原 browser-registration-runtime）、
+15 done、4 blocked，`activation_blockers=[]`；没有延续此前的解析错误。
+
+**现已证明准确远端文档的自然任务检查恢复。** continuation 的实际结果是
+`deferred: existing thread active; no queue writes`：前台线程忙碌，未写新队列。
+这不是空闲自动激活、模型实收 ACK、无人干预交付或 S15 通过，也不关闭原四个阻塞。
+Reviewer 没有调用 poll 或写通知/ACK/缓存；原四份失败投影逐哈希确认保持不变。
