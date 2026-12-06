@@ -34,7 +34,7 @@ FOREIGN = 'http://127.0.0.1:18744'
 # Original server intentionally disables address reuse; avoid a TIME_WAIT rebind
 # by moving only the restored listener, retaining the exact Store/bootstrap.
 RESTART_ORIGIN = 'http://127.0.0.1:18745'
-CASES = ('first_native_fetch_binding', 'browser_null_origin_rejected',
+CASES = ('first_native_fetch_binding', 'browser_opaque_null_origin_rejected',
          'browser_foreign_origin_rejected', 'native_ui_draft_register',
          'clean_restart_original_provenance')
 
@@ -61,8 +61,8 @@ def _failure_locations(error):
     return rows
 
 
-async def _observe_null_case(page, helper, capability, result):
-    """Observe the unchanged helper's one real response; never inject headers."""
+async def _observe_null_case(page, helper, result):
+    """Observe the actual opaque-frame response; never inject headers."""
     responses = []
 
     def response_seen(response):
@@ -72,7 +72,8 @@ async def _observe_null_case(page, helper, capability, result):
 
     page.on('response', response_seen)
     try:
-        await helper(page, origin=ORIGIN, capability=capability)
+        outcome = await helper(page, target_origin=ORIGIN, foreign_origin=FOREIGN)
+        _require(outcome['capability_sent'] is False)
     finally:
         page.remove_listener('response', response_seen)
         observation = dict(response_observed=bool(responses))
@@ -82,7 +83,9 @@ async def _observe_null_case(page, helper, capability, result):
                 response = responses[0]
                 origin = await response.request.header_value('origin')
                 site = await response.request.header_value('sec-fetch-site')
+                authorization = await response.request.header_value('authorization')
                 observation.update(
+                    capability_sent=authorization is not None,
                     origin=origin if origin in (None, 'null', ORIGIN, FOREIGN, RESTART_ORIGIN) else 'other',
                     sec_fetch_site=site if site in (None, 'none', 'same-origin', 'same-site', 'cross-site') else 'other',
                     http_status=response.status if type(response.status) is int and 100 <= response.status <= 599 else None)
@@ -173,7 +176,7 @@ class _BlankPage(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'no-store')
         self.send_header('Content-Security-Policy',
-                         "default-src 'none'; connect-src http://127.0.0.1:18743")
+                         "default-src 'none'; frame-src about:; connect-src http://127.0.0.1:18743")
         self.end_headers()
         self.wfile.write(body)
 
@@ -277,7 +280,7 @@ async def _journey(result, stage):
     from importlib.metadata import version
     from test_lite_intake import LiteIntakeTests
     from browser_handshake_cases import (first_binding_with_browser_generated_origin,
-        null_origin_policy_is_rejected, foreign_origin_is_rejected)
+        opaque_origin_is_rejected, foreign_origin_is_rejected)
     from browser_fixture_journey import draft_and_register_fixed_document
     from framework.lite.console_bootstrap import ConsoleBootstrap
     from framework.lite.console_server import console_resources
@@ -348,16 +351,17 @@ async def _journey(result, stage):
                     _require(observed.actions == ['describe'])
                     _require(fixture.state_path.read_bytes() == initial_raw)
                     result['cases'].append(dict(case=current[0], passed=True))
-                    current[0] = CASES[1]
-                    await _observe_null_case(page, null_origin_policy_is_rejected, capability, result)
-                    _require(observed.actions == ['describe'])
-                    _require(fixture.state_path.read_bytes() == initial_raw)
-                    result['cases'].append(dict(case=current[0], passed=True))
-                    current[0] = CASES[2]
                     with _BlankServer(('127.0.0.1', 18744), _BlankPage) as foreign:
                         with _serving(foreign, lifecycle):
                             other = await context.new_page()
                             try:
+                                current[0] = CASES[1]
+                                await _observe_null_case(other, opaque_origin_is_rejected, result)
+                                _require(observed.actions == ['describe'])
+                                _require(fixture.state_path.read_bytes() == initial_raw)
+                                result['cases'].append(dict(case=current[0], passed=True,
+                                                           capability_sent=False))
+                                current[0] = CASES[2]
                                 await foreign_origin_is_rejected(other, target_origin=ORIGIN, foreign_origin=FOREIGN)
                             finally:
                                 await other.close()

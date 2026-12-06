@@ -1,0 +1,90 @@
+{
+  "source_sha": "00bc777fb0b3d114cc1fa13e114744906b7799f7",
+  "controller_sha256": "05b12031d1b3bac002488bfc0734cc228d83312a1880e71c0ca046b0abd676e1",
+  "manifest_sha256": "773024b69c37b074ec8b9f91889af8e23eb50984681a99b71922407d77781762",
+  "cid": "55151f5c585dbfcbb21ee385010c34ef89667013ea457f6cd7e69e12673c863b",
+  "outer_cleanup_confirmed": true,
+  "attach_exit": 1,
+  "preflight_passed": true,
+  "journey": {
+    "authorization_created": false,
+    "browser_execution": true,
+    "browser_version": "156.0.8078.4",
+    "cases": [
+      {
+        "case": "first_native_fetch_binding",
+        "passed": true
+      }
+    ],
+    "chromium_inner_sandbox_enabled": false,
+    "cleanup_confirmed": false,
+    "engineering_accepted": false,
+    "failed": 1,
+    "failure_case": "browser_null_origin_rejected",
+    "failure_locations": [
+      {
+        "file": "browser-harness.py",
+        "line": 494
+      },
+      {
+        "file": "runners.py",
+        "line": 194
+      },
+      {
+        "file": "runners.py",
+        "line": 118
+      },
+      {
+        "file": "base_events.py",
+        "line": 687
+      },
+      {
+        "file": "browser-harness.py",
+        "line": 379
+      },
+      {
+        "file": "browser-harness.py",
+        "line": 263
+      },
+      {
+        "file": "browser-harness.py",
+        "line": 352
+      },
+      {
+        "file": "browser-harness.py",
+        "line": 75
+      },
+      {
+        "file": "browser_handshake_cases.py",
+        "line": 53
+      }
+    ],
+    "failure_type": "AssertionError",
+    "format": "v4-browser-journey/1",
+    "http_execution": true,
+    "lifecycle": {
+      "bootstraps_closed": 0,
+      "bootstraps_opened": 1,
+      "browsers_closed": 1,
+      "browsers_started": 1,
+      "observed_child_count": 0,
+      "observed_children_gone": false,
+      "reaped_exited_children": 0,
+      "threads_joined": 1,
+      "threads_started": 1
+    },
+    "null_origin_observation": {
+      "http_status": 200,
+      "origin": "http://127.0.0.1:18743",
+      "response_observed": true,
+      "sec_fetch_site": "same-origin"
+    },
+    "passed": 1,
+    "playwright_version": "1.64.1",
+    "provider_live": false,
+    "recovery_scope": "normal_clean_restart_only",
+    "source_scope": "handshake_register_clean_restart",
+    "worker_execution": false
+  },
+  "journal_sha256": "3e6fb520ebb46dffb75cbe21198e8fcaa419d8b4f8df6a2c76903b2330173e50"
+}

@@ -38,7 +38,12 @@ async def first_binding_with_browser_generated_origin(page, *, origin, capabilit
 
 
 async def null_origin_policy_is_rejected(page, *, origin, capability):
-    """Browser derives null from no-referrer; even the valid capability fails."""
+    """Historical failed assumption, retained unchanged for R1/R2 evidence.
+
+    Actual Chromium 156.0.8078.4 sent the same-origin Origin and received 200
+    despite no-referrer. This helper is NOT a passed null-Origin test. The new
+    opaque_origin_is_rejected helper covers a real opaque origin without a bearer.
+    """
     _origin(origin); assert re.fullmatch('[0-9a-f]{64}', capability)
     assert await page.evaluate('location.origin') == origin
     async with page.expect_response(lambda r: r.url == origin + '/api/flow' and r.request.method == 'POST') as pending:
@@ -53,6 +58,41 @@ async def null_origin_policy_is_rejected(page, *, origin, capability):
     assert (await response.request.all_headers()).get('origin') == 'null'
     assert response.status == status == 403
     return dict(case='browser_null_origin_rejected', status=403)
+
+
+async def opaque_origin_is_rejected(page, *, target_origin, foreign_origin):
+    """A real sandboxed srcdoc frame generates null; no capability is sent.
+
+    The separate blank fixture permits about: frames and the one target connect.
+    This does not test a valid bearer with null Origin; transport unit cases
+    cover that combination separately. No headers, responses or fetch are mocked.
+    A CSP/network/preflight failure is not an observed 403 and cannot pass.
+    """
+    _origin(target_origin); _origin(foreign_origin); assert target_origin != foreign_origin
+    await page.goto(foreign_origin + '/')
+    await page.evaluate('''async () => {
+      const frame=document.createElement('iframe');frame.id='opaque-origin-fixture';
+      frame.setAttribute('sandbox','allow-scripts');
+      frame.srcdoc='<!doctype html><title>Opaque origin fixture</title>';
+      await new Promise(resolve=>{frame.addEventListener('load',resolve,{once:true});
+        document.body.append(frame);});
+    }''')
+    element = await page.locator('#opaque-origin-fixture').element_handle()
+    assert await element.get_attribute('sandbox') == 'allow-scripts'
+    frame = await element.content_frame()
+    assert frame is not None and frame.url == 'about:srcdoc'
+    async with page.expect_response(lambda response: response.url == target_origin + '/api/flow'
+            and response.request.method == 'POST' and response.request.frame == frame) as pending:
+        await frame.evaluate('''async origin => {
+          await fetch(origin+'/api/flow',{method:'POST',mode:'no-cors',credentials:'omit',
+            body:JSON.stringify({action:'describe',payload:{}})});
+        }''', target_origin)
+    response = await pending.value
+    assert await response.request.header_value('origin') == 'null'
+    assert await response.request.header_value('authorization') is None
+    assert response.status == 403
+    return dict(case='browser_opaque_null_origin_rejected', status=403,
+                origin='null', capability_sent=False)
 
 
 async def foreign_origin_is_rejected(page, *, target_origin, foreign_origin):

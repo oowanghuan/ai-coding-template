@@ -4,8 +4,13 @@ Owner在连接桥16项实际通过及Advisor签认之后要求“你继续”。
 继续首个真实浏览器旅程：原生握手、两类非法来源拒绝、草拟/登记和正常关闭后恢复原记录。
 不提供授权、Worker执行或供应商回调，不声称完整前端或异常恢复交付。
 
-当前：**运行前准备，5项NOT_RUN**。源码预审已修正DOM误读、清理返回值与失败证据保存；
-准确镜像、控制器、全部输入的最终非作者核对完成后才能运行。以本页后续实际记录为准。
+当前：**原生首次连接已实际通过，完整5项尚未通过**。两次准确运行的39项前置检查通过，
+均在旧null反例断言失败并确认外层容器清理；harness未完成的清理签认不冒充通过。
+[R1](failures/author-r1/RESULT.json)、[R2](failures/author-r2/RESULT.json)及原输出保留。
+R2实际观察Chromium156.0.8078.4发送同源Origin/HTTP200，旧no-referrer反例未生成null，
+不是服务放行了null请求。新r3改用真实sandbox srcdoc不透明来源，必须观察null/403且
+controller未调用。新反例明确无capability；不声称覆盖有效capability+null组合。
+旧helper断言保留，未把两次失败改判pass；准确r3独立审查后方可运行。
 
 ## 运行包
 

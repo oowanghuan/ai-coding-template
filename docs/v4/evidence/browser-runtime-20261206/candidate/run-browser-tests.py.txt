@@ -1,7 +1,7 @@
 """Trusted finite Docker controller for the isolated browser/Store journey.
 
 Review and copy outside the repository before execution. The only argument is
-author-r2 or independent, each with its own exclusive attempt directory. Each identity has one attempt; preserve any failed attempt before a reviewed revision.
+author-r3 or independent, each with its own exclusive attempt directory. Each identity has one attempt; preserve any failed attempt before a reviewed revision.
 No image pull, arbitrary command, host execution, privilege or automatic retry.
 Chromium inner sandbox is disabled explicitly; the inspected outer container is the boundary.
 """
@@ -57,7 +57,7 @@ def frozen_inputs():
 
 
 def main():
-    if len(sys.argv) != 2 or sys.argv[1] not in ('author-r2', 'independent'):
+    if len(sys.argv) != 2 or sys.argv[1] not in ('author-r3', 'independent'):
         raise ValueError('fixed execution identity required')
     if Path(__file__).resolve() != BASE / 'run-browser-tests.py':
         raise ValueError('trusted outside-repository controller required')
@@ -187,7 +187,7 @@ def main():
                 or reports[0].get('recovery_scope') != 'normal_clean_restart_only'):
             raise ValueError('missing complete bounded browser result')
         cases = reports[0].get('cases', [])
-        expected_cases = {'first_native_fetch_binding', 'browser_null_origin_rejected',
+        expected_cases = {'first_native_fetch_binding', 'browser_opaque_null_origin_rejected',
             'browser_foreign_origin_rejected', 'native_ui_draft_register', 'clean_restart_original_provenance'}
         if (len(cases) != 5 or {r.get('case') for r in cases} != expected_cases
                 or not all(r.get('passed') is True for r in cases)):
