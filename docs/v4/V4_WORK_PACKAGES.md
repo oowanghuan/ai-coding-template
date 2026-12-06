@@ -2442,6 +2442,22 @@ Node/Linux ARM64环境的作者与非作者运行证据通过复核。Advisor核
 真实browser/service及原生执行域，条件改变后核对首任务与恢复；OD-12不重复请批。
 此次签认不新增执行准入，不证明自然空闲续做或额度恢复，#15及完整Lite/S15继续开放。
 
+## 16.68 2026-12-06：修复台账导致自然任务检查失败，准备真实浏览器旅程
+
+Owner在16项运行证据GO后要求“你继续”。继续既有OD-09/11首个真实浏览器旅程，
+不等待已获OD-12授权、不复用B1额度，也不把Node16的GO扩大为其他执行域准入。
+[准确运行准备与证据](evidence/browser-runtime-20261206/README.md)复用原ConsoleBootstrap/
+ConsoleServer/Store与浏览器helper，5项涵盖真实握手、两种非法来源拒绝、草拟/登记、正常
+关闭后恢复。准备固定无外网/无凭据容器，执行前须完成准确非作者边界审查；当前5项NOT_RUN。
+不提供grant、执行回调、原生CLI或供应商，不把正常重启称未知效果恢复。
+
+同时纠正前次台账错误：三个有限done任务误用canonical state=done，bridge16还直接填了
+安装解析器未登记的OD-12。最近14:55/15:10/15:25/15:40 UTC四次自然轮均记录
+invalid canonical lifecycle；评论轮询活跃并不代表任务检查健康。三个准确Advisor限定GO
+支持改state=accepted，bridge16父范围引用OD-09并明确保留实际执行授权OD-12。
+[可信安装解析器只读检查](evidence/browser-runtime-20261206/ledger-parser-check.json)由失败转通过；
+没有改broker/schema、预算或ACK，没有手动kick。修复部署到远端后另观察自然轮，不预先宣称恢复。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -2879,7 +2895,7 @@ Node/Linux ARM64环境的作者与非作者运行证据通过复核。Advisor核
       "id": "wp301-m5-boundary-remediation-source",
       "wp_id": "WP-301",
       "status": "done",
-      "state": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
@@ -2907,7 +2923,7 @@ Node/Linux ARM64环境的作者与非作者运行证据通过复核。Advisor核
       "id": "wp303-bridge-deadline-source",
       "wp_id": "WP-303",
       "status": "done",
-      "state": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
@@ -2933,14 +2949,14 @@ Node/Linux ARM64环境的作者与非作者运行证据通过复核。Advisor核
       "id": "wp303-bridge16-node-validation",
       "wp_id": "WP-303",
       "status": "done",
-      "state": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
-      "authorization_ref": "OD-12",
+      "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-bridge-deadline-source"
       ],
-      "next_action": "Completed original16 bridge cases in pinned Node22 Linux container: author and independent each16 passed/0 failed, inputs unchanged and all owned containers cleaned. Preserve failed M5 diagnostic and first container preflight. This does not run the original Python/QuickJS wrapper or native browser/HTTP, nor admit other suites, Darwin/provider or Lite/S15.",
+      "next_action": "Specific Owner OD-12 test/environment approval remains recorded in Owner decisions and §16.67; OD-09 is the installed continuation parent scope. Completed original16 bridge cases in pinned Node22 Linux container: author and independent each16 passed/0 failed, inputs unchanged and all owned containers cleaned. Preserve failed M5 diagnostic and first container preflight. This does not run the original Python/QuickJS wrapper or native browser/HTTP, nor admit other suites, Darwin/provider or Lite/S15.",
       "acceptance": [
         "Install or reuse concrete JS environment without production/fees; preserve original authorization and exact source/input/image evidence",
         "Run original16 cases with complete16/16/0 receipt; preserve failures and known cleanup, no unknown retries or rewritten product tests",
@@ -2958,12 +2974,39 @@ Node/Linux ARM64环境的作者与非作者运行证据通过复核。Advisor核
           "docs/v4/evidence/bridge-runtime-20261206/input-manifest.json"
         ]
       }
+    },
+    {
+      "id": "wp303-browser-registration-runtime",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "in_progress",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-bridge16-node-validation"
+      ],
+      "next_action": "Complete exact non-author browser/container boundary review then execute five fixed native Chromium handshake/draft-register/clean-restart cases; preserve raw Store/requests and failures. Independent rerun after author outcome reconciliation. No authorization creation, worker/provider execution, host ports or permission changes. Owner foreground continuation of existing first frontend journey; no repeated B1 probe.",
+      "acceptance": [
+        "Actual native browser/HTTP and Store receipts, three handshake gates with no mock or controller-side effect on rejection",
+        "Draft does not mutate Store; register uses original operation/CAS once; clean restart preserves original Store and request chain",
+        "Exact isolated image/input/controller review, raw bounded evidence, independent rerun and full owned cleanup; no full frontend/Lite claim"
+      ],
+      "updated_at": "2026-12-06T15:42:36.331488+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "410abe5a2fd553bfbd0b59e2a9f7f64ee2a1cb62",
+        "milestone": "Five-case native harness and exact offline browser image prepared; 0 candidate runs; final independent review pending",
+        "evidence_refs": [
+          "docs/v4/evidence/browser-runtime-20261206/README.md"
+        ]
+      }
     }
   ],
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "9c62906e4a8773944cd94d7199cbc144b18f9e9bd748d965edaae6ca1720d8ba",
+    "task_basis_sha256": "ce3b5e763b2cfd106fc940f5b410067142eba4be54931010645912e9b2c6def3",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -3050,7 +3093,8 @@ Node/Linux ARM64环境的作者与非作者运行证据通过复核。Advisor核
           "docs/v4/evidence/console-fixture-launcher-20261205/README.md",
           "docs/v4/evidence/m5-boundary-remediation-20261205/README.md",
           "docs/v4/evidence/console-bridge-deadline-20261206/README.md",
-          "docs/v4/evidence/bridge-runtime-20261206/README.md"
+          "docs/v4/evidence/bridge-runtime-20261206/README.md",
+          "docs/v4/evidence/browser-runtime-20261206/README.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "OD12 authorized JS environment/tests. Exact M5 diagnostic was executed and failed; narrower offline readonly Node-only domain actually passed original16 cases in author and independent runs. Remaining work is exact real-browser/service harness admission and real HTTP/DOM journey; separately complete Darwin execution/export admission. Neither simulated Node cases nor Linux B2 admit the unchanged Darwin runner.",
@@ -3062,7 +3106,8 @@ Node/Linux ARM64环境的作者与非作者运行证据通过复核。Advisor核
         "task_ids": [
           "wp303-console-attention",
           "wp303-bridge-deadline-source",
-          "wp303-bridge16-node-validation"
+          "wp303-bridge16-node-validation",
+          "wp303-browser-registration-runtime"
         ]
       }
     ]

@@ -1,0 +1,229 @@
+"""Trusted finite Docker controller for the isolated browser/Store journey.
+
+Review and copy outside the repository before execution. The only argument is
+author or independent, each with its own exclusive attempt directory. Each identity has one attempt; preserve any failed attempt before a reviewed revision.
+No image pull, arbitrary command, host execution, privilege or automatic retry.
+Chromium inner sandbox is disabled explicitly; the inspected outer container is the boundary.
+"""
+from pathlib import Path
+import hashlib
+import base64
+import json
+import os
+import re
+import stat
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+BASE = Path('/Users/huan/.codex/v4-project-lead/wp303-evidence/browser-runtime-20261206')
+INPUT = BASE / 'inputs'
+IMAGE = 'sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4'
+IMAGE_ID = IMAGE
+DOCKER = '/usr/local/bin/docker'
+DOCKER_SHA256 = 'd47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9'
+SOCKET = Path('/Users/huan/.docker/run/docker.sock')
+DOCKER_CONFIG = BASE / 'docker-config'
+CLI_HOME = BASE / 'cli-home'
+REQUIRED = {'container-preflight.py', 'browser-harness.py', 'readonly-sentinel.txt'}
+
+
+def sha(raw): return hashlib.sha256(raw).hexdigest()
+def now(): return datetime.now(timezone.utc).isoformat()
+
+
+def frozen_inputs():
+    manifest_path = INPUT / 'input-manifest.json'
+    if INPUT.is_symlink() or manifest_path.is_symlink():
+        raise ValueError('fixed input set differs')
+    raw = manifest_path.read_bytes()
+    manifest = json.loads(raw)
+    if (set(manifest) != {'format', 'sha256'} or manifest['format'] != 'v4-browser-inputs/1'
+            or not REQUIRED <= set(manifest['sha256']) or len(manifest['sha256']) > 512):
+        raise ValueError('fixed manifest required')
+    actual = set(); total = 0
+    for path in INPUT.rglob('*'):
+        if path.is_symlink(): raise ValueError('input symlink')
+        if path.is_dir(): continue
+        if not path.is_file() or path.stat().st_nlink != 1: raise ValueError('nonregular input')
+        relative = path.relative_to(INPUT).as_posix()
+        if relative == 'input-manifest.json': continue
+        actual.add(relative); data = path.read_bytes(); total += len(data)
+        if len(data) > 2*1024*1024 or sha(data) != manifest['sha256'].get(relative):
+            raise ValueError('frozen input drift')
+    if actual != set(manifest['sha256']) or total > 32*1024*1024:
+        raise ValueError('fixed files/size differ')
+    return sha(raw), manifest
+
+
+def main():
+    if len(sys.argv) != 2 or sys.argv[1] not in ('author', 'independent'):
+        raise ValueError('fixed execution identity required')
+    if Path(__file__).resolve() != BASE / 'run-browser-tests.py':
+        raise ValueError('trusted outside-repository controller required')
+    role = sys.argv[1]
+    pin, manifest = frozen_inputs()
+    socket_info = SOCKET.stat()
+    if (not stat.S_ISSOCK(socket_info.st_mode) or socket_info.st_uid != os.geteuid()
+            or sha(Path(DOCKER).read_bytes()) != DOCKER_SHA256
+            or DOCKER_CONFIG.is_symlink() or CLI_HOME.is_symlink()
+            or set(p.name for p in DOCKER_CONFIG.iterdir()) != {'config.json'}
+            or (DOCKER_CONFIG / 'config.json').is_symlink()
+            or (DOCKER_CONFIG / 'config.json').read_bytes() != b'{}\n'
+            or list(CLI_HOME.iterdir())):
+        raise ValueError('fixed local socket, Docker binary or empty CLI configuration differs')
+    cli_env = {'HOME': str(CLI_HOME), 'PATH': '/usr/bin:/bin:/usr/sbin:/sbin', 'LANG': 'C'}
+    run = BASE / (role + '-run')
+    run.mkdir(mode=0o700, exist_ok=False)
+    name = 'v4-browser-20261206-' + role
+    journal = dict(format='v4-browser-runtime/1', role=role, started_at=now(),
+        controller_sha256=sha(Path(__file__).read_bytes()), image=IMAGE,
+        docker_sha256=DOCKER_SHA256, endpoint='unix://' + str(SOCKET),
+        socket_identity=dict(device=socket_info.st_dev, inode=socket_info.st_ino, uid=socket_info.st_uid),
+        manifest_sha256=pin, inputs=manifest, state='intent', steps=[],
+        cid=None, cleanup_confirmed=False, tests_passed=False)
+
+    def save():
+        temp = run / 'journal.tmp'
+        with temp.open('w') as output:
+            json.dump(journal, output, ensure_ascii=False, indent=2)
+            output.write('\n'); output.flush(); os.fsync(output.fileno())
+        os.replace(temp, run / 'journal.json')
+
+    def call(arguments, timeout=15):
+        index = len(journal['steps'])
+        step = dict(index=index, argv=[DOCKER, '--host', 'unix://' + str(SOCKET),
+                    '--config', str(DOCKER_CONFIG)] + arguments, state='intent', at=now())
+        journal['steps'].append(step); save()
+        try:
+            result = subprocess.run(step['argv'], stdin=subprocess.DEVNULL,
+                capture_output=True, timeout=timeout, env=cli_env)
+            output, error = result.stdout, result.stderr
+            step.update(state='returned', exit_code=result.returncode)
+        except subprocess.TimeoutExpired as exc:
+            output, error = exc.stdout or b'', exc.stderr or b''
+            step.update(state='timeout_unknown', exit_code=None)
+        except BaseException as exc:
+            output, error = b'', b''
+            step.update(state='launch_unknown', exit_code=None, error_type=type(exc).__name__)
+        for suffix, data in (('stdout', output), ('stderr', error)):
+            path = run / ('%02d.%s.log' % (index, suffix))
+            with path.open('xb') as stream: stream.write(data); stream.flush(); os.fsync(stream.fileno())
+            step[suffix + '_sha256'] = sha(data)
+        save()
+        return step['exit_code'], output
+
+    def inspect(cid):
+        code, raw = call(['inspect', cid])
+        if code != 0: raise ValueError('container observation unavailable')
+        rows = json.loads(raw)
+        if len(rows) != 1: raise ValueError('ambiguous container')
+        return rows[0]
+
+    def owned(value):
+        return (value['Name'] == '/' + name and value['Image'] == IMAGE_ID
+                and value['Config']['Labels'].get('v4.operation') == name)
+
+    save(); cid = None
+    try:
+        command = ['create', '--name', name, '--label', 'v4.operation=' + name,
+            '--pull=never', '--network=none', '--read-only', '--user', '65534:65534',
+            '--cap-drop=ALL', '--security-opt=no-new-privileges:true',
+            '--pids-limit=256', '--memory=2g', '--memory-swap=2g', '--cpus=2', '--shm-size=256m',
+            '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=1g,mode=1777',
+            '--mount', 'type=bind,source=' + str(INPUT) + ',target=/input,readonly',
+            '--hostname', 'v4-browser', '--env', 'HOSTNAME=v4-browser',
+            '--env', 'HOME=/tmp/home', '--env', 'LANG=C.UTF-8', '--env', 'LC_ALL=C.UTF-8',
+            '--env', 'TMPDIR=/tmp', '--env', 'PYTHONUNBUFFERED=1', '--env', 'PYTHONDONTWRITEBYTECODE=1',
+            '--env', 'PYTHONNOUSERSITE=1', '--workdir', '/tmp',
+            '--entrypoint', '/usr/bin/python3', IMAGE, '-I', '-B',
+            '/input/container-preflight.py', pin]
+        code, raw = call(command)
+        if code != 0 or not re.fullmatch(b'[0-9a-f]{64}\n?', raw):
+            journal['state'] = 'create_unknown_or_failed'; raise ValueError('creation not confirmed; do not retry')
+        cid = raw.decode().strip(); journal['cid'] = cid; save()
+        value = inspect(cid); host = value['HostConfig']; config = value['Config']
+        mounts = value['Mounts']
+        binds = [m for m in mounts if m['Type'] == 'bind']
+        env_names = [s.split('=', 1)[0] for s in config['Env']]
+        if (not owned(value) or value['State']['Running']
+                or config['User'] != '65534:65534' or config['Hostname'] != 'v4-browser'
+                or config['Entrypoint'] != ['/usr/bin/python3']
+                or config['Cmd'] != ['-I', '-B', '/input/container-preflight.py', pin]
+                or host['NetworkMode'] != 'none' or not host['ReadonlyRootfs'] or host['Privileged']
+                or host['PidMode'] not in ('', 'private') or host['IpcMode'] == 'host'
+                or host.get('CapAdd') or set(host['CapDrop']) != {'ALL'}
+                or not any(s in ('no-new-privileges', 'no-new-privileges:true') for s in host['SecurityOpt'])
+                or host['PidsLimit'] != 256 or host['Memory'] != 2147483648
+                or host['MemorySwap'] != 2147483648 or host['NanoCpus'] != 2000000000
+                or host['ShmSize'] != 268435456
+                or host.get('PortBindings') or host.get('Devices') or host.get('DeviceRequests')
+                or len(binds) != 1 or binds[0]['Source'] != str(INPUT) or binds[0]['Destination'] != '/input' or binds[0]['RW']
+                or any(m['Type'] not in ('bind', 'tmpfs') for m in mounts)
+                or host.get('Tmpfs', {}) != {'/tmp': 'rw,noexec,nosuid,nodev,size=1g,mode=1777'}
+                or host.get('Binds') or host.get('VolumesFrom') or config.get('Volumes')
+                or host['IpcMode'] not in ('private', '') or host['RestartPolicy']['Name'] != 'no'
+                or len(env_names) != len(set(env_names))
+                or set(env_names) - {'PATH', 'HOME', 'LANG', 'LC_ALL', 'HOSTNAME', 'TMPDIR', 'PLAYWRIGHT_BROWSERS_PATH',
+                                      'PYTHONUNBUFFERED', 'PYTHONDONTWRITEBYTECODE', 'PYTHONNOUSERSITE'}):
+            raise ValueError('exact container boundary not observed; never start')
+        journal['boundary_inspect_passed'] = True; save()
+        code, raw = call(['start', '--attach', cid], timeout=180)
+        journal['container_attach_exit_code'] = code
+        value = inspect(cid)
+        journal['exit_observation'] = value['State']
+        if code != 0 or value['State']['Running'] or value['State']['ExitCode'] != 0:
+            raise ValueError('preflight or tests failed/incomplete')
+        rows = [json.loads(line) for line in raw.decode().splitlines() if line.startswith('{')]
+        preflight = [r for r in rows if r.get('format') == 'v4-browser-container-preflight/1']
+        reports = [r for r in rows if r.get('format') == 'v4-browser-journey/1']
+        if (len(preflight) != 1 or preflight[0].get('passed') is not True
+                or len(reports) != 1 or reports[0].get('failed') != 0
+                or reports[0].get('passed') != 5
+                or reports[0].get('browser_execution') is not True
+                or reports[0].get('http_execution') is not True
+                or reports[0].get('cleanup_confirmed') is not True
+                or any(reports[0].get(k) is not False for k in ('authorization_created','worker_execution','provider_live','engineering_accepted','chromium_inner_sandbox_enabled'))
+                or reports[0].get('recovery_scope') != 'normal_clean_restart_only'):
+            raise ValueError('missing complete bounded browser result')
+        cases = reports[0].get('cases', [])
+        expected_cases = {'first_native_fetch_binding', 'browser_null_origin_rejected',
+            'browser_foreign_origin_rejected', 'native_ui_draft_register', 'clean_restart_original_provenance'}
+        if (len(cases) != 5 or {r.get('case') for r in cases} != expected_cases
+                or not all(r.get('passed') is True for r in cases)):
+            raise ValueError('five unique native cases required')
+        screenshots = [r for r in rows if r.get('format') == 'v4-browser-screenshot/1']
+        if len(screenshots) > 1: raise ValueError('unexpected screenshot count')
+        if screenshots:
+            shot = screenshots[0]
+            png = base64.b64decode(shot['png_base64'], validate=True)
+            if len(png) > 1048576 or not png.startswith(b'\x89PNG\r\n\x1a\n') or sha(png) != shot['sha256']:
+                raise ValueError('invalid screenshot evidence')
+            with (run / 'registered.png').open('xb') as stream: stream.write(png)
+            journal['screenshot_sha256'] = sha(png)
+        after_pin, after = frozen_inputs()
+        if after_pin != pin or after != manifest: raise ValueError('inputs changed')
+        journal.update(state='tests_observed', tests_passed=True, receipt=reports[0], preflight=preflight[0], inputs_unchanged=True)
+    except BaseException as exc:
+        journal['error_type'] = type(exc).__name__
+        journal['error'] = str(exc)
+        if journal['state'] == 'intent': journal['state'] = 'failed'
+    finally:
+        if cid is not None:
+            try:
+                value = inspect(cid)
+                if not owned(value): raise ValueError('cleanup ownership mismatch')
+                if value['State']['Running']:
+                    call(['stop', '--time=2', cid], timeout=10)
+                    value = inspect(cid)
+                journal['stopped_observed'] = not value['State']['Running'] and not value['State']['Restarting']
+                if not journal['stopped_observed']: raise ValueError('owned container still running')
+                code, _ = call(['rm', cid])
+                journal['cleanup_confirmed'] = code == 0
+            except BaseException as exc:
+                journal.update(cleanup_error_type=type(exc).__name__, cleanup_confirmed=False)
+        journal['finished_at'] = now(); save()
+    return 0 if journal['tests_passed'] and journal['cleanup_confirmed'] else 2
+
+
+if __name__ == '__main__': raise SystemExit(main())
