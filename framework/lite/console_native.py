@@ -33,11 +33,13 @@ def validate_native_transition(previous, current):
     """Append-only original launch/capture and explicit completion evolution."""
     from framework.lite.native_capture import validate_transition
     from framework.lite.native_completion import transition
-    require(type(current) is dict and current.get('format') in ('console-native-execution/1','console-native-execution/2'))
+    from framework.lite.native_check_driver import transition as checker_transition
+    formats=('console-native-execution/1','console-native-execution/2','console-native-execution/3')
+    require(type(current) is dict and current.get('format') in formats)
     if previous is not None:
-        require(previous.get('format') != 'console-native-execution/2' or current['format'] == 'console-native-execution/2')
-        keys = set(current) - {'format','operations','observation','completion'}
-        require(keys == set(previous) - {'format','operations','observation','completion'}
+        require(previous.get('format') in formats and formats.index(current['format'])>=formats.index(previous['format']))
+        keys = set(current) - {'format','operations','observation','completion','checker'}
+        require(keys == set(previous) - {'format','operations','observation','completion','checker'}
                 and all(previous[k] == current[k] for k in keys))
         old, new = previous['operations'], current['operations']
         require(len(old) <= len(new) <= len(old)+1)
@@ -48,6 +50,7 @@ def validate_native_transition(previous, current):
         if len(new) > len(old): require(not new[-1]['observed'] and new[-1]['receipt_sha256'] is None)
     validate_transition(None if previous is None else previous['observation'],current['observation'])
     transition(None if previous is None else previous.get('completion'),current.get('completion'))
+    checker_transition(None if previous is None else previous.get('checker'),current.get('checker'))
 
 class UbuntuNativeLauncher:
     """Concrete trusted composition, executed on the admitted node with its Store.
@@ -181,17 +184,25 @@ class ConsoleNativeExecution:
         self._preserve=preserve;self.inputs=copy.deepcopy(original);self.launcher=None;self.executor=None;self._blocked=False
         self.capture_bridge=None
         self.completion=None
+        self.check_driver=None
         if original is not None:self._shape()
 
     def _shape(self):
         v=self.inputs
-        require(type(v) is dict and v.get('format') in ('console-native-execution/1','console-native-execution/2'))
+        require(type(v) is dict and v.get('format') in ('console-native-execution/1','console-native-execution/2','console-native-execution/3'))
         require(set(v)=={'format','handle','wp_id','registration_sha256','authorization_sha256','config','operations','observation'}
-                | ({'completion'} if v['format']=='console-native-execution/2' else set()))
-        if v['format']=='console-native-execution/2':
+                | ({'completion'} if v['format']!='console-native-execution/1' else set())
+                | ({'checker'} if v['format']=='console-native-execution/3' else set()))
+        if v['format']=='console-native-execution/3':
+            from framework.lite.native_check_driver import validate as validate_checker
+            validate_checker(v['checker'])
+            if v['checker']['attempt'] is not None:
+                require(v['checker']['attempt']['operation_id']==self._id('check-driver'))
+        if v.get('completion') is not None:
             from framework.lite.native_completion import validate
             validate(v['completion'])
             require(v['observation'] is not None and v['observation']['result'] is not None)
+        elif v['format']=='console-native-execution/2':require(False)
         require(type(v['config']) is dict
             and set(v['config'])=={'worker_id','session_id','actor','launcher_binding','lease_seconds'})
         if v['observation'] is not None:
@@ -202,6 +213,17 @@ class ConsoleNativeExecution:
                 require(attempt['operation_id']==self._id('capture') and attempt['preservation_operation_id']==self._id('preserve')
                     and len(v['operations'])==3 and all(row['observed'] is True for row in v['operations'])
                     and attempt['launch_operations_sha256']==fingerprint(v['operations']))
+        if v.get('checker') is not None and v['checker']['launch'] is not None:
+            from framework.quality.expense_checker_launcher import canonical as launcher_canonical
+            from framework.lite.native_capture import digest
+            observation=v['observation'];launch=v['checker']['launch'];config=launch['config']
+            require(observation is not None and observation['attempt'] is not None and observation['result'] is not None
+                and config['operation_id']==observation['attempt']['operation_id']
+                and config['capture_relative_path']==observation['result']['relative_path']
+                and config['input_manifest_sha256']==observation['result']['input_manifest_sha256']
+                and config['capture_request_sha256']==digest(launcher_canonical(observation['attempt']))
+                and config['capture_result_sha256']==digest(launcher_canonical(observation['result']))
+                and timestamp(launch['source_expires_at'])<=timestamp(self._flow_inputs()['authorization']['payload']['expires_at']))
         require(type(v['config']['lease_seconds']) is int and 1 <= v['config']['lease_seconds'] <= 3600
             and all(type(v['config'][key]) is str and v['config'][key] for key in ('worker_id','session_id','actor'))
             and type(v['config']['launcher_binding']) is str and HASH.fullmatch(v['config']['launcher_binding']))
@@ -273,7 +295,7 @@ class ConsoleNativeExecution:
             config=dict(worker_id=worker_id,session_id=session_id,actor=actor,launcher_binding=launcher.binding,lease_seconds=lease_seconds),
             operations=[],observation=None)
         if self.inputs:
-            require({k:v for k,v in self.inputs.items() if k not in ('format','operations','observation','completion')}=={k:v for k,v in value.items() if k not in ('format','operations','observation','completion')})
+            require({k:v for k,v in self.inputs.items() if k not in ('format','operations','observation','completion','checker')}=={k:v for k,v in value.items() if k not in ('format','operations','observation','completion','checker')})
         else:
             require(wp['assignment_ref'] is None and wp['id'] not in state['deliveries']
                 and not any(self._id(step) in state['operations'] for step in ('claim','prepare','launch')))
@@ -359,12 +381,26 @@ class ConsoleNativeExecution:
     def collect(self,payload):
         self._handle(payload,True)
         if getattr(self,'completion',None) is None:
-            raise ValueError('native completion producer is not implemented or explicitly configured')
+            require(self.check_driver is not None)
+            self.check_driver.request()
+            return self.status({'handle':payload['handle']})
         self._shape()
         # Completion owns read-only adoption of original committed facts. A
         # partial capture or unreturned effect cannot be reset by this route.
         self.completion.collect()
         return self.status({'handle':payload['handle']})
+
+    def configure_check_driver(self, **dependencies):
+        from framework.lite.native_check_driver import NativeCheckDriver
+        self._shape()
+        self.check_driver=NativeCheckDriver(self,**dependencies)
+        return self.status({'handle':self.inputs['handle']})
+
+    def tick_checker(self):
+        if self.check_driver is not None:self.check_driver.tick()
+
+    def close_checker(self):
+        if self.check_driver is not None:self.check_driver.close()
 
     def configure_completion(self, **dependencies):
         from framework.lite.native_completion import NativeCompletion
@@ -493,6 +529,13 @@ class ConsoleNativeExecution:
                 if exited and record['exit_code']!=0:out['stage']='failed'
             if unknown:out.update(stage='blocked',reconciliation_required=True,can_execute=False,can_collect=False)
             elif not valid:out.update(can_execute=False,can_collect=False)
+            if self.check_driver is not None and self.inputs.get('completion') is None:
+                check_stage=self.check_driver.status()
+                if check_stage is not None:
+                    out.update(stage=check_stage,reconciliation_required=True,can_execute=False,
+                        can_collect=check_stage=='check_ready')
+            elif self.inputs.get('checker') is not None and self.inputs.get('completion') is None:
+                out.update(stage='blocked',reconciliation_required=True,can_execute=False,can_collect=False)
             if self.inputs.get('completion') is not None and self.completion is not None:
                 completion=self.completion.status();checked=completion['checks']
                 # A provisional capture alone never clears unknown. Only the

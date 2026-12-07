@@ -158,6 +158,8 @@ class UserServiceSession:
         self._alive();return self._session.provide_authorization(handle=handle,original_request=original_request)
     def configure_capture(self, *, bridge):
         self._alive();return self._session.configure_capture(bridge=bridge)
+    def configure_check_driver(self, **dependencies):
+        self._alive();return self._session.configure_check_driver(**dependencies)
     def capture_inputs(self, *, handle, confirm):
         self._alive();return self._session.capture_inputs(handle=handle,confirm=confirm)
     def configure_completion(self, *, reader, recovery, expected_result_sha256, recovery_review_sha256,
@@ -195,7 +197,7 @@ class UserServiceSession:
 @contextmanager
 def open_native_user_service_console(*, unit_observation_sha256, service_review_sha256,
         original_setup_bytes, expected_sha256, asset_root, serving_boundary,
-        host_id, selection, deployment, worker, port=18743):
+        host_id, selection, deployment, worker, port=18743, checker_dependencies=None):
     """Actual product entry INSIDE the fixed manager-owned user service.
 
     Original installation and worker must already exist. This entry only
@@ -216,8 +218,9 @@ def open_native_user_service_console(*, unit_observation_sha256, service_review_
                 parent_identity=service['unit_identity'],service=service))
         # Outer boundary is already held across layout + app + HTTP lifetime;
         # nullcontext only avoids entering that dependency a second time.
+        extra={} if checker_dependencies is None else {'checker_dependencies':checker_dependencies}
         with open_native_console(original_setup_bytes=original_setup_bytes,expected_sha256=expected_sha256,
-                asset_root=asset_root,serving_boundary=nullcontext(),port=port,launcher=launcher,worker=worker) as session:
+                asset_root=asset_root,serving_boundary=nullcontext(),port=port,launcher=launcher,worker=worker,**extra) as session:
             scoped=UserServiceSession(session,service)
             try:yield scoped
             finally:scoped._closed=True

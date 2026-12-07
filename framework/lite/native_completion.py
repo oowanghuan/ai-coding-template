@@ -108,7 +108,8 @@ class NativeCompletion:
         if current is None:
             require(not execution._blocked)
             self._history()
-            new = copy.deepcopy(execution.inputs); new.update(format='console-native-execution/2', completion=value)
+            new = copy.deepcopy(execution.inputs)
+            new.update(format=('console-native-execution/3' if 'checker' in new else 'console-native-execution/2'), completion=value)
             execution._save(new)
         else:
             validate(current); require(current['spec'] == self.spec)

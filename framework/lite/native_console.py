@@ -7,6 +7,8 @@ import. Opening with no launcher leaves native execution disabled.
 """
 from contextlib import contextmanager
 import secrets
+import math
+import time
 
 from framework.lite.console_fixture_launcher import FixtureConsoleSession, _boundary_lifetime
 from framework.lite.console_server import console_resources, open_console_server
@@ -22,6 +24,7 @@ Stopping accepts does not prove that any Worker has stopped.
 """
     def __init__(self, session):
         self.__session = session
+        self.__checker_enabled = False
 
     def take_url(self):
         return self.__session.take_url()
@@ -64,7 +67,20 @@ Stopping accepts does not prove that any Worker has stopped.
                 worker_id=worker_id,session_id=session_id,actor=actor,lease_seconds=lease_seconds)
 
     def serve_once(self, *, timeout_seconds=0.25):
-        return self.__session.serve_once(timeout_seconds=timeout_seconds)
+        result=self.__session.serve_once(timeout_seconds=timeout_seconds)
+        if result and self.__checker_enabled:
+            with self.__session._mutex:
+                self.__session._alive()
+                self.__session._controller.tick_checker()
+        return result
+
+    def configure_check_driver(self, **dependencies):
+        """Trusted startup only; no free paths or dependency objects over HTTP."""
+        self.__session._alive()
+        with self.__session._mutex:
+            self.__session._alive()
+            self.__session._controller.configure_check_driver(**dependencies)
+            self.__checker_enabled=True
 
     def configure_completion_observer(self, *, reader, observer, expected_result_sha256,
                                       recovery_review_sha256, worker_id, session_id, actor, lease_seconds=600):
@@ -77,7 +93,16 @@ Stopping accepts does not prove that any Worker has stopped.
                 worker_id=worker_id,session_id=session_id,actor=actor,lease_seconds=lease_seconds)
 
     def serve(self, *, max_requests=64, deadline_seconds=60):
-        return self.__session.serve(max_requests=max_requests, deadline_seconds=deadline_seconds)
+        if not self.__checker_enabled:
+            return self.__session.serve(max_requests=max_requests, deadline_seconds=deadline_seconds)
+        if (type(max_requests) is not int or not 1<=max_requests<=4096 or type(deadline_seconds) not in (int,float)
+                or not math.isfinite(deadline_seconds) or not 0<deadline_seconds<=3600):
+            raise ValueError('bounded original service lifetime required')
+        self.__session._alive();end=time.monotonic()+deadline_seconds;polls=0
+        while polls<max_requests and time.monotonic()<end:
+            if not self.serve_once(timeout_seconds=min(.25,end-time.monotonic())):break
+            polls+=1
+        return dict(polls=polls,stop_requested=self.__session._stop.is_set(),deadline_reached=time.monotonic()>=end)
 
     def request_stop(self):
         return self.__session.request_stop()
@@ -85,7 +110,7 @@ Stopping accepts does not prove that any Worker has stopped.
 
 @contextmanager
 def open_native_console(*, original_setup_bytes, expected_sha256, asset_root,
-                        serving_boundary, port=18743, launcher=None, worker=None):
+                        serving_boundary, port=18743, launcher=None, worker=None, checker_dependencies=None):
     """Hold boundary -> original app lock -> listener, unwinding in reverse.
 
 No fresh/recovery switch is accepted here: native_install reads the original
@@ -113,6 +138,8 @@ The returned capability URL is secret, delivered once and never persisted.
                 lifecycle = FixtureConsoleSession(controller=app, server=server, origin=origin,
                     capability=capability, fixture=None, invoke=None)
                 try:
-                    yield NativeConsoleSession(lifecycle)
+                    session=NativeConsoleSession(lifecycle)
+                    if checker_dependencies is not None:session.configure_check_driver(**checker_dependencies)
+                    yield session
                 finally:
                     lifecycle._finish()

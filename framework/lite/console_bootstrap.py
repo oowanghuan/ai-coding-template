@@ -269,7 +269,7 @@ class ConsoleBootstrap:
                     raise ValueError('damaged historical execution envelope')
                 seen_execution_envelope = True
                 execution = inputs['execution']
-                if execution.get('format') in ('console-native-execution/1','console-native-execution/2'):
+                if execution.get('format') in ('console-native-execution/1','console-native-execution/2','console-native-execution/3'):
                     from framework.lite.console_native import validate_native_transition
                     validate_native_transition(native_history, execution)
                     native_history = copy.deepcopy(execution)
@@ -580,6 +580,27 @@ class ConsoleBootstrap:
                 expected_result_sha256=expected_result_sha256,recovery_review_sha256=recovery_review_sha256,
                 worker_id=worker_id,session_id=session_id,actor=actor,lease_seconds=lease_seconds)
 
+    def configure_native_check_driver(self, **dependencies):
+        """Trusted dependency composition only; never an HTTP route."""
+        self._alive()
+        with self._mutex:
+            self._alive();self._check_current()
+            if self._task_profile!=PROFILE:raise ValueError('native profile required')
+            return self._execution.configure_check_driver(**dependencies)
+
+    def tick_native_checker(self):
+        """The existing service loop observes an already confirmed finite request."""
+        self._alive()
+        with self._mutex:
+            self._alive();self._check_current()
+            if self._task_profile!=PROFILE:raise ValueError('native profile required')
+            try:self._execution.tick_checker()
+            except (ValueError,KeyError,OSError,TypeError):
+                # Driver preserves unknown before this projection. Never retry
+                # an effect or hide the original attempt by replacing its ID.
+                return False
+            return True
+
     def configure_native_completion_observer(self, *, reader, observer, expected_result_sha256,
                                             recovery_review_sha256, worker_id, session_id, actor, lease_seconds=600):
         """Trusted fixed composition; never expose executor or observer via RPC."""
@@ -635,17 +656,19 @@ class ConsoleBootstrap:
         with self._mutex:
             if self._closed:
                 return
-            self._closed = True
             try:
-                if self._lock_fd is not None:
-                    # The last reference to this open description releases flock;
-                    # a child retaining an inherited FD conservatively holds it.
-                    os.close(self._lock_fd)
+                if self._task_profile==PROFILE and self._execution is not None:
+                    self._execution.close_checker()
             finally:
-                self._lock_fd = None
-                if self._directory_fd is not None:
-                    os.close(self._directory_fd)
-                self._directory_fd = None
+                self._closed = True
+                try:
+                    if self._lock_fd is not None:
+                        # Last open-description reference releases the lock.
+                        os.close(self._lock_fd)
+                finally:
+                    self._lock_fd = None
+                    if self._directory_fd is not None:os.close(self._directory_fd)
+                    self._directory_fd = None
 
     def __enter__(self):
         self._alive()

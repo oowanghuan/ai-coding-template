@@ -21,6 +21,7 @@ class NativeConsoleApp:
             raise ValueError('fixed trusted worker identity required')
         self._launcher = launcher
         self._worker = copy.deepcopy(worker)
+        self._checker_dependencies = None
         self._controller = ConsoleBootstrap(root=root, project_id=project_id, actor=actor,
             allowed_paths=list(PATHS), bootstrap_id=bootstrap_id, artifact_root=artifact_root,
             fresh=fresh, task_profile=PROFILE)
@@ -60,7 +61,34 @@ class NativeConsoleApp:
         state = self.handle('status', {'handle': handle})
         if state['authorization']['receipt_status'] != 'committed':
             raise ValueError('original finite authorization must be committed first')
-        return self._controller.configure_native_execution(**self._worker, launcher=self._launcher)
+        result=self._controller.configure_native_execution(**self._worker, launcher=self._launcher)
+        self._bind_checker()
+        return result
+
+    def configure_check_driver(self, *, bridge, caller, recovery_factory):
+        """Trusted startup dependencies; no launch or capture while configuring."""
+        from framework.lite.native_capture import NativeCaptureBridge
+        from framework.lite.native_check_driver import ProtectedCheckerCaller
+        from framework.adapters.native_service_recovery import NativeServiceRecoveryFactory
+        if (type(bridge) is not NativeCaptureBridge or type(caller) is not ProtectedCheckerCaller
+                or type(recovery_factory) is not NativeServiceRecoveryFactory or self._worker is None):
+            raise ValueError('fixed original checker dependencies required')
+        current=getattr(self,'_checker_dependencies',None)
+        value=dict(bridge=bridge,caller=caller,recovery_factory=recovery_factory)
+        if current is not None and (current['bridge'] is not bridge or current['caller'] is not caller
+                or current['recovery_factory'] is not recovery_factory):
+            raise ValueError('original checker dependencies cannot be replaced')
+        self._checker_dependencies=value
+        if self._controller.original_provenance().get('execution') is not None:self._bind_checker()
+
+    def _bind_checker(self):
+        value=getattr(self,'_checker_dependencies',None)
+        if value is None:return
+        self._controller.configure_native_capture(bridge=value['bridge'])
+        self._controller.configure_native_check_driver(caller=value['caller'],recovery_factory=value['recovery_factory'],**self._worker)
+
+    def tick_checker(self):
+        return self._controller.tick_native_checker()
 
     def original_provenance(self):
         return self._controller.original_provenance()
