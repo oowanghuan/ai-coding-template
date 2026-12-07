@@ -1,0 +1,1676 @@
+{
+  "format": "v4-native-check-driver-validation-r2-runtime/1",
+  "role": "independent",
+  "started_at": "2026-12-07T18:22:36.553303+00:00",
+  "controller_sha256": "445febfd1e52e0b8860de869fa866dd95714a9746071262ece096e2242f41d02",
+  "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "manifest_sha256": "cdf82ca053431a0000cb86c5b9e6eadf9353579aceb1537c35ae116897e020c7",
+  "inputs": {
+    "format": "v4-native-check-driver-validation-r2-inputs/1",
+    "sha256": {
+      "check-driver-validation-harness.py": "93ee8be250e2d420cc56bbd8b530d9d59b9b8cb5586fc897cfc55fd6d147b18d",
+      "container-preflight.py": "9d8ffc374291be3cc198ced3642d6421a1fa6313fed8ad8db5f041fd78ca70aa",
+      "dependency-contract.json": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+      "node-validation-adapter.cjs": "567b8edac4737aaaf204611bcfea638234651e3aa083490c66a1a639e79bcd24",
+      "readonly-sentinel.txt": "43281ba0767d1acc7ccbdaa7ed10a4a98664b56134ba1766b0a0fca8a48fba1e",
+      "source/apps/resource-console/index.html": "5dad389343d35d0a9daee9b8bd29709d46b48f30a8eb9d93878eab1c29e4eab6",
+      "source/apps/resource-console/task-flow.js": "616fd5420e96a0a669ae7c1b3ed932b6d051dbfbfba96b6976f2bb7987407773",
+      "source/examples/protocol/in-progress.json": "7cf2fad959882203f00b74d8f15a79e4a6f1a8c524dfb7eaf5468a81e061013e",
+      "source/framework/adapters/__init__.py": "21092ba6faff3e8eec72838825c0e5c34e4937d284190429cec5ab9af592bc2a",
+      "source/framework/adapters/entries.py": "3dd40fc0261568c798a0ce6f2fb65a03c84e5fdd99ea25e39e36a8409856e855",
+      "source/framework/adapters/invocation.py": "e1a5d6277a6b0893d47f0ac2c6c7ae17b06423978b6a4ca790a43704cf897853",
+      "source/framework/adapters/native_cgroup.py": "a717075babb57bef2bf73bb204a762b3cbaf788d6788a7d479ef85669f881d8d",
+      "source/framework/adapters/native_service_recovery.py": "b9590cf92d9573941d5c20f7cdcc7a26e68ef0357764af65a6398975b61b0308",
+      "source/framework/adapters/preservation.py": "ac10e640bd2979c85b93c0d107b39f3728932ee0adaedc51bc4dc61ee7c1ceca",
+      "source/framework/adapters/reconciliation.py": "997e8b4173dca6b0f654a19eece169bc75b41147f9271138aade9f43d95022b9",
+      "source/framework/adapters/registry.py": "75023687943b7b86fbf979ea6b4c08a230f96b193892728c74e1265af4382ce6",
+      "source/framework/adapters/results.py": "8c9bf0774369c187a5d02ca53d7764760f9a067cb61599088293b7bc9805f534",
+      "source/framework/adapters/runspec.py": "5e799b9601d12b4a57f038b9afaae71a9fc44ac51394e1417c13bdbe130c5a96",
+      "source/framework/adapters/store_binding.py": "a8ecc044245119d6ed37ab40995f5dcec71f96dc2f2369ac11ae19f3f88bc7c2",
+      "source/framework/core/protocol.py": "7d4a73ca454dd1791f7ad76b1fb005edb7755cd38b6f3f79bf3358f81e724626",
+      "source/framework/lite/__init__.py": "0fca230f3a13c7b68ac9649054bb94f905540f982d2764e0780793d12b821fdd",
+      "source/framework/lite/console_bootstrap.py": "16bc8ac002228dbb91b44e26f3167ac8ca830cb4b32a021a278d29538f0c9f61",
+      "source/framework/lite/console_execution.py": "8f98f864b8caebacbee90d07652975dbd5d64de30a4fa812bba4f9eb4ca0ee15",
+      "source/framework/lite/console_fixture_launcher.py": "6e8fdb296a770df7c6fe1017d40109374683497ff1c8d509d17aa2f632ae7c98",
+      "source/framework/lite/console_flow.py": "a5aa9591745d20838457466206e4256d6de8bf83cd602ff43845fa569a143b95",
+      "source/framework/lite/console_native.py": "b3f721af6e7912d16a69f6d56d1a08c78b35a8e656082c5a9626a5746de5218a",
+      "source/framework/lite/console_native_app.py": "52da0d9076f380946acd244ecafb56d89d3b24f66535b5e9f498fdc45f983542",
+      "source/framework/lite/console_quality.py": "669b8767c078791a09bd8865ce3e3aa6fadbbe4b4343f347f42e9abd491cdd1a",
+      "source/framework/lite/console_resources.py": "07a246b901aca97bff80486bd29db5cd20fef2e258e23b6092b5e45784388769",
+      "source/framework/lite/console_server.py": "1d127b4a3262ef8a6b1432a9ce14a402141ab3b4a2dbe0d3dc3b7a659b3579d5",
+      "source/framework/lite/console_transport.py": "8bf6be780e698398b08b0523b1444b0b66ce6fdd474a68567b57be8d5beea9e6",
+      "source/framework/lite/delivery.py": "e3440bc77db3f15d097e88af8429581ea870b5a34afa40e6f7dee032d9b88b67",
+      "source/framework/lite/native_capture.py": "e2b67be15202353d7a3d2a5e0bf8808f89aa8f2cd67fa7db5b2c37364fd2be37",
+      "source/framework/lite/native_check_driver.py": "53c2901e801caa629170305dc240f7688a5dfd3720670466a523ad53b33a4de5",
+      "source/framework/lite/native_check_result.py": "cc73849e353230de82c64393620cfd7505506a87a0470d90003b2fda1e044459",
+      "source/framework/lite/native_completion.py": "47838809329245e6b3ef15aa9f9150f6c238c3cd919e63232ef5d916432ec29d",
+      "source/framework/lite/native_console.py": "936d8ab9d2c6b88567ba5fa6017bf4fbb81bec3174afd6c7b8b00788c5daf4fb",
+      "source/framework/lite/native_install.py": "200a53d2868727dd0d890cf43b097733d9743b6ec0221163074b572e69c4a575",
+      "source/framework/lite/native_task.py": "6978a0b3c02d0b46a819ff4b7c20259f05f6a62f7e899bfb50ae90c0f8eb5233",
+      "source/framework/lite/native_user_service.py": "830c9d738ea9ea6e2474ca17f6b3fe10f89dbac3b345e45c2f243bb11d252075",
+      "source/framework/local/bootstrap.py": "05d4810f9a748d9785a76598ea2bbd91a3b414d16cec43b71bff506b1c58afa8",
+      "source/framework/local/handoff.py": "c7e40599fbbf438a342d360adbfce5d9ae51b240a08fa4eca11b22ee30de666f",
+      "source/framework/local/intake.py": "099356eb2c97c0001722d1d419d2e24ac94980ef71b09cce4138d639ab3e1cfd",
+      "source/framework/local/launch_driver.py": "91fd5c807d0e760c354c54ddaec316ad5771c8a5ad9e1af84d8a8e017259d60d",
+      "source/framework/local/lifecycle.py": "2cc98efc8ded021a827fb32e97f41929601e2b5f61241bf023e869adb7635ee1",
+      "source/framework/local/linux_fixture_runner.py": "f0c018f8735ff13143ebb604b9f0ac8d2215b2a76a69586c7e8ebd0e16bd2c03",
+      "source/framework/local/runner.py": "c6b06a0fd06f543f25d576cd583df9a22c06b070f501368d7eb9a522aefb74df",
+      "source/framework/local/storage.py": "a10ff6d277ab12886adf673c69c5a23ce7b55788ae7d1682d4b379104ae55051",
+      "source/framework/local/store.py": "a61f344cab39bb7db61064314a51fd6a879ce4cbcafb7741049497eb404cb986",
+      "source/framework/local/task_authorization.py": "660c68f51d1358da1e8754aac8e1d7caaa492bb522f561f5ccb6fa185a388436",
+      "source/framework/local/task_registration.py": "9ac488fcb3a554f20df433aad467e25b3b79f20c829d9c8b7dc8fd23ae43966f",
+      "source/framework/quality/collector.py": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+      "source/framework/quality/expense_checker.py": "ddcdc61981200a743cc10f7648bf0c5389fe61a8d3e139aadd4499281c976c25",
+      "source/framework/quality/expense_checker_launcher.py": "41e7f659e0b9c1796b065c05b9036f7468a29914b6b831fdab1cf7b603fae409",
+      "source/framework/quality/gate.py": "58af8fbafcd110f0a99428f38fc8fd3ab7edbf4c390e905e88abc346efb6e5a5",
+      "source/framework/quality/linux_contract.py": "8ae0783dc3d916c1db39876fc79b62b2da08e3b0d1f12c0618907eb04736bc13",
+      "source/framework/recovery/checkpoint.py": "587d77708c6c3b237684f5390ba8f9b7ddbf9170d9a6fba6c3ce3f67d288b844",
+      "source/schemas/evidence.schema.json": "cbf12f8e4623f816b263eb86a10282634cfc6d951a5aabbe2734ede151bbd962",
+      "source/schemas/install-plan.schema.json": "b276d52b899267c431274a11e8d0880d72ffda43a399ba94cf1c2235d8f7ebdb",
+      "source/schemas/local-state.schema.json": "aae186335a1817c572e381c28982ebcdb701184606668774c91b5c74cc4789c9",
+      "source/schemas/protocol.schema.json": "b68e2410d419a49dc2c86eb671c076a88112b23a3fe8b9dd21754b8721782fcc",
+      "source/scripts/install_claude_tools.py": "db33efd523d66e0bd74f334c262d874a4d347befc84ca2a0db8c4deac979b86d",
+      "source/templates/project/BOOTSTRAP.md": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+      "source/templates/project/planned.json": "5b8bc2c8156c564dcf9361411c28c5c9ca745add73e2510363d32b892659a3e9",
+      "source/tests/adapters/test_native_cgroup.py": "1c18b59e049e11f0316ce52e8633a99728d0e0a0e0cc14211b5ab40926b2e9b1",
+      "source/tests/adapters/test_native_cgroup_stop.py": "6079ce18df7592cd6eb3f733ffc69c0447a82aee5d49ea74aca735a55740ff2d",
+      "source/tests/adapters/test_native_service_recovery.py": "9aea8c6ece1013f50140e50958e4d586feb6a52abdb6685762fbc4b831933612",
+      "source/tests/adapters/test_store_binding.py": "fb2998da74f0da345e0226a20267d88041d47510fe634f2260d594755001ddce",
+      "source/tests/console/native_check_driver_checks.js": "f25da38f97176d605e811f65e045c63cf1f601d20ddb5922562aa09155e42cc5",
+      "source/tests/console/native_completion_checks.js": "2fdb45fb28b07137877aa763bb3ce5e5ca340afda8fdcad5763c6d298844cfb4",
+      "source/tests/console/test_bootstrap.py": "f59fdca05dd47dc39be1338c1e1fe2f67e9617aecb5cd3c5c0ff1885e4612875",
+      "source/tests/console/test_execution_flow.py": "8ec40aed4e9df0d054c0860d0fc13d12a9562c45fcf3417388b1e39746b6381d",
+      "source/tests/console/test_fixture_launcher.py": "db504ee5c16f1b92a400b5bf73d2c355099a3c225beb6433f33a8cf0eb1cef5e",
+      "source/tests/console/test_native_capture.py": "8df4e79c0db96408c9863bddca0c4d5ac5e26b79025b61dd606d146bc670e47c",
+      "source/tests/console/test_native_cgroup_composition.py": "337b3e799bfe0158761c00b9dc9b884d3e002e16f77806046f3c4af01e997c0d",
+      "source/tests/console/test_native_check_driver.py": "642049df9d486625dc5024c90297d2799cf2d680b93a4ae1438840e3ed2c6972",
+      "source/tests/console/test_native_check_result.py": "8bdd6836db21ea26f8ad5074b1500f9dc5a0750688825eeeacacccf8d0a5f403",
+      "source/tests/console/test_native_completion.py": "cb39b4803b36ae0869f3fd184bc7fc153c7cf7eb703c5ada254bfc57cf7c2c21",
+      "source/tests/console/test_native_completion_ingress.py": "36dfb07133b1bc6447a2851e27bd4a4cdfcd608dd6cc17fd847793817ce41589",
+      "source/tests/console/test_native_console.py": "62d31f95abf5c187ba5204ce9015eff68b00e4332905f1742c8ab554244ff122",
+      "source/tests/console/test_native_flow.py": "9d5ebd91e9f9b0b8b11a11f068c39186df2cf5b81afe1e6a517d0d32bfbd2fb0",
+      "source/tests/console/test_native_install.py": "3d6ebe298978ce1884cffd756f4e6bf6afc4d8a75fd77fc9bd62ab043bb33fdb",
+      "source/tests/console/test_native_user_service.py": "7af33ebf7613eb076026abee0f2a15f11f5ed7377993801ff6076ed979cc0855",
+      "source/tests/lifecycle/test_lifecycle.py": "f86252a7b65812bed52bf9d73dfb1995aa771d994ab7958555eaf602fda430f9",
+      "source/tests/quality/fixtures/expense-cases.json": "ff1a764b547f1a0c80fe5b318d5156b2675446298cc104a8a0166da099a909ff",
+      "source/tests/quality/test_expense_checker.py": "863fee560c7098d4d91956211ea9f2035f27906c753ba18e97e671de1c2f996e",
+      "source/tests/quality/test_expense_checker_launcher.py": "cb3da0d0b31d41fce9438236efff9594816ae5681b7f78b04e5d917a75c6fd09",
+      "source/tests/worker_demo/test_lite_intake.py": "fd70e40ee96f71881b06bdec83386b3ac77653d77861cb73189dee6a213d1ca5",
+      "suite-contract.json": "81ab752e39173b9ee4a5733d207bb1e7002a2b924fe2aa8d621e620864532bea"
+    }
+  },
+  "state": "tests_observed",
+  "steps": [
+    {
+      "index": 0,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "image",
+        "inspect",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:22:36.569673+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "create",
+        "--name",
+        "v4-native-check-driver-validation-r2-20261207-independent-input",
+        "--label",
+        "v4.operation=v4-native-check-driver-validation-r2-20261207-independent-input",
+        "--label",
+        "v4.setup.nonce=3667a577c4d9447dbdee1c4b4252decc",
+        "--pull=never",
+        "--network=none",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:22:36.605671+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "5418488076b1d71563878e5fdb47e99a419cbc9c05118e8d9cdb20e00b5c22c2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "inspect",
+        "3d1fa0b7d7a6fc10a3c963e8b39052baaf73f37c8599931a8b74f638dbd04fce"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:22:36.638126+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "d498a5166bc34e6dfcd8b8a1fa573f3f8a2d5f6b2ef02273b6bf50ff6a5919d3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "cp",
+        "-",
+        "3d1fa0b7d7a6fc10a3c963e8b39052baaf73f37c8599931a8b74f638dbd04fce:/"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:22:36.660833+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "inspect",
+        "3d1fa0b7d7a6fc10a3c963e8b39052baaf73f37c8599931a8b74f638dbd04fce"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:22:36.698937+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "d498a5166bc34e6dfcd8b8a1fa573f3f8a2d5f6b2ef02273b6bf50ff6a5919d3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "diff",
+        "3d1fa0b7d7a6fc10a3c963e8b39052baaf73f37c8599931a8b74f638dbd04fce"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:22:36.717172+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "cedc4577b66adfcac6a4dabfd1964ea56d9b1781992debee2f4a2be33dab530e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 6,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "commit",
+        "3d1fa0b7d7a6fc10a3c963e8b39052baaf73f37c8599931a8b74f638dbd04fce"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:22:37.094071+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "2e075b01b1a8491e5d14f444c96a19ba7a97b192d05bde77b75f6b8c27921982",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 7,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "image",
+        "inspect",
+        "sha256:6125c52c5a2b75f9c6b697114d3dff8def446724faf0334a19b547dbdf9eaa5c"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:22:37.930789+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "0067e91e3c596b4dd70014e422d0849c7d55eec237c2a8b3dd6388d0102dd6a7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 8,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "inspect",
+        "3d1fa0b7d7a6fc10a3c963e8b39052baaf73f37c8599931a8b74f638dbd04fce"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:22:37.954411+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "d498a5166bc34e6dfcd8b8a1fa573f3f8a2d5f6b2ef02273b6bf50ff6a5919d3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 9,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "create",
+        "--name",
+        "v4-native-check-driver-validation-r2-20261207-independent",
+        "--label",
+        "v4.operation=v4-native-check-driver-validation-r2-20261207-independent",
+        "--pull=never",
+        "--label",
+        "v4.setup.nonce=3667a577c4d9447dbdee1c4b4252decc",
+        "--network=none",
+        "--read-only",
+        "--user",
+        "65534:65534",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=64",
+        "--memory=512m",
+        "--memory-swap=512m",
+        "--cpus=1",
+        "--shm-size=64m",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777",
+        "--hostname",
+        "v4-native-check-driver-validation-r2",
+        "--workdir",
+        "/tmp",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "--env",
+        "PATH=/usr/bin:/bin",
+        "--env",
+        "HOME=/tmp/home",
+        "--env",
+        "TMPDIR=/tmp",
+        "--env",
+        "LANG=C.UTF-8",
+        "--env",
+        "LC_ALL=C.UTF-8",
+        "--env",
+        "HOSTNAME=v4-native-check-driver-validation-r2",
+        "--env",
+        "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright",
+        "--env",
+        "PYTHONUNBUFFERED=1",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONNOUSERSITE=1",
+        "sha256:6125c52c5a2b75f9c6b697114d3dff8def446724faf0334a19b547dbdf9eaa5c",
+        "-I",
+        "-B",
+        "/input/container-preflight.py",
+        "cdf82ca053431a0000cb86c5b9e6eadf9353579aceb1537c35ae116897e020c7"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:22:37.972738+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "ef00ce88be988d37f3d220e22266e939a62259ae25fae8b9cc7151d3ab1778d3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 10,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "inspect",
+        "6654c0705ee48795a9bbbaa01c71ae1da7e9c3351c34ff9439a965f474c13592"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:22:38.004894+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "3ed3f156a30390e1d7032c1ef1b1071c9bbdbba04561530a969050ed787df3b1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 11,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "inspect",
+        "6654c0705ee48795a9bbbaa01c71ae1da7e9c3351c34ff9439a965f474c13592"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:22:38.026367+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "3ed3f156a30390e1d7032c1ef1b1071c9bbdbba04561530a969050ed787df3b1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 12,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "start",
+        "--attach",
+        "6654c0705ee48795a9bbbaa01c71ae1da7e9c3351c34ff9439a965f474c13592"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:22:38.044807+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "4f146775b98d14ad457e025b2d42994c41ace50c19ef1e57fd71f47b0a2976ac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 13,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "inspect",
+        "6654c0705ee48795a9bbbaa01c71ae1da7e9c3351c34ff9439a965f474c13592"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:23:10.458112+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "6ce82ba1037c4fc7bdb35a4072d6cc84281937d4ee6d04b3733c463c21aaec95",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 14,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "inspect",
+        "6654c0705ee48795a9bbbaa01c71ae1da7e9c3351c34ff9439a965f474c13592"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:23:10.488515+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "6ce82ba1037c4fc7bdb35a4072d6cc84281937d4ee6d04b3733c463c21aaec95",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 15,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "rm",
+        "6654c0705ee48795a9bbbaa01c71ae1da7e9c3351c34ff9439a965f474c13592"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:23:10.506662+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "ef00ce88be988d37f3d220e22266e939a62259ae25fae8b9cc7151d3ab1778d3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 16,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "inspect",
+        "3d1fa0b7d7a6fc10a3c963e8b39052baaf73f37c8599931a8b74f638dbd04fce"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:23:10.529121+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "d498a5166bc34e6dfcd8b8a1fa573f3f8a2d5f6b2ef02273b6bf50ff6a5919d3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 17,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "rm",
+        "3d1fa0b7d7a6fc10a3c963e8b39052baaf73f37c8599931a8b74f638dbd04fce"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:23:10.546726+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "5418488076b1d71563878e5fdb47e99a419cbc9c05118e8d9cdb20e00b5c22c2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 18,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "image",
+        "inspect",
+        "sha256:6125c52c5a2b75f9c6b697114d3dff8def446724faf0334a19b547dbdf9eaa5c"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:23:10.569331+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "0067e91e3c596b4dd70014e422d0849c7d55eec237c2a8b3dd6388d0102dd6a7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 19,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-check-driver-validation-r2/docker-config",
+        "image",
+        "rm",
+        "sha256:6125c52c5a2b75f9c6b697114d3dff8def446724faf0334a19b547dbdf9eaa5c"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T18:23:10.591890+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "2f9c564a8ead4cdfff1438275e6b0e92c10ff6adb03563adbbfb0b496a095766",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cid": "6654c0705ee48795a9bbbaa01c71ae1da7e9c3351c34ff9439a965f474c13592",
+  "seed_cid": "3d1fa0b7d7a6fc10a3c963e8b39052baaf73f37c8599931a8b74f638dbd04fce",
+  "derived_image": "sha256:6125c52c5a2b75f9c6b697114d3dff8def446724faf0334a19b547dbdf9eaa5c",
+  "ownership_nonce": "3667a577c4d9447dbdee1c4b4252decc",
+  "tests_passed": true,
+  "cleanup_confirmed": true,
+  "stopped_observed": true,
+  "candidate_host_imported": false,
+  "archive_sha256": "07a1b32eb9ed3dce921a7349ae7f48055de298d1ad5be0808c76afc7757886f9",
+  "seed_create_intent": true,
+  "seed_diff": [
+    "A /input",
+    "A /input/readonly-sentinel.txt",
+    "A /input/source",
+    "A /input/source/scripts",
+    "A /input/source/scripts/install_claude_tools.py",
+    "A /input/source/templates",
+    "A /input/source/templates/project",
+    "A /input/source/templates/project/BOOTSTRAP.md",
+    "A /input/source/templates/project/planned.json",
+    "A /input/source/tests",
+    "A /input/source/tests/lifecycle",
+    "A /input/source/tests/lifecycle/test_lifecycle.py",
+    "A /input/source/tests/quality",
+    "A /input/source/tests/quality/test_expense_checker.py",
+    "A /input/source/tests/quality/test_expense_checker_launcher.py",
+    "A /input/source/tests/quality/fixtures",
+    "A /input/source/tests/quality/fixtures/expense-cases.json",
+    "A /input/source/tests/worker_demo",
+    "A /input/source/tests/worker_demo/test_lite_intake.py",
+    "A /input/source/tests/adapters",
+    "A /input/source/tests/adapters/test_native_cgroup.py",
+    "A /input/source/tests/adapters/test_native_cgroup_stop.py",
+    "A /input/source/tests/adapters/test_native_service_recovery.py",
+    "A /input/source/tests/adapters/test_store_binding.py",
+    "A /input/source/tests/console",
+    "A /input/source/tests/console/test_native_console.py",
+    "A /input/source/tests/console/test_native_completion.py",
+    "A /input/source/tests/console/test_native_user_service.py",
+    "A /input/source/tests/console/test_native_completion_ingress.py",
+    "A /input/source/tests/console/test_execution_flow.py",
+    "A /input/source/tests/console/test_native_capture.py",
+    "A /input/source/tests/console/test_native_check_result.py",
+    "A /input/source/tests/console/test_native_install.py",
+    "A /input/source/tests/console/test_native_flow.py",
+    "A /input/source/tests/console/native_check_driver_checks.js",
+    "A /input/source/tests/console/native_completion_checks.js",
+    "A /input/source/tests/console/test_bootstrap.py",
+    "A /input/source/tests/console/test_fixture_launcher.py",
+    "A /input/source/tests/console/test_native_cgroup_composition.py",
+    "A /input/source/tests/console/test_native_check_driver.py",
+    "A /input/source/apps",
+    "A /input/source/apps/resource-console",
+    "A /input/source/apps/resource-console/index.html",
+    "A /input/source/apps/resource-console/task-flow.js",
+    "A /input/source/examples",
+    "A /input/source/examples/protocol",
+    "A /input/source/examples/protocol/in-progress.json",
+    "A /input/source/framework",
+    "A /input/source/framework/lite",
+    "A /input/source/framework/lite/native_check_result.py",
+    "A /input/source/framework/lite/native_user_service.py",
+    "A /input/source/framework/lite/console_native.py",
+    "A /input/source/framework/lite/console_native_app.py",
+    "A /input/source/framework/lite/native_capture.py",
+    "A /input/source/framework/lite/native_completion.py",
+    "A /input/source/framework/lite/native_install.py",
+    "A /input/source/framework/lite/console_flow.py",
+    "A /input/source/framework/lite/console_resources.py",
+    "A /input/source/framework/lite/native_console.py",
+    "A /input/source/framework/lite/native_task.py",
+    "A /input/source/framework/lite/__init__.py",
+    "A /input/source/framework/lite/console_execution.py",
+    "A /input/source/framework/lite/console_quality.py",
+    "A /input/source/framework/lite/console_transport.py",
+    "A /input/source/framework/lite/native_check_driver.py",
+    "A /input/source/framework/lite/console_bootstrap.py",
+    "A /input/source/framework/lite/console_fixture_launcher.py",
+    "A /input/source/framework/lite/console_server.py",
+    "A /input/source/framework/lite/delivery.py",
+    "A /input/source/framework/local",
+    "A /input/source/framework/local/task_authorization.py",
+    "A /input/source/framework/local/bootstrap.py",
+    "A /input/source/framework/local/handoff.py",
+    "A /input/source/framework/local/launch_driver.py",
+    "A /input/source/framework/local/linux_fixture_runner.py",
+    "A /input/source/framework/local/store.py",
+    "A /input/source/framework/local/task_registration.py",
+    "A /input/source/framework/local/intake.py",
+    "A /input/source/framework/local/lifecycle.py",
+    "A /input/source/framework/local/runner.py",
+    "A /input/source/framework/local/storage.py",
+    "A /input/source/framework/quality",
+    "A /input/source/framework/quality/collector.py",
+    "A /input/source/framework/quality/expense_checker.py",
+    "A /input/source/framework/quality/expense_checker_launcher.py",
+    "A /input/source/framework/quality/gate.py",
+    "A /input/source/framework/quality/linux_contract.py",
+    "A /input/source/framework/recovery",
+    "A /input/source/framework/recovery/checkpoint.py",
+    "A /input/source/framework/adapters",
+    "A /input/source/framework/adapters/__init__.py",
+    "A /input/source/framework/adapters/invocation.py",
+    "A /input/source/framework/adapters/native_cgroup.py",
+    "A /input/source/framework/adapters/native_service_recovery.py",
+    "A /input/source/framework/adapters/preservation.py",
+    "A /input/source/framework/adapters/reconciliation.py",
+    "A /input/source/framework/adapters/registry.py",
+    "A /input/source/framework/adapters/store_binding.py",
+    "A /input/source/framework/adapters/entries.py",
+    "A /input/source/framework/adapters/results.py",
+    "A /input/source/framework/adapters/runspec.py",
+    "A /input/source/framework/core",
+    "A /input/source/framework/core/protocol.py",
+    "A /input/source/schemas",
+    "A /input/source/schemas/local-state.schema.json",
+    "A /input/source/schemas/protocol.schema.json",
+    "A /input/source/schemas/evidence.schema.json",
+    "A /input/source/schemas/install-plan.schema.json",
+    "A /input/suite-contract.json",
+    "A /input/check-driver-validation-harness.py",
+    "A /input/container-preflight.py",
+    "A /input/dependency-contract.json",
+    "A /input/input-manifest.json",
+    "A /input/node-validation-adapter.cjs"
+  ],
+  "seed_never_started_observed": true,
+  "test_create_intent": true,
+  "boundary_inspect_passed": true,
+  "container_attach_exit_code": 0,
+  "exit_observation": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-07T18:22:38.070129843Z",
+    "FinishedAt": "2026-12-07T18:23:10.443049886Z"
+  },
+  "receipt": {
+    "actual_engine": "Node",
+    "browser_execution": false,
+    "bwrap_execution": false,
+    "captured_stderr": "",
+    "captured_stdout": "",
+    "cgroup_effects": false,
+    "checker_transport": "synthetic_service_kernel_checker_and_recovery_observer",
+    "cleanup_confirmed": true,
+    "collector_execution": false,
+    "dbus_execution": false,
+    "dependency_origins": {
+      "attr": "/usr/local/lib/python3.12/dist-packages/attr/__init__.py",
+      "attrs": "/usr/local/lib/python3.12/dist-packages/attrs/__init__.py",
+      "jsonschema": "/usr/local/lib/python3.12/dist-packages/jsonschema/__init__.py",
+      "jsonschema_specifications": "/usr/local/lib/python3.12/dist-packages/jsonschema_specifications/__init__.py",
+      "referencing": "/usr/local/lib/python3.12/dist-packages/referencing/__init__.py",
+      "rpds": "/usr/local/lib/python3.12/dist-packages/rpds/__init__.py",
+      "typing_extensions": "/usr/local/lib/python3.12/dist-packages/typing_extensions.py"
+    },
+    "elapsed_seconds": 32.265,
+    "engineering_accepted": false,
+    "errors": 0,
+    "execution_admitted": false,
+    "expected_failures": 0,
+    "failed": 0,
+    "format": "v4-native-check-driver-validation-r2/1",
+    "gate_execution": false,
+    "generic_worker_admitted": false,
+    "http_execution": false,
+    "input_hashes_unchanged": true,
+    "installation_performed": false,
+    "javascript_expected_count": 14,
+    "javascript_suites": [
+      {
+        "actual_engine": {
+          "arch": "arm64",
+          "engine": "Node",
+          "format": "v4-native-check-driver-js-engine/1",
+          "legacy_console_receipt_engine_label": "QuickJS literal retained from original test; actual execution is Node",
+          "platform": "linux",
+          "suite": "check_driver",
+          "version": "v24.22.1"
+        },
+        "argv": [
+          "/usr/local/lib/python3.12/dist-packages/playwright/driver/node",
+          "--jitless",
+          "/input/node-validation-adapter.cjs",
+          "check_driver"
+        ],
+        "exit_code": 0,
+        "node_sha256": "c8c5721679d8d1a09e9987e345d5f9a64899bb85f7a384783ba8a93e6e62348a",
+        "pid": 5631,
+        "process_group_cleanup": true,
+        "state": "returned",
+        "stderr": "",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "{\"format\":\"v4-native-check-driver-js-engine/1\",\"engine\":\"Node\",\"version\":\"v24.22.1\",\"platform\":\"linux\",\"arch\":\"arm64\",\"suite\":\"check_driver\",\"legacy_console_receipt_engine_label\":\"QuickJS literal retained from original test; actual execution is Node\"}\nCHECK DRIVER PASS first confirmation starts checking and second confirmation submits original task\nCHECK DRIVER PASS checking refresh never dispatches or duplicates a checker\nCHECK DRIVER PASS unresolved read does not clear original lost confirmation\nCHECK DRIVER PASS checking cannot claim completion or grant actions\nCHECK DRIVER PASS expired or revoked original grant does not allow new check confirmation\nCHECK DRIVER PASS flow uncertainty remains independent of checker status\nCHECK DRIVER PASS restart checking keeps original operation and cannot become new launch\nCHECK DRIVER PASS missing transport never configures checker capability\n{\"native_check_driver_checks\":8,\"passed\":8,\"failed\":0,\"real_native_execution\":false,\"real_browser_execution\":false,\"engineering_accepted\":false}\n",
+        "stdout_bytes": 1040,
+        "stdout_sha256": "d5ef1f2137f00d1eaeeac2def056213cffaaaf86fe83257f22dcd53ac7314147",
+        "suite": "check_driver",
+        "summary": {
+          "engineering_accepted": false,
+          "failed": 0,
+          "native_check_driver_checks": 8,
+          "passed": 8,
+          "real_browser_execution": false,
+          "real_native_execution": false
+        },
+        "truncated": false
+      },
+      {
+        "actual_engine": {
+          "arch": "arm64",
+          "engine": "Node",
+          "format": "v4-native-check-driver-js-engine/1",
+          "legacy_console_receipt_engine_label": "QuickJS literal retained from original test; actual execution is Node",
+          "platform": "linux",
+          "suite": "completion",
+          "version": "v24.22.1"
+        },
+        "argv": [
+          "/usr/local/lib/python3.12/dist-packages/playwright/driver/node",
+          "--jitless",
+          "/input/node-validation-adapter.cjs",
+          "completion"
+        ],
+        "exit_code": 0,
+        "node_sha256": "c8c5721679d8d1a09e9987e345d5f9a64899bb85f7a384783ba8a93e6e62348a",
+        "pid": 5640,
+        "process_group_cleanup": true,
+        "state": "returned",
+        "stderr": "",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "{\"format\":\"v4-native-check-driver-js-engine/1\",\"engine\":\"Node\",\"version\":\"v24.22.1\",\"platform\":\"linux\",\"arch\":\"arm64\",\"suite\":\"completion\",\"legacy_console_receipt_engine_label\":\"QuickJS literal retained from original test; actual execution is Node\"}\nCOMPLETION PASS exact completion request preserves unresolved source and original handle\nCOMPLETION PASS other unknown stages remain disabled\nCOMPLETION PASS each completion prerequisite must be exact\nCOMPLETION PASS original flow reconciliation and consistency locks remain\nCOMPLETION PASS lost collection remains sticky despite completion ready reads\nCOMPLETION PASS completion cannot replace original operation or observed artifact\n{\"native_completion_checks\":6,\"passed\":6,\"failed\":0,\"real_native_execution\":false,\"real_browser_execution\":false,\"engineering_accepted\":false}\n",
+        "stdout_bytes": 828,
+        "stdout_sha256": "4e671d4ba0f449a352b967ad920021dd3192a7ebb28c0c141a049c667e302730",
+        "suite": "completion",
+        "summary": {
+          "engineering_accepted": false,
+          "failed": 0,
+          "native_completion_checks": 6,
+          "passed": 6,
+          "real_browser_execution": false,
+          "real_native_execution": false
+        },
+        "truncated": false
+      }
+    ],
+    "javascript_unique_count": 14,
+    "linux_fixture_runner_execution": false,
+    "native_process_execution": false,
+    "node_sha256": "c8c5721679d8d1a09e9987e345d5f9a64899bb85f7a384783ba8a93e6e62348a",
+    "owned_process_regression_enabled": true,
+    "passed": 94,
+    "provider_live": false,
+    "proxy_socket_execution": false,
+    "raw_failure_tracebacks": [],
+    "raw_failure_tracebacks_truncated": false,
+    "raw_output_limit_bytes_per_stream": 16384,
+    "real_checker_execution": false,
+    "remaining_children_gone": true,
+    "service_execution": false,
+    "skipped": 0,
+    "source_module_origins": {
+      "framework.adapters": "source/framework/adapters/__init__.py",
+      "framework.adapters.entries": "source/framework/adapters/entries.py",
+      "framework.adapters.invocation": "source/framework/adapters/invocation.py",
+      "framework.adapters.native_cgroup": "source/framework/adapters/native_cgroup.py",
+      "framework.adapters.native_service_recovery": "source/framework/adapters/native_service_recovery.py",
+      "framework.adapters.preservation": "source/framework/adapters/preservation.py",
+      "framework.adapters.reconciliation": "source/framework/adapters/reconciliation.py",
+      "framework.adapters.registry": "source/framework/adapters/registry.py",
+      "framework.adapters.results": "source/framework/adapters/results.py",
+      "framework.adapters.runspec": "source/framework/adapters/runspec.py",
+      "framework.adapters.store_binding": "source/framework/adapters/store_binding.py",
+      "framework.core.protocol": "source/framework/core/protocol.py",
+      "framework.lite": "source/framework/lite/__init__.py",
+      "framework.lite.console_bootstrap": "source/framework/lite/console_bootstrap.py",
+      "framework.lite.console_execution": "source/framework/lite/console_execution.py",
+      "framework.lite.console_fixture_launcher": "source/framework/lite/console_fixture_launcher.py",
+      "framework.lite.console_flow": "source/framework/lite/console_flow.py",
+      "framework.lite.console_native": "source/framework/lite/console_native.py",
+      "framework.lite.console_native_app": "source/framework/lite/console_native_app.py",
+      "framework.lite.console_quality": "source/framework/lite/console_quality.py",
+      "framework.lite.console_resources": "source/framework/lite/console_resources.py",
+      "framework.lite.console_server": "source/framework/lite/console_server.py",
+      "framework.lite.console_transport": "source/framework/lite/console_transport.py",
+      "framework.lite.delivery": "source/framework/lite/delivery.py",
+      "framework.lite.native_capture": "source/framework/lite/native_capture.py",
+      "framework.lite.native_check_driver": "source/framework/lite/native_check_driver.py",
+      "framework.lite.native_check_result": "source/framework/lite/native_check_result.py",
+      "framework.lite.native_completion": "source/framework/lite/native_completion.py",
+      "framework.lite.native_console": "source/framework/lite/native_console.py",
+      "framework.lite.native_install": "source/framework/lite/native_install.py",
+      "framework.lite.native_task": "source/framework/lite/native_task.py",
+      "framework.lite.native_user_service": "source/framework/lite/native_user_service.py",
+      "framework.local.bootstrap": "source/framework/local/bootstrap.py",
+      "framework.local.handoff": "source/framework/local/handoff.py",
+      "framework.local.intake": "source/framework/local/intake.py",
+      "framework.local.launch_driver": "source/framework/local/launch_driver.py",
+      "framework.local.lifecycle": "source/framework/local/lifecycle.py",
+      "framework.local.runner": "source/framework/local/runner.py",
+      "framework.local.storage": "source/framework/local/storage.py",
+      "framework.local.store": "source/framework/local/store.py",
+      "framework.local.task_authorization": "source/framework/local/task_authorization.py",
+      "framework.local.task_registration": "source/framework/local/task_registration.py",
+      "framework.quality.expense_checker": "source/framework/quality/expense_checker.py",
+      "framework.quality.expense_checker_launcher": "source/framework/quality/expense_checker_launcher.py",
+      "framework.quality.gate": "source/framework/quality/gate.py",
+      "framework.recovery.checkpoint": "source/framework/recovery/checkpoint.py",
+      "scripts.install_claude_tools": "source/scripts/install_claude_tools.py"
+    },
+    "source_scope": "fixed_native_checker_driver_and_original_completion",
+    "source_sha": "27bba74cc0be58c323625b6b3e5550e20a97c467",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "temporary_fixture_cleanup": true,
+    "test_count": 94,
+    "unexpected_successes": 0,
+    "unit_cases": [
+      {
+        "name": "test_native_check_driver.NativeCheckDriverTests.test_business_failed_six_case_result_remains_failed_without_recovery",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.NativeCheckDriverTests.test_capture_response_loss_keeps_original_attempt_and_no_checker",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.NativeCheckDriverTests.test_changed_trusted_dependency_does_not_adopt_new_review",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.NativeCheckDriverTests.test_expired_original_grant_denies_first_intent_and_new_effects",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.NativeCheckDriverTests.test_first_collect_only_confirms_then_tick_captures_and_checks_without_relaunch",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.NativeCheckDriverTests.test_grant_expiring_after_confirmation_retains_unknown_without_capture",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.NativeCheckDriverTests.test_missing_dependency_and_provenance_downgrade_are_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.NativeCheckDriverTests.test_original_service_expiry_clips_checker_registration",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.NativeCheckDriverTests.test_persistence_failure_blocks_rebinding_and_cannot_publish_memory_success",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.NativeCheckDriverTests.test_real_facade_tick_is_after_request_and_not_part_of_get",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.NativeCheckDriverTests.test_restart_completed_submission_replays_without_new_grant_or_effect",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.NativeCheckDriverTests.test_restart_original_pending_launch_never_resends",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.NativeCheckDriverTests.test_spawn_response_loss_is_sticky_and_tick_does_not_retry",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.NativeCheckDriverTests.test_status_and_repeated_confirmation_never_dispatch_again",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.NativeCheckDriverTests.test_ui_projection_cannot_claim_action_while_checking",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.NativeCheckDriverTests.test_unknown_checker_never_configs_completion_or_recovers",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.ProtectedCheckerCallerTests.test_bounded_raw_overflow_is_explicit_and_preserved",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.ProtectedCheckerCallerTests.test_cleanup_errors_keep_raw_without_eof_or_reap_claim",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.ProtectedCheckerCallerTests.test_expiry_terminates_original_handle_and_never_observes_success",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.ProtectedCheckerCallerTests.test_original_grant_and_deployment_window_cannot_be_extended",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.ProtectedCheckerCallerTests.test_post_persistence_expiry_prevents_spawn_and_preserves_original_intent",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_check_driver.ProtectedCheckerCallerTests.test_reopen_without_original_returned_process_is_unknown_not_new_launch",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_service_recovery.NativeServiceRecoveryTests.test_boundary_review_cannot_be_sandbox_or_source_only_go",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_service_recovery.NativeServiceRecoveryTests.test_capture_partial_and_v1_observation_do_not_become_strong",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_service_recovery.NativeServiceRecoveryTests.test_changed_original_checkpoint_export_is_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_service_recovery.NativeServiceRecoveryTests.test_changed_original_reservation_or_raw_domain_is_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_service_recovery.NativeServiceRecoveryTests.test_changed_workspace_after_capture_is_not_sealed_by_review",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_service_recovery.NativeServiceRecoveryTests.test_duplicate_review_key_and_relative_traversal_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_service_recovery.NativeServiceRecoveryTests.test_each_required_boundary_obligation_is_required",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_service_recovery.NativeServiceRecoveryTests.test_external_review_changes_between_two_reads_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_service_recovery.NativeServiceRecoveryTests.test_original_external_evidence_missing_changed_or_symlink_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_service_recovery.NativeServiceRecoveryTests.test_original_recovery_controller_cas_and_historical_replay",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_service_recovery.NativeServiceRecoveryTests.test_original_request_observation_repeat_is_readonly_and_deterministic",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_service_recovery.NativeServiceRecoveryTests.test_review_raw_changed_without_external_pin_is_not_adopted",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_service_recovery.NativeServiceRecoveryTests.test_same_source_different_policy_or_service_generation_is_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_service_recovery.NativeServiceRecoveryTests.test_source_drift_even_with_other_correct_review_fields_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_service_recovery.NativeServiceRecoveryTests.test_terminal_unknown_cannot_be_upgraded_by_boundary_review",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_service_recovery.NativeServiceRecoveryTests.test_wrong_request_identity_and_checkpoint_pin_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_actual_same_task_higher_fence_restore_and_single_submission",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_changed_artifact_after_restoration_cannot_submit",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_claim_lost_response_keeps_one_assignment_and_original_payload",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_complete_restore_lost_response_can_be_observed_without_rewriting",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_completion_ready_preserves_unresolved_source_and_dto_only_allows_exact_case",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_current_original_invocation_unknown_cannot_bypass_button_through_collect",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_determinate_failed_checks_do_not_reconcile_or_claim",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_expired_grant_blocks_new_reconciliation",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_failed_committed_result_adoption_never_projects_unpersisted_resolution",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_missing_or_unverifiable_checker_cannot_recover",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_new_write_needs_current_finite_grant_but_completed_replay_does_not",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_partial_restore_start_receipt_is_not_a_complete_handoff",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_paused_budget_and_replaced_grant_block_new_effect",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_pending_complete_effect_read_does_not_mutate_provenance_or_enable_button",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_persistence_failure_is_before_effect_and_cannot_be_retried_in_memory",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_reconciliation_lost_response_adopts_only_original_committed_receipt",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_reopen_binds_same_dependencies_and_never_relaunches",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_submit_response_loss_keeps_one_original_delivery",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_trusted_app_forwards_exact_dependencies_without_new_public_route",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_unresolved_observer_leaves_original_attempt_without_retry",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion.NativeCompletionTests.test_version_downgrade_spec_change_and_attempt_deletion_rejected",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion_ingress.NativeCompletionIngressTests.test_blocked_owner_does_not_reset_through_facade",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion_ingress.NativeCompletionIngressTests.test_changed_captured_original_refuses_before_completion_journal",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion_ingress.NativeCompletionIngressTests.test_closed_forked_or_expired_service_facade_never_reaches_controller",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion_ingress.NativeCompletionIngressTests.test_expired_original_grant_refuses_without_provenance_change",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion_ingress.NativeCompletionIngressTests.test_fresh_execution_and_missing_capture_refuse_before_configuration",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion_ingress.NativeCompletionIngressTests.test_new_trusted_method_is_not_an_http_action",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion_ingress.NativeCompletionIngressTests.test_no_original_executor_cannot_bind_or_start_one",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion_ingress.NativeCompletionIngressTests.test_read_clock_advancing_does_not_reject_unchanged_original_store",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion_ingress.NativeCompletionIngressTests.test_real_facades_bind_original_executor_then_original_controlled_submit",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion_ingress.NativeCompletionIngressTests.test_real_store_revision_change_during_capture_replay_still_refuses",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion_ingress.NativeCompletionIngressTests.test_restore_uses_read_recovered_executor_once_and_keeps_original_launch",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_completion_ingress.NativeCompletionIngressTests.test_unreturned_completion_step_cannot_be_reconfigured_or_retried",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_console.NativeConsoleCompositionTests.test_body_error_is_not_suppressed_by_boundary",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_console.NativeConsoleCompositionTests.test_capability_returned_only_once_and_never_in_assets",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_console.NativeConsoleCompositionTests.test_finite_poll_limit_and_invalid_budget",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_console.NativeConsoleCompositionTests.test_install_restore_failure_does_not_bind_or_retry",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_console.NativeConsoleCompositionTests.test_invalid_port_or_partial_launcher_refused_without_effects",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_console.NativeConsoleCompositionTests.test_lifetime_closes_listener_before_original_app_and_boundary",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_console.NativeConsoleCompositionTests.test_listener_failure_closes_original_app_without_retry",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_console.NativeConsoleCompositionTests.test_missing_boundary_refused_before_assets_or_installation",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_console.NativeConsoleCompositionTests.test_no_fixture_execution_or_installation_api_exposed",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_console.NativeConsoleCompositionTests.test_original_authorization_forwarded_without_manufacture",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_console.NativeConsoleCompositionTests.test_original_installation_inputs_default_execution_disabled",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_console.NativeConsoleCompositionTests.test_original_launcher_worker_forwarded_together",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_console.NativeConsoleCompositionTests.test_stop_only_stops_accepts",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_console.NativeConsoleCompositionTests.test_trusted_capture_and_completion_facade_preserve_dependencies",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_console.NativeConsoleCompositionTests.test_trusted_facade_refuses_closed_or_inherited_lifetime",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_user_service.NativeUserServiceCompositionTests.test_fixed_layout_journal_before_effect_and_four_records_retained",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_user_service.NativeUserServiceCompositionTests.test_layout_response_loss_retains_intent_inode_and_never_adopts",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_user_service.NativeUserServiceCompositionTests.test_no_serving_boundary_no_layout_or_listener",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_user_service.NativeUserServiceCompositionTests.test_old_cross_delegation_membership_refused_before_intent",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_user_service.NativeUserServiceCompositionTests.test_previous_layout_intent_blocks_before_move_and_no_new_id",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_user_service.NativeUserServiceCompositionTests.test_product_entry_composes_original_native_console_without_automatic_operations",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_user_service.NativeUserServiceCompositionTests.test_session_deadline_fork_generation_drift_refuse_new_actions",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_native_user_service.NativeUserServiceCompositionTests.test_wrong_pin_or_expired_original_observation_has_no_layout_effect",
+        "outcome": "passed",
+        "passed": true
+      }
+    ],
+    "worker_execution_scope": "fixed_capture_fixture_python"
+  },
+  "preflight": {
+    "candidate_loaded": false,
+    "checks": {
+      "assigned_addresses_only_loopback": true,
+      "bounded_directory_entries": true,
+      "bounded_total_input": true,
+      "bounded_writable_tmpfs_types": true,
+      "dependency_bytes_match_cached_wheels": true,
+      "dependency_directory_no_links": true,
+      "dependency_file_count_bounded": true,
+      "dependency_paths_fixed": true,
+      "dependency_payload_exact_set": true,
+      "dependency_site_canonical": true,
+      "dependency_versions_match_cached_wheels": true,
+      "effective_caps_zero": true,
+      "exact_input_hashes": true,
+      "exact_recursive_input_set": true,
+      "explicit_clean_environment": true,
+      "fixed_dependency_contract": true,
+      "fixed_directory_shape": true,
+      "fixed_entry_and_manifest_pin": true,
+      "fixed_nonroot_identity": true,
+      "fixed_readonly_sentinel": true,
+      "host_paths_and_sockets_absent": true,
+      "inputs_still_fixed": true,
+      "ipv4_route_header": true,
+      "ipv4_routes_only_lo": true,
+      "ipv6_route_shape": true,
+      "ipv6_routes_only_lo": true,
+      "linux_runtime": true,
+      "literal_connect_unreachable": true,
+      "manifest_fixed_required_files": true,
+      "manifest_fixed_scope": true,
+      "manifest_hash_shape": true,
+      "manifest_pinned": true,
+      "manifest_safe_paths": true,
+      "manifest_shape": true,
+      "no_credential_variables": true,
+      "no_host_home_mountpoints": true,
+      "no_linked_input_directories": true,
+      "no_new_privileges": true,
+      "no_unknown_input_files": true,
+      "preflight_only_self_pid_one": true,
+      "proc_dev_16_unsigned_counters": true,
+      "proc_dev_headers": true,
+      "proc_dev_row_shape": true,
+      "proc_dev_unique_names": true,
+      "proc_only_lo_or_observed_idle_tunnels": true,
+      "root_and_input_readonly": true,
+      "sentinel_denied_unchanged": true
+    },
+    "chromium_inner_sandbox_verified": false,
+    "failure": null,
+    "format": "v4-native-check-driver-validation-r2-container-preflight/1",
+    "native_boundary_admitted": false,
+    "nested_namespace_tested": false,
+    "observations": {
+      "architecture": "aarch64",
+      "assigned_addresses": [
+        {
+          "address": "127.0.0.1",
+          "interface": "lo"
+        },
+        {
+          "address": "::1",
+          "interface": "lo"
+        }
+      ],
+      "dependency_contract_sha256": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+      "dependency_files_checked": 118,
+      "dependency_versions": {
+        "attrs": "25.4.0",
+        "jsonschema": "4.25.1",
+        "jsonschema-specifications": "2025.9.1",
+        "referencing": "0.36.2",
+        "rpds-py": "0.27.1",
+        "typing_extensions": "4.16.0"
+      },
+      "environment_names": [
+        "HOME",
+        "HOSTNAME",
+        "LANG",
+        "LC_ALL",
+        "PATH",
+        "PLAYWRIGHT_BROWSERS_PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONNOUSERSITE",
+        "PYTHONUNBUFFERED",
+        "TMPDIR"
+      ],
+      "gid": 65534,
+      "ipv4_routes": [],
+      "ipv6_routes": [
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000001",
+          "80",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00000000",
+          "00000002",
+          "00000000",
+          "80200001",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ]
+      ],
+      "literal_connect_result": "ENETUNREACH",
+      "pid": 1,
+      "platform": "linux",
+      "preflight_visible_pids": [
+        "1"
+      ],
+      "proc_counters": {
+        "erspan0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gretap0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6tnl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "lo": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "sit0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "tunl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "python": "3.12.3",
+      "sentinel_write_error": "EACCES",
+      "uid": 65534,
+      "writable_mountpoints": [
+        "/tmp",
+        "/dev/shm"
+      ]
+    },
+    "passed": true
+  },
+  "inputs_unchanged": true,
+  "cleanup": {
+    "v4-native-check-driver-validation-r2-20261207-independent": {
+      "cid": "6654c0705ee48795a9bbbaa01c71ae1da7e9c3351c34ff9439a965f474c13592",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-native-check-driver-validation-r2-20261207-independent-input": {
+      "cid": "3d1fa0b7d7a6fc10a3c963e8b39052baaf73f37c8599931a8b74f638dbd04fce",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:6125c52c5a2b75f9c6b697114d3dff8def446724faf0334a19b547dbdf9eaa5c",
+      "removed": true
+    }
+  },
+  "finished_at": "2026-12-07T18:23:10.614822+00:00"
+}

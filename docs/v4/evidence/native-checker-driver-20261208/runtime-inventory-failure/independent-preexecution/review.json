@@ -1,0 +1,31 @@
+{
+  "checker_runtime_admitted": false,
+  "conditions": [
+    "Root executes once with password only through non-echo controlling TTY; no password argv/environment/files/log.",
+    "Retain incomplete output and unknown without retry or identity replacement.",
+    "Source inventory oversized/changed/error is a failed observation, never authorization to widen accepted manager limits.",
+    "A returned or absent metadata result does not admit any checker or prove global path unused."
+  ],
+  "controller_sha256": "e118bb0a92f6e13254c718fca5f841b2b4a1b950856618630e96ca5fcdaa4112",
+  "decision": "GO_FIXED_CHECKER_RUNTIME_INVENTORY_READONLY_ONCE",
+  "inspector_independent_source_review_sha256": "c583ec1274f7a742ff62ad0e9ad2f888060323ddd1fd1d2710148f413c0bce2b",
+  "inspector_independent_source_reviewer": "/root",
+  "remote_source_seconds": 90,
+  "reviewer": "/root/independent_issue15",
+  "scope": "One fixed read-only existing Ubuntu node observation: two literal library trees, two binary hashes and five root metadata entries. No candidate imports, installation, chmod, service, checker, provider, canary or root activation.",
+  "sender_author": "/root",
+  "sender_executed_during_review": false,
+  "sender_review_scope": "Fixed stdin source hash, exact SSH argv/environment, original once intent, bounded nonblocking transport, original raw streams/unknown retention and client-only cleanup.",
+  "sender_seconds_after_intent": 120,
+  "slots_observed_absent": [
+    "readonly-intent.json",
+    "readonly-result.json",
+    "readonly-stdout.log",
+    "readonly-stderr.log"
+  ],
+  "source_imported_during_review": false,
+  "source_sha256": "391b445eeebdb04d9530e73012b06534d33027e803ebd05b8dbd8f667ddd8fe7",
+  "ssh_client_cleanup_seconds": 2,
+  "stderr_limit_bytes": 16384,
+  "stdout_limit_bytes": 16777216
+}

@@ -1,0 +1,49 @@
+{
+  "binary_observations": {
+    "/usr/bin/bwrap": {
+      "kind": "file",
+      "sha256": "523da3e7399044be5163aee6f57a77a6bef7454376e28f0a0627920bae1b76b6",
+      "size": 80424
+    },
+    "/usr/bin/python3.14": {
+      "kind": "file",
+      "sha256": "b8d8288faefdd300201f43fcf00f6f539a27218eeed3a3dff5ab10b9c4c99700",
+      "size": 7481192
+    }
+  },
+  "complete": true,
+  "error": null,
+  "format": "protected-checker-runtime-readonly/1",
+  "inventory_bytes": 580839,
+  "inventory_entries": 4015,
+  "inventory_sha256": "aca05f10c8b18bd3d3c903ea04f49cf68f69aa95309069d39762772af204cede",
+  "library_bytes": 504423595,
+  "roots": {
+    "/home/ubuntu/.local/state/v4-setup/native-first-delivery-checker-20261207": {
+      "state": "absent_unverified"
+    },
+    "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-20261207": {
+      "state": "absent_unverified"
+    },
+    "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-gate-eof-20261207": {
+      "state": "absent_unverified"
+    },
+    "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-parent-death-20261207": {
+      "state": "absent_unverified"
+    },
+    "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207": {
+      "state": "absent_unverified"
+    }
+  },
+  "runtime_admission": false,
+  "decision": "READONLY_HASH_INVENTORY_OBSERVED_NOT_RUNTIME_ADMISSION",
+  "source_sha256": "57395f934908167d1a6d8b12d242731af53a80a07c87bd78e9cc232c9771d72e",
+  "controller_sha256": "fdc8948a64aee778dc7069a5ab49b476370ea71b2a20f6aebab1254afddd90dc",
+  "intent_sha256": "c4710f4426e13e7ee262185ae4a5fa92e0c52fc5241b20a95e1d3372a7920438",
+  "result_sha256": "034a36ca9d679e7feb761533fc8e4e65ca91e85b11027c5138213c46e5a1ba74",
+  "stdout_sha256": "4d0422be022d738915311a2500d10dbc74fd000c3dfe42106bc5482e5774f791",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "metadata_stdout_sha256": "b61123679d5076df09a31d16a5c1da71c85606caa8e3a18bb73db8c35fe024e5",
+  "original_failed_inventory_preserved": true,
+  "remote_execution_by_reviewer": false
+}

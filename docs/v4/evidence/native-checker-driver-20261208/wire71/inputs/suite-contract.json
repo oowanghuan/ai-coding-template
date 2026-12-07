@@ -1,0 +1,148 @@
+{
+  "expected_test_count": 71,
+  "format": "v4-native-tool-entry-wire-validation-suites/1",
+  "source_sha": "c9b14dacf983d57f14ac1a62e9f87bb1190850ed233ae4d31cbc70807ae79c7f",
+  "suites": [
+    {
+      "class": "NoModelCanaryTests",
+      "methods": [
+        "test_barrier_timeout_never_reads",
+        "test_child_regular_output_hard_limit_and_signal_are_fixed",
+        "test_cli_rejects_missing_or_arbitrary_parameters_before_effects",
+        "test_dbus_requires_actual_connect_denial_not_success_or_timeout",
+        "test_denied_open_never_writes_parent_or_peer",
+        "test_embedded_probe_is_exact_separate_original_bytes",
+        "test_exact_release_requires_full_frame_and_eof",
+        "test_export_preserves_exact_fixed_raw_bytes_and_missing_records",
+        "test_original_policy_features_and_exec_entry_preserved_with_explicit_local_provider_delta",
+        "test_parent_eof_and_extra_release_bytes_never_execute",
+        "test_release_refuses_expiry_or_stop_after_intent",
+        "test_slow_release_intent_never_releases_after_ordinary_deadline",
+        "test_socket_creation_failure_is_not_connect_denial",
+        "test_source_reader_rejects_links_and_exclusive_write_retains_original",
+        "test_unrelated_open_error_is_not_isolation_success"
+      ],
+      "module": "test_canary",
+      "path": "canary/test_canary.py"
+    },
+    {
+      "class": "UserServiceCanaryTests",
+      "methods": [
+        "test_embedded_controller_exact_source_and_original_failure_pins",
+        "test_expired_or_stopped_manager_never_starts_ordinary_effect",
+        "test_fixed_service_has_all_descendants_below_unit_and_no_scope_migration",
+        "test_main_exit_is_not_unit_absence_or_terminal_proof",
+        "test_requested_properties_are_not_substitute_for_actual_show",
+        "test_service_trampoline_replaces_environment_and_does_not_receive_manager_bus",
+        "test_unit_layout_rejects_other_internal_process_before_any_write",
+        "test_unit_properties_reject_duplicate_and_unselected_fields"
+      ],
+      "module": "test_canary",
+      "path": "canary/test_canary.py"
+    },
+    {
+      "class": "ClientOutputBoundsTests",
+      "methods": [
+        "test_actual_preexec_hooks_set_distinct_hard_limits_and_default_signal",
+        "test_at_hard_limit_retains_all_bounded_bytes_but_never_complete",
+        "test_fixed_command_captures_both_original_streams_and_completed_hashes",
+        "test_one_stream_read_failure_does_not_discard_other_original_bytes",
+        "test_spawn_failure_retains_original_empty_files_and_unknown",
+        "test_timeout_retains_partial_bytes_and_only_kills_original_client",
+        "test_unlisted_client_command_is_rejected_before_any_file_or_process"
+      ],
+      "module": "test_canary",
+      "path": "canary/test_canary.py"
+    },
+    {
+      "class": "ToolEntryDeltaTests",
+      "methods": [
+        "test_embedded_mock_is_exact_and_no_arbitrary_tool_command",
+        "test_invalid_admission_template_has_no_runtime_window",
+        "test_missing_and_partial_probe_is_preserved_as_missing_not_success",
+        "test_network_creation_failure_never_counts_as_connect",
+        "test_network_requires_actual_unreachable_not_timeout_or_eperm",
+        "test_new_root_unit_and_local_home_do_not_reuse_prior_slots"
+      ],
+      "module": "test_canary",
+      "path": "canary/test_canary.py"
+    },
+    {
+      "class": "ToolEntryReviewR2Tests",
+      "methods": [
+        "test_code_mode_host_pin_is_exact_and_drift_refused_before_config_checks",
+        "test_ordinary_deadline_clips_original_expiry_without_extending_cleanup"
+      ],
+      "module": "test_canary",
+      "path": "canary/test_canary.py"
+    },
+    {
+      "class": "ToolEntryEnvironmentR2Tests",
+      "methods": [
+        "test_exact_official_runtime_injections_and_bounded_shell_entries",
+        "test_missing_changed_unknown_environment_never_exports_arbitrary_values",
+        "test_old_sandbox_six_variable_shape_is_not_exec_runtime_contract"
+      ],
+      "module": "test_canary",
+      "path": "canary/test_canary.py"
+    },
+    {
+      "class": "CorrectedOutputAndTerminalTests",
+      "methods": [
+        "test_different_generation_or_existing_group_cannot_be_adopted_as_terminal",
+        "test_exact_64k_prefix_with_eof_is_complete_without_global_fsize_change",
+        "test_inherited_service_limit_must_match_without_raising_or_lowering_it",
+        "test_pipe_eagain_is_not_eof_or_complete",
+        "test_pipe_prefix_is_bounded_and_overflow_never_claims_complete",
+        "test_same_generation_failed_and_absent_group_is_terminal_not_unit_absence"
+      ],
+      "module": "test_canary",
+      "path": "canary/test_canary.py"
+    },
+    {
+      "class": "FixedResponseTests",
+      "methods": [
+        "test_code_mode_uses_advertised_namespace_and_callback",
+        "test_credentials_chunked_duplicate_header_and_other_route_refused",
+        "test_direct_uses_only_original_advertised_function_and_fixed_command",
+        "test_duplicate_json_and_nonfinite_input_refused",
+        "test_missing_duplicate_wrong_namespace_and_wrong_kind_refused",
+        "test_mixed_advertisement_selects_existing_exec_without_changing_tools",
+        "test_original_absolute_deadline_cannot_be_renewed_by_chunks",
+        "test_partial_body_eof_and_oversize_header_refused",
+        "test_receive_preserves_original_body_split_across_chunks",
+        "test_second_response_requires_original_call_output_and_same_model_tools"
+      ],
+      "module": "test_mock_responses",
+      "path": "canary/test_mock_responses.py"
+    },
+    {
+      "class": "ProtocolDiagnosticTests",
+      "methods": [
+        "test_compression_and_credentials_remain_refused_with_fixed_codes",
+        "test_get_catalog_is_classified_without_header_or_body_export",
+        "test_partial_header_and_body_are_distinct_without_retaining_raw"
+      ],
+      "module": "test_mock_responses",
+      "path": "canary/test_mock_responses.py"
+    },
+    {
+      "class": "LiteWireTests",
+      "methods": [
+        "test_additional_role_fields_id_and_catalog_shape_are_strict",
+        "test_catalog_sources_mutually_exclusive_even_when_top_empty",
+        "test_diagnostic_contains_only_type_count_and_fixed_enums",
+        "test_duplicate_or_wrong_type_exec_in_lite_still_refused",
+        "test_invalid_json_and_nonobject_body_have_fixed_reason_without_raw",
+        "test_lite_optional_id_and_null_or_missing_top_tools",
+        "test_lite_second_catalog_nonselected_members_and_model_cannot_drift",
+        "test_lite_second_response_original_output_and_source_are_required",
+        "test_original_lite_custom_exec_uses_code_mode_and_complete_catalog_pin",
+        "test_original_lite_direct_namespace_without_forcing_model_or_feature",
+        "test_zero_or_multiple_additional_items_cannot_select_arbitrary_catalog"
+      ],
+      "module": "test_mock_responses",
+      "path": "canary/test_mock_responses.py"
+    }
+  ]
+}

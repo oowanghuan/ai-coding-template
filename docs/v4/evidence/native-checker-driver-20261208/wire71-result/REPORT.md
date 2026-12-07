@@ -1,0 +1,1 @@
+Both original fixed slots passed71unique methods with47preflight checks each. All80raw streams rehashed and20returned steps per role verified; retained stop/removal responses and no new absence claim. No actual Ubuntu/provider/checker/cgroup admission.

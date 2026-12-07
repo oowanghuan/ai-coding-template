@@ -1,0 +1,75 @@
+{
+  "actual_native_tool_admitted": false,
+  "created_at": "2026-12-07T18:14:14.633782+00:00",
+  "decision": "GO_LIMITED_71_MOCK_METHODS_DUAL",
+  "format": "native-wire-mock-dual-result/1",
+  "independent_tool": {
+    "chunks": [
+      "abb852",
+      "3067ce"
+    ],
+    "exit_code": 0,
+    "session_id": 8497
+  },
+  "limitations": [
+    "Earlier config pre-effect failure preserved; required empty config assembled before original author intent.",
+    "Original stop/rm and image-rm responses preserved; no extra daemon absence lookup claimed.",
+    "Old actual SIGXFSZ and request_schema experiments remain failed; no new actual wire effects admitted."
+  ],
+  "package_sha256": "4f5b1118953dccb11e5453c03d110c98aded62cd5dfd4b4c11bf5cf6d0293b7c",
+  "preexecution_review_sha256": "f8d139fabce486e31f667f9cc91b507d5859e450e9f4a9918235e5779d0c7e88",
+  "reviewer": "/root",
+  "runs": {
+    "author": {
+      "cleanup": {
+        "derived_image": {
+          "image": "sha256:7c1b83509605e060a15e40fffd097f58ef282a2dab487701850c64cc69230096",
+          "removed": true
+        },
+        "v4-native-tool-entry-wire-validation-20261207-author": {
+          "cid": "14b64719bc6ed50cea62530907ff6bde1c2664802cbd9e20530e2d3ff3a0a24b",
+          "removed": true,
+          "stopped": true
+        },
+        "v4-native-tool-entry-wire-validation-20261207-author-input": {
+          "cid": "f019c90b8e13c01fe033f3d7df0823a52acdb1dcd530bca1037dd36274bbfa7c",
+          "removed": true,
+          "stopped": true
+        }
+      },
+      "finished_at": "2026-12-07T18:11:39.992503+00:00",
+      "journal_sha256": "0707d135c40e1c3125757678cd00efe76ab792437f43454d538356822479b104",
+      "passed": 71,
+      "preflight": 47,
+      "raw_streams": 40,
+      "started_at": "2026-12-07T18:11:38.259581+00:00",
+      "tests": 71
+    },
+    "independent": {
+      "cleanup": {
+        "derived_image": {
+          "image": "sha256:f7ffa0230a2d3c23c850e34ce53ec8065e8e1e1a19135c5b3a4c165ca142e68c",
+          "removed": true
+        },
+        "v4-native-tool-entry-wire-validation-20261207-independent": {
+          "cid": "cb89739a9c87b1a040e62bb8966145ee31062f89bbc14fd8321dcddf453c0952",
+          "removed": true,
+          "stopped": true
+        },
+        "v4-native-tool-entry-wire-validation-20261207-independent-input": {
+          "cid": "6c4e0f26dd6f282d2ac259d5b313ed33f6a8c130501aba798c71d20fe2105481",
+          "removed": true,
+          "stopped": true
+        }
+      },
+      "finished_at": "2026-12-07T18:13:02.264724+00:00",
+      "journal_sha256": "ef25d1dadeeca9e7197e37f4d7725e9e29ba798d1653d565a3b579c4a8f9da15",
+      "passed": 71,
+      "preflight": 47,
+      "raw_streams": 40,
+      "started_at": "2026-12-07T18:13:00.554419+00:00",
+      "tests": 71
+    }
+  },
+  "scope": "Pure fake process/network/syscall observations and owned temporary files only; actual isolated outer container boundary verified."
+}

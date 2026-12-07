@@ -3680,6 +3680,31 @@ failed generation，MainPID0且ControlGroup为空，manager未证明整unit abse
 真实浏览器链；源准备不替代运行。原32项27done/4blocked/1ready，完整网站/Lite/S15
 及#15仍未完成，原授权/预算不变，不等待Owner重复批准普通研发。
 
+## 16.104 2026-12-08：网站自动检查接线实测通过，真实工具子进程故障继续定位
+
+继续同一原生首单。`a8440ac` 将恢复观察绑定原Store/执行回执及外部真实边界评审；
+`c1b06fb` 接通既有网站service tick：首次明确确认持久化一次检查，随后捕获原字节、
+调用固定checker，第二次明确确认才走原受控提交。GET不派发，丢失/重启/到期不重授或重跑。
+原服务窗口仍有限，不能据此宣称长期网站已交付。
+
+首轮94项Python有93通过、1个测试fixture目录0755导致CONFIG提前拒绝；14项JS全通过。
+测试修订`27bba74`仅以0700创建自有目录，并断言真正到达原期限拒绝阶段；产品门禁不变。
+随后作者与非作者各94Python+14JS全部通过，108唯一用例不按双跑翻倍。
+独立恢复事实仍是合成，不能当作真实全部写者停止。固定协议helper另71项双跑通过。
+[准确源码、原失败、双轮原日志及独立结论](evidence/native-checker-driver-20261208/README.md)。
+
+实际Ubuntu入口保持服务原1MiB文件限额，改为各64KiB独立有界两流后，不再出现此前
+SIGXFSZ；该次仍在request_schema失败。后续准确wire修订实际观察到additional_tools与
+Code Mode，但原工具返回`gRPC code-mode session closed`，未产生probe/marker稳定结果。
+CLI exit0及假服务最终文本不能代表成功；原child wait/empty/remove与同代failed服务保留，
+不声称unit absent或准入。正在用固定debug日志定位真实host故障，不盲目扩大资源或改features。
+
+检查器只读库盘点原因32MiB单文件上限失败；实际metadata确认仅LLVM/clang两对象超限、
+总量504423595字节。限定这两原路径/完整身份/实际大小后，4015项全量hash盘点完成，
+Python/bwrap准确pin匹配。另实际元数据发现Ubuntu3.14六项依赖均存在，包括cp314扩展；
+尚未导入/安装，不把名称或ABI后缀当执行兼容。准确检查器运行及网站完整启动继续前台推进。
+原32项27done/4blocked/1ready、原授权/验收不变，完整网站、真实首单、Lite/S15和#15仍未完成。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3779,17 +3804,17 @@ failed generation，MainPID0且ControlGroup为空，manager未证明整unit abse
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME native-first-delivery foreground after original failed tool-entry readonly reconciliation: reuse preserved17:21 observations (same loaded/failed generation;4original group paths and2PIDs absent;no64KiB cache file proven), do not rerun that consumed readonly slot or old canary. Prepare separately reviewed narrow CLI cache-versus-output limit correction with bounded raw streams and exact protocol diagnostics; preserve original failed/unknown scope and windows. Preserve58/56/51/26 dual scoped results. Complete actual original installed Store startup with genuine finite budget/resource observations, fixed protected checker canaries and trusted automatic capture/checker/completion composition. Exact source/input/domain review precedes real effects. Bind original StoreID/task/grant, real CLI/checker boundaries, independently evidenced writer exclusion and controlled original-byte submit/browser. No self-attested auth/quota/acceptance, provider/new model session from preparation GO, permissions/fees/main merge/release.",
+      "next_action": "Continue SAME native-first-delivery foreground: preserve all original failed canary/slots/windows; diagnose actual Code Mode host closure using separately reviewed fixed debug-only logging successor with unchanged resource/feature boundaries. Finish actual protected checker canaries over original captured bytes and exact reviewed fixed runtime; preserve copy/compensation original identities and no renewal. Complete fixed website startup using existing Ubuntu3.14 dependency bytes, original3Store receipts, originaltask/grant, same service/generation and concrete driver/capture/checker/recovery/controlled submit.94Python+14JSdual and71mocks are scoped evidence, not live admission. Review exact sources/inputs/domains before effects; no newprovider/modelsession/fees/permissions/mainmerge/release from sourceGO. Continue source/readiness work without blanketOwnerwaiting.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-07T17:14:17.038211+00:00",
+      "updated_at": "2026-12-07T18:37:18.364983+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "77de25a32da7c4f906cc8620e3d4bf331c729a83",
-        "milestone": "Protected checker launcher58 and trusted original-executor completion ingress56 each author+independent passed; timestamp-only Store inspection drift fixed without weakening original CAS. Tool-entry helper51 mock methods dual passed. Actual original Ubuntu tool-entry canary once failed SIGXFSZ: no request/tool/probe result, child empty/removed verified; same failed service generation PID0/ControlGroup empty is not whole-unit absence. Original failed slot/window retained; 17:21 fixed readonly verified4original group paths and2PID paths absent, same unit stillloaded/failed, cache4096/32768/0bytes not a specific causal finding. Startup26 dualpassed; narrow correction/checker actual boundary work continue. No native website or engineering acceptance.",
+        "checkpoint": "27bba74",
+        "milestone": "Original-receipt recovery observera8440ac and automatic fixed checker-driverc1b06fb committed; test-only27bba74 correction. R1actual93/94Python+14JS preserved; R2author/independent each94Python+14JS pass.71protocol mocks dual pass. Actual corrected canaryfailedrequest_schema; subsequent actualwirecanary observedadditional_tools/code_mode but tool returnedgRPC code-mode session closed, no probe. Same-generation childstop/failedservice retained, not admission. FullUbuntu readonly4015entry libraryhash complete after exact2objectsize correction; all6Python3.14dependencies found bymetadata only. Fullnativewebsite not delivered.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -3832,7 +3857,8 @@ failed generation，MainPID0且ControlGroup为空，manager未证明整unit abse
           "docs/v4/evidence/native-user-service-20261207/FILE-MANIFEST.json",
           "docs/v4/evidence/native-user-service-20261207/runtime/r2/independent-final/REPORT.md",
           "docs/v4/evidence/native-user-service-20261207/dependency-read/independent-result/REPORT.md",
-          "docs/v4/evidence/native-trusted-completion-20261207/README.md"
+          "docs/v4/evidence/native-trusted-completion-20261207/README.md",
+          "docs/v4/evidence/native-checker-driver-20261208/README.md"
         ]
       }
     },
@@ -4657,7 +4683,7 @@ failed generation，MainPID0且ControlGroup为空，manager未证明整unit abse
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "73e0d002b18b7d7aaadce1a4b31f0add285812bb681a50409e3c0b1dd0229a89",
+    "task_basis_sha256": "24bb69f547be13b8d39591821445ace32697e350bf1fb206ee5df31f2a5faa00",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4732,7 +4758,8 @@ failed generation，MainPID0且ControlGroup为空，manager未证明整unit abse
       "docs/v4/evidence/native-user-service-20261207/FILE-MANIFEST.json",
       "docs/v4/evidence/native-user-service-20261207/runtime/r2/independent-final/REPORT.md",
       "docs/v4/evidence/native-user-service-20261207/dependency-read/independent-result/REPORT.md",
-      "docs/v4/evidence/native-trusted-completion-20261207/README.md"
+      "docs/v4/evidence/native-trusted-completion-20261207/README.md",
+      "docs/v4/evidence/native-checker-driver-20261208/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [

@@ -1,0 +1,31 @@
+{
+  "decision": "GO_EXACT_ISOLATED_CONTRACT_OBSERVATION",
+  "reviewer": "/root/independent_issue15",
+  "source_commit": "27bba74cc0be58c323625b6b3e5550e20a97c467",
+  "controller_sha256": "445febfd1e52e0b8860de869fa866dd95714a9746071262ece096e2242f41d02",
+  "input_manifest_sha256": "cdf82ca053431a0000cb86c5b9e6eadf9353579aceb1537c35ae116897e020c7",
+  "author_journal_sha256": "3bad90921def8d4422a8055c2a0a4e4ad0eef0bad770c0a400da9d573a3358b2",
+  "independent_journal_sha256": "cf20ea6371c6c4f1b6a683677164f6d83854fa8d6d5c0d5f3f17eaedd84c5b6c",
+  "python_unique": 94,
+  "javascript_unique": 14,
+  "counts_not_doubled": true,
+  "author_and_independent_pass": true,
+  "preflight_checks_each": 47,
+  "dependency_files_each": 118,
+  "inputs_each": 89,
+  "raw_streams_each": 40,
+  "original_failure_review_sha256": "04975d7c78bef9d28c35ef34aaeb79ac7843ebb8fd1460dba19db5102744331e",
+  "original_independent_unused": true,
+  "root_preexecution_review_sha256": "ed587f037d53056cfbd05e744b7e9a930f4d9d8f5149cb2b3ea0f291fe371876",
+  "independent_tool": {
+    "session_id": 60426,
+    "chunks": [
+      "45cd4b",
+      "578db4",
+      "3007cf"
+    ],
+    "exit_code": 0
+  },
+  "cleanup": "Both original container identities observed stopped, original seed never started, exact container/image removal commands succeeded; no post-delete absence query.",
+  "scope": "Real owned Git/Store/checkpoint and fixed Python fixtures, two pinned Node processes. Native checker/kernel/cgroup/service/recovery observations are synthetic. No real HTTP, SSH, provider, bwrap or website admission."
+}
