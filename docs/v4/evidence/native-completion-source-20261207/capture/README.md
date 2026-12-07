@@ -1,7 +1,8 @@
 # 原生任务的可信捕获接线
 
 源码 `a5ae964cd7af8b5df3806b71ee7ceee89b2c3d55` 继续原
-`wp303-native-first-delivery`。这是实际实现及限定SOURCE审查，尚未执行候选。
+`wp303-native-first-delivery`。本页保留源码审查时的准备状态；后续
+[准确隔离验证](runtime/README.md)已完成作者及非作者各65/65通过。
 
 `NativeConsoleApp` 的可信入口经原Bootstrap进入原执行记录，先持久保存捕获意图，
 再调用已有 `preserve_invocation`。新增 `NativeCaptureBridge` 将原调用、Store回执、
@@ -14,7 +15,7 @@
 通过换ID、采用现有文件或重复保全变成成功。恢复读取也拒绝后续合法哈希记录清空或替换既有捕获历史。
 
 [准确清单](SOURCE-MANIFEST.json)固定五个文件和26项准备测试：16项捕获、9项日志顺序、
-1项Bootstrap历史恢复。**全部NOT_RUN**。已做静态语法、文件摘要和原API核对；没有把它们记为测试通过。
+1项Bootstrap历史恢复。**源码审查时全部NOT_RUN**。当时只做静态语法、文件摘要和原API核对。
 未来测试包含自有临时Git/Store及固定Python子进程，原生来源部分显式模拟；checker只调用输入解析器。
 环境变量测试开关不构成准入。
 
@@ -25,5 +26,5 @@
 
 捕获保持provisional，writer-stop/recovery/checker/submitted/engineering-accepted均为false；
 `collect-native`仍拒绝。评审文件哈希只绑定字节，不认证评审者或运行域。
-下一步是对这26项及受影响原回归准备准确的既有隔离测试包，取得非作者输入/运行域审查后
-做作者与独立复跑。真实Ubuntu首单、全域停止/封存、checker、受控handoff/submit、Gate和S12/S15仍待验。
+后续26项加39项原回归已在准确审查的隔离域完成作者与独立复跑，原SOURCE清单不回写。
+真实Ubuntu首单、全域停止/封存、checker、受控handoff/submit、Gate和S12/S15仍待验。

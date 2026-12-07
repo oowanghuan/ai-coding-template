@@ -1,0 +1,114 @@
+{
+  "expected_test_count": 65,
+  "format": "v4-native-capture-validation-suites/1",
+  "source_sha": "a5ae964cd7af8b5df3806b71ee7ceee89b2c3d55",
+  "suites": [
+    {
+      "class": "NativeCaptureTests",
+      "methods": [
+        "test_actual_preservation_and_exact_eight_parser_inputs",
+        "test_actual_shape_restores_capture_and_rejects_changed_original_operations",
+        "test_artifact_symlink_is_not_followed",
+        "test_capture_itself_is_preservation_not_new_execution_after_expiry",
+        "test_changed_export_refuses_replay_without_store_write",
+        "test_complete_replay_after_expiry_has_no_store_or_preserve_effect",
+        "test_domain_or_original_reservation_drift_refused",
+        "test_empty_or_path_operation_ids_rejected",
+        "test_export_cannot_nest_original_invocation_control",
+        "test_fixed_artifact_limit_accepts_65536_rejects_65537",
+        "test_interrupted_export_not_adopted_and_original_checkpoint_retained",
+        "test_partial_and_missing_raw_records_never_become_complete",
+        "test_raw_hash_mismatch_refused_before_native_config",
+        "test_real_source_reader_original_files_and_domain_chain",
+        "test_second_sources_drift_refused_before_preserve",
+        "test_wrong_oracle_review_and_overlapping_roots_refused"
+      ],
+      "module": "test_native_capture",
+      "path": "tests/console/test_native_capture.py"
+    },
+    {
+      "class": "CaptureJournalTests",
+      "methods": [
+        "test_attempt_persist_failure_never_calls_materialize",
+        "test_attempt_precedes_effect_and_result_preserves_original_three_ops",
+        "test_browser_extra_fields_or_false_confirmation_refused",
+        "test_collect_still_refuses_even_if_capture_completed",
+        "test_completed_replay_needs_no_live_launcher_or_grant",
+        "test_failed_export_keeps_original_pending_attempt",
+        "test_final_result_persist_failure_cannot_replay_unconfirmed_memory",
+        "test_trusted_app_delegates_no_public_handle_or_checker",
+        "test_unknown_attempt_restore_never_materializes_or_changes_id"
+      ],
+      "module": "test_native_capture",
+      "path": "tests/console/test_native_capture.py"
+    },
+    {
+      "class": "BootstrapCaptureHistoryTests",
+      "methods": [
+        "test_valid_hash_tail_cannot_erase_native_capture_on_fresh_false_restore"
+      ],
+      "module": "test_native_capture",
+      "path": "tests/console/test_native_capture.py"
+    },
+    {
+      "class": "NativeFlowTests",
+      "methods": [
+        "test_actual_expired_request_does_not_create_native_grant",
+        "test_changed_browser_scope_goal_or_actor_is_rejected",
+        "test_default_disabled_and_collect_refuses_without_effects",
+        "test_document_routes_cannot_execute_native_task",
+        "test_fixed_code_draft_and_native_resources_do_not_grant_or_claim",
+        "test_legacy_document_default_remains_separate",
+        "test_native_app_is_actual_bootstrap_caller_without_launcher_or_auto_authority",
+        "test_native_transport_response_loss_locks_mutation_but_allows_read",
+        "test_normal_restart_preserves_original_grant_and_disables_dependency",
+        "test_original_cas_actor_scope_expiry_receipts_are_native",
+        "test_original_definition_drift_cannot_bind_old_grant_to_new_contract",
+        "test_profile_cannot_change_on_reopen"
+      ],
+      "module": "test_native_flow",
+      "path": "tests/console/test_native_flow.py"
+    },
+    {
+      "class": "NativeMockOrchestrationTests",
+      "methods": [
+        "test_app_authorize_connects_only_fixed_worker_without_start",
+        "test_app_bind_loss_propagates_without_retry_or_authorization_replacement",
+        "test_browser_handle_cannot_select_another_native_task",
+        "test_callable_or_boolean_cannot_replace_concrete_launcher",
+        "test_claim_intent_is_durable_before_effect_and_unknown_prevents_replay",
+        "test_collect_is_missing_not_fake_success_even_with_exit_zero",
+        "test_fixed_launch_handoff_uses_original_authority_and_prompt_mock_only",
+        "test_fixed_prompt_has_exact_root_paths_not_original_ambiguous_directory",
+        "test_persistence_failure_cannot_reach_store",
+        "test_restore_without_launcher_cannot_report_original_launch_as_not_started",
+        "test_restored_unknown_attempt_remains_non_replayable",
+        "test_transport_refuses_native_result_contradictions"
+      ],
+      "module": "test_native_flow",
+      "path": "tests/console/test_native_flow.py"
+    },
+    {
+      "class": "ConsoleBootstrapTests",
+      "methods": [
+        "test_binding_mismatch_constructor_failure_releases_lock_without_rewriting_inputs",
+        "test_complete_attempt_without_receipt_remains_blocked_after_reopen",
+        "test_directory_or_lock_inode_replacement_blocks_live_controller",
+        "test_final_directory_fsync_failure_never_writes_store_and_reopened_attempt_stays_blocked",
+        "test_fork_cannot_use_controller_and_child_close_does_not_unlock_parent",
+        "test_lifecycle_lock_contends_and_close_preserves_lock_inode",
+        "test_missing_history_is_not_fresh_and_fresh_never_overwrites_history",
+        "test_noncanonical_or_duplicate_json_and_private_file_mode_are_refused",
+        "test_preserve_failure_retains_tail_and_never_reaches_store_change",
+        "test_prewrite_repreview_is_append_only_and_old_handle_is_invalid",
+        "test_real_store_journey_reopens_exact_requests_without_worker_or_new_authority_store",
+        "test_recovery_rejects_missing_sequence_bad_hash_and_uncommitted_tail",
+        "test_rolled_back_tip_cannot_hide_retained_later_version",
+        "test_successful_preservation_fsyncs_file_and_directory_before_true",
+        "test_symlink_hardlink_insecure_directory_and_project_artifacts_refused"
+      ],
+      "module": "test_bootstrap",
+      "path": "tests/console/test_bootstrap.py"
+    }
+  ]
+}

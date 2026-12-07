@@ -3566,6 +3566,29 @@ stdout/stderr、reservation/config/review/stdin、域记录、完整checkpoint�
 下一步准确冻结这26项及受影响原回归，在既有缓存隔离域完成独立准入审查后作者/非作者验证；
 真实全域停止、checker、有效授权内更高fence恢复与受控提交、Gate和S12/S15继续待验。
 
+## 16.99 2026-12-07：原捕获65项实际双跑通过，自然续做收到并交付限定结果
+
+源码仍为`a5ae964`，非作者先审准确冻结包与缓存隔离运行域；随后作者与非作者各执行一次，
+均65/65通过、失败/错误/跳过0：26项新增捕获、24项原native-flow、15项原Bootstrap。
+六个显式类无导入夹具重复发现；每轮47预检、118依赖文件、59输入前后摘要通过。
+实际运行自有临时Git/Store/checkpoint/固定Python与原fork夹具；原生来源/launcher是模拟，
+checker只解析八输入，不执行main。旧140项首轮失败及后续通过、旧未知作用域均未改动。
+
+[原始结果、准确包与独立报告](evidence/native-completion-source-20261207/capture/runtime/README.md)
+包含每轮20步骤/40raw流、原CID和清理。实际network-none、无宿主挂载/端口/凭据、
+nonroot/readonly及有界CPU/内存/PID/tmpfs；没有install/pull/SSH/provider/网站。
+清理结论依据停止inspect及删除返回，未做删除后absence查询；65项双跑不是130项新用例。
+
+14:10 UTC自然轮询读271条/pending0，原任务续做入队；同一会话14:10:39.689348实际ACK，
+本轮实现验证与独立复跑已交付。原投递记录明确thread busy after add/no start，不宣称新会话启动。
+自然投递、模型收到与限定交付分开记证；这仍不构成#15/S15完整交付验收。
+
+原任务继续ready/in_progress、32项集合/授权/预算/验收条件不变。下步准备同一原生执行与checker
+准确准入包，包括固定BASE/原记录只读核对源码、Store locator与canary清单的非作者审查。
+现有08:19 Ubuntu元数据未核实该新BASE或真实native Store，不声称unused、不猜测扫描或换Store。
+下一准备动作不SSH/部署/执行；真实首单、全写者停止后的原字节handoff/submit、Gate及网站仍未完成。
+无需Owner重复批准普通OD09工作；不恢复旧已用900秒窗口或未知作用域。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3665,17 +3688,17 @@ stdout/stderr、reservation/config/review/stdin、域记录、完整checkpoint�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue the SAME native-first-delivery task after exact a5ae964 capture SOURCE GO: prepare bounded isolated validation of the26 prepared capture methods plus explicitly selected affected original native-flow/bootstrap regressions. Freeze exact five new/changed files, necessary source/package inits, original test_store_binding/test_lifecycle/test_native_cgroup/test_bootstrap fixture dependencies and class/method selectors without imported-class duplicate discovery. Reuse the existing cached Python/Git/Gate dependency container/controller pattern; verify actual no-network/no-credentials/no-host-mount/no-host-port/nonroot/readonly boundary, cached image/binaries and bounded fixture subprocess/cleanup limits without install/pull. Obtain non-author exact harness/input/domain review BEFORE imports, then author run and independent rerun if admitted. Native sources/launcher linkage are explicit synthetic fixtures; only owned temporary Git/Store/checkpoint and fixed Python child may execute in that reviewed test domain. Checker calls are input-parser-only, not main/Popen. Preserve failures/raw output/input hashes/original identities/cleanup; environment test flags do not grant admission. Cover exact eight inputs,64KiB edge,original receipt/raw/CP binding,source drift,attempt-before-effects,failed-result persistence,partial/unknown no adoption,completed replay and valid-hash history downgrade. No real Ubuntu/cgroup/bwrap/provider/checker effects, SSH, original volume/website activation, permissions/new model session/fees/main merge/release or Store acceptance. SOURCE GO and previous140 tests do not admit this new suite. After actual results continue the original protected execution/checker admission and independently evidenced writer-stop then higher-fence original-byte handoff/controlled submit path, with no rerun/regrant or inferred engineering acceptance. Preserve all old failed/unknown scopes. Operational receipt stall was corrected via7483937340;13:55 natural pending0 deferred only because this foreground was active, not autonomous-delivery acceptance.",
+      "next_action": "Continue the SAME native-first-delivery task after exact capture author/independent65-method GO: prepare a concrete SOURCE-only native execution/checker admission package, reusing original native_cgroup.BASE /home/ubuntu/.local/state/v4-setup/native-first-delivery-20261207, original launcher/Bootstrap/capture and Store contracts. Prepare bounded readonly inspect-original source with fixed control/launch.json, launch-review.json and original invocation/reservation/domain metadata/hash allowlist; no caller path, recursive search, credentials, writes, process operations or candidate imports. Freeze exact source/tool pins, input/output limits and explicit running/unknown-partial/expired/absent-but-Store-unverified outcomes. Actual native Store locator is not yet evidenced: identify it from existing trusted deployment records only, record the concrete missing locator if absent; never scan or create a replacement Store. Prepare exact execution/checker canary plan for entry-before-exec, cgroup/DBus/FD escape denial, complete writer stop/no later writes, immutable original capture/checkpoint and checker oracle/control/other-case separation, with original intent/identity/expiry and bounded unknown cleanup. Obtain non-author exact SOURCE/input/domain review. Current work is preparation only: no SSH, deployment, cgroup/bwrap/provider/checker execution, website/original-volume activation, new session, install/pull/permissions/fees/main merge/release. Existing Ubuntu metadata and65/140/216contract tests do not establish new BASE unused or actual native admission. Preserve all original failed/unknown identities and consumed Linux900s scopes; no renewal/regrant/rerun/adoption. Then register concrete reviewed original-state observation/runtime successor within existing authorization, leading to independently evidenced all-writer stop and higher-fence original-byte handoff/controlled submit; no inferred Store acceptance or repeated blanket Owner approval.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-07T14:03:08.496398+00:00",
+      "updated_at": "2026-12-07T14:26:44.383092+00:00",
       "blocked_reason": "",
       "progress": {
         "checkpoint": "a5ae964cd7af8b5df3806b71ee7ceee89b2c3d55",
-        "milestone": "Trusted capture SOURCE implemented and independently reviewed: original invocation/Store checkpoint ->fixed8checker inputs/full provenance,64KiB root artifact, durable attempt before effects, partial/unknown no adoption, completed-byte replay and capture-history monotonicity.26prepared methods NOT_RUN; no checker/Ubuntu/Store acceptance. Prior140/216 results stay scoped. Actual11-round continuation stall traced to4unrecognized oldreceipts; canonical supplement cleared selector and13:55 naturalpoll pending0 while foregroundactive. Next exact isolated capture validation, then true stop/checker/handoff/submit remains.",
+        "milestone": "Exact a5ae964 capture suite actually passed author65/65 and independent65/65 (26capture+24native-flow+15Bootstrap), zero failures/errors/skips;47preflight/118dependency/59input checks each, owned Git/Store/Python/fork only. Native source/linkage synthetic, checker parser-only; no real Ubuntu/domain/site admission. Natural14:10 pulse queued into existing session and actual ACK14:10:39 led to this scoped delivery; not whole#15/S15. Original140failed/R2 and old unknown/windows unchanged. Next exact native original-state/domain preparation; actual Store locator and BASE unused status remain unverified.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -3697,7 +3720,11 @@ stdout/stderr、reservation/config/review/stdin、域记录、完整checkpoint�
           "docs/v4/evidence/native-completion-source-20261207/capture/README.md",
           "docs/v4/evidence/native-completion-source-20261207/capture/independent/REPORT.md",
           "docs/v4/evidence/native-completion-source-20261207/capture/independent/commit-binding.json",
-          "docs/v4/evidence/native-console-bridge-20261207/stall-7483795318/README.md"
+          "docs/v4/evidence/native-console-bridge-20261207/stall-7483795318/README.md",
+          "docs/v4/evidence/native-completion-source-20261207/capture/runtime/README.md",
+          "docs/v4/evidence/native-completion-source-20261207/capture/runtime/FILE-MANIFEST.json",
+          "docs/v4/evidence/native-completion-source-20261207/capture/runtime/preexecution-review/REPORT.md",
+          "docs/v4/evidence/native-completion-source-20261207/capture/runtime/independent-run/REPORT.md"
         ]
       }
     },
@@ -4522,7 +4549,7 @@ stdout/stderr、reservation/config/review/stdin、域记录、完整checkpoint�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "c042edfcc9ad818fed080a9bde28e613197163809b0b7616c9cc3f2ce1d1008e",
+    "task_basis_sha256": "c6ee58a6a2c33f58725ce3ac7e22b90d37403c8545384784212746389156a184",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",

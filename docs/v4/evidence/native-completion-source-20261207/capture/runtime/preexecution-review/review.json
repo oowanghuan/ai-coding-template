@@ -1,0 +1,96 @@
+{
+  "format": "independent-native-capture-runtime-admission/1",
+  "decision": "GO_EXACT_AUTHOR_ONCE_CONDITIONAL_INDEPENDENT",
+  "reviewer": "/root/independent_issue15",
+  "source_sha": "a5ae964cd7af8b5df3806b71ee7ceee89b2c3d55",
+  "pins": {
+    "run-tests.py": "d000ea4a15a0639d036d0d1fbd3921125a22a2d931297ed7e4ba28edd2bce1c9",
+    "inputs/input-manifest.json": "dd2116a95c72e6e0cec14c2d39b559a7db072129c7d54173efcc8e633a4ef01c",
+    "inputs/container-preflight.py": "3f4238e4f93d207ae6020675b30a91cf66371441a00251e3bf3bae9400350df7",
+    "inputs/capture-validation-harness.py": "68ff63c055dcce00a42dffe0fb5faa3e19098014640065af182fad33979e335e",
+    "PACKAGE-MANIFEST.json": "fb7f6ffcaad17c9e7dbbe7c148e3c0352d02f205e684d286d6102fee63eb885f"
+  },
+  "author_argv": [
+    "/usr/bin/env",
+    "-i",
+    "HOME=<ACCOUNT_HOME>",
+    "PATH=/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG=C",
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-S",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-capture-validation/run-tests.py",
+    "author"
+  ],
+  "independent_argv": [
+    "/usr/bin/env",
+    "-i",
+    "HOME=<ACCOUNT_HOME>",
+    "PATH=/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG=C",
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-S",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-capture-validation/run-tests.py",
+    "independent"
+  ],
+  "author_limit": 1,
+  "independent_limit": 1,
+  "independent_preconditions": [
+    "Parent handoff after actual author outcome.",
+    "Independently reconcile original author journal, raw streams, nonce/CIDs, cleanup, all 65 outcomes, preflight and unchanged inputs.",
+    "If unknown effects, drift, failed test or unresolved cleanup occurs, preserve original evidence and stop; no blind retry or alternate role."
+  ],
+  "expected_cases": 65,
+  "groups": {
+    "NativeCaptureTests": 16,
+    "CaptureJournalTests": 9,
+    "BootstrapCaptureHistoryTests": 1,
+    "NativeFlowTests": 12,
+    "NativeMockOrchestrationTests": 12,
+    "ConsoleBootstrapTests": 15
+  },
+  "inputs": 59,
+  "git_files": 54,
+  "expected_runtime_preflight_count": 47,
+  "cached_dependency_files": 118,
+  "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "boundary": {
+    "network": "none",
+    "host_mounts": false,
+    "host_ports": false,
+    "credentials": false,
+    "user": "65534:65534",
+    "root_readonly": true,
+    "cap_drop": [
+      "ALL"
+    ],
+    "no_new_privileges": true,
+    "memory_bytes": 536870912,
+    "pids": 64,
+    "cpus": 1,
+    "tmpfs_tmp_bytes": 134217728,
+    "shm_bytes": 67108864,
+    "attach_timeout_seconds": 180,
+    "docker_output_limit_bytes": 2097152
+  },
+  "effects_permitted_only_in_case": [
+    "Fixed owned Python fixture children and original Git/Store/checkpoint/export files under temporary container storage",
+    "Original Bootstrap fork/lock regression",
+    "Checker input parser with no checker child; explicit synthetic native receipt/registration/orchestration"
+  ],
+  "forbidden": [
+    "Host candidate imports",
+    "Real Ubuntu/native CLI/provider/cgroup/bwrap/checker execution",
+    "SSH/browser/HTTP service/website activation",
+    "New image pull/install, credential or host mount exposure",
+    "Old 140 runtime slots, retries after unknown, Store engineering acceptance or full-writer fence claims"
+  ],
+  "cleanup_evidence_scope": "Original owned object inspect/stop and removal return codes; no added post-delete absence inspect is claimed. Client process cleanup is not substituted for container stopped observation.",
+  "static_checks_sha256": "a00ba4e5741c457c78a457c84dc5471480c28fcdac470d59856835ec243ff595",
+  "readonly_image_observation_sha256": "30f479603b09a7204552f24811d5d240e785097a3cbe210c4c171dfec00202f5",
+  "candidate_imported_by_reviewer": false,
+  "candidate_executed_by_reviewer": false
+}
