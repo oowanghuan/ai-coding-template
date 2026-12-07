@@ -438,7 +438,9 @@ def run(pin):
         report = dict(format='expense-check-result/1', manifest_sha256=pin,
                       original=manifest, cases=outcomes, total=6,
                       passed=sum(c['status'] == 'passed' for c in outcomes),
-                      status='observed' if len(outcomes) == 6 else 'incomplete',
+                      status=('observed' if len(outcomes) == 6 and
+                              all(case['status'] in ('passed', 'failed') for case in outcomes)
+                              else 'incomplete'),
                       engineering_accepted=False, source_stop_verified=False,
                       checker_domain_admission='not_asserted')
         save(OUTPUT / 'result.json', encoded(report))

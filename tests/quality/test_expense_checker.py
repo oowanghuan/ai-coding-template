@@ -491,3 +491,34 @@ class ExpenseCheckerTests(unittest.TestCase):
         self.assertEqual((stdout, stderr, status), (raw[702], raw[703], raw[700]))
         self.assertEqual(checker.case_result(self.oracle[0], process, stderr,
             checker.encoded(self.oracle[0]['expected']), status), 'unverifiable')
+
+    def test_last_case_failed_and_unverifiable_have_distinct_completion(self):
+        # Same six-case fixture and five successful preceding cases. Each
+        # immutable attempt gets its own owned output directory; no replay or
+        # deletion of the first attempt's raw records to run the comparison.
+        for last_status, expected in [('failed', 'observed'), ('unverifiable', 'incomplete')]:
+            with self.subTest(last_status=last_status), \
+                 mock.patch.object(checker, 'OUTPUT', self.output / ('last-' + last_status)):
+                def final_case(root, operation_id, input_sha256):
+                    process, stdout, stderr, status = self.fake_capture(root, operation_id, input_sha256)
+                    if root.name == self.oracle[-1]['id']:
+                        if last_status == 'failed':
+                            process['exit_code'] = 0  # Known wrong behavior for invalid header.
+                            status = self.status(0)
+                        else:
+                            status = b''  # Missing trusted launch/exit evidence, not business failure.
+                    return process, stdout, stderr, status
+                result = self.run_fake(final_case)
+                self.assertEqual([case['status'] for case in result['cases'][:5]], ['passed'] * 5)
+                self.assertEqual(len(result['cases']), 6)
+                self.assertEqual(result['cases'][-1]['status'], last_status)
+                self.assertEqual(result['status'], expected)
+                self.assertEqual((result['passed'], result['total']), (5, 6))
+                self.assertFalse(result['engineering_accepted'])
+                self.assertEqual(json.loads((checker.OUTPUT / 'result.json').read_bytes()), result)
+                last = checker.OUTPUT / self.oracle[-1]['id']
+                self.assertEqual((last / 'input.csv').read_bytes(), self.oracle[-1]['csv'].encode())
+                self.assertEqual((last / 'stdout').read_bytes(), b'')
+                self.assertEqual((last / 'stderr').read_bytes(), b'fixed validation failure\n')
+                self.assertEqual((last / 'bwrap-status').read_bytes(),
+                                 self.status(0) if last_status == 'failed' else b'')
