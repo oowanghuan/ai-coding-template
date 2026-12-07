@@ -1,0 +1,80 @@
+"""Serve the original installed native project through the existing console.
+
+This composition creates no project, worker, grant or model session. The trusted
+launcher supplies an independently admitted serving boundary, the original setup
+bytes and the exact assets. No remote deployment or runtime admission occurs on
+import. Opening with no launcher leaves native execution disabled.
+"""
+from contextlib import contextmanager
+import secrets
+
+from framework.lite.console_fixture_launcher import FixtureConsoleSession, _boundary_lifetime
+from framework.lite.console_server import console_resources, open_console_server
+from framework.lite.native_install import open_native_app
+
+
+class NativeConsoleSession:
+    """Native facade over the existing finite HTTP lifetime implementation.
+
+Only the shared HTTP/capability/poll lifecycle is reused; no synthetic project,
+fixture dispatcher, generated approval or fixture execution API is exposed.
+Stopping accepts does not prove that any Worker has stopped.
+"""
+    def __init__(self, session):
+        self.__session = session
+
+    def take_url(self):
+        return self.__session.take_url()
+
+    def describe(self):
+        return self.__session.describe()
+
+    def original_provenance(self):
+        return self.__session.original_provenance()
+
+    def provide_authorization(self, *, handle, original_request):
+        return self.__session.provide_authorization(handle=handle, original_request=original_request)
+
+    def serve_once(self, *, timeout_seconds=0.25):
+        return self.__session.serve_once(timeout_seconds=timeout_seconds)
+
+    def serve(self, *, max_requests=64, deadline_seconds=60):
+        return self.__session.serve(max_requests=max_requests, deadline_seconds=deadline_seconds)
+
+    def request_stop(self):
+        return self.__session.request_stop()
+
+
+@contextmanager
+def open_native_console(*, original_setup_bytes, expected_sha256, asset_root,
+                        serving_boundary, port=18743, launcher=None, worker=None):
+    """Hold boundary -> original app lock -> listener, unwinding in reverse.
+
+No fresh/recovery switch is accepted here: native_install reads the original
+installation/open intent and chooses the existing Bootstrap restoration path.
+Neither this context object nor a successful listener bind admits candidate
+execution. The exact app, source, assets and execution boundary require review.
+The returned capability URL is secret, delivered once and never persisted.
+"""
+    if (serving_boundary is None
+            or not callable(getattr(serving_boundary, '__enter__', None))
+            or not callable(getattr(serving_boundary, '__exit__', None))):
+        raise ValueError('explicit independently admitted serving boundary required')
+    if type(port) is not int or not 1024 <= port <= 65535:
+        raise ValueError('explicit unprivileged loopback port required')
+    if (launcher is None) != (worker is None):
+        raise ValueError('original launcher and worker must be supplied together')
+    with _boundary_lifetime(serving_boundary):
+        resources = console_resources(asset_root)
+        with open_native_app(original_setup_bytes=original_setup_bytes,
+                expected_sha256=expected_sha256, launcher=launcher, worker=worker) as app:
+            origin = 'http://127.0.0.1:' + str(port)
+            capability = secrets.token_hex(32)
+            with open_console_server(controller=app, origin=origin,
+                    capability=capability, resources=resources) as server:
+                lifecycle = FixtureConsoleSession(controller=app, server=server, origin=origin,
+                    capability=capability, fixture=None, invoke=None)
+                try:
+                    yield NativeConsoleSession(lifecycle)
+                finally:
+                    lifecycle._finish()
