@@ -26,7 +26,8 @@ def collect(plan_path, expected_plan_sha):
     program, _ = base.regular(Path(__file__).resolve(), 1024 * 1024)
     contract.require(base.digest(program) == plan['collector_sha256'])
     contract.require(not (trusted / 'evidence.json').exists() and not (trusted / 'evidence.json').is_symlink())
-    base.save_new(trusted / 'aggregation-intent.json', dict(format='linux-quality-aggregation-intent/1',
+    suffix = '/2' if plan['format'] == contract.PLAN_V2 else '/1'
+    base.save_new(trusted / 'aggregation-intent.json', dict(format='linux-quality-aggregation-intent' + suffix,
         run_id=plan['run_id'], plan_sha256=expected_plan_sha, collector_sha256=plan['collector_sha256'],
         domain_sha256=plan['linux_document']['domain_sha256'], record_root=str(trusted / 'records')))
     try:

@@ -1187,6 +1187,567 @@
         "skip_reason"
       ],
       "additionalProperties": false
+    },
+    "linux_environment_v2": {
+      "type": "object",
+      "properties": {
+        "platform": {
+          "const": "linux"
+        },
+        "python": {
+          "const": "/usr/bin/python3"
+        },
+        "python_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "sandbox": {
+          "const": "linux-fixed-document-container/2"
+        }
+      },
+      "required": [
+        "platform",
+        "python",
+        "python_version",
+        "sandbox"
+      ],
+      "additionalProperties": false
+    },
+    "linux_test_v2": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "required": {
+          "type": "boolean",
+          "const": true
+        },
+        "input": {
+          "const": ""
+        },
+        "expected_exit": {
+          "type": "integer",
+          "const": 0
+        },
+        "expected_stdout_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "skip_reason": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "id",
+        "required",
+        "input",
+        "expected_exit",
+        "expected_stdout_sha256",
+        "timeout_seconds",
+        "skip_reason"
+      ],
+      "additionalProperties": false
+    },
+    "linux_plan_v2": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "linux-document-quality-plan/2"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "wp_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "wp_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "const": "document"
+        },
+        "trusted_root": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "scratch_root": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "subject_root": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "entrypoint": {
+          "const": "check.py"
+        },
+        "subject": {
+          "$ref": "#/$defs/subject"
+        },
+        "commit_object": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1048576
+        },
+        "manifest": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 1024,
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "mode": {
+                "enum": [
+                  "100644",
+                  "100755"
+                ]
+              }
+            },
+            "required": [
+              "sha256",
+              "mode"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "collector_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "environment": {
+          "$ref": "#/$defs/linux_environment_v2"
+        },
+        "tests": {
+          "type": "array",
+          "maxItems": 1,
+          "items": {
+            "$ref": "#/$defs/linux_test_v2"
+          },
+          "minItems": 1
+        },
+        "linux_document": {
+          "$ref": "#/$defs/linux_binding"
+        }
+      },
+      "required": [
+        "format",
+        "run_id",
+        "wp_id",
+        "wp_revision",
+        "kind",
+        "trusted_root",
+        "scratch_root",
+        "subject_root",
+        "entrypoint",
+        "subject",
+        "commit_object",
+        "manifest",
+        "collector_sha256",
+        "environment",
+        "tests",
+        "linux_document"
+      ],
+      "additionalProperties": false
+    },
+    "linux_case_v2": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "required": {
+          "type": "boolean",
+          "const": true
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "failed"
+          ]
+        },
+        "exit_code": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "signal": {
+          "type": "null"
+        },
+        "timed_out": {
+          "type": "boolean",
+          "const": false
+        },
+        "output_limit_exceeded": {
+          "type": "boolean",
+          "const": false
+        },
+        "collection_error": {
+          "type": "null"
+        },
+        "command": {
+          "type": "array",
+          "const": [
+            "/usr/bin/python3",
+            "-I",
+            "-B",
+            "-S",
+            "/T/subject/check.py"
+          ]
+        },
+        "input_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "expected_exit": {
+          "type": "integer",
+          "const": 0
+        },
+        "expected_stdout_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "stdout": {
+          "$ref": "#/$defs/log"
+        },
+        "stderr": {
+          "$ref": "#/$defs/log"
+        },
+        "skip_reason": {
+          "type": "null"
+        },
+        "started_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "finished_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "cwd": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "intent_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "terminal_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "stopped_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "cleanup_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "container_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "operation_id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 129,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}:[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        },
+        "container_name": {
+          "type": "string",
+          "pattern": "^v4-quality-[0-9a-f]{32}$"
+        },
+        "created_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "record_operation_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "required",
+        "status",
+        "exit_code",
+        "signal",
+        "timed_out",
+        "output_limit_exceeded",
+        "collection_error",
+        "command",
+        "input_sha256",
+        "expected_exit",
+        "expected_stdout_sha256",
+        "stdout",
+        "stderr",
+        "skip_reason",
+        "started_at",
+        "finished_at",
+        "cwd",
+        "intent_sha256",
+        "terminal_sha256",
+        "created_sha256",
+        "stopped_sha256",
+        "cleanup_sha256",
+        "container_id",
+        "operation_id",
+        "container_name",
+        "record_operation_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "linux_evidence_binding_v2": {
+      "type": "object",
+      "properties": {
+        "binding_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "capsule_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "oracle_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "domain_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "controller_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "recorder_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "review_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "profile": {
+          "const": "linux-fixed-document-checker/1"
+        },
+        "record_root": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "run_intent_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "runtime_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "prepare_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "image_payload_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "base_image_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "image_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "record_registration_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "registered_trust_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "binding_sha256",
+        "capsule_sha256",
+        "oracle_sha256",
+        "domain_sha256",
+        "controller_sha256",
+        "recorder_sha256",
+        "review_sha256",
+        "profile",
+        "record_root",
+        "contract_sha256",
+        "run_intent_sha256",
+        "runtime_sha256",
+        "prepare_manifest_sha256",
+        "image_payload_sha256",
+        "base_image_sha256",
+        "image_sha256",
+        "record_registration_sha256",
+        "registered_trust_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "linux_evidence_v2": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "linux-document-quality-evidence/2"
+        },
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "wp_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "wp_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "const": "document"
+        },
+        "subject": {
+          "$ref": "#/$defs/subject"
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "collector_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "adapter": {
+          "const": "linux-fixed-document-receipts/2"
+        },
+        "state": {
+          "const": "complete"
+        },
+        "started_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "finished_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "environment": {
+          "$ref": "#/$defs/linux_environment_v2"
+        },
+        "source_unchanged": {
+          "type": "boolean",
+          "const": true
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "$ref": "#/$defs/linux_case_v2"
+          }
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "passed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            },
+            "failed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            },
+            "skipped": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            },
+            "not_run": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            }
+          },
+          "required": [
+            "passed",
+            "failed",
+            "skipped",
+            "not_run"
+          ],
+          "additionalProperties": false
+        },
+        "linux_document": {
+          "$ref": "#/$defs/linux_evidence_binding_v2"
+        }
+      },
+      "required": [
+        "format",
+        "evidence_id",
+        "wp_id",
+        "wp_revision",
+        "kind",
+        "subject",
+        "plan_sha256",
+        "collector_sha256",
+        "adapter",
+        "state",
+        "started_at",
+        "finished_at",
+        "environment",
+        "source_unchanged",
+        "cases",
+        "counts",
+        "linux_document"
+      ],
+      "additionalProperties": false
     }
   },
   "oneOf": [
@@ -1204,6 +1765,12 @@
     },
     {
       "$ref": "#/$defs/linux_evidence"
+    },
+    {
+      "$ref": "#/$defs/linux_plan_v2"
+    },
+    {
+      "$ref": "#/$defs/linux_evidence_v2"
     }
   ]
 }
