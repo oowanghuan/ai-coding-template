@@ -1,0 +1,91 @@
+{
+  "format": "source-preparation-static-checks/1",
+  "at": "2026-12-07T03:00:36.870599+00:00",
+  "checks": [
+    {
+      "path": "candidate/control.py",
+      "sha256": "cde731e6570f1a320df5e8e495928085eb1e505e04daccbe6f743e7b16fd3278",
+      "syntax_only": true
+    },
+    {
+      "path": "candidate/postprocess-harness.py",
+      "sha256": "f0fa52aeb39e4c56bae842cd42c78d9a5e4c79aa2a7d25cd6e126ea9c554fed9",
+      "syntax_only": true
+    },
+    {
+      "path": "candidate/postprocess-runner.py",
+      "sha256": "bb80f8769a115b10cf1d2a16e4f423c28ebeef8cbb05ad54ea334650cefc1d4c",
+      "syntax_only": true
+    },
+    {
+      "path": "candidate/recorder.py",
+      "sha256": "864aaa4731570d2f145e2fec7994af0a9ae4aa842a9e8099de87b84e9050d458",
+      "syntax_only": true
+    },
+    {
+      "path": "candidate/test_control.py",
+      "sha256": "1c2fa4d73f2e40e6f44fc647fa2722dba51ae51c391e65d2daac70362741f059",
+      "syntax_only": true
+    },
+    {
+      "path": "candidate/test_postprocess_contract.py",
+      "sha256": "bb4d5d10ca7c705c76b2eeb7cb5074b8645a106f9e95a8b61658dafceb9fa1f6",
+      "syntax_only": true
+    }
+  ],
+  "product_bindings": [
+    {
+      "path": "framework/lite/__init__.py",
+      "sha256": "0fca230f3a13c7b68ac9649054bb94f905540f982d2764e0780793d12b821fdd",
+      "git_blob_equal": true
+    },
+    {
+      "path": "framework/lite/linux_quality_capsule.py",
+      "sha256": "71d9cd33c665bcd6d4c0616e5622414f351e489d17faacaa10a4cb81cf4b2ef9",
+      "git_blob_equal": true
+    },
+    {
+      "path": "framework/lite/linux_quality_handoff.py",
+      "sha256": "24d880a3fae8ca220e8d266feb2998b922a67c2caf9ee21038244b485555fa01",
+      "git_blob_equal": true
+    },
+    {
+      "path": "framework/quality/collector.py",
+      "sha256": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+      "git_blob_equal": true
+    },
+    {
+      "path": "framework/quality/linux_contract.py",
+      "sha256": "91c02e3d8900800b8ca871cf56b61eb1193b9cd48a4e8f923fef98e03278357d",
+      "git_blob_equal": true
+    },
+    {
+      "path": "framework/quality/linux_receipt_collector.py",
+      "sha256": "969437438b674684904893fd81e459ba7a4f91c80d095c1366d4e0169cf6101c",
+      "git_blob_equal": true
+    },
+    {
+      "path": "framework/quality/gate.py",
+      "sha256": "58af8fbafcd110f0a99428f38fc8fd3ab7edbf4c390e905e88abc346efb6e5a5",
+      "git_blob_equal": true
+    },
+    {
+      "path": "schemas/evidence.schema.json",
+      "sha256": "cbf12f8e4623f816b263eb86a10282634cfc6d951a5aabbe2734ede151bbd962",
+      "git_blob_equal": true
+    },
+    {
+      "path": "scripts/run_worker_demo.py",
+      "sha256": "e1dcf96a63994869c770ab6bb954294218d529dced2e33b095c6c114bebd63c1",
+      "git_blob_equal": true
+    }
+  ],
+  "host_dependency_byte_reads": {
+    "/usr/bin/python3": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd",
+    "/usr/local/bin/docker": "d47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9"
+  },
+  "candidate_imported": false,
+  "tests_run": 0,
+  "docker_invoked": false,
+  "live_image_inspected": false
+}
