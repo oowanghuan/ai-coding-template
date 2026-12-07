@@ -3613,6 +3613,29 @@ HTTP生命周期为fake。源码`403655d`在既有Store补Owner初始budget登�
 真实首单、独立Gate、S12/S15仍待完成。原任务ready/in_progress，32项仍27done/4blocked/1ready，
 授权、预算、验收不变，不新增微工作包，不等下次pulse才继续。
 
+## 16.101 2026-12-07：受控提交链实际双跑通过，修正服务探针获得限定实证
+
+继续同一首单而非结束等待。源码`47d76ec`的原checker输出消费者与capture共33项双跑通过；
+`3928b02`及后继`e5b61a3`接通原check→reconcile→高fence同授权claim→handoff→submit、
+可信网页会话入口及completion_ready。准确96项Python与62项JS各作者/非作者全部通过，
+0失败/错误/跳过；96包含33，不叠加或把双跑翻倍。实际自有Git/Store/固定Python，
+checker transport、强停止观察、HTTP/DOM为明确替身，无真实checker/浏览器/供应商执行。
+独立源码审查修复持久化失败的内存先行、同owner重绑定及原调用终止绑定缺口；原attempt、
+响应丢失、partial handoff、过期和重复提交路径均按准确用例核对，submit仍accepted=false。
+
+旧15:12 canary的unknown/false、槽位和原raw不变。修正为固定user-service后，15:45一次
+准确预审的无模型实际探针14项通过，原child入组、kill/wait9、空组、移除、停止后标记稳定
+和unit自然消失均由非作者核对原记录。未触发显式unit stop/watchdog；whole_unit_empty_observed
+仍false，两个layout原件不在原导出清单，均不补造。writer_stop/execution_admitted/liveexec
+等价仍false；两次各自窗口已用，不重试或续期。没有chmod/sudo/共享父写或新增常驻服务。
+
+[原始证据与准确限制](evidence/native-controlled-delivery-20261207/README.md)和
+[经验追加](CASE_STUDY_SELF_HOSTING.md)已归档。已读Advisor7487370566，采纳组件限定GO及
+首次部署必须核原安装回执/StoreID的要求；历史BASE absent_unverified不代表实际部署。
+下一段直接落实显式v2 service启动、真实原generation停止观察及检查器/浏览器调用链，
+旧app.slice v1语义保留，真实首单/完整网站/S12/S15未验收。原32项仍27done/4blocked/1ready，
+授权、预算、验收和旧失败不变，不新增微任务或第二PMO，不等待新的Owner批准普通研发。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3712,17 +3735,17 @@ HTTP生命周期为fake。源码`403655d`在既有Store补Owner初始budget登�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue the SAME native-first-delivery in the active foreground: finish the fixed original checker raw-result consumer and completion integration over existing capture, RecoveryController, higher-fence same-grant handoff and Store.submit; do not fake writer sealing, signatures or engineering acceptance. Prepare corrected no-model Ubuntu domain SOURCE using one fixed transient USER SERVICE whose supervisor/candidate descendants stay inside its owned unit, not an SSH-to-delegated-tree migration or scope. Bind the preserved original failed canary intent/result/raw and independently observed cleanup; original canary remains failed/unknown and its slot/window cannot be retried or renewed. Review exact source, inputs, bounded whole-unit stop/absence and empty candidate environment before separately registering any corrected runtime phase. Do not change shared-parent/host permissions, install a daemon, use sudo, invoke models/providers or activate the website from SOURCE GO. Actual kernel PermissionError lacks errno/source membership and remains a supported migration hypothesis. Original native task/Store has not been deployed; first installation and console composition at7672 plus initial budget403655d are now independently tested62 and23 each, but no actual native delivery. Continue ordinary OD09/OD13 development without repeated general Owner approval; exact live launch/checker/website boundary admission remains required. Preserve original Store history, grants, unknowns, source/canary failures and consumed windows; no fees/main merge/release/new model session.",
+      "next_action": "Continue the SAME native-first-delivery in the foreground. Reader/source47d33 and controlled-submit/sourcee5b96 Python plus62 JS have actual author/independent passes; do not rerun them without new changes or failures. Corrected user-service canary passed14 checks and original child cleanup, with natural whole-unit disappearance only; old failed canary remains unknown and both slots/windows are consumed. Implement the explicit v2 fixed user-service product composition and native launcher/capture/checker linkage, preserving old app.slice v1 semantics, original Store/setup/launch/CAS/receipts and exact service generation. Obtain non-author exact source and runtime review for the actual product boundary; canary GO does not admit live exec, real checker or the website. Complete the concrete original-domain recovery observer only from independently retained generation, confinement, all-writer-stop and future-write exclusion evidence; no callback/config/hash self-attestation. Then execute the reviewed original first installation, finite task, protected checker, higher-fence same-grant handoff and controlled submit, and actual browser journey. Reconcile BASE creation with original setup/install receipt and Store identity; absent_unverified is not deployment. No original task retry/regrant, replacement IDs to erase unknown, permission relaxation, new native/model session outside the exact existing task scope, fees, main merge or release. Existing OD09/OD13 work needs no repeated general Owner approval; complete product and S12/S15 acceptance remain pending.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-07T15:18:29.892167+00:00",
+      "updated_at": "2026-12-07T15:59:54.061747+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "403655d8f6bbcc807e96068f6c20a04412c77d63",
-        "milestone": "Product first-install/console source7672 passed62unique methods in author+independent; initial budget403655d passed23unique methods in author+independent, all0failure/error/skip. Actual fixed Ubuntu readonly BASE absent_unverified; metadata parent observed. Original no-model canary attempted once and FAILED PermissionError during join before release, childexit125 and both ownedgroups removed; no probe/model. Originalunknown/passfalse retained. Continue corrected user-service domain and original checker-result/completion SOURCE; whole website/native/Gate/S12/S15 not delivered.",
+        "checkpoint": "e5b61a335f346a70d0c7d9fd9b57212f60aaabc6",
+        "milestone": "Original checker raw consumer47d passed33 unique methods author/independent. Controlled-submit and trusted console facade e5b passed96 Python and62 JS in both roles, zero failures/errors/skips;96 contains the prior33, no summed double count. Exact original Store/Git/fixed Python fixture used; checker transport/strong recovery observer/HTTP/DOM remain synthetic. Corrected fixed Ubuntu user-service no-model canary passed14 checks with original child kill/wait/empty/remove/marker stability and natural whole-unit absence, independently reconciled. Explicit whole-unit stop/watchdog untested; writer_stop/execution_admitted/liveexec equivalence false. Continue actual v2 product deployment/observer/checker/browser under same task; full native website not delivered.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -3754,7 +3777,13 @@ HTTP生命周期为fake。源码`403655d`在既有Store补Owner初始budget登�
           "docs/v4/evidence/native-product-startup-20261207/source-review/REPORT.md",
           "docs/v4/evidence/native-product-startup-20261207/runtime/independent-final/REPORT.md",
           "docs/v4/evidence/native-product-startup-20261207/initial-budget/runtime/independent-final/REPORT.md",
-          "docs/v4/evidence/native-product-startup-20261207/canary/independent-canary-result/REPORT.md"
+          "docs/v4/evidence/native-product-startup-20261207/canary/independent-canary-result/REPORT.md",
+          "docs/v4/evidence/native-controlled-delivery-20261207/README.md",
+          "docs/v4/evidence/native-controlled-delivery-20261207/FILE-MANIFEST.json",
+          "docs/v4/evidence/native-controlled-delivery-20261207/reader/runtime/independent-final/REPORT.md",
+          "docs/v4/evidence/native-controlled-delivery-20261207/completion/python-runtime/independent-final/REPORT.md",
+          "docs/v4/evidence/native-controlled-delivery-20261207/completion/js-runtime/independent-final/REPORT.md",
+          "docs/v4/evidence/native-controlled-delivery-20261207/service/actual/REPORT.md"
         ]
       }
     },
@@ -4579,7 +4608,7 @@ HTTP生命周期为fake。源码`403655d`在既有Store补Owner初始budget登�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "24651ad00b5302fb90f97e802644d7eaf097281071679d735705339e2076fe35",
+    "task_basis_sha256": "63449220e073c3f041ce09f323752d81ffc335034a4e5bd5ea750b2e9aeac569",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4643,7 +4672,13 @@ HTTP生命周期为fake。源码`403655d`在既有Store补Owner初始budget登�
       "docs/v4/evidence/native-product-startup-20261207/source-review/REPORT.md",
       "docs/v4/evidence/native-product-startup-20261207/runtime/independent-final/REPORT.md",
       "docs/v4/evidence/native-product-startup-20261207/initial-budget/runtime/independent-final/REPORT.md",
-      "docs/v4/evidence/native-product-startup-20261207/canary/independent-canary-result/REPORT.md"
+      "docs/v4/evidence/native-product-startup-20261207/canary/independent-canary-result/REPORT.md",
+      "docs/v4/evidence/native-controlled-delivery-20261207/README.md",
+      "docs/v4/evidence/native-controlled-delivery-20261207/FILE-MANIFEST.json",
+      "docs/v4/evidence/native-controlled-delivery-20261207/reader/runtime/independent-final/REPORT.md",
+      "docs/v4/evidence/native-controlled-delivery-20261207/completion/python-runtime/independent-final/REPORT.md",
+      "docs/v4/evidence/native-controlled-delivery-20261207/completion/js-runtime/independent-final/REPORT.md",
+      "docs/v4/evidence/native-controlled-delivery-20261207/service/actual/REPORT.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [

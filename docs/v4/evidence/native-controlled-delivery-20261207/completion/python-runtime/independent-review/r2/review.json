@@ -1,0 +1,48 @@
+{
+  "format": "v4-independent-preexecution-review/1",
+  "decision": "GO_EXACT_ISOLATED_EXECUTION",
+  "reviewer": "/root/wp302_recovery",
+  "reviewed_at": "2026-12-07T15:51:41.691002+00:00",
+  "source_sha": "e5b61a335f346a70d0c7d9fd9b57212f60aaabc6",
+  "package": "native-controlled-submit-validation",
+  "pins": {
+    "run-tests.py": "8cfd57bc52e20a83997745fa30c794864c0e721e98a1698d05f6cf85e07d341e",
+    "inputs/input-manifest.json": "1b6d8718172bc063638f24a0f67be9e70f8f751188918e9a3b143464215c6156",
+    "inputs/container-preflight.py": "853a0559f8458853e517c8e63e0546bab0194a523e704fad8663722c3cdbe7f6",
+    "inputs/suite-contract.json": "070d2b54942cc8b3144816b30839314bab975ab79150fffe84839668cecd9653",
+    "inputs/dependency-contract.json": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+    "SOURCE-BINDING.json": "fa7fb7471c273543e8270f0b0675bf904aae3e73fa78518bf22dccbadba1b3ed",
+    "PACKAGE-MANIFEST.json": "eb5cd7a4c4b861e22e011aaf8bc3b9085ed74169cfbb169963af865f1ac67c7a",
+    "inputs/controlled-submit-validation-harness.py": "e6c2eaf3cbdca723022a0ebfe8b04cfd3c54b69578fb5a35705e1e8403ebb065"
+  },
+  "input_payload_count": 72,
+  "git_exact_file_count": 67,
+  "dependency_payload_count": 118,
+  "expected_unique_cases": 96,
+  "role_slots_observed_unused": [
+    "author",
+    "independent"
+  ],
+  "candidate_execution_during_review": false,
+  "candidate_import_during_review": false,
+  "docker_execution_during_review": false,
+  "unresolved_findings": [],
+  "r1_preserved": true,
+  "r1_findings_closed": [
+    "Exact preflight REQUIRED equals frozen payload set",
+    "Python composition selector set after preflight before imports (Python package)",
+    "Current-invocation guard source and exact 96 selectors (Python package)"
+  ],
+  "admitted_actions": [
+    "One exact author invocation of this frozen external controller",
+    "One exact independent invocation only after author result, original logs and known cleanup have been independently reconciled"
+  ],
+  "conditions": [
+    "Recheck all exact package/input/source pins before invocation; no edits to approved inputs",
+    "Controller must itself verify cached image, original binary/socket/config, actual boundary and all 47 preflight checks; no pull or installation fallback",
+    "Original roles are exclusive. Any unknown or unresolved cleanup blocks repetition; preserve original journals, IDs and raw failures",
+    "Fixed Linux nonroot read-only rootfs, network none, no host mount/port/credentials, cap drop all, no-new-privileges, 1 CPU, 512MiB, 64 PIDs, /tmp128MiB noexec and shm64MiB",
+    "This is isolated fixture validation only, not real native worker/provider/cgroup/checker domain/engineering acceptance"
+  ],
+  "scope": "Owned Git/Store/checkpoint and fixed Python child plus controlled fork; synthetic checker transport and strong observer; no real native CLI/cgroup/bwrap/checker child"
+}

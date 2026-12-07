@@ -1,0 +1,7 @@
+Both exact runs passed all 33 unique methods: 17 new raw-result reader contracts and 16 original capture regressions. This is 33 cases repeated independently, not 66 distinct tests.
+
+Source 47d76ecd0b1d887e04650f834d323ad96a127990; all 61 payload files remained unchanged, including 56 Git files. Both runs passed 47 preflight checks and the cached 118-file dependency verification. The independent run used its original unused role once, tool session 66696, exit 0. All 40 original raw streams per run were hash-reconciled with their 20 returned Docker operations; distinct original nonces and object IDs were checked. No failures, errors, skips, unexpected successes or output truncation occurred.
+
+The exact boundary remained nonroot, network-none, read-only root, no host mounts/ports/credentials, 1 CPU, 512 MiB, 64 PIDs, bounded temporary files and output. Inner fixtures left no children or temporary roots. The never-started seed, stopped case and owned image had successful removal responses. This is not a post-delete absence observation.
+
+Owned Git/Store/checkpoint and fixed Python fixture work was real. Checker file production called the original API with explicitly fake process/tool observations and oracle-derived synthetic outputs; no real checker child, bwrap, cgroup, native CLI, provider, HTTP service or browser ran. The result does not admit native execution, prove a protected checker or writer fence, accept engineering delivery, or complete the website task.

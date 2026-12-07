@@ -1,0 +1,91 @@
+--- <ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/js-validation/run-tests.py
++++ controller-prepared
+@@ -22,7 +22,7 @@
+ from datetime import datetime, timezone
+ 
+ ACCOUNT_HOME = Path(pwd.getpwuid(os.getuid()).pw_dir)
+-BASE = ACCOUNT_HOME / '.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/js-validation'
++BASE = ACCOUNT_HOME / '.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-completion-js-validation'
+ INPUT = BASE / 'inputs'
+ IMAGE = 'sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4'
+ BASE_LAYERS = ['sha256:9a354992483c962fa69075527e7a2690fd9103f53d2c10af083fb31f24335256', 'sha256:4aff305cca15d79431846eb83b1b8b9a5b33f4e84bd0be540fd5354d984562cd', 'sha256:b1a98b49c3c5e9cb6691107911ae403a9474ac804572abc91d3d20e5b6e961a9', 'sha256:faf6422597f2274f88b687bd7f735de7361d44be3f1b55e3151826f7ef4ca105', 'sha256:76fd4ec9d33d54dda2a1e0b76a7b01ea75c15344e734b17825e17bbbd27f43a7', 'sha256:86fd9cfb17fac5cc8f535b4559491e54cf5cc973894357164fb9155f58f9c41f', 'sha256:de78c07a7b96c4981a5bbc6034c012964bf0bfa6ce1ea45ec8dc53c1907c9f65']
+@@ -30,12 +30,12 @@
+ DOCKER = '/usr/local/bin/docker'
+ DOCKER_SHA = 'd47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9'
+ SOCKET = ACCOUNT_HOME / '.docker/run/docker.sock'
+-PIN = '084773cc7734bb6b0994431d8946ae72d124424efea5fd457be8175180ba796b'
+-EXPECTED_SUITES = ['flow', 'bridge', 'execution', 'quality', 'native', 'resources', 'native-resources']
++PIN = 'fc74c835d9038d891dff0b81546743183baaec640c71a6222bc7e98c33f002b5'
++EXPECTED_SUITES = ['flow', 'execution', 'quality', 'native', 'completion']
+ ENV = dict(PATH='/usr/bin:/bin', HOME='/tmp/home', TMPDIR='/tmp', LANG='C.UTF-8',
+-           LC_ALL='C.UTF-8', HOSTNAME='v4-native-console-js', PLAYWRIGHT_BROWSERS_PATH='/ms-playwright',
++           LC_ALL='C.UTF-8', HOSTNAME='v4-native-completion-js', PLAYWRIGHT_BROWSERS_PATH='/ms-playwright',
+            PYTHONUNBUFFERED='1', PYTHONDONTWRITEBYTECODE='1', PYTHONNOUSERSITE='1')
+-REQUIRED = set(['container-preflight.py', 'dependency-contract.json', 'js-validation-harness.py', 'node-validation-adapter.cjs', 'readonly-sentinel.txt', 'source/apps/resource-console/app.js', 'source/apps/resource-console/demo.js', 'source/apps/resource-console/index.html', 'source/apps/resource-console/local-bridge.js', 'source/apps/resource-console/model.js', 'source/apps/resource-console/styles.css', 'source/apps/resource-console/task-flow.js', 'source/tests/console/bridge_checks.js', 'source/tests/console/console_checks.js', 'source/tests/console/execution_checks.js', 'source/tests/console/flow_checks.js', 'source/tests/console/live_resource_checks.js', 'source/tests/console/native_checks.js', 'source/tests/console/native_resource_checks.js', 'source/tests/console/quality_checks.js', 'suite-contract.json'])
++REQUIRED = {'suite-contract.json', 'js-validation-harness.py', 'node-validation-adapter.cjs', 'source/tests/console/native_checks.js', 'container-preflight.py', 'source/tests/console/quality_checks.js', 'source/apps/resource-console/index.html', 'source/apps/resource-console/local-bridge.js', 'readonly-sentinel.txt', 'dependency-contract.json', 'source/tests/console/flow_checks.js', 'source/tests/console/execution_checks.js', 'source/tests/console/native_completion_checks.js', 'source/apps/resource-console/task-flow.js'}
+ 
+ 
+ def sha(data): return hashlib.sha256(data).hexdigest()
+@@ -55,7 +55,7 @@
+     raw = files['input-manifest.json'].read_bytes()
+     if sha(raw) != PIN: raise ValueError('reviewed manifest pin differs')
+     manifest = json.loads(raw)
+-    if set(manifest) != {'format', 'sha256'} or manifest['format'] != 'v4-native-console-js-inputs/1' or set(manifest['sha256']) != REQUIRED:
++    if set(manifest) != {'format', 'sha256'} or manifest['format'] != 'v4-native-completion-js-inputs/1' or set(manifest['sha256']) != REQUIRED:
+         raise ValueError('manifest scope')
+     for key in REQUIRED:
+         if sha(files[key].read_bytes()) != manifest['sha256'][key]: raise ValueError('frozen input drift')
+@@ -76,11 +76,11 @@
+             or (config/'config.json').is_symlink() or (config/'config.json').read_bytes() != b'{}\n'
+             or list(home.iterdir())): raise ValueError('controller dependency/config drift')
+     run = BASE / (role + '-run'); run.mkdir(mode=0o700, exist_ok=False)
+-    name = 'v4-native-console-js-20261207-' + role
++    name = 'v4-native-completion-js-20261207-' + role
+     seed_name = name + '-input'
+     nonce = uuid.uuid4().hex
+     env = dict(HOME=str(home), PATH='/usr/bin:/bin:/usr/sbin:/sbin', LANG='C')
+-    journal = dict(format='v4-native-console-js-runtime/1', role=role, started_at=now(),
++    journal = dict(format='v4-native-completion-js-runtime/1', role=role, started_at=now(),
+         controller_sha256=sha(Path(__file__).read_bytes()), image=IMAGE, manifest_sha256=PIN,
+         inputs=manifest, state='intent', steps=[], cid=None, seed_cid=None, derived_image=None,
+         ownership_nonce=nonce, tests_passed=False,
+@@ -186,7 +186,7 @@
+     def boundary(v):
+         h=v['HostConfig'];c=v['Config']; expected=['-I','-B','/input/container-preflight.py',PIN]
+         if (not owned(v) or v['State']['Running'] or c['User']!='65534:65534'
+-            or c['Hostname']!='v4-native-console-js' or c['Entrypoint']!=['/usr/bin/python3'] or c['Cmd']!=expected
++            or c['Hostname']!='v4-native-completion-js' or c['Entrypoint']!=['/usr/bin/python3'] or c['Cmd']!=expected
+             or sorted(c['Env'])!=sorted(k+'='+val for k,val in ENV.items())
+             or h['NetworkMode']!='none' or not h['ReadonlyRootfs'] or h['Privileged']
+             or h['PidMode'] not in ('','private') or h['IpcMode'] not in ('','private')
+@@ -251,7 +251,7 @@
+             '--security-opt=no-new-privileges:true','--pids-limit=64','--memory=512m',
+             '--memory-swap=512m','--cpus=1','--shm-size=64m',
+             '--tmpfs','/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777',
+-            '--hostname','v4-native-console-js','--workdir','/tmp','--entrypoint','/usr/bin/python3']
++            '--hostname','v4-native-completion-js','--workdir','/tmp','--entrypoint','/usr/bin/python3']
+         for key,val in ENV.items(): command+=['--env',key+'='+val]
+         command += [derived,'-I','-B','/input/container-preflight.py',PIN]
+         journal['test_create_intent']=True;save();code,raw=call(command)
+@@ -264,15 +264,15 @@
+         if code!=0 or observed['State']['Running'] or observed['State']['ExitCode']!=0:
+             raise ValueError('preflight/tests failed or incomplete')
+         rows=[json.loads(line) for line in raw.decode().splitlines() if line.startswith('{')]
+-        pre=[x for x in rows if x.get('format')=='v4-native-console-js-container-preflight/1']
+-        results=[x for x in rows if x.get('format')=='v4-native-console-js/1']
++        pre=[x for x in rows if x.get('format')=='v4-native-completion-js-container-preflight/1']
++        results=[x for x in rows if x.get('format')=='v4-native-completion-js/1']
+         if len(pre)!=1 or pre[0].get('passed') is not True or len(results)!=1:
+             raise ValueError('missing bounded result')
+         result=results[0]
+-        if (result.get('status')!='passed' or result.get('suite_count')!=7
+-            or result.get('new_unique_count')!=28 or result.get('regression_unique_count')!=89
+-            or result.get('unique_test_count')!=117 or result.get('evaluation_count')!=142
+-            or result.get('repeated_baseline_count')!=25
++        if (result.get('status')!='passed' or result.get('suite_count')!=5
++            or result.get('new_unique_count')!=6 or result.get('regression_unique_count')!=56
++            or result.get('unique_test_count')!=62 or result.get('evaluation_count')!=62
++            or result.get('repeated_baseline_count')!=0
+             or result.get('input_hashes_unchanged') is not True or result.get('cleanup_confirmed') is not True
+             or result.get('actual_engine')!='Node' or result.get('node_sha256')!='c8c5721679d8d1a09e9987e345d5f9a64899bb85f7a384783ba8a93e6e62348a'
+             or [r.get('suite') for r in result.get('suites',[])]!=EXPECTED_SUITES

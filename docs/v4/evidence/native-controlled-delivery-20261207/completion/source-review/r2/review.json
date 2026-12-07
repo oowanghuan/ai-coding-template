@@ -1,0 +1,38 @@
+{
+  "format": "independent-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "GO_SOURCE_ONLY",
+  "sha256": {
+    "framework/lite/native_completion.py": "8630a024d3c1c0129fda4992c6cb76edc8b294d01b6f02cf16f65c4a0e2c9244",
+    "framework/lite/console_native.py": "0b6363e54895aab6f0927ffd51e3a30b165beb961db055e42c9ea7f8a487586b",
+    "framework/lite/console_bootstrap.py": "8828d0187df1b6744a921a90840314db8a72b091ad1e21aad8688e46c622275b",
+    "framework/lite/console_native_app.py": "a5391b6d4ecf6f168180c375451c9ce2d7fa3f1f3674950e63d6d71ecba9c945",
+    "framework/lite/console_transport.py": "8f3982c30f9ccd8b19b207fd0902fe7106fbaa992a9fa2d97baf0306f144e714",
+    "apps/resource-console/task-flow.js": "cd51f05d286c08a1e5bbfe38fe37347061918f6927319185bf854da7d33b95c0",
+    "tests/console/test_native_completion.py": "0fc32c4cde1b049d66f2b11ad51256f5c65ce85dc61440e64d3c7c86758fda3e",
+    "tests/console/native_completion_checks.js": "2fdb45fb28b07137877aa763bb3ce5e5ca340afda8fdcad5763c6d298844cfb4",
+    "framework/lite/native_console.py": "369d3a24f5cb0f1928d65aa0b1a77895e0a4acbaeaca18741e3605faf62f57e9",
+    "tests/console/test_native_console.py": "62d31f95abf5c187ba5204ce9015eff68b00e4332905f1742c8ab554244ff122"
+  },
+  "python_prepared_in_changed_test_files": 35,
+  "new_python_methods": 22,
+  "retained_python_methods": 13,
+  "new_js_cases": 6,
+  "tests_run": 0,
+  "candidate_imports": 0,
+  "effects": 0,
+  "closed_findings": [
+    "CMP-R1: blocked owner and failed persistence now reject constructor/rebinding, collect and readonly status; original committed facts remain retained while durable pending remains authoritative.",
+    "Existing executor identity is required before _record so completion does not implicitly create a launcher binding."
+  ],
+  "scope": "Original protected checker result reader + explicitly supplied RecoveryController; original Store reconciliation, higher-fence claim, checkpoint restore and submit. Concrete native console facade binds these dependencies without HTTP configuration routes.",
+  "limitations": [
+    "RecoveryController still requires an independently admitted durable strong observer; this slice does not implement or authenticate one from JSON/hash.",
+    "Runtime checker isolation, whole writer seal/stop, native provider execution and website delivery are not established.",
+    "No new grant or quota renewal; current grant/budget/pause guards apply to new effects.",
+    "Recovery uses existing relevant-state comparison/Store commits; completion prechecks are not a new global Store CAS transaction.",
+    "Unknown effects only adopt complete original committed facts; no automatic effect replay or changed operation identity.",
+    "Submitted artifact remains accepted=false and engineering_accepted=false."
+  ],
+  "runtime_admitted": false
+}

@@ -1,0 +1,37 @@
+{
+  "candidate_imports": 0,
+  "files": {
+    "ADMISSION-TEMPLATE.json": "87cae905b8f4958ef95b53e9e5aa43066dd274ea4ccd79a238e127c7742fb5ee",
+    "ORIGINAL-FAILED-CLOSURE.json": "53a1ff619dabcf51c56876dfe2b327bb745341ba443fcb0411f38e48d918c125",
+    "README.md": "2e619b4445dd0642efafe1b33038d7ae4833acfa2cc15f1ce654a63c6779c782",
+    "SENDER-CONTRACT.json": "3dc21c96c3e6f896665316ac3c6d5b1e77e208e614ce2e4add88fdcbc96a199f",
+    "canary-probe.py": "925993edc083d4877ad4a8e60a37226a9911300089ac359c1a8a26c0a3d41041",
+    "canary.py": "d807cbd51e1867fd74d09fc44516a138ebf6e03885b1c1bf66914bbd1fde2e47",
+    "remote-manager.py": "c7cbc19074bb779643d789448af2fb6647863846c8990fd3355379429f8ce1aa",
+    "run-service-canary.py": "ff1862759c92b7a238ae1a8045b2615a463b8531ca2cc5c65511f068094fffe0",
+    "test_canary.py": "42af45c2f75632b730b82b58c043fdf5373a0149562c8ef8cb937c220dd09720"
+  },
+  "fixed_finding": "SVC-R1",
+  "format": "native-canary-user-service-source/1",
+  "old_source_and_records_modified": false,
+  "original_controller_sha256": "1f277b7ee019b457b6a2d59e0b489a067314605b53cfb66a3166a250aecb7e38",
+  "original_sender_stdout_sha256": "4abfd0c96c459582a03263ad6d8fd649e758a755835d8869c3dde61faff5e030",
+  "output_caps": {
+    "aggregate_raw_bytes": 3145728,
+    "external_systemctl_regular_file_hard_bytes": 65536,
+    "external_systemd_run_regular_file_hard_bytes": 1048576,
+    "probe_regular_file_hard_bytes": 65536,
+    "sender_stdout_bytes": 6291456,
+    "service_regular_file_hard_bytes": 1048576
+  },
+  "prepared_methods": 30,
+  "remote_effects": 0,
+  "revision": "R2",
+  "runtime_admitted": false,
+  "source_scope": "fixed operational corrected-domain canary; no product change or live exec equivalence",
+  "state": "SOURCE_PREPARED_NOT_RUN",
+  "superseded_r1_complete_inventory_sha256": "fc74fa3da45768d64106d49869fa5d59cabe53365e961ac4ad17524351c28801",
+  "superseded_r1_manifest_sha256": "a33ae5407bc24592ee6f2b493e149013e90026b53144c70a60ca87930661ca29",
+  "template_activatable": false,
+  "tests_run": 0
+}

@@ -1,0 +1,59 @@
+--- <ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/js-validation/inputs/js-validation-harness.py
++++ js-validation-harness.py-prepared
+@@ -19,7 +19,7 @@
+ ROOT=Path('/input')
+ NODE=Path('/usr/local/lib/python3.12/dist-packages/playwright/driver/node')
+ NODE_SHA='c8c5721679d8d1a09e9987e345d5f9a64899bb85f7a384783ba8a93e6e62348a'
+-SUITES=('flow','bridge','execution','quality','native','resources','native-resources')
++SUITES = ('flow', 'execution', 'quality', 'native', 'completion')
+ 
+ def require(value,reason):
+     if not value:raise ValueError(reason)
+@@ -28,7 +28,7 @@
+ 
+ def frozen(pin):
+     raw=(ROOT/'input-manifest.json').read_bytes();require(sha(raw)==pin,'manifest_changed')
+-    value=json.loads(raw);require(value['format']=='v4-native-console-js-inputs/1','manifest_format')
++    value=json.loads(raw);require(value['format']=='v4-native-completion-js-inputs/1','manifest_format')
+     observed={}
+     for name,expected in value['sha256'].items():
+         p=ROOT/name;s=p.lstat()
+@@ -92,7 +92,7 @@
+     return row
+ 
+ def main():
+-    report=dict(format='v4-native-console-js/1',status='failed',suite_count=0,suites=[],
++    report=dict(format='v4-native-completion-js/1',status='failed',suite_count=0,suites=[],
+         new_unique_count=0,regression_unique_count=0,unique_test_count=0,evaluation_count=0,repeated_baseline_count=0,
+         input_hashes_unchanged=False,cleanup_confirmed=False,browser_execution=False,http_execution=False,
+         provider_live=False,ssh_execution=False,native_task_execution=False,installation_performed=False,
+@@ -104,13 +104,13 @@
+         before=frozen(sys.argv[1]);tmp_before=set(os.listdir('/tmp'))
+         require(sorted(p for p in os.listdir('/proc') if p.isdigit())==['1'],'initial_owned_process_set')
+         contract=json.loads((ROOT/'suite-contract.json').read_bytes())
+-        require(contract['format']=='v4-native-console-js-suites/1' and tuple(row['id'] for row in contract['suites'])==SUITES,'suite_contract')
++        require(contract['format']=='v4-native-completion-js-suites/1' and tuple(row['id'] for row in contract['suites'])==SUITES,'suite_contract')
+         seen={};evaluations=0;deadline=time.monotonic()+120
+         for spec in contract['suites']:
+             row=node_case(spec['id'],deadline);report['suites'].append(row);report['suite_count']=len(report['suites'])
+             require(row['state']=='returned' and row['exit_code']==0 and not row['truncated'] and row['process_group_cleanup'],'node_case_failed')
+             records=[json.loads(line) for line in row['stdout'].splitlines() if line.startswith('{')]
+-            runtime=[r for r in records if r.get('format')=='v4-native-console-js-engine/1']
++            runtime=[r for r in records if r.get('format')=='v4-native-completion-js-engine/1']
+             require(len(runtime)==1 and runtime[0]['engine']=='Node' and runtime[0]['platform']=='linux' and runtime[0]['arch']=='arm64' and runtime[0]['suite']==spec['id'],'actual_engine')
+             row['runtime']=runtime[0];row['receipts']={}
+             require(len(records)==1+len(spec['receipts']),'unexpected_receipt')
+@@ -125,10 +125,10 @@
+             require(frozen(sys.argv[1])==before,'input_change_after_suite')
+         require(set(seen)==set(contract['unique_receipts']),'missing_unique_suite')
+         require(seen==contract['unique_receipts'],'count_mismatch')
+-        report.update(status='passed',new_unique_count=seen['native_checks']+seen['native_resource_checks'],
+-            regression_unique_count=sum(v for k,v in seen.items() if k not in ('native_checks','native_resource_checks')),
++        report.update(status='passed',new_unique_count=seen['native_completion_checks'],
++            regression_unique_count=sum(v for k,v in seen.items() if k != 'native_completion_checks'),
+             unique_test_count=sum(seen.values()),evaluation_count=evaluations,repeated_baseline_count=evaluations-sum(seen.values()))
+-        require((report['new_unique_count'],report['regression_unique_count'],report['unique_test_count'],report['evaluation_count'],report['repeated_baseline_count'])==(28,89,117,142,25),'deduplicated_counts')
++        require((report['new_unique_count'],report['regression_unique_count'],report['unique_test_count'],report['evaluation_count'],report['repeated_baseline_count'])==(6,56,62,62,0),'deduplicated_counts')
+     except BaseException as error:
+         report.update(error_type=type(error).__name__,failure_traceback=''.join(traceback.format_exception(type(error),error,error.__traceback__))[:16384])
+     finally:

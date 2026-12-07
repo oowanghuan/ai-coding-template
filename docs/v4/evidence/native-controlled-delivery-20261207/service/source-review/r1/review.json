@@ -1,0 +1,34 @@
+{
+  "format": "independent-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "REVISE",
+  "source_sha256": {
+    "SOURCE-BINDING.json": "a33ae5407bc24592ee6f2b493e149013e90026b53144c70a60ca87930661ca29",
+    "canary.py": "d807cbd51e1867fd74d09fc44516a138ebf6e03885b1c1bf66914bbd1fde2e47",
+    "sender.diff.txt": "c66c785f2baa332d54eb3faa0b3613ed6106f84886b96a11ba74d64b6be9ba47",
+    "canary-probe.py": "925993edc083d4877ad4a8e60a37226a9911300089ac359c1a8a26c0a3d41041",
+    "README.md": "83fe7f19e89527a868cdcd3f459ec1dea55645d646026e997ef59e1c215d0478",
+    "ADMISSION-TEMPLATE.json": "87cae905b8f4958ef95b53e9e5aa43066dd274ea4ccd79a238e127c7742fb5ee",
+    "SENDER-CONTRACT.json": "62ae6be0d5c7661843987955067a61f6cc24fad38c54771e8e05081d19b184cb",
+    "run-service-canary.py": "44e147f3ff1cf816e69a048703429ccb42d93040ac3ca5da7fd769eca8892034",
+    "remote-manager.py": "b894c64a60014e07b98a771bab8d462d841551fd872b8ca9f9a4e12f6fc465b4",
+    "test_canary.py": "7cc59c6bf365b3a28ce63ccfcc7d3a84074c996a9b5929fe39e41d926c7d2517",
+    "ORIGINAL-FAILED-CLOSURE.json": "53a1ff619dabcf51c56876dfe2b327bb745341ba443fcb0411f38e48d918c125"
+  },
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "runtime_admission": false,
+  "finding": {
+    "id": "SVC-R1",
+    "file": "remote-manager.py",
+    "problem": "External systemd-run client writes service.stdout/stderr without an independent hard limit; LimitFSIZE property only covers service descendants. Size polling starts after activation/ownership, not during activation or exception cleanup. cli capture_output accumulates until process completion, and oversized output is rejected before raw streams are preserved.",
+    "required": "Bound external client output and each fixed CLI capture; preserve bounded original stream bytes and overflow/truncation metadata on failure, continue independent stream/cleanup handling, retain unknown without retry."
+  },
+  "retained_boundaries": [
+    "No original failed slot reuse",
+    "Unbound partial-start unit remains unknown; no generation adoption",
+    "Stop only original bound InvocationID/cgroup identity",
+    "No exec/code_mode_host equivalence or whole-writer fence claim",
+    "Tests remain 23 prepared and NOT_RUN"
+  ]
+}
