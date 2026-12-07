@@ -249,7 +249,7 @@ class ProtectedCheckerCallerTests(unittest.TestCase):
     """Real exclusive provenance files; process, pipes and clock explicitly fake."""
     def setUp(self):
         temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup);self.root=Path(temp.name).resolve()
-        for name in ('control','captures','output'):(self.root/name).mkdir()
+        for name in ('control','captures','output'):(self.root/name).mkdir(mode=0o700)
         values={'ROOT':self.root,'CONTROL':self.root/'control','CAPTURES':self.root/'captures',
             'OUTPUT':self.root/'output','CONFIG':self.root/'control/launch.json',
             'LAUNCHER':self.root/'control/checker-launcher.py'}
@@ -281,9 +281,10 @@ class ProtectedCheckerCallerTests(unittest.TestCase):
         product.launcher.save(product.CALLER_INTENT,product.launcher.canonical(self.request))
 
     def test_post_persistence_expiry_prevents_spawn_and_preserves_original_intent(self):
-        with patch.object(product.time,'time',side_effect=[self.epoch+1,self.epoch+31]),\
-                patch.object(product.launcher,'load'),patch.object(product.subprocess,'Popen') as spawn:
+        with patch.object(product.time,'time',side_effect=[self.epoch+1,self.epoch+31]) as clock,\
+                patch.object(product.launcher,'load') as loaded,patch.object(product.subprocess,'Popen') as spawn:
             with self.assertRaises(ValueError):self.caller.start(self.request)
+        loaded.assert_called_once_with(self.request['config_sha256']);self.assertEqual(clock.call_count,2)
         spawn.assert_not_called()
         self.assertEqual(product.launcher.read(product.CALLER_INTENT),product.launcher.canonical(self.request))
         self.assertTrue(product.launcher.CONFIG.exists())
