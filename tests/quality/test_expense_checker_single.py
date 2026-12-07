@@ -98,7 +98,10 @@ class SingleLevelCheckerTests(unittest.TestCase):
     def test_v2_exact_extra_source_pin_and_v1_field_set_are_not_interchangeable(self):
         path=self.f.control/'expense_checker_single.py';path.write_bytes(b'pinned trusted stdlib source, not executed')
         config=copy.deepcopy(self.config);config['single_sha256']=launch.sha(path.read_bytes())
-        with patch.object(launch,'SINGLE',path):
+        # The shared capture fixture already has a case under its output. This
+        # load-only registration positive requires its own genuinely empty one.
+        empty_output=self.f.root/'empty-registration-output';empty_output.mkdir(mode=0o700)
+        with patch.object(launch,'SINGLE',path),patch.object(launch,'OUTPUT',empty_output):
             launch.CONFIG.write_bytes(launch.canonical(config));pin=launch.sha(launch.CONFIG.read_bytes())
             observed,_,frozen=launch.load(pin)
             self.assertEqual(observed,config);self.assertEqual(frozen[path],path.read_bytes())
@@ -195,6 +198,7 @@ class SingleLevelCheckerTests(unittest.TestCase):
             parts=iter(chunks);proxy.read=lambda *args:next(parts);proxy.close=lambda _:None
             proxy.execve=Mock(side_effect=RuntimeError('fixed case exec'))
             with patch.object(launch,'os',proxy),patch.object(launch,'sys',SimpleNamespace(platform='linux')), \
+                 patch.object(launch,'PYTHON',Path('/usr/bin/python3.14')), \
                  patch.object(launch,'select',SimpleNamespace(select=lambda *args:([17],[],[]))), \
                  patch.object(launch,'read',side_effect=lambda path,*args:b'artifact' if path.name=='expense_summary.py' else b'csv'):
                 with self.assertRaises(RuntimeError if good else ValueError):launch.inside_case(17,launch.sha(b'artifact'),launch.sha(b'csv'),self.config['expires_at'])
