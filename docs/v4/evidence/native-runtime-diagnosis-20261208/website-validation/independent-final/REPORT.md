@@ -1,0 +1,3 @@
+Independent exact eight-case execution completed once. Both original runs passed8/8 unique methods (not16) with47 preflight checks,118 dependency hashes and9 unchanged inputs. All80 raw streams and both20-step journals match, original nonce/CID/never-started seed and stopped/rm observations verified; inner and outer cleanup true. Frozen package unchanged. No failures, errors or skips.
+
+These are standalone gate/projection helpers with fake inputs and owned files. No actual website, Ubuntu ABI import, native CLI/provider/checker/service/cgroup/Git was executed. This is not website/native execution acceptance. Cleanup uses stopped observations and successful original-object rm returns; no further post-delete absence request was made.

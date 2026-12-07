@@ -1,0 +1,61 @@
+{
+  "decision": "GO_DUAL_74_ISOLATED_MOCK_METHODS",
+  "reviewer": "/root",
+  "author": "/root/wp302_recovery",
+  "independent_executor": "/root",
+  "source_scope": "Exact host diagnostic helper/protocol/unchanged regressions; pure fake kernel/transport only",
+  "runs": [
+    {
+      "role": "author",
+      "journal_sha256": "d821846a37198352900284888640b6a23ab015a7f23613cd08f97176c908f591",
+      "methods": 74,
+      "all_passed": true,
+      "raw_streams_verified": 40,
+      "input_payloads_verified": 21,
+      "cleanup": {
+        "v4-native-tool-entry-host-diagnostic-validation-20261207-author": {
+          "cid": "4c4ef3f6fa6f09468603bc04a7249433373f2b5e277c8998e824aa28c9b2bf43",
+          "stopped": true,
+          "removed": true
+        },
+        "v4-native-tool-entry-host-diagnostic-validation-20261207-author-input": {
+          "cid": "21002d280b6cc1c17d274a14629e9204cb2744aa65e3f3652321e97030a66b54",
+          "stopped": true,
+          "removed": true
+        },
+        "derived_image": {
+          "image": "sha256:b62f66f5b9ae05b8a47a8046d8b28d8cc924dcdd7f0c3a8d0c67dcb25bd7f7f3",
+          "removed": true
+        }
+      }
+    },
+    {
+      "role": "independent",
+      "journal_sha256": "f2033162ffdebf36ea8d681132d068dfbed1a9934543abb0104e328c3fddeea1",
+      "methods": 74,
+      "all_passed": true,
+      "raw_streams_verified": 40,
+      "input_payloads_verified": 21,
+      "cleanup": {
+        "v4-native-tool-entry-host-diagnostic-validation-20261207-independent": {
+          "cid": "0ffaafd18bebef8d78998a4e2f7e9d1cad77abdbfaaa766579c13e47d4207cd3",
+          "stopped": true,
+          "removed": true
+        },
+        "v4-native-tool-entry-host-diagnostic-validation-20261207-independent-input": {
+          "cid": "a574c3df165f923d853dd59d620858e7415f754d78fb4546260dadedc4c418b3",
+          "stopped": true,
+          "removed": true
+        },
+        "derived_image": {
+          "image": "sha256:d483aa57be0858a68852f1ecb8a43c6f3edef3894ec8da6774e8b20c07018593",
+          "removed": true
+        }
+      }
+    }
+  ],
+  "unique_methods": 74,
+  "real_ubuntu_admitted": false,
+  "post_delete_absence_queried": false,
+  "raw_observations": "original stopped inspection and removal responses; no additional effects"
+}

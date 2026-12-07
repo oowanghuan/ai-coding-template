@@ -3705,6 +3705,24 @@ Python/bwrap准确pin匹配。另实际元数据发现Ubuntu3.14六项依赖均�
 尚未导入/安装，不把名称或ABI后缀当执行兼容。准确检查器运行及网站完整启动继续前台推进。
 原32项27done/4blocked/1ready、原授权/验收不变，完整网站、真实首单、Lite/S15和#15仍未完成。
 
+## 16.105 2026-12-08：网站入口限定验证，真实线程与嵌套隔离失败已定位到具体输出
+
+固定网站入口8项helper在作者及非作者隔离环境各全部通过；测试止于原字节投影和外部gate，
+没有执行网站main、Ubuntu依赖ABI或HTTP。CLI诊断74项mock也双跑通过，均保留准确输入/原始流/清理。
+随后真实诊断仅加固定host日志，在原32PID/512MiB测试边界获得线程创建失败OS11/EAGAIN；
+stdout668/stderr1030完整，仍没有工具probe，尚不能唯一归因到某一资源限额。
+
+检查器positive只运行一次：外launcher完成并观察原namespace init消失，但首个内层bwrap
+权限拒绝；报告1项unverifiable、0通过/6计划，manager unknown，未执行后两negative场景。
+固定只读检查发现已安装AppArmor child capability拒绝策略和restricted userns；loaded profiles
+读取被拒，不能补造原活动profile/errno因果。保留全部原失败与窗口，不放宽主机策略。
+
+下一步沿同一任务修正每case单层隔离和逐项停止证据；CLI探针核对既有产品outer96PID/2560MiB、
+child64PID/2048MiB边界，实际执行仍需准确独立审查，有限测试时长不增加。网站原安装API的
+具体setup/三操作已准备，真实plan/StoreID由原API生成，不伪造认证、额度、回执或验收。
+[源码、双跑与原现场错误](evidence/native-runtime-diagnosis-20261208/README.md)。
+首单仍ready/in_progress；完整网站、真实交付、Lite/S15及#15未验收，无新增Owner裁定。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3804,17 +3822,17 @@ Python/bwrap准确pin匹配。另实际元数据发现Ubuntu3.14六项依赖均�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME native-first-delivery foreground: preserve all original failed canary/slots/windows; diagnose actual Code Mode host closure using separately reviewed fixed debug-only logging successor with unchanged resource/feature boundaries. Finish actual protected checker canaries over original captured bytes and exact reviewed fixed runtime; preserve copy/compensation original identities and no renewal. Complete fixed website startup using existing Ubuntu3.14 dependency bytes, original3Store receipts, originaltask/grant, same service/generation and concrete driver/capture/checker/recovery/controlled submit.94Python+14JSdual and71mocks are scoped evidence, not live admission. Review exact sources/inputs/domains before effects; no newprovider/modelsession/fees/permissions/mainmerge/release from sourceGO. Continue source/readiness work without blanketOwnerwaiting.",
+      "next_action": "Continue SAME native-first-delivery task. Preserve actual hostdiag thread-spawn EAGAIN failure, checker positive nested-namespace failure and consumed slots; do not run remaining negative scenes after failed positive. Implement exact single-level case isolation with original per-case release/PID/stop/receipt semantics and explicit compatibility, without changing host policy. Align zero-provider CLI canary with original product outer96PID/2560MiB and child64PID/2048MiB (40/50/60s bounds unchanged) only after exact independent source/input/domain review, with original resource-event evidence. Complete concrete original setup/dependency125 projection, original prepare/apply/threeStore receipts and website entry using existing APIs; current8 helper dual pass is not actual website or ABI admission. No new model session, fees, permissions, main merge/release, fabricated quota or Store acceptance. Unknown scopes retained; continue authorized concrete source and readiness work.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-07T18:37:18.364983+00:00",
+      "updated_at": "2026-12-07T19:01:59.506258+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "27bba74",
-        "milestone": "Original-receipt recovery observera8440ac and automatic fixed checker-driverc1b06fb committed; test-only27bba74 correction. R1actual93/94Python+14JS preserved; R2author/independent each94Python+14JS pass.71protocol mocks dual pass. Actual corrected canaryfailedrequest_schema; subsequent actualwirecanary observedadditional_tools/code_mode but tool returnedgRPC code-mode session closed, no probe. Same-generation childstop/failedservice retained, not admission. FullUbuntu readonly4015entry libraryhash complete after exact2objectsize correction; all6Python3.14dependencies found bymetadata only. Fullnativewebsite not delivered.",
+        "checkpoint": "167b7d1a7ee9b8c8f5ca162ec63b60986d798739",
+        "milestone": "Website fixed entry8 helpers author+independent pass; hostdiag74 mocks dual pass. Actual CLI host stderr now proves thread-spawn OS11/EAGAIN but not which limit; no probe. Actual checker outer launch completes/owned init absent, first inner bwrap permission failure yields1unverifiable/0pass of6planned, manager unknown; later scenes not activated. Fixed policy read observes installed child capability denial and restricted userns; loaded profiles denied, exact cause not proven. Existing original product APIs and concrete installation inputs continue; no native website acceptance.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -3858,7 +3876,8 @@ Python/bwrap准确pin匹配。另实际元数据发现Ubuntu3.14六项依赖均�
           "docs/v4/evidence/native-user-service-20261207/runtime/r2/independent-final/REPORT.md",
           "docs/v4/evidence/native-user-service-20261207/dependency-read/independent-result/REPORT.md",
           "docs/v4/evidence/native-trusted-completion-20261207/README.md",
-          "docs/v4/evidence/native-checker-driver-20261208/README.md"
+          "docs/v4/evidence/native-checker-driver-20261208/README.md",
+          "docs/v4/evidence/native-runtime-diagnosis-20261208/README.md"
         ]
       }
     },
@@ -4683,7 +4702,7 @@ Python/bwrap准确pin匹配。另实际元数据发现Ubuntu3.14六项依赖均�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "24bb69f547be13b8d39591821445ace32697e350bf1fb206ee5df31f2a5faa00",
+    "task_basis_sha256": "bbafb4da116c89c6396c1bf07f4921ed9a9ed47d06c41cdd5cd2f191980edff5",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",

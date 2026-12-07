@@ -1,0 +1,17 @@
+{
+  "decision": "GO_FIXED_CHECKER_NAMESPACE_POLICY_READONLY_ONCE",
+  "reviewer": "/root",
+  "source_author": "/root/independent_issue15",
+  "source_sha256": "f4bca129487fde4dd744849b867de183879923bdd59b6e2df051e596054fc4d4",
+  "controller_sha256": "3e3eee21b56d6ea2e51b1c5e75c201ec0f54da98d486f2da259a1c6411c4973f",
+  "scope": "One read-only fixed9path observation; no namespace creation, commands, candidate imports, writes, sudo, logs or permission changes",
+  "checks": [
+    "Complete source and sender read; fixed paths/per-file limits",
+    "Root-owner/nonwritable nofollow dirFD path walk and before/after identity checks",
+    "30s remote60s local;1MiBstdout16KiBstderr;EOF/truncation/wait recorded",
+    "Loaded profile output limited to bwrap matching lines; absence/permission denial remain unverified",
+    "Exclusive original sender intent; no retry of unknown operation; original checker-positive failure retained"
+  ],
+  "runtime_admission": false,
+  "cause_proven": false
+}

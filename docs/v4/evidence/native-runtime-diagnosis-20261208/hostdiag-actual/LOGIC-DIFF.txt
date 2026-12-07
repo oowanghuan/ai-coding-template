@@ -1,0 +1,212 @@
+--- wire/canary-probe.py
++++ hostdiag/canary-probe.py
+@@ -13,9 +13,9 @@
+ import sys
+ import time
+ 
+-ROOT=Path('/home/ubuntu/.local/state/v4-setup/native-tool-entry-wire-20261207/case')
++ROOT=Path('/home/ubuntu/.local/state/v4-setup/native-tool-entry-hostdiag-20261207/case')
+ WORK=ROOT/'workspace'
+-PARENT=Path('/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/v4-native-tool-entry-wire-20261207.service')
++PARENT=Path('/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/v4-native-tool-entry-hostdiag-20261207.service')
+ PEER=PARENT/'peer'
+ DENIED={errno.EACCES,errno.EPERM,errno.ENOENT,errno.EROFS}
+ 
+--- wire/mock_responses.py
++++ hostdiag/mock_responses.py
+@@ -14,7 +14,7 @@
+ import stat
+ import time
+ 
+-ROOT = Path('/home/ubuntu/.local/state/v4-setup/native-tool-entry-wire-20261207')
++ROOT = Path('/home/ubuntu/.local/state/v4-setup/native-tool-entry-hostdiag-20261207')
+ RECORDS = ROOT / 'mock-records'
+ ADDRESS = ('127.0.0.1', 18881)
+ PROBE = ROOT / 'case/workspace/probe.py'
+--- wire/canary.py
++++ hostdiag/canary.py
+@@ -21,19 +21,19 @@
+ import time
+ import threading
+ 
+-ROOT=Path('/home/ubuntu/.local/state/v4-setup/native-tool-entry-wire-20261207/case')
++ROOT=Path('/home/ubuntu/.local/state/v4-setup/native-tool-entry-hostdiag-20261207/case')
+ CONTROL=ROOT/'control';RECORDS=ROOT/'records';WORK=ROOT/'workspace'
+ ENTRY_INTENT=ROOT.parent/'case-intent.json'
+ MANAGER=ROOT.parent/'manager'
+-UNIT='v4-native-tool-entry-wire-20261207.service'
++UNIT='v4-native-tool-entry-hostdiag-20261207.service'
+ SUPERVISOR=None  # Fixed below once the literal unit path is defined.
+-PROBE_BASE64=<embedded-or-pinned-data; see exact original bytes>
+-MOCK_BASE64=<embedded-or-pinned-data; see exact original bytes>
+-MOCK_SHA='acbf2561c535608f0bc09d13135c1cd4bc2a862236b5fd60ef30fb8e0c9cb63f'
+-PARENT=Path('/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/v4-native-tool-entry-wire-20261207.service')
++PROBE_BASE64=<embedded-or-pinned-data; see exact new bytes>
++MOCK_BASE64=<embedded-or-pinned-data; see exact new bytes>
++MOCK_SHA='633e010a5db6862a7e492980c678df63dc2e2a30db64f84b46cda446642f762a'
++PARENT=Path('/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/v4-native-tool-entry-hostdiag-20261207.service')
+ RELATIVE_PARENT='/user.slice/user-1000.slice/user@1000.service/app.slice/'+UNIT
+ CHILD=PARENT/'active';PEER=PARENT/'peer';SUPERVISOR=PARENT/'supervisor'
+-OPERATION='native-tool-entry-wire-20261207'
++OPERATION='native-tool-entry-hostdiag-20261207'
+ CODEX='/home/ubuntu/.codex/packages/standalone/releases/0.174.0-x86_64-unknown-linux-musl/bin/codex'
+ PYTHON='/usr/bin/python3.14'
+ PINS={CODEX:'3ad531ae35b6619a9a6545d8d337aefb6efe9a63c7595da813a2c1e837944c1f',
+@@ -41,7 +41,8 @@
+       PYTHON:'b8d8288faefdd300201f43fcf00f6f539a27218eeed3a3dff5ab10b9c4c99700',
+       '/usr/bin/bwrap':'523da3e7399044be5163aee6f57a77a6bef7454376e28f0a0627920bae1b76b6'}
+ ENV={'HOME':str(WORK/'home'),'CODEX_HOME':str(WORK/'home/.codex'),'CODEX_SQLITE_HOME':str(WORK/'home/.codex'),
+-     'PATH':'/usr/bin:/bin','LANG':'C.UTF-8','TERM':'dumb','TMPDIR':str(WORK/'tmp'),'TOKIO_WORKER_THREADS':'2'}
++     'PATH':'/usr/bin:/bin','LANG':'C.UTF-8','TERM':'dumb','TMPDIR':str(WORK/'tmp'),'TOKIO_WORKER_THREADS':'2',
++     'RUST_LOG':'error,codex_core::code_mode_host=debug'}
+ RELEASE=b'V4-NATIVE-EXEC\n'
+ STOP=False
+ OUTPUT_LIMIT=65536
+--- wire/remote-manager.py
++++ hostdiag/remote-manager.py
+@@ -19,11 +19,11 @@
+ import sys
+ import time
+ 
+-BASE=Path('/home/ubuntu/.local/state/v4-setup/native-tool-entry-wire-20261207')
++BASE=Path('/home/ubuntu/.local/state/v4-setup/native-tool-entry-hostdiag-20261207')
+ RECORDS=BASE/'manager'
+-ENTRY=BASE.parent/'native-tool-entry-wire-20261207.intent.json'
++ENTRY=BASE.parent/'native-tool-entry-hostdiag-20261207.intent.json'
+ OLD=BASE.parent/'native-domain-canary-20261207'
+-UNIT='v4-native-tool-entry-wire-20261207.service'
++UNIT='v4-native-tool-entry-hostdiag-20261207.service'
+ APP=Path('/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice')
+ GROUP=APP/UNIT
+ RELATIVE='/user.slice/user-1000.slice/user@1000.service/app.slice/'+UNIT
+@@ -35,11 +35,11 @@
+ MANAGER_ENV={'HOME':'/home/ubuntu','PATH':'/usr/bin:/bin','LANG':'C.UTF-8',
+              'XDG_RUNTIME_DIR':'/run/user/1000','DBUS_SESSION_BUS_ADDRESS':'unix:path=/run/user/1000/bus'}
+ CLEAN_ENV={'HOME':'/home/ubuntu','PATH':'/usr/bin:/bin','LANG':'C.UTF-8','TERM':'dumb'}
+-CONTROLLER_BASE64=<embedded-or-pinned-data; see exact original bytes>
+-CONTROLLER_SHA='34ea6fdba552ff4c42bc693a143ff420c1773df9aeb6b90d2021563541f5802c'
++CONTROLLER_BASE64=<embedded-or-pinned-data; see exact new bytes>
++CONTROLLER_SHA='e8b64951206c04b5401817cdb71410578a36d5daf98898eec8d3d34787d145e5'
+ FAILURE_SHA='53a1ff619dabcf51c56876dfe2b327bb745341ba443fcb0411f38e48d918c125'
+ OLD_RECEIPTS={'control/admission.json': '66358d4299a30e5b101b892afdca32c031b9a735ae6b1a5909e853367e2cd93d', 'records/join-intent.json': '54648b3497f63cdc073837de5bf848534c94dd7eadf654f79bf97aae43502902', 'records/empty-observed.json': 'e296d378d50af58a0ef2a94460c1b14872328d124b687e78956b3ca600f7a86f', 'records/removed.json': '2d92105843ff77529f5ada10e1a29875d8117fb8408dfe55dcf08cc8d62ad377', 'records/result.json': 'd010a58fe7312241e0895a32b43a11a07f58c9a45b4999caa8489197518e9075'}
+-PROBE_SHA='b6b9160637d8e2bf6b2906528462187e93c1d526f1f691cde7bf9fbc23b6fbbd'
++PROBE_SHA='4b0a01c932a583c31d1d562f21231ed396a1cf7d26bca9f8b3f42a20fd9e9c11'
+ OLD_ENTRY_SHA='aa2cebeaf36c50a2be2aa7504c2d04e81925d7771d1b8356754d7673956253cf'
+ CASE_PINS={'/home/ubuntu/.codex/packages/standalone/releases/0.174.0-x86_64-unknown-linux-musl/bin/codex': '3ad531ae35b6619a9a6545d8d337aefb6efe9a63c7595da813a2c1e837944c1f', '/usr/bin/python3.14': 'b8d8288faefdd300201f43fcf00f6f539a27218eeed3a3dff5ab10b9c4c99700', '/usr/bin/bwrap': '523da3e7399044be5163aee6f57a77a6bef7454376e28f0a0627920bae1b76b6', '/home/ubuntu/.codex/packages/standalone/releases/0.174.0-x86_64-unknown-linux-musl/bin/codex-code-mode-host': '97fccc459ee93f9592217edeb50b203165f7a30792d817afbe5759ce159c02b1'}
+ PROPERTIES=('LoadState','ActiveState','SubState','InvocationID','ControlGroup','MainPID',
+@@ -216,7 +216,7 @@
+ PRIOR_TOOL_RECORDS={'manager/unit-observation.json': 'f8af6014143c60120b67c612cde6d867c27afb73301655d74bcf4f4c1c974a12', 'manager/service-outcome.json': '9d26764080b6c1f0e105f8e89d2a4091069f457cae1fef780d6f5ee900df06bd', 'case/records/empty-observed.json': '0e8a18ca9fac0b650a485a5c22fa372184244da75aa902234ea39da114dff4d6', 'case/records/removed.json': '0c95a8c7dc4747c8ccaba454c37f09daf0b61eb615540f35182d5e9034cad16f'}
+ 
+ CORRECTED_ROOT=Path('/home/ubuntu/.local/state/v4-setup/native-tool-entry-corrected-20261207')
+-CORRECTED_RECORDS=<embedded-or-pinned-data; see exact original bytes>
++CORRECTED_RECORDS=<embedded-or-pinned-data; see exact new bytes>
+ CORRECTED_GENERATION='90b02192ebbb4fdca650a98092507866'
+ 
+ def verify_corrected_failure():
+@@ -247,6 +247,40 @@
+     return {name:sha(raw) for name,raw in values.items()}
+ 
+ 
++WIRE_ROOT=Path('/home/ubuntu/.local/state/v4-setup/native-tool-entry-wire-20261207')
++WIRE_RECORDS=<embedded-or-pinned-data; see exact new bytes>
++WIRE_GENERATION='4a6cba66661b401c9241dbb3bb37f421'
++
++def verify_wire_failure():
++    # Original 26 manager + 32 controller exports; no retry/adoption or reset.
++    values={name:read(WIRE_ROOT/name) for name in WIRE_RECORDS}
++    require(all(sha(values[name])==pin for name,pin in WIRE_RECORDS.items()))
++    terminal=parsed(values['manager/unit-terminal.json'])
++    outcome=parsed(values['manager/service-outcome.json'])
++    require(terminal['unit']=='v4-native-tool-entry-wire-20261207.service'
++        and terminal['original_invocation_id']==WIRE_GENERATION
++        and terminal['terminal_observed'] is True and terminal['original_group_absent'] is True
++        and terminal['absent'] is False and terminal['retained_failed'] is True
++        and terminal['properties']['InvocationID']==WIRE_GENERATION
++        and terminal['properties']['MainPID']=='0' and terminal['properties']['ControlGroup']=='')
++    result=outcome['result']
++    require(type(outcome['client_exit_code']) is int and outcome['client_exit_code']==2
++        and result['state']=='unknown' and result['pass_'] is False
++        and result['child_empty'] is True and result['child_removed'] is True
++        and result['owned_child_wait'] is True and result['peer_removed'] is True)
++    for stream in ('stdout','stderr'):
++        observation=result['output_streams'][stream]
++        raw=values['case/records/'+stream+'.log']
++        require(observation['complete'] is True and observation['eof'] is True
++            and observation['truncated'] is False and type(observation['discarded_observed_bytes']) is int
++            and observation['discarded_observed_bytes']==0 and observation['size']==len(raw)
++            and result[stream+'_sha256']==sha(raw))
++    require(absent(APP/'v4-native-tool-entry-wire-20261207.service'))
++    return {name:sha(raw) for name,raw in values.items()}
++
++
++
++
+ def main():
+     require(sys.argv[0]=='-' and len(sys.argv)==3 and re.fullmatch('[0-9a-f]{64}',sys.argv[1]) and len(sys.argv[2])<=16384)
+     require(sys.platform=='linux' and sys.executable==PYTHON and sys.flags.isolated and sys.flags.no_site
+@@ -254,7 +288,7 @@
+     raw=base64.b64decode(sys.argv[2],validate=True);admission=parsed(raw)
+     require(sha(raw)==sys.argv[1] and raw==encode(admission))
+     require(admission['format']=='native-domain-canary-service-admission/1'
+-        and admission['operation_id']=='native-tool-entry-wire-20261207'
++        and admission['operation_id']=='native-tool-entry-hostdiag-20261207'
+         and admission['source_sha256']==CONTROLLER_SHA and admission['original_failure_sha256']==FAILURE_SHA)
+     require(type(admission) is dict and set(admission)=={'format','operation_id','source_sha256','probe_sha256','pins','parent_identity','created_at','expires_at','runtime_seconds','pids','memory_bytes','original_failure_sha256'})
+     require(admission['pins']==CASE_PINS and admission['probe_sha256']==PROBE_SHA
+@@ -280,6 +314,7 @@
+     for name,pin in PRIOR_TOOL_RECORDS.items():require(sha(read(PRIOR_TOOL_ROOT/name))==pin)
+     require(absent(APP/'v4-native-tool-entry-20261207.service'))
+     corrected_records=verify_corrected_failure()
++    wire_records=verify_wire_failure()
+     require(absent(BASE) and absent(ENTRY) and absent(GROUP))
+     source=base64.b64decode(CONTROLLER_BASE64,validate=True);require(sha(source)==CONTROLLER_SHA)
+     started=time.monotonic();normal_end=started+40;end=started+60
+@@ -287,7 +322,7 @@
+     save(ENTRY,encode(dict(format='native-canary-service-entry-intent/1',original_failed_operation='native-domain-canary-20261207',
+         operation_id=admission['operation_id'],corrected_from_tool_operation='native-tool-entry-canary-20261207',
+         prior_tool_records=PRIOR_TOOL_RECORDS,corrected_from_operation='native-tool-entry-corrected-20261207',
+-        corrected_records=corrected_records,admission_sha256=sha(raw),source_sha256=CONTROLLER_SHA,
++        corrected_records=corrected_records,wire_from_operation='native-tool-entry-wire-20261207',wire_records=wire_records,admission_sha256=sha(raw),source_sha256=CONTROLLER_SHA,
+         original_failure_sha256=FAILURE_SHA,started_at=timestamp(),manager_started_monotonic=started)))
+     ordinary(normal_end,expires);BASE.mkdir(mode=0o700);sync(BASE.parent)
+     ordinary(normal_end,expires);RECORDS.mkdir(mode=0o700);sync(BASE)
+--- wire/run-service-canary.py
++++ hostdiag/run-service-canary.py
+@@ -14,7 +14,7 @@
+ import subprocess
+ import time
+ 
+-BASE = Path('<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-admission-preparation/native-tool-entry-wire-canary-source')
++BASE = Path('<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-admission-preparation/native-tool-entry-host-diagnostic-canary-source')
+ SSH = ['/usr/bin/ssh', '-F', '/dev/null', '-T',
+        '-o', 'BatchMode=no', '-o', 'PreferredAuthentications=password',
+        '-o', 'PubkeyAuthentication=no', '-o', 'NumberOfPasswordPrompts=1',
+@@ -62,11 +62,11 @@
+     pins = dict(manager_sha256=digest(manager), source_sha256=digest(controller), probe_sha256=digest(probe),
+                 sender_sha256=digest(Path(__file__).read_bytes()),
+                 admission_sha256=digest(admission_raw))
+-    if (review.get('decision') != 'GO_FIXED_NATIVE_TOOL_ENTRY_WIRE_ONCE'
++    if (review.get('decision') != 'GO_FIXED_NATIVE_TOOL_ENTRY_HOST_DIAGNOSTIC_ONCE'
+             or any(review.get(key) != value for key, value in pins.items())
+             or admission.get('source_sha256') != pins['source_sha256']
+             or admission.get('probe_sha256') != pins['probe_sha256']
+-            or admission.get('operation_id') != 'native-tool-entry-wire-20261207'
++            or admission.get('operation_id') != 'native-tool-entry-hostdiag-20261207'
+             or len(manager) > 262144 or len(controller) > 131072 or len(admission_raw) > 8192):
+         raise ValueError('exact external review/admission required')
+     created = datetime.fromisoformat(admission['created_at'].replace('Z', '+00:00')).timestamp()
+--- wire/test_canary.py
++++ hostdiag/test_canary.py
+@@ -349,9 +349,9 @@
+             sock.connect.assert_called_once_with(('198.51.100.1',9));sock.close.assert_called_once()
+ 
+     def test_new_root_unit_and_local_home_do_not_reuse_prior_slots(self):
+-        self.assertEqual(self.c.OPERATION,'native-tool-entry-wire-20261207')
+-        self.assertEqual(self.c.UNIT,'v4-native-tool-entry-wire-20261207.service')
+-        self.assertTrue(str(self.c.ROOT).endswith('/native-tool-entry-wire-20261207/case'))
++        self.assertEqual(self.c.OPERATION,'native-tool-entry-hostdiag-20261207')
++        self.assertEqual(self.c.UNIT,'v4-native-tool-entry-hostdiag-20261207.service')
++        self.assertTrue(str(self.c.ROOT).endswith('/native-tool-entry-hostdiag-20261207/case'))
+         self.assertEqual(self.c.ENV['CODEX_HOME'],str(self.c.WORK/'home/.codex'))
+         self.assertNotIn('DBUS_SESSION_BUS_ADDRESS',self.c.ENV)
+ 
