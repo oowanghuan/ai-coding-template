@@ -61,7 +61,9 @@ def validate_observation(value):
     for key,pin in attempt.items():
         if key.endswith('_sha256') and key not in ('domain_raw_sha256','originals_sha256'):require(type(pin) is str and native_cgroup.HASH.fullmatch(pin))
     pins=attempt['domain_raw_sha256']
-    require(type(pins) is dict and set(DOMAIN_NAMES)<=set(pins)<=set(DOMAIN_NAMES+DOMAIN_EXTRA)
+    service=set(native_cgroup.SERVICE_FILES)&set(pins) if type(pins) is dict else set()
+    require(not service or service==set(native_cgroup.SERVICE_FILES))
+    require(type(pins) is dict and set(DOMAIN_NAMES)<=set(pins)<=set(DOMAIN_NAMES+DOMAIN_EXTRA+native_cgroup.SERVICE_FILES)
             and all(type(pin) is str and native_cgroup.HASH.fullmatch(pin) for pin in pins.values()))
     pins=attempt['originals_sha256']
     require(type(pins) is dict and set(pins)=={'launch-config.json','launches.json','stdin.txt','launch-review.json','invocation-record.json'}
@@ -206,7 +208,8 @@ class NativeCaptureBridge:
         observed = native_cgroup.observe_domain(self.domain_root,
             registration_sha256=digest(native_cgroup.canonical(registration)))
         require(equal(observed['registration'], registration))
-        domain_raw = {name: native_cgroup.read_regular(self.domain_root / (name + '.json')) for name in DOMAIN_NAMES}
+        names=DOMAIN_NAMES+(native_cgroup.SERVICE_FILES if native_cgroup.version(registration)==2 else ())
+        domain_raw = {name: native_cgroup.read_regular(self.domain_root / (name + '.json')) for name in names}
         require(digest(canonical({name: digest(raw) for name, raw in domain_raw.items()})) == observed['evidence_sha256'])
         for name in DOMAIN_EXTRA:
             path = self.domain_root / (name + '.json')
@@ -282,7 +285,9 @@ class NativeCaptureBridge:
         input_files = {'subject/expense_summary.py':artifact, 'acceptance-cases.json':self.oracle,
             'source-receipt.json':source['observation'], 'domain-review.json':self.review,
             'checkpoint.json':checkpoint_raw, 'checkpoint-record.json':canonical(cp), 'binding.json':source['descriptor']}
-        input_manifest = dict(format='expense-check-input/1',profile=PROFILE,
+        source_version=checkpoint.strict_json(source['observation'])['format']
+        require(source_version in ('native-cgroup-observation/1','native-cgroup-observation/2'))
+        input_manifest = dict(format='expense-check-input/'+source_version.rsplit('/',1)[1],profile=PROFILE,
             run_id='capture-' + fingerprint(request['operation_id']), operation_id=request['operation_id'],
             invocation_id=record['invocation_id'],assignment_id=record['authority']['assignment_id'],
             workspace_id=record['authority']['workspace_id'],checkpoint_id=cp['id'],

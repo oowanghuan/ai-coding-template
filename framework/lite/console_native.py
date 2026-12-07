@@ -107,6 +107,28 @@ class UbuntuNativeLauncher:
                                        deployment=value.cgroup_deployment))
         return value
 
+    @classmethod
+    def from_user_service_deployment(cls, *, project_root, host_id, selection, deployment):
+        """Explicit v2: same product launcher with an original service generation.
+
+        No v1 configuration or receipt is upgraded. The separately admitted
+        service caller supplies the original four layout records; this method
+        creates no service, approval or worker and does not establish isolation.
+        """
+        from framework.adapters import native_cgroup as boundary
+        require(type(deployment) is dict and set(deployment)=={
+            'operation_id','parent_identity','review_sha256','wrapper_sha256','service'})
+        boundary.service_identity(deployment['service'])
+        require(boundary.exact(deployment['parent_identity'],deployment['service']['unit_identity']))
+        value=cls.from_cgroup_deployment(project_root=project_root,host_id=host_id,selection=selection,
+            deployment={k:v for k,v in deployment.items() if k!='service'})
+        value.cgroup_deployment=copy.deepcopy(deployment)
+        value.pins.update({str(boundary.SERVICE_RECORDS/(name+'.json')):pin
+            for name,pin in deployment['service']['records_sha256'].items()})
+        value.binding=fingerprint(dict(format='native-cgroup-composition/2',base_binding=value.binding,
+            deployment=value.cgroup_deployment))
+        return value
+
     def _cgroup_configuration(self, state, authority, cwd):
         from framework.adapters import native_cgroup as boundary
         assignment=find(state['snapshot']['assignments'],authority['assignment_id'])
@@ -114,7 +136,9 @@ class UbuntuNativeLauncher:
         grant=find(state['snapshot']['authorizations'],wp['authorization_ref'])
         require(wp['kind']=='code' and wp['allowed_paths']==PATHS and not wp['external_effects']
             and assignment['allowed_paths']==PATHS and assignment['workspace_id']==authority['workspace_id'])
-        value=dict(format='native-cgroup-launch/1',authority=copy.deepcopy(authority),workspace=str(cwd),
+        service=self.cgroup_deployment.get('service')
+        if service is not None:boundary.service_live(service)
+        value=dict(format='native-cgroup-launch/'+('2' if service is not None else '1'),authority=copy.deepcopy(authority),workspace=str(cwd),
             selection=copy.deepcopy(self.selection),work_package_id=wp['id'],baseline_sha=assignment['base_sha'],
             prompt_sha256=digest(PROMPT.encode()),expires_at=grant['expires_at'],**self.cgroup_deployment)
         raw=boundary.canonical(value)
@@ -125,6 +149,7 @@ class UbuntuNativeLauncher:
             require(boundary.read_regular(boundary.CONFIG)==raw)
         else:
             require(timestamp(now())<timestamp(grant['expires_at']))
+            if service is not None:require(timestamp(now())<timestamp(service['expires_at']))
             require(boundary.sha(boundary.read_regular(boundary.REVIEW))==value['review_sha256'])
             boundary.save_new(boundary.CONFIG.parent,boundary.CONFIG.name,value)
         return args

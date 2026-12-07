@@ -123,7 +123,7 @@ def load_manifest(pin):
               'domain_review_sha256', 'python_sha256', 'bwrap_sha256'}
     if type(value) is not dict or set(value) != fields:
         raise ValueError('fixed manifest shape required')
-    if value['format'] != 'expense-check-input/1' or value['profile'] != 'ubuntu-expense-summary/1':
+    if value['format'] not in ('expense-check-input/1','expense-check-input/2') or value['profile'] != 'ubuntu-expense-summary/1':
         raise ValueError('wrong fixed task')
     for key in fields:
         if key.endswith('_sha256'):
@@ -151,7 +151,8 @@ def load_manifest(pin):
     authority = registration.get('authority', {})
     if type(authority) is not dict:
         raise ValueError('original authority required')
-    if (observed.get('format') != 'native-cgroup-observation/1' or
+    source_version=value['format'].rsplit('/',1)[1]
+    if (observed.get('format') != 'native-cgroup-observation/'+source_version or
             observed.get('evidence_sha256') != value['domain_evidence_sha256'] or
             registration.get('invocation_id') != value['invocation_id'] or
             registration.get('binding_sha256') != value['binding_sha256'] or
@@ -164,6 +165,21 @@ def load_manifest(pin):
             observed.get('external_effects') != 'unverified' or
             observed.get('execution_admitted') is not False):
         raise ValueError('original source observation binding required')
+    if source_version=='2':
+        # v2 is an explicitly exported original service observation, not a
+        # changed interpretation of an old app.slice receipt. The capture
+        # producer replays the four raw generation/layout records; these eight
+        # checker inputs carry their pinned observation, not OS admission.
+        service=registration.get('service')
+        names={'service-unit-observation','service-layout-intent','service-leaf-created','service-layout-observed'}
+        if (registration.get('format')!='native-cgroup-registration/2' or type(service) is not dict
+                or service.get('format')!='native-user-service-generation/1'
+                or service.get('unit')!='v4-native-first-delivery-20261207.service'
+                or type(service.get('records_sha256')) is not dict or set(service['records_sha256'])!=names
+                or any(type(pin) is not str or not HASH.fullmatch(pin) for pin in service['records_sha256'].values())):
+            raise ValueError('original service generation required')
+    elif registration.get('format')=='native-cgroup-registration/2' or 'service' in registration:
+        raise ValueError('service observation cannot downgrade to v1')
     checkpoint = parsed(files['checkpoint.json'])
     record = parsed(files['checkpoint-record.json'])
     if type(checkpoint) is not dict or type(record) is not dict:

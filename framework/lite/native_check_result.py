@@ -114,7 +114,8 @@ class NativeCheckResultReader:
         require(checker.digest(files['expense-check.json']) == result['input_manifest_sha256'])
         manifest = checker.parsed(files['expense-check.json'])
         observed = checker.parsed(files['source-receipt.json'])
-        expected = dict(format='expense-check-input/1', profile='ubuntu-expense-summary/1',
+        require(observed.get('format') in ('native-cgroup-observation/1','native-cgroup-observation/2'))
+        expected = dict(format='expense-check-input/'+observed['format'].rsplit('/',1)[1], profile='ubuntu-expense-summary/1',
             run_id=result['relative_path'], operation_id=request['operation_id'],
             invocation_id=request['invocation_id'], assignment_id=request['authority']['assignment_id'],
             workspace_id=request['authority']['workspace_id'], checkpoint_id=result['checkpoint_id'],
