@@ -3260,6 +3260,69 @@ Advisor7471990753的旧包BLOCK与7471992032的SOURCE限定GO已对账，前项q
 04:40自然轮249评论未变选中验证；随后usage-limit中断，Owner前台恢复指令后实际完成双轮。
 这不是无人干预额度恢复证据；#15、完整Lite/S15及真实Worker前端仍未验收。
 
+## 16.90 2026-12-07：原bootstrap首次真实完成，11输出与清理独立通过
+
+Owner前台继续后，完整252评论未变，同原session及原run/case/slot。
+修订d7d/ac3/f5db包经过独立准确host-copy/边界评审和实际落盘复核，原bootstrap只执行一次，
+UTC06:02:09.327832–11.841477，exit0。原operation d7f04376、helper journal2a064f87，
+23daemon步骤/46rawstreams及2上层streams保留，原输入/安装源码不变，无unknown。
+
+原T恰11输出；非作者从原三文件独立重建Git blob/tree/commit，commit9601927a、tree20c964da，
+核对六条builder Git命令和tree读取、artifact/binding/独立oracle/固定checker。
+Python3.12.3与binarySHA c86f21d0由准确容器harness实读，不是预设值；非作者核对原输出，未重跑。
+真实steps16/19/22确认原两CID和派生image删除后不存在：exit1、准确stdout及完整当前错误行。
+旧bb80错误包BLOCK保持，修订包实际证明此次bootstrap兼容；不补造旧只读query0/1未知metadata。
+见[实际结果](evidence/linux-docker-absence-20261207/bootstrap-runtime/README.md)与
+[非作者核对](evidence/linux-docker-absence-20261207/bootstrap-runtime/independent-final/REPORT.md)。
+
+本机隔离容器固定builder/Git工作不等于Ubuntu真实Worker、当前Store授权、checker/case/Gate或完整Lite。
+原bootstrap槽已消费，不得重跑或换ID。11原件留在原T；没有recorder promotion、preparation、
+final-registration、domain/plan/trust，原<=900s窗口尚未开始。
+
+下一有限项 `wp303-linux-quality-prepare-case-admission-preparation`：只冻结已有实际输入与
+两阶段准确准入准备包，使用既有prepare-review/final-review入口；不新增wrapper或PMO。
+保留cfg6081/review8602与原bootstrap账本不变，后续独立phase review不冒用旧bootstrap-only GO。
+review先绑定合同/不自引用输入，之后独立post-registration记录绑定实际最终hash，避免哈希环；
+动态image/plan/trust和created/expires仍pending，不先启动窗口再等待准备。
+真实prepare/record及canary另行准确runtime审查后才可执行，ordinary OD09无需重复Owner批准。
+
+沿用32项selector，仅完整归档无incoming依赖/goal引用的已完成m5-boundary-remediation-source行；
+旧archive/授权/预算不变。live32=27done/4blocked/1ready，加六条单行历史共38项33done；
+这是任务切片账，不是产品完成率。#15完整无人干预交付、quota恢复及Lite/S15仍未验收。
+
+<!-- v4-continuation-ready-archived:wp301-m5-boundary-remediation-source -->
+```json
+{
+  "id": "wp301-m5-boundary-remediation-source",
+  "wp_id": "WP-301",
+  "status": "done",
+  "state": "accepted",
+  "owner_role": "Project Lead",
+  "authorization_ref": "OD-09",
+  "authorization_expires_at": null,
+  "depends_on": [],
+  "next_action": "Source package delivered at8160eb786f6b3a2092c9ffeee1fc039a99884578 with exact non-author SOURCE GO. No runtime authorization/admission inferred. The specific one-shot M5 owned-marker diagnostic is now awaiting Owner reply; no stage/approval/operation created and no execution. Runtime continuation remains under original blocked items.",
+  "acceptance": [
+    "Original failed OUTER profile is accurately distinguished from inner runner and preserved; candidate policy has only the stated narrowing",
+    "Fixed system-only one-attempt controller preserves own-target controls, process-group relationships, exact inputs and unknown/cleanup evidence; no unrelated PID/secret inspection or general executor",
+    "Exact non-author source review with zero executions; concrete subsequent probe scope and approval boundary explicit, no claim of admission or frontend acceptance"
+  ],
+  "updated_at": "2026-12-05T10:23:42.637403+00:00",
+  "blocked_reason": "",
+  "progress": {
+    "checkpoint": "8160eb786f6b3a2092c9ffeee1fc039a99884578",
+    "milestone": "Concrete minimal policy variant, strict owned-marker oracle and fixed one-attempt controller delivered; independent exact SOURCE GO, zero executions. Original M5/B1 failures remain.",
+    "evidence_refs": [
+      "docs/v4/evidence/m5-boundary-remediation-20261205/AUTHOR.md",
+      "docs/v4/evidence/m5-boundary-remediation-20261205/SOURCE_BINDING.json",
+      "docs/v4/evidence/m5-boundary-remediation-20261205/candidate/LAUNCH_PLAN.json",
+      "docs/v4/evidence/m5-boundary-remediation-20261205/independent/REPORT.md"
+    ]
+  }
+}
+```
+<!-- /v4-continuation-ready-archived -->
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3556,34 +3619,6 @@ Advisor7471990753的旧包BLOCK与7471992032的SOURCE限定GO已对账，前项q
         "evidence_refs": [
           "docs/v4/evidence/issue15-goal-reconciliation-20261205/README.md",
           "docs/v4/evidence/issue15-goal-reconciliation-20261205/independent/completion-revision/REPORT.md"
-        ]
-      }
-    },
-    {
-      "id": "wp301-m5-boundary-remediation-source",
-      "wp_id": "WP-301",
-      "status": "done",
-      "state": "accepted",
-      "owner_role": "Project Lead",
-      "authorization_ref": "OD-09",
-      "authorization_expires_at": null,
-      "depends_on": [],
-      "next_action": "Source package delivered at8160eb786f6b3a2092c9ffeee1fc039a99884578 with exact non-author SOURCE GO. No runtime authorization/admission inferred. The specific one-shot M5 owned-marker diagnostic is now awaiting Owner reply; no stage/approval/operation created and no execution. Runtime continuation remains under original blocked items.",
-      "acceptance": [
-        "Original failed OUTER profile is accurately distinguished from inner runner and preserved; candidate policy has only the stated narrowing",
-        "Fixed system-only one-attempt controller preserves own-target controls, process-group relationships, exact inputs and unknown/cleanup evidence; no unrelated PID/secret inspection or general executor",
-        "Exact non-author source review with zero executions; concrete subsequent probe scope and approval boundary explicit, no claim of admission or frontend acceptance"
-      ],
-      "updated_at": "2026-12-05T10:23:42.637403+00:00",
-      "blocked_reason": "",
-      "progress": {
-        "checkpoint": "8160eb786f6b3a2092c9ffeee1fc039a99884578",
-        "milestone": "Concrete minimal policy variant, strict owned-marker oracle and fixed one-attempt controller delivered; independent exact SOURCE GO, zero executions. Original M5/B1 failures remain.",
-        "evidence_refs": [
-          "docs/v4/evidence/m5-boundary-remediation-20261205/AUTHOR.md",
-          "docs/v4/evidence/m5-boundary-remediation-20261205/SOURCE_BINDING.json",
-          "docs/v4/evidence/m5-boundary-remediation-20261205/candidate/LAUNCH_PLAN.json",
-          "docs/v4/evidence/m5-boundary-remediation-20261205/independent/REPORT.md"
         ]
       }
     },
@@ -4095,8 +4130,8 @@ Advisor7471990753的旧包BLOCK与7471992032的SOURCE限定GO已对账，前项q
     {
       "id": "wp303-linux-quality-bootstrap-runtime",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
@@ -4111,23 +4146,17 @@ Advisor7471990753的旧包BLOCK与7471992032的SOURCE限定GO已对账，前项q
         "Single original bootstrap produces11real original output files with rawGit object/commands and Python observation; exact input hashes and all cleanup independently checked",
         "No candidate host import, real recorder/checker/case/Gate, original service/volume, final plan/domain/trust or preparation-window start/renewal; preserve unknown IDs and stop on uncertainty"
       ],
-      "updated_at": "2026-12-07T05:43:59.323659+00:00",
+      "updated_at": "2026-12-07T06:10:35.280146+00:00",
       "blocked_reason": "",
       "progress": {
         "checkpoint": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
-        "milestone": "Original old-package BLOCK preserved in16.87; explicit corrected source c544807 now independently89/89 and successor preparation reviewed. Same original unused slot is ready only for exact new host-copy/runtime review, not yet execution-admitted. Historical cde/bb80/864/c0f0 unchanged, no activeconfig/T/operation or preparewindow.",
+        "milestone": "One original fixed bootstrap actually complete after exact independent preexecution and installed-copy review.11outputs/Git objects/Python measured and independently verified,23returned daemon steps46rawstreams,3actual original-ID post-removal absence observations,cleanup confirmed/no unknown.Original slot consumed; no repeat or prepare-window start.",
         "evidence_refs": [
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/README.md",
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/DAEMON-READONLY.json",
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/CALLSITES-READONLY.json",
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/independent-initial/REPORT.md",
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/proposed-bb80/INSTALL-RUN-MANIFEST.json",
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/pulse/README.md",
-          "docs/v4/evidence/linux-docker-absence-20261207/runtime/README.md",
-          "docs/v4/evidence/linux-docker-absence-20261207/runtime/independent-final/REPORT.md",
-          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/README.md",
-          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/NEXT-BOOTSTRAP-INTENT.json",
-          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/independent/REPORT.md"
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/README.md",
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/RESULTS.json",
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/independent/control-review.json",
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/independent/POSTCOPY.json",
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/independent-final/REPORT.md"
         ]
       }
     },
@@ -4191,12 +4220,41 @@ Advisor7471990753的旧包BLOCK与7471992032的SOURCE限定GO已对账，前项q
           "docs/v4/evidence/linux-docker-absence-20261207/runtime/pulse/README.md"
         ]
       }
+    },
+    {
+      "id": "wp303-linux-quality-prepare-case-admission-preparation",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-linux-quality-bootstrap-runtime"
+      ],
+      "next_action": "Prepare only the next exact Linux prepare/case admission package using the now-observed original bootstrap11outputs and Python c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960/3.12.3. Keep original cfg608101d8/review8602c735/bootstrap operation d7f04376, run/case/paths and all raw outputs immutable; no second bootstrap or new executor/PMO/wrapper. Reuse existing recorder preparation.prepare_review_sha256 and final-registration/review/domain/plan/trust slots. Freeze provenance/source/oracle/checker/runtime pins; prospective fixed recorder/T-controller copies, bounded prepare14-step effects and cleanup, single document-acceptance case readonly/nonroot/network-none/no-host-mount/no-port/256MiB32PID boundary and exact tmpfs/placeholder write-link-unlink/network canaries. Prepare invalid non-activatable review/registration templates with timestamps and image/plan/trust/final pins pending; do not create active T preparation/phase-review/domain/plan/trust or start900s. Resolve review/hash cycles explicitly: review binds contract and complete non-self-referential inputs; independent detached post-registration evidence later binds final actual hashes, no self-approval. Plan two-stage registration and deadline/unknown cleanup under the original once-only<=900s window; no renewal/replacement IDs. Obtain non-author exact preparation review; separately register real runtime slice only afterward. Existing bootstrap-only review is not subsequent-phase authority. No candidate import/execution, recorder promotion/prepare/record, Docker/case/checker/handoff/Gate, original service/volume, SSH/provider/new model session/install/pull/permissions/fees/main merge/release or Store acceptance.",
+      "acceptance": [
+        "Freeze actual original11bootstrap outputs and exact existing phase-review/source/domain inputs; no rewriting cfg/history or new executor",
+        "Concrete nonactivatable two-stage prepare/case package resolves hash-cycle and <=900s ordering, preserves pending actual image/plan/trust and original IDs/unknowns",
+        "Non-author exact preparation review only; no active registration, clock start or candidate/daemon effects; later exact runtime scope separately registered"
+      ],
+      "updated_at": "2026-12-07T06:10:35.280146+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+        "milestone": "Actual bootstrap independently accepted. Existing prepare-review and final-review inputs are sufficient; no mandatory phase wrapper/code gap found. Concrete next preparation uses original measured inputs before any one-time window starts.",
+        "evidence_refs": [
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/README.md",
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/RESULTS.json",
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/independent-final/REPORT.md"
+        ]
+      }
     }
   ],
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "d765968e547a2b01c98c71cb726a2d535610b6b6ecb08643c5f9fd384d24d128",
+    "task_basis_sha256": "6bbead44006a5da13f81602c307b6199bc38ae51a698fb16fe8bdba4a6abe476",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4229,7 +4287,9 @@ Advisor7471990753的旧包BLOCK与7471992032的SOURCE限定GO已对账，前项q
       "docs/v4/evidence/linux-docker-absence-20261207/independent/REPORT.md",
       "docs/v4/evidence/linux-docker-absence-20261207/runtime/README.md",
       "docs/v4/evidence/linux-docker-absence-20261207/runtime/independent-final/REPORT.md",
-      "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/independent/REPORT.md"
+      "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/independent/REPORT.md",
+      "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/README.md",
+      "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/independent-final/REPORT.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -4253,13 +4313,14 @@ Advisor7471990753的旧包BLOCK与7471992032的SOURCE限定GO已对账，前项q
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/pulse/README.md",
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/pulse/README.md",
           "docs/v4/evidence/linux-docker-absence-20261207/pulse/README.md",
-          "docs/v4/evidence/linux-docker-absence-20261207/runtime/pulse/README.md"
+          "docs/v4/evidence/linux-docker-absence-20261207/runtime/pulse/README.md",
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/README.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Actual no-new-comment finite task selection, native new turn/ACK and delivery recorded on Dec6. Keep broker explicit start-acceptance absence distinct. Remaining candidate promotion/rollback, quota/recovery and complete S15 need actual exact-boundary review/execution evidence; original31 candidate tests remain NOT_RUN.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "04:40natural pulse on249unchanged comments ACKed, preexecution review followed by usage-limit interruption. Owner foreground resume preceded actual89/89 dual-run delivery. Not unattended quota-recovery proof; brokerbusy/noexplicitstart, complete S15 still open.",
+          "condition": "Owner foreground continue delivered one actual fixed bootstrap after89validation; not autonomous quota-recovery proof. Original task/IDs and journals preserved, next concrete preparation ready; complete S15 still open.",
           "not_before": null
         },
         "task_ids": [
@@ -4347,13 +4408,15 @@ Advisor7471990753的旧包BLOCK与7471992032的SOURCE限定GO已对账，前项q
           "docs/v4/evidence/linux-docker-absence-20261207/independent/REPORT.md",
           "docs/v4/evidence/linux-docker-absence-20261207/runtime/README.md",
           "docs/v4/evidence/linux-docker-absence-20261207/runtime/independent-final/REPORT.md",
-          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/independent/REPORT.md"
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/independent/REPORT.md",
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/README.md",
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/independent-final/REPORT.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Same-project live resources and original-volume local upgrade are now independently validated/delivered with5actualhost observations. Remaining full console needs real Ubuntu CLI and Linux independent quality/Gate; finite synthetic expired-authority view is not completeAlpha. No repeat blanket permission or user component assembly.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Exact corrected absence source passed89/89 author and independent. Corrected22-input bootstrap package prepared/reviewed with21payloads unchanged; original slot remains unused. Next exact hostcopy/runtime review then one bootstrap, not full quality/case or frontend acceptance.",
+          "condition": "Original fixed bootstrap actually completed and independently verified11outputs/Git/Python plus3actual absence responses. Next prepare/case admission package uses existing review inputs, no active900s clock or recorder/canary/Gate yet; full frontend still incomplete.",
           "not_before": null
         },
         "task_ids": [
@@ -4375,7 +4438,8 @@ Advisor7471990753的旧包BLOCK与7471992032的SOURCE限定GO已对账，前项q
           "wp303-linux-quality-domain-contract-validation",
           "wp303-linux-quality-bootstrap-runtime",
           "wp303-linux-docker-absence-source",
-          "wp303-linux-docker-absence-validation"
+          "wp303-linux-docker-absence-validation",
+          "wp303-linux-quality-prepare-case-admission-preparation"
         ]
       }
     ]

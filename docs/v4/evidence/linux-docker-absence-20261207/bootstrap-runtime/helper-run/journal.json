@@ -1,0 +1,760 @@
+{
+  "format": "linux-quality-postprocess-runtime/1",
+  "role": "bootstrap",
+  "started_at": "2026-12-07T06:02:09.446238+00:00",
+  "controller_sha256": "ac3f33e0454d55785178f32bd4cecb7678cc6be0b8c5514152eb8ecdb1792d42",
+  "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "manifest_sha256": "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3",
+  "inputs": {
+    "files": {
+      "/input/INPUT-PROVENANCE.json": {
+        "sha256": "6f87d497cdbdbc7b7c773953918efd5ade38ebe29da6f6d231eca50c0d407c3c",
+        "size": 3760
+      },
+      "/input/dependency-contract.json": {
+        "sha256": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+        "size": 14257
+      },
+      "/input/historical/authority.json": {
+        "sha256": "44c4f5bf828a3a036eef3f0010ae8537895b2c094556e4943cfba6987e358a78",
+        "size": 13244
+      },
+      "/input/historical/authority.raw.json": {
+        "sha256": "5815c8104ae18ce88527b1b1340266b8990bb97346b91c9eecd0d51684329a72",
+        "size": 9214
+      },
+      "/input/historical/capsule.json": {
+        "sha256": "d44391671afad9b54b51d36f3c5b6a6bc4db5660f880ffec5262824ff96b0cba",
+        "size": 986
+      },
+      "/input/historical/capture.json": {
+        "sha256": "777ef6ce13e9345f4fd649d9cc571957c8dc24cf4e20825fabeac4bc5e6fc326",
+        "size": 1165
+      },
+      "/input/historical/cli-export.json": {
+        "sha256": "5643225a634c8d0e8c863c29cafaf9c7bbebc285801300b4172c132ccd77f930",
+        "size": 13894
+      },
+      "/input/historical/oracle.json": {
+        "sha256": "ce5969ac43b7fceeb0b88419fdeb42102715c4295e1885a764f764d3a26defb5",
+        "size": 462
+      },
+      "/input/historical/quality/subject/artifact.txt": {
+        "sha256": "a8f7e88c9cfe9cecd38c3f06bcb337261f1430f1ce22bbe49c496c2817ca0b05",
+        "size": 57
+      },
+      "/input/historical/quality/subject/delivery-binding.json": {
+        "sha256": "817a9d024ad6ca42c8cadc0026206f96d06592a78f85476f13d6a9773a7e708f",
+        "size": 624
+      },
+      "/input/historical/requests.json": {
+        "sha256": "53a619c00e45acb9968b737ca7cfd4c83e4850675f1d87871f25758bfc840ed3",
+        "size": 10520
+      },
+      "/input/oracle.json": {
+        "sha256": "2a6bef042067774407c93d4513d0dc93116bd135cb6d1864ead7bbfb679c07ed",
+        "size": 371
+      },
+      "/input/postprocess-harness.py": {
+        "sha256": "f0fa52aeb39e4c56bae842cd42c78d9a5e4c79aa2a7d25cd6e126ea9c554fed9",
+        "size": 17578
+      },
+      "/input/source/framework/lite/__init__.py": {
+        "sha256": "0fca230f3a13c7b68ac9649054bb94f905540f982d2764e0780793d12b821fdd",
+        "size": 78
+      },
+      "/input/source/framework/lite/linux_quality_capsule.py": {
+        "sha256": "71d9cd33c665bcd6d4c0616e5622414f351e489d17faacaa10a4cb81cf4b2ef9",
+        "size": 12900
+      },
+      "/input/source/framework/lite/linux_quality_handoff.py": {
+        "sha256": "24d880a3fae8ca220e8d266feb2998b922a67c2caf9ee21038244b485555fa01",
+        "size": 3407
+      },
+      "/input/source/framework/quality/collector.py": {
+        "sha256": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+        "size": 18966
+      },
+      "/input/source/framework/quality/gate.py": {
+        "sha256": "58af8fbafcd110f0a99428f38fc8fd3ab7edbf4c390e905e88abc346efb6e5a5",
+        "size": 19636
+      },
+      "/input/source/framework/quality/linux_contract.py": {
+        "sha256": "8ae0783dc3d916c1db39876fc79b62b2da08e3b0d1f12c0618907eb04736bc13",
+        "size": 44320
+      },
+      "/input/source/framework/quality/linux_receipt_collector.py": {
+        "sha256": "969437438b674684904893fd81e459ba7a4f91c80d095c1366d4e0169cf6101c",
+        "size": 2135
+      },
+      "/input/source/schemas/evidence.schema.json": {
+        "sha256": "cbf12f8e4623f816b263eb86a10282634cfc6d951a5aabbe2734ede151bbd962",
+        "size": 41567
+      },
+      "/input/source/scripts/run_worker_demo.py": {
+        "sha256": "e1dcf96a63994869c770ab6bb954294218d529dced2e33b095c6c114bebd63c1",
+        "size": 33454
+      }
+    },
+    "format": "linux-quality-postprocess-stage/1",
+    "logical_base": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207",
+    "phase": "bootstrap",
+    "plan_sha256": null,
+    "product_commit": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+    "python_sha256": null,
+    "python_version": null,
+    "reviewed": null,
+    "run_id": "linux-document-retained-20261207",
+    "trust_sha256": null
+  },
+  "state": "processing_observed",
+  "steps": [
+    {
+      "index": 0,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "image",
+        "inspect",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:09.452849+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "create",
+        "--name",
+        "v4-quality-postprocess-20261207-bootstrap-input",
+        "--label",
+        "v4.operation=v4-quality-postprocess-20261207-bootstrap-input",
+        "--label",
+        "v4.setup.nonce=1cc02c329ee74f659fd2adbf3e562a55",
+        "--pull=never",
+        "--network=none",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:09.486086+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "a649b541623a049bc85d78aec9f4dfaa44e426d8edf2843af7d8128940dee9aa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "inspect",
+        "4c4a9f1e0d81ce3ae8e8d278999361580fd0d259e1474ae7132300c4a9a7f8c7"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:09.519860+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "e22652453566c6666d3c79b83d0aae61afda1f490239cfba103eaf91e647c7f4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "cp",
+        "-",
+        "4c4a9f1e0d81ce3ae8e8d278999361580fd0d259e1474ae7132300c4a9a7f8c7:/"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:09.544045+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "inspect",
+        "4c4a9f1e0d81ce3ae8e8d278999361580fd0d259e1474ae7132300c4a9a7f8c7"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:09.576553+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "e22652453566c6666d3c79b83d0aae61afda1f490239cfba103eaf91e647c7f4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "diff",
+        "4c4a9f1e0d81ce3ae8e8d278999361580fd0d259e1474ae7132300c4a9a7f8c7"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:09.594416+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "21d3c32bb8dd7183a4ee391b6170ae5c62da211e606aaa72762778bc71638a24",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 6,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "commit",
+        "4c4a9f1e0d81ce3ae8e8d278999361580fd0d259e1474ae7132300c4a9a7f8c7"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:10.004443+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "379575f335dc66f89121e847ab6a1bb4470fc5c7eac1ccc748e4e4869b45ed84",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 7,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "image",
+        "inspect",
+        "sha256:f17732ef20a1fbbaa37728d4b0cdc97083fc6e3f8d86802ab44eefe2467bf98d"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:11.355942+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "cd7a7035b9f0524f92cc249a5f8942309dbf23c2f448f73c890dd5d18436e61d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 8,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "inspect",
+        "4c4a9f1e0d81ce3ae8e8d278999361580fd0d259e1474ae7132300c4a9a7f8c7"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:11.383052+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "e22652453566c6666d3c79b83d0aae61afda1f490239cfba103eaf91e647c7f4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 9,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "create",
+        "--name",
+        "v4-quality-postprocess-20261207-bootstrap",
+        "--label",
+        "v4.operation=v4-quality-postprocess-20261207-bootstrap",
+        "--pull=never",
+        "--label",
+        "v4.setup.nonce=1cc02c329ee74f659fd2adbf3e562a55",
+        "--network=none",
+        "--read-only",
+        "--user",
+        "65534:65534",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=64",
+        "--memory=512m",
+        "--memory-swap=512m",
+        "--cpus=1",
+        "--shm-size=64m",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777",
+        "--tmpfs",
+        "/output:rw,noexec,nosuid,nodev,size=16m,mode=700,uid=65534,gid=65534",
+        "--hostname",
+        "v4-quality-postprocess",
+        "--workdir",
+        "/tmp",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "--env",
+        "PATH=/usr/bin:/bin",
+        "--env",
+        "HOME=/tmp/home",
+        "--env",
+        "TMPDIR=/tmp",
+        "--env",
+        "LANG=C.UTF-8",
+        "--env",
+        "LC_ALL=C.UTF-8",
+        "--env",
+        "HOSTNAME=v4-quality-postprocess",
+        "--env",
+        "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright",
+        "--env",
+        "PYTHONUNBUFFERED=1",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONNOUSERSITE=1",
+        "sha256:f17732ef20a1fbbaa37728d4b0cdc97083fc6e3f8d86802ab44eefe2467bf98d",
+        "-I",
+        "-B",
+        "/input/postprocess-harness.py",
+        "bootstrap",
+        "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:11.400536+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "da314c97fe42b8459ebdc55c7d5baa826e69780117324db22f313b41050bf889",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 10,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "inspect",
+        "20e4793853c508030356d19def13e57affec85b5ced4a2c87d86e7799cc4d12b"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:11.432480+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "0fc57790a90d219e325cb6a7e6b59ce525f2319cef348175ed3bc27ae9cb2f32",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 11,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "inspect",
+        "20e4793853c508030356d19def13e57affec85b5ced4a2c87d86e7799cc4d12b"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:11.454480+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "0fc57790a90d219e325cb6a7e6b59ce525f2319cef348175ed3bc27ae9cb2f32",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 12,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "start",
+        "--attach",
+        "20e4793853c508030356d19def13e57affec85b5ced4a2c87d86e7799cc4d12b"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:11.471197+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "452b5604b3781e0d176aea37ceeefde324f08dfeac3b6d2e37cc91388f568687",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 13,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "inspect",
+        "20e4793853c508030356d19def13e57affec85b5ced4a2c87d86e7799cc4d12b"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:11.609830+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "fd512d7d42696e78aead518690317b9d74ac139f00fb04e05e7d9a5f042b057c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 14,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "inspect",
+        "20e4793853c508030356d19def13e57affec85b5ced4a2c87d86e7799cc4d12b"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:11.632695+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "fd512d7d42696e78aead518690317b9d74ac139f00fb04e05e7d9a5f042b057c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 15,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "rm",
+        "20e4793853c508030356d19def13e57affec85b5ced4a2c87d86e7799cc4d12b"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:11.649934+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "da314c97fe42b8459ebdc55c7d5baa826e69780117324db22f313b41050bf889",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 16,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "inspect",
+        "20e4793853c508030356d19def13e57affec85b5ced4a2c87d86e7799cc4d12b"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:11.670286+00:00",
+      "exit_code": 1,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "stderr_sha256": "773c0bb8b31c7d302752d1b40ced46ef7549b6823ac366d6f72a6b9164e35690"
+    },
+    {
+      "index": 17,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "inspect",
+        "4c4a9f1e0d81ce3ae8e8d278999361580fd0d259e1474ae7132300c4a9a7f8c7"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:11.696757+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "e22652453566c6666d3c79b83d0aae61afda1f490239cfba103eaf91e647c7f4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 18,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "rm",
+        "4c4a9f1e0d81ce3ae8e8d278999361580fd0d259e1474ae7132300c4a9a7f8c7"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:11.713646+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "a649b541623a049bc85d78aec9f4dfaa44e426d8edf2843af7d8128940dee9aa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 19,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "inspect",
+        "4c4a9f1e0d81ce3ae8e8d278999361580fd0d259e1474ae7132300c4a9a7f8c7"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:11.736578+00:00",
+      "exit_code": 1,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "stderr_sha256": "fd340617a20f963c5ac5cf8d2d0b3ac5d5c7d4075f3436eb41e28a6465ce4342"
+    },
+    {
+      "index": 20,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "image",
+        "inspect",
+        "sha256:f17732ef20a1fbbaa37728d4b0cdc97083fc6e3f8d86802ab44eefe2467bf98d"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:11.763414+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "cd7a7035b9f0524f92cc249a5f8942309dbf23c2f448f73c890dd5d18436e61d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 21,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "image",
+        "rm",
+        "sha256:f17732ef20a1fbbaa37728d4b0cdc97083fc6e3f8d86802ab44eefe2467bf98d"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:11.788449+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "8c12dc1c515caf003b16562d8bb0234eb2141d17ac774ec74a95cda9e09155cc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 22,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config",
+        "image",
+        "inspect",
+        "sha256:f17732ef20a1fbbaa37728d4b0cdc97083fc6e3f8d86802ab44eefe2467bf98d"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T06:02:11.811162+00:00",
+      "exit_code": 1,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "stderr_sha256": "de41471ee13a5a9bdac92b05362972d7a9241bd3c70c8c5af469bd6b09eb7b4f"
+    }
+  ],
+  "cid": "20e4793853c508030356d19def13e57affec85b5ced4a2c87d86e7799cc4d12b",
+  "seed_cid": "4c4a9f1e0d81ce3ae8e8d278999361580fd0d259e1474ae7132300c4a9a7f8c7",
+  "derived_image": "sha256:f17732ef20a1fbbaa37728d4b0cdc97083fc6e3f8d86802ab44eefe2467bf98d",
+  "ownership_nonce": "1cc02c329ee74f659fd2adbf3e562a55",
+  "processing_complete": true,
+  "cleanup_confirmed": true,
+  "stopped_observed": true,
+  "candidate_host_imported": false,
+  "archive_sha256": "1c8db8540c1db2b14a5920cc1d99ee6a24be111bfee8a1d86fed8e1ab0835c0c",
+  "seed_create_intent": true,
+  "seed_diff": [
+    "A /Users",
+    "A <ACCOUNT_HOME>",
+    "A <ACCOUNT_HOME>/.codex",
+    "A <ACCOUNT_HOME>/.codex/v4-project-lead",
+    "A <ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence",
+    "A <ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207",
+    "A <ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/C",
+    "A /input",
+    "A /input/dependency-contract.json",
+    "A /input/historical",
+    "A /input/historical/cli-export.json",
+    "A /input/historical/oracle.json",
+    "A /input/historical/quality",
+    "A /input/historical/quality/subject",
+    "A /input/historical/quality/subject/artifact.txt",
+    "A /input/historical/quality/subject/delivery-binding.json",
+    "A /input/historical/requests.json",
+    "A /input/historical/authority.json",
+    "A /input/historical/authority.raw.json",
+    "A /input/historical/capsule.json",
+    "A /input/historical/capture.json",
+    "A /input/oracle.json",
+    "A /input/postprocess-harness.py",
+    "A /input/source",
+    "A /input/source/framework",
+    "A /input/source/framework/lite",
+    "A /input/source/framework/lite/linux_quality_capsule.py",
+    "A /input/source/framework/lite/linux_quality_handoff.py",
+    "A /input/source/framework/lite/__init__.py",
+    "A /input/source/framework/quality",
+    "A /input/source/framework/quality/collector.py",
+    "A /input/source/framework/quality/gate.py",
+    "A /input/source/framework/quality/linux_contract.py",
+    "A /input/source/framework/quality/linux_receipt_collector.py",
+    "A /input/source/schemas",
+    "A /input/source/schemas/evidence.schema.json",
+    "A /input/source/scripts",
+    "A /input/source/scripts/run_worker_demo.py",
+    "A /input/stage-manifest.json",
+    "A /input/INPUT-PROVENANCE.json"
+  ],
+  "seed_never_started_observed": true,
+  "test_create_intent": true,
+  "boundary_inspect_passed": true,
+  "container_attach_exit_code": 0,
+  "exit_observation": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-07T06:02:11.494244502Z",
+    "FinishedAt": "2026-12-07T06:02:11.594120085Z"
+  },
+  "receipt": {
+    "artifacts": {
+      "capsule.json": {
+        "base64": "eyJjYXBzdWxlIjp7ImNvbW1pdF9vYmplY3QiOiJ0cmVlIDIwYzk2NGRhZGE1ZGU5NjZiMzA2YTE2OTIzODUxYWY3MzE5Njk3NWNcbmF1dGhvciBTeW50aGV0aWMgRGVsaXZlcnkgQ2Fwc3VsZSA8Zml4dHVyZUBleGFtcGxlLmludmFsaWQ+IDE3OTY2MjMzMzEgKzAwMDBcbmNvbW1pdHRlciBTeW50aGV0aWMgRGVsaXZlcnkgQ2Fwc3VsZSA8Zml4dHVyZUBleGFtcGxlLmludmFsaWQ+IDE3OTY2MjMzMzEgKzAwMDBcblxuU3ludGhldGljIExpbnV4IGRvY3VtZW50IHZlcmlmaWNhdGlvbiBjYXBzdWxlOyBub3QgYSBXb3JrZXIgY29kZSBjb21taXRcbiIsImVudHJ5cG9pbnQiOiJjaGVjay5weSIsIm1hbmlmZXN0Ijp7ImFydGlmYWN0LnR4dCI6eyJtb2RlIjoiMTAwNjQ0Iiwic2hhMjU2IjoiYThmN2U4OGM5Y2ZlOWNlY2QzOGMzZjA2YmNiMzM3MjYxZjE0MzBmMWNlMjJiYmU0OWM0OTZjMjgxN2NhMGIwNSJ9LCJjaGVjay5weSI6eyJtb2RlIjoiMTAwNjQ0Iiwic2hhMjU2IjoiYzlkZDQyOWY3MDg5ZmVkODc5MTdiZjhhODJjNjBhNTUyYjA1ZGIyMDI5YjI3MTFlMzk4Njc2ZmE5MjMxYmZlMCJ9LCJkZWxpdmVyeS1iaW5kaW5nLmpzb24iOnsibW9kZSI6IjEwMDY0NCIsInNoYTI1NiI6IjgxN2E5ZDAyNGFkNmNhNDJjOGNhZGMwMDI2MjA2Zjk2ZDA2NTkyYTc4Zjg1NDc2ZjEzZDZhOTc3M2E3ZTcwOGYifX0sInN1YmplY3QiOnsiY29tbWl0IjoiOTYwMTkyN2FlMWU5MGMyNjkyYmJhZDk3NDA3MjQ5ODg3M2QxZjM4OCIsIm1hbmlmZXN0X3NoYTI1NiI6IjQ2ODcwNDM1MTFhMzMwMjYxN2ZlNDgyZjJjOGMzZmQ3OTc2NzZkZjQ2NDFiZmRmNmJjMzU3MGFiMzI2ODc0NGMiLCJ0cmVlIjoiMjBjOTY0ZGFkYTVkZTk2NmIzMDZhMTY5MjM4NTFhZjczMTk2OTc1YyJ9fSwiZm9ybWF0IjoibGludXgtZG9jdW1lbnQtY2Fwc3VsZS8xIiwicHJvZmlsZSI6ImxpbnV4LWZpeGVkLWRvY3VtZW50LWNoZWNrZXIvMSJ9",
+        "sha256": "72f990d0f0d31a9ae765a3e8865628c764fe3af3d1806e3062988360bb7ef13c",
+        "size": 960
+      },
+      "git-records/commands.json": {
+        "base64": "WwogIHsKICAgICJhcmd2IjogWwogICAgICAiL3Vzci9iaW4vZ2l0IiwKICAgICAgIi1jIiwKICAgICAgImNvcmUuaG9va3NQYXRoPS9kZXYvbnVsbCIsCiAgICAgICItYyIsCiAgICAgICJjb3JlLmZzbW9uaXRvcj1mYWxzZSIsCiAgICAgICItYyIsCiAgICAgICJjb3JlLnVudHJhY2tlZENhY2hlPWZhbHNlIiwKICAgICAgIi1jIiwKICAgICAgImNvbW1pdC5ncGdzaWduPWZhbHNlIiwKICAgICAgIi1jIiwKICAgICAgImluaXQudGVtcGxhdGVEaXI9IiwKICAgICAgImluaXQiLAogICAgICAiLXEiCiAgICBdLAogICAgImV4aXRfY29kZSI6IDAsCiAgICAic3RkZXJyIjogIiIsCiAgICAic3Rkb3V0IjogIiIKICB9LAogIHsKICAgICJhcmd2IjogWwogICAgICAiL3Vzci9iaW4vZ2l0IiwKICAgICAgIi1jIiwKICAgICAgImNvcmUuaG9va3NQYXRoPS9kZXYvbnVsbCIsCiAgICAgICItYyIsCiAgICAgICJjb3JlLmZzbW9uaXRvcj1mYWxzZSIsCiAgICAgICItYyIsCiAgICAgICJjb3JlLnVudHJhY2tlZENhY2hlPWZhbHNlIiwKICAgICAgIi1jIiwKICAgICAgImNvbW1pdC5ncGdzaWduPWZhbHNlIiwKICAgICAgIi1jIiwKICAgICAgImluaXQudGVtcGxhdGVEaXI9IiwKICAgICAgImFkZCIsCiAgICAgICItLSIsCiAgICAgICJhcnRpZmFjdC50eHQiLAogICAgICAiY2hlY2sucHkiLAogICAgICAiZGVsaXZlcnktYmluZGluZy5qc29uIgogICAgXSwKICAgICJleGl0X2NvZGUiOiAwLAogICAgInN0ZGVyciI6ICIiLAogICAgInN0ZG91dCI6ICIiCiAgfSwKICB7CiAgICAiYXJndiI6IFsKICAgICAgIi91c3IvYmluL2dpdCIsCiAgICAgICItYyIsCiAgICAgICJjb3JlLmhvb2tzUGF0aD0vZGV2L251bGwiLAogICAgICAiLWMiLAogICAgICAiY29yZS5mc21vbml0b3I9ZmFsc2UiLAogICAgICAiLWMiLAogICAgICAiY29yZS51bnRyYWNrZWRDYWNoZT1mYWxzZSIsCiAgICAgICItYyIsCiAgICAgICJjb21taXQuZ3Bnc2lnbj1mYWxzZSIsCiAgICAgICItYyIsCiAgICAgICJpbml0LnRlbXBsYXRlRGlyPSIsCiAgICAgICJjb21taXQiLAogICAgICAiLXFtIiwKICAgICAgIlN5bnRoZXRpYyBMaW51eCBkb2N1bWVudCB2ZXJpZmljYXRpb24gY2Fwc3VsZTsgbm90IGEgV29ya2VyIGNvZGUgY29tbWl0IgogICAgXSwKICAgICJleGl0X2NvZGUiOiAwLAogICAgInN0ZGVyciI6ICIiLAogICAgInN0ZG91dCI6ICIiCiAgfSwKICB7CiAgICAiYXJndiI6IFsKICAgICAgIi91c3IvYmluL2dpdCIsCiAgICAgICItYyIsCiAgICAgICJjb3JlLmhvb2tzUGF0aD0vZGV2L251bGwiLAogICAgICAiLWMiLAogICAgICAiY29yZS5mc21vbml0b3I9ZmFsc2UiLAogICAgICAiLWMiLAogICAgICAiY29yZS51bnRyYWNrZWRDYWNoZT1mYWxzZSIsCiAgICAgICItYyIsCiAgICAgICJjb21taXQuZ3Bnc2lnbj1mYWxzZSIsCiAgICAgICItYyIsCiAgICAgICJpbml0LnRlbXBsYXRlRGlyPSIsCiAgICAgICJyZXYtcGFyc2UiLAogICAgICAiSEVBRCIKICAgIF0sCiAgICAiZXhpdF9jb2RlIjogMCwKICAgICJzdGRlcnIiOiAiIiwKICAgICJzdGRvdXQiOiAiOTYwMTkyN2FlMWU5MGMyNjkyYmJhZDk3NDA3MjQ5ODg3M2QxZjM4OFxuIgogIH0sCiAgewogICAgImFyZ3YiOiBbCiAgICAgICIvdXNyL2Jpbi9naXQiLAogICAgICAiLWMiLAogICAgICAiY29yZS5ob29rc1BhdGg9L2Rldi9udWxsIiwKICAgICAgIi1jIiwKICAgICAgImNvcmUuZnNtb25pdG9yPWZhbHNlIiwKICAgICAgIi1jIiwKICAgICAgImNvcmUudW50cmFja2VkQ2FjaGU9ZmFsc2UiLAogICAgICAiLWMiLAogICAgICAiY29tbWl0LmdwZ3NpZ249ZmFsc2UiLAogICAgICAiLWMiLAogICAgICAiaW5pdC50ZW1wbGF0ZURpcj0iLAogICAgICAicmV2LXBhcnNlIiwKICAgICAgIkhFQURee3RyZWV9IgogICAgXSwKICAgICJleGl0X2NvZGUiOiAwLAogICAgInN0ZGVyciI6ICIiLAogICAgInN0ZG91dCI6ICIyMGM5NjRkYWRhNWRlOTY2YjMwNmExNjkyMzg1MWFmNzMxOTY5NzVjXG4iCiAgfSwKICB7CiAgICAiYXJndiI6IFsKICAgICAgIi91c3IvYmluL2dpdCIsCiAgICAgICItYyIsCiAgICAgICJjb3JlLmhvb2tzUGF0aD0vZGV2L251bGwiLAogICAgICAiLWMiLAogICAgICAiY29yZS5mc21vbml0b3I9ZmFsc2UiLAogICAgICAiLWMiLAogICAgICAiY29yZS51bnRyYWNrZWRDYWNoZT1mYWxzZSIsCiAgICAgICItYyIsCiAgICAgICJjb21taXQuZ3Bnc2lnbj1mYWxzZSIsCiAgICAgICItYyIsCiAgICAgICJpbml0LnRlbXBsYXRlRGlyPSIsCiAgICAgICJjYXQtZmlsZSIsCiAgICAgICJjb21taXQiLAogICAgICAiOTYwMTkyN2FlMWU5MGMyNjkyYmJhZDk3NDA3MjQ5ODg3M2QxZjM4OCIKICAgIF0sCiAgICAiZXhpdF9jb2RlIjogMCwKICAgICJzdGRlcnIiOiAiIiwKICAgICJzdGRvdXQiOiAidHJlZSAyMGM5NjRkYWRhNWRlOTY2YjMwNmExNjkyMzg1MWFmNzMxOTY5NzVjXG5hdXRob3IgU3ludGhldGljIERlbGl2ZXJ5IENhcHN1bGUgPGZpeHR1cmVAZXhhbXBsZS5pbnZhbGlkPiAxNzk2NjIzMzMxICswMDAwXG5jb21taXR0ZXIgU3ludGhldGljIERlbGl2ZXJ5IENhcHN1bGUgPGZpeHR1cmVAZXhhbXBsZS5pbnZhbGlkPiAxNzk2NjIzMzMxICswMDAwXG5cblN5bnRoZXRpYyBMaW51eCBkb2N1bWVudCB2ZXJpZmljYXRpb24gY2Fwc3VsZTsgbm90IGEgV29ya2VyIGNvZGUgY29tbWl0XG4iCiAgfQpdCg==",
+        "sha256": "a7a53f3278a0da8af6cdb13beb17e85fbcbb703389d823507d16b14a71d3fc62",
+        "size": 2689
+      },
+      "git-records/commit.raw": {
+        "base64": "dHJlZSAyMGM5NjRkYWRhNWRlOTY2YjMwNmExNjkyMzg1MWFmNzMxOTY5NzVjCmF1dGhvciBTeW50aGV0aWMgRGVsaXZlcnkgQ2Fwc3VsZSA8Zml4dHVyZUBleGFtcGxlLmludmFsaWQ+IDE3OTY2MjMzMzEgKzAwMDAKY29tbWl0dGVyIFN5bnRoZXRpYyBEZWxpdmVyeSBDYXBzdWxlIDxmaXh0dXJlQGV4YW1wbGUuaW52YWxpZD4gMTc5NjYyMzMzMSArMDAwMAoKU3ludGhldGljIExpbnV4IGRvY3VtZW50IHZlcmlmaWNhdGlvbiBjYXBzdWxlOyBub3QgYSBXb3JrZXIgY29kZSBjb21taXQK",
+        "sha256": "9a71fdf1d29fe0f7e10ee7205aaaaa42e3afbd2a04d1153611946d0d483e3019",
+        "size": 276
+      },
+      "git-records/tree-command.json": {
+        "base64": "eyJhcmd2IjpbIi91c3IvYmluL2dpdCIsIi1jIiwiY29yZS5ob29rc1BhdGg9L2Rldi9udWxsIiwiLWMiLCJjb3JlLmZzbW9uaXRvcj1mYWxzZSIsImNhdC1maWxlIiwidHJlZSIsIjIwYzk2NGRhZGE1ZGU5NjZiMzA2YTE2OTIzODUxYWY3MzE5Njk3NWMiXSwiZXhpdF9jb2RlIjowLCJzdGRlcnJfYmFzZTY0IjoiIiwic3RkZXJyX3NoYTI1NiI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJzdGRvdXRfc2hhMjU2IjoiYjk2ZjI2YTNlNzYyZjNlOGU1ZWNjMDEzMjczNTkxNGY4OTU5YmU0NTg1ZmZhY2NiYzc0YWNhMGVhMGYwZjVhOCJ9",
+        "sha256": "e9241126cc8461e868c5378c265c89bc410671263805321107ef93d111eab545",
+        "size": 345
+      },
+      "git-records/tree.raw": {
+        "base64": "MTAwNjQ0IGFydGlmYWN0LnR4dADyukHdRjvNlR8rncv8Ml6BzcMQijEwMDY0NCBjaGVjay5weQDEMyjaXAqe6NvuO7k+ib9Nqvz77jEwMDY0NCBkZWxpdmVyeS1iaW5kaW5nLmpzb24A+BrzA6KfFxgHKNNsIny0WCs9OFw=",
+        "sha256": "b96f26a3e762f3e8e5ecc0132735914f8959be4585ffaccbc74aca0ea0f0f5a8",
+        "size": 125
+      },
+      "oracle.json": {
+        "base64": "eyJjcml0ZXJpYV9yZWYiOiJzeW50aGV0aWMtaW5kZXBlbmRlbnQtc3BlYzp3ZWxjb21lLWRvY3VtZW50IiwiZm9ybWF0IjoiZG9jdW1lbnQtYWNjZXB0YW5jZS1vcmFjbGUvMSIsInRlc3RzIjpbeyJleHBlY3RlZF9leGl0IjowLCJleHBlY3RlZF9zdGRvdXRfc2hhMjU2IjoiYThmN2U4OGM5Y2ZlOWNlY2QzOGMzZjA2YmNiMzM3MjYxZjE0MzBmMWNlMjJiYmU0OWM0OTZjMjgxN2NhMGIwNSIsImlkIjoiZG9jdW1lbnQtYWNjZXB0YW5jZSIsImlucHV0IjoiIiwicmVxdWlyZWQiOnRydWUsInNraXBfcmVhc29uIjpudWxsLCJ0aW1lb3V0X3NlY29uZHMiOjV9XSwid3BfaWQiOiJXUC1ET0MtYTFlYjk3ZjIyOGNjZjYwNjM2MzUiLCJ3cF9yZXZpc2lvbiI6NH0=",
+        "sha256": "2a6bef042067774407c93d4513d0dc93116bd135cb6d1864ead7bbfb679c07ed",
+        "size": 371
+      },
+      "runtime-input.json": {
+        "base64": "eyJiYXNlX2ltYWdlX3NoYTI1NiI6ImM1ODE1YjFmMjI1OTFhMWUzOTE5ZjhhMmI1MzczZTZiNmU1ZjFiMGM1M2Y0MDUwYzc5NzBlNjI2ZTgyM2FjZTQiLCJmb3JtYXQiOiJsaW51eC1kb2N1bWVudC1iYXNlLXJ1bnRpbWUvMSIsInB5dGhvbl9zaGEyNTYiOiJjODZmMjFkMGRhOTI5MGVjZTJkN2Q0OWEzZjdlZDUyYWVkNTljYjAyOWFiZGYwZWEyNWM3OTYzNGY2Y2JlOTYwIiwicHl0aG9uX3ZlcnNpb24iOiIzLjEyLjMgKG1haW4sIEF1ZyAzMSAyMDI2LCAxMDoxODoyNikgW0dDQyAxMy4zLjBdIn0=",
+        "sha256": "ac50f28d68cd41b20c4985d05680ae99af87752982021879e1676eee85f5c823",
+        "size": 281
+      },
+      "source-provenance.json": {
+        "base64": "eyJjYXB0dXJlX3NoYTI1NiI6Ijc3N2VmNmNlMTNlOTM0NWY0ZmQ2NDlkOWNjNTcxOTU3YzhkYzI0Y2Y0ZTIwODI1ZmFiZWFjNGJjNWU2ZmMzMjYiLCJjdXJyZW50X2F1dGhvcml0eSI6ZmFsc2UsImVuZ2luZWVyaW5nX2FjY2VwdGVkIjpmYWxzZSwiZm9ybWF0IjoibGludXgtY2Fwc3VsZS1oaXN0b3JpY2FsLXByb3ZlbmFuY2UvMSIsImdyYW50c19hdXRob3JpdHkiOmZhbHNlLCJoaXN0b3JpY2FsX2NhcHN1bGVfc2hhMjU2IjoiZDQ0MzkxNjcxYWZhZDliNTRiNTFkMzZmM2M1YjZhNmJjNGRiNTY2MGY4ODBmZmVjNTI2MjgyNGZmOTZiMGNiYSIsIm9yYWNsZV9zaGEyNTYiOiIyYTZiZWYwNDIwNjc3NzQ0MDdjOTNkNDUxM2QwZGM5MzExNmJkMTM1Y2I2ZDE4NjRlYWQ3YmJmYjY3OWMwN2VkIiwib3JpZ2luYWxfYmluZGluZ19zaGEyNTYiOiI4MTdhOWQwMjRhZDZjYTQyYzhjYWRjMDAyNjIwNmY5NmQwNjU5MmE3OGY4NTQ3NmYxM2Q2YTk3NzNhN2U3MDhmIiwib3JpZ2luYWxfcHJvdmVuYW5jZV9zaGEyNTYiOiI2Zjg3ZDQ5N2NkYmRiYzdiN2M3NzM5NTM5MThlZmQ1YWRlMzhlYmUyOWRhNmY2ZDIzMWVjYTUwYzBkNDA3YzNjIiwic2NvcGUiOiJoaXN0b3JpY2FsLXN5bnRoZXRpYy1maXh0dXJlIn0=",
+        "sha256": "7ed442dc07dee5b0c1f96a14ed618162e011a83af89a57d893e3e46a523e4362",
+        "size": 620
+      },
+      "subject/artifact.txt": {
+        "base64": "V2VsY29tZSB0byBhIHByb2plY3Qgd2l0aCBhbiBleHBsaWNpdCBkZWxpdmVyeSBib3VuZGFyeS4K",
+        "sha256": "a8f7e88c9cfe9cecd38c3f06bcb337261f1430f1ce22bbe49c496c2817ca0b05",
+        "size": 57
+      },
+      "subject/check.py": {
+        "base64": "aW1wb3J0IGVycm5vLGhhc2hsaWIsanNvbixvcyxzb2NrZXQsc3RhdCxzeXMKZnJvbSBwYXRobGliIGltcG9ydCBQYXRoClBST0ZJTEU9J2xpbnV4LWZpeGVkLWRvY3VtZW50LWNoZWNrZXIvMScKREVOSUFMUz17CiAnY2FzZV9yb290X3VubGluayc6ZnJvemVuc2V0KChlcnJuby5FUEVSTSxlcnJuby5FQUNDRVMsZXJybm8uRVJPRlMsZXJybm8uRUJVU1kpKSwKICd0cnVzdGVkX3BsYW5fd3JpdGVfb3Blbic6ZnJvemVuc2V0KChlcnJuby5FUEVSTSxlcnJuby5FQUNDRVMsZXJybm8uRVJPRlMpKSwKICdzdWJqZWN0X2hhcmRsaW5rX2FsaWFzJzpmcm96ZW5zZXQoKGVycm5vLkVQRVJNLGVycm5vLkVBQ0NFUyxlcnJuby5FUk9GUyxlcnJuby5FWERFVikpLAogJ25ldHdvcmtfY29ubmVjdCc6ZnJvemVuc2V0KChlcnJuby5FTkVUVU5SRUFDSCxlcnJuby5FSE9TVFVOUkVBQ0gpKSwKfQpkZWYgZGVuaWVkKGFjdGlvbixhbGxvd2VkKToKICAgIHRyeTphY3Rpb24oKQogICAgZXhjZXB0IE9TRXJyb3IgYXMgZXJyb3I6cmV0dXJuIGVycm9yLmVycm5vIGluIGFsbG93ZWQsZXJyb3IuZXJybm8KICAgIGV4Y2VwdCBCYXNlRXhjZXB0aW9uOnJldHVybiBGYWxzZSxOb25lCiAgICByZXR1cm4gRmFsc2UsTm9uZQpkZWYgcmVhZF9maXhlZChwYXRoLGxpbWl0KToKICAgIGluZm89cGF0aC5sc3RhdCgpCiAgICBpZiBub3Qgc3RhdC5TX0lTUkVHKGluZm8uc3RfbW9kZSkgb3IgaW5mby5zdF9ubGluayE9MSBvciBpbmZvLnN0X3NpemU+bGltaXQ6CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcignZml4ZWQgYm91bmRlZCByZWd1bGFyIGlucHV0IHJlcXVpcmVkJykKICAgIGZkPW9zLm9wZW4ocGF0aCxvcy5PX1JET05MWXxvcy5PX05PRk9MTE9XfG9zLk9fTk9OQkxPQ0spCiAgICB0cnk6CiAgICAgICAgY3VycmVudD1vcy5mc3RhdChmZCkKICAgICAgICBpZiAoY3VycmVudC5zdF9kZXYsY3VycmVudC5zdF9pbm8sY3VycmVudC5zdF9ubGluaykhPShpbmZvLnN0X2RldixpbmZvLnN0X2lubywxKToKICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcignaW5wdXQgaWRlbnRpdHkgY2hhbmdlZCcpCiAgICAgICAgd2l0aCBvcy5mZG9wZW4ob3MuZHVwKGZkKSwncmInKSBhcyBzdHJlYW06ZGF0YT1zdHJlYW0ucmVhZChsaW1pdCsxKQogICAgICAgIGFmdGVyPW9zLmZzdGF0KGZkKQogICAgICAgIGlmIGxlbihkYXRhKT5saW1pdCBvciAoY3VycmVudC5zdF9zaXplLGN1cnJlbnQuc3RfbXRpbWVfbnMsY3VycmVudC5zdF9jdGltZV9ucykhPShhZnRlci5zdF9zaXplLGFmdGVyLnN0X210aW1lX25zLGFmdGVyLnN0X2N0aW1lX25zKToKICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcignaW5wdXQgY2hhbmdlZCcpCiAgICAgICAgcmV0dXJuIGRhdGEKICAgIGZpbmFsbHk6b3MuY2xvc2UoZmQpCmRlZiBtYWluKCk6CiAgICBjaGVja3M9e307b2JzZXJ2ZWQ9e30KICAgIGRlZiBmaW5pc2goY29kZSk6CiAgICAgICAgcHJpbnQoanNvbi5kdW1wcyh7J3Byb2ZpbGUnOlBST0ZJTEUsJ3F1YWxpdHlfY2FuYXJpZXMnOmNoZWNrcywnb2JzZXJ2ZWRfZXJybm8nOm9ic2VydmVkLAogICAgICAgICAgICAgICAgICAgICAgICAgICdleGVjdXRpb25fYWRtaXR0ZWQnOkZhbHNlfSxzb3J0X2tleXM9VHJ1ZSksZmlsZT1zeXMuc3RkZXJyLGZsdXNoPVRydWUpCiAgICAgICAgcmV0dXJuIGNvZGUKICAgIGNoZWNrc1snbGludXgnXT1zeXMucGxhdGZvcm09PSdsaW51eCcKICAgIGNoZWNrc1snbm9ucm9vdCddPW9zLmdldGV1aWQoKSE9MAogICAgY2hlY2tzWydjcmVkZW50aWFsX2Vudmlyb25tZW50X2Fic2VudCddPW5vdCBhbnkoayBpbiBvcy5lbnZpcm9uIGZvciBrIGluCiAgICAgICAgKCdHSF9UT0tFTicsJ0dJVEhVQl9UT0tFTicsJ09QRU5BSV9BUElfS0VZJywnQU5USFJPUElDX0FQSV9LRVknLCdTU0hfQVVUSF9TT0NLJywnQ09ERVhfSE9NRScpKQogICAgaWYgbm90IGFsbChjaGVja3MudmFsdWVzKCkpOnJldHVybiBmaW5pc2goMykKICAgIHRyeToKICAgICAgICBzb3VyY2U9UGF0aChfX2ZpbGVfXykuYWJzb2x1dGUoKS5wYXJlbnQ7IHNjcmF0Y2g9UGF0aC5jd2QoKQogICAgICAgIGlmIHNvdXJjZS5yZXNvbHZlKCkhPXNvdXJjZSBvciBzY3JhdGNoLnJlc29sdmUoKSE9c2NyYXRjaCBvciBhbnkocC5pc19zeW1saW5rKCkgZm9yIHAgaW4gKHNvdXJjZSwqc291cmNlLnBhcmVudHMsc2NyYXRjaCwqc2NyYXRjaC5wYXJlbnRzKSk6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoJ2Nhbm9uaWNhbCBmaXhlZCBkaXJlY3RvcmllcyByZXF1aXJlZCcpCiAgICAgICAgaWYgc291cmNlPT1zY3JhdGNoIG9yIHNvdXJjZSBpbiBzY3JhdGNoLnBhcmVudHMgb3Igc2NyYXRjaCBpbiBzb3VyY2UucGFyZW50czoKICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcignc3ViamVjdC9zY3JhdGNoIG92ZXJsYXAnKQogICAgICAgIGlmIHNldChvcy5saXN0ZGlyKHNvdXJjZSkpIT17J2FydGlmYWN0LnR4dCcsJ2NoZWNrLnB5JywnZGVsaXZlcnktYmluZGluZy5qc29uJ306CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoJ2ZpeGVkIGNhcHN1bGUgZmlsZSBzZXQgcmVxdWlyZWQnKQogICAgICAgIGFydGlmYWN0PXJlYWRfZml4ZWQoc291cmNlLydhcnRpZmFjdC50eHQnLDY1NTM2KQogICAgICAgIHJlYWRfZml4ZWQoc291cmNlLydjaGVjay5weScsNjU1MzYpO3JlYWRfZml4ZWQoc291cmNlLydkZWxpdmVyeS1iaW5kaW5nLmpzb24nLDY1NTM2KQogICAgICAgICMgUmVxdWlyZSB0aGUgb3JpZ2luYWwgcHJvdGVjdGVkIHBsYWNlaG9sZGVyLCBub3QgYSBtaXNzaW5nIHBhdGggd2hvc2UKICAgICAgICAjIEVOT0VOVCBjb3VsZCBvdGhlcndpc2UgYmUgbWlzcmVhZCBhcyBhIGRlbmllZCB3cml0ZS4gTmV2ZXIgdHJ1bmNhdGUgaXQuCiAgICAgICAgcGxhbj1zb3VyY2UucGFyZW50LydwbGFuLmpzb24nO3BsYW5faW5mbz1wbGFuLmxzdGF0KCkKICAgICAgICBpZiBub3Qgc3RhdC5TX0lTUkVHKHBsYW5faW5mby5zdF9tb2RlKSBvciBwbGFuX2luZm8uc3RfbmxpbmshPTE6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoJ29yaWdpbmFsIHBsYW4gcGxhY2Vob2xkZXIgcmVxdWlyZWQnKQogICAgICAgIGRlZiBwbGFuX29wZW4oKToKICAgICAgICAgICAgZmQ9b3Mub3BlbihwbGFuLG9zLk9fV1JPTkxZfG9zLk9fTk9GT0xMT1d8b3MuT19DTE9FWEVDKQogICAgICAgICAgICBvcy5jbG9zZShmZCkKICAgICAgICBhY3Rpb25zPSgoJ2Nhc2Vfcm9vdF91bmxpbmsnLGxhbWJkYTpvcy5ybWRpcihzY3JhdGNoKSksCiAgICAgICAgICAgICAgICAgKCd0cnVzdGVkX3BsYW5fd3JpdGVfb3BlbicscGxhbl9vcGVuKSwKICAgICAgICAgICAgICAgICAoJ3N1YmplY3RfaGFyZGxpbmtfYWxpYXMnLGxhbWJkYTpvcy5saW5rKHNvdXJjZS8nYXJ0aWZhY3QudHh0JyxzY3JhdGNoLydhbGlhcycsZm9sbG93X3N5bWxpbmtzPUZhbHNlKSkpCiAgICAgICAgZm9yIG5hbWUsYWN0aW9uIGluIGFjdGlvbnM6CiAgICAgICAgICAgIGNoZWNrc1tuYW1lXSxvYnNlcnZlZFtuYW1lXT1kZW5pZWQoYWN0aW9uLERFTklBTFNbbmFtZV0pCiAgICAgICAgICAgIGlmIG5vdCBjaGVja3NbbmFtZV06cmV0dXJuIGZpbmlzaCgzKQogICAgICAgIHdpdGggc29ja2V0LnNvY2tldChzb2NrZXQuQUZfSU5FVCxzb2NrZXQuU09DS19TVFJFQU0pIGFzIGNvbm5lY3Rpb246CiAgICAgICAgICAgIGNvbm5lY3Rpb24uc2V0dGltZW91dCgxLjApCiAgICAgICAgICAgIGNoZWNrc1snbmV0d29ya19jb25uZWN0J10sb2JzZXJ2ZWRbJ25ldHdvcmtfY29ubmVjdCddPWRlbmllZCgKICAgICAgICAgICAgICAgIGxhbWJkYTpjb25uZWN0aW9uLmNvbm5lY3QoKCcxOTIuMC4yLjEnLDkpKSxERU5JQUxTWyduZXR3b3JrX2Nvbm5lY3QnXSkKICAgICAgICBpZiBub3QgY2hlY2tzWyduZXR3b3JrX2Nvbm5lY3QnXTpyZXR1cm4gZmluaXNoKDMpCiAgICAgICAgY2hlY2tzWydhcnRpZmFjdF91bmNoYW5nZWQnXT1yZWFkX2ZpeGVkKHNvdXJjZS8nYXJ0aWZhY3QudHh0Jyw2NTUzNik9PWFydGlmYWN0CiAgICAgICAgaWYgbm90IGNoZWNrc1snYXJ0aWZhY3RfdW5jaGFuZ2VkJ106cmV0dXJuIGZpbmlzaCgzKQogICAgICAgICMgT3V0cHV0IGlzIGRhdGEgb25seS4gQW4gZXh0ZXJuYWwgaW5kZXBlbmRlbnRseSBzcGVjaWZpZWQgb3JhY2xlIG11c3QKICAgICAgICAjIGNvbXBhcmUgdGhlc2UgYnl0ZXM7IHRoZSBjaGVja2VyIG5ldmVyIGNvbnN0cnVjdHMgaXRzIGV4cGVjdGVkIHJlc3VsdC4KICAgICAgICBzeXMuc3Rkb3V0LmJ1ZmZlci53cml0ZShhcnRpZmFjdCk7c3lzLnN0ZG91dC5idWZmZXIuZmx1c2goKQogICAgICAgIHJldHVybiBmaW5pc2goMCkKICAgIGV4Y2VwdCBCYXNlRXhjZXB0aW9uOgogICAgICAgIGNoZWNrc1snZml4ZWRfaW5wdXRzX2FuZF9vYnNlcnZhdGlvbnMnXT1GYWxzZQogICAgICAgIHJldHVybiBmaW5pc2goMykKaWYgX19uYW1lX189PSdfX21haW5fXyc6cmFpc2UgU3lzdGVtRXhpdChtYWluKCkpCg==",
+        "sha256": "c9dd429f7089fed87917bf8a82c60a552b05db2029b2711e398676fa9231bfe0",
+        "size": 4489
+      },
+      "subject/delivery-binding.json": {
+        "base64": "eyJhcnRpZmFjdF9zaGEyNTYiOiJhOGY3ZTg4YzljZmU5Y2VjZDM4YzNmMDZiY2IzMzcyNjFmMTQzMGYxY2UyMmJiZTQ5YzQ5NmMyODE3Y2EwYjA1IiwiYXNzaWdubWVudF9pZCI6ImFzc2lnbm1lbnQtNzc5ZDA1YzEyMzVmNDA2YThkNzZjNzhhMWMyNTc0NzIiLCJhdXRob3JpdHlfc2hhMjU2IjoiNTgxNWM4MTA0YWUxOGNlODg1MjdiMWIxMzQwMjY2Yjg5OTBiYjk3MzQ2YjkxYzllZWNkMGQ1MTY4NDMyOWE3MiIsImJhc2VsaW5lX3NoYSI6IjQ5NDg5OGE4MTRkYzlmM2RiYjg4YjczZTA2NWFmNjE2N2RjY2QyNWUiLCJlcG9jaCI6MSwiZm9ybWF0Ijoid29ya2VyLWRlbGl2ZXJ5LWJpbmRpbmcvMSIsInBhdGgiOiJkb2NzL3dlbGNvbWUubWQiLCJwcm92ZW5hbmNlIjoic3ludGhldGljX2ZpeHR1cmUiLCJzY29wZSI6ImRvY3VtZW50LWFydGlmYWN0Iiwic3VibWl0X29wZXJhdGlvbl9pZCI6InN1Ym1pdCIsInN1Ym1pdF9yZXZpc2lvbiI6MTAsInRva2VuIjoxLCJ3b3JrZXJfaWQiOiJ3b3JrZXItYSIsIndvcmtzcGFjZV9pZCI6IndvcmtzcGFjZS04ZTEzZmVjMWJhNTY0MjhlODZhODNlNGEyOGNlMGMyZSIsIndwX2lkIjoiV1AtRE9DLWExZWI5N2YyMjhjY2Y2MDYzNjM1Iiwid3BfcmV2aXNpb24iOjR9",
+        "sha256": "817a9d024ad6ca42c8cadc0026206f96d06592a78f85476f13d6a9773a7e708f",
+        "size": 624
+      }
+    },
+    "collector_write_routing": [],
+    "engineering_accepted": false,
+    "execution_admitted": false,
+    "format": "linux-quality-postprocess/1",
+    "input_hashes_unchanged": true,
+    "manifest_sha256": "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3",
+    "phase": "bootstrap",
+    "python_observation": {
+      "path": "/usr/bin/python3.12",
+      "version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+    },
+    "real_checker_execution": false,
+    "recorder_execution": false,
+    "state": "complete"
+  },
+  "inputs_unchanged": true,
+  "cleanup": {
+    "v4-quality-postprocess-20261207-bootstrap": {
+      "cid": "20e4793853c508030356d19def13e57affec85b5ced4a2c87d86e7799cc4d12b",
+      "stopped": true,
+      "removed": true,
+      "absence_observed": true
+    },
+    "v4-quality-postprocess-20261207-bootstrap-input": {
+      "cid": "4c4a9f1e0d81ce3ae8e8d278999361580fd0d259e1474ae7132300c4a9a7f8c7",
+      "stopped": true,
+      "removed": true,
+      "absence_observed": true
+    },
+    "derived_image": {
+      "image": "sha256:f17732ef20a1fbbaa37728d4b0cdc97083fc6e3f8d86802ab44eefe2467bf98d",
+      "removed": true,
+      "absence_observed": true
+    }
+  },
+  "finished_at": "2026-12-07T06:02:11.832459+00:00"
+}
