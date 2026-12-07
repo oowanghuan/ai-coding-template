@@ -1,0 +1,88 @@
+{
+  "expected_test_count": 58,
+  "format": "v4-protected-expense-checker-validation-suites/1",
+  "new_method_count": 17,
+  "regression_method_count": 41,
+  "source_sha": "464b84e1869b1d26ad1b9104b3f9ea2d6306a38b",
+  "suites": [
+    {
+      "class": "ExpenseCheckerLauncherTests",
+      "methods": [
+        "test_changed_or_extra_input_never_becomes_original_capture",
+        "test_cleanup_kill_wait_errors_preserve_original_raw_and_unknown",
+        "test_exact_original_eight_inputs_and_fixed_roots",
+        "test_expired_or_extended_window_refused",
+        "test_inside_exact_frame_and_eof_required_before_fixed_exec",
+        "test_inside_slow_manifest_read_does_not_renew_release_deadline",
+        "test_link_hardlink_and_fifo_rejected_without_reading_target",
+        "test_main_rejects_arbitrary_paths_or_subcommands",
+        "test_missing_outer_exit_status_cannot_be_process_observed",
+        "test_namespace_mismatch_never_releases_and_raw_kept",
+        "test_original_attempt_not_replayed_even_if_result_missing",
+        "test_original_capture_operation_checkpoint_and_inventory_must_agree",
+        "test_original_process_and_namespace_raw_preserved_without_business_pass_claim",
+        "test_outer_view_has_exact_inputs_and_only_output_writable",
+        "test_oversized_raw_retains_bounded_prefix_and_explicit_truncation",
+        "test_stop_or_deadline_during_release_intent_fsync_never_releases",
+        "test_wrong_pin_path_injection_or_extra_fields_refused_before_intent"
+      ],
+      "module": "test_expense_checker_launcher",
+      "path": "tests/quality/test_expense_checker_launcher.py"
+    },
+    {
+      "class": "ExpenseCheckerTests",
+      "methods": [
+        "test_actual_capture_popen_failure_keeps_intent_without_fake_exit",
+        "test_binding_requires_actual_canonical_executor_descriptor",
+        "test_changed_oracle_artifact_checkpoint_fail_closed",
+        "test_changed_original_after_child_never_passes",
+        "test_cleanup_faults_do_not_erase_captured_bytes_or_skip_other_cleanup",
+        "test_close_failure_after_actual_fake_eof_preserves_facts_but_not_success",
+        "test_decimal_chinese_crlf_and_empty_have_distinct_expected",
+        "test_duplicate_nonfinite_and_bool_status_rejected",
+        "test_exact_original_oracle_and_binding",
+        "test_exclusive_writer_does_not_clear_partial_record",
+        "test_fixed_command_hides_oracle_control_other_cases",
+        "test_full_fake_transport_produces_original_six_raw_records",
+        "test_independent_positive_and_wrong_output",
+        "test_invalid_input_requires_unchanged_or_absent_output_and_stderr",
+        "test_last_case_failed_and_unverifiable_have_distinct_completion",
+        "test_links_hardlinks_and_parent_escape_rejected",
+        "test_original_observation_identity_and_self_admission_rejected",
+        "test_original_operation_cannot_be_repeated",
+        "test_output_symlink_preserves_failure_no_follow",
+        "test_partial_tool_observation_stops_later_cases",
+        "test_root_artifact_and_checkpoint_original_identity_cannot_be_swapped",
+        "test_timeout_unknown_or_missing_eof_is_unverifiable",
+        "test_tool_failure_cannot_pass_negative_case",
+        "test_wrong_manifest_pin_and_unrequested_field"
+      ],
+      "module": "test_expense_checker",
+      "path": "tests/quality/test_expense_checker.py"
+    },
+    {
+      "class": "NativeCheckResultTests",
+      "methods": [
+        "test_actual_capture_producer_consumer_preserves_original_state",
+        "test_case_original_command_input_and_output_binding",
+        "test_changed_original_eight_inputs_fail_capture_replay",
+        "test_drift_during_final_original_capture_recheck_rejected",
+        "test_duplicate_and_extra_result_fields_rejected",
+        "test_last_determinate_business_failure_remains_failed",
+        "test_last_unknown_is_not_six_case_completion",
+        "test_missing_extra_and_unknown_files_rejected",
+        "test_original_identity_and_capture_checkpoint_cannot_be_substituted",
+        "test_output_directory_replaced_after_construction_rejected",
+        "test_oversized_raw_rejected_before_business_interpretation",
+        "test_protected_root_overlap_rejected",
+        "test_read_only_repeat_and_stable_spec_binding",
+        "test_symlink_hardlink_and_fifo_fail_closed",
+        "test_truncated_stdout_and_status_are_not_accepted",
+        "test_unknown_process_tool_failure_and_bool_types_rejected",
+        "test_wrong_result_pin_and_invented_pass_summary_rejected"
+      ],
+      "module": "test_native_check_result",
+      "path": "tests/console/test_native_check_result.py"
+    }
+  ]
+}

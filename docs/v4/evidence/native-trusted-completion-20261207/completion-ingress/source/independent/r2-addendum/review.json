@@ -1,0 +1,13 @@
+{
+  "decision": "REVISE_BEFORE_RUNTIME",
+  "finding": "INGRESS-OBSERVED-TIME",
+  "source_commit": "33b60f8e835d1ccfece5a787f1c963e6d5dd82d6",
+  "source_sha256": "3ebff25b193e8ff8348a3b00ca71ff6eb574cfc1f57a3f68cd482fb0699e3c7f",
+  "reported_by": "/root/native_readiness",
+  "independently_confirmed": true,
+  "reason": "Store.inspect returns observed_at as well as state/consistency_errors. Exact equality of two complete observations can reject unchanged state across a clock-second boundary.",
+  "required_change": "Compare stable original state and require latest consistency_errors empty; deterministic changed-observed_at/same-state success plus state-drift rejection coverage.",
+  "original_review_preserved": true,
+  "candidate_run": false,
+  "old_54_package_admitted": false
+}

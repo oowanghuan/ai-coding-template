@@ -1,0 +1,37 @@
+{
+  "decision": "GO_FIXED_FAILED_TOOL_ENTRY_READONLY_ONCE",
+  "reviewer": "/root/independent_issue15",
+  "source_sha256": "b810796486a150c03f9a479a9f23107dd6314c482808db57b47f414367af8926",
+  "controller_sha256": "1b11b803ea9e2bb89143524f2a1b7f88b586a344ff72c3ce89922db34ed1c0ee",
+  "package_manifest_sha256": "3992128a90871ad6032cc60312a202d9b0e027a676f635b7c4d36ffa3a2c0209",
+  "original_failure_stdout_sha256": "5bbcc3ff1394d63e70c439f013ac2e0b0becd3c3c35181af86ee41a67600b099",
+  "source_finding_closed": "READ-FAIL-R1: descriptor-bound group reads and bracketed original PID generation",
+  "prepared_tests": 9,
+  "tests_run": 0,
+  "ssh_performed_by_reviewer": false,
+  "allowed_invocations": 1,
+  "remote_scope": "One fixed systemctl show of original failed unit; fixed original PID/cgroup bounded reads only on matching identities; 29 named cache lstat metadata only.",
+  "forbidden": [
+    "stop",
+    "reset-failed",
+    "restart",
+    "canary retry",
+    "new unit or cgroup",
+    "credential/cache contents",
+    "directory enumeration",
+    "provider execution"
+  ],
+  "original_failure_state_preserved": "unknown; no retry or full-stop claim",
+  "command": [
+    "/usr/bin/env",
+    "-i",
+    "HOME=<ACCOUNT_HOME>",
+    "PATH=/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG=C",
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-S",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-admission-preparation/native-tool-entry-failure-read-source/run-read.py"
+  ]
+}

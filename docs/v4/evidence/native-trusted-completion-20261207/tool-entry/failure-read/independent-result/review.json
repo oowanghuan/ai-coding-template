@@ -1,0 +1,83 @@
+{
+  "decision": "READONLY_ORIGINAL_FACTS_RECONCILED_FAILURE_PRESERVED",
+  "reviewer": "/root/independent_issue15",
+  "source_sha256": "b810796486a150c03f9a479a9f23107dd6314c482808db57b47f414367af8926",
+  "controller_sha256": "1b11b803ea9e2bb89143524f2a1b7f88b586a344ff72c3ce89922db34ed1c0ee",
+  "raw_sha256": {
+    "readonly-intent.json": "84a3ce08a48300232f52effe03ff595fad1a534699f2a0c8681670cfb1ccc602",
+    "readonly-result.json": "2d90e237f7ac2bbc16dee7674fab86ff60f5f1208fcd694f44ff57bd189dee88",
+    "readonly-stdout.log": "4c3acf360fe7d753a35d876a988c88187a802b4c5b95de035560447954795dcb",
+    "readonly-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "started_at": "2026-12-07T17:21:15.351388+00:00",
+  "finished_at": "2026-12-07T17:21:27.417443+00:00",
+  "exit_code": 0,
+  "output_complete": true,
+  "source_bytes_sent": 11279,
+  "unit_properties": {
+    "LoadState": "loaded",
+    "ActiveState": "failed",
+    "SubState": "failed",
+    "InvocationID": "89cf99588b474791a31efe6d25541be4",
+    "MainPID": "0",
+    "Result": "exit-code",
+    "ExecMainStartTimestampMonotonic": "84163960647",
+    "ExecMainExitTimestampMonotonic": "84164572879",
+    "ExecMainCode": "1",
+    "ExecMainStatus": "2",
+    "ControlGroup": ""
+  },
+  "original_group_paths_absent": [
+    "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/v4-native-tool-entry-20261207.service",
+    "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/v4-native-tool-entry-20261207.service/active",
+    "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/v4-native-tool-entry-20261207.service/peer",
+    "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/v4-native-tool-entry-20261207.service/supervisor"
+  ],
+  "original_pid_paths_absent": [
+    "14236",
+    "14239"
+  ],
+  "cache_target_count": 29,
+  "present_cache_metadata": {
+    "state_5.sqlite": {
+      "device": 64512,
+      "inode": 6292108,
+      "kind": "regular",
+      "mode": 420,
+      "mtime_ns": 1796662889302979731,
+      "nlink": 1,
+      "size": 4096,
+      "state": "present",
+      "uid": 1000
+    },
+    "state_5.sqlite-shm": {
+      "device": 64512,
+      "inode": 6292110,
+      "kind": "regular",
+      "mode": 420,
+      "mtime_ns": 1796662889306864428,
+      "nlink": 1,
+      "size": 32768,
+      "state": "present",
+      "uid": 1000
+    },
+    "state_5.sqlite-wal": {
+      "device": 64512,
+      "inode": 6292109,
+      "kind": "regular",
+      "mode": 420,
+      "mtime_ns": 1796662889305979693,
+      "nlink": 1,
+      "size": 0,
+      "state": "present",
+      "uid": 1000
+    }
+  },
+  "unit_absent": false,
+  "unit_running_observed": false,
+  "original_canary_pass": false,
+  "original_unknown_cleared": false,
+  "whole_writer_fence_proven": false,
+  "exact_sigxfsz_file_cause_proven": false,
+  "reviewer_ssh_calls": 0
+}

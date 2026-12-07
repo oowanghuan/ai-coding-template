@@ -1,0 +1,9 @@
+# Independent 58-method runtime result
+
+**GO limited to the 58 exact contracts** at source `464b84e1869b1d26ad1b9104b3f9ea2d6306a38b`: 17 protected-launcher, 24 checker and 17 raw-result/capture methods. Author and independent each passed 58/58, with zero failure/error/skip. These are 58 unique methods observed twice, not 116 unique tests.
+
+After independently reconciling the author's original journal and 40 raw streams, the reserved independent role ran once using the reviewed env-i /usr/bin/python3 -I -B -S command. Tool session 4153 exited 0. Its original journal, full case IDs, raw hashes, nonce/CIDs and timestamps are bound in review.json. All 47 preflight checks passed, 118 cached dependency payloads matched, and all 79 frozen input hashes remained unchanged. Twenty daemon steps returned successfully without unknown/client-cleanup errors. The original seed remained never started; original test/seed identities were observed stopped with PID 0, and their removal and owned derived-image deletion returned successfully. There is no post-delete absence query in this controller.
+
+Actual fixture work was confined to owned temporary files, pipes, Git/Store and fixed Python capture processes. Launcher/kernel/bwrap and checker transports were mocked. Inner temporary files and children were reconciled; outer cleanup was confirmed within the controller's stated evidence scope. No actual Ubuntu protected checker, native service/cgroup, real provider, browser or website acceptance was established. UID65534 describes this validation container, not a general checker product requirement.
+
+All original author/independent streams remain in their original run directories. Public curators should copy each stream once and retain its private-byte hash if path redaction changes public bytes. No previous failed package or role was replayed.

@@ -3655,6 +3655,31 @@ BASE/installation仍是本次absent_unverified。checker只要求非root，历�
 浏览器和完整网站仍未验收。原32项27done/4blocked/1ready、授权/预算/验收及历史失败
 保持不变；准备工作不自动准入运行，不新增微任务或等待下一评论才推进。
 
+## 16.103 2026-12-08：可信完成接线双跑，真实工具入口发现文件上限故障
+
+继续同一原生首单（实际时间17:01 UTC，原固定ID/路径仍20261207）。受保护checker
+启动器 `464b84e` 的58项、原executor可信完成接线 `77de25a` 的56项，作者/非作者
+分别全部通过。原33b接线的54项包未运行；静态发现Store.inspect的observed_at跨秒
+误拒，修订只比较业务state/consistency并新增时钟漂移及真实CAS变更反例。原任务、
+授权、原字节及unknown处理不放宽。51项工具入口helper模拟测试也完成双跑。
+另有首次资源startup `5f90332` 的26项（14新/12原预算）双跑通过，复用原3个Store操作，
+不生成grant或重置预算。八轮各47预检/118依赖及原身份清理通过，320原raw流保全；
+不是原生网站验收。
+
+准确独立准入后，一次实际Ubuntu工具入口探针失败：原child已join/release，
+wait_status153（SIGXFSZ），CLI两流为空，未取得mock请求、工具路径或20项probe。
+64KiB的RLIMIT_FSIZE影响整个CLI的regular文件，缓存/SQLite是待定点元数据核对的
+具体假说，不冒称已经定位文件。原child空/移除和peer移除已独立核对；服务保留原
+failed generation，MainPID0且ControlGroup为空，manager未证明整unit absent/empty。
+17:21 UTC另一次准确只读观察原4组路径与2原PID路径均absent，unit同代仍loaded/failed；
+29固定缓存目标仅三项存在（4096/32768/0字节），未观察64KiB文件，不冒称具体文件因果。
+原失败及窗口消耗保留，不重跑、不reset-failed、不替换ID抹除unknown。
+[三套准确结果与原实际失败](evidence/native-trusted-completion-20261207/README.md)。
+
+前台继续原身份只读对账、首次安装后原Store资源/预算接线、独立保护checker边界与
+真实浏览器链；源准备不替代运行。原32项27done/4blocked/1ready，完整网站/Lite/S15
+及#15仍未完成，原授权/预算不变，不等待Owner重复批准普通研发。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3754,17 +3779,17 @@ BASE/installation仍是本次absent_unverified。checker只要求非root，历�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME native-first-delivery foreground after v2 service137 dual results: finish exact SOURCE review and isolated preparation validation of fixed no-provider actual installed CLI tool-entry canary and protected checker launcher, then independently review exact host copies/input/domain before effects. Preserve real model/tools path scope; emptyHOME fixture cannot prove production catalog equivalence. Use existing nonroot Ubuntu account;65534 was prior test domain, not checker product requirement. Reconcile originalBASE/installation and actual dependency bytes before first installation, original StoreID/worker/grant, live original task/checker, strong writer exclusion and controlled original-byte submit/browser journey. No retry/regrant/replacementIDs to erase prior unknowns, no provider/new model session from preparation GO, fees/permissions/main merge/release or inferred Store acceptance.",
+      "next_action": "Continue SAME native-first-delivery foreground after original failed tool-entry readonly reconciliation: reuse preserved17:21 observations (same loaded/failed generation;4original group paths and2PIDs absent;no64KiB cache file proven), do not rerun that consumed readonly slot or old canary. Prepare separately reviewed narrow CLI cache-versus-output limit correction with bounded raw streams and exact protocol diagnostics; preserve original failed/unknown scope and windows. Preserve58/56/51/26 dual scoped results. Complete actual original installed Store startup with genuine finite budget/resource observations, fixed protected checker canaries and trusted automatic capture/checker/completion composition. Exact source/input/domain review precedes real effects. Bind original StoreID/task/grant, real CLI/checker boundaries, independently evidenced writer exclusion and controlled original-byte submit/browser. No self-attested auth/quota/acceptance, provider/new model session from preparation GO, permissions/fees/main merge/release.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-07T16:35:32.094734+00:00",
+      "updated_at": "2026-12-07T17:14:17.038211+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "33f110abe381834a8a1811ebd4677e196faaf8db",
-        "milestone": "Explicit v2 original user-service console/launcher/capture/checker input linkage source be4cff2 validated after test-only33f110 fix: original author135pass2errors retained (PID1 fixture); revised author+independent each137/137 (21new116regression),47preflight77inputs118deps and cleanup. Fixed Ubuntu readonly observed7system dependency names/cp314 extension and unchangedPython, no imports/install; originalBASE absent_unverified. Exact real CLI tool-entry canary and protected checker launcher SOURCE preparation active, no actual native delivery.",
+        "checkpoint": "77de25a32da7c4f906cc8620e3d4bf331c729a83",
+        "milestone": "Protected checker launcher58 and trusted original-executor completion ingress56 each author+independent passed; timestamp-only Store inspection drift fixed without weakening original CAS. Tool-entry helper51 mock methods dual passed. Actual original Ubuntu tool-entry canary once failed SIGXFSZ: no request/tool/probe result, child empty/removed verified; same failed service generation PID0/ControlGroup empty is not whole-unit absence. Original failed slot/window retained; 17:21 fixed readonly verified4original group paths and2PID paths absent, same unit stillloaded/failed, cache4096/32768/0bytes not a specific causal finding. Startup26 dualpassed; narrow correction/checker actual boundary work continue. No native website or engineering acceptance.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -3806,7 +3831,8 @@ BASE/installation仍是本次absent_unverified。checker只要求非root，历�
           "docs/v4/evidence/native-user-service-20261207/README.md",
           "docs/v4/evidence/native-user-service-20261207/FILE-MANIFEST.json",
           "docs/v4/evidence/native-user-service-20261207/runtime/r2/independent-final/REPORT.md",
-          "docs/v4/evidence/native-user-service-20261207/dependency-read/independent-result/REPORT.md"
+          "docs/v4/evidence/native-user-service-20261207/dependency-read/independent-result/REPORT.md",
+          "docs/v4/evidence/native-trusted-completion-20261207/README.md"
         ]
       }
     },
@@ -4631,7 +4657,7 @@ BASE/installation仍是本次absent_unverified。checker只要求非root，历�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "f63a5b236bec229a2fe4c9f290c5d91770c1f5a47215440c64b98252eb2cf958",
+    "task_basis_sha256": "73e0d002b18b7d7aaadce1a4b31f0add285812bb681a50409e3c0b1dd0229a89",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4705,7 +4731,8 @@ BASE/installation仍是本次absent_unverified。checker只要求非root，历�
       "docs/v4/evidence/native-user-service-20261207/README.md",
       "docs/v4/evidence/native-user-service-20261207/FILE-MANIFEST.json",
       "docs/v4/evidence/native-user-service-20261207/runtime/r2/independent-final/REPORT.md",
-      "docs/v4/evidence/native-user-service-20261207/dependency-read/independent-result/REPORT.md"
+      "docs/v4/evidence/native-user-service-20261207/dependency-read/independent-result/REPORT.md",
+      "docs/v4/evidence/native-trusted-completion-20261207/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [

@@ -1,0 +1,75 @@
+{
+  "format": "v4-independent-preexecution-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "GO_EXACT_AUTHOR_ONCE_CONDITIONAL_INDEPENDENT",
+  "created_at": "2026-12-07T16:44:10.383869+00:00",
+  "source_commit": "464b84e1869b1d26ad1b9104b3f9ea2d6306a38b",
+  "pins": {
+    "run-tests.py": "d55cea0ac63eacbf8d9507e4ac7dff5c4c3050092fd153ed4c9070ad74e71c97",
+    "inputs/input-manifest.json": "6ad2cbf119acb535fdef063a876233f65edd0e52218332996e3c27289c137e0d",
+    "inputs/checker-launch-validation-harness.py": "c57acd6b7453a2e20ad2c6536192736a7f511a4016e07d769fd50063c65e592b",
+    "inputs/container-preflight.py": "21e865cc0f751be6f3872d300fcfce28c6a43a4019f311d623480764c39d3c0e",
+    "inputs/dependency-contract.json": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+    "inputs/suite-contract.json": "b6d7e66925017b1647f06da1290d1911818de769a5e663f9489c9db168eca95d",
+    "SOURCE-BINDING.json": "2dd88afa38cd4c80cef7e3540a8a19d5af0ecd2d5fd775819637accdd4a754d9",
+    "PACKAGE-MANIFEST.json": "b5f590930d45bd469ab6506cbb758217f22e5f53084dbdc60341b9778fcbe3d5"
+  },
+  "case_count": 58,
+  "groups": {
+    "ExpenseCheckerLauncherTests": 17,
+    "ExpenseCheckerTests": 24,
+    "NativeCheckResultTests": 17
+  },
+  "payload_files": 79,
+  "git_files": 74,
+  "source_and_git_bytes_verified": true,
+  "package_manifest_entries_verified": 88,
+  "candidate_imported": false,
+  "candidate_executed": false,
+  "daemon_called_by_reviewer": false,
+  "role_slots_observed_unused": [
+    "author",
+    "independent"
+  ],
+  "author_argv": [
+    "/usr/bin/env",
+    "-i",
+    "PATH=/usr/bin:/bin:/usr/sbin:/sbin",
+    "HOME=<ACCOUNT_HOME>",
+    "LANG=C",
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-S",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/protected-expense-checker-validation/run-tests.py",
+    "author"
+  ],
+  "independent_condition": "Only after root author outcome handoff and independent reconciliation of exact pins, all raw outputs, actual preflight/boundary, original nonce/CIDs, successful results and cleanup. Unknown/drift/failure stops; no retry or slot replacement.",
+  "allowed_effects": "Exact outer controller only: cached-image inspect, never-started seed/input cp/local derived image, one isolated case container, original-identity cleanup. Candidate owned temporary files/Git/Store/fixed Python fixtures and mock launcher/checker/kernel transports inside container.",
+  "boundary": {
+    "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+    "network": "none",
+    "user": "65534:65534",
+    "readonly_root": true,
+    "host_mounts": false,
+    "host_ports": false,
+    "credentials": false,
+    "capabilities": "ALL dropped",
+    "no_new_privileges": true,
+    "cpu": 1,
+    "memory_bytes": 536870912,
+    "pids": 64,
+    "tmpfs_bytes": 134217728,
+    "shm_bytes": 67108864,
+    "attach_seconds": 180
+  },
+  "limitations": [
+    "47 is the prior expected actual preflight count, not a new observation; all successful checks required before imports.",
+    "118 cached dependency hashes checked before tests, then loaded origins checked; no install/pull.",
+    "No actual Ubuntu/bwrap/checker namespace/service/cgroup/provider/browser execution or engineering acceptance.",
+    "Mock namespace original_absent prevents real pidfd signaling; fake Popen handles do not launch bwrap.",
+    "Original-identity stopped inspection and removal-return confirmation do not constitute post-delete absence inspection.",
+    "UID65534 is this isolated validation configuration, not a general product checker requirement."
+  ],
+  "findings": []
+}

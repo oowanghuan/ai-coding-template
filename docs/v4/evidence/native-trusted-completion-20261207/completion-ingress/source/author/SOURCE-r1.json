@@ -1,0 +1,47 @@
+{
+  "format": "native-completion-ingress-source/1",
+  "base_sha": "464b84e1869b1d26ad1b9104b3f9ea2d6306a38b",
+  "files": {
+    "framework/lite/console_native.py": {
+      "sha256": "3ebff25b193e8ff8348a3b00ca71ff6eb574cfc1f57a3f68cd482fb0699e3c7f",
+      "size": 37212
+    },
+    "framework/lite/console_bootstrap.py": {
+      "sha256": "4f11936a227289b767ef5eb7caa417c41cf77a8b08752b84fc85ef2cb5514b4c",
+      "size": 35965
+    },
+    "framework/lite/console_native_app.py": {
+      "sha256": "a2760d7e0e1839b80d9e17e679c3fc810ace349bc85bb0052bed0895c9d51138",
+      "size": 5337
+    },
+    "framework/lite/native_console.py": {
+      "sha256": "c11e67a3a7ff2b51d2f8a737a5d3ce1fd7541a14d1ea978cde2f48ecc718a668",
+      "size": 5998
+    },
+    "framework/lite/native_user_service.py": {
+      "sha256": "c64c22e5f5f96fc18a089106055a54444a54291e4ebd560c3118e8785072502a",
+      "size": 14627
+    },
+    "tests/console/test_native_completion_ingress.py": {
+      "sha256": "174dc60972233c1d09f166a46b6339317c30c1e27d9add32e47ce2854d076017",
+      "size": 9378
+    }
+  },
+  "methods": [
+    "test_real_facades_bind_original_executor_then_original_controlled_submit",
+    "test_no_original_executor_cannot_bind_or_start_one",
+    "test_fresh_execution_and_missing_capture_refuse_before_configuration",
+    "test_blocked_owner_does_not_reset_through_facade",
+    "test_expired_original_grant_refuses_without_provenance_change",
+    "test_changed_captured_original_refuses_before_completion_journal",
+    "test_closed_forked_or_expired_service_facade_never_reaches_controller",
+    "test_restore_uses_read_recovered_executor_once_and_keeps_original_launch",
+    "test_unreturned_completion_step_cannot_be_reconfigured_or_retried",
+    "test_new_trusted_method_is_not_an_http_action"
+  ],
+  "prepared_methods": 10,
+  "executed_methods": 0,
+  "scope": "trusted facade uses original cached executor only; no second bind/getter/HTTP action; old recovery API unchanged",
+  "runtime": "NOT_RUN",
+  "fixture_scope": "owned Store/Git/capture and fixed Python child; fake checker/service/strong observer; no real provider/cgroup/HTTP/bwrap"
+}

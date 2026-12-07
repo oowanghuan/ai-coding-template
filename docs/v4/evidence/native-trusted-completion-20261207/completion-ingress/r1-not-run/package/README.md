@@ -1,0 +1,4 @@
+Prepared NOT_RUN. Source 33b60f8e835d1ccfece5a787f1c963e6d5dd82d6.54 exact methods:10 new,21 original completion,15 native facade and8 user-service composition in4 explicit classes.
+Actual owned Git/Store/fixedPython fixture only; all service/kernel/checker/strong observer observations are explicitly mocked; no real listener. This is not Ubuntu/externalchecker/service/runtime admission.
+Same cached offline nonroot nohostmount/noport boundary,47 preflight118cacheddeps,180s attach. No installed changes or new provider.
+After exact independent input/harness/domain GO: env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin HOME=<ACCOUNT_HOME> LANG=C /usr/bin/python3 -I -B -S <ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-completion-ingress-validation/run-tests.py author

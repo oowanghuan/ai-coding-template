@@ -1,0 +1,111 @@
+{
+  "activation": false,
+  "additional_official_sources": {
+    "codex-rs/analytics/src/client.rs": {
+      "bytes": 45807,
+      "git_blob_sha": "32d66da97268e1e01f62109ec60b40e9cad5c862",
+      "sha256": "f0d21708b64625ee480d00905b6539d5ae479fb824aec18ab55285cd9376d580"
+    },
+    "codex-rs/core/src/config/mod.rs": {
+      "bytes": 233864,
+      "git_blob_sha": "85647daf79e86dbb1b6ac73e875fe25f5f0f217a",
+      "sha256": "7434219d25ebcf3016638c9395531d9b4dc4719bab18fbc725abf5d66a9c3304"
+    }
+  },
+  "candidate_imports": 0,
+  "cli_or_ssh_or_listener_starts": 0,
+  "format": "native-tool-entry-source-binding/1",
+  "official_commit": "2d42293d1d32079068f1e4ed8aa70fdbf146ec01",
+  "official_investigation_manifest_sha256": "9285e7b1cf37dca933af6382b239b1bb86bcd6ce4fecb7b2e4250e6f181fd3f9",
+  "original_sources": {
+    "canary-probe.py": "925993edc083d4877ad4a8e60a37226a9911300089ac359c1a8a26c0a3d41041",
+    "canary.py": "d807cbd51e1867fd74d09fc44516a138ebf6e03885b1c1bf66914bbd1fde2e47",
+    "remote-manager.py": "c7cbc19074bb779643d789448af2fb6647863846c8990fd3355379429f8ce1aa",
+    "run-service-canary.py": "ff1862759c92b7a238ae1a8045b2615a463b8531ca2cc5c65511f068094fffe0",
+    "test_canary.py": "42af45c2f75632b730b82b58c043fdf5373a0149562c8ef8cb937c220dd09720"
+  },
+  "prepared_tests": [
+    "test_canary.py::NoModelCanaryTests.test_embedded_probe_is_exact_separate_original_bytes",
+    "test_canary.py::NoModelCanaryTests.test_original_policy_features_and_exec_entry_preserved_with_explicit_local_provider_delta",
+    "test_canary.py::NoModelCanaryTests.test_exact_release_requires_full_frame_and_eof",
+    "test_canary.py::NoModelCanaryTests.test_parent_eof_and_extra_release_bytes_never_execute",
+    "test_canary.py::NoModelCanaryTests.test_barrier_timeout_never_reads",
+    "test_canary.py::NoModelCanaryTests.test_denied_open_never_writes_parent_or_peer",
+    "test_canary.py::NoModelCanaryTests.test_unrelated_open_error_is_not_isolation_success",
+    "test_canary.py::NoModelCanaryTests.test_socket_creation_failure_is_not_connect_denial",
+    "test_canary.py::NoModelCanaryTests.test_dbus_requires_actual_connect_denial_not_success_or_timeout",
+    "test_canary.py::NoModelCanaryTests.test_child_regular_output_hard_limit_and_signal_are_fixed",
+    "test_canary.py::NoModelCanaryTests.test_export_preserves_exact_fixed_raw_bytes_and_missing_records",
+    "test_canary.py::NoModelCanaryTests.test_slow_release_intent_never_releases_after_ordinary_deadline",
+    "test_canary.py::NoModelCanaryTests.test_release_refuses_expiry_or_stop_after_intent",
+    "test_canary.py::NoModelCanaryTests.test_source_reader_rejects_links_and_exclusive_write_retains_original",
+    "test_canary.py::NoModelCanaryTests.test_cli_rejects_missing_or_arbitrary_parameters_before_effects",
+    "test_canary.py::UserServiceCanaryTests.test_embedded_controller_exact_source_and_original_failure_pins",
+    "test_canary.py::UserServiceCanaryTests.test_fixed_service_has_all_descendants_below_unit_and_no_scope_migration",
+    "test_canary.py::UserServiceCanaryTests.test_service_trampoline_replaces_environment_and_does_not_receive_manager_bus",
+    "test_canary.py::UserServiceCanaryTests.test_requested_properties_are_not_substitute_for_actual_show",
+    "test_canary.py::UserServiceCanaryTests.test_unit_properties_reject_duplicate_and_unselected_fields",
+    "test_canary.py::UserServiceCanaryTests.test_main_exit_is_not_unit_absence_or_terminal_proof",
+    "test_canary.py::UserServiceCanaryTests.test_expired_or_stopped_manager_never_starts_ordinary_effect",
+    "test_canary.py::UserServiceCanaryTests.test_unit_layout_rejects_other_internal_process_before_any_write",
+    "test_canary.py::ClientOutputBoundsTests.test_actual_preexec_hooks_set_distinct_hard_limits_and_default_signal",
+    "test_canary.py::ClientOutputBoundsTests.test_fixed_command_captures_both_original_streams_and_completed_hashes",
+    "test_canary.py::ClientOutputBoundsTests.test_at_hard_limit_retains_all_bounded_bytes_but_never_complete",
+    "test_canary.py::ClientOutputBoundsTests.test_timeout_retains_partial_bytes_and_only_kills_original_client",
+    "test_canary.py::ClientOutputBoundsTests.test_spawn_failure_retains_original_empty_files_and_unknown",
+    "test_canary.py::ClientOutputBoundsTests.test_one_stream_read_failure_does_not_discard_other_original_bytes",
+    "test_canary.py::ClientOutputBoundsTests.test_unlisted_client_command_is_rejected_before_any_file_or_process",
+    "test_canary.py::ToolEntryDeltaTests.test_embedded_mock_is_exact_and_no_arbitrary_tool_command",
+    "test_canary.py::ToolEntryDeltaTests.test_network_creation_failure_never_counts_as_connect",
+    "test_canary.py::ToolEntryDeltaTests.test_network_requires_actual_unreachable_not_timeout_or_eperm",
+    "test_canary.py::ToolEntryDeltaTests.test_new_root_unit_and_local_home_do_not_reuse_prior_slots",
+    "test_canary.py::ToolEntryDeltaTests.test_missing_and_partial_probe_is_preserved_as_missing_not_success",
+    "test_canary.py::ToolEntryDeltaTests.test_invalid_admission_template_has_no_runtime_window",
+    "test_mock_responses.py::FixedResponseTests.test_direct_uses_only_original_advertised_function_and_fixed_command",
+    "test_mock_responses.py::FixedResponseTests.test_code_mode_uses_advertised_namespace_and_callback",
+    "test_mock_responses.py::FixedResponseTests.test_mixed_advertisement_selects_existing_exec_without_changing_tools",
+    "test_mock_responses.py::FixedResponseTests.test_missing_duplicate_wrong_namespace_and_wrong_kind_refused",
+    "test_mock_responses.py::FixedResponseTests.test_duplicate_json_and_nonfinite_input_refused",
+    "test_mock_responses.py::FixedResponseTests.test_second_response_requires_original_call_output_and_same_model_tools",
+    "test_mock_responses.py::FixedResponseTests.test_receive_preserves_original_body_split_across_chunks",
+    "test_mock_responses.py::FixedResponseTests.test_credentials_chunked_duplicate_header_and_other_route_refused",
+    "test_mock_responses.py::FixedResponseTests.test_partial_body_eof_and_oversize_header_refused",
+    "test_mock_responses.py::FixedResponseTests.test_original_absolute_deadline_cannot_be_renewed_by_chunks"
+  ],
+  "product_policy_source": {
+    "path": "framework/adapters/native_cgroup.py",
+    "sha256": "a717075babb57bef2bf73bb204a762b3cbaf788d6788a7d479ef85669f881d8d"
+  },
+  "sources": {
+    "canary-probe.py": {
+      "bytes": 5553,
+      "sha256": "1f547ed28fc674fc8857d135f092a4ed5a878393ed77517138596d019183ac2b"
+    },
+    "canary.py": {
+      "bytes": 52563,
+      "sha256": "4003dc608922a817d69e2ba9b9a0527dac8a1c1d21b26ba60fadad2518f1a52b"
+    },
+    "mock_responses.py": {
+      "bytes": 9919,
+      "sha256": "90aae0b662f9c97d0be29b829ecc7392fe9603345f8abb9a8ccda146f2839b30"
+    },
+    "remote-manager.py": {
+      "bytes": 93319,
+      "sha256": "e8c3749ed950b213e1437fc45f7bdf314e4a7aca7ee4bd97d6058723e4311207"
+    },
+    "run-service-canary.py": {
+      "bytes": 7931,
+      "sha256": "05833172f6eab5b66ebde7b34fcdd0226534e0bed260f0439764a071202876e1"
+    },
+    "test_canary.py": {
+      "bytes": 20391,
+      "sha256": "846a614cbb3d21c31bc86eb25bc252130ebb585b0b4100a8ba7c4b94ab8508a4"
+    },
+    "test_mock_responses.py": {
+      "bytes": 6239,
+      "sha256": "eae158eb99bd0da85c1fd6f160f44aafca597d411ed8ccb2e74446e411d4b230"
+    }
+  },
+  "state": "SOURCE_ONLY_NOT_RUN",
+  "test_count": 46
+}

@@ -1,0 +1,40 @@
+{
+  "executed_tests": 0,
+  "format": "native-tool-entry-failure-read-source/1",
+  "official_sources_sha256": "a987d01e6024195ad452f3e0e08a5e06ffc99b8c391f2c98b8188df06ebf76de",
+  "original_failure": {
+    "actual-export/03.stdout": "fa9fca132888ba9476bcb22055bd10054190bd374b73b55c213ab44eb6ad990c",
+    "actual-export/child-records__child-created.json": "0c95a8c7dc4747c8ccaba454c37f09daf0b61eb615540f35182d5e9034cad16f",
+    "actual-export/child-records__empty-observed.json": "0e8a18ca9fac0b650a485a5c22fa372184244da75aa902234ea39da114dff4d6",
+    "actual-export/child-records__unit-layout-observed.json": "3bcb53d89a33609648e3e6c57171a95647054be5ae016649a7089a977def5753",
+    "actual-export/unit-observation.json": "f8af6014143c60120b67c612cde6d867c27afb73301655d74bcf4f4c1c974a12",
+    "service-canary-sender-result.json": "c0d85e9fe7bfe85bdda0ef415fe9198068b6837e1f7e41eb59638e163f451ff0",
+    "service-canary-sender-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "service-canary-sender-stdout.log": "5bbcc3ff1394d63e70c439f013ac2e0b0becd3c3c35181af86ee41a67600b099"
+  },
+  "prepared_tests": 9,
+  "remote_effects": 0,
+  "required_review_decision": "GO_FIXED_FAILED_TOOL_ENTRY_READONLY_ONCE",
+  "revision": "R2 exact directory-FD and PID-start bracket; original R1 retained",
+  "runtime_admission": null,
+  "sender_args": [
+    "/usr/bin/env",
+    "-i",
+    "HOME=<ACCOUNT_HOME>",
+    "PATH=/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG=C",
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-S",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-admission-preparation/native-tool-entry-failure-read-source/run-read.py"
+  ],
+  "sender_base_sha256": "88d2947f2fa3e9fffbe2a7f281055dd3ec14f9ecd71a26b178afdb49be16f654",
+  "sender_cleanup_seconds": 2,
+  "sender_sha256": "1b11b803ea9e2bb89143524f2a1b7f88b586a344ff72c3ce89922db34ed1c0ee",
+  "sender_stderr_limit": 16384,
+  "sender_stdout_limit": 131072,
+  "sender_timeout_seconds": 45,
+  "source_sha256": "b810796486a150c03f9a479a9f23107dd6314c482808db57b47f414367af8926",
+  "tests_sha256": "0bffc893c103dc3d729c1889fc1539c54f024c7bcc18620364d132670d0a676a"
+}

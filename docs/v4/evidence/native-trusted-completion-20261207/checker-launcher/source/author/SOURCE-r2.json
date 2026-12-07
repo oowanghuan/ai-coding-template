@@ -1,0 +1,59 @@
+{
+  "format": "protected-expense-checker-source/1",
+  "source_base": "33f110abe381834a8a1811ebd4677e196faaf8db",
+  "files": [
+    {
+      "path": "framework/quality/expense_checker_launcher.py",
+      "sha256": "8ad60e3274bf63b581aa8169e0fd43f147496387ad53b2915fc7bc3c06e616ff",
+      "size": 21652
+    },
+    {
+      "path": "tests/quality/test_expense_checker_launcher.py",
+      "sha256": "471c0bf93e6c7340eb5fedaaa7c9fd42b6e6ed5e22e52e3e7bf878778d1945da",
+      "size": 15477
+    }
+  ],
+  "prepared_methods": 15,
+  "test_methods": [
+    "test_exact_original_eight_inputs_and_fixed_roots",
+    "test_wrong_pin_path_injection_or_extra_fields_refused_before_intent",
+    "test_changed_or_extra_input_never_becomes_original_capture",
+    "test_link_hardlink_and_fifo_rejected_without_reading_target",
+    "test_original_capture_operation_checkpoint_and_inventory_must_agree",
+    "test_expired_or_extended_window_refused",
+    "test_outer_view_has_exact_inputs_and_only_output_writable",
+    "test_inside_exact_frame_and_eof_required_before_fixed_exec",
+    "test_original_process_and_namespace_raw_preserved_without_business_pass_claim",
+    "test_original_attempt_not_replayed_even_if_result_missing",
+    "test_namespace_mismatch_never_releases_and_raw_kept",
+    "test_cleanup_kill_wait_errors_preserve_original_raw_and_unknown",
+    "test_missing_outer_exit_status_cannot_be_process_observed",
+    "test_oversized_raw_retains_bounded_prefix_and_explicit_truncation",
+    "test_main_rejects_arbitrary_paths_or_subcommands"
+  ],
+  "candidate_executed": false,
+  "test_status": "NOT_RUN",
+  "admission": "pending independent exact source review and actual outer/inner boundary canaries",
+  "fixed_root": "/home/ubuntu/.local/state/v4-setup/native-first-delivery-checker-20261207",
+  "input_count": 8,
+  "uid": 1000,
+  "uid_scope": "fixed existing Ubuntu launcher deployment; original expense_checker only rejects root, no65534 requirement",
+  "ordinary_seconds_max": 90,
+  "cleanup_seconds_max": 10,
+  "absolute_registration_window_max": 180,
+  "original_source_stop_verified": false,
+  "engineering_accepted": false,
+  "official_references": [
+    "https://github.com/containers/bubblewrap/blob/v0.11.0/bwrap.xml",
+    "https://github.com/containers/bubblewrap/blob/v0.11.0/bubblewrap.c"
+  ],
+  "source_reasoning": "--block-fd ignores EOF; use exact frame+EOF trusted PID1 entry with --sync-fd, then fixed exec. Bind original bwrap status PID/startticks/NSpid, hold pidfd for cleanup. These are prospective semantics, not installed0.11.1 runtime proof.",
+  "revision": "R2 explicit bounded raw truncation",
+  "expiry_scope": "180 seconds bounds only this original checker-phase registration; it neither changes nor renews the original native task grant/launch/service or starts a model.",
+  "remaining_checks": [
+    "Actual outer mount/PID namespace and inherited-FD protection",
+    "Nested bwrap under existing AppArmor without permission changes",
+    "Original namespace-init pidfd/wait/absence and filesystem read/write denial canaries",
+    "Exact staging/deployment and protected output before reader consumption"
+  ]
+}

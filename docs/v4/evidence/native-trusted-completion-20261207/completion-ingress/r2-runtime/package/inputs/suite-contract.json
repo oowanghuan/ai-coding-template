@@ -1,0 +1,93 @@
+{
+  "expected_test_count": 56,
+  "format": "v4-native-completion-ingress-validation-r2-suites/1",
+  "new_method_count": 12,
+  "regression_method_count": 44,
+  "source_sha": "77de25a32da7c4f906cc8620e3d4bf331c729a83",
+  "suites": [
+    {
+      "class": "NativeCompletionIngressTests",
+      "methods": [
+        "test_blocked_owner_does_not_reset_through_facade",
+        "test_changed_captured_original_refuses_before_completion_journal",
+        "test_closed_forked_or_expired_service_facade_never_reaches_controller",
+        "test_expired_original_grant_refuses_without_provenance_change",
+        "test_fresh_execution_and_missing_capture_refuse_before_configuration",
+        "test_new_trusted_method_is_not_an_http_action",
+        "test_no_original_executor_cannot_bind_or_start_one",
+        "test_read_clock_advancing_does_not_reject_unchanged_original_store",
+        "test_real_facades_bind_original_executor_then_original_controlled_submit",
+        "test_real_store_revision_change_during_capture_replay_still_refuses",
+        "test_restore_uses_read_recovered_executor_once_and_keeps_original_launch",
+        "test_unreturned_completion_step_cannot_be_reconfigured_or_retried"
+      ],
+      "module": "test_native_completion_ingress",
+      "path": "tests/console/test_native_completion_ingress.py"
+    },
+    {
+      "class": "NativeCompletionTests",
+      "methods": [
+        "test_actual_same_task_higher_fence_restore_and_single_submission",
+        "test_changed_artifact_after_restoration_cannot_submit",
+        "test_claim_lost_response_keeps_one_assignment_and_original_payload",
+        "test_complete_restore_lost_response_can_be_observed_without_rewriting",
+        "test_completion_ready_preserves_unresolved_source_and_dto_only_allows_exact_case",
+        "test_current_original_invocation_unknown_cannot_bypass_button_through_collect",
+        "test_determinate_failed_checks_do_not_reconcile_or_claim",
+        "test_expired_grant_blocks_new_reconciliation",
+        "test_failed_committed_result_adoption_never_projects_unpersisted_resolution",
+        "test_missing_or_unverifiable_checker_cannot_recover",
+        "test_new_write_needs_current_finite_grant_but_completed_replay_does_not",
+        "test_partial_restore_start_receipt_is_not_a_complete_handoff",
+        "test_paused_budget_and_replaced_grant_block_new_effect",
+        "test_pending_complete_effect_read_does_not_mutate_provenance_or_enable_button",
+        "test_persistence_failure_is_before_effect_and_cannot_be_retried_in_memory",
+        "test_reconciliation_lost_response_adopts_only_original_committed_receipt",
+        "test_reopen_binds_same_dependencies_and_never_relaunches",
+        "test_submit_response_loss_keeps_one_original_delivery",
+        "test_trusted_app_forwards_exact_dependencies_without_new_public_route",
+        "test_unresolved_observer_leaves_original_attempt_without_retry",
+        "test_version_downgrade_spec_change_and_attempt_deletion_rejected"
+      ],
+      "module": "test_native_completion",
+      "path": "tests/console/test_native_completion.py"
+    },
+    {
+      "class": "NativeConsoleCompositionTests",
+      "methods": [
+        "test_body_error_is_not_suppressed_by_boundary",
+        "test_capability_returned_only_once_and_never_in_assets",
+        "test_finite_poll_limit_and_invalid_budget",
+        "test_install_restore_failure_does_not_bind_or_retry",
+        "test_invalid_port_or_partial_launcher_refused_without_effects",
+        "test_lifetime_closes_listener_before_original_app_and_boundary",
+        "test_listener_failure_closes_original_app_without_retry",
+        "test_missing_boundary_refused_before_assets_or_installation",
+        "test_no_fixture_execution_or_installation_api_exposed",
+        "test_original_authorization_forwarded_without_manufacture",
+        "test_original_installation_inputs_default_execution_disabled",
+        "test_original_launcher_worker_forwarded_together",
+        "test_stop_only_stops_accepts",
+        "test_trusted_capture_and_completion_facade_preserve_dependencies",
+        "test_trusted_facade_refuses_closed_or_inherited_lifetime"
+      ],
+      "module": "test_native_console",
+      "path": "tests/console/test_native_console.py"
+    },
+    {
+      "class": "NativeUserServiceCompositionTests",
+      "methods": [
+        "test_fixed_layout_journal_before_effect_and_four_records_retained",
+        "test_layout_response_loss_retains_intent_inode_and_never_adopts",
+        "test_no_serving_boundary_no_layout_or_listener",
+        "test_old_cross_delegation_membership_refused_before_intent",
+        "test_previous_layout_intent_blocks_before_move_and_no_new_id",
+        "test_product_entry_composes_original_native_console_without_automatic_operations",
+        "test_session_deadline_fork_generation_drift_refuse_new_actions",
+        "test_wrong_pin_or_expired_original_observation_has_no_layout_effect"
+      ],
+      "module": "test_native_user_service",
+      "path": "tests/console/test_native_user_service.py"
+    }
+  ]
+}

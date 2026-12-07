@@ -1,0 +1,53 @@
+{
+  "format": "native-completion-ingress-source/1",
+  "base_sha": "33b60f8e835d1ccfece5a787f1c963e6d5dd82d6",
+  "files": {
+    "framework/lite/console_native.py": {
+      "sha256": "05c2af53ea7e77fc16a3df6c03d47dfab8bc8aec5847e299f08cd4f11e2cdec9",
+      "size": 37277
+    },
+    "framework/lite/console_bootstrap.py": {
+      "sha256": "4f11936a227289b767ef5eb7caa417c41cf77a8b08752b84fc85ef2cb5514b4c",
+      "size": 35965
+    },
+    "framework/lite/console_native_app.py": {
+      "sha256": "a2760d7e0e1839b80d9e17e679c3fc810ace349bc85bb0052bed0895c9d51138",
+      "size": 5337
+    },
+    "framework/lite/native_console.py": {
+      "sha256": "c11e67a3a7ff2b51d2f8a737a5d3ce1fd7541a14d1ea978cde2f48ecc718a668",
+      "size": 5998
+    },
+    "framework/lite/native_user_service.py": {
+      "sha256": "c64c22e5f5f96fc18a089106055a54444a54291e4ebd560c3118e8785072502a",
+      "size": 14627
+    },
+    "tests/console/test_native_completion_ingress.py": {
+      "sha256": "36dfb07133b1bc6447a2851e27bd4a4cdfcd608dd6cc17fd847793817ce41589",
+      "size": 11176
+    }
+  },
+  "methods": [
+    "test_real_facades_bind_original_executor_then_original_controlled_submit",
+    "test_no_original_executor_cannot_bind_or_start_one",
+    "test_fresh_execution_and_missing_capture_refuse_before_configuration",
+    "test_blocked_owner_does_not_reset_through_facade",
+    "test_expired_original_grant_refuses_without_provenance_change",
+    "test_changed_captured_original_refuses_before_completion_journal",
+    "test_read_clock_advancing_does_not_reject_unchanged_original_store",
+    "test_real_store_revision_change_during_capture_replay_still_refuses",
+    "test_closed_forked_or_expired_service_facade_never_reaches_controller",
+    "test_restore_uses_read_recovered_executor_once_and_keeps_original_launch",
+    "test_unreturned_completion_step_cannot_be_reconfigured_or_retried",
+    "test_new_trusted_method_is_not_an_http_action"
+  ],
+  "prepared_methods": 12,
+  "executed_methods": 0,
+  "scope": "trusted facade uses original cached executor only; no second bind/getter/HTTP action; old recovery API unchanged",
+  "runtime": "NOT_RUN",
+  "fixture_scope": "owned Store/Git/capture and fixed Python child; fake checker/service/strong observer; no real provider/cgroup/HTTP/bwrap",
+  "static_corrections": [
+    "Compare re-read state and consistency only; observed_at is read time, not authority version",
+    "Add advancing-clock positive and actual committed concurrent heartbeat negative; original 54 package retained NOT_RUN"
+  ]
+}
