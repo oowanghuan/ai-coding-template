@@ -1,11 +1,8 @@
-# Linux fixed-document capsule — source only
+# Linux fixed-document capsule — source and isolated validation
 
 This finite WP-303 successor supplies a Linux-specific document checker and real
 Git capsule builder. It does not run a collector, create a quality plan, sign an
-acceptance, or change the existing Darwin collector/Gate/schema. The author has
-performed only stdlib AST parsing and source hashing. All 11 prepared tests are
-**NOT_RUN**; the embedded checker has not been executed. Exact source and test
-inventory are in [SOURCE.json](SOURCE.json).
+acceptance, or change the existing Darwin collector/Gate/schema. The original source checkpoint used only AST parsing and hashes; its eleven tests were then NOT_RUN. Later exact isolated author and independent executions both passed **11/11 (8 Git builder/compatibility + 3 mock checker)**, with 39 preflight checks, ten unchanged inputs and cleanup confirmed. See [runtime results](runtime/README.md). The fixed checker has been called only through helpers and mocked early-refusal main paths, never its real canary effects or successful main path. [SOURCE.json](SOURCE.json) retains the earlier preparation inventory.
 
 ## Explicit interface
 
@@ -66,19 +63,17 @@ protect the original plan placeholder, trusted inputs, scratch anchor and eviden
 The current Docker synthetic website domain does not automatically provide that
 collector boundary.
 
-## Prepared validation and remaining work
+## Validation scope and remaining work
 
 Eight builder/contract methods cover actual Git construction, original Darwin
 compatibility, wrapper/profile rejection, binding/Git/input mismatch, links,
-unknown files and preserved partial construction. They will create actual owned
-Git capsules only when later run inside an exact reviewed domain. Three checker
+unknown files and preserved partial construction. They created actual owned temporary Git capsules during the later exact isolated runs, validated them through the executed method assertions, and cleaned them; permanent test capsules were not exported. Three checker
 unit methods cover effect-specific errno, dangerous success/unexpected errors,
 and platform/root/credential preconditions using mocks. Passing those mock tests
 would not be a real Linux canary result. The opt-in test variable is a selector,
 not authorization or isolation.
 
-The next runtime step needs exact frozen inputs/dependencies, author and non-author
-isolated executions, plus a separately reviewed real canary layout. A later Linux
+The builder/mock runtime step is complete. Real canary execution still needs a separately reviewed protected layout; the tests do not admit it. A later Linux
 plan/collector/Gate integration must preserve independent expected-output and
 original delivery bindings; this change does not implement that integration.
 There is no live provider call, new signature, acceptance, or quality receipt.
@@ -90,4 +85,6 @@ between those identities.
 
 ## Exact non-author source review
 
-Source commit `79cbaf447985f9fcedc9c97dcc7168e234c943de` received [independent SOURCE GO](independent/REPORT.md). All eleven methods remain NOT_RUN. The next finite task runs only the eight builder/compatibility and three mocked checker tests in an independently reviewed frozen isolated package. It does not execute the real Linux canaries; their protected case/plan/evidence domain and the later collector/Gate integration remain separate work.
+Source commit `79cbaf447985f9fcedc9c97dcc7168e234c943de` received [independent SOURCE GO](independent/REPORT.md). That historical SOURCE conclusion did not execute the eleven methods. The later [exact runtime review](runtime/independent/REPORT.md) now covers their isolated builder/mock results. It does not cover real Linux canaries; their protected case/plan/evidence domain and the later collector/Gate integration remain separate work.
+
+The [scheduled continuation evidence](pulse/README.md) distinguishes queued transport, actual model ACK, executed work and completion. This finite result does not close S15 or turn the original website volume into a delivered document.

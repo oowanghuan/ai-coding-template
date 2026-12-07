@@ -2790,6 +2790,34 @@ collector执行、不新建Store/签认、不接真实provider、不把canary当
 Gate另行准入，不夹入此次mock运行。28项为23done/4blocked/1ready，目标仍incomplete。
 本次由Advisor提醒后实际拆出并交付源码，不能据此宣称自然零ready自动拆解或#15闭环已验收。
 
+## 16.80 2026-12-07：自然续做完成Linux胶囊11项隔离验证
+
+原LaunchAgent 00:10自然周期读取230条未变评论、pending0，选择原ready验证任务；
+broker原结果为queued/other queue entries take precedence，并非显式start已确认。
+同一原native上下文于00:10:31.790947 UTC实际收到脉冲并ACK，transport/ACK/工作完成
+分开记录。[自然周期与实际收件证据](evidence/linux-quality-capsule-20261207/pulse/README.md)。
+未刷新授权、预算或会话绑定；本轮无新增Owner/Advisor评论触发研发。
+
+准确SOURCE79cbaf的6Git文件＋4固定控制输入，非作者先审controller/input/domain后，
+作者00:13:31–34与独立00:14:12–14各11/11通过（8真实自有临时Git构建/兼容＋3mock），
+零失败/错误/skip；39实际预检、10输入不变，内外清理通过，80份原Docker输出保全。
+mock中main的platform/root/credential提前拒绝确被调用；真实checker文件/网络效果、
+成功主路径、Linuxcollector/Gate均未执行。实际临时Git包由运行断言验证后清理，未
+额外永久导出。原服务卷/到期记录未触动。[全部结果与独立报告](evidence/linux-quality-capsule-20261207/runtime/README.md)。
+
+当前验证项done/accepted，登记实际后继`wp303-linux-quality-receipt-source`为ready：
+显式Linuxhandoff、固定可信原回执聚合、严格schema/Gate分支与prepared反例。信任根/
+recorder/domain pins来自外部可信controller，不从case自报字段生成；逻辑case/subject
+与容器固定路径、外部记录路径一一绑定，独立oracle不能由实际stdout重算。缺原intent/
+终态/停止/日志或unknown、冲突、截断均拒绝，不换ID重放，不新增Store/签认。
+现Darwin默认入口保持拒Linux；后续真实recorder保护域、只读T、独立case tmpfs根与
+canary仍单独准确审，不把本次whole-container mock域GO迁移过去。
+
+同时移除旧console blocked_reason里已关闭的资源总览缺口，保留真实Ubuntu首任务与
+Linux独立quality/Gate缺口。29项为24done/4blocked/1ready，目标incomplete、#15开放。
+上游源码来自Advisor提醒后的前台对账，本次自然后继成功不冒充两个连续自然依赖任务
+或完整S15已通过；无需Owner重复一般研发批准，不扩大供应商/费用/权限/合入范围。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3051,8 +3079,8 @@ Gate另行准入，不夹入此次mock运行。28项为23done/4blocked/1ready，
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
         "Non-author exact-source review and independent edge-case verification; browser layout explicitly unverified"
       ],
-      "updated_at": "2026-12-06T16:38:42.393464+00:00",
-      "blocked_reason": "Project Lead: bounded localhost synthetic trial with original persistence is delivered, but full console still needs validated same-project live resource view, realCLI and Linux independent quality/Gate. Exact existingM5/B1 failures remain preserved.",
+      "updated_at": "2026-12-07T00:20:00.858846+00:00",
+      "blocked_reason": "Project Lead: bounded original localhost resource projection/volume upgrade and deadline stop are now independently observed. Full console still needs real Ubuntu CLI first-task and Linux independent quality/Gate; capsule builder/mock validation is complete but is not protected receipt/case runtime admission. Original failed M5/B1 remain preserved.",
       "progress": {
         "checkpoint": "3c3bf1019063dc10e196c778510d29259f0981e4",
         "milestone": "Advisor missing/malformed blocker detail contradiction corrected; 4 full detail cases prepared/not_run, exact source reviewed; runtime remains BLOCKED",
@@ -3542,28 +3570,58 @@ Gate另行准入，不夹入此次mock运行。28项为23done/4blocked/1ready，
     {
       "id": "wp303-linux-quality-capsule-validation",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-linux-quality-capsule-source"
       ],
-      "next_action": "Validate exact SOURCE79cbaf Linux capsule slice: freeze framework/lite/linux_quality_capsule.py, tests/quality/test_linux_quality_capsule.py and exact necessary dependencies/package inits plus bounded stdlib harness; reuse existing cached isolated Python controller pattern. Obtain non-author exact harness/input/domain review before candidate import/execution. Run11prepared methods (8actual owned-Git builder/compatibility +3mocked checker), then non-author rerun; preserve raw failures, input hashes and exact cleanup. V4_TEST_LINUX_DOCUMENT_CAPSULE selects tests only, not admission. No actual checker network/filesystem canary main, Linux collector/Gate execution, live original-volume access or website restart. Existing whole-container fixtures do not establish protected T/receipt/case runtime. No SSH/provider/new model session/image pull/permissions/fees/main merge/release. Record real results then reconcile concrete Linux collector/receipt-domain source successor under existing goal, not blanket waiting or fresh authority.",
+      "next_action": "Completed exact author/independent11builder/mock validation. Continue registered SOURCE-only Linux handoff/receipt/Gate successor; real checker/canary/collector execution remains unadmitted.",
       "acceptance": [
         "Exact frozen cached no-network/no-host-mount/no-host-port/nonroot test domain independently reviewed before running11methods; source/dependencies match pins",
         "Author and independent actual results separately record real Git builder observations versus mocked checker cases, originals/failures and cleanup; no skipped test counted passed",
         "Linux real canary/collector/Gate remain unadmitted; original Darwin API/regression, explicit wrapper rejection, no changed Store authority or expired trial restart"
       ],
-      "updated_at": "2026-12-06T23:55:12.024230+00:00",
+      "updated_at": "2026-12-07T00:20:00.858846+00:00",
       "blocked_reason": "",
       "progress": {
         "checkpoint": "79cbaf447985f9fcedc9c97dcc7168e234c943de",
-        "milestone": "Ready from exact non-author SOURCE GO.11cases prepared,0run; cached isolated builder/mock harness must be frozen and independently reviewed, no new Owner general-development decision required.",
+        "milestone": "Actual scheduled00:10 pulse/ACK with unchanged230comments; exact10-input package independently reviewed. Author00:13:31-34 and independent00:14:12-14 each11/11(8ownedGit+3mock),39preflight,10hashes unchanged,inner/outercleanup. No skips/failure, no real checker effects or collector/Gate. Queued transport and actual modelACK kept distinct; no explicit broker start acceptance inferred.",
         "evidence_refs": [
-          "docs/v4/evidence/linux-quality-capsule-20261207/README.md",
-          "docs/v4/evidence/linux-quality-capsule-20261207/independent/REPORT.md"
+          "docs/v4/evidence/linux-quality-capsule-20261207/runtime/README.md",
+          "docs/v4/evidence/linux-quality-capsule-20261207/runtime/independent/REPORT.md",
+          "docs/v4/evidence/linux-quality-capsule-20261207/pulse/README.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-linux-quality-receipt-source",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-linux-quality-capsule-validation"
+      ],
+      "next_action": "SOURCE-only Linux document quality chain: add explicit framework/lite/linux_quality_handoff.py over accepted Linux capsule+original binding+independent oracle+externally supplied review/domain/recorder pins; add framework/quality/linux_receipt_collector.py to aggregate original durable case intent/terminal records/raw logs from one fixed trusted record root, no Popen or arbitrary callbacks/commands. Narrowly reuse existing pure plan/Git/test validation, preserve Darwin entry rejection of Linux. Extend evidence schema/Gate only with explicit fixed Linux-document profile and domain/intent/receipt/policy hashes, not fake Seatbelt .sb or generic backend. Bind exact logical subject/case IDs to fixed inner paths and external records, all original submit/CAS/artifact/oracle/checker/domain/recorder hashes; never derive expected bytes from actual stdout or self-attest trust via receipt flags. Missing/conflicting/replayed/unknown/truncated records, absent stop/cleanup evidence, skipped or nonrequired cases fail closed; no new ID/dir to erase unknown. Prepare synthetic positive/negative and Darwin regression cases; non-author exact SOURCE review, no candidate execution. Actual fixed external recorder/case container, protected T/receipt and tmpfs case-root/canary require a separate future exact runtime review. No original volume/website restart, SSH/provider/new model session, image pull, permissions, fees/main merge/release or Store acceptance/signing.",
+      "acceptance": [
+        "Concrete explicit Linux handoff and record aggregation source reuses existing quality/Git/oracle contracts; finite fixed document/profile only, no generic executor or second Store",
+        "Trust root and record/domain pins come from external trusted controller; original case intent/log/terminal and logical/physical path mapping form one exact binding; unknown/conflict/missing/forgery fail closed without retries",
+        "Prepared tests cover wrong oracle, identity/path/domain/recorder drift, duplicate/unknown/truncated records, missing stop/required cases and unchanged Darwin behavior; exact non-author SOURCE review; no real Linux execution or engineering acceptance claim"
+      ],
+      "updated_at": "2026-12-07T00:20:00.858846+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "79cbaf447985f9fcedc9c97dcc7168e234c943de",
+        "milestone": "Concrete successor reconciled after11-case actual validation. Existing collector/handoff/schema requireDarwin and Gate requires.sb; capsule is now validated but not a Linuxplan/receipt. Readonly architecture check supports SOURCE-first strict external-record aggregation. Runtime protection/recorder/canary still separate, no new Owner general-development decision needed.",
+        "evidence_refs": [
+          "docs/v4/evidence/linux-quality-capsule-20261207/runtime/README.md",
+          "framework/quality/CONTRACT.md",
+          "docs/v4/LITE_QUALITY_CLI.md"
         ]
       }
     }
@@ -3571,7 +3629,7 @@ Gate另行准入，不夹入此次mock运行。28项为23done/4blocked/1ready，
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "5358dd6750d6cd9124d2ce70421268be8d1f0696dde7875f7d835ffed6ea638e",
+    "task_basis_sha256": "a824e8129afe73b667d5aa257d2c7ed2b89260a04799bcc82d2ec40df23396af",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -3586,7 +3644,9 @@ Gate另行准入，不夹入此次mock运行。28项为23done/4blocked/1ready，
       "docs/v4/evidence/worker-setup-validation-20261207/README.md",
       "docs/v4/evidence/linux-console-execution-20261207/README.md",
       "docs/v4/evidence/live-resource-projection-20261207/upgrade-runtime/README.md",
-      "docs/v4/evidence/linux-quality-capsule-20261207/README.md"
+      "docs/v4/evidence/linux-quality-capsule-20261207/README.md",
+      "docs/v4/evidence/linux-quality-capsule-20261207/runtime/README.md",
+      "docs/v4/evidence/linux-quality-capsule-20261207/pulse/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -3600,13 +3660,14 @@ Gate另行准入，不夹入此次mock运行。28项为23done/4blocked/1ready，
           "docs/v4/evidence/issue15-goal-reconciliation-20261205/README.md",
           "docs/v4/evidence/browser-approval-runtime-20261206/pulse-observation/REPORT.md",
           "docs/v4/evidence/worker-setup-preflight-20261207/recovery/REPORT.md",
-          "docs/v4/evidence/live-resource-projection-20261207/upgrade-runtime/README.md"
+          "docs/v4/evidence/live-resource-projection-20261207/upgrade-runtime/README.md",
+          "docs/v4/evidence/linux-quality-capsule-20261207/pulse/README.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Actual no-new-comment finite task selection, native new turn/ACK and delivery recorded on Dec6. Keep broker explicit start-acceptance absence distinct. Remaining candidate promotion/rollback, quota/recovery and complete S15 need actual exact-boundary review/execution evidence; original31 candidate tests remain NOT_RUN.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Dec7 actual continued-work pulse ACK led through resource author/independent validation and original-volume delivery. Still require exact two-dependent-task unattended sequence, real quota stop/resume and completeS15; one delivered finite item does not close the goal.",
+          "condition": "Actual00:10 scheduled230unchanged-comment run selected capsule validation; queued broker observation then actual modelACK/author+independent work recorded. Prior source came from Advisor foreground reconciliation; two consecutive naturally generated dependent tasks, explicitstart acceptance, truequota recovery and S15 still incomplete.",
           "not_before": null
         },
         "task_ids": [
@@ -3677,13 +3738,14 @@ Gate另行准入，不夹入此次mock运行。28项为23done/4blocked/1ready，
           "docs/v4/evidence/browser-approval-runtime-20261206/README.md",
           "docs/v4/evidence/local-console-hosting-20261207/README.md",
           "docs/v4/evidence/live-resource-projection-20261207/upgrade-runtime/README.md",
-          "docs/v4/evidence/linux-quality-capsule-20261207/README.md"
+          "docs/v4/evidence/linux-quality-capsule-20261207/README.md",
+          "docs/v4/evidence/linux-quality-capsule-20261207/runtime/README.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Same-project live resources and original-volume local upgrade are now independently validated/delivered with5actualhost observations. Remaining full console needs real Ubuntu CLI and Linux independent quality/Gate; finite synthetic expired-authority view is not completeAlpha. No repeat blanket permission or user component assembly.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Linux capsule SOURCE79cbaf accepted; exact11builder/mock isolated validation is ready. Real protected T/receipt/case domain and collector/schema/Gate integration remain separate; no old trial restart/renewal.",
+          "condition": "Capsule11builder/mock validation is accepted; explicit Linux handoff/trusted receipt/Gate SOURCE successor ready. Actual protected T/receipt/case/recorder runtime remains separately unadmitted; no expired website restart.",
           "not_before": null
         },
         "task_ids": [
@@ -3696,7 +3758,8 @@ Gate另行准入，不夹入此次mock运行。28项为23done/4blocked/1ready，
           "wp303-assembled-console-browser",
           "wp303-live-resources-validation",
           "wp303-linux-quality-capsule-source",
-          "wp303-linux-quality-capsule-validation"
+          "wp303-linux-quality-capsule-validation",
+          "wp303-linux-quality-receipt-source"
         ]
       }
     ]
