@@ -252,6 +252,7 @@ class ConsoleBootstrap:
         latest = None
         seen_execution_envelope = False
         capture_observation = None
+        native_history = None
         for sequence in range(1, head['sequence'] + 1):
             raw = self._read(self._version_name(sequence))
             record = _decode(raw)
@@ -268,12 +269,15 @@ class ConsoleBootstrap:
                     raise ValueError('damaged historical execution envelope')
                 seen_execution_envelope = True
                 execution = inputs['execution']
-                if execution.get('format') == 'console-native-execution/1':
+                if execution.get('format') in ('console-native-execution/1','console-native-execution/2'):
+                    from framework.lite.console_native import validate_native_transition
+                    validate_native_transition(native_history, execution)
+                    native_history = copy.deepcopy(execution)
                     from framework.lite.native_capture import validate_transition
                     current = execution.get('observation')
                     validate_transition(capture_observation,current)
                     capture_observation = current
-                elif capture_observation is not None:
+                elif capture_observation is not None or native_history is not None:
                     raise ValueError('original capture history cannot change execution profile')
             elif inputs.get('format') != 'console-flow-inputs/1' or seen_execution_envelope:
                 raise ValueError('unknown or downgraded original input history')
@@ -321,6 +325,9 @@ class ConsoleBootstrap:
         return self._preserve(inputs)
 
     def _preserve_execution(self, inputs):
+        if self._task_profile == PROFILE:
+            from framework.lite.console_native import validate_native_transition
+            validate_native_transition(self._execution_inputs(),inputs)
         return self._preserve(dict(format='console-bootstrap-inputs/2', flow=self._flow_inputs(),
                                    execution=copy.deepcopy(inputs)))
 
@@ -553,6 +560,25 @@ class ConsoleBootstrap:
             if self._task_profile != PROFILE:
                 raise ValueError('native profile required')
             return self._execution.capture_inputs(copy.deepcopy(payload))
+
+    def configure_native_completion(self, *, reader, recovery, expected_result_sha256,
+                                    recovery_review_sha256, worker_id, session_id, actor, lease_seconds=600):
+        """Trusted fixed result/stop dependencies; never a browser configuration.
+
+        The caller independently admits and protects these domains. This method
+        only binds original dependencies, not a new grant or a proof of admission.
+        """
+        self._alive()
+        with self._mutex:
+            self._alive(); self._check_current()
+            if self._task_profile != PROFILE: raise ValueError('native profile required')
+            from framework.lite.native_check_result import NativeCheckResultReader
+            if type(reader) is not NativeCheckResultReader: raise ValueError('fixed native reader required')
+            if reader.output==self._directory or self._directory in reader.output.parents or reader.output in self._directory.parents:
+                raise ValueError('checker output cannot overlap bootstrap provenance')
+            return self._execution.configure_completion(reader=reader,recovery=recovery,
+                expected_result_sha256=expected_result_sha256,recovery_review_sha256=recovery_review_sha256,
+                worker_id=worker_id,session_id=session_id,actor=actor,lease_seconds=lease_seconds)
 
     def configure_fixture_execution(self, *, worker_id, session_id, actor, path, content, invoke,
                                     lease_seconds=180, timeout=20):

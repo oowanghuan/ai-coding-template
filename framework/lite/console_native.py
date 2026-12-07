@@ -29,6 +29,26 @@ def require(value):
 
 def digest(raw):return hashlib.sha256(raw).hexdigest()
 
+def validate_native_transition(previous, current):
+    """Append-only original launch/capture and explicit completion evolution."""
+    from framework.lite.native_capture import validate_transition
+    from framework.lite.native_completion import transition
+    require(type(current) is dict and current.get('format') in ('console-native-execution/1','console-native-execution/2'))
+    if previous is not None:
+        require(previous.get('format') != 'console-native-execution/2' or current['format'] == 'console-native-execution/2')
+        keys = set(current) - {'format','operations','observation','completion'}
+        require(keys == set(previous) - {'format','operations','observation','completion'}
+                and all(previous[k] == current[k] for k in keys))
+        old, new = previous['operations'], current['operations']
+        require(len(old) <= len(new) <= len(old)+1)
+        for i,row in enumerate(old):
+            require(row['step'] == new[i]['step'] and row['request'] == new[i]['request'])
+            if row['observed']: require(row == new[i])
+            else: require(i == len(old)-1 and len(old) == len(new))
+        if len(new) > len(old): require(not new[-1]['observed'] and new[-1]['receipt_sha256'] is None)
+    validate_transition(None if previous is None else previous['observation'],current['observation'])
+    transition(None if previous is None else previous.get('completion'),current.get('completion'))
+
 class UbuntuNativeLauncher:
     """Concrete trusted composition, executed on the admitted node with its Store.
 
@@ -135,12 +155,19 @@ class ConsoleNativeExecution:
         self.root=Path(root);self.store=Store(root);self._flow_inputs=flow_inputs;self._flow_status=flow_status
         self._preserve=preserve;self.inputs=copy.deepcopy(original);self.launcher=None;self.executor=None;self._blocked=False
         self.capture_bridge=None
+        self.completion=None
         if original is not None:self._shape()
 
     def _shape(self):
         v=self.inputs
-        require(type(v) is dict and set(v)=={'format','handle','wp_id','registration_sha256','authorization_sha256','config','operations','observation'})
-        require(v['format']=='console-native-execution/1' and type(v['config']) is dict
+        require(type(v) is dict and v.get('format') in ('console-native-execution/1','console-native-execution/2'))
+        require(set(v)=={'format','handle','wp_id','registration_sha256','authorization_sha256','config','operations','observation'}
+                | ({'completion'} if v['format']=='console-native-execution/2' else set()))
+        if v['format']=='console-native-execution/2':
+            from framework.lite.native_completion import validate
+            validate(v['completion'])
+            require(v['observation'] is not None and v['observation']['result'] is not None)
+        require(type(v['config']) is dict
             and set(v['config'])=={'worker_id','session_id','actor','launcher_binding','lease_seconds'})
         if v['observation'] is not None:
             from framework.lite.native_capture import validate_observation
@@ -221,7 +248,7 @@ class ConsoleNativeExecution:
             config=dict(worker_id=worker_id,session_id=session_id,actor=actor,launcher_binding=launcher.binding,lease_seconds=lease_seconds),
             operations=[],observation=None)
         if self.inputs:
-            require({k:v for k,v in self.inputs.items() if k not in ('operations','observation')}=={k:v for k,v in value.items() if k not in ('operations','observation')})
+            require({k:v for k,v in self.inputs.items() if k not in ('format','operations','observation','completion')}=={k:v for k,v in value.items() if k not in ('format','operations','observation','completion')})
         else:
             require(wp['assignment_ref'] is None and wp['id'] not in state['deliveries']
                 and not any(self._id(step) in state['operations'] for step in ('claim','prepare','launch')))
@@ -306,10 +333,19 @@ class ConsoleNativeExecution:
 
     def collect(self,payload):
         self._handle(payload,True)
-        # No reviewed writer-fence/receipt/checker producer exists for this
-        # profile yet. Refuse before any Store or invocation observation write.
-        # Do not promote exit0/untrusted stdout to a completed delivery.
-        raise ValueError('native completion producer is not implemented')
+        if getattr(self,'completion',None) is None:
+            raise ValueError('native completion producer is not implemented or explicitly configured')
+        self._shape()
+        # Completion owns read-only adoption of original committed facts. A
+        # partial capture or unreturned effect cannot be reset by this route.
+        self.completion.collect()
+        return self.status({'handle':payload['handle']})
+
+    def configure_completion(self, **dependencies):
+        from framework.lite.native_completion import NativeCompletion
+        self._shape()
+        self.completion=NativeCompletion(self,**dependencies)
+        return self.status({'handle':self.inputs['handle']})
 
     def configure_capture(self, bridge):
         """Trusted dependency ingress only; no HTTP route or inferred admission."""
@@ -386,9 +422,30 @@ class ConsoleNativeExecution:
                 out['process']=dict(state='running' if running else 'exited' if exited else 'unknown' if bad else 'failed',exit_code=record['exit_code'])
                 out['stage']='running' if running else 'result_available' if exited else 'blocked'
                 unknown=unknown or bad
-                out['can_collect']=False  # completion producer/fence is not implemented
+                out['can_collect']=False  # Concrete trusted completion dependencies are separate.
                 if exited and record['exit_code']!=0:out['stage']='failed'
             if unknown:out.update(stage='blocked',reconciliation_required=True,can_execute=False,can_collect=False)
             elif not valid:out.update(can_execute=False,can_collect=False)
+            if self.inputs.get('completion') is not None and self.completion is not None:
+                completion=self.completion.status();checked=completion['checks']
+                # A provisional capture alone never clears unknown. Only the
+                # independently observed, original committed reconciliation does.
+                resolved=completion['recovered'] and not completion['reconciliation_required']
+                out.update(can_execute=False,can_collect=completion['can_collect'],
+                    reconciliation_required=not resolved or completion['reconciliation_required'])
+                if checked is not None:
+                    out['checks']=dict(status=checked['status'],passed=checked['passed'],total=checked['total'])
+                    out['delivery'].update(observed=True,sha256=checked['artifact_sha256'])
+                    if checked['status']=='failed':out.update(stage='failed',can_collect=False)
+                    elif resolved:out['stage']='observed'
+                    elif (completion['can_collect'] and not completion['reconciliation_required']
+                          and out['process']==dict(state='exited',exit_code=0)):
+                        # Permission to request original reconciliation, not a
+                        # claim that the source domain is already reconciled.
+                        out['stage']='completion_ready'
+                    else:out['can_collect']=False
+                if completion['submitted']:
+                    out['delivery']['submitted']=True
+                    out.update(stage='submitted',reconciliation_required=False,can_collect=False)
         except (ValueError,KeyError,OSError,TypeError):out.update(stage='blocked',reconciliation_required=True,can_execute=False,can_collect=False)
         return out

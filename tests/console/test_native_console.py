@@ -167,6 +167,40 @@ class NativeConsoleCompositionTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     session.serve(max_requests=count)
 
+    def test_trusted_capture_and_completion_facade_preserve_dependencies(self):
+        from unittest.mock import Mock
+        bridge,reader,recovery=object(),object(),object()
+        self.app.configure_capture=Mock(return_value={'configured':True})
+        self.app.capture_inputs=Mock(return_value={'provisional':True})
+        self.app.configure_completion=Mock(return_value={'execution_admitted':False})
+        args=dict(reader=reader,recovery=recovery,expected_result_sha256='d'*64,
+            recovery_review_sha256='e'*64,worker_id='original-worker',session_id='original-session',actor='original-actor',lease_seconds=600)
+        with subject.open_native_console(**self.args) as session:
+            self.assertEqual(session.configure_capture(bridge=bridge),{'configured':True})
+            self.assertEqual(session.capture_inputs(handle='c'*32,confirm=True),{'provisional':True})
+            self.assertEqual(session.configure_completion(**args),{'execution_admitted':False})
+        self.app.configure_capture.assert_called_once_with(bridge=bridge)
+        self.app.capture_inputs.assert_called_once_with(handle='c'*32,confirm=True)
+        self.app.configure_completion.assert_called_once_with(**args)
+        self.assertEqual(self.forwarded,[])  # Never exposed via public HTTP handle.
+
+    def test_trusted_facade_refuses_closed_or_inherited_lifetime(self):
+        from unittest.mock import Mock
+        import framework.lite.console_fixture_launcher as lifetime
+        self.app.configure_capture=Mock();self.app.capture_inputs=Mock();self.app.configure_completion=Mock()
+        with subject.open_native_console(**self.args) as session:
+            actions=(lambda:session.configure_capture(bridge=object()),
+                lambda:session.capture_inputs(handle='c'*32,confirm=True),
+                lambda:session.configure_completion(reader=object(),recovery=object(),expected_result_sha256='d'*64,
+                    recovery_review_sha256='e'*64,worker_id='worker',session_id='session',actor='actor'))
+            with patch.object(lifetime.os,'getpid',return_value=-1):
+                for action in actions:
+                    with self.assertRaises(ValueError):action()
+        for action in actions:
+            with self.assertRaises(ValueError):action()
+        self.app.configure_capture.assert_not_called();self.app.capture_inputs.assert_not_called()
+        self.app.configure_completion.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

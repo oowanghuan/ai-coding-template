@@ -4,8 +4,8 @@ SOURCE composition only. A trusted deployment may connect ``handle`` to the
 existing ConsoleServer; construction never starts a listener/provider. It must
 supply the reviewed actual Ubuntu launcher, original finite Owner request and
 existing registered worker. No test fixture, new Store, grant generator or SSH
-fallback is used. Completion producer and writer-fence handoff are NOT YET
-implemented: collect-native always refuses and no native delivery is submitted.
+fallback is used. Completion stays disabled until original protected checker
+outputs and an independently admitted recovery observer are explicitly bound.
 """
 import copy
 from framework.lite.console_bootstrap import ConsoleBootstrap
@@ -72,6 +72,13 @@ class NativeConsoleApp:
     def capture_inputs(self, *, handle, confirm):
         """Trusted explicit original capture only; does not run checker/submit."""
         return self._controller.capture_native_inputs({'handle':handle,'confirm':confirm})
+
+    def configure_completion(self, *, reader, recovery, expected_result_sha256,
+                             recovery_review_sha256, worker_id, session_id, actor, lease_seconds=600):
+        """Trusted dependency ingress; never grants admission from a class/hash."""
+        return self._controller.configure_native_completion(reader=reader,recovery=recovery,
+            expected_result_sha256=expected_result_sha256,recovery_review_sha256=recovery_review_sha256,
+            worker_id=worker_id,session_id=session_id,actor=actor,lease_seconds=lease_seconds)
 
     def close(self):
         self._controller.close()

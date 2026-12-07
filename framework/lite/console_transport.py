@@ -209,7 +209,7 @@ def public_native(value):
     if (value['format'] != 'lite-console-native/1' or value['source'] != 'native_task'
             or value['task_profile'] != PROFILE or value['execution_admission'] != 'not_asserted'
             or value['engineering_accepted'] is not False or value['stage'] not in (
-                'not_configured','ready','running','result_available','observed','submitted','failed','blocked')):
+                'not_configured','ready','running','result_available','completion_ready','observed','submitted','failed','blocked')):
         raise ValueError('native projection')
     text(value['project_id'], limit=128); text(value['wp_id'], nullable=True, limit=128)
     text(value['operation_id'], nullable=True, limit=128)
@@ -246,12 +246,17 @@ def public_native(value):
             or (checks['status']=='missing' and (checks['passed'],checks['total']) != (0,0))
             or (checks['status']=='failed' and not (checks['total']==6 and checks['passed']<6))):
         raise ValueError('native check count')
+    completion_ready=(value['stage']=='completion_ready' and value['reconciliation_required'] is True
+        and value['process']==dict(state='exited',exit_code=0) and checks==dict(status='passed',passed=6,total=6)
+        and delivery['observed'] is True and delivery['submitted'] is False and not value['can_execute'])
+    if value['stage']=='completion_ready' and not completion_ready:
+        raise ValueError('native completion request contradicts original facts')
     if (value['can_execute'] or value['can_collect']) and (not value['configured']
-            or not value['invocation_available'] or value['reconciliation_required']):
+            or not value['invocation_available'] or (value['reconciliation_required'] and not completion_ready)):
         raise ValueError('native writable contradiction')
     if (value['can_execute'] and (value['stage']!='ready' or value['process']['state']!='not_started'
             or value['delivery']['observed'])
-            or value['can_collect'] and value['stage'] not in ('running','result_available','observed')
+            or value['can_collect'] and value['stage'] not in ('running','result_available','completion_ready','observed')
             or value['process']['state']=='unknown' and (value['can_execute'] or value['can_collect']
                 or not value['reconciliation_required'])):
         raise ValueError('native stage contradiction')

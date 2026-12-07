@@ -123,7 +123,7 @@
     requireValue(value.format==='lite-console-native/1'&&value.source==='native_task'&&flow.source==='native_task'&&
       value.task_profile===nativeProfile&&value.project_id===flow.project_id&&value.handle===flow.handle&&value.wp_id===flow.wp_id&&
       value.engineering_accepted===false&&value.execution_admission==='not_asserted');
-    requireValue(['not_configured','ready','running','result_available','observed','submitted','failed','blocked'].includes(value.stage));
+    requireValue(['not_configured','ready','running','result_available','completion_ready','observed','submitted','failed','blocked'].includes(value.stage));
     if(value.operation_id!==null)text(value.operation_id,128);
     requireValue(!value.configured||value.operation_id!==null);
     requireValue(value.stage!=='not_configured'||value.operation_id===null);
@@ -144,9 +144,13 @@
     requireValue(value.checks.status!=='passed'||(value.checks.total===6&&value.checks.passed===6));
     requireValue(value.checks.status!=='missing'||(value.checks.total===0&&value.checks.passed===0));
     requireValue(value.checks.status!=='failed'||(value.checks.total===6&&value.checks.passed<6));
-    requireValue(!(value.can_execute||value.can_collect)||(value.configured&&value.invocation_available&&!value.reconciliation_required));
+    const completionReady=value.stage==='completion_ready'&&value.reconciliation_required===true&&
+      value.process.state==='exited'&&value.process.exit_code===0&&value.checks.status==='passed'&&
+      value.checks.passed===6&&value.checks.total===6&&value.delivery.observed&&!value.delivery.submitted&&!value.can_execute;
+    requireValue(value.stage!=='completion_ready'||completionReady);
+    requireValue(!(value.can_execute||value.can_collect)||(value.configured&&value.invocation_available&&(!value.reconciliation_required||completionReady)));
     requireValue(!value.can_execute||(value.stage==='ready'&&value.process.state==='not_started'&&!value.delivery.observed));
-    requireValue(!value.can_collect||['running','result_available','observed'].includes(value.stage));
+    requireValue(!value.can_collect||['running','result_available','completion_ready','observed'].includes(value.stage));
     requireValue(value.process.state!=='unknown'||(!value.can_execute&&!value.can_collect&&value.reconciliation_required));
     return clone(value);
   }
@@ -278,7 +282,7 @@
         if(next.process.state!=='not_started'||next.delivery.observed)nativeExecuteRequested=true;
         nativeHandle=flow.handle;nativeOperation=next.operation_id;nativeObserved=clone(next);native=next;
         if(write){readVerified=false;message='已收到原生操作记录；请核对原任务，再继续读取结果。';}
-        nativeMessage=native.reconciliation_required?'存在未确定结果，请由可信控制器核对原操作；不会自动重试。':
+        nativeMessage=native.stage==='completion_ready'?'检查记录已齐，可请求核对原执行并提交产物；尚未证明停止或完成工程验收。':native.reconciliation_required?'存在未确定结果，请由可信控制器核对原操作；不会自动重试。':
           native.stage==='not_configured'?'原生执行入口未配置，页面不能启动 Ubuntu 任务。':
           native.delivery.submitted?'已记录产物提交；外部检查与工程验收仍分别核对。':
           native.delivery.observed?'已记录产物回收；尚不代表工程验收完成。':'已读取原生执行记录；不会自动派发或回收。';
@@ -361,7 +365,7 @@
           '当前绑定为合成任务；未建立原生任务执行权限。':s.nativeMessage;
         $('flow-native-result').replaceChildren();
         if(s.native){const n=s.native;
-          const stage={not_configured:'未配置',ready:'等待明确确认',running:'执行记录为运行中',result_available:'原结果可读取',
+          const stage={not_configured:'未配置',ready:'等待明确确认',running:'执行记录为运行中',result_available:'原结果可读取',completion_ready:'可开始核对并提交',
             observed:'已观察原结果',submitted:'已记录产物提交',failed:'原记录报告失败',blocked:'原操作需核对'};
           const process={not_started:'未记录启动',running:'记录为运行中',exited:'已记录进程退出',unknown:'未知',failed:'记录失败'};
           const checks={missing:'未提供',passed:'外部记录报告通过（非工程验收）',failed:'外部记录报告失败',unverified:'未核验'};

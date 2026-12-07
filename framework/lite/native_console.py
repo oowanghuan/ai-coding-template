@@ -35,6 +35,34 @@ Stopping accepts does not prove that any Worker has stopped.
     def provide_authorization(self, *, handle, original_request):
         return self.__session.provide_authorization(handle=handle, original_request=original_request)
 
+    def configure_capture(self, *, bridge):
+        """Trusted in-process ingress only, sharing the active HTTP lifetime."""
+        self.__session._alive()
+        with self.__session._mutex:
+            self.__session._alive()
+            return self.__session._controller.configure_capture(bridge=bridge)
+
+    def capture_inputs(self, *, handle, confirm):
+        """Explicit original capture; no checker/launch/submit is inferred."""
+        self.__session._alive()
+        with self.__session._mutex:
+            self.__session._alive()
+            return self.__session._controller.capture_inputs(handle=handle,confirm=confirm)
+
+    def configure_completion(self, *, reader, recovery, expected_result_sha256,
+                             recovery_review_sha256, worker_id, session_id, actor, lease_seconds=600):
+        """Bind the original protected dependencies, never browser configuration.
+
+        This facade does not instantiate observers, derive approval pins or
+        claim that the serving boundary also admits native execution/checkers.
+        """
+        self.__session._alive()
+        with self.__session._mutex:
+            self.__session._alive()
+            return self.__session._controller.configure_completion(reader=reader,recovery=recovery,
+                expected_result_sha256=expected_result_sha256,recovery_review_sha256=recovery_review_sha256,
+                worker_id=worker_id,session_id=session_id,actor=actor,lease_seconds=lease_seconds)
+
     def serve_once(self, *, timeout_seconds=0.25):
         return self.__session.serve_once(timeout_seconds=timeout_seconds)
 
