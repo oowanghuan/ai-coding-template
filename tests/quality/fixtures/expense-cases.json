@@ -1,0 +1,61 @@
+{
+  "format": "fixed-cli-smoke-cases/1",
+  "cases": [
+    {
+      "id": "ordinary_and_negative",
+      "csv": "category,amount\nfood,12.30\ntravel,4.00\nfood,-2.00\n",
+      "exit": 0,
+      "expected": {
+        "totals": {
+          "food": "10.30",
+          "travel": "4.00"
+        },
+        "grand_total": "14.30"
+      }
+    },
+    {
+      "id": "decimal_precision",
+      "csv": "category,amount\nx,0.10\nx,0.20\n",
+      "exit": 0,
+      "expected": {
+        "totals": {
+          "x": "0.30"
+        },
+        "grand_total": "0.30"
+      }
+    },
+    {
+      "id": "unicode_crlf",
+      "csv": "category,amount\r\n餐饮,1.20\r\n餐饮,2.30\r\n",
+      "exit": 0,
+      "expected": {
+        "totals": {
+          "餐饮": "3.50"
+        },
+        "grand_total": "3.50"
+      }
+    },
+    {
+      "id": "empty_table",
+      "csv": "category,amount\n",
+      "exit": 0,
+      "expected": {
+        "totals": {},
+        "grand_total": "0.00"
+      }
+    },
+    {
+      "id": "invalid_amount_preserves_output",
+      "csv": "category,amount\nx,NaN\n",
+      "exit": "nonzero",
+      "preexisting_output": "keep original output\n",
+      "expected_output_unchanged": true
+    },
+    {
+      "id": "invalid_header_no_output",
+      "csv": "category,value\nx,2.00\n",
+      "exit": "nonzero",
+      "expected_output_absent": true
+    }
+  ]
+}

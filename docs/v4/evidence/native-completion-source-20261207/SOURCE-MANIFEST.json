@@ -1,0 +1,144 @@
+{
+  "format": "v4-source-input-manifest/1",
+  "base_sha": "0367887d7400077d7db16c76fc216cf4ec11d20d",
+  "scope": "SOURCE only; review status recorded separately",
+  "inputs": [
+    {
+      "path": "framework/adapters/native_cgroup.py",
+      "sha256": "9ca6a9ac304da682919b2d9ccbe2439346e288c824d7efa74c693bc2ab039788",
+      "bytes": 42486,
+      "prepared_test_methods": []
+    },
+    {
+      "path": "framework/adapters/invocation.py",
+      "sha256": "e1a5d6277a6b0893d47f0ac2c6c7ae17b06423978b6a4ca790a43704cf897853",
+      "bytes": 26560,
+      "prepared_test_methods": []
+    },
+    {
+      "path": "framework/lite/console_native.py",
+      "sha256": "7e1b196bde30d40416d6e529f0d1906f551f65173fb59c566a538cb69fc2b80f",
+      "bytes": 24673,
+      "prepared_test_methods": []
+    },
+    {
+      "path": "tests/adapters/test_native_cgroup.py",
+      "sha256": "1c18b59e049e11f0316ce52e8633a99728d0e0a0e0cc14211b5ab40926b2e9b1",
+      "bytes": 12655,
+      "prepared_test_methods": [
+        "test_registration_exact_original_identity",
+        "test_registration_rejects_extra_boolean_epoch_and_wrong_workspace",
+        "test_registration_pin_mismatch_before_effect",
+        "test_fixed_argv_no_shell_systemd_or_arbitrary_command",
+        "test_barrier_exact_release_and_eof",
+        "test_barrier_parent_eof_without_release",
+        "test_barrier_extra_bytes_and_partial_eof_refused",
+        "test_barrier_timeout_does_not_read",
+        "test_fsync_failure_prevents_cgroup_creation",
+        "test_original_intent_cannot_be_replaced",
+        "test_regular_reader_rejects_symlink",
+        "test_events_rejects_duplicate_and_unknown_keys",
+        "test_synthetic_receipt_never_becomes_recovery_admission",
+        "test_missing_stop_or_removal_receipt_refused",
+        "test_changed_original_domain_identity_refused",
+        "test_boolean_alias_cannot_mint_stopped_or_admitted",
+        "test_duplicate_json_field_refused",
+        "test_populated_or_nonterminal_wait_status_refused",
+        "test_expired_spawn_never_forks",
+        "test_arbitrary_pid_cannot_join",
+        "test_release_failure_always_closes_without_sending",
+        "test_monitor_always_stops_original_domain_even_on_wait_error",
+        "test_standalone_entry_is_disabled_without_exact_fixed_argv",
+        "test_executor_configuration_has_no_invocation_hash_cycle",
+        "test_fixed_prompt_pin_cannot_be_replaced"
+      ]
+    },
+    {
+      "path": "tests/adapters/test_native_cgroup_stop.py",
+      "sha256": "6079ce18df7592cd6eb3f733ffc69c0447a82aee5d49ea74aca735a55740ff2d",
+      "bytes": 16559,
+      "prepared_test_methods": [
+        "test_explicit_stop_uses_original_scope_before_owned_wrapper_exit",
+        "test_authority_revocation_routes_same_scope",
+        "test_wall_timeout_routes_same_scope",
+        "test_output_limit_routes_same_scope",
+        "test_eof_wait_timeout_routes_same_scope_without_extra_wait_budget",
+        "test_natural_exit_still_requires_original_domain_receipt",
+        "test_external_stop_without_child_wait_keeps_invocation_unknown",
+        "test_supervision_error_preserves_unknown_and_uses_scope_once",
+        "test_scope_failure_does_not_add_another_wait_budget",
+        "test_supervisor_failure_does_not_repeat_scope_cleanup_budget",
+        "test_captured_both_streams_survive_native_stop_failure",
+        "test_partial_capture_collision_preserves_old_bytes_and_other_stream",
+        "test_default_none_retains_existing_owned_process_stop",
+        "test_popen_error_without_owned_handle_does_not_guess_domain",
+        "test_thread_initialization_error_calls_scope_for_actual_owned_handle",
+        "test_existing_unknown_stop_intent_does_not_send_again",
+        "test_missing_original_creation_cannot_kill_or_adopt_a_group",
+        "test_original_complete_receipt_does_not_signal",
+        "test_lost_wrapper_external_empty_is_never_child_wait",
+        "test_domain_close_error_does_not_skip_owned_wrapper_or_result"
+      ]
+    },
+    {
+      "path": "tests/console/test_native_cgroup_composition.py",
+      "sha256": "337b3e799bfe0158761c00b9dc9b884d3e002e16f77806046f3c4af01e997c0d",
+      "bytes": 5934,
+      "prepared_test_methods": [
+        "test_trusted_composition_does_not_create_launch_registration",
+        "test_original_assignment_binds_existing_executor_and_finite_expiry",
+        "test_restore_identical_bytes_does_not_renew_or_rewrite",
+        "test_changed_expiry_does_not_replace_original_registration",
+        "test_document_scope_cannot_register_coding_boundary",
+        "test_expired_original_request_cannot_create_registration",
+        "test_wrong_external_review_does_not_create_registration",
+        "test_untrusted_extra_deployment_fields_rejected"
+      ]
+    },
+    {
+      "path": "framework/quality/expense_checker.py",
+      "sha256": "f5f9f5021f466aebeede9c1dec8be92f785aa47776210bc6fed00b2ea6e311d2",
+      "bytes": 23484,
+      "prepared_test_methods": []
+    },
+    {
+      "path": "tests/quality/test_expense_checker.py",
+      "sha256": "d0f84409e01c01501999f04567827c15310e5e66a98fb39cda0955deba0ca233",
+      "bytes": 27268,
+      "prepared_test_methods": [
+        "test_exact_original_oracle_and_binding",
+        "test_wrong_manifest_pin_and_unrequested_field",
+        "test_original_observation_identity_and_self_admission_rejected",
+        "test_changed_oracle_artifact_checkpoint_fail_closed",
+        "test_links_hardlinks_and_parent_escape_rejected",
+        "test_fixed_command_hides_oracle_control_other_cases",
+        "test_independent_positive_and_wrong_output",
+        "test_decimal_chinese_crlf_and_empty_have_distinct_expected",
+        "test_invalid_input_requires_unchanged_or_absent_output_and_stderr",
+        "test_tool_failure_cannot_pass_negative_case",
+        "test_timeout_unknown_or_missing_eof_is_unverifiable",
+        "test_duplicate_nonfinite_and_bool_status_rejected",
+        "test_full_fake_transport_produces_original_six_raw_records",
+        "test_original_operation_cannot_be_repeated",
+        "test_output_symlink_preserves_failure_no_follow",
+        "test_changed_original_after_child_never_passes",
+        "test_exclusive_writer_does_not_clear_partial_record",
+        "test_partial_tool_observation_stops_later_cases",
+        "test_root_artifact_and_checkpoint_original_identity_cannot_be_swapped",
+        "test_actual_capture_popen_failure_keeps_intent_without_fake_exit",
+        "test_binding_requires_actual_canonical_executor_descriptor",
+        "test_cleanup_faults_do_not_erase_captured_bytes_or_skip_other_cleanup",
+        "test_close_failure_after_actual_fake_eof_preserves_facts_but_not_success"
+      ]
+    },
+    {
+      "path": "tests/quality/fixtures/expense-cases.json",
+      "sha256": "ff1a764b547f1a0c80fe5b318d5156b2675446298cc104a8a0166da099a909ff",
+      "bytes": 1352
+    }
+  ],
+  "prepared_methods": 76,
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "runtime_admission": false
+}

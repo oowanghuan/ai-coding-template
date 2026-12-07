@@ -1,0 +1,50 @@
+{
+  "format": "independent-source-review/1",
+  "decision": "REVISE",
+  "reviewer": "/root/independent_issue15",
+  "files": [
+    {
+      "path": "framework/quality/expense_checker.py",
+      "sha256": "782b96988ce4a83fdd7ed6ec380805b8de6c47cf96f3d092c1341dad8851f065",
+      "bytes": 20494
+    },
+    {
+      "path": "tests/quality/test_expense_checker.py",
+      "sha256": "4effc19da3c71bb45c1f5f14991ecd573375d2af796c81f6868856f870a8e9d7",
+      "bytes": 17854
+    },
+    {
+      "path": "tests/quality/fixtures/expense-cases.json",
+      "sha256": "ff1a764b547f1a0c80fe5b318d5156b2675446298cc104a8a0166da099a909ff",
+      "bytes": 1352
+    }
+  ],
+  "prepared_methods": 20,
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "runtime_admission": false,
+  "findings": [
+    {
+      "id": "CHECKER-R1",
+      "scope": "capture finally",
+      "required": "Preserve captured raw streams and independently attempt all remaining cleanup when killpg/wait/close raises; record cleanup errors and retain unverifiable state."
+    },
+    {
+      "id": "CHECKER-R2",
+      "scope": "binding descriptor fixture/interface",
+      "required": "Use the original ProcessExecutor six-field canonical no-newline descriptor, not an arbitrary synthetic JSON object, and document/hash-check the actual producer-compatible bytes."
+    },
+    {
+      "id": "CHECKER-R3",
+      "scope": "checkpoint context authority",
+      "required": "Reject boolean/non-integer authority_epoch and fencing_token in original checkpoint context; comparison against typed original authority currently permits true == 1."
+    }
+  ],
+  "nonfinding": "Fixed positive oracle amounts are strings; bool/int numeric equality cannot match these pinned expected values.",
+  "limits": [
+    "No actual bwrap or candidate run",
+    "Source-stop remains false and external effects unverified",
+    "Installed bwrap protocol, runtime libraries, namespace/cgroup containment require separate exact runtime review",
+    "Six smoke cases do not establish complete task acceptance"
+  ]
+}

@@ -55,6 +55,59 @@ class UbuntuNativeLauncher:
         self.binding=fingerprint(dict(project_root=str(self.project_root),host_id=host_id,selection=selection,
             argv=self.argv,environment=environment,pins=pinned_files,journal_root=str(self.journal_root),
             reservation_root=str(self.reservation_root),prompt_sha256=digest(PROMPT.encode())))
+        self.cgroup_deployment=None
+
+    @classmethod
+    def from_cgroup_deployment(cls, *, project_root, host_id, selection, deployment):
+        """Trusted product composition, disabled until exact protected deployment.
+
+        Uses the SAME launcher/ProcessExecutor as the existing native flow.
+        No browser-supplied paths, PID, flags or permission booleans. Registration
+        waits for the original claim; expiry is copied from its original grant.
+        This constructor does not install files, create a cgroup, or grant live
+        execution admission. Actual boundary canaries remain independently due.
+        """
+        from framework.adapters import native_cgroup as boundary
+        require(type(deployment) is dict and set(deployment)=={
+            'operation_id','parent_identity','review_sha256','wrapper_sha256'})
+        require(type(deployment['operation_id']) is str and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}',deployment['operation_id']))
+        require(all(type(deployment[k]) is str and HASH.fullmatch(deployment[k])
+                    for k in ('review_sha256','wrapper_sha256')))
+        parent=deployment['parent_identity']
+        require(type(parent) is dict and set(parent)=={'device','inode'}
+            and all(type(v) is int and v>0 for v in parent.values()))
+        pins={boundary.PYTHON:boundary.PYTHON_SHA,str(boundary.WRAPPER):deployment['wrapper_sha256'],
+              str(boundary.REVIEW):deployment['review_sha256'],**boundary.BINARY_PINS}
+        value=cls(project_root=project_root,host_id=host_id,selection=selection,
+            argv=[boundary.PYTHON,'-I','-B','-S',str(boundary.WRAPPER),'REGISTERED_AT_ORIGINAL_BIND'],
+            environment=boundary.CLI_ENV,pinned_files=pins,
+            journal_root=boundary.BASE/'invocations',reservation_root=boundary.BASE/'reservations')
+        value.cgroup_deployment=copy.deepcopy(deployment)
+        value.binding=fingerprint(dict(format='native-cgroup-composition/1',base_binding=value.binding,
+                                       deployment=value.cgroup_deployment))
+        return value
+
+    def _cgroup_configuration(self, state, authority, cwd):
+        from framework.adapters import native_cgroup as boundary
+        assignment=find(state['snapshot']['assignments'],authority['assignment_id'])
+        wp=find(state['snapshot']['work_packages'],assignment['wp_ref'])
+        grant=find(state['snapshot']['authorizations'],wp['authorization_ref'])
+        require(wp['kind']=='code' and wp['allowed_paths']==PATHS and not wp['external_effects']
+            and assignment['allowed_paths']==PATHS and assignment['workspace_id']==authority['workspace_id'])
+        value=dict(format='native-cgroup-launch/1',authority=copy.deepcopy(authority),workspace=str(cwd),
+            selection=copy.deepcopy(self.selection),work_package_id=wp['id'],baseline_sha=assignment['base_sha'],
+            prompt_sha256=digest(PROMPT.encode()),expires_at=grant['expires_at'],**self.cgroup_deployment)
+        raw=boundary.canonical(value)
+        args=boundary.executor_configuration(raw)
+        # Original registration is immutable. Restoration may read identical
+        # bytes but cannot renew expiry, change identity, or replace unknowns.
+        if boundary.CONFIG.exists() or boundary.CONFIG.is_symlink():
+            require(boundary.read_regular(boundary.CONFIG)==raw)
+        else:
+            require(timestamp(now())<timestamp(grant['expires_at']))
+            require(boundary.sha(boundary.read_regular(boundary.REVIEW))==value['review_sha256'])
+            boundary.save_new(boundary.CONFIG.parent,boundary.CONFIG.name,value)
+        return args
 
     def bind(self, *, authority, actor):
         state=Store(self.project_root).inspect()['state']
@@ -62,11 +115,17 @@ class UbuntuNativeLauncher:
         cwd=verify_workspace(self.project_root,workspace)
         worker=find(state['snapshot']['workers'],find(state['snapshot']['assignments'],authority['assignment_id'])['worker_ref'])
         require(worker['host_ref']==self.host_id)
+        args=None if self.cgroup_deployment is None else self._cgroup_configuration(state,authority,cwd)
         reservation=StoreBinding(project_root=self.project_root,reservation_root=self.reservation_root,
             actor=actor,authority=authority,selection=self.selection,cwd=cwd)
-        return ProcessExecutor(selection=self.selection,argv=self.argv,cwd=cwd,environment=self.environment,
-            journal_root=self.journal_root,pinned_files=self.pins,authorize=reservation.authorize,
-            launch_reservations=reservation)
+        extra={}
+        if args is not None:
+            from framework.adapters.native_cgroup import NativeCgroupStopController, read_regular, CONFIG
+            extra['native_scope']=NativeCgroupStopController(read_regular(CONFIG))
+        return ProcessExecutor(selection=self.selection,argv=self.argv if args is None else args['argv'],cwd=cwd,
+            environment=self.environment if args is None else args['environment'],
+            journal_root=self.journal_root,pinned_files=self.pins if args is None else args['pinned_files'],authorize=reservation.authorize,
+            launch_reservations=reservation,**extra)
 
 
 
@@ -133,6 +192,8 @@ class ConsoleNativeExecution:
     def configure(self, *, worker_id, session_id, actor, launcher, lease_seconds=600):
         require(type(launcher) is UbuntuNativeLauncher and launcher.project_root==self.root
             and type(lease_seconds) is int and 1<=lease_seconds<=3600)
+        if launcher.cgroup_deployment is not None:
+            require(launcher.cgroup_deployment['operation_id']==self._id('launch'))
         if self.inputs is None:
             flow,state,wp,grant=self._base()
         else:

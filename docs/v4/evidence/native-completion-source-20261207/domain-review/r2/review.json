@@ -1,0 +1,119 @@
+{
+  "format": "independent-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "SOURCE_GO_LIMITED_NATIVE_CGROUP_COMPOSITION",
+  "files": [
+    {
+      "path": "framework/adapters/native_cgroup.py",
+      "sha256": "9ca6a9ac304da682919b2d9ccbe2439346e288c824d7efa74c693bc2ab039788",
+      "bytes": 42486,
+      "prepared_methods": []
+    },
+    {
+      "path": "framework/adapters/invocation.py",
+      "sha256": "e1a5d6277a6b0893d47f0ac2c6c7ae17b06423978b6a4ca790a43704cf897853",
+      "bytes": 26560,
+      "prepared_methods": []
+    },
+    {
+      "path": "framework/lite/console_native.py",
+      "sha256": "7e1b196bde30d40416d6e529f0d1906f551f65173fb59c566a538cb69fc2b80f",
+      "bytes": 24673,
+      "prepared_methods": []
+    },
+    {
+      "path": "tests/adapters/test_native_cgroup.py",
+      "sha256": "1c18b59e049e11f0316ce52e8633a99728d0e0a0e0cc14211b5ab40926b2e9b1",
+      "bytes": 12655,
+      "prepared_methods": [
+        "test_registration_exact_original_identity",
+        "test_registration_rejects_extra_boolean_epoch_and_wrong_workspace",
+        "test_registration_pin_mismatch_before_effect",
+        "test_fixed_argv_no_shell_systemd_or_arbitrary_command",
+        "test_barrier_exact_release_and_eof",
+        "test_barrier_parent_eof_without_release",
+        "test_barrier_extra_bytes_and_partial_eof_refused",
+        "test_barrier_timeout_does_not_read",
+        "test_fsync_failure_prevents_cgroup_creation",
+        "test_original_intent_cannot_be_replaced",
+        "test_regular_reader_rejects_symlink",
+        "test_events_rejects_duplicate_and_unknown_keys",
+        "test_synthetic_receipt_never_becomes_recovery_admission",
+        "test_missing_stop_or_removal_receipt_refused",
+        "test_changed_original_domain_identity_refused",
+        "test_boolean_alias_cannot_mint_stopped_or_admitted",
+        "test_duplicate_json_field_refused",
+        "test_populated_or_nonterminal_wait_status_refused",
+        "test_expired_spawn_never_forks",
+        "test_arbitrary_pid_cannot_join",
+        "test_release_failure_always_closes_without_sending",
+        "test_monitor_always_stops_original_domain_even_on_wait_error",
+        "test_standalone_entry_is_disabled_without_exact_fixed_argv",
+        "test_executor_configuration_has_no_invocation_hash_cycle",
+        "test_fixed_prompt_pin_cannot_be_replaced"
+      ]
+    },
+    {
+      "path": "tests/adapters/test_native_cgroup_stop.py",
+      "sha256": "6079ce18df7592cd6eb3f733ffc69c0447a82aee5d49ea74aca735a55740ff2d",
+      "bytes": 16559,
+      "prepared_methods": [
+        "test_explicit_stop_uses_original_scope_before_owned_wrapper_exit",
+        "test_authority_revocation_routes_same_scope",
+        "test_wall_timeout_routes_same_scope",
+        "test_output_limit_routes_same_scope",
+        "test_eof_wait_timeout_routes_same_scope_without_extra_wait_budget",
+        "test_natural_exit_still_requires_original_domain_receipt",
+        "test_external_stop_without_child_wait_keeps_invocation_unknown",
+        "test_supervision_error_preserves_unknown_and_uses_scope_once",
+        "test_scope_failure_does_not_add_another_wait_budget",
+        "test_supervisor_failure_does_not_repeat_scope_cleanup_budget",
+        "test_captured_both_streams_survive_native_stop_failure",
+        "test_partial_capture_collision_preserves_old_bytes_and_other_stream",
+        "test_default_none_retains_existing_owned_process_stop",
+        "test_popen_error_without_owned_handle_does_not_guess_domain",
+        "test_thread_initialization_error_calls_scope_for_actual_owned_handle",
+        "test_existing_unknown_stop_intent_does_not_send_again",
+        "test_missing_original_creation_cannot_kill_or_adopt_a_group",
+        "test_original_complete_receipt_does_not_signal",
+        "test_lost_wrapper_external_empty_is_never_child_wait",
+        "test_domain_close_error_does_not_skip_owned_wrapper_or_result"
+      ]
+    },
+    {
+      "path": "tests/console/test_native_cgroup_composition.py",
+      "sha256": "337b3e799bfe0158761c00b9dc9b884d3e002e16f77806046f3c4af01e997c0d",
+      "bytes": 5934,
+      "prepared_methods": [
+        "test_trusted_composition_does_not_create_launch_registration",
+        "test_original_assignment_binds_existing_executor_and_finite_expiry",
+        "test_restore_identical_bytes_does_not_renew_or_rewrite",
+        "test_changed_expiry_does_not_replace_original_registration",
+        "test_document_scope_cannot_register_coding_boundary",
+        "test_expired_original_request_cannot_create_registration",
+        "test_wrong_external_review_does_not_create_registration",
+        "test_untrusted_extra_deployment_fields_rejected"
+      ]
+    }
+  ],
+  "prepared_count": 53,
+  "tests_run": 0,
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "findings_closed": [
+    "CGROUP-R1",
+    "CGROUP-DOC1"
+  ],
+  "previous_review_sha256": "ecc1a69d46f43955a8f81dbbeb31b322dffed90cafd6e9cc4a514c92a04b604e",
+  "runtime_admission": false,
+  "writer_stop_proof": false,
+  "store_recovery_acceptance": false,
+  "scope": "Fixed registered native wrapper, original ProcessExecutor stop integration and explicit Console launcher SOURCE only",
+  "limitations": [
+    "Dedicated cgroup creation/membership/kill/absence and original child wait have not been observed on the real host.",
+    "No cgroup migration/DBus/control-FD/control-record escape canary has run; original_domain_empty/removed never imply writer_stop_confirmed.",
+    "The gate prevents CLI execution only before a complete valid release; parent death after legal release can race execution.",
+    "Lost wrapper external stop remains unknown without original child wait; existing intent does not permit another operation/domain or cleanup budget.",
+    "No current website activation, provider launch, verified artifact capture/Store submission or completed end-to-end native task is established."
+  ]
+}

@@ -22,9 +22,22 @@ from .runspec import ID, bounded_run_request
 TERMINAL = {'exited', 'stopped', 'timed_out', 'output_limited', 'outcome_unknown'}
 
 
-def _stop_unknown(record, proc, reason):
+def _stop_unknown(record, proc, reason, native_scope=None):
     """Best effort on the owned handle only; never assert all writers stopped."""
-    if proc is not None:
+    if native_scope is not None and proc is not None:
+        if not record.get('native_domain_stop_attempted'):
+            record['native_domain_stop_attempted'] = True
+            try:
+                record['native_domain_stop'] = native_scope.stop(record, proc)
+            except Exception as error:
+                record['native_domain_stop_error'] = type(error).__name__
+        if 'native_domain_stop' not in record:
+            # No second descendant cleanup budget. Stop only the original
+            # wrapper handle; its unresolved original domain remains unknown.
+            try:
+                if proc.poll() is None: proc.kill()
+            except Exception: pass
+    elif proc is not None:
         try:
             if proc.poll() is None: proc.kill()
             proc.wait(timeout=5)
@@ -129,7 +142,7 @@ class ProcessExecutor:
     the owned process: callers still need existing writer-stop/handoff proofs.
     """
     def __init__(self, *, selection, argv, cwd, environment, journal_root,
-                 pinned_files, authorize, launch_reservations):
+                 pinned_files, authorize, launch_reservations, native_scope=None):
         if not isinstance(launch_reservations, LaunchReservations):
             raise ValueError('shared protected launch reservations required')
         if not callable(authorize): raise ValueError('live authorization checker required')
@@ -162,6 +175,49 @@ class ProcessExecutor:
         self.binding = canonical_sha(dict(argv=self.argv, cwd=str(self.cwd),
             environment=self.environment, pins=self.pins, selection=self.selection,
             launch_domain=self.launch_domain))
+        self.native_scope = native_scope
+        if native_scope is not None:
+            from .native_cgroup import NativeCgroupStopController
+            if type(native_scope) is not NativeCgroupStopController or native_scope.binding != self.binding:
+                raise ValueError('exact original native cgroup composition required')
+
+    def _stop_process(self, record, proc):
+        if self.native_scope is None:
+            if proc.poll() is None: proc.kill()
+        else:
+            if record.get('native_domain_stop_attempted'):
+                raise ValueError('original native stop attempt unresolved; no second cleanup budget')
+            record['native_domain_stop_attempted'] = True
+            record['native_domain_stop'] = self.native_scope.stop(record, proc)
+            if proc.poll() is None:
+                raise ValueError('original native wrapper stop remains unknown')
+
+    def _preserve_native_partial(self, record, buffers):
+        """Retain captured bytes after native supervision fails; never completion.
+
+        Separate fixed partial paths cannot overwrite normal outputs or a prior
+        failed write. Each stream is attempted independently. Memory-observed
+        hashes and successfully stored hashes are explicitly different facts.
+        """
+        receipt = dict(format='native-partial-capture/1', complete=False, streams={})
+        record['native_partial_capture'] = receipt
+        for name in ('stdout', 'stderr'):
+            raw = bytes(buffers[name])
+            relative = record['invocation_id'] + '.' + name + '.partial'
+            row = dict(path=relative, captured_size=len(raw), captured_sha256=hashlib.sha256(raw).hexdigest(),
+                       state='write_failed', stored_sha256=None, error=None)
+            receipt['streams'][name] = row
+            try:
+                with (self.root / relative).open('xb') as stream:
+                    stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+                directory_fd = os.open(self.root, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+                try: os.fsync(directory_fd)
+                finally: os.close(directory_fd)
+                observed = read_file(self.root / relative, limit=1048576)
+                if observed != raw: raise ValueError('partial capture changed')
+                row.update(state='stored_partial', stored_sha256=hashlib.sha256(observed).hexdigest())
+            except Exception as error:
+                row['error'] = type(error).__name__
 
     def _check_namespace(self):
         # Preserve the previously reviewed never-launched recovery boundary.
@@ -282,7 +338,7 @@ class ProcessExecutor:
                         stdin=stream, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                         close_fds=True, start_new_session=True)
             except Exception as error:
-                _stop_unknown(record, proc, type(error).__name__)
+                _stop_unknown(record, proc, type(error).__name__, self.native_scope)
                 if proc is not None: _close_resources(proc.stdout, proc.stderr)
                 atomic(path, record); return self._view(record)
             try:
@@ -296,7 +352,7 @@ class ProcessExecutor:
                 live['thread'] = thread
                 thread.start()
             except Exception:
-                _stop_unknown(record, proc, 'supervision thread initialization failed')
+                _stop_unknown(record, proc, 'supervision thread initialization failed', self.native_scope)
                 _close_resources(proc.stdout, proc.stderr)
                 self._live.pop(identity, None)
                 atomic(path, record)
@@ -305,7 +361,7 @@ class ProcessExecutor:
             return copy.deepcopy(record)
 
     def _supervise(self, record, live, seconds, limit):
-        proc = live['process']; selector = None; watch = None
+        proc = live['process']; selector = None; watch = None; buffers = None
         try:
             selector = selectors.DefaultSelector()
             buffers = {'stdout': bytearray(), 'stderr': bytearray()}; reason = None
@@ -323,7 +379,7 @@ class ProcessExecutor:
                         record['stop_reason'] = observed['failure']; reason = reason or 'stopped'
                 if time.monotonic() >= deadline: reason = reason or 'timed_out'
                 if reason:
-                    if proc.poll() is None: proc.kill()  # Only this owned handle.
+                    self._stop_process(record, proc)
                     break
                 for key, _ in selector.select(timeout=0.05):
                     data = os.read(key.fileobj.fileno(), 65536)
@@ -335,8 +391,16 @@ class ProcessExecutor:
                 try: proc.wait(timeout=max(0.01, deadline - time.monotonic()))
                 except subprocess.TimeoutExpired:
                     reason = 'timed_out'
-                    if proc.poll() is None: proc.kill()
-            proc.wait(timeout=5)
+                    self._stop_process(record, proc)
+            if self.native_scope is None:
+                proc.wait(timeout=5)
+            else:
+                # Also verify the original domain after a natural wrapper
+                # exit. Local exit or a provider stdout claim is insufficient.
+                if 'native_domain_stop' not in record:
+                    self._stop_process(record, proc)
+                if record['native_domain_stop']['state'] != 'domain_observed':
+                    reason = 'outcome_unknown'
             record.update(state=reason or 'exited', exit_code=proc.returncode)
             record['authority_watch'] = watch.snapshot() if watch is not None else {'supported': False}
             for name, data in buffers.items():
@@ -345,7 +409,9 @@ class ProcessExecutor:
                 record[name + '_sha256'] = hashlib.sha256(data).hexdigest()
             with self._lock(): atomic(self._path(record['invocation_id']), record)
         except Exception as error:
-            _stop_unknown(record, proc, 'supervision failed: ' + type(error).__name__)
+            _stop_unknown(record, proc, 'supervision failed: ' + type(error).__name__, self.native_scope)
+            if self.native_scope is not None and buffers is not None:
+                self._preserve_native_partial(record, buffers)
             try:
                 with self._lock(): atomic(self._path(record['invocation_id']), record)
             except Exception: pass  # Prior launch intent remains unknown on recovery.
@@ -362,7 +428,16 @@ class ProcessExecutor:
             record = self._read(invocation_id)
             if record['state'] not in TERMINAL and invocation_id in self._live:
                 self._live[invocation_id]['stop'].set()
-            return self._view(record)  # Request is not a stop receipt.
+                return self._view(record)
+            if self.native_scope is None or invocation_id in self._live:
+                return self._view(record)
+            # Restored original native invocation: no Popen handle and no
+            # re-launch. A same-domain stop attempt is separately journaled;
+            # missing child/wrapper wait can never manufacture completion.
+            record['native_domain_stop'] = self.native_scope.stop(record, None)
+            record['state'] = 'outcome_unknown'
+            atomic(self._path(invocation_id), record)
+            return self._view(record)
 
     def result(self, *, invocation_id):
         with self._lock():
