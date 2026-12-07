@@ -3741,6 +3741,21 @@ child64PID/2048MiB边界，实际执行仍需准确独立审查，有限测试�
 ready/in_progress，继续原prepare/apply/materialize/resources、真实checker和正常CLI协议终态。
 完整前端、首单、Lite/S15、#15和额度恢复未验收，无新增Owner裁定。
 
+## 16.107 2026-12-08：同次原CLI协议终态已核，checker两景通过，安装首guard定位
+
+同次真实零供应商工具返回/双Responses/CLI退出0与原域最终empty/remove已逐原件对账；原40s
+TimeoutError与loaded/failed unit不改判通过。无需再造synthetic writer重复取这些观察。
+单层checker六域×19探针及gate-EOF实际通过；业务oracle刻意0/6，parent-death自动停止未证，
+内manager介入清理，原init/bwrap仅补偿后消失。不得以外层cleanup=false掩盖内层介入。
+
+网站原prepare预检后ValueError、原17289退出/回收/消失，后续只读未见持久安装目录。
+准确只读inside诊断17969通过：Python原hash正确但namespace内uid65534，原入口首file-owner
+检查拒绝；另四文件uid1000/gates通过。未改权限、未重试原槽或新建Store。推进固定Python
+专用guard、console-inputs白名单及checker v2三替换一新增（81→82）准确组合修复。
+[原件与范围](evidence/native-original-flow-20261208/README.md)记录两次共享review编辑时序及
+原hash恢复，不称字节一直未变。完整网站/首单/Lite/S15/#15未验收；仍同一ready/in_progress，
+不新增Owner裁定、预算或运行授权。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3840,17 +3855,17 @@ ready/in_progress，继续原prepare/apply/materialize/resources、真实checker
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME native-first-delivery task. Actual containment20/20 and original child cleanup/marker observed; deliberately interrupted mock second response remains unknown. Complete bounded normal conversation with original tool output/second response/CLI exit then independently evidenced writer stop, retaining all failed scopes. Actual Ubuntu CP314 dependency ABI passed; continue original prepare/apply/materialize/resources APIs on same BASE without new Store/grant. Single-layer checker80 mocks and synthetic capture passed; real checker/canary and original-byte completion pending. No provider/permissions/fees/main merge/release or inferred engineering acceptance.",
+      "next_action": "Continue SAME native-first-delivery task. Same-run original tool return/second Responses/CLI0/EOF/final child empty-remove now verified, while original overall timeout stays failed; do not repeat synthetic writers. Preserve original website prepare failure; exact readonly inside diagnosis found pinned Python uid65534 rejected by first file-owner guard. Implement narrow exact read-only Python ownership-map handling, console-inputs allowlist and accepted checker v2 81-to-82 source projection with original setup/Store operations retained; review/test before new effects. Actual checker positive six domains and gate-EOF passed, parent-death failed and required internal cleanup. Diagnose original pidfd/state/timing and fix bounded automatic-stop behavior without relaxing criteria or replaying old slots. Then complete original installation/resource receipts and exact real native entry review; no inferred provider admission, fees, permissions, main merge/release or Store acceptance.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-07T20:00:18.250038+00:00",
+      "updated_at": "2026-12-07T20:32:20.400769+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "f8724d58cf7c108e599fb1c1ba1ac9f2b63841c8",
-        "milestone": "Single-layer80 dual passed with original R1 failure retained. Actual zero-provider containment20/20 and original child/marker cleanup passed, but no second Responses request due to deliberate early stop. Actual projected CP314 rpds/schema ABI passed after exact PWD correction; original failed ABI retained. Website initialization/HTTP/checker real cases pending. Eight installation methods author passed but stale outer seven-count failed; corrected independent8 passed without author rerun.",
+        "checkpoint": "af7f8f9c95d0ca87b56c577e4bff61fdea7cf3b1",
+        "milestone": "Actual same-run CLI tool/protocol/final domain empty verified separately from overall timeout. Checker positive6 domains/gate-EOF passed; parentdeath unknown with inner cleanup intervention. Original website prepare failed before observed persistent install; exact readonly namespace diagnosis reproduces pinned Python uid65534 owner-gate mismatch. Full website/first native delivery still pending.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -3896,7 +3911,8 @@ ready/in_progress，继续原prepare/apply/materialize/resources、真实checker
           "docs/v4/evidence/native-trusted-completion-20261207/README.md",
           "docs/v4/evidence/native-checker-driver-20261208/README.md",
           "docs/v4/evidence/native-runtime-diagnosis-20261208/README.md",
-          "docs/v4/evidence/native-boundary-progress-20261208/README.md"
+          "docs/v4/evidence/native-boundary-progress-20261208/README.md",
+          "docs/v4/evidence/native-original-flow-20261208/README.md"
         ]
       }
     },
@@ -4721,7 +4737,7 @@ ready/in_progress，继续原prepare/apply/materialize/resources、真实checker
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "040161aa1605a5af537b1820cd99127816efd8fb84e6c6b50675b878b2d97191",
+    "task_basis_sha256": "c9f3f51b9a59769111391a45bd31c8481abe6a3dbc2a88c35cc19e8867353005",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4798,7 +4814,8 @@ ready/in_progress，继续原prepare/apply/materialize/resources、真实checker
       "docs/v4/evidence/native-user-service-20261207/dependency-read/independent-result/REPORT.md",
       "docs/v4/evidence/native-trusted-completion-20261207/README.md",
       "docs/v4/evidence/native-checker-driver-20261208/README.md",
-      "docs/v4/evidence/native-boundary-progress-20261208/README.md"
+      "docs/v4/evidence/native-boundary-progress-20261208/README.md",
+      "docs/v4/evidence/native-original-flow-20261208/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [

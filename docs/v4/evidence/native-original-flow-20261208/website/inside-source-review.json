@@ -1,0 +1,42 @@
+{
+  "decision": "GO_FIXED_DIAGNOSTIC_SOURCE_AND_BOUNDARY_ONLY",
+  "reviewer": "/root/independent_issue15",
+  "manifest_sha256": "4422147403a7ca289e605a97e1b92983551477ae2d77eafd7db6745cd741354c",
+  "source_manifest_sha256": "6b808f2a46e28a7cbb53e11bce813a8c7df6e2678854625aeccc6f47198e38d1",
+  "exact_sources": {
+    "copy-diagnostic-domain.py": {
+      "sha256": "ff3f06455849fd1d3bf936bd317af3c113eb97728bbcf83a2ceec1c5b744d308",
+      "size": 61768
+    },
+    "inspect-inside.py": {
+      "sha256": "57dfecbe3a93c105363491e3fb002f6874a596aef1317701b6c440886d7aae84",
+      "size": 6214
+    },
+    "inspect-prepare-domain.py": {
+      "sha256": "6457d03d78a5973faa446e09ccc9a74900f15d1abce3372da3ae67b559075750",
+      "size": 39856
+    },
+    "remote-diagnostic-phase.py": {
+      "sha256": "d0f665609ddcb89d072a0dfca24a449fa851ebd8beeba045135b23bb30b56896",
+      "size": 5562
+    },
+    "run-copy-diagnostic.py": {
+      "sha256": "bf95fd4b96628ce00d1d8d0de960520d495e8d887a45387996de39e0647afe82",
+      "size": 6982
+    },
+    "run-diagnostic-phase.py": {
+      "sha256": "16ffd713d2fc41f999803914667f15d821b0ccfe2bafbab900a3024279f8cbdb",
+      "size": 7873
+    }
+  },
+  "manifest_entries_verified": 18,
+  "embedded_observer_and_launcher_exact": true,
+  "candidate_imported": false,
+  "candidate_executed": false,
+  "ssh_executed": false,
+  "findings": [],
+  "scope": "Fixed original same-UID-map namespace diagnosis; original BASE and runtime ROOT read-only, no Git/product API/third-party import. Fixed five files and ancestors plus self UID/GID maps only; hashes/metadata/predicate outputs, no original raw code/config content output. Original consumed prepare/failed ABI histories retained.",
+  "copy_scope": "One new fixed launcher plus exclusive copy intent/result only, original ROOT; no diagnostic window or process started by copier.",
+  "runtime_pending": "Actual copy result pin, exact external canonical diagnostic packet/review and original absolute <=300s interval; invalid templates do not admit a phase.",
+  "diagnostic_interpretation": "A false owner predicate is an observed result, not an authorization bypass or proof of every later guard. Diagnosis may confirm actual namespace mapping, not rewrite the historical error or permit retry."
+}
