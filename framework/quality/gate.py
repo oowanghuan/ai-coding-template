@@ -207,6 +207,44 @@ def verify_bundle(trust_path, expected_trust_sha256, run_id):
         if result['plan_sha256'] != registration['plan_sha256']:
             invalid.add('plan:registered-hash-mismatch'); return finish()
         plan = parse(plan_bytes)
+        if isinstance(plan, dict) and plan.get('format') == 'linux-document-quality-plan/1':
+            # Trust-file hash and registered plan hash were checked above.
+            # A Linux case cannot select this branch through its own receipt.
+            stage = 'linux-receipt'
+            invalid.update(schema_errors(plan, 'linux_plan'))
+            if invalid:
+                return finish()
+            if (plan['run_id'] != run_id or plan['trusted_root'] != str(root)
+                    or any(plan[field] != registration[field] for field in
+                           ('collector_sha256', 'wp_id', 'wp_revision', 'subject'))):
+                invalid.add('plan:registration-binding-mismatch'); return finish()
+            from framework.quality import linux_contract
+            evidence_bytes = read_bytes(root / 'evidence.json')
+            result['evidence_sha256'] = digest(evidence_bytes)
+            evidence = parse(evidence_bytes)
+            invalid.update(schema_errors(evidence, 'linux_evidence'))
+            if invalid:
+                return finish()
+            # Reopen EVERY original intent, terminal, Docker observation, cleanup
+            # result and raw log. Never accept the collector's summary as proof.
+            observed = linux_contract.read_records(plan, result['plan_sha256'])
+            if evidence != observed:
+                invalid.add('linux-receipt:original-record-mismatch'); return finish()
+            aggregation_bytes = read_bytes(root / 'aggregation-intent.json')
+            aggregation = parse(aggregation_bytes)
+            expected_aggregation = dict(format='linux-quality-aggregation-intent/1', run_id=run_id,
+                plan_sha256=result['plan_sha256'], collector_sha256=plan['collector_sha256'],
+                domain_sha256=plan['linux_document']['domain_sha256'], record_root=str(root / 'records'))
+            if aggregation != expected_aggregation:
+                invalid.add('linux-receipt:aggregation-intent-mismatch'); return finish()
+            for case in observed['cases']:
+                if case['status'] != 'passed':
+                    failed.add('case:' + case['id'] + ':observed-check-failed')
+            if (read_bytes(Path(trust_path)) != trust_bytes or read_bytes(root / 'plan.json') != plan_bytes
+                    or read_bytes(root / 'evidence.json') != evidence_bytes
+                    or read_bytes(root / 'aggregation-intent.json') != aggregation_bytes):
+                invalid.add('linux-receipt:bundle-changed-during-verification')
+            return finish()
         invalid.update(schema_errors(plan, 'plan'))
         if invalid:
             return finish()
