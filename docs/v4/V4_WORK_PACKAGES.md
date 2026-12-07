@@ -3424,6 +3424,34 @@ PL明确承认未完成交付：Ubuntu曾有实际单任务6/6与有限负载；
 live32保持27done/4blocked/1ready，未改授权或预算，未归档/删除历史。唯一ready回到真实
 首任务产品接线；#15、完整Lite/S15和Owner网站验收仍开放，不以组件数量宣称完成率。
 
+## 16.93 2026-12-07：原生任务启动/状态接线交付，216项双轮验证，继续补实际完成链
+
+准确源码 `31e0140d3cf148158b65249c989ff88732c51a2d` 实现固定编程任务、原Store登记/有限批准、
+claim/prepare/ProcessExecutor启动记录、原生页面及同项目资源来源绑定，并补外层proxy分类。
+22份源码经非作者限定GO；原定义漂移、重连后误显示未启动、丢响应后重派发、产物摘要替换
+及DTO矛盾均纳入修正。默认无launcher；没有使用合成document grant授权Python任务。
+
+实际作者和非作者各通过117项独立JS用例（28新+89旧）及99项Python/proxy方法
+（24新native+7新proxy+68旧）。JS每轮142次评估中重复25项不累计；合计216个不同用例，
+并非216个真实Worker任务。每轮47预检、输入未变、20控制调用/40原rawstreams和清理均核实，
+不把未做的删除后absence inspect写作通过。Python是ownedGit/Store/fork夹具与模拟native/proxy；
+JS是固定Node客户端/DOM夹具，没有真实浏览器、模型或网站启动。
+见[源码与实际验证](evidence/native-console-bridge-20261207/README.md)。
+
+独立源码审查也揭示尚未实现的产品缺口：实际产物/独立检查报告生产端、整个执行域停止证明、
+以及原身份的恢复/受控提交。不能把ProcessExecutor父进程exit当finished，不能手改Store。
+collect-native保持拒绝，不用未来DTO合成正例冒充回收已接通；NativeConsoleApp.close不是停写证明。
+
+另经准确只读脚本/SSH审查，实际核对Ubuntu元数据：原key-auth返回255且脚本未执行，保全后
+按历史成功的密码方式纠正，原脚本一次exit0/4640bytes/stderr0，口令不入参数/环境/文件。
+user@1000.service报告Delegate=yes；app.slice报告Delegate=no、subtree只memory+pids，不能推断CPU
+或整CLI隔离通过。未创建cgroup/namespace/unit，未安装或改权限。原bwrap摘要不变；系统Python
+实际3.14。上述事实仅为下一准确SOURCE实现选型，不清除旧M5/B1/recorder失败或未知。
+
+唯一ready仍是原wp303-native-first-delivery，状态in_progress；下一段直接补固定原生子域与
+独立六case checker生产端源码，复用原任务/执行/封存/恢复记录。live32仍27done/4blocked/1ready，
+授权、预算、原三条验收不变；真实首单、完整网站、Gate、#15/S15继续开放。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3523,24 +3551,29 @@ live32保持27done/4blocked/1ready，未改授权或预算，未归档/删除历
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Owner again requests the already-authorized complete visual website and real Ubuntu Worker flow. Advance this original first-delivery work package with a bounded SOURCE implementation of one fixed real Ubuntu coding task bridge, rather than another synthetic demo or PMO. Read the preserved Ubuntu single-task launcher/artifact/oracle contract and existing adapters/invocation.py plus Store claim/CAS/receipt, console_fixture_app/console_execution/console_bootstrap/console_quality interfaces. Implement a separately named trusted native dispatch/receipt adapter and matching frontend state/result wiring; keep existing synthetic behavior explicitly synthetic. Trusted configuration owns exact Ubuntu node/worker, admitted launcher and fixed task/allowed artifact path, original authorization/operation/expiry, model boundary and independent oracle. Browser may only submit original task handle/finite confirmation, never SSH credentials, hostpath, command, actor or signature pins. Persist original intent before external effects and reconcile same-operation unknown responses without automatic regrant/retry/newIDs; return actual original artifact and external test observations with honest provenance, not Store acceptance. Prepare positive, wrong-artifact-path, CLI/tool failure, expiry, duplicate/lost-response and restart behavior cases. Non-author exact SOURCE review before any candidate import/execution. SOURCE work requires no new Owner approval; actual Ubuntu SSH/provider invocation, website activation and tests need the already-required exact reviewed runtime scope, with original failed runs/limits retained. Do not perform those effects in this source slice, add fees, alter permissions, open a new model session, merge main or release. Keep this task in progress until the original real task+independent Gate+S12 acceptance is actually delivered; source GO alone is not done.",
+      "next_action": "Continue this same native-first-delivery task after exact31e0140 limited launch/status SOURCE GO and author/non-author216unique contract tests (117JS+99Python). Implement SOURCE-only fixed Ubuntu native execution-domain and fixed expense-summary independent six-case result producer, using the actual readonly Ubuntu observation rather than assumed containment. Reuse original ProcessExecutor/StoreBinding and original invocation/intent/assignment/expiry; no generic executor or second Store. Only one exclusive child cgroup may be controlled: never write shared parent kill/procs/controllers; app.slice currently enables memory+pids only, no CPU claim. Candidate must remain blocked before verified membership; EOF/parent failure never releases it. Persist original inode/child/raw stop/empty/removal evidence and unknowns; wrapper exit/finally or JSON flags are not an all-writer fence. Fixed checker uses immutable original artifact, separate independently specified six-case oracle and private per-case inputs/results; candidate cannot see oracle/control/other cases or choose argv/path/pins. Prepare fixed bwrap/Python checks from observed existing binaries, no installation; candidate escape via parent cgroup, DBus or inherited descriptors needs later real exact canaries. Integrate only through existing preserve_invocation, RecoveryController and controlled handoff/submit after actual trusted domain evidence; no invented finished state, signing, acceptance, regrant or CLI retry. Non-author exact SOURCE review and prepared positive/negative/recovery cases; no actual cgroup/namespace/worker/provider/checker execution, SSH, website activation, permission changes, fees, new model session, main merge or release in this source followup. Keep original task in_progress until real task+independent Gate+S12 actually delivered; collect remains disabled until its real producer and completion path exist.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-07T07:22:56.518032+00:00",
+      "updated_at": "2026-12-07T08:29:18.332088+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "47d4aa9d585a4f0030eb9efbd3eaa4bc7fb3daba",
-        "milestone": "Owner reconfirmed website delivery expectation. Concrete code gap: console entry still invokes fixed synthetic runner, no Ubuntu native dispatch/receipt bridge or real quality result return. Source implementation can proceed within existing OD09/13 scope despite real runtime admission remaining pending; prior blocked condition retained in16.92.",
+        "checkpoint": "31e0140d3cf148158b65249c989ff88732c51a2d",
+        "milestone": "Fixed native code task, original finite approval, launch/status caller and native UI/resource/proxy source delivered with limited independent GO. Author and non-author each passed117JS+99Python unique contract cases; no native CLI/browser/website delivery. Real Ubuntu readonly metadata obtained after preserving original key-auth failure and using historical password method; metadata does not admit containment. Completion/checker/fence/submit producer remains explicit SOURCE gap and next implementation.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
           "framework/lite/console_execution.py",
           "framework/lite/console_bootstrap.py",
           "framework/lite/console_quality.py",
-          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/README.md"
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/README.md",
+          "docs/v4/evidence/native-console-bridge-20261207/README.md",
+          "docs/v4/evidence/native-console-bridge-20261207/independent/REPORT.md",
+          "docs/v4/evidence/native-console-bridge-20261207/js-runtime/independent/REPORT.md",
+          "docs/v4/evidence/native-console-bridge-20261207/python-runtime/independent/REPORT.md",
+          "docs/v4/evidence/native-console-bridge-20261207/ubuntu-readonly/independent-result/REPORT.md"
         ]
       }
     },
@@ -4365,7 +4398,7 @@ live32保持27done/4blocked/1ready，未改授权或预算，未归档/删除历
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "c0b18a00d3b8b91314bc6a91161fb22a3ed42e6a9e649628739237a3f7c4eeb3",
+    "task_basis_sha256": "87647ec181f001a98f9664e4537c68e80303d9096a53b5febc1c74d902e3dfa0",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4408,7 +4441,12 @@ live32保持27done/4blocked/1ready，未改授权或预算，未归档/删除历
       "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/README.md",
       "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/SNAPSHOT.json",
       "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/runtime/independent/retire-result.json",
-      "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/FILE-MANIFEST.json"
+      "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/FILE-MANIFEST.json",
+      "docs/v4/evidence/native-console-bridge-20261207/README.md",
+      "docs/v4/evidence/native-console-bridge-20261207/independent/REPORT.md",
+      "docs/v4/evidence/native-console-bridge-20261207/js-runtime/independent/REPORT.md",
+      "docs/v4/evidence/native-console-bridge-20261207/python-runtime/independent/REPORT.md",
+      "docs/v4/evidence/native-console-bridge-20261207/ubuntu-readonly/independent-result/REPORT.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -4482,13 +4520,18 @@ live32保持27done/4blocked/1ready，未改授权或预算，未归档/删除历
           "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/README.md",
           "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/SNAPSHOT.json",
           "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/runtime/independent/retire-result.json",
-          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/FILE-MANIFEST.json"
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/FILE-MANIFEST.json",
+          "docs/v4/evidence/native-console-bridge-20261207/README.md",
+          "docs/v4/evidence/native-console-bridge-20261207/independent/REPORT.md",
+          "docs/v4/evidence/native-console-bridge-20261207/js-runtime/independent/REPORT.md",
+          "docs/v4/evidence/native-console-bridge-20261207/python-runtime/independent/REPORT.md",
+          "docs/v4/evidence/native-console-bridge-20261207/ubuntu-readonly/independent-result/REPORT.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Exact finite Ubuntu native CLI baseline ran under OD13 and passed its independent external oracle; original two-way batch failed artifact location and remains failed. This does not integrate the Darwin-only framework Runner or establish Store first-task/Gate/two-provider delivery. Implement and independently validate Linux integration without repeated blanket OD09 approvals.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Originalprepare/handoff ran, record blocked by real hostPython3.9 timestamp parsing before checker. Cleanup verified, no Gate. Ownerwebsite still missing actualUbuntu dispatch/receipt/qualitybackfeed; originalnative task now inprogress for bounded SOURCE bridge, runtime requires exact review and no synthetic acceptance.",
+          "condition": "Launch/status SOURCE and216contract cases independently passed; actual Ubuntu metadata observed only. Implement real fixed native domain/checker/completion producers; require exact actual canaries and real first-task/Gate/S12 before closing. No repeated blanket Owner approval.",
           "not_before": null
         },
         "task_ids": [
@@ -4542,13 +4585,18 @@ live32保持27done/4blocked/1ready，未改授权或预算，未归档/删除历
           "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/README.md",
           "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/SNAPSHOT.json",
           "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/runtime/independent/retire-result.json",
-          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/FILE-MANIFEST.json"
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/FILE-MANIFEST.json",
+          "docs/v4/evidence/native-console-bridge-20261207/README.md",
+          "docs/v4/evidence/native-console-bridge-20261207/independent/REPORT.md",
+          "docs/v4/evidence/native-console-bridge-20261207/js-runtime/independent/REPORT.md",
+          "docs/v4/evidence/native-console-bridge-20261207/python-runtime/independent/REPORT.md",
+          "docs/v4/evidence/native-console-bridge-20261207/ubuntu-readonly/independent-result/REPORT.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Same-project live resources and original-volume local upgrade are now independently validated/delivered with5actualhost observations. Remaining full console needs real Ubuntu CLI and Linux independent quality/Gate; finite synthetic expired-authority view is not completeAlpha. No repeat blanket permission or user component assembly.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Originalprepare/handoff ran, record blocked by real hostPython3.9 timestamp parsing before checker. Cleanup verified, no Gate. Ownerwebsite still missing actualUbuntu dispatch/receipt/qualitybackfeed; originalnative task now inprogress for bounded SOURCE bridge, runtime requires exact review and no synthetic acceptance.",
+          "condition": "Launch/status SOURCE and216contract cases independently passed; actual Ubuntu metadata observed only. Implement real fixed native domain/checker/completion producers; require exact actual canaries and real first-task/Gate/S12 before closing. No repeated blanket Owner approval.",
           "not_before": null
         },
         "task_ids": [

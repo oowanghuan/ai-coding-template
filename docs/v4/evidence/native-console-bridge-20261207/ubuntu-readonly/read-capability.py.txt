@@ -1,0 +1,125 @@
+"""Fixed system metadata query only. No worker/namespace/unit activation or writes.
+
+Execute once only through the reviewed original Ubuntu SSH connection. Never
+import project/candidate modules. Missing/denied facts remain unknown. Neither
+metadata permissions nor delegated manager properties prove usable containment.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import pwd
+import stat
+import subprocess
+import sys
+
+LIMIT = 65536
+ENV = {'PATH':'/usr/bin:/bin','HOME':'/nonexistent','LANG':'C','LC_ALL':'C',
+       'SYSTEMD_PAGER':'','SYSTEMD_COLORS':'0'}
+PROPERTIES = ('LoadState','ActiveState','SubState','Delegate','DelegateControllers',
+              'ControlGroup','KillMode','KillSignal','SendSIGKILL','TimeoutStopUSec',
+              'TasksMax','MemoryMax','Type')
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def read(path, limit=LIMIT):
+    with open(path,'rb') as stream:
+        raw=stream.read(limit+1)
+    if len(raw)>limit:raise ValueError('bounded system observation exceeded')
+    return raw
+
+
+def metadata(path):
+    try:
+        p=Path(path);info=p.lstat()
+        value=dict(state='present',kind='directory' if stat.S_ISDIR(info.st_mode) else
+            'socket' if stat.S_ISSOCK(info.st_mode) else 'symlink' if stat.S_ISLNK(info.st_mode) else
+            'regular' if stat.S_ISREG(info.st_mode) else 'other',uid=info.st_uid,gid=info.st_gid,
+            mode=oct(stat.S_IMODE(info.st_mode)),write_access=os.access(p,os.W_OK,effective_ids=True))
+        return value
+    except FileNotFoundError:return {'state':'missing'}
+    except OSError as error:return dict(state='unknown',error_type=type(error).__name__)
+
+
+def fixed_text(path):
+    try:
+        raw=read(path)
+        return dict(state='observed',text=raw.decode('ascii'),sha256=digest(raw))
+    except (OSError,ValueError,UnicodeError) as error:
+        return dict(state='unknown',error_type=type(error).__name__)
+
+
+def executable(path):
+    value=metadata(path)
+    try:
+        real=Path(path).resolve(strict=True)
+        if real.parent not in (Path('/usr/bin'),Path('/usr/lib/systemd')):
+            raise ValueError('system binary target outside fixed directories')
+        info=real.stat()
+        if not stat.S_ISREG(info.st_mode) or info.st_uid!=0 or info.st_mode & 0o022:
+            raise ValueError('untrusted system executable metadata')
+        value.update(resolved=str(real),sha256=digest(read(real,16*1024*1024)))
+    except (OSError,ValueError) as error:
+        value.update(identity='unknown',error_type=type(error).__name__)
+    return value
+
+
+def show(user,unit,uid):
+    # Explicit existing Unix socket prevents session-bus discovery/autolaunch.
+    socket_path=Path('/run/user')/str(uid)/'bus' if user else Path('/run/dbus/system_bus_socket')
+    if metadata(socket_path).get('kind')!='socket':return dict(state='unknown',reason='existing_bus_socket_missing')
+    env=dict(ENV)
+    if user:env.update(XDG_RUNTIME_DIR='/run/user/'+str(uid),DBUS_SESSION_BUS_ADDRESS='unix:path='+str(socket_path))
+    args=['/usr/bin/systemctl']+(['--user'] if user else [])+['--no-pager','--no-ask-password','show',unit]
+    args+=['--property='+name for name in PROPERTIES]
+    try:
+        proc=subprocess.run(args,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+            env=env,timeout=6,check=False)
+        if len(proc.stdout)>LIMIT or len(proc.stderr)>LIMIT:raise ValueError('systemctl output bound')
+        values={}
+        for line in proc.stdout.decode('ascii').splitlines():
+            key,separator,value=line.partition('=')
+            if separator and key in PROPERTIES and key not in values and len(value)<=1024:values[key]=value
+            else:raise ValueError('unexpected system property')
+        return dict(state='observed' if proc.returncode==0 else 'unknown',returncode=proc.returncode,
+            properties=values,stderr_bytes=len(proc.stderr),stderr_sha256=digest(proc.stderr))
+    except (OSError,ValueError,UnicodeError,subprocess.TimeoutExpired) as error:
+        return dict(state='unknown',error_type=type(error).__name__)
+
+
+def main():
+    if len(sys.argv)!=1 or sys.platform!='linux' or not sys.flags.isolated or not sys.flags.no_site:
+        raise ValueError('fixed isolated stdlib metadata entry required')
+    uid=os.getuid()
+    if uid==0 or os.geteuid()!=uid or pwd.getpwuid(uid).pw_name!='ubuntu':
+        raise ValueError('original nonroot Ubuntu account required')
+    result=dict(format='ubuntu-native-stop-capability-readonly/1',uid=uid,kernel=os.uname().release,
+        executes_worker=False,creates_unit=False,creates_namespace=False,writes_configuration=False,
+        containment_admitted=False,cgroup_delegation_proven=False)
+    result['executables']={p:executable(p) for p in ('/usr/bin/bwrap','/usr/bin/systemd-run','/usr/bin/systemctl','/usr/bin/python3')}
+    result['self_cgroup']=fixed_text('/proc/self/cgroup')
+    result['cgroup_root']=metadata('/sys/fs/cgroup')
+    result['cgroup_controllers']=fixed_text('/sys/fs/cgroup/cgroup.controllers')
+    ownroot='/sys/fs/cgroup/user.slice/user-'+str(uid)+'.slice/user@'+str(uid)+'.service'
+    result['fixed_user_cgroup']={}
+    for root in (ownroot,ownroot+'/app.slice'):
+        row={'metadata':metadata(root)}
+        for name in ('cgroup.controllers','cgroup.subtree_control','cgroup.events','cgroup.type'):
+            row[name]=fixed_text(root+'/'+name)
+        for name in ('cgroup.kill','cgroup.freeze','cgroup.procs'):
+            row[name]=metadata(root+'/'+name) # No PID list or other-process content.
+        result['fixed_user_cgroup'][root]=row
+    if result['executables']['/usr/bin/systemctl'].get('identity')!='unknown':
+        result['system_user_manager']=show(False,'user@'+str(uid)+'.service',uid)
+        result['user_app_slice']=show(True,'app.slice',uid)
+    else:
+        result['system_user_manager']=result['user_app_slice']={'state':'unknown','reason':'systemctl_identity_unknown'}
+    raw=json.dumps(result,sort_keys=True,separators=(',',':'),allow_nan=False)
+    if len(raw.encode())>32768:raise ValueError('bounded final observation')
+    print(raw)
+
+
+if __name__=='__main__':main()

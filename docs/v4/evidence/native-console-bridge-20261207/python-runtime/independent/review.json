@@ -1,0 +1,69 @@
+{
+  "format": "independent-native-console-python-result/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "RUNTIME_GO_FIXED_99_FIXTURE_METHODS_ONLY",
+  "commit": "31e0140d3cf148158b65249c989ff88732c51a2d",
+  "author_raw_journal_sha256": "ec53138bfba27e2173d08a02891e60d04d7f4866e6ef3fc31af53c2f0bb7e795",
+  "independent_raw_journal_sha256": "35f3b02ed371f6ebdb3e1cb405782079a5a33a89c40e7fcf42470800c4784935",
+  "author_reconciled": true,
+  "independent_exit_code": 0,
+  "methods_passed": 99,
+  "groups": {
+    "native": 24,
+    "bootstrap": 15,
+    "flow": 11,
+    "transport": 16,
+    "resources": 10,
+    "old_proxy": 16,
+    "new_proxy": 7
+  },
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "expected_failures": 0,
+  "unexpected_successes": 0,
+  "preflight_checks_passed": 47,
+  "dependency_payloads_pinned": 118,
+  "inputs_unchanged": 57,
+  "raw_streams_verified_each_run": 40,
+  "daemon_steps_each_run": 20,
+  "all_steps_returned_exit0": true,
+  "inner_cleanup_confirmed": true,
+  "outer_cleanup_confirmed": true,
+  "unknown_steps": [],
+  "actual_test_scope": [
+    "owned temporary Git and installed synthetic Store",
+    "original CAS/registration/authorization/recovery observation",
+    "one owned fork lifecycle check",
+    "native orchestration mocked; no ProcessExecutor native process",
+    "proxy fake sockets/forwarders; no listening service"
+  ],
+  "cleanup_evidence": "Original same-nonce CID stopped/Pid0 inspections and owned container/image removal commands returned zero; no post-deletion absence inspect was performed.",
+  "boundary": {
+    "network": "none",
+    "host_mounts": 0,
+    "published_ports": 0,
+    "uid": "65534:65534",
+    "root_readonly": true,
+    "caps_dropped": "ALL",
+    "no_new_privileges": true,
+    "pids": 64,
+    "memory_bytes": 536870912,
+    "cpu": 1,
+    "tmpfs_bytes": 134217728,
+    "shm_bytes": 67108864,
+    "attach_seconds": 180
+  },
+  "not_exercised": [
+    "real native CLI/provider/SSH",
+    "real browser or network transport/server",
+    "completion/check report producer or all-writer fence",
+    "Store native delivery submission",
+    "engineering acceptance"
+  ],
+  "notes": [
+    "Two rounds repeat the same 99 methods, not 198 unique methods.",
+    "installation_performed=false means no node deployment; temporary fixture Store installation did run.",
+    "Prepared future result DTOs are not evidence of backend delivery production."
+  ]
+}

@@ -1,0 +1,5 @@
+GO for one fixed read-only query by the parent on the original authorized Ubuntu connection. Script `4b4c7694c3f0af54d3c2ae40cc7d4e862bff22c42ad7506e9bd6cbae95dc4e2d`; manifest `0afaba8ae2a6aa33912a31988ffa1135e852d8f093e8393e3544385842a893b2`. Reviewer performed text/hash/stdlib AST checks only, no SSH or candidate execution.
+
+The stdin script reads own cgroup and fixed system metadata, hashes four system binaries, and permits only two existing-bus systemctl show queries with a property allowlist and six-second timeouts. It does not execute bwrap/systemd-run, start a unit/worker/namespace, read credentials or other-process environments, or write cgroup/configuration state. Root must retain exact raw results and apply the stated 30-second outer bound; timeout remains unknown with no automatic retry.
+
+Metadata and previous inner-tool canaries are not whole-worker containment or stop evidence. Current write-access/Delegate values cannot grant admission. Any real native domain, termination mechanism or model run remains a separate exact review. The systemctl byte limit is checked after the fixed bounded query completes, not a streaming cap.

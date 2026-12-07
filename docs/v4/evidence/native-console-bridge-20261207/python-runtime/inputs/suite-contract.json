@@ -1,0 +1,177 @@
+{
+  "expected_test_count": 99,
+  "format": "v4-native-console-python-suites/1",
+  "source_binding": "exact-bytes-no-new-commit-assumed",
+  "source_sha": "4595481",
+  "suites": [
+    {
+      "class": "NativeFlowTests",
+      "methods": [
+        "test_actual_expired_request_does_not_create_native_grant",
+        "test_changed_browser_scope_goal_or_actor_is_rejected",
+        "test_default_disabled_and_collect_refuses_without_effects",
+        "test_document_routes_cannot_execute_native_task",
+        "test_fixed_code_draft_and_native_resources_do_not_grant_or_claim",
+        "test_legacy_document_default_remains_separate",
+        "test_native_app_is_actual_bootstrap_caller_without_launcher_or_auto_authority",
+        "test_native_transport_response_loss_locks_mutation_but_allows_read",
+        "test_normal_restart_preserves_original_grant_and_disables_dependency",
+        "test_original_cas_actor_scope_expiry_receipts_are_native",
+        "test_original_definition_drift_cannot_bind_old_grant_to_new_contract",
+        "test_profile_cannot_change_on_reopen"
+      ],
+      "module": "test_native_flow",
+      "path": "tests/console/test_native_flow.py"
+    },
+    {
+      "class": "NativeMockOrchestrationTests",
+      "methods": [
+        "test_app_authorize_connects_only_fixed_worker_without_start",
+        "test_app_bind_loss_propagates_without_retry_or_authorization_replacement",
+        "test_browser_handle_cannot_select_another_native_task",
+        "test_callable_or_boolean_cannot_replace_concrete_launcher",
+        "test_claim_intent_is_durable_before_effect_and_unknown_prevents_replay",
+        "test_collect_is_missing_not_fake_success_even_with_exit_zero",
+        "test_fixed_launch_handoff_uses_original_authority_and_prompt_mock_only",
+        "test_fixed_prompt_has_exact_root_paths_not_original_ambiguous_directory",
+        "test_persistence_failure_cannot_reach_store",
+        "test_restore_without_launcher_cannot_report_original_launch_as_not_started",
+        "test_restored_unknown_attempt_remains_non_replayable",
+        "test_transport_refuses_native_result_contradictions"
+      ],
+      "module": "test_native_flow",
+      "path": "tests/console/test_native_flow.py"
+    },
+    {
+      "class": "ConsoleBootstrapTests",
+      "methods": [
+        "test_binding_mismatch_constructor_failure_releases_lock_without_rewriting_inputs",
+        "test_complete_attempt_without_receipt_remains_blocked_after_reopen",
+        "test_directory_or_lock_inode_replacement_blocks_live_controller",
+        "test_final_directory_fsync_failure_never_writes_store_and_reopened_attempt_stays_blocked",
+        "test_fork_cannot_use_controller_and_child_close_does_not_unlock_parent",
+        "test_lifecycle_lock_contends_and_close_preserves_lock_inode",
+        "test_missing_history_is_not_fresh_and_fresh_never_overwrites_history",
+        "test_noncanonical_or_duplicate_json_and_private_file_mode_are_refused",
+        "test_preserve_failure_retains_tail_and_never_reaches_store_change",
+        "test_prewrite_repreview_is_append_only_and_old_handle_is_invalid",
+        "test_real_store_journey_reopens_exact_requests_without_worker_or_new_authority_store",
+        "test_recovery_rejects_missing_sequence_bad_hash_and_uncommitted_tail",
+        "test_rolled_back_tip_cannot_hide_retained_later_version",
+        "test_successful_preservation_fsyncs_file_and_directory_before_true",
+        "test_symlink_hardlink_insecure_directory_and_project_artifacts_refused"
+      ],
+      "module": "test_bootstrap",
+      "path": "tests/console/test_bootstrap.py"
+    },
+    {
+      "class": "ConsoleFlowTests",
+      "methods": [
+        "test_changed_original_receipt_is_conflict_not_a_new_operation",
+        "test_exact_browser_allowlist_scope_and_confirmation",
+        "test_lost_response_after_commit_is_reconciled_from_original_receipt_without_repeat_write",
+        "test_missing_inputs_foreign_bootstrap_scope_and_store_identity_refused",
+        "test_original_grant_draft_revision_expiry_and_no_auto_refresh",
+        "test_precommit_unknown_survives_restart_and_absence_does_not_allow_retry",
+        "test_predraft_edit_invalidates_old_handle_but_after_attempt_is_immutable",
+        "test_real_draft_register_controller_grant_and_reopen_preserve_original_requests",
+        "test_restore_cannot_refresh_original_approval_cas_or_weaken_receipt_result",
+        "test_stale_cas_preserves_exact_attempt_and_does_not_replan",
+        "test_unconfirmed_or_failed_durable_preservation_prevents_store_call"
+      ],
+      "module": "test_flow",
+      "path": "tests/console/test_flow.py"
+    },
+    {
+      "class": "ConsoleTransportTests",
+      "methods": [
+        "test_bearer_is_required_exact_and_not_reflected",
+        "test_content_length_and_media_type_strict",
+        "test_delivery_classification_is_private_metadata_not_status_or_http_field",
+        "test_delivery_unknown_is_sticky_and_read_projection_does_not_mutate_controller",
+        "test_duplicate_headers_framing_and_header_injection_refused_before_dispatch",
+        "test_extra_actions_payload_keys_bad_confirmations_and_shapes_refused",
+        "test_five_actions_dispatch_once_exact_payload_and_public_result",
+        "test_host_origin_and_cross_site_cannot_be_rebound",
+        "test_invalid_json_utf8_duplicate_keys_and_nonfinite_numbers_rejected",
+        "test_invalid_pre_dispatch_request_does_not_block_later_valid_request",
+        "test_post_call_unknown_preserves_original_effect_and_never_retries",
+        "test_private_or_unserializable_result_is_not_exposed_or_retried",
+        "test_public_errors_security_headers_and_no_cors",
+        "test_size_limits_and_http_methods_do_not_dispatch",
+        "test_static_resources_are_exact_frozen_bytes_no_private_data_or_dispatch",
+        "test_trusted_constructor_cannot_enable_wildcard_or_private_static_route"
+      ],
+      "module": "test_transport",
+      "path": "tests/console/test_transport.py"
+    },
+    {
+      "class": "ResourceProjectionTests",
+      "methods": [
+        "test_blocker_display_is_bounded_without_losing_total",
+        "test_existing_runtime_is_observed_without_deriving_admission",
+        "test_explicit_allowlist_counts_and_static_worker_unknown",
+        "test_fixed_project_duplicate_and_primary_bounds_fail_closed",
+        "test_missing_facts_are_not_zero_or_clear",
+        "test_transport_schema_refuses_extra_private_and_false_authority"
+      ],
+      "module": "test_resources",
+      "path": "tests/console/test_resources.py"
+    },
+    {
+      "class": "ResourceTransportTests",
+      "methods": [
+        "test_exact_read_action_works_during_transport_unknown_without_latch_change",
+        "test_failed_read_and_invalid_payload_never_create_mutation_unknown"
+      ],
+      "module": "test_resources",
+      "path": "tests/console/test_resources.py"
+    },
+    {
+      "class": "ResourceStoreTests",
+      "methods": [
+        "test_authority_drift_between_reads_refuses_projection",
+        "test_real_registration_visible_without_changing_original_store_or_inputs"
+      ],
+      "module": "test_resources",
+      "path": "tests/console/test_resources.py"
+    },
+    {
+      "class": "ProxyTests",
+      "methods": [
+        "test_arbitrary_routes_and_oversized_bodies_are_rejected",
+        "test_exact_origin_capability_and_body_are_forwarded_without_new_route",
+        "test_foreign_null_origin_wrong_capability_and_duplicate_headers_rejected",
+        "test_forward_timeout_preserves_unknown_and_never_retries",
+        "test_intent_precedes_forward_and_delivery_is_transport_only",
+        "test_post_forward_browser_disconnect_preserves_unknown",
+        "test_read_only_disconnect_does_not_claim_mutation_or_poison_next_request",
+        "test_resource_status_cannot_unlock_original_mutation_unknown",
+        "test_resource_status_empty_payload_is_forwarded_as_read_only",
+        "test_resource_status_forward_failure_does_not_set_or_clear_mutation_unknown",
+        "test_resource_status_keeps_origin_capability_and_framing_guards",
+        "test_resource_status_rejects_nonempty_or_nondict_payload_before_forward",
+        "test_resource_status_response_loss_does_not_set_or_clear_mutation_unknown",
+        "test_response_rejects_cookie_redirect_duplicate_and_body_mismatch",
+        "test_time_wait_reuse_only_and_active_listener_conflict_closes_without_fallback",
+        "test_unrelated_localhost_cookies_and_proxy_credentials_never_cross_boundary"
+      ],
+      "module": "test_loopback_proxy",
+      "path": "../test_loopback_proxy.py"
+    },
+    {
+      "class": "NativeProxyTests",
+      "methods": [
+        "test_both_native_writes_preserve_intent_before_forward",
+        "test_native_forward_timeout_keeps_original_unknown_and_no_retry",
+        "test_native_guards_reject_wrong_origin_capability_and_duplicate_framing",
+        "test_native_invalid_or_injected_payload_never_reaches_forwarder",
+        "test_native_read_failure_does_not_claim_mutation_or_retry",
+        "test_native_read_preserves_original_bytes_without_mutation_intent",
+        "test_native_result_response_loss_remains_mutation_unknown"
+      ],
+      "module": "test_native_proxy",
+      "path": "../test_native_proxy.py"
+    }
+  ]
+}

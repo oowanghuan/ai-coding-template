@@ -1,0 +1,56 @@
+{
+  "format": "independent-ubuntu-readonly-auth-wrapper-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "GO_ONE_EXACT_WRAPPER_BY_ROOT",
+  "reviewed_at": "2026-12-07T08:18:49.034810+00:00",
+  "wrapper_sha256": "7c7197c854e44bc058188414a1fc3995f3c53cda74a533d271df4b52b9a19ae6",
+  "script_sha256": "4b4c7694c3f0af54d3c2ae40cc7d4e862bff22c42ad7506e9bd6cbae95dc4e2d",
+  "prior_failed_operation_sha256": "a0a236938ed8e0fd9374ec0a7365fc3f2363a3ceb7f9989a0d5ba56c0665678d",
+  "prior_auth_review_sha256": "54aeceded2e162af1dd3b616fbc7de629bb8a4df58165ae50d1c58782cc349d7",
+  "actual_ssh_argv": [
+    "/usr/bin/ssh",
+    "-T",
+    "-o",
+    "BatchMode=no",
+    "-o",
+    "PreferredAuthentications=password",
+    "-o",
+    "PubkeyAuthentication=no",
+    "-o",
+    "NumberOfPasswordPrompts=1",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "UpdateHostKeys=no",
+    "-o",
+    "ConnectTimeout=10",
+    "ubuntu@<UBUNTU_NODE>",
+    "/usr/bin/python3 -I -B -S -"
+  ],
+  "root_invocation": {
+    "local_tool_tty": true,
+    "argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-S",
+      "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/ubuntu-readonly-capability/run-password-read.py"
+    ],
+    "candidate_import": false
+  },
+  "effect_scope": "One authenticated original-host read-only metadata query; no remote file copy or daemon activation.",
+  "conditions": [
+    "Wrapper bytes and stdin script exact pins; correction output slots absent before this one execution.",
+    "Only original Owner-supplied password through SSH /dev/tty, never in argv/env/files/captured logs/public evidence.",
+    "StrictHostKeyChecking=yes and UpdateHostKeys=no retained; do not bypass or enroll a changed/unknown host key.",
+    "30-second subprocess timeout, one password prompt, no automatic retry; timeout retains unknown.",
+    "Exclusive original correction intent and logs preserved independently of prior failed operation.",
+    "Original read-only script scope remains; no whole-worker admission or model execution."
+  ],
+  "checks": {
+    "ast_only": true,
+    "four_correction_paths_absent": true,
+    "reviewer_ssh_executed": false
+  },
+  "findings": []
+}

@@ -1,0 +1,5 @@
+GO for one authentication-method-correction query by root, using the exact command and script in review.json. Local tool TTY permits SSH password input through /dev/tty; remote -T continues to disable a remote TTY. Password must never enter command arguments, environment, script files, captured logs or public evidence. Preserve the old operation, use one prompt and the 30-second total bound, and do not retry automatically.
+
+The historical private record was independently checked: key authentication denied, password authentication succeeded, password not stored. The current original attempt has exit255, zero stdout and exact authentication-denied stderr; it did not execute the remote script. This bounded correction uses the original Owner-authorized connection and existing supplied credential, so it needs no new Owner grant. No host-key or SSH configuration change is authorized.
+
+The script and query scope remain unchanged. No namespace, worker, provider, unit activation or containment admission is included. This reviewer did not read the password or execute SSH.

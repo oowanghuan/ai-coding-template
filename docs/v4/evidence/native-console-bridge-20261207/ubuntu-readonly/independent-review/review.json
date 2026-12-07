@@ -1,0 +1,53 @@
+{
+  "format": "independent-ubuntu-readonly-capability-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "GO_ONE_FIXED_READONLY_QUERY_BY_ROOT",
+  "reviewed_at": "2026-12-07T08:12:50.355877+00:00",
+  "script_sha256": "4b4c7694c3f0af54d3c2ae40cc7d4e862bff22c42ad7506e9bd6cbae95dc4e2d",
+  "manifest_sha256": "0afaba8ae2a6aa33912a31988ffa1135e852d8f093e8393e3544385842a893b2",
+  "argv": [
+    "ssh",
+    "-T",
+    "-oBatchMode=yes",
+    "-oConnectTimeout=10",
+    "ubuntu@<UBUNTU_NODE>",
+    "/usr/bin/python3 -I -B -S -"
+  ],
+  "stdin": "Exact script bytes identified by script_sha256; no remote file creation.",
+  "outer_timeout_seconds": 30,
+  "scope": [
+    "Original nonroot ubuntu UID and kernel release",
+    "Own /proc/self/cgroup only; no other PID data or environ/cmdline",
+    "Fixed cgroup-v2 controller/events/type metadata under own user@UID.service and app.slice; cgroup.procs only lstat/access metadata",
+    "Fixed bwrap/systemd-run/systemctl/python3 file metadata/hash",
+    "At most two existing-bus systemctl show commands, exact property allowlist, no pager/ask-password, clean fixed subprocess environment, 6 seconds each"
+  ],
+  "effects_excluded": [
+    "No product/candidate module import",
+    "No bwrap/systemd-run execution",
+    "No new namespace/unit/service/worker/provider",
+    "No config/permission/install/delegation changes",
+    "No credentials, auth/config file contents or process environments",
+    "No cgroup kill/freeze/write or PID-list reading"
+  ],
+  "conditions": [
+    "Root preserves exact original query intent plus command, script hash, start/end time, return code and raw stdout/stderr.",
+    "One query only; timeout is unknown and cannot trigger automatic retry.",
+    "Use original authorized SSH connection and its existing host identity handling; no new credential or host-key bypass.",
+    "Fresh metadata is evidence only; write-access/Delegate/ControlGroup do not admit whole-worker containment or prove a stop fence.",
+    "Any actual whole-CLI boundary, canary, model run or kill operation requires separate exact source/domain review."
+  ],
+  "findings": [],
+  "verification": {
+    "three_manifest_files_matched": true,
+    "six_historical_reference_hashes_matched": true,
+    "stdlib_ast_only": true,
+    "reviewer_ssh_commands": 0,
+    "candidate_execution": false
+  },
+  "limits": [
+    "systemctl stream length is checked after collection, not a streaming byte cap; commands are fixed trusted metadata queries with two 6-second timeouts and outer 30-second bound.",
+    "A successful read does not establish creation rights or usable cgroup delegation; missing/denied fields remain unknown.",
+    "Historical ten tool-sandbox canaries do not establish containment of the Codex host parent and all descendants."
+  ]
+}

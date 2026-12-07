@@ -1,0 +1,97 @@
+"""Prepared NOT_RUN. Only fake transport; the future harness pins both sources.
+
+Import the unchanged prior proxy tests as a module so test discovery does not
+accidentally count their class twice. /input/loopback-proxy.py is the new source.
+"""
+import json
+import unittest
+import test_loopback_proxy as legacy
+
+
+def wire(action, payload, **headers):
+    original = legacy.request_bytes(action=action, **headers)
+    head, old = original.split(b'\r\n\r\n', 1)
+    body = json.dumps(dict(action=action, payload=payload)).encode()
+    return head.replace(('Content-Length: %d' % len(old)).encode(),
+                        ('Content-Length: %d' % len(body)).encode()) + b'\r\n\r\n' + body
+
+
+class NativeProxyTests(unittest.TestCase):
+    def relay(self, raw, **options):
+        return legacy.ProxyTests().relay(legacy.Connection(raw), **options)
+
+    def test_native_read_preserves_original_bytes_without_mutation_intent(self):
+        raw = wire('native-status', dict(handle='b' * 32))
+        forwarded, action, digest = legacy.proxy.request(legacy.Connection(raw), legacy.CAP)
+        self.assertEqual(action, 'native-status')
+        self.assertEqual(forwarded.split(b'\r\n\r\n', 1)[1], raw.split(b'\r\n\r\n', 1)[1])
+        self.assertEqual(digest, legacy.proxy.hashlib.sha256(raw.split(b'\r\n\r\n', 1)[1]).hexdigest())
+        relay, events = self.relay(raw)
+        relay.serve_once()
+        self.assertEqual(events, ['forward'])
+        self.assertFalse(relay.stopped)
+
+    def test_both_native_writes_preserve_intent_before_forward(self):
+        for action in ('execute-native', 'collect-native'):
+            with self.subTest(action=action):
+                raw = wire(action, dict(handle='b' * 32, confirm=True))
+                relay, events = self.relay(raw)
+                relay.serve_once()
+                self.assertEqual(events[0][:2], ('intent', action))
+                self.assertEqual(events[0][2], legacy.proxy.hashlib.sha256(raw.split(b'\r\n\r\n', 1)[1]).hexdigest())
+                self.assertEqual(events[1:], ['forward', 'transport-delivered'])
+
+    def test_native_forward_timeout_keeps_original_unknown_and_no_retry(self):
+        for action in ('execute-native', 'collect-native'):
+            with self.subTest(action=action):
+                relay, events = self.relay(wire(action, dict(handle='b' * 32, confirm=True)), fault=True)
+                relay.serve_once()
+                original = list(events)
+                relay.listener.accept.return_value = (legacy.Connection(wire('native-status', dict(handle='b' * 32))), ('127.0.0.1', 1))
+                relay.serve_once()
+                self.assertEqual(events, original)
+                self.assertEqual(events[1:], ['forward', 'unknown'])
+                self.assertTrue(relay.stopped)
+                relay.listener.accept.assert_called_once()
+
+    def test_native_result_response_loss_remains_mutation_unknown(self):
+        connection = legacy.Connection(wire('collect-native', dict(handle='b' * 32, confirm=True)), failed_send=True)
+        relay, events = legacy.ProxyTests().relay(connection)
+        relay.serve_once()
+        self.assertEqual(events[1:], ['forward', 'unknown'])
+        self.assertTrue(relay.stopped)
+
+    def test_native_invalid_or_injected_payload_never_reaches_forwarder(self):
+        for action in ('native-status', 'execute-native', 'collect-native'):
+            valid = dict(handle='b' * 32)
+            if action != 'native-status': valid['confirm'] = True
+            invalid = [{}, dict(valid, handle=None), dict(valid, handle='b' * 31), dict(valid, handle='B' * 32)]
+            invalid += [dict(valid, **{field: 'injected'}) for field in
+                        ('actor', 'path', 'command', 'receipt', 'pins', 'model', 'node', 'oracle', 'backend')]
+            invalid += [dict(valid, confirm=False), dict(valid, confirm=1)]
+            for payload in invalid:
+                with self.subTest(action=action, payload=payload):
+                    relay, events = self.relay(wire(action, payload))
+                    relay.serve_once()
+                    self.assertEqual(events, [])
+                    self.assertFalse(relay.stopped)
+
+    def test_native_guards_reject_wrong_origin_capability_and_duplicate_framing(self):
+        for headers in (dict(origin='null'), dict(origin='http://127.0.0.1:18744'),
+                        dict(capability='c' * 64), dict(extra=b'Content-Length: 0\r\n')):
+            with self.subTest(headers=headers):
+                relay, events = self.relay(wire('execute-native', dict(handle='b' * 32, confirm=True), **headers))
+                relay.serve_once()
+                self.assertEqual(events, [])
+                self.assertFalse(relay.stopped)
+
+    def test_native_read_failure_does_not_claim_mutation_or_retry(self):
+        relay, events = self.relay(wire('native-status', dict(handle='b' * 32)), fault=True)
+        relay.serve_once()
+        self.assertEqual(events, ['forward'])
+        self.assertFalse(relay.stopped)
+        relay.listener.accept.assert_called_once()
+
+
+if __name__ == '__main__':
+    unittest.main()

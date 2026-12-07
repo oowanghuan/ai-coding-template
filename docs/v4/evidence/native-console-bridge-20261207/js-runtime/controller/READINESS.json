@@ -1,0 +1,58 @@
+{
+  "format": "native-console-js-readiness/1",
+  "status": "NOT_RUN",
+  "observed_at": "2026-12-07T07:56:30.335737+00:00",
+  "filesystem_observations": [
+    {
+      "path": "/usr/bin/python3",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "nlink": 78,
+      "symlink": false,
+      "socket": false,
+      "sha256": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd"
+    },
+    {
+      "path": "/Applications/Docker.app/Contents/Resources/bin/docker",
+      "uid": 501,
+      "gid": 80,
+      "mode": "0o755",
+      "nlink": 1,
+      "symlink": false,
+      "socket": false,
+      "sha256": "d47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9"
+    },
+    {
+      "path": "<ACCOUNT_HOME>/.docker/run/docker.sock",
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o755",
+      "nlink": 1,
+      "symlink": false,
+      "socket": true
+    }
+  ],
+  "docker_commands": 0,
+  "image_or_node_fresh_observation": false,
+  "node_pin_source": "Retained exact cached-image binary observation from live-resource-projection runtime; actual in-container Node rechecked before every future invocation.",
+  "author_argv": [
+    "/usr/bin/env",
+    "-i",
+    "HOME=<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/js-validation/cli-home",
+    "PATH=/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG=C",
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-S",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/js-validation/run-tests.py",
+    "author"
+  ],
+  "independent_role": "same command with final argument independent, non-author only",
+  "slots": {
+    "author-run": false,
+    "independent-run": false
+  },
+  "candidate_execution": false
+}
