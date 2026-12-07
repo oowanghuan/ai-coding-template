@@ -50,6 +50,14 @@ compare the complete comments with the checkpoint and pending selector; zero
 selected events does not prove every review was handled. Preserve old comments
 and journals; record any missed review through the foreground handling path.
 
+For a handled broker event, use the installed receipt vocabulary exactly:
+`[Project Lead · 意见处理]` (or the applicable existing review-request prefix),
+then one standalone `<!-- v4-pl:COMMENT_ID:SHA-or-unbound -->` line per event.
+`评审处理`, `处理结果` and `v4-pl-handled` are not recognized receipts. Before
+publishing, check the proposed body with the installed trusted `receipt_parts`;
+after readback, reconcile `review_selection` against every Issue page. A prose
+reference or private handled flag does not clear the public pending selector.
+
 Candidate execution must retain A01 isolation: no host credentials, publishing
 rights or unreviewed host execution. Use fixed reviewed launchers or isolated
 fixtures. Do not import candidate modules into the credentialed broker.
