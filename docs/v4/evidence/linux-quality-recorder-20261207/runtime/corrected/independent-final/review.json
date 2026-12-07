@@ -1,0 +1,465 @@
+{
+  "format": "independent-runtime-review/1",
+  "reviewer": "/root/independent_issue15",
+  "verdict": "GO",
+  "scope": "65 fixed isolated fake-recorder/receipt contract methods only",
+  "source_commit": "188189f7a3ba8a7374774b4dc9dd5b2a2b84995d",
+  "controller_sha256": "1c1a5f25d9e5256dee930fb1d1ca034f81a2d4ff454ebf14d1253cfe0001af44",
+  "input_manifest_sha256": "401b9c45b0d9ec1cbdd50f45311c4944600224fd6bca729442561bffe06d4fd5",
+  "independent_journal_raw_sha256": "682aad2d880cba6a79a0da5bdd0e128c963f65eba52503128564f3bf82c58584",
+  "author_journal_raw_sha256": "f3fd154a9fb067613d07cc11428a28957bb9e6c2a582409677a01a6e7e961855",
+  "original_failed_journal_raw_sha256": "47ae546fc07b9b8ece2e64a181690b83e770c7e5c49b3d6412482c36dc0ec0a7",
+  "started_at": "2026-12-07T02:22:40.667341+00:00",
+  "finished_at": "2026-12-07T02:22:48.392878+00:00",
+  "harness_seconds": 5.587,
+  "tool_session": 30342,
+  "tool_exit_code": 0,
+  "test_count": 65,
+  "groups": {
+    "recorder_api_fake_daemon": 20,
+    "v2_synthetic_contract": 16,
+    "v1_synthetic_contract": 29
+  },
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "unit_cases": [
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_attach_completion_after_original_expiry_is_unknown",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_capture_eof_wait_uses_original_expiry_and_late_exit_stays_unknown",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_capture_truncation_cannot_produce_terminal_even_with_cleanup",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_cleanup_failure_keeps_unknown_and_no_terminal",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_final_registration_cannot_extend_original_window",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_image_contains_fixed_subject_and_placeholder_not_real_plan_or_receipts",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_nonzero_checker_exit_is_complete_observation_not_acceptance",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_original_expiry_refuses_before_prepare_without_new_intent",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_owner_stop_blocks_new_effect_but_cleanup_is_still_allowed",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_persistence_failure_prevents_next_daemon_effect",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_prepare_real_intent_and_fourteen_raw_steps",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_prepare_revalidation_rejects_empty_steps_even_after_explicit_repin",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_prepare_revalidation_requires_original_raw_files",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_record_is_single_use_no_new_identity_after_complete",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_record_real_producer_original_raw_snapshots_and_final_operation_hash",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_unknown_attach_preserved_despite_known_container_cleanup",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_unknown_case_create_only_reconciles_original_name_no_second_create",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_unknown_create_seed_preserves_original_identity_and_refuses_reprepare",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_wrong_external_pin_has_zero_daemon_effects",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_wrong_fixed_checker_even_repinned_manifest_is_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_complete_wrong_output_still_fails_independent_oracle",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_created_and_stopped_must_keep_same_original_cid_creation_and_config",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_created_running_nonzero_pid_and_started_timestamp_are_not_preserved_created",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_created_then_real_shaped_stopped_passes_without_running_observation",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_derived_image_wrong_layer_or_configuration_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_explicit_v2_plan_single_case_and_v1_default_refuses_upgrade",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_external_final_registration_must_keep_original_window_and_trust",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_gate_rereads_preparation_raw_bytes_and_manifest",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_image_payload_role_hash_and_subject_binding_cannot_be_replaced",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_original_preparation_unknown_or_other_image_refused_after_repin",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_original_prepare_steps_unknown_missing_eof_and_duplicate_are_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_python_archive_over_four_mib_is_bounded_and_original_member_is_verified",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_record_operation_unknown_and_raw_capture_disagreement_refuse_aggregation",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_unknown_case_preserves_original_aggregation_and_refuses_replay",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_v1_and_v2_raw_record_formats_cannot_be_mixed",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_v2_refuses_extra_case_or_nonempty_stdin",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_boundary_host_access_or_privilege_drift_refused_even_with_updated_hash",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_boundary_identity_and_environment_not_asserted_by_trusted_flag",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_candidate_trust_file_and_own_pin_cannot_replace_external_gate_pin",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_case_identity_operation_command_and_host_path_substitution_rejected",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_case_receipts_cannot_be_transplanted_between_two_registered_cases",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_changed_oracle_and_untrusted_self_asserted_flags_do_not_supply_review",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_complete_synthetic_receipt_reaches_real_gate_without_spawning_or_acceptance",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_completed_aggregation_cannot_overwrite_original_receipt",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_darwin_plan_entry_collector_and_schema_branch_still_reject_linux",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_empty_skipped_optional_duplicate_and_nonzero_exit_cases_rejected",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_every_external_pin_and_original_oracle_identity_is_required",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_explicit_linux_profile_fixed_paths_and_original_files_cannot_drift",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_detects_forged_outcome_and_cannot_accept_linux_as_darwin",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_rechecks_original_records_instead_of_trusting_aggregated_summary",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_rejects_actual_trust_plan_evidence_or_aggregation_change_during_read",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_independent_oracle_mismatch_is_failed_not_passed_or_unverifiable",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_links_and_hardlinks_in_original_records_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_duplicate_conflicting_and_unknown_record_files_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_terminal_preserves_unknown_aggregation_and_never_retries",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_unknown_or_unfinished_stream_cleanup_is_not_stopped_evidence",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_no_stopped_object_running_oom_or_wrong_original_cid_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_nonzero_observed_exit_with_confirmed_stop_is_failed",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_plan_preserves_original_binding_and_independent_expected_output",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_raw_log_hash_length_truncation_and_cross_channel_change_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_registered_nonobject_plan_returns_unverifiable_without_attribute_error",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_runtime_domain_recorder_and_original_run_pin_mismatch_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_two_sequential_original_cases_have_distinct_identities_and_pass_gate",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_unknown_terminal_and_failed_output_collection_are_not_complete",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_wrong_plan_pin_cannot_start_aggregation",
+      "outcome": "passed",
+      "passed": true
+    }
+  ],
+  "preflight_checks": {
+    "assigned_addresses_only_loopback": true,
+    "bounded_directory_entries": true,
+    "bounded_total_input": true,
+    "bounded_writable_tmpfs_types": true,
+    "dependency_bytes_match_cached_wheels": true,
+    "dependency_directory_no_links": true,
+    "dependency_file_count_bounded": true,
+    "dependency_paths_fixed": true,
+    "dependency_payload_exact_set": true,
+    "dependency_site_canonical": true,
+    "dependency_versions_match_cached_wheels": true,
+    "effective_caps_zero": true,
+    "exact_input_hashes": true,
+    "exact_recursive_input_set": true,
+    "explicit_clean_environment": true,
+    "fixed_dependency_contract": true,
+    "fixed_directory_shape": true,
+    "fixed_entry_and_manifest_pin": true,
+    "fixed_nonroot_identity": true,
+    "fixed_readonly_sentinel": true,
+    "host_paths_and_sockets_absent": true,
+    "inputs_still_fixed": true,
+    "ipv4_route_header": true,
+    "ipv4_routes_only_lo": true,
+    "ipv6_route_shape": true,
+    "ipv6_routes_only_lo": true,
+    "linux_runtime": true,
+    "literal_connect_unreachable": true,
+    "manifest_fixed_required_files": true,
+    "manifest_fixed_scope": true,
+    "manifest_hash_shape": true,
+    "manifest_pinned": true,
+    "manifest_safe_paths": true,
+    "manifest_shape": true,
+    "no_credential_variables": true,
+    "no_host_home_mountpoints": true,
+    "no_linked_input_directories": true,
+    "no_new_privileges": true,
+    "no_unknown_input_files": true,
+    "preflight_only_self_pid_one": true,
+    "proc_dev_16_unsigned_counters": true,
+    "proc_dev_headers": true,
+    "proc_dev_row_shape": true,
+    "proc_dev_unique_names": true,
+    "proc_only_lo_or_observed_idle_tunnels": true,
+    "root_and_input_readonly": true,
+    "sentinel_denied_unchanged": true
+  },
+  "dependency_files_checked": 118,
+  "dependency_versions": {
+    "attrs": "25.4.0",
+    "jsonschema": "4.25.1",
+    "jsonschema-specifications": "2025.9.1",
+    "referencing": "0.36.2",
+    "rpds-py": "0.27.1",
+    "typing_extensions": "4.16.0"
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "uid": 65534,
+    "gid": 65534,
+    "pid": 1
+  },
+  "source_module_origins": {
+    "framework.lite": "source/framework/lite/__init__.py",
+    "framework.lite.linux_quality_capsule": "source/framework/lite/linux_quality_capsule.py",
+    "framework.lite.linux_quality_handoff": "source/framework/lite/linux_quality_handoff.py",
+    "framework.lite.quality_handoff": "source/framework/lite/quality_handoff.py",
+    "framework.quality.collector": "source/framework/quality/collector.py",
+    "framework.quality.gate": "source/framework/quality/gate.py",
+    "framework.quality.linux_contract": "source/framework/quality/linux_contract.py",
+    "framework.quality.linux_receipt_collector": "source/framework/quality/linux_receipt_collector.py",
+    "scripts.run_worker_demo": "source/scripts/run_worker_demo.py"
+  },
+  "inputs_unchanged": true,
+  "raw_streams_verified": 40,
+  "steps_returned": 20,
+  "inner_cleanup": true,
+  "outer_cleanup": true,
+  "cleanup": {
+    "v4-linux-quality-recorder-20261207-r1-independent": {
+      "cid": "9b16f988c20ff6673b1ca9291e40516d84804eeed1fd4b31311cebb690f97911",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-linux-quality-recorder-20261207-r1-independent-input": {
+      "cid": "740613c01a5a24be9042aa8d9ce5066e83fea7eaceacdc2674831ce731435fbf",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:2c4e747e8e36dbc4225bd1a3a34da5ad25f9e9a5ea2a0e1f396106f12e706df2",
+      "removed": true
+    }
+  },
+  "candidate_host_imports": 0,
+  "actual_outer_container_and_git": true,
+  "actual_producer_aggregation_gate_apis": true,
+  "recorder_daemon_effects": false,
+  "actual_recorder_cli": false,
+  "actual_checker": false,
+  "case_containers": false,
+  "synthetic_records_exported": false,
+  "limitations": [
+    "Temporary synthetic Git/receipt fixtures were cleaned by the tests; raw test outcomes and Docker logs are retained, not a standalone replay of every synthetic fixture.",
+    "This run does not establish actual protected T/receipt isolation, checker canary success, authentic independent approval or current Store authorization.",
+    "No website/service restart, SSH/provider execution, runtime policy change or Alpha/S15 acceptance.",
+    "Original 0003bbb batch remains FAIL; revised runtime GO applies only to188189f7 and this exact package."
+  ]
+}

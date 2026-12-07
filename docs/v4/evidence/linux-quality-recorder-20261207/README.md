@@ -3,7 +3,9 @@
 This finite WP-303 slice supplies the prospective external recorder and its
 explicit v2 receipt contract. It is source work only: no candidate import,
 Docker operation, recorder deployment, checker execution or runtime admission
-takes place in this checkpoint. Prepared tests are NOT_RUN.
+took place in that SOURCE checkpoint. Its prepared tests were NOT_RUN then.
+The later [runtime validation](runtime/README.md) preserves the initial64/65
+fixture failure and the corrected author/independent65/65 results separately.
 
 Exact SOURCE: `0003bbb43519a8c466fe8e01c68bbf436e7aa3ed`.
 The [non-author SOURCE review](independent/REPORT.md) is limited to this commit.
@@ -68,7 +70,7 @@ The [eight-file source manifest](SOURCE-MANIFEST.json) and
 [prepared method inventory](prepared-test-inventory.json) bind this checkpoint.
 There are 20 new standalone-recorder methods, 16 new v2 integration/negative
 methods and the original 29 regression methods: 65 prepared methods, **zero run
-against this source**. AST/JSON parsing is the only local mechanical validation.
+at that source-review checkpoint**. AST/JSON parsing was its only local mechanical validation.
 The integration fixture calls the actual recorder preparation/recording code
 against a synthetic daemon, then the actual collector/Gate APIs; this remains a
 prepared test, not a real recorder/container observation. A later isolated

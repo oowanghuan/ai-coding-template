@@ -1,0 +1,22 @@
+commit 188189f7a3ba8a7374774b4dc9dd5b2a2b84995d
+Author:     oowanghuan <oowanghuan@gmail.com>
+AuthorDate: Mon Dec 7 09:18:02 2026 +0700
+Commit:     oowanghuan <oowanghuan@gmail.com>
+CommitDate: Mon Dec 7 09:18:02 2026 +0700
+
+    test(quality): replace owned immutable checker in negative fixture
+
+diff --git a/tests/quality/test_linux_document_recorder.py b/tests/quality/test_linux_document_recorder.py
+index 398da26..191e536 100644
+--- a/tests/quality/test_linux_document_recorder.py
++++ b/tests/quality/test_linux_document_recorder.py
+@@ -277,7 +277,8 @@ class LinuxDocumentRecorderTests(unittest.TestCase):
+ 
+     def test_wrong_fixed_checker_even_repinned_manifest_is_refused(self):
+         capsule=self.read('capsule.json');bad=b'print("unreviewed arbitrary code")\n'
+-        (self.m.T/'subject/check.py').write_bytes(bad)
++        # Replace only this owned temporary fixture; its original file is read-only.
++        checker=self.m.T/'subject/check.py';checker.unlink();checker.write_bytes(bad)
+         capsule['capsule']['manifest']['check.py']['sha256']=self.m.digest(bad)
+         capsule['capsule']['subject']['manifest_sha256']=self.m.digest(self.m.canonical(capsule['capsule']['manifest']))
+         raw=self.m.canonical(capsule);(self.m.T/'capsule.json').write_bytes(raw)

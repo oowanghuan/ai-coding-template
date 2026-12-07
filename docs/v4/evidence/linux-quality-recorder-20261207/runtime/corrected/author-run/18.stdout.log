@@ -1,0 +1,50 @@
+[
+    {
+        "Architecture": "arm64",
+        "Config": {
+            "Cmd": [
+                "/bin/bash"
+            ],
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "LC_ALL=C.UTF-8",
+                "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright"
+            ],
+            "Labels": {
+                "desktop.docker.io/ports.scheme": "v2",
+                "org.opencontainers.image.version": "24.04",
+                "v4.operation": "v4-linux-quality-recorder-20261207-r1-author-input",
+                "v4.setup.nonce": "b64d219ca0f647afa384e61bcaaf0d8c"
+            }
+        },
+        "Created": "2026-12-07T02:21:23.393306509Z",
+        "Descriptor": {
+            "digest": "sha256:adb69069c84d230e9431e6d78defa065da42319a4a56312a31bd03e5db4c6e15",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "size": 2070
+        },
+        "Id": "sha256:adb69069c84d230e9431e6d78defa065da42319a4a56312a31bd03e5db4c6e15",
+        "Metadata": {
+            "LastTagTime": "2026-12-07T02:21:23.412083009Z"
+        },
+        "Os": "linux",
+        "Parent": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+        "RepoDigests": [],
+        "RepoTags": [],
+        "RootFS": {
+            "Layers": [
+                "sha256:9a354992483c962fa69075527e7a2690fd9103f53d2c10af083fb31f24335256",
+                "sha256:4aff305cca15d79431846eb83b1b8b9a5b33f4e84bd0be540fd5354d984562cd",
+                "sha256:b1a98b49c3c5e9cb6691107911ae403a9474ac804572abc91d3d20e5b6e961a9",
+                "sha256:faf6422597f2274f88b687bd7f735de7361d44be3f1b55e3151826f7ef4ca105",
+                "sha256:76fd4ec9d33d54dda2a1e0b76a7b01ea75c15344e734b17825e17bbbd27f43a7",
+                "sha256:86fd9cfb17fac5cc8f535b4559491e54cf5cc973894357164fb9155f58f9c41f",
+                "sha256:de78c07a7b96c4981a5bbc6034c012964bf0bfa6ce1ea45ec8dc53c1907c9f65",
+                "sha256:294db87b5e6eed16adac4d9bc5b23c7e02bf32729149e63833877a4537efc181"
+            ],
+            "Type": "layers"
+        },
+        "Size": 3761796724
+    }
+]

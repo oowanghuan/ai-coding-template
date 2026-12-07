@@ -1,0 +1,145 @@
+{
+  "format": "linux-quality-recorder-runtime-source-binding/1",
+  "product_commit": "188189f7a3ba8a7374774b4dc9dd5b2a2b84995d",
+  "git_files": {
+    "framework/lite/__init__.py": {
+      "sha256": "0fca230f3a13c7b68ac9649054bb94f905540f982d2764e0780793d12b821fdd",
+      "git_blob": "6027f9b6700e475ea44979323b7f297e01e1a3fb"
+    },
+    "framework/lite/linux_quality_capsule.py": {
+      "sha256": "71d9cd33c665bcd6d4c0616e5622414f351e489d17faacaa10a4cb81cf4b2ef9",
+      "git_blob": "857ce9666ec80cbf8f3147c0e59391d7f548d77a"
+    },
+    "framework/lite/linux_quality_handoff.py": {
+      "sha256": "24d880a3fae8ca220e8d266feb2998b922a67c2caf9ee21038244b485555fa01",
+      "git_blob": "ec9b4dd699395b356f932712a109d99db4679023"
+    },
+    "framework/lite/quality_handoff.py": {
+      "sha256": "1b6bdec9e8087b42b0c58b034d087ec97d4d99478ec8bf175d2c4d4608be63b2",
+      "git_blob": "dede578676d892f37f1ef5575f17f8a63177e3be"
+    },
+    "framework/quality/collector.py": {
+      "sha256": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+      "git_blob": "892bbdd8159173bef2804ccbb14b8f1e40173994"
+    },
+    "framework/quality/gate.py": {
+      "sha256": "58af8fbafcd110f0a99428f38fc8fd3ab7edbf4c390e905e88abc346efb6e5a5",
+      "git_blob": "f4559de6d21080ee5bc864f5ff4f970c31c0c878"
+    },
+    "framework/quality/linux_contract.py": {
+      "sha256": "91c02e3d8900800b8ca871cf56b61eb1193b9cd48a4e8f923fef98e03278357d",
+      "git_blob": "3dd0317ded4ea6145faa2293fbe8fa3d2c423367"
+    },
+    "framework/quality/linux_document_recorder.py": {
+      "sha256": "864aaa4731570d2f145e2fec7994af0a9ae4aa842a9e8099de87b84e9050d458",
+      "git_blob": "e1c3ca9e8d14aae1d67c1b1f26acf4123c193924"
+    },
+    "framework/quality/linux_receipt_collector.py": {
+      "sha256": "969437438b674684904893fd81e459ba7a4f91c80d095c1366d4e0169cf6101c",
+      "git_blob": "ea2e8260a7b9313a56c00c3d39c8191e79ee439d"
+    },
+    "schemas/evidence.schema.json": {
+      "sha256": "cbf12f8e4623f816b263eb86a10282634cfc6d951a5aabbe2734ede151bbd962",
+      "git_blob": "cd8f1905c80d71d97cfee1114f0fc78170c21013"
+    },
+    "scripts/run_worker_demo.py": {
+      "sha256": "e1dcf96a63994869c770ab6bb954294218d529dced2e33b095c6c114bebd63c1",
+      "git_blob": "e7c10f4003d15269393bb064a18c4210242700ae"
+    },
+    "tests/quality/test_linux_document_recorder.py": {
+      "sha256": "52b0bb36faee5fff5f240ac74a45fd64c44edd8d42c3cc4f32b61cd18fb36cf4",
+      "git_blob": "191e5362e17c9f424da3e77aab6cc8663b458cbc"
+    },
+    "tests/quality/test_linux_quality_receipt.py": {
+      "sha256": "9189ad2cbcdbc4b8aabed5aa9920d61d5b2c9b510511bfaf785e29ea4ebfdef3",
+      "git_blob": "f63f363e2f8f67d6f9e8576af866cf8b3668e944"
+    },
+    "tests/quality/test_linux_recorder_contract.py": {
+      "sha256": "7fa2d55ff6c17b7b5e28e26032b4c6ddef6ad9afda2c52d8dab6f70757a92c9c",
+      "git_blob": "0f7671967a7b2289c2c14db4fd17b1513988b83b"
+    }
+  },
+  "input_manifest_sha256": "401b9c45b0d9ec1cbdd50f45311c4944600224fd6bca729442561bffe06d4fd5",
+  "controller_sha256": "1c1a5f25d9e5256dee930fb1d1ca034f81a2d4ff454ebf14d1253cfe0001af44",
+  "harness_sha256": "da181d5c6e9557e6fe5d98eb966bc21fbf382c8ad603b42bfcba7cdbf4e3fd2e",
+  "preflight_sha256": "2546cabe8d37ba8dcb57e296d979c2e58882234393cdf102190f2ab8b6166d58",
+  "dependency_contract_sha256": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+  "original_controller_sha256": "1bdfdc288f337b6187850fcb4a1c700c09fcb992b9952072a1fd1bea8169cfd3",
+  "original_runtime": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime",
+  "test_count": 65,
+  "test_counts": {
+    "recorder": 20,
+    "v2_contract": 16,
+    "v1_regression": 29
+  },
+  "candidate_executions": 0,
+  "required_inputs": 19,
+  "expected_tests": [
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_attach_completion_after_original_expiry_is_unknown",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_capture_eof_wait_uses_original_expiry_and_late_exit_stays_unknown",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_capture_truncation_cannot_produce_terminal_even_with_cleanup",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_cleanup_failure_keeps_unknown_and_no_terminal",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_final_registration_cannot_extend_original_window",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_image_contains_fixed_subject_and_placeholder_not_real_plan_or_receipts",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_nonzero_checker_exit_is_complete_observation_not_acceptance",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_original_expiry_refuses_before_prepare_without_new_intent",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_owner_stop_blocks_new_effect_but_cleanup_is_still_allowed",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_persistence_failure_prevents_next_daemon_effect",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_prepare_real_intent_and_fourteen_raw_steps",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_prepare_revalidation_rejects_empty_steps_even_after_explicit_repin",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_prepare_revalidation_requires_original_raw_files",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_record_is_single_use_no_new_identity_after_complete",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_record_real_producer_original_raw_snapshots_and_final_operation_hash",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_unknown_attach_preserved_despite_known_container_cleanup",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_unknown_case_create_only_reconciles_original_name_no_second_create",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_unknown_create_seed_preserves_original_identity_and_refuses_reprepare",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_wrong_external_pin_has_zero_daemon_effects",
+    "test_linux_document_recorder.LinuxDocumentRecorderTests.test_wrong_fixed_checker_even_repinned_manifest_is_refused",
+    "test_linux_recorder_contract.LinuxRecorderContractTests.test_complete_wrong_output_still_fails_independent_oracle",
+    "test_linux_recorder_contract.LinuxRecorderContractTests.test_created_and_stopped_must_keep_same_original_cid_creation_and_config",
+    "test_linux_recorder_contract.LinuxRecorderContractTests.test_created_running_nonzero_pid_and_started_timestamp_are_not_preserved_created",
+    "test_linux_recorder_contract.LinuxRecorderContractTests.test_created_then_real_shaped_stopped_passes_without_running_observation",
+    "test_linux_recorder_contract.LinuxRecorderContractTests.test_derived_image_wrong_layer_or_configuration_refused",
+    "test_linux_recorder_contract.LinuxRecorderContractTests.test_explicit_v2_plan_single_case_and_v1_default_refuses_upgrade",
+    "test_linux_recorder_contract.LinuxRecorderContractTests.test_external_final_registration_must_keep_original_window_and_trust",
+    "test_linux_recorder_contract.LinuxRecorderContractTests.test_gate_rereads_preparation_raw_bytes_and_manifest",
+    "test_linux_recorder_contract.LinuxRecorderContractTests.test_image_payload_role_hash_and_subject_binding_cannot_be_replaced",
+    "test_linux_recorder_contract.LinuxRecorderContractTests.test_original_preparation_unknown_or_other_image_refused_after_repin",
+    "test_linux_recorder_contract.LinuxRecorderContractTests.test_original_prepare_steps_unknown_missing_eof_and_duplicate_are_refused",
+    "test_linux_recorder_contract.LinuxRecorderContractTests.test_python_archive_over_four_mib_is_bounded_and_original_member_is_verified",
+    "test_linux_recorder_contract.LinuxRecorderContractTests.test_record_operation_unknown_and_raw_capture_disagreement_refuse_aggregation",
+    "test_linux_recorder_contract.LinuxRecorderContractTests.test_unknown_case_preserves_original_aggregation_and_refuses_replay",
+    "test_linux_recorder_contract.LinuxRecorderContractTests.test_v1_and_v2_raw_record_formats_cannot_be_mixed",
+    "test_linux_recorder_contract.LinuxRecorderContractTests.test_v2_refuses_extra_case_or_nonempty_stdin",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_boundary_host_access_or_privilege_drift_refused_even_with_updated_hash",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_boundary_identity_and_environment_not_asserted_by_trusted_flag",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_candidate_trust_file_and_own_pin_cannot_replace_external_gate_pin",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_case_identity_operation_command_and_host_path_substitution_rejected",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_case_receipts_cannot_be_transplanted_between_two_registered_cases",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_changed_oracle_and_untrusted_self_asserted_flags_do_not_supply_review",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_complete_synthetic_receipt_reaches_real_gate_without_spawning_or_acceptance",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_completed_aggregation_cannot_overwrite_original_receipt",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_darwin_plan_entry_collector_and_schema_branch_still_reject_linux",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_empty_skipped_optional_duplicate_and_nonzero_exit_cases_rejected",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_every_external_pin_and_original_oracle_identity_is_required",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_explicit_linux_profile_fixed_paths_and_original_files_cannot_drift",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_detects_forged_outcome_and_cannot_accept_linux_as_darwin",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_rechecks_original_records_instead_of_trusting_aggregated_summary",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_rejects_actual_trust_plan_evidence_or_aggregation_change_during_read",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_independent_oracle_mismatch_is_failed_not_passed_or_unverifiable",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_links_and_hardlinks_in_original_records_refused",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_duplicate_conflicting_and_unknown_record_files_refused",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_terminal_preserves_unknown_aggregation_and_never_retries",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_unknown_or_unfinished_stream_cleanup_is_not_stopped_evidence",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_no_stopped_object_running_oom_or_wrong_original_cid_refused",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_nonzero_observed_exit_with_confirmed_stop_is_failed",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_plan_preserves_original_binding_and_independent_expected_output",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_raw_log_hash_length_truncation_and_cross_channel_change_refused",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_registered_nonobject_plan_returns_unverifiable_without_attribute_error",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_runtime_domain_recorder_and_original_run_pin_mismatch_refused",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_two_sequential_original_cases_have_distinct_identities_and_pass_gate",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_unknown_terminal_and_failed_output_collection_are_not_complete",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_wrong_plan_pin_cannot_start_aggregation"
+  ],
+  "scope": "Actual recorder prepare/record APIs and Gate on fake-daemon bytes only; real owned Git fixture inside the isolated test container. No real recorder CLI, checker or per-case Docker effects."
+}
