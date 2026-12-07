@@ -83,6 +83,13 @@ class NativeConsoleApp:
     def close(self):
         self._controller.close()
 
+    def configure_completion_observer(self, *, reader, observer, expected_result_sha256,
+                                      recovery_review_sha256, worker_id, session_id, actor, lease_seconds=600):
+        """Use the original internal executor; no new Worker or observer probe."""
+        return self._controller.configure_native_completion_observer(reader=reader,observer=observer,
+            expected_result_sha256=expected_result_sha256,recovery_review_sha256=recovery_review_sha256,
+            worker_id=worker_id,session_id=session_id,actor=actor,lease_seconds=lease_seconds)
+
     def __enter__(self):
         return self
 

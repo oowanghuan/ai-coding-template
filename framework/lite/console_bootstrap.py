@@ -580,6 +580,21 @@ class ConsoleBootstrap:
                 expected_result_sha256=expected_result_sha256,recovery_review_sha256=recovery_review_sha256,
                 worker_id=worker_id,session_id=session_id,actor=actor,lease_seconds=lease_seconds)
 
+    def configure_native_completion_observer(self, *, reader, observer, expected_result_sha256,
+                                            recovery_review_sha256, worker_id, session_id, actor, lease_seconds=600):
+        """Trusted fixed composition; never expose executor or observer via RPC."""
+        self._alive()
+        with self._mutex:
+            self._alive(); self._check_current()
+            if self._task_profile != PROFILE: raise ValueError('native profile required')
+            from framework.lite.native_check_result import NativeCheckResultReader
+            if type(reader) is not NativeCheckResultReader: raise ValueError('fixed native reader required')
+            if reader.output==self._directory or self._directory in reader.output.parents or reader.output in self._directory.parents:
+                raise ValueError('checker output cannot overlap bootstrap provenance')
+            return self._execution.configure_completion_observer(reader=reader,observer=observer,
+                expected_result_sha256=expected_result_sha256,recovery_review_sha256=recovery_review_sha256,
+                worker_id=worker_id,session_id=session_id,actor=actor,lease_seconds=lease_seconds)
+
     def configure_fixture_execution(self, *, worker_id, session_id, actor, path, content, invoke,
                                     lease_seconds=180, timeout=20):
         """Trusted fixed fixture and admitted-launcher dependency, NEVER browser RPC.

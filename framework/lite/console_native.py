@@ -372,6 +372,47 @@ class ConsoleNativeExecution:
         self.completion=NativeCompletion(self,**dependencies)
         return self.status({'handle':self.inputs['handle']})
 
+    def configure_completion_observer(self, *, observer, reader, expected_result_sha256,
+                                      recovery_review_sha256, worker_id, session_id, actor, lease_seconds=600):
+        """Trusted composition using this controller's ALREADY bound executor.
+
+        No executor getter, new bind, invocation or observer call. A restored
+        controller must first recover its original executor through existing
+        status/capture reads. The supplied observer still needs independent
+        admission; its callable type and review pin establish no stop proof.
+        """
+        from framework.adapters.reconciliation import RecoveryController
+        from framework.lite.native_check_result import NativeCheckResultReader
+        require(not self._blocked and self.inputs is not None and self.executor is not None
+                and callable(observer) and type(reader) is NativeCheckResultReader
+                and self.capture_bridge is reader.bridge and reader.bridge.root==self.root)
+        self._shape()
+        original=self.inputs['observation'];flow=self._flow_inputs()
+        require(original is not None and original['attempt'] is not None and original['result'] is not None
+                and original['attempt']['flow_sha256']==fingerprint(flow)
+                and all(row['observed'] for row in (self.inputs.get('completion') or {}).get('steps',[])))
+        observed=self.store.inspect();state=observed['state'];project=state['snapshot']['project']
+        require(not observed['consistency_errors'] and state['store_id']==flow['binding']['store_id']
+                and not project['paused'] and project['budget']=='available')
+        wp=find(state['snapshot']['work_packages'],self.inputs['wp_id'])
+        grant=find(state['snapshot']['authorizations'],wp['authorization_ref'])
+        require(grant['state']=='granted' and timestamp(now())<timestamp(grant['expires_at']))
+        executor,record=self._record(state)  # Cached instance only: checked above.
+        request=original['attempt']
+        require(executor is self.executor and record['state']=='exited'
+                and type(record['exit_code']) is int and record['exit_code']==0
+                and record['invocation_id']==request['invocation_id']
+                and record['binding_sha256']==request['binding_sha256']
+                and record['intent_sha256']==request['invocation_intent_sha256']
+                and record['stdout_sha256']==request['stdout_sha256']
+                and record['stderr_sha256']==request['stderr_sha256'])
+        self.capture_bridge.replay(request=request,result=original['result'])
+        require(self.store.inspect()==observed)
+        return self.configure_completion(reader=reader,
+            recovery=RecoveryController(executor,observer=observer),expected_result_sha256=expected_result_sha256,
+            recovery_review_sha256=recovery_review_sha256,worker_id=worker_id,session_id=session_id,
+            actor=actor,lease_seconds=lease_seconds)
+
     def configure_capture(self, bridge):
         """Trusted dependency ingress only; no HTTP route or inferred admission."""
         from framework.lite.native_capture import NativeCaptureBridge

@@ -66,6 +66,16 @@ Stopping accepts does not prove that any Worker has stopped.
     def serve_once(self, *, timeout_seconds=0.25):
         return self.__session.serve_once(timeout_seconds=timeout_seconds)
 
+    def configure_completion_observer(self, *, reader, observer, expected_result_sha256,
+                                      recovery_review_sha256, worker_id, session_id, actor, lease_seconds=600):
+        """Trusted-only assembly under the same HTTP/controller lifetime lock."""
+        self.__session._alive()
+        with self.__session._mutex:
+            self.__session._alive()
+            return self.__session._controller.configure_completion_observer(reader=reader,observer=observer,
+                expected_result_sha256=expected_result_sha256,recovery_review_sha256=recovery_review_sha256,
+                worker_id=worker_id,session_id=session_id,actor=actor,lease_seconds=lease_seconds)
+
     def serve(self, *, max_requests=64, deadline_seconds=60):
         return self.__session.serve(max_requests=max_requests, deadline_seconds=deadline_seconds)
 

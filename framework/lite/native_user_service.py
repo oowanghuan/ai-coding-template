@@ -170,6 +170,13 @@ class UserServiceSession:
         domain.require(type(timeout_seconds) in (int,float) and math.isfinite(timeout_seconds) and 0<timeout_seconds<=1)
         left=domain.expiry(self._service['expires_at'])-time.time();domain.require(left>0)
         return self._session.serve_once(timeout_seconds=min(timeout_seconds,left))
+
+    def configure_completion_observer(self, *, reader, observer, expected_result_sha256,
+                                      recovery_review_sha256, worker_id, session_id, actor, lease_seconds=600):
+        self._alive()
+        return self._session.configure_completion_observer(reader=reader,observer=observer,
+            expected_result_sha256=expected_result_sha256,recovery_review_sha256=recovery_review_sha256,
+            worker_id=worker_id,session_id=session_id,actor=actor,lease_seconds=lease_seconds)
     def serve(self, *, max_requests=64, deadline_seconds=60):
         self._alive()
         domain.require(type(max_requests) is int and 1<=max_requests<=4096
