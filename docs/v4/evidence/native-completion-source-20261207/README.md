@@ -61,3 +61,9 @@ R3 令任一 unverifiable 保持 incomplete；六项均有确定结论时仍为 
 普通域观察不满足它。恢复后旧Assignment仍不可提交；必须在原授权仍有效时取得更高fence，
 沿 `prepare_handoff` 恢复原封存字节，才可调用要求active Assignment的 `Store.submit`。
 该提交仍返回 `accepted:false`。这些是已有源码的约束，可信捕获、真实停止、独立Gate及S12/S15仍待实现或验收。
+
+## 捕获源码后续交付
+
+上述核对之后，`a5ae964` 已实际实现原调用/检查点到八输入的可信捕获，
+见[捕获源码与准确独立审查](capture/README.md)。五文件获限定SOURCE GO，26项准备测试仍NOT_RUN。
+原先“尚未接线”是`acad68f`时点的记录，不覆盖这一后续源码进展；真实停止、检查与受控提交仍未验收。

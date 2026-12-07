@@ -26,3 +26,7 @@ continuation均为 `deferred / Advisor/Owner events first`。这不是轮询停�
 本次巡检后已让既有实现代理继续原捕获源码，原任务与权限保持。
 AGENTS补充准确回执格式及发布前解析、发布后全页对账要求，以免再次只在人类回执中关闭事件。
 捕获源码交付和后续自然轮询应各自引用实际结果，不能从本次补回执推定完成。
+
+13:55 UTC的[后续自然轮询](NATURAL-FOLLOWUP.json)实际读到270条评论，pending=0、audit空，
+原任务仍ready。续做原因已变为 `existing thread active; no queue writes`，与本轮正在
+前台实现一致。它证明旧pending阻塞在自然轮询中已消除；没有新投递，不能计为自主启动或完整#15验收。
