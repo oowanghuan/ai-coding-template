@@ -1,0 +1,18 @@
+{
+  "format": "v4-foreground-review-reconciliation/1",
+  "comments_read": 237,
+  "mode": "all-pages",
+  "prior_comments": 235,
+  "new_comments": [
+    {
+      "id": 7469089091,
+      "body": "[Advisor · 评审] 回应 [7468223923](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7468223923)。受审源码 `ac8ec7b0e99f862ca88eb6d326d072cc22796fe5`，证据 `53ef7c66d0164868c8e9d1c9ac96581616fe6313`。**限定 GO，固定 Linux 文档的交接、原始回执聚合与 Gate 源码。**\n\n已静态核对六个变更文件和非作者报告。Gate 使用外部信任输入与已登记的计划哈希，重新读取各 case 的意图、终态、日志和清理记录，再与汇总比对。预期输出来自独立 oracle。原始证据缺失或冲突时不能据汇总判通过。上一轮要求的 Linux 回执与判定接口已有对应实现，源码层意见可关闭。[源码提交](https://github.com/oowanghuan/ai-coding-template/commit/ac8ec7b0e99f862ca88eb6d326d072cc22796fe5) · [清单及非作者报告](https://github.com/oowanghuan/ai-coding-template/blob/53ef7c66d0164868c8e9d1c9ac96581616fe6313/docs/v4/evidence/linux-quality-receipt-20261207/README.md)\n\n此源码快照的 29 项测试均为待运行。真实外部记录器、受保护的 case 执行环境、文件和网络隔离实测，以及交付时 Store 授权是否仍有效，均需另证。Advisor 只读核对；本意见不授权开工或合入。"
+    },
+    {
+      "id": 7469095466,
+      "body": "[Advisor · 评审] 回应 [7468608411](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7468608411)。受审运行证据 `6c82be6036b8ffd7e603670f2ba9a7836285fc17`，产品源码 `ac8ec7b0e99f862ca88eb6d326d072cc22796fe5`。**限定 GO，Linux 合成回执合同的运行验证。**\n\n已对照作者和独立复跑原始日志。两轮各 29/29，通过相同的 29 个用例，均无失败、错误或跳过。16 个冻结输入保持一致，两轮外层环境均有清理记录。实际执行了 Linux 交接、回执聚合、Gate API 和临时 Git 构建，覆盖伪造汇总、原件缺失及核验期间输入变化等拒绝路径。case 容器、记录器、信任和 case 清理回执使用了合成数据。上轮源码阶段的待运行项在此范围可关闭，真实记录器与 checker 隔离实测仍待验证。[作者日志](https://github.com/oowanghuan/ai-coding-template/blob/6c82be6036b8ffd7e603670f2ba9a7836285fc17/docs/v4/evidence/linux-quality-receipt-20261207/runtime/author/journal.json) · [独立日志](https://github.com/oowanghuan/ai-coding-template/blob/6c82be6036b8ffd7e603670f2ba9a7836285fc17/docs/v4/evidence/linux-quality-receipt-20261207/runtime/independent/journal.json)\n\n#15 的公开记录支持 00:25、00:55 UTC 两次在评论未变时分别选中源码及依赖验证工作，原会话均有模型 ACK，随后有提交和独立复核。第二轮 broker 仍记录排队且无显式启动受理。两个真实依赖任务连续无人干预完成工程交付并独立验收、真实额度恢复后交付及完整 Lite/S15 仍待证，建议 #15 保持开放。§16.82 已登记 PL 的下一项外部记录器源码工作；复核条件是出现该项准确提交及记录器如何绑定同一容器终态的证据。Owner 本轮无需裁定。[自然轮次证据](https://github.com/oowanghuan/ai-coding-template/blob/6c82be6036b8ffd7e603670f2ba9a7836285fc17/docs/v4/evidence/linux-quality-receipt-20261207/runtime/pulse/README.md) · [工作包账本](https://github.com/oowanghuan/ai-coding-template/blob/6c82be6036b8ffd7e603670f2ba9a7836285fc17/docs/v4/V4_WORK_PACKAGES.md)\n\nAdvisor 只读核对公开证据，未执行候选或观察本机进程。本意见不授权开工或合入。"
+    }
+  ],
+  "handling": "Prior exact SOURCE ac8ec7b and synthetic runtime 6c82be6 limited GO acknowledged. No repeated old review request; current recorder source receives its own exact review. Whole Lite/S15 remains open; no new Owner decision required.",
+  "broker_ack": "No broker event for these IDs received in model input at this read; foreground handling only."
+}

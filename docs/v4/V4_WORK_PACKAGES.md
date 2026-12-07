@@ -2877,6 +2877,36 @@ stop/remove/absence与unknown保全属于同一有限切片；实际recorder/can
 合同验证是实际进展，但不是完整真实工程交付、显式start受理或真实额度恢复验收；
 原网站/原卷/到期授权及M5/B1失败不变，没有新的Owner批准请求。
 
+## 16.83 2026-12-07：固定外部Linux记录器与v2合同源码交付
+
+01:25自然周期在235条评论未变时选中本项，原会话实际ACK；broker原记录仍是
+queued/other queue entries take precedence，不推断显式start受理。本轮延续原授权、
+绑定和账本，无新模型会话。[原运行与ACK](evidence/linux-quality-recorder-20261207/pulse/README.md)。
+
+准确SOURCE `0003bbb43519a8c466fe8e01c68bbf436e7aa3ed` 的8个文件完成非作者
+SOURCE GO。固定stdlib recorder分prepare/record：镜像只包含固定subject与明确的
+write-denial placeholder，真实plan/domain/oracle/review/records留在外部；最终pin由
+外部提供，不自签准入。v2保留原created-before-start与同CID真实stopped数组，原14步
+准备与6步记录的intent/raw/EOF/期限/stop/remove/absence逐项核验；不伪造Running。
+未知效果、截断或超时不能靠清理改为成功，也不换ID/目录重试。
+[源码清单及独立审查](evidence/linux-quality-recorder-20261207/README.md)。
+
+新增20个recorder和16个v2集成/拒绝方法，保留原29个v1回归：本版本共65个prepared
+方法，全部NOT_RUN。原15个schema定义保持值不变，新增6个明确v2定义。静态审查
+修复EOF后wait越过期限、准备步骤核验不足、测试全局mock污染Git和同文件读取限额
+冲突；没有把静态闭环写成运行通过。历史源码报告的schema新增定义计数更正见新
+独立报告，原报告字节保留。未导入候选、执行Docker、部署host或调用真实checker。
+
+完整重读Issue #3共237条，原235条无编辑；新增Advisor7469089091与7469095466分别
+限定GO上一轮ac8ec7b源码、6c82be6合成29/29验证，已以前台处理保全。实际recorder、
+protected T/receipt/case和unlink/write/link/network canary仍须单独准确评审及实测。
+prepare保留原never-started seed/derived image；case清理不冒称seed/image清理。
+
+本源码项done/accepted，唯一后继`wp303-linux-quality-recorder-validation` ready，
+先冻结65方法与原缓存隔离域、非作者准入后再作者/独立复跑。32项27done/4blocked/
+1ready，整体目标incomplete、#15仍开放。原网站到期状态、原卷、M5/B1失败和历史
+消耗范围保持，不重复请求Owner批准，也不将SOURCE GO当工程验收。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3719,30 +3749,61 @@ stop/remove/absence与unknown保全属于同一有限切片；实际recorder/can
     {
       "id": "wp303-linux-quality-recorder-source",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-linux-quality-receipt-validation"
       ],
-      "next_action": "SOURCE-only fixed external Linux document recorder: implement standalone stdlib recorder source (future execution only from an independently reviewed pinned outside-repository copy), with fixed prepare/record verbs and exactly one fixed document case; no arbitrary root/argv/callback and no framework candidate imports in the credentialed host. Reuse existing never-started seed/copy/diff/local-derived-image pattern and exact no-network/no-host-mount/nonroot/readonly boundary. Preserve exclusive original recorder-operation intent before every effect, original run/case/CID/rawlogs/EOF/stop/removal/absence; any unknown stops the batch without retry or replacement IDs/roots. Resolve image/complete-plan hash cycle explicitly: image contains fixed subject plus reviewed write-denial placeholder role/hash, while complete real plan/domain/oracle/records remain outside candidate; external operator/reviewer supplies final pins, recorder must not self-approve. Add only the necessary explicit versioned domain/record/schema/Gate branch for created-before-start configuration plus same-CID stopped configuration, preserving existing v1 running-record semantics and29case regression. Do not fake a running snapshot for a short-lived case. Prepare synthetic daemon/filesystem/clock positive/negative/unknown/cleanup tests and obtain non-author exact SOURCE review; zero candidate import/execution in this source item. Real recorder/case tmpfs/placeholder-write/link/unlink/network canaries and exact domain need a separate future review and actual run. No host deployment, actual Docker effects, original-volume access/website restart, SSH/provider/new model session, image pull, permission change, fees/main merge/release or Store signing/acceptance.",
+      "next_action": "Exact fixed recorder and explicit v2 SOURCE independently accepted. Continue the bounded65-method isolated fake-daemon/contract validation successor; no real recorder/case runtime admission.",
       "acceptance": [
         "Concrete fixed stdlib recorder source retains original intents before effects, raw outputs and unknown outcomes; no generic executor, callback, second PMO Store, candidate imports on host or self-generated approval",
         "Explicit image placeholder/real external plan separation removes hash cycle; versioned created-before-start observation and matching original terminal/CID preserve original v1 contract without fake Running evidence",
         "Prepared tests cover finite paths/commands, seed never started, expected source-only diff, oracle/pin mismatch, unknown create/start, timeout/output/EOF/stop/remove/absence failures and old29case compatibility; exact non-author SOURCE review with0candidate execution"
       ],
-      "updated_at": "2026-12-07T01:07:25.034390+00:00",
+      "updated_at": "2026-12-07T01:52:39.697011+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "ac8ec7b0e99f862ca88eb6d326d072cc22796fe5",
-        "milestone": "Synthetic contract29/29 independently accepted. Read-only successor assessment found concrete image-plan hash cycle and short-case running-inspect race; next bounded source implements original external recorder lifecycle and explicit versioned boundary, not real domain admission.",
+        "checkpoint": "0003bbb43519a8c466fe8e01c68bbf436e7aa3ed",
+        "milestone": "01:25 natural pulse on235unchanged comments, actual model ACK; SOURCE-only eight-file recorder/v2 chain delivered with exact non-author GO.36new prepared methods plus original29 unchanged=65NOT_RUN. Original intent/rawlogs/EOF/expiry/unknowns and same-CID created/stopped/cleanup retained; no candidate imports or Docker effects. Foreground reconciled Advisor7469089091/7469095466 limitedGO for prior source/runtime.",
         "evidence_refs": [
-          "docs/v4/evidence/linux-quality-receipt-20261207/runtime/README.md",
-          "docs/v4/evidence/linux-quality-receipt-20261207/runtime/independent/REPORT.md",
-          "framework/quality/linux_contract.py",
-          "docs/v4/evidence/linux-quality-capsule-20261207/README.md"
+          "docs/v4/evidence/linux-quality-recorder-20261207/README.md",
+          "docs/v4/evidence/linux-quality-recorder-20261207/independent/REPORT.md",
+          "docs/v4/evidence/linux-quality-recorder-20261207/SOURCE-MANIFEST.json",
+          "docs/v4/evidence/linux-quality-recorder-20261207/prepared-test-inventory.json",
+          "docs/v4/evidence/linux-quality-recorder-20261207/pulse/README.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-linux-quality-recorder-validation",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-linux-quality-recorder-source"
+      ],
+      "next_action": "Validate exact SOURCE0003bbb fixed recorder/v2 contract with65prepared methods:20standalone-recorder +16v2 integration/negative +29unchanged v1. Freeze eight changed files plus original v1 tests and exact required dependencies/package inits and bounded harness. Reuse existing cached isolated controller pattern, verify actual no-network/no-credentials/no-host-mount/no-host-port/nonroot limits and exact cached Git/Gate/jsonschema dependencies without install/image pull. Obtain non-author exact harness/input/domain review BEFORE imports, then author run and independent rerun; preserve original failures/rawresults/input hashes and cleanup. Recorder APIs use explicit fake daemon/filesystem/clock observations; only owned temporary Git fixture processes may run in the admitted test container. No real recorder CLI or Docker/case/checker effects from candidate. These tests do not establish protected external T/receipt/case isolation or real canaries. No host deployment, original volume/website restart, SSH/provider/new model session, permissions, fees/main merge/release or Store signing/acceptance. After results reconcile concrete fixed external recorder/canary domain preparation under existing goal, not blanket waiting or renewed authority.",
+      "acceptance": [
+        "Exact source/dependency/harness/domain reviewed before candidate imports; only existing cached isolated nonroot/no-credentials/no-network domain",
+        "Author and non-author run the same65methods or preserve exact failures/blocker, no skipped test counted as pass; input hashes and cleanup retained",
+        "Synthetic producer/collector/Gate evidence remains separate from real recorder/canary protection and Store acceptance; original scopes/unknowns retained and concrete safe successor reconciled"
+      ],
+      "updated_at": "2026-12-07T01:52:39.697011+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "0003bbb43519a8c466fe8e01c68bbf436e7aa3ed",
+        "milestone": "Eight-file SOURCE GO;65prepared methods are NOT_RUN against this revision. Exact isolated harness/domain not yet frozen or admitted.",
+        "evidence_refs": [
+          "docs/v4/evidence/linux-quality-recorder-20261207/README.md",
+          "docs/v4/evidence/linux-quality-recorder-20261207/independent/REPORT.md",
+          "docs/v4/evidence/linux-quality-recorder-20261207/prepared-test-inventory.json",
+          "docs/v4/evidence/linux-quality-receipt-20261207/runtime/README.md"
         ]
       }
     }
@@ -3750,7 +3811,7 @@ stop/remove/absence与unknown保全属于同一有限切片；实际recorder/can
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "7decc7d98187318335b87b537fe27aa95ba6dd1bc1659b8b0a56838f3870c81a",
+    "task_basis_sha256": "c61275a1c33f5e833e2454c5e40d4d48bac5b3d484db06bedb06057c87e12448",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -3769,7 +3830,8 @@ stop/remove/absence与unknown保全属于同一有限切片；实际recorder/can
       "docs/v4/evidence/linux-quality-capsule-20261207/runtime/README.md",
       "docs/v4/evidence/linux-quality-capsule-20261207/pulse/README.md",
       "docs/v4/evidence/linux-quality-receipt-20261207/README.md",
-      "docs/v4/evidence/linux-quality-receipt-20261207/runtime/README.md"
+      "docs/v4/evidence/linux-quality-receipt-20261207/runtime/README.md",
+      "docs/v4/evidence/linux-quality-recorder-20261207/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -3786,13 +3848,14 @@ stop/remove/absence与unknown保全属于同一有限切片；实际recorder/can
           "docs/v4/evidence/live-resource-projection-20261207/upgrade-runtime/README.md",
           "docs/v4/evidence/linux-quality-capsule-20261207/pulse/README.md",
           "docs/v4/evidence/linux-quality-receipt-20261207/pulse/README.md",
-          "docs/v4/evidence/linux-quality-receipt-20261207/runtime/pulse/README.md"
+          "docs/v4/evidence/linux-quality-receipt-20261207/runtime/pulse/README.md",
+          "docs/v4/evidence/linux-quality-recorder-20261207/pulse/README.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Actual no-new-comment finite task selection, native new turn/ACK and delivery recorded on Dec6. Keep broker explicit start-acceptance absence distinct. Remaining candidate promotion/rollback, quota/recovery and complete S15 need actual exact-boundary review/execution evidence; original31 candidate tests remain NOT_RUN.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "00:25SOURCE followed by00:55validation selected naturally with unchanged234comments; actual ACK and29/29independent work preserved. Broker explicitly queued/thread busy after add/no start. Source-plus-synthetic validation is not full engineering delivery; explicitstart acceptance,truequota recovery and fullS15 remain open.",
+          "condition": "01:25scheduled pulse selected recorder SOURCE on235unchanged comments; actualACK and exact SOURCE delivery. Broker queued/other queue entries take precedence remains distinct from start acceptance. Full engineering delivery/quota recovery/S15 remain open.",
           "not_before": null
         },
         "task_ids": [
@@ -3866,13 +3929,14 @@ stop/remove/absence与unknown保全属于同一有限切片；实际recorder/can
           "docs/v4/evidence/linux-quality-capsule-20261207/README.md",
           "docs/v4/evidence/linux-quality-capsule-20261207/runtime/README.md",
           "docs/v4/evidence/linux-quality-receipt-20261207/README.md",
-          "docs/v4/evidence/linux-quality-receipt-20261207/runtime/README.md"
+          "docs/v4/evidence/linux-quality-receipt-20261207/runtime/README.md",
+          "docs/v4/evidence/linux-quality-recorder-20261207/README.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Same-project live resources and original-volume local upgrade are now independently validated/delivered with5actualhost observations. Remaining full console needs real Ubuntu CLI and Linux independent quality/Gate; finite synthetic expired-authority view is not completeAlpha. No repeat blanket permission or user component assembly.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Synthetic Linux receipt/Gate29methods independently pass. Implement fixed external recorder and explicit versioned created-before-start/placeholder boundary; actual protected recorder/T/case and real checker canaries still require exact review/run. No expired website restart.",
+          "condition": "Fixed external recorder/v2 SOURCE accepted0003bbb. Run65prepared methods only after exact isolated harness/input/domain review, then reconcile actual protected recorder/case/canaries. No expired website restart or synthetic result promoted to real runtime.",
           "not_before": null
         },
         "task_ids": [
@@ -3888,7 +3952,8 @@ stop/remove/absence与unknown保全属于同一有限切片；实际recorder/can
           "wp303-linux-quality-capsule-validation",
           "wp303-linux-quality-receipt-source",
           "wp303-linux-quality-receipt-validation",
-          "wp303-linux-quality-recorder-source"
+          "wp303-linux-quality-recorder-source",
+          "wp303-linux-quality-recorder-validation"
         ]
       }
     ]
