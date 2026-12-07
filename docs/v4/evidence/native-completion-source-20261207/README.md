@@ -31,3 +31,33 @@ R3 令任一 unverifiable 保持 incomplete；六项均有确定结论时仍为 
 准确隔离验证包随后实际运行：首轮 103 通过、37 个旧夹具路径错误；仅修正四个测试文件的解释器路径后，77 项新增与 63 项回归在作者和非作者轮次分别 140/140 通过。原失败、原始输出和独立核对均保留，见[运行证据](runtime/README.md)。这不包含真实 bwrap/cgroup/CLI 或网站验收。
 
 下一步补原调用、检查点与固定 checker 输入的可信捕获接线，继续既有恢复和受控提交路径。原任务保持 `in_progress`，不另造工作包或重置预算。
+
+## Advisor 复核与八输入来源核对（2026-12-07）
+
+[7479216219](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7479216219)
+对 `83929b8` / 受测源码 `d284ea9` 给出限定 GO：关闭汇总问题，确认本版140项隔离验证。
+没有新增执行，也没有把历史216项扩大到本版。以下是对该受测源码的静态来源核对，
+不是已经取得真实首单的八份文件，也不是新的运行准入。
+
+`expense_checker.load_manifest` 实际读取的是一份 manifest 加七份被引用文件：
+
+| 固定输入 | 现有消费者核对 | 可信捕获端仍需完成的连接 |
+|---|---|---|
+| `expense-check.json` | 外部传入摘要、固定格式、原调用/Assignment/workspace/checkpoint标识、工具与oracle pin | 从原bootstrap的claim/start/launch回执派生；外部审核者固定摘要，不能由浏览器提供 |
+| `subject/expense_summary.py` | 文件摘要与原checkpoint中根文件的摘要、长度相符 | 只从完整校验过的原快照提取；提前执行Store的65536字节上限，不能沿用checker的1MiB读取上限 |
+| `acceptance-cases.json` | 固定 `ff1a764b…` 摘要及六个用例ID | 保留独立oracle原字节，不能从候选stdout生成预期 |
+| `source-receipt.json` | 原invocation/binding/intent/authority与域观察一致 | 回接原cgroup记录和调用日志；保留`writer_stop_confirmed=false`，不能改写成恢复证明 |
+| `domain-review.json` | 只核对manifest引用的文件摘要 | 外部准入方须认证评审来源、准确checker与运行边界；文件哈希本身不证明授权 |
+| `checkpoint.json` | 原Assignment、epoch/token及根产物条目 | 沿`preserve_invocation`、`load_snapshot`和`check_workspace_snapshot`保全完整快照、dirty/untracked上下文及原stdout/stderr引用 |
+| `checkpoint-record.json` | 原checkpoint ID、Assignment及唯一uncommitted位置/摘要 | 从原Store记录及其保全提交回执取值，不能只拼一个结构相同的对象 |
+| `binding.json` | 六字段canonical字节、摘要和原workspace路径 | 导出原ProcessExecutor描述符，保留无末尾换行的原哈希格式，不能改绑另一次执行 |
+
+当前 `ConsoleNativeExecution.collect` 明确拒绝；源码尚未将这些来源组装成真实输入。
+`_record` 已核对原claim/start/launch与调用，后续捕获应沿这条来源链写原intent，
+不另建任务或执行器。任何部分写入或未知结果都须保留原操作身份。
+
+提交的状态断点也已核对：`preserve_invocation` 保全后原Assignment撤销；
+`RecoveryController` 要求独立的 `sealed_and_stopped` / `confirmed_absent` 证据，
+普通域观察不满足它。恢复后旧Assignment仍不可提交；必须在原授权仍有效时取得更高fence，
+沿 `prepare_handoff` 恢复原封存字节，才可调用要求active Assignment的 `Store.submit`。
+该提交仍返回 `accepted:false`。这些是已有源码的约束，可信捕获、真实停止、独立Gate及S12/S15仍待实现或验收。

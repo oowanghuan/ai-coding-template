@@ -3507,6 +3507,25 @@ R2准确包另审后，作者09:56:49–09:57:06 UTC与非作者09:58:01–09:58
 不使用passed或未验证stop标志解锁提交。32项仍27done/4blocked/1ready，原三条验收、
 授权和预算不改，旧M5/B1/record失败与unknown保留。
 
+## 16.96 2026-12-07：140项限定GO收口，核对原任务八输入来源
+
+实际ACK并对账Issue #3全部267条评论。Advisor
+[7479216219](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7479216219)
+在`83929b8` / 受测源码`d284ea9`范围关闭7477743072汇总问题并确认140项隔离验证。
+原R1失败、原216项版本边界、只观察停止及删除返回的限制均保留；本轮未重复测试。
+
+按评审要求静态核对固定八输入，见
+[原证据页的来源核对](evidence/native-completion-source-20261207/README.md#advisor-复核与八输入来源核对2026-12-07)。
+准确集合是一份manifest与七份引用文件；外部domain-review当前只有哈希一致性检查，
+不能自证准入。可信捕获端还未接线，未取得可验收的真实首单八文件。
+确认根产物须提前限制64KiB，以及保全撤销旧Assignment后必须真实停止、有效授权内
+更高fence、原字节handoff再submit的状态路径；不能用旧Assignment直接提交。
+
+这是评审处理和源码来源核对，不把它记为捕获实现完成。
+原`wp303-native-first-delivery`仍ready/in_progress，原next_action、验收条件、
+任务进度指纹、授权及预算均不变。下一研发动作继续实现该可信捕获接线；
+无须Owner新裁定，不新增候选执行、SSH、模型调用、服务或发布。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
