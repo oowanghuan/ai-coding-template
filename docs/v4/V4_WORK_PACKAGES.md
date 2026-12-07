@@ -3756,6 +3756,20 @@ TimeoutError与loaded/failed unit不改判通过。无需再造synthetic writer�
 原hash恢复，不称字节一直未变。完整网站/首单/Lite/S15/#15未验收；仍同一ready/in_progress，
 不新增Owner裁定、预算或运行授权。
 
+## 16.108 2026-12-08：网站owner修复10项与parent-death诊断11项实际验证
+
+固定Python映射/只读挂载专用校验、console-inputs白名单及checker v2投影修复已通过
+限定源码评审。作者10项内层全通过，但外控制器遗留旧scope文本导致exit2；保留失败，
+仅修外层比较并绑定原41份文件，原未用independent槽一次10/10通过，不重跑作者。
+
+parent-death诊断源码保留原500ms和停止条件，只补原pidfd/stat/marker/kill时点；11项
+mock分别作者/非作者各11/11通过，15项禁止真实效果调用计数均零。两包均核实际缓存域、
+输入和清理；不是Ubuntu新canary。原真实parent-death失败及补偿事实不改判。
+[准确源码、结果与范围](evidence/native-namespace-fixes-20261208/README.md)。
+继续同一原安装：准备87固定新名称副本及原phase传输，保留旧部署/失败/Store业务身份，
+准确独立审查后再复制和安装；本节无SSH、实际安装或网站启动。首单仍ready/in_progress，
+完整网站、真实交付、Lite/S15和#15未验收，无新增Owner裁定。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3855,17 +3869,17 @@ TimeoutError与loaded/failed unit不改判通过。无需再造synthetic writer�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME native-first-delivery task. Same-run original tool return/second Responses/CLI0/EOF/final child empty-remove now verified, while original overall timeout stays failed; do not repeat synthetic writers. Preserve original website prepare failure; exact readonly inside diagnosis found pinned Python uid65534 rejected by first file-owner guard. Implement narrow exact read-only Python ownership-map handling, console-inputs allowlist and accepted checker v2 81-to-82 source projection with original setup/Store operations retained; review/test before new effects. Actual checker positive six domains and gate-EOF passed, parent-death failed and required internal cleanup. Diagnose original pidfd/state/timing and fix bounded automatic-stop behavior without relaxing criteria or replaying old slots. Then complete original installation/resource receipts and exact real native entry review; no inferred provider admission, fees, permissions, main merge/release or Store acceptance.",
+      "next_action": "Continue SAME native-first-delivery item: finish exact87-payload side-by-side deployment/phase transport review over tested namespace-owner correction, preserve old90 copies/125 dependencies/ABI/prepare failure and original diagnostic hashes/PIDs plus original setup and installation identity. After non-author exact copy/input/domain review perform fixed copies, then separately reviewed original prepare-r2/apply/materialize/resources chain using actual receipts and unused slots, never reset unknowns or renew old windows. Parent-death diagnostic11 mocks passed but actual automatic-stop failure remains; prepare an exact reviewed diagnostic only if needed, no inferred production/checker/provider admission. No new Store, permission change, fees, main merge/release or acceptance claim.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-07T20:32:20.400769+00:00",
+      "updated_at": "2026-12-07T21:08:11.662289+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "af7f8f9c95d0ca87b56c577e4bff61fdea7cf3b1",
-        "milestone": "Actual same-run CLI tool/protocol/final domain empty verified separately from overall timeout. Checker positive6 domains/gate-EOF passed; parentdeath unknown with inner cleanup intervention. Original website prepare failed before observed persistent install; exact readonly namespace diagnosis reproduces pinned Python uid65534 owner-gate mismatch. Full website/first native delivery still pending.",
+        "checkpoint": "2ef7f6f9255d382d31c19f2459290a9b705f746e",
+        "milestone": "Website fixed namespace-owner/source-projection10 methods author inner passed but original outer stale-scope exit2 retained; corrected independent10 passed. Parent-death diagnostic11 mocks author/independent passed with zero real-effect calls. Original Ubuntu parent-death and website prepare failures unchanged. Exact side-by-side copy/phase preparation underway; no actual installation or website yet.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -3912,7 +3926,8 @@ TimeoutError与loaded/failed unit不改判通过。无需再造synthetic writer�
           "docs/v4/evidence/native-checker-driver-20261208/README.md",
           "docs/v4/evidence/native-runtime-diagnosis-20261208/README.md",
           "docs/v4/evidence/native-boundary-progress-20261208/README.md",
-          "docs/v4/evidence/native-original-flow-20261208/README.md"
+          "docs/v4/evidence/native-original-flow-20261208/README.md",
+          "docs/v4/evidence/native-namespace-fixes-20261208/README.md"
         ]
       }
     },
@@ -4737,7 +4752,7 @@ TimeoutError与loaded/failed unit不改判通过。无需再造synthetic writer�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "c9f3f51b9a59769111391a45bd31c8481abe6a3dbc2a88c35cc19e8867353005",
+    "task_basis_sha256": "afbcfb9c3f3f7cbfd6fb7278c67efd03e6cdb276645d6d9f8f99796647a5704c",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4815,7 +4830,8 @@ TimeoutError与loaded/failed unit不改判通过。无需再造synthetic writer�
       "docs/v4/evidence/native-trusted-completion-20261207/README.md",
       "docs/v4/evidence/native-checker-driver-20261208/README.md",
       "docs/v4/evidence/native-boundary-progress-20261208/README.md",
-      "docs/v4/evidence/native-original-flow-20261208/README.md"
+      "docs/v4/evidence/native-original-flow-20261208/README.md",
+      "docs/v4/evidence/native-namespace-fixes-20261208/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [

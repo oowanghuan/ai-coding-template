@@ -1,0 +1,68 @@
+{
+  "decision": "GO_LIMITED_ELEVEN_MOCK_CONTRACTS_TWO_ROLES",
+  "reviewer": "/root/independent_issue15",
+  "controller_sha256": "9fe87c0977f34709682071e57a811ea992be48d29d3e198949e7a4aa9cf78d5e",
+  "manifest_sha256": "f22f40b47078ac23573eec2b99ea11f70238858d24d2d01d312ddbe9958eab5a",
+  "source_manager_sha256": "c8ebd7a908e9865f6441c6297fca7452efdead2614ff923ddc59562aff479f61",
+  "unique_methods": 11,
+  "roles": {
+    "author": {
+      "journal_sha256": "f4948a2fe252446fffce415c24e932c13606ec2b7d4218efc65f6c2b9166b886",
+      "identity": {
+        "cid": "2e961608d45caa6ba85d80e1c18c81ea198e3baeeecba41d72da8e30fb55f495",
+        "seed_cid": "c0413cbb46e7fc6f504fb1ac4b54ea1805dd533e69511653f122b3057d76e2b9",
+        "derived_image": "sha256:b782cf30b9f241413519fe37a19ca69ba64cae273e2d8d6a92247a266ffc65f4",
+        "ownership_nonce": "ebf26ef42d0f4f9288a7a9b14ce58d17"
+      },
+      "started_at": "2026-12-07T21:04:55.206434+00:00",
+      "finished_at": "2026-12-07T21:04:58.579786+00:00",
+      "passed": 11,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "preflight_checks": 47,
+      "dependency_hashes": 118,
+      "payloads": 8,
+      "inputs_unchanged": true,
+      "inner_cleanup": true,
+      "outer_cleanup": true,
+      "steps_returned_zero": 20,
+      "raw_streams": 40,
+      "backstops_zero": 15
+    },
+    "independent": {
+      "journal_sha256": "3b9f096751b09a7735edffd0a1c81ee962c0a046b52ed6ab7649625671b5dece",
+      "identity": {
+        "cid": "ef2116d07969becbd0206449a7fcde1b3f0122241a3fd037cc3d7908f5e96ec0",
+        "seed_cid": "1a1c3353e1f58039257475776495617a459aff7a085bdb01becef5f407e1319c",
+        "derived_image": "sha256:5191c6107627ac2af0101409aba4429a61bdcd6a2c845178a9a55d018c217adc",
+        "ownership_nonce": "70dafbc10d3e4c7797b16ed2f98f1994"
+      },
+      "started_at": "2026-12-07T21:06:24.221384+00:00",
+      "finished_at": "2026-12-07T21:06:26.968491+00:00",
+      "passed": 11,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "preflight_checks": 47,
+      "dependency_hashes": 118,
+      "payloads": 8,
+      "inputs_unchanged": true,
+      "inner_cleanup": true,
+      "outer_cleanup": true,
+      "steps_returned_zero": 20,
+      "raw_streams": 40,
+      "backstops_zero": 15
+    }
+  },
+  "original_failed_parent_death_preserved": true,
+  "real_parent_death_mechanism_tested": false,
+  "runtime_admission": false,
+  "limits": [
+    "Fixed mock contracts only; no candidate bwrap/proc/pidfd/signal/kernel effects.",
+    "Actual test processes exist only in cached isolated outer Docker domain; no SSH/Ubuntu/copy/registration/window.",
+    "Cleanup is original stopped inspection and removal returns; not post-removal absence inspection.",
+    "Two repeated runs are11unique cases, not22.",
+    "Original4497 real parent-death failure is not repaired or reclassified by these tests."
+  ]
+}

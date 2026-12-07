@@ -1,0 +1,49 @@
+{
+  "ast_files": 5,
+  "candidate_executed": false,
+  "candidate_imported": false,
+  "format": "native-namespace-owner-successor-source/1",
+  "old_active_bytes_unchanged": true,
+  "ordinary_read_owner_rules_unchanged": true,
+  "pending": [
+    "non-author exact SOURCE review",
+    "exact isolated targeted test harness/domain review",
+    "fixed exclusive copy controller and actual successor copy result",
+    "fresh reviewed installation-prepare-r2 input and prepare-r2 phase packet, retaining original setup/install operation",
+    "actual one successor prepare execution and original Store facts"
+  ],
+  "product_projection": {
+    "added": 1,
+    "changed": 3,
+    "new_count": 82,
+    "old_count": 81,
+    "original_git": "27bba74",
+    "successor_git": "af7f8f9c95d0ca87b56c577e4bff61fdea7cf3b1",
+    "unchanged": 78
+  },
+  "product_state_changed": false,
+  "same_fixed_python_guard_in_two_callers": true,
+  "selector": "V4_TEST_NATIVE_NAMESPACE_OWNER=1",
+  "sources": {
+    "initialize-product.py": "36f902eeab4369f0106ea7baa72fd5893d486b1b36c785c77b69f4d7df5dcd02",
+    "install-product-domain-r2.py": "c78a9af4ac61efcb04f16210c93bbd16d55601dbe1ad0b4b615a574f5e0b82a8",
+    "materialize-startup.py": "4daf2a87ba0425fd1e6588d26b9a46465ba29b874d0101c348e7e2c4f1ac180e",
+    "test_namespace_owner.py": "46bab41077387c1f58f25728e08042620a2cd59233354ae825d2dde9195e67c5",
+    "website-entry.py": "daa730171e63fa3a5851ae04a9aa339f04d146549b4168d6c158fce823405d02"
+  },
+  "ssh_executed": false,
+  "status": "PREPARED_NOT_RUN",
+  "test_count": 10,
+  "test_ids": [
+    "test_namespace_owner.NamespaceOwnerSuccessorTests.test_exact_mapping_and_readonly_mount_accept",
+    "test_namespace_owner.NamespaceOwnerSuccessorTests.test_mapping_drift_and_extra_mapping_reject",
+    "test_namespace_owner.NamespaceOwnerSuccessorTests.test_mount_rw_missing_duplicate_and_parent_only_reject",
+    "test_namespace_owner.NamespaceOwnerSuccessorTests.test_pinned_overflow_binary_uses_exact_maps_and_closes",
+    "test_namespace_owner.NamespaceOwnerSuccessorTests.test_original_host_owner_preserves_no_namespace_requirement",
+    "test_namespace_owner.NamespaceOwnerSuccessorTests.test_bad_binary_hash_writable_identity_and_map_reject",
+    "test_namespace_owner.NamespaceOwnerSuccessorTests.test_generic_readers_still_reject_overflow_owner",
+    "test_namespace_owner.NamespaceOwnerSuccessorTests.test_all_three_callers_use_same_fixed_python_guard",
+    "test_namespace_owner.NamespaceOwnerSuccessorTests.test_console_inputs_mount_and_original_transport_slot",
+    "test_namespace_owner.NamespaceOwnerSuccessorTests.test_exact_four_file_projection_preserves_78_original_entries"
+  ]
+}
