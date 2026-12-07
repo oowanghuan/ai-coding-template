@@ -3636,6 +3636,25 @@ checker transport、强停止观察、HTTP/DOM为明确替身，无真实checker
 旧app.slice v1语义保留，真实首单/完整网站/S12/S15未验收。原32项仍27done/4blocked/1ready，
 授权、预算、验收和旧失败不变，不新增微任务或第二PMO，不等待新的Owner批准普通研发。
 
+## 16.102 2026-12-07：原生 service 接线137项双跑与真实依赖观察
+
+显式v2产品入口 `be4cff2` 复用原Store/console/launcher/ProcessExecutor，绑定原服务
+代际、四份布局原件及12份child记录，旧v1语义保留。首次作者运行135通过/2错误：
+测试容器PID1被夹具当成宿主MainPID，产品严格门禁正确拒绝。只改测试的 `33f110`
+使用明确synthetic PID4242和模块局部os proxy，未放宽产品门禁；同一137项作者及
+非作者分别全部通过，21新增/116回归、零错误失败跳过、47预检/77输入/118缓存依赖
+与原身份清理保全。原失败和未用旧独立槽不改，不用双跑倍增计数。
+
+16:25:42 UTC精确预审后一次Ubuntu只读观察exit0，固定系统目录七项依赖名称和
+CPython3.14扩展存在，原Python pin未变；没有导入/安装/部署，不能称兼容已通过。
+BASE/installation仍是本次absent_unverified。checker只要求非root，历史容器65534
+不能外推为产品硬要求；已保留原审查并追加勘误。[准确证据](evidence/native-user-service-20261207/README.md)。
+
+继续同一首单：真实CLI工具入口的无供应商固定响应探针、受保护checker启动器正在
+精确源码审查/准备验证，尚未激活；真实首单、原安装回执/StoreID、停止与受控交付、
+浏览器和完整网站仍未验收。原32项27done/4blocked/1ready、授权/预算/验收及历史失败
+保持不变；准备工作不自动准入运行，不新增微任务或等待下一评论才推进。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3735,17 +3754,17 @@ checker transport、强停止观察、HTTP/DOM为明确替身，无真实checker
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue the SAME native-first-delivery in the foreground. Reader/source47d33 and controlled-submit/sourcee5b96 Python plus62 JS have actual author/independent passes; do not rerun them without new changes or failures. Corrected user-service canary passed14 checks and original child cleanup, with natural whole-unit disappearance only; old failed canary remains unknown and both slots/windows are consumed. Implement the explicit v2 fixed user-service product composition and native launcher/capture/checker linkage, preserving old app.slice v1 semantics, original Store/setup/launch/CAS/receipts and exact service generation. Obtain non-author exact source and runtime review for the actual product boundary; canary GO does not admit live exec, real checker or the website. Complete the concrete original-domain recovery observer only from independently retained generation, confinement, all-writer-stop and future-write exclusion evidence; no callback/config/hash self-attestation. Then execute the reviewed original first installation, finite task, protected checker, higher-fence same-grant handoff and controlled submit, and actual browser journey. Reconcile BASE creation with original setup/install receipt and Store identity; absent_unverified is not deployment. No original task retry/regrant, replacement IDs to erase unknown, permission relaxation, new native/model session outside the exact existing task scope, fees, main merge or release. Existing OD09/OD13 work needs no repeated general Owner approval; complete product and S12/S15 acceptance remain pending.",
+      "next_action": "Continue SAME native-first-delivery foreground after v2 service137 dual results: finish exact SOURCE review and isolated preparation validation of fixed no-provider actual installed CLI tool-entry canary and protected checker launcher, then independently review exact host copies/input/domain before effects. Preserve real model/tools path scope; emptyHOME fixture cannot prove production catalog equivalence. Use existing nonroot Ubuntu account;65534 was prior test domain, not checker product requirement. Reconcile originalBASE/installation and actual dependency bytes before first installation, original StoreID/worker/grant, live original task/checker, strong writer exclusion and controlled original-byte submit/browser journey. No retry/regrant/replacementIDs to erase prior unknowns, no provider/new model session from preparation GO, fees/permissions/main merge/release or inferred Store acceptance.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-07T15:59:54.061747+00:00",
+      "updated_at": "2026-12-07T16:35:32.094734+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "e5b61a335f346a70d0c7d9fd9b57212f60aaabc6",
-        "milestone": "Original checker raw consumer47d passed33 unique methods author/independent. Controlled-submit and trusted console facade e5b passed96 Python and62 JS in both roles, zero failures/errors/skips;96 contains the prior33, no summed double count. Exact original Store/Git/fixed Python fixture used; checker transport/strong recovery observer/HTTP/DOM remain synthetic. Corrected fixed Ubuntu user-service no-model canary passed14 checks with original child kill/wait/empty/remove/marker stability and natural whole-unit absence, independently reconciled. Explicit whole-unit stop/watchdog untested; writer_stop/execution_admitted/liveexec equivalence false. Continue actual v2 product deployment/observer/checker/browser under same task; full native website not delivered.",
+        "checkpoint": "33f110abe381834a8a1811ebd4677e196faaf8db",
+        "milestone": "Explicit v2 original user-service console/launcher/capture/checker input linkage source be4cff2 validated after test-only33f110 fix: original author135pass2errors retained (PID1 fixture); revised author+independent each137/137 (21new116regression),47preflight77inputs118deps and cleanup. Fixed Ubuntu readonly observed7system dependency names/cp314 extension and unchangedPython, no imports/install; originalBASE absent_unverified. Exact real CLI tool-entry canary and protected checker launcher SOURCE preparation active, no actual native delivery.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -3783,7 +3802,11 @@ checker transport、强停止观察、HTTP/DOM为明确替身，无真实checker
           "docs/v4/evidence/native-controlled-delivery-20261207/reader/runtime/independent-final/REPORT.md",
           "docs/v4/evidence/native-controlled-delivery-20261207/completion/python-runtime/independent-final/REPORT.md",
           "docs/v4/evidence/native-controlled-delivery-20261207/completion/js-runtime/independent-final/REPORT.md",
-          "docs/v4/evidence/native-controlled-delivery-20261207/service/actual/REPORT.md"
+          "docs/v4/evidence/native-controlled-delivery-20261207/service/actual/REPORT.md",
+          "docs/v4/evidence/native-user-service-20261207/README.md",
+          "docs/v4/evidence/native-user-service-20261207/FILE-MANIFEST.json",
+          "docs/v4/evidence/native-user-service-20261207/runtime/r2/independent-final/REPORT.md",
+          "docs/v4/evidence/native-user-service-20261207/dependency-read/independent-result/REPORT.md"
         ]
       }
     },
@@ -4608,7 +4631,7 @@ checker transport、强停止观察、HTTP/DOM为明确替身，无真实checker
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "63449220e073c3f041ce09f323752d81ffc335034a4e5bd5ea750b2e9aeac569",
+    "task_basis_sha256": "f63a5b236bec229a2fe4c9f290c5d91770c1f5a47215440c64b98252eb2cf958",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4678,7 +4701,11 @@ checker transport、强停止观察、HTTP/DOM为明确替身，无真实checker
       "docs/v4/evidence/native-controlled-delivery-20261207/reader/runtime/independent-final/REPORT.md",
       "docs/v4/evidence/native-controlled-delivery-20261207/completion/python-runtime/independent-final/REPORT.md",
       "docs/v4/evidence/native-controlled-delivery-20261207/completion/js-runtime/independent-final/REPORT.md",
-      "docs/v4/evidence/native-controlled-delivery-20261207/service/actual/REPORT.md"
+      "docs/v4/evidence/native-controlled-delivery-20261207/service/actual/REPORT.md",
+      "docs/v4/evidence/native-user-service-20261207/README.md",
+      "docs/v4/evidence/native-user-service-20261207/FILE-MANIFEST.json",
+      "docs/v4/evidence/native-user-service-20261207/runtime/r2/independent-final/REPORT.md",
+      "docs/v4/evidence/native-user-service-20261207/dependency-read/independent-result/REPORT.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [

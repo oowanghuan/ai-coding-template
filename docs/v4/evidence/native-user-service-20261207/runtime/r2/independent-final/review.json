@@ -1,0 +1,778 @@
+{
+  "format": "independent-runtime-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "GO_LIMITED_137_CONTRACT_OBSERVATIONS",
+  "source_commit": "33f110abe381834a8a1811ebd4677e196faaf8db",
+  "controller_sha256": "68217f0cd2502542d561cd74cde4f64bbb65c048589a7718291301c546e51eeb",
+  "input_manifest_sha256": "a98e47aaedc4a7df7c9ad302b15b359357ac9c8599cd1d467698a2f41198c522",
+  "preexecution_review_sha256": "5b3af401d3ab613d5e36582f599dcecd45af7a546ddb7a36d94d5142f26ff740",
+  "author_journal_sha256": "30ce477630484a5ae976df148e565e709a17c90cb12ab44371b68088fbfe3c5c",
+  "independent_journal_sha256": "d22ae71be82192d2e761bc631bc4533363645ba4ede201883a73a7044ba100ec",
+  "original_failed_journal_sha256": "670aebf7658e959d6d1243f706145aa41d66f8957221df0abbebb074e1c41da9",
+  "started_at": "2026-12-07T16:28:56.503643+00:00",
+  "finished_at": "2026-12-07T16:29:04.751955+00:00",
+  "harness_elapsed_seconds": 6.506,
+  "unique_cases": 137,
+  "new_cases": 21,
+  "affected_regressions": 116,
+  "roles": 2,
+  "double_counted": false,
+  "independent_passed": 137,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "preflight_checks_passed": 47,
+  "cached_dependency_payloads": 118,
+  "input_payloads_unchanged": 77,
+  "raw_streams_rehashed": 40,
+  "steps_returned_zero": 20,
+  "unknown_steps": 0,
+  "inner_children_gone": true,
+  "inner_temp_cleanup": true,
+  "outer_cleanup_confirmed": true,
+  "original_seed_never_started": true,
+  "original_case_stopped_pid_zero": true,
+  "removal_return_evidence": true,
+  "post_delete_absence_observed": false,
+  "ids": {
+    "cid": "7670a287541aa2fae56c1b8042eb25c8b52a6e6a11ca2af3a35994877f6e3b7e",
+    "seed_cid": "4dbe9b048e90fb494e6480d4cb81bc55f4570b8206e617e75ce161487a69015b",
+    "derived_image": "sha256:b466befaa83f1f166f450a44259993a6ed20ee12f68f8d0585099c8f728272fd",
+    "ownership_nonce": "f050e6abbd614a25a6b68e64e0927a1f"
+  },
+  "original_r1_unused_independent_preserved": true,
+  "original_r1_failure_preserved": true,
+  "scope": "Owned Git/Store/fixed Python capture/checkpoint and original fork fixtures in cached isolated container; native service/cgroup/kernel/DBus/checker child/provider/HTTP listener mocked.",
+  "native_runtime_admitted": false,
+  "engineering_accepted": false,
+  "source_stop_verified": false,
+  "unit_cases": [
+    {
+      "name": "test_native_user_service.NativeUserServiceDomainTests.test_changed_properties_or_generation_not_accepted_as_current",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceDomainTests.test_child_deadline_is_minimum_of_original_grant_and_service",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceDomainTests.test_layout_mainpid_membership_or_creator_drift_even_with_new_raw_pin_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceDomainTests.test_old_v1_parent_and_receipt_remain_explicit",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceDomainTests.test_registration_v2_pins_original_service_files_without_changing_fixed_command",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceDomainTests.test_v1_cannot_carry_service_and_v2_cannot_omit_it",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceDomainTests.test_v2_complete_original_records_still_not_strong_recovery",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceDomainTests.test_v2_missing_layout_or_changed_original_raw_rejected",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceCompositionTests.test_fixed_layout_journal_before_effect_and_four_records_retained",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceCompositionTests.test_layout_response_loss_retains_intent_inode_and_never_adopts",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceCompositionTests.test_no_serving_boundary_no_layout_or_listener",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceCompositionTests.test_old_cross_delegation_membership_refused_before_intent",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceCompositionTests.test_previous_layout_intent_blocks_before_move_and_no_new_id",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceCompositionTests.test_product_entry_composes_original_native_console_without_automatic_operations",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceCompositionTests.test_session_deadline_fork_generation_drift_refuse_new_actions",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceCompositionTests.test_wrong_pin_or_expired_original_observation_has_no_layout_effect",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceCheckerInputsTests.test_explicit_service_inputs_parse_without_starting_checker",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceCheckerInputsTests.test_missing_service_layout_pin_or_self_stop_assertion_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceCheckerInputsTests.test_service_input_cannot_downgrade_manifest_or_observation",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceCaptureTests.test_v2_capture_to_checker_producer_and_reader_keeps_source_unknown",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_user_service.NativeUserServiceCaptureTests.test_v2_changed_original_layout_prevents_result_read_no_recovery_or_submit",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_arbitrary_pid_cannot_join",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_barrier_exact_release_and_eof",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_barrier_extra_bytes_and_partial_eof_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_barrier_parent_eof_without_release",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_barrier_timeout_does_not_read",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_boolean_alias_cannot_mint_stopped_or_admitted",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_changed_original_domain_identity_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_duplicate_json_field_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_events_rejects_duplicate_and_unknown_keys",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_executor_configuration_has_no_invocation_hash_cycle",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_expired_spawn_never_forks",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_fixed_argv_no_shell_systemd_or_arbitrary_command",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_fixed_prompt_pin_cannot_be_replaced",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_fsync_failure_prevents_cgroup_creation",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_missing_stop_or_removal_receipt_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_monitor_always_stops_original_domain_even_on_wait_error",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_original_intent_cannot_be_replaced",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_populated_or_nonterminal_wait_status_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_registration_exact_original_identity",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_registration_pin_mismatch_before_effect",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_registration_rejects_extra_boolean_epoch_and_wrong_workspace",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_regular_reader_rejects_symlink",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_release_failure_always_closes_without_sending",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_standalone_entry_is_disabled_without_exact_fixed_argv",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup.NativeCgroupTests.test_synthetic_receipt_never_becomes_recovery_admission",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeStopIntegrationTests.test_authority_revocation_routes_same_scope",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeStopIntegrationTests.test_captured_both_streams_survive_native_stop_failure",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeStopIntegrationTests.test_default_none_retains_existing_owned_process_stop",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeStopIntegrationTests.test_eof_wait_timeout_routes_same_scope_without_extra_wait_budget",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeStopIntegrationTests.test_explicit_stop_uses_original_scope_before_owned_wrapper_exit",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeStopIntegrationTests.test_external_stop_without_child_wait_keeps_invocation_unknown",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeStopIntegrationTests.test_natural_exit_still_requires_original_domain_receipt",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeStopIntegrationTests.test_output_limit_routes_same_scope",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeStopIntegrationTests.test_partial_capture_collision_preserves_old_bytes_and_other_stream",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeStopIntegrationTests.test_popen_error_without_owned_handle_does_not_guess_domain",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeStopIntegrationTests.test_scope_failure_does_not_add_another_wait_budget",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeStopIntegrationTests.test_supervision_error_preserves_unknown_and_uses_scope_once",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeStopIntegrationTests.test_supervisor_failure_does_not_repeat_scope_cleanup_budget",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeStopIntegrationTests.test_thread_initialization_error_calls_scope_for_actual_owned_handle",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeStopIntegrationTests.test_wall_timeout_routes_same_scope",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeExternalStopTests.test_domain_close_error_does_not_skip_owned_wrapper_or_result",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeExternalStopTests.test_existing_unknown_stop_intent_does_not_send_again",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeExternalStopTests.test_lost_wrapper_external_empty_is_never_child_wait",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeExternalStopTests.test_missing_original_creation_cannot_kill_or_adopt_a_group",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_stop.NativeExternalStopTests.test_original_complete_receipt_does_not_signal",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_composition.NativeCgroupCompositionTests.test_changed_expiry_does_not_replace_original_registration",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_composition.NativeCgroupCompositionTests.test_document_scope_cannot_register_coding_boundary",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_composition.NativeCgroupCompositionTests.test_expired_original_request_cannot_create_registration",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_composition.NativeCgroupCompositionTests.test_original_assignment_binds_existing_executor_and_finite_expiry",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_composition.NativeCgroupCompositionTests.test_restore_identical_bytes_does_not_renew_or_rewrite",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_composition.NativeCgroupCompositionTests.test_trusted_composition_does_not_create_launch_registration",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_composition.NativeCgroupCompositionTests.test_untrusted_extra_deployment_fields_rejected",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_cgroup_composition.NativeCgroupCompositionTests.test_wrong_external_review_does_not_create_registration",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_capture.NativeCaptureTests.test_actual_preservation_and_exact_eight_parser_inputs",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_capture.NativeCaptureTests.test_actual_shape_restores_capture_and_rejects_changed_original_operations",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_capture.NativeCaptureTests.test_artifact_symlink_is_not_followed",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_capture.NativeCaptureTests.test_capture_itself_is_preservation_not_new_execution_after_expiry",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_capture.NativeCaptureTests.test_changed_export_refuses_replay_without_store_write",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_capture.NativeCaptureTests.test_complete_replay_after_expiry_has_no_store_or_preserve_effect",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_capture.NativeCaptureTests.test_domain_or_original_reservation_drift_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_capture.NativeCaptureTests.test_empty_or_path_operation_ids_rejected",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_capture.NativeCaptureTests.test_export_cannot_nest_original_invocation_control",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_capture.NativeCaptureTests.test_fixed_artifact_limit_accepts_65536_rejects_65537",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_capture.NativeCaptureTests.test_interrupted_export_not_adopted_and_original_checkpoint_retained",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_capture.NativeCaptureTests.test_partial_and_missing_raw_records_never_become_complete",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_capture.NativeCaptureTests.test_raw_hash_mismatch_refused_before_native_config",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_capture.NativeCaptureTests.test_real_source_reader_original_files_and_domain_chain",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_capture.NativeCaptureTests.test_second_sources_drift_refused_before_preserve",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_capture.NativeCaptureTests.test_wrong_oracle_review_and_overlapping_roots_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_actual_capture_producer_consumer_preserves_original_state",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_case_original_command_input_and_output_binding",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_changed_original_eight_inputs_fail_capture_replay",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_drift_during_final_original_capture_recheck_rejected",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_duplicate_and_extra_result_fields_rejected",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_last_determinate_business_failure_remains_failed",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_last_unknown_is_not_six_case_completion",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_missing_extra_and_unknown_files_rejected",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_original_identity_and_capture_checkpoint_cannot_be_substituted",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_output_directory_replaced_after_construction_rejected",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_oversized_raw_rejected_before_business_interpretation",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_protected_root_overlap_rejected",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_read_only_repeat_and_stable_spec_binding",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_symlink_hardlink_and_fifo_fail_closed",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_truncated_stdout_and_status_are_not_accepted",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_unknown_process_tool_failure_and_bool_types_rejected",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_check_result.NativeCheckResultTests.test_wrong_result_pin_and_invented_pass_summary_rejected",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_bootstrap.ConsoleBootstrapTests.test_binding_mismatch_constructor_failure_releases_lock_without_rewriting_inputs",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_bootstrap.ConsoleBootstrapTests.test_complete_attempt_without_receipt_remains_blocked_after_reopen",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_bootstrap.ConsoleBootstrapTests.test_directory_or_lock_inode_replacement_blocks_live_controller",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_bootstrap.ConsoleBootstrapTests.test_final_directory_fsync_failure_never_writes_store_and_reopened_attempt_stays_blocked",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_bootstrap.ConsoleBootstrapTests.test_fork_cannot_use_controller_and_child_close_does_not_unlock_parent",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_bootstrap.ConsoleBootstrapTests.test_lifecycle_lock_contends_and_close_preserves_lock_inode",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_bootstrap.ConsoleBootstrapTests.test_missing_history_is_not_fresh_and_fresh_never_overwrites_history",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_bootstrap.ConsoleBootstrapTests.test_noncanonical_or_duplicate_json_and_private_file_mode_are_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_bootstrap.ConsoleBootstrapTests.test_preserve_failure_retains_tail_and_never_reaches_store_change",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_bootstrap.ConsoleBootstrapTests.test_prewrite_repreview_is_append_only_and_old_handle_is_invalid",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_bootstrap.ConsoleBootstrapTests.test_real_store_journey_reopens_exact_requests_without_worker_or_new_authority_store",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_bootstrap.ConsoleBootstrapTests.test_recovery_rejects_missing_sequence_bad_hash_and_uncommitted_tail",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_bootstrap.ConsoleBootstrapTests.test_rolled_back_tip_cannot_hide_retained_later_version",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_bootstrap.ConsoleBootstrapTests.test_successful_preservation_fsyncs_file_and_directory_before_true",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_bootstrap.ConsoleBootstrapTests.test_symlink_hardlink_insecure_directory_and_project_artifacts_refused",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_console.NativeConsoleCompositionTests.test_body_error_is_not_suppressed_by_boundary",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_console.NativeConsoleCompositionTests.test_capability_returned_only_once_and_never_in_assets",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_console.NativeConsoleCompositionTests.test_finite_poll_limit_and_invalid_budget",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_console.NativeConsoleCompositionTests.test_install_restore_failure_does_not_bind_or_retry",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_console.NativeConsoleCompositionTests.test_invalid_port_or_partial_launcher_refused_without_effects",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_console.NativeConsoleCompositionTests.test_lifetime_closes_listener_before_original_app_and_boundary",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_console.NativeConsoleCompositionTests.test_listener_failure_closes_original_app_without_retry",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_console.NativeConsoleCompositionTests.test_missing_boundary_refused_before_assets_or_installation",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_console.NativeConsoleCompositionTests.test_no_fixture_execution_or_installation_api_exposed",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_console.NativeConsoleCompositionTests.test_original_authorization_forwarded_without_manufacture",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_console.NativeConsoleCompositionTests.test_original_installation_inputs_default_execution_disabled",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_console.NativeConsoleCompositionTests.test_original_launcher_worker_forwarded_together",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_console.NativeConsoleCompositionTests.test_stop_only_stops_accepts",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_console.NativeConsoleCompositionTests.test_trusted_capture_and_completion_facade_preserve_dependencies",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_console.NativeConsoleCompositionTests.test_trusted_facade_refuses_closed_or_inherited_lifetime",
+      "outcome": "passed",
+      "passed": true
+    }
+  ],
+  "raw_sha256": {
+    "00.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "00.stdout.log": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+    "01.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01.stdout.log": "59e3128fe9c73852074e64a48d26c5074015ea5bf61da71655dc7ff7b57c21a4",
+    "02.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "02.stdout.log": "895f0dcc7229cb09e0eec2e6a0c04ff9abaeddcb38dacff2f2e066ec7557eb0b",
+    "03.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "03.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "04.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "04.stdout.log": "895f0dcc7229cb09e0eec2e6a0c04ff9abaeddcb38dacff2f2e066ec7557eb0b",
+    "05.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "05.stdout.log": "12d5c7f14e542911131e6e62381ac5991936ff07f719faf1b7dd50b9553649f2",
+    "06.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "06.stdout.log": "ebd3340fe8c14cc79af2b3892b4c1056f5f4594c828e46731a3da304d631aad1",
+    "07.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "07.stdout.log": "d8348212cb9ed88ef6877bb00b09322f8f11a5fe613e2a8326400fb25ff8f22d",
+    "08.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "08.stdout.log": "895f0dcc7229cb09e0eec2e6a0c04ff9abaeddcb38dacff2f2e066ec7557eb0b",
+    "09.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "09.stdout.log": "a1b6a9019b219bc0049d2b3d1e955665c7c2a6f8430f7f569ddd46334534e1a4",
+    "10.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "10.stdout.log": "2112cfbaafd081b0d9cbcda856ec8f9a1a1e88b4d3e2e9732bf6988c08b39c8e",
+    "11.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "11.stdout.log": "2112cfbaafd081b0d9cbcda856ec8f9a1a1e88b4d3e2e9732bf6988c08b39c8e",
+    "12.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "12.stdout.log": "ac7f237b176b2188f39cb1a08ac731ebe077ca6b7588ada34c45c1a798aa54cc",
+    "13.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "13.stdout.log": "28b25d2b90b2dcbe2df434bff2dd8c6a3261f81f8c51bdb4cbf7e64cacf5985d",
+    "14.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "14.stdout.log": "28b25d2b90b2dcbe2df434bff2dd8c6a3261f81f8c51bdb4cbf7e64cacf5985d",
+    "15.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "15.stdout.log": "a1b6a9019b219bc0049d2b3d1e955665c7c2a6f8430f7f569ddd46334534e1a4",
+    "16.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "16.stdout.log": "895f0dcc7229cb09e0eec2e6a0c04ff9abaeddcb38dacff2f2e066ec7557eb0b",
+    "17.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "17.stdout.log": "59e3128fe9c73852074e64a48d26c5074015ea5bf61da71655dc7ff7b57c21a4",
+    "18.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "18.stdout.log": "d8348212cb9ed88ef6877bb00b09322f8f11a5fe613e2a8326400fb25ff8f22d",
+    "19.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "19.stdout.log": "1c60e793b3cee84788df4d2c6baa4bcbcf5cd36c40efc5c384200916392c4a1a"
+  }
+}

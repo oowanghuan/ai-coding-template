@@ -1,0 +1,78 @@
+{
+  "format": "independent-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "GO_LIMITED_SOURCE",
+  "source_manifest_sha256": "e41c9348fd1a1027427aec44baf9fede79dfe95c6de5fc66783470dca92889a2",
+  "files": [
+    {
+      "path": "framework/adapters/native_cgroup.py",
+      "sha256": "a717075babb57bef2bf73bb204a762b3cbaf788d6788a7d479ef85669f881d8d",
+      "size": 51613,
+      "ast_parse": true
+    },
+    {
+      "path": "framework/lite/native_user_service.py",
+      "sha256": "3077dbfd46d76576c01c12219a7b2cdf5d41aa55de75bb41b2e69e0807d2d995",
+      "size": 14111,
+      "ast_parse": true
+    },
+    {
+      "path": "framework/lite/console_native.py",
+      "sha256": "4606d8f6a4806c02bf19b1f6295703ed0d3916fa41a557f4de0d8d7bc3755a85",
+      "size": 34197,
+      "ast_parse": true
+    },
+    {
+      "path": "framework/lite/native_capture.py",
+      "sha256": "e2b67be15202353d7a3d2a5e0bf8808f89aa8f2cd67fa7db5b2c37364fd2be37",
+      "size": 25996,
+      "ast_parse": true
+    },
+    {
+      "path": "framework/lite/native_check_result.py",
+      "sha256": "cc73849e353230de82c64393620cfd7505506a87a0470d90003b2fda1e044459",
+      "size": 13698,
+      "ast_parse": true
+    },
+    {
+      "path": "framework/quality/expense_checker.py",
+      "sha256": "ddcdc61981200a743cc10f7648bf0c5389fe61a8d3e139aadd4499281c976c25",
+      "size": 24929,
+      "ast_parse": true
+    },
+    {
+      "path": "tests/console/test_native_user_service.py",
+      "sha256": "dbcc732999c3975e0193e54a736e4a7bf19e27b46347bd23d995db9d929896c9",
+      "size": 23510,
+      "ast_parse": true
+    }
+  ],
+  "prepared_methods": 21,
+  "prepared_groups": {
+    "domain": 8,
+    "composition": 8,
+    "checker_inputs": 3,
+    "capture_reader": 2
+  },
+  "test_status": "NOT_RUN",
+  "candidate_imported": false,
+  "candidate_executed": false,
+  "runtime_admitted": false,
+  "v1_explicit_branch_preserved": true,
+  "v2_original_layout_records": 4,
+  "v2_original_child_records": 12,
+  "v2_combined_raw_records": 16,
+  "checker_inputs": 8,
+  "strong_recovery_proven": false,
+  "engineering_accepted": false,
+  "findings": [],
+  "pending": [
+    "Commit binding",
+    "Exact isolated test harness and domain review",
+    "Externally produced original manager generation/deployment",
+    "Actual larger service and live exec/code_mode_host boundary",
+    "Protected checker UID/filesystem domain",
+    "Strong original writer-exclusion observation",
+    "Full original native delivery acceptance"
+  ]
+}

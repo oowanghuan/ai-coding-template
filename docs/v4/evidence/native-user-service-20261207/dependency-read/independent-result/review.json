@@ -1,0 +1,57 @@
+{
+  "format": "independent-readonly-result-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "GO_LIMITED_METADATA_RECONCILIATION",
+  "originals": {
+    "inspect-dependencies.py": "54f856326381e235fe91df038c1f8ef1101f825c85cb5aff526312ad3b9d108b",
+    "run-read.py": "88d2947f2fa3e9fffbe2a7f281055dd3ec14f9ecd71a26b178afdb49be16f654",
+    "readonly-intent.json": "357f5064996e5d5278b5bf2ddfb835ed9fd4e60825fd8b44730ad6161398c7fa",
+    "readonly-result.json": "648bd81d6d3ff4bee937c838a8a40dde948683553557c9a3cf1aa6c7594738fa",
+    "readonly-stdout.log": "8f36eed30de4d89354e7f05d8da5d260a1d9c4643fd86e3f83cd58faf1549ce2",
+    "readonly-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "started_at": "2026-12-07T16:25:33.487429+00:00",
+  "finished_at": "2026-12-07T16:25:42.666393+00:00",
+  "exit_code": 0,
+  "stdout_bytes": 2826,
+  "stderr_bytes": 0,
+  "observed_python": "3.14.4 (main, Jun 18 2026, 14:25:02) [GCC 15.2.0]",
+  "python_sha256": "b8d8288faefdd300201f43fcf00f6f539a27218eeed3a3dff5ab10b9c4c99700",
+  "system_site_entries": [
+    "attr",
+    "attrs",
+    "jsonschema",
+    "jsonschema_specifications",
+    "referencing",
+    "rpds",
+    "typing_extensions.py"
+  ],
+  "rpds_extension": {
+    "rpds.cpython-314-x86_64-linux-gnu.so": {
+      "file": {
+        "device": 64512,
+        "directory": false,
+        "inode": 1601672,
+        "mode": 420,
+        "regular": true,
+        "size": 776672,
+        "state": "observed",
+        "symlink": false,
+        "uid": 0
+      },
+      "sha256": "f1da8f85c5da2e29b73b09cee9b4c900d7dda3d43b95d8b82e79097346050fa9"
+    }
+  },
+  "base": "absent_unverified",
+  "installation": "absent_unverified",
+  "dependency_import_attempted": false,
+  "remote_write_requested": false,
+  "ssh_repeated_by_reviewer": false,
+  "compatibility_or_runtime_admitted": false,
+  "limitations": [
+    "Filesystem metadata/hash observation only, not successful imports or complete dependency pin set.",
+    "Only fixed inspected BASE/installation absence; not whole-machine unused or another Store absent.",
+    "No installation, website, provider, service, permissions or protected checker validation."
+  ],
+  "findings": []
+}

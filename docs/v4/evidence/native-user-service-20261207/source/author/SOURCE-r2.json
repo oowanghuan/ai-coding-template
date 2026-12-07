@@ -1,0 +1,101 @@
+{
+  "format": "native-user-service-source/1",
+  "recorded_at": "2026-12-07T16:04:14.507587+00:00",
+  "baseline_head": "e5b61a335f346a70d0c7d9fd9b57212f60aaabc6",
+  "files": [
+    {
+      "path": "framework/adapters/native_cgroup.py",
+      "sha256": "a717075babb57bef2bf73bb204a762b3cbaf788d6788a7d479ef85669f881d8d",
+      "size": 51613,
+      "ast_parse": true
+    },
+    {
+      "path": "framework/lite/native_user_service.py",
+      "sha256": "3077dbfd46d76576c01c12219a7b2cdf5d41aa55de75bb41b2e69e0807d2d995",
+      "size": 14111,
+      "ast_parse": true
+    },
+    {
+      "path": "framework/lite/console_native.py",
+      "sha256": "4606d8f6a4806c02bf19b1f6295703ed0d3916fa41a557f4de0d8d7bc3755a85",
+      "size": 34197,
+      "ast_parse": true
+    },
+    {
+      "path": "framework/lite/native_capture.py",
+      "sha256": "e2b67be15202353d7a3d2a5e0bf8808f89aa8f2cd67fa7db5b2c37364fd2be37",
+      "size": 25996,
+      "ast_parse": true
+    },
+    {
+      "path": "framework/lite/native_check_result.py",
+      "sha256": "cc73849e353230de82c64393620cfd7505506a87a0470d90003b2fda1e044459",
+      "size": 13698,
+      "ast_parse": true
+    },
+    {
+      "path": "framework/quality/expense_checker.py",
+      "sha256": "ddcdc61981200a743cc10f7648bf0c5389fe61a8d3e139aadd4499281c976c25",
+      "size": 24929,
+      "ast_parse": true
+    },
+    {
+      "path": "tests/console/test_native_user_service.py",
+      "sha256": "7af33ebf7613eb076026abee0f2a15f11f5ed7377993801ff6076ed979cc0855",
+      "size": 23955,
+      "ast_parse": true
+    }
+  ],
+  "prepared_methods": 21,
+  "case_ids": [
+    "NativeUserServiceDomainTests.test_old_v1_parent_and_receipt_remain_explicit",
+    "NativeUserServiceDomainTests.test_v2_complete_original_records_still_not_strong_recovery",
+    "NativeUserServiceDomainTests.test_v2_missing_layout_or_changed_original_raw_rejected",
+    "NativeUserServiceDomainTests.test_v1_cannot_carry_service_and_v2_cannot_omit_it",
+    "NativeUserServiceDomainTests.test_layout_mainpid_membership_or_creator_drift_even_with_new_raw_pin_refused",
+    "NativeUserServiceDomainTests.test_changed_properties_or_generation_not_accepted_as_current",
+    "NativeUserServiceDomainTests.test_child_deadline_is_minimum_of_original_grant_and_service",
+    "NativeUserServiceDomainTests.test_registration_v2_pins_original_service_files_without_changing_fixed_command",
+    "NativeUserServiceCompositionTests.test_fixed_layout_journal_before_effect_and_four_records_retained",
+    "NativeUserServiceCompositionTests.test_previous_layout_intent_blocks_before_move_and_no_new_id",
+    "NativeUserServiceCompositionTests.test_layout_response_loss_retains_intent_inode_and_never_adopts",
+    "NativeUserServiceCompositionTests.test_wrong_pin_or_expired_original_observation_has_no_layout_effect",
+    "NativeUserServiceCompositionTests.test_old_cross_delegation_membership_refused_before_intent",
+    "NativeUserServiceCompositionTests.test_product_entry_composes_original_native_console_without_automatic_operations",
+    "NativeUserServiceCompositionTests.test_no_serving_boundary_no_layout_or_listener",
+    "NativeUserServiceCompositionTests.test_session_deadline_fork_generation_drift_refuse_new_actions",
+    "NativeUserServiceCheckerInputsTests.test_explicit_service_inputs_parse_without_starting_checker",
+    "NativeUserServiceCheckerInputsTests.test_service_input_cannot_downgrade_manifest_or_observation",
+    "NativeUserServiceCheckerInputsTests.test_missing_service_layout_pin_or_self_stop_assertion_refused",
+    "NativeUserServiceCaptureTests.test_v2_capture_to_checker_producer_and_reader_keeps_source_unknown",
+    "NativeUserServiceCaptureTests.test_v2_changed_original_layout_prevents_result_read_no_recovery_or_submit"
+  ],
+  "candidate_imported": false,
+  "candidate_executed": false,
+  "test_status": "R2 NOT_RUN; R1 actual137 had135passed2fixture errors, original records retained",
+  "service_started": false,
+  "provider_called": false,
+  "runtime_admitted": false,
+  "original_v1_parent_preserved": true,
+  "service_resource_proposal": {
+    "pids": 96,
+    "memory_bytes": 2684354560,
+    "runtime_seconds": 900,
+    "timeout_stop_seconds": 8
+  },
+  "child_limits_preserved": {
+    "pids": 64,
+    "memory_bytes": 2147483648,
+    "ordinary_seconds_max": 240
+  },
+  "pending": [
+    "Exact external manager generation observation and source deployment",
+    "Actual service96/2560MiB live CLI/code_mode_host boundary review and canaries",
+    "Protected checker runtime and original writer-exclusion observer evidence",
+    "Website whole native first-delivery runtime validation"
+  ],
+  "revision": "R2 fixture-only",
+  "cause": "Original composition fixture used the container harness PID1 as a synthetic host service MainPID; product correctly rejects MainPID<=1.",
+  "r1_result_path": "native-user-service-validation/author-run/12.stdout.log",
+  "r1_result_sha256": "049d526cd120c418dc84a5a8c294bbf325f1a1974f924021754e845dbabd9212"
+}
