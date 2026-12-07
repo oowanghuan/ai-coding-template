@@ -21,6 +21,8 @@ from framework.lite.native_capture import (
     NativeCaptureBridge, INPUT_NAMES, private_directory, validate_observation,
 )
 from framework.quality import expense_checker as checker
+from framework.quality import expense_checker_launcher as launcher
+from framework.quality import expense_checker_single as single
 from framework.local.storage import fingerprint
 
 LOGICAL_OUTPUT = Path('/output/expense-check')
@@ -54,6 +56,7 @@ class _Reads:
         self.files = {}
         self.directories = {}
         self.total = 0
+        self.max_files = 80
 
     def directory(self, path, names):
         before = checker.directory(path)
@@ -76,7 +79,7 @@ class _Reads:
             require(self.files[path] == (raw, current, limit))
         else:
             self.total += len(raw)
-            require(self.total <= MAX_TOTAL and len(self.files) < 80)
+            require(self.total <= MAX_TOTAL and len(self.files) < self.max_files)
             self.files[path] = (raw, current, limit)
         return raw
 
@@ -168,17 +171,46 @@ class NativeCheckResultReader:
         reads = _Reads()
         manifest, oracle = self._inputs(reads, request, result)
         reads.directory(self.output, {'intent.json', 'result.json', *checker.IDS})
-        intent = checker.parsed(reads.read(self.output / 'intent.json'))
-        require(same(intent, dict(format='expense-check-intent/1', manifest_sha256=result['input_manifest_sha256'],
-                                 original=manifest, cases=list(checker.IDS), state='attempted')))
         report_raw = reads.read(self.output / 'result.json')
         require(checker.digest(report_raw) == expected_result_sha256)
         report = checker.parsed(report_raw)
+        require(type(report) is dict and report.get('format') in ('expense-check-result/1','expense-check-result/2'))
+        version=report['format'].rsplit('/',1)[1]
+        registration={}
+        if version=='2':
+            reads.max_files=96  # Six original domain/gate receipts plus fixed registration/source bytes.
+            config_raw=reads.read(launcher.CONFIG)
+            pin=checker.digest(config_raw);config=checker.parsed(config_raw)
+            require(report.get('registration_sha256')==pin and type(config) is dict
+                and set(config)=={'format','operation_id','capture_relative_path','capture_request_sha256','capture_result_sha256',
+                    'capture_files_sha256','input_manifest_sha256','inputs_sha256','checker_sha256','launcher_sha256',
+                    'single_sha256','review_sha256','created_at','expires_at'}
+                and config['format']=='protected-expense-launch/2'
+                and config['operation_id']==request['operation_id'] and config['capture_relative_path']==result['relative_path']
+                and config['input_manifest_sha256']==result['input_manifest_sha256']
+                and 0<launcher.timestamp(config['expires_at'])-launcher.timestamp(config['created_at'])<=180
+                and type(config['inputs_sha256']) is dict and set(config['inputs_sha256'])==INPUT_NAMES
+                and all(type(v) is str and checker.HASH.fullmatch(v) for k,v in config.items()
+                        if k.endswith('_sha256') and k!='inputs_sha256'))
+            original=self.bridge.export_root/result['relative_path']
+            for name,key in [('intent.json','capture_request_sha256'),('result.json','capture_result_sha256'),('files.json','capture_files_sha256')]:
+                require(checker.digest(reads.read(original/name,4*checker.LIMIT))==config[key])
+            for name in sorted(INPUT_NAMES):
+                require(checker.digest(reads.read(original/'inputs'/name))==config['inputs_sha256'][name])
+            for path,key in [(launcher.LAUNCHER,'launcher_sha256'),(launcher.CHECKER,'checker_sha256'),
+                             (launcher.SINGLE,'single_sha256'),(launcher.REVIEW,'review_sha256')]:
+                require(checker.digest(reads.read(path))==config[key])
+            require(config['review_sha256']==checker.digest(self.bridge.review))
+            registration={'registration_sha256':pin}
+        intent = checker.parsed(reads.read(self.output / 'intent.json'))
+        require(same(intent, dict(format='expense-check-intent/'+version, manifest_sha256=result['input_manifest_sha256'],
+                                 original=manifest, cases=list(checker.IDS), state='attempted',**registration)))
         rows = []
         previous_finished = 0
         for case in oracle:
             root = self.output / case['id']
             names = {'input.csv', 'intent.json', 'stdout', 'stderr', 'bwrap-status', 'terminal.json', 'work'}
+            if version=='2':names|={'domain.json','namespace-observed.json','release-intent.json'}
             has_output = os.path.lexists(root / 'work/output.json')
             if has_output:
                 names.add('output.raw')
@@ -190,11 +222,28 @@ class NativeCheckResultReader:
             argv = case_intent.get('argv') if type(case_intent) is dict else None
             require(type(argv) is list and len(argv) > 2 and type(argv[2]) is str
                     and argv[2].isascii() and argv[2].isdecimal() and 0 < int(argv[2]) <= 1048576)
-            require(same(case_intent, dict(operation_id=manifest['operation_id'] + ':' + case['id'],
-                argv=checker.command(LOGICAL_OUTPUT / case['id'], int(argv[2])),
-                input_sha256=checker.digest(csv), state='attempted')))
+            if version=='1':
+                require(same(case_intent, dict(operation_id=manifest['operation_id'] + ':' + case['id'],
+                    argv=checker.command(LOGICAL_OUTPUT / case['id'], int(argv[2])),
+                    input_sha256=checker.digest(csv), state='attempted')))
+            else:
+                require(len(argv)>4 and type(argv[4]) is str and argv[4].isascii() and argv[4].isdecimal())
+                require(same(case_intent,dict(format='expense-case-intent/2',
+                    operation_id=manifest['operation_id']+':'+case['id'],registration_sha256=pin,
+                    argv=single.command(launcher.CAPTURES/config['capture_relative_path']/'inputs',
+                        launcher.OUTPUT/'expense-check'/case['id'],int(argv[4]),int(argv[2]),
+                        result['artifact_sha256'],checker.digest(csv),launcher.LAUNCHER,config['expires_at']),
+                    input_sha256=checker.digest(csv),state='attempted')))
             stdout, stderr = reads.read(root / 'stdout'), reads.read(root / 'stderr')
             status = reads.read(root / 'bwrap-status', 16384)
+            domain_binding={}
+            if version=='2':
+                domain_raw=reads.read(root/'domain.json');domain=checker.parsed(domain_raw)
+                single.validate_domain(domain,reads.read(root/'namespace-observed.json'),reads.read(root/'release-intent.json'),
+                    {'stdout':stdout,'stderr':stderr,'status':status},pin=pin,
+                    operation_id=manifest['operation_id']+':'+case['id'],case_id=case['id'],
+                    release_frame=launcher.RELEASE,parse=checker.parsed)
+                domain_binding={'domain_sha256':checker.digest(domain_raw)}
             output = reads.read(root / 'output.raw') if has_output else None
             if has_output:
                 require(reads.read(root / 'work/output.json') == output)
@@ -209,13 +258,13 @@ class NativeCheckResultReader:
             row = dict(case_id=case['id'], status=outcome, process=process,
                 stdout_sha256=checker.digest(stdout), stderr_sha256=checker.digest(stderr),
                 bwrap_status_sha256=checker.digest(status), stdout_size=len(stdout), stderr_size=len(stderr),
-                output_sha256=checker.digest(output) if output is not None else None)
+                output_sha256=checker.digest(output) if output is not None else None,**domain_binding)
             require(same(terminal, row))
             rows.append(row)
         passed = sum(row['status'] == 'passed' for row in rows)
-        require(same(report, dict(format='expense-check-result/1', manifest_sha256=result['input_manifest_sha256'],
+        require(same(report, dict(format='expense-check-result/'+version, manifest_sha256=result['input_manifest_sha256'],
             original=manifest, cases=rows, total=6, passed=passed, status='observed',
-            engineering_accepted=False, source_stop_verified=False, checker_domain_admission='not_asserted')))
+            engineering_accepted=False, source_stop_verified=False, checker_domain_admission='not_asserted',**registration)))
         reads.finish()
         require(same(self.bridge.replay(request=request, result=result), result)
                 and checker.directory(self.output) == self.output_identity)

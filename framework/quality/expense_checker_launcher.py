@@ -1,15 +1,18 @@
-"""Fixed protected expense-checker composition; SOURCE, not runtime admission.
+"""Fixed protected expense-checker versions; SOURCE, not runtime admission.
 
 Prospective trusted outside copy at ROOT/control/checker-launcher.py. Exactly
 one original capture, no arbitrary path/argv, no Store/grant/recovery operation.
-The eight original inputs enter the outer namespace read-only; only a separate
-empty output directory is writable. The existing checker gives each candidate
-case only its artifact/input/work, never the oracle or outer records.
+V1 retains its original nested outer-namespace contract and historical records.
+V2 keeps the fixed trusted stdlib checker outside and gates each of six separate
+case PID1 namespaces. Each case receives only artifact/input/work and the fixed
+gate entry, never the oracle or protected records. No v1 outer stop observation
+is accepted in place of v2's six original case stop observations.
 
 UID 1000 is the existing Ubuntu account, not a new account/permission change.
-Namespace UID remapping is not a substitute for actual isolation. Nested bwrap,
-AppArmor, descriptor closure, PID1 semantics and protected-file exclusion need
-an exact independently reviewed no-model canary before activating this source.
+Namespace UID remapping is not a substitute for actual isolation. Descriptor
+closure, PID1 parent-death, protected-file exclusion and the actual single-level
+boundary need exact independent no-model admission before activating v2. The
+host AppArmor/sysctl policy is unchanged. V1's nested failure is not retried.
 Existing/partial/unknown original attempts are never retried or assigned new IDs.
 """
 import hashlib
@@ -26,12 +29,14 @@ import stat
 import subprocess
 import sys
 import time
+import types
 from datetime import datetime, timezone
 
 ROOT=Path('/home/ubuntu/.local/state/v4-setup/native-first-delivery-checker-20261207')
 CONTROL=ROOT/'control'
 LAUNCHER=CONTROL/'checker-launcher.py'
 CHECKER=CONTROL/'expense_checker.py'
+SINGLE=CONTROL/'expense_checker_single.py'
 CONFIG=CONTROL/'launch.json'
 REVIEW=CONTROL/'checker-review.json'
 CAPTURES=ROOT/'captures'
@@ -119,7 +124,11 @@ def load(pin):
     fields={'format','operation_id','capture_relative_path','capture_request_sha256','capture_result_sha256',
         'capture_files_sha256','input_manifest_sha256','inputs_sha256','checker_sha256','launcher_sha256',
         'review_sha256','created_at','expires_at'}
-    require(type(config) is dict and set(config)==fields and config['format']=='protected-expense-launch/1')
+    require(type(config) is dict)
+    version=config.get('format')
+    require(version in ('protected-expense-launch/1','protected-expense-launch/2'))
+    if version=='protected-expense-launch/2':fields=fields|{'single_sha256'}
+    require(set(config)==fields)
     require(type(config['operation_id']) is str and re.fullmatch('[A-Za-z0-9_.:-]{1,160}',config['operation_id']))
     require(config['capture_relative_path']=='capture-'+sha(canonical(config['operation_id'])))
     for key in fields:
@@ -137,6 +146,9 @@ def load(pin):
     frozen={CONFIG:raw,REVIEW:read(REVIEW),CHECKER:read(CHECKER),LAUNCHER:read(LAUNCHER),
         capture/'intent.json':read(capture/'intent.json'),capture/'result.json':read(capture/'result.json'),
         capture/'files.json':read(capture/'files.json',4*LIMIT)}
+    if version=='protected-expense-launch/2':
+        frozen[SINGLE]=read(SINGLE)
+        require(sha(frozen[SINGLE])==config['single_sha256'])
     for path,key in ((REVIEW,'review_sha256'),(CHECKER,'checker_sha256'),(LAUNCHER,'launcher_sha256'),
             (capture/'intent.json','capture_request_sha256'),(capture/'result.json','capture_result_sha256'),
             (capture/'files.json','capture_files_sha256')):require(sha(frozen[path])==config[key])
@@ -209,6 +221,34 @@ def inside(gate_fd,pin):
               {'PATH':'/usr/bin','HOME':'/tmp','LANG':'C.UTF-8'})
 
 
+def inside_case(gate_fd,artifact_pin,input_pin,expires_at):
+    """V2 fixed case PID1: exact frame AND EOF before executing the artifact.
+
+    No oracle, receipt, Store, host path, arbitrary argv or module import is
+    available here. This is the only untrusted-code transition in v2.
+    """
+    require(sys.platform=='linux' and os.getpid()==1 and os.geteuid()!=0
+        and type(gate_fd) is int and gate_fd>=3
+        and all(type(pin) is str and HASH.fullmatch(pin) for pin in (artifact_pin,input_pin)))
+    expiry=timestamp(expires_at);require(time.time()<expiry)
+    end=time.monotonic()+5;raw=b''
+    try:
+        while time.monotonic()<end:
+            ready,_,_=select.select([gate_fd],[],[],max(0,end-time.monotonic()))
+            if not ready:raise TimeoutError('original case release absent')
+            part=os.read(gate_fd,len(RELEASE)+1-len(raw))
+            if not part:
+                require(raw==RELEASE);break
+            raw+=part;require(len(raw)<=len(RELEASE) and RELEASE.startswith(raw))
+        else:raise TimeoutError('original case release absent')
+    finally:os.close(gate_fd)
+    require(sha(read(Path('/case/expense_summary.py'),65536))==artifact_pin
+        and sha(read(Path('/case/input.csv')))==input_pin and time.monotonic()<end and time.time()<expiry)
+    os.execve(str(PYTHON),[str(PYTHON),'-I','-B','-S','/case/expense_summary.py',
+        '/case/input.csv','--output','/work/output.json'],
+        {'PATH':'/usr/bin','HOME':'/tmp','LANG':'C.UTF-8'})
+
+
 def proc_start(pid):
     require(type(pid) is int and pid>1)
     path=Path('/proc')/str(pid)/'stat'
@@ -265,6 +305,15 @@ def _platform():
 def run(pin):
     _platform()
     config,inputs,frozen=load(pin)
+    if config['format']=='protected-expense-launch/2':
+        # Only these two fixed, externally pinned trusted stdlib files execute
+        # outside the case namespace. Never compile/import the captured subject.
+        # Dedicated module instances keep repository imports and v1 globals intact.
+        checker=types.ModuleType('fixed_expense_checker')
+        exec(compile(frozen[CHECKER],str(CHECKER),'exec'),checker.__dict__)
+        single=types.ModuleType('fixed_expense_checker_single')
+        exec(compile(frozen[SINGLE],str(SINGLE),'exec'),single.__dict__)
+        return single.run(pin,config,inputs,frozen,checker,sys.modules[__name__])
     # These original exclusive files are not PMO state, nor a new attempt ID.
     require(not (ROOT/'launch-intent.json').exists() and not (ROOT/'launch-intent.json').is_symlink())
     deadline=time.monotonic()+min(90,timestamp(config['expires_at'])-time.time())
@@ -391,6 +440,9 @@ def main(argv=None):
     if len(argv)==4 and argv[0]=='/control/checker-launcher.py' and argv[1]=='inside':
         require(re.fullmatch('[0-9]+',argv[2]) is not None)
         inside(int(argv[2]),argv[3]);raise AssertionError('fixed checker exec returned')
+    if len(argv)==6 and argv[0]=='/control/checker-launcher.py' and argv[1]=='inside-case':
+        require(re.fullmatch('[0-9]+',argv[2]) is not None)
+        inside_case(int(argv[2]),argv[3],argv[4],argv[5]);raise AssertionError('fixed case exec returned')
     require(len(argv)==2 and argv[0]==str(LAUNCHER))
     for sig in (signal.SIGTERM,signal.SIGINT,signal.SIGHUP):signal.signal(sig,stop_requested)
     result=run(argv[1])

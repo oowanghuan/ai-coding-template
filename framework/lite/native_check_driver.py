@@ -17,6 +17,8 @@ import subprocess
 import time
 
 from framework.quality import expense_checker_launcher as launcher
+from framework.quality import expense_checker_single as single
+from framework.quality import expense_checker as checker
 from framework.lite.native_capture import NativeCaptureBridge
 from framework.lite.native_check_result import NativeCheckResultReader
 from framework.local.storage import fingerprint
@@ -25,6 +27,10 @@ from framework.core.protocol import timestamp
 
 LAUNCHER_SHA='41e7f659e0b9c1796b065c05b9036f7468a29914b6b831fdab1cf7b603fae409'
 CHECKER_SHA='ddcdc61981200a743cc10f7648bf0c5389fe61a8d3e139aadd4499281c976c25'
+# Final source pins are frozen after this SOURCE revision; v1 pins above retain
+# their original meaning. No v1 result is relabelled as single-level evidence.
+V2_LAUNCHER_SHA='57eb1d5fd13bf4fe70e6b986d328f27f6c2b6e99bd15b38f1e657be3dc88a0a5'
+SINGLE_SHA='dcfc53fdb91491e246f043d128dd87574433ef71fb1fdb3b9e50e9e92b0998ed'
 CALLER_INTENT=launcher.ROOT/'caller-intent.json'
 CALLER_RESULT=launcher.ROOT/'caller-result.json'
 CALLER_STREAMS={name:launcher.ROOT/('caller-'+name) for name in ('stdout','stderr')}
@@ -81,13 +87,17 @@ def validate_launch(request,spec):
         and request['caller_binding']==fingerprint(spec) and type(request['config']) is dict
         and digest(launcher.canonical(request['config']))==request['config_sha256'])
     config=request['config']
-    require(set(config)=={'format','operation_id','capture_relative_path','capture_request_sha256','capture_result_sha256',
+    version='2' if spec.get('format')=='native-protected-checker-deployment/2' else '1'
+    fields={'format','operation_id','capture_relative_path','capture_request_sha256','capture_result_sha256',
         'capture_files_sha256','input_manifest_sha256','inputs_sha256','checker_sha256','launcher_sha256',
-        'review_sha256','created_at','expires_at'} and config['format']=='protected-expense-launch/1'
+        'review_sha256','created_at','expires_at'}
+    if version=='2':fields|={'single_sha256'}
+    require(set(config)==fields and config['format']=='protected-expense-launch/'+version
         and type(config['operation_id']) is str and config['capture_relative_path']=='capture-'+digest(launcher.canonical(config['operation_id']))
         and config['launcher_sha256']==spec['launcher_sha256'] and config['checker_sha256']==spec['checker_sha256']
         and config['review_sha256']==spec['review_sha256']
         and type(config['inputs_sha256']) is dict and set(config['inputs_sha256'])==launcher.INPUTS)
+    if version=='2':require(config['single_sha256']==spec['single_sha256'])
     for key,value in config.items():
         if key.endswith('_sha256') and key!='inputs_sha256':require(type(value) is str and launcher.HASH.fullmatch(value))
     require(all(type(v) is str and launcher.HASH.fullmatch(v) for v in config['inputs_sha256'].values()))
@@ -95,6 +105,51 @@ def validate_launch(request,spec):
         <launcher.timestamp(config['expires_at'])<=launcher.timestamp(spec['expires_at'])
         and launcher.timestamp(config['expires_at'])<=launcher.timestamp(request['source_expires_at'])
         and launcher.timestamp(config['expires_at'])-launcher.timestamp(config['created_at'])<=90)
+
+
+def observed_single_cases(outer,request):
+    """Re-read each original v2 domain; never substitute a summary for v1 PID1.
+
+    This verifies protected recorder bytes. It is not a fresh kernel observation
+    or a source-writer fence; exact deployment admission remains external.
+    """
+    config=request['config'];pin=request['config_sha256'];retained={}
+    def read(path,limit=launcher.LIMIT):
+        raw=launcher.read(path,limit);require(path not in retained or retained[path]==raw)
+        retained[path]=raw;return raw
+    require(type(outer) is dict and set(outer)=={'format','registration_sha256','operation_id','state',
+        'controller_completed','input_hashes_unchanged','all_six_cases_stopped','case_domain_sha256',
+        'checker_result_sha256','failure','cleanup_errors','engineering_accepted','source_stop_verified','execution_admitted'}
+        and outer['format']=='protected-expense-observation/2' and outer['registration_sha256']==pin
+        and outer['operation_id']==config['operation_id'] and outer['state']=='process_observed'
+        and outer['controller_completed'] is True and outer['input_hashes_unchanged'] is True
+        and outer['all_six_cases_stopped'] is True and outer['failure'] is None and outer['cleanup_errors']==[]
+        and all(outer[k] is False for k in ('engineering_accepted','source_stop_verified','execution_admitted'))
+        and type(outer['case_domain_sha256']) is dict and set(outer['case_domain_sha256'])==set(checker.IDS))
+    require(launcher.canonical(launcher.parsed(read(launcher.ROOT/'launch-result.json')))==launcher.canonical(outer))
+    require(read(launcher.CONFIG)==launcher.canonical(config))
+    require(launcher.parsed(read(launcher.ROOT/'launch-intent.json'))==dict(format='protected-expense-intent/2',
+        registration_sha256=pin,registration=config,state='attempted'))
+    raw=read(launcher.OUTPUT/'expense-check/result.json');report=launcher.parsed(raw)
+    require(digest(raw)==outer['checker_result_sha256'] and type(report) is dict
+        and report.get('format')=='expense-check-result/2' and report.get('registration_sha256')==pin
+        and report.get('manifest_sha256')==config['input_manifest_sha256'] and report.get('status')=='observed'
+        and type(report.get('cases')) is list and len(report['cases'])==6
+        and [row.get('case_id') for row in report['cases']]==list(checker.IDS))
+    for row in report['cases']:
+        name=row['case_id'];root=launcher.OUTPUT/'expense-check'/name
+        domain_raw=read(root/'domain.json');domain=launcher.parsed(domain_raw)
+        require(digest(domain_raw)==outer['case_domain_sha256'][name]==row['domain_sha256']
+            and row['status'] in ('passed','failed') and launcher.parsed(read(root/'terminal.json'))==row)
+        streams={n:read(root/('bwrap-status' if n=='status' else n),16384 if n=='status' else launcher.LIMIT)
+                 for n in ('stdout','stderr','status')}
+        single.validate_domain(domain,read(root/'namespace-observed.json'),read(root/'release-intent.json'),streams,
+            pin=pin,operation_id=config['operation_id']+':'+name,case_id=name,release_frame=launcher.RELEASE,parse=launcher.parsed)
+        require(row['process']['exit_code']==launcher.parsed(streams['status'].splitlines()[1])['exit-code']
+            and row['process']['eof'] is True and row['process']['reaped'] is True
+            and row['process']['cleanup_errors']==[] and row['process']['stop_reason'] is None)
+    for path,raw in retained.items():require(launcher.read(path,4*launcher.LIMIT)==raw)
+    return outer['checker_result_sha256']
 
 
 class ProtectedCheckerCaller:
@@ -108,11 +163,15 @@ class ProtectedCheckerCaller:
     def __init__(self, *, original_deployment_bytes, expected_sha256):
         require(type(original_deployment_bytes) is bytes and digest(original_deployment_bytes)==expected_sha256)
         spec=launcher.parsed(original_deployment_bytes)
-        require(type(spec) is dict and set(spec)=={'format','launcher_sha256','checker_sha256','review_sha256','created_at','expires_at'}
-            and spec['format']=='native-protected-checker-deployment/1'
-            and spec['launcher_sha256']==LAUNCHER_SHA and spec['checker_sha256']==CHECKER_SHA
+        require(type(spec) is dict and spec.get('format') in ('native-protected-checker-deployment/1','native-protected-checker-deployment/2'))
+        fields={'format','launcher_sha256','checker_sha256','review_sha256','created_at','expires_at'}
+        version=spec['format'].rsplit('/',1)[1]
+        if version=='2':fields|={'single_sha256'}
+        require(set(spec)==fields
+            and spec['launcher_sha256']==(V2_LAUNCHER_SHA if version=='2' else LAUNCHER_SHA) and spec['checker_sha256']==CHECKER_SHA
             and type(spec['review_sha256']) is str and launcher.HASH.fullmatch(spec['review_sha256'])
             and 0<launcher.timestamp(spec['expires_at'])-launcher.timestamp(spec['created_at'])<=900)
+        if version=='2':require(spec['single_sha256']==SINGLE_SHA and launcher.HASH.fullmatch(SINGLE_SHA))
         self.spec=copy.deepcopy(spec);self.binding=fingerprint(spec);self._pid=os.getpid()
         self._process=None;self._pidfd=None;self._request=None;self._streams={k:bytearray() for k in CALLER_STREAMS}
         self._eof=set();self._seen={k:0 for k in CALLER_STREAMS};self._truncated=[]
@@ -123,9 +182,11 @@ class ProtectedCheckerCaller:
     def _fixed(self):
         self._alive()
         for path in (launcher.ROOT,launcher.CONTROL,launcher.CAPTURES,launcher.OUTPUT):launcher.directory(path,True)
-        for path,pin in ((launcher.LAUNCHER,LAUNCHER_SHA),(launcher.CHECKER,CHECKER_SHA),
+        for path,pin in ((launcher.LAUNCHER,self.spec['launcher_sha256']),(launcher.CHECKER,CHECKER_SHA),
                 (launcher.REVIEW,self.spec['review_sha256']),(launcher.PYTHON,launcher.PYTHON_SHA),(launcher.BWRAP,launcher.BWRAP_SHA)):
             require(digest(launcher.read(path,32*launcher.LIMIT))==pin)
+        if self.spec['format']=='native-protected-checker-deployment/2':
+            require(digest(launcher.read(launcher.SINGLE))==self.spec['single_sha256'])
 
     def request(self, *, bridge, capture_request, capture_result, source_expires_at):
         self._fixed()
@@ -136,15 +197,17 @@ class ProtectedCheckerCaller:
         require(launcher.timestamp(self.spec['created_at'])<=created<end)
         root=bridge.export_root/capture_result['relative_path']
         stamp=lambda value:datetime.fromtimestamp(value,timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-        config=dict(format='protected-expense-launch/1',operation_id=capture_request['operation_id'],
+        version=self.spec['format'].rsplit('/',1)[1]
+        config=dict(format='protected-expense-launch/'+version,operation_id=capture_request['operation_id'],
             capture_relative_path=capture_result['relative_path'],
             capture_request_sha256=digest(launcher.read(root/'intent.json')),
             capture_result_sha256=digest(launcher.read(root/'result.json')),
             capture_files_sha256=digest(launcher.read(root/'files.json',4*launcher.LIMIT)),
             input_manifest_sha256=capture_result['input_manifest_sha256'],
             inputs_sha256={name:digest(launcher.read(root/'inputs'/name)) for name in sorted(launcher.INPUTS)},
-            checker_sha256=CHECKER_SHA,launcher_sha256=LAUNCHER_SHA,review_sha256=self.spec['review_sha256'],
+            checker_sha256=CHECKER_SHA,launcher_sha256=self.spec['launcher_sha256'],review_sha256=self.spec['review_sha256'],
             created_at=stamp(created),expires_at=stamp(end))
+        if version=='2':config['single_sha256']=self.spec['single_sha256']
         return dict(caller_binding=self.binding,config=config,config_sha256=digest(launcher.canonical(config)),source_expires_at=source_expires_at)
 
     def start(self, request):
@@ -201,13 +264,18 @@ class ProtectedCheckerCaller:
         try:
             if not self._unknown and code==0 and value['eof'] and not errors:
                 outer=launcher.parsed(launcher.read(launcher.ROOT/'launch-result.json'))
-                require(outer['registration_sha256']==self._request['config_sha256'] and outer['state']=='process_observed'
-                    and outer['operation_id']==self._request['config']['operation_id']
-                    and outer['process_exit_code']==0 and outer['eof'] is True and outer['reaped'] is True
-                    and outer['namespace_init_absent'] is True and outer['input_hashes_unchanged'] is True
-                    and outer['cleanup_errors']==[] and outer['output_limit_exceeded'] is False)
-                value['result_sha256']=digest(launcher.read(launcher.OUTPUT/'expense-check/result.json'))
-                require(value['result_sha256']==outer['checker_result_sha256']);value['state']='observed'
+                if self._request['config']['format']=='protected-expense-launch/2':
+                    value['result_sha256']=observed_single_cases(outer,self._request)
+                else:
+                    require(outer['format']=='protected-expense-observation/1'
+                        and outer['registration_sha256']==self._request['config_sha256'] and outer['state']=='process_observed'
+                        and outer['operation_id']==self._request['config']['operation_id']
+                        and outer['process_exit_code']==0 and outer['eof'] is True and outer['reaped'] is True
+                        and outer['namespace_init_absent'] is True and outer['input_hashes_unchanged'] is True
+                        and outer['cleanup_errors']==[] and outer['output_limit_exceeded'] is False)
+                    value['result_sha256']=digest(launcher.read(launcher.OUTPUT/'expense-check/result.json'))
+                    require(value['result_sha256']==outer['checker_result_sha256'])
+                value['state']='observed'
         except Exception as exc:errors.append(type(exc).__name__)
         launcher.save(CALLER_RESULT,launcher.canonical(value))
         return value
@@ -231,9 +299,13 @@ class ProtectedCheckerCaller:
                 require(launcher.read(launcher.CONFIG)==launcher.canonical(request['config']))
                 require(value['result_sha256']==digest(launcher.read(launcher.OUTPUT/'expense-check/result.json')))
                 outer=launcher.parsed(launcher.read(launcher.ROOT/'launch-result.json'))
-                require(outer['registration_sha256']==request['config_sha256'] and outer['state']=='process_observed'
-                    and outer['checker_result_sha256']==value['result_sha256'] and outer['namespace_init_absent'] is True
-                    and outer['eof'] is True and outer['reaped'] is True and outer['cleanup_errors']==[])
+                if request['config']['format']=='protected-expense-launch/2':
+                    require(observed_single_cases(outer,request)==value['result_sha256'])
+                else:
+                    require(outer['format']=='protected-expense-observation/1'
+                        and outer['registration_sha256']==request['config_sha256'] and outer['state']=='process_observed'
+                        and outer['checker_result_sha256']==value['result_sha256'] and outer['namespace_init_absent'] is True
+                        and outer['eof'] is True and outer['reaped'] is True and outer['cleanup_errors']==[])
             else:require(value['state']=='unknown')
             return value
         require(self._process is not None and self._request==request)  # Restart with incomplete original = unknown.
