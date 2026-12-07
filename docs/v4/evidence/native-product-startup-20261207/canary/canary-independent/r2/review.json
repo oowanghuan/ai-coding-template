@@ -1,0 +1,22 @@
+{
+  "decision": "REVISE_SOURCE_NOT_RUNTIME_ADMITTED",
+  "reviewer": "/root/independent_issue15",
+  "pins": {
+    "canary.py": "0eafbe2461e764971afed4735b7190b76ed8401205c76f4cacccde8ab86efac4",
+    "canary-probe.py": "b9385d5faa9f48d480cfe8dc1c3adccb54295428612e225f8c6027febfe51cbd",
+    "test_canary.py": "2ea56c149cbdb6f1cb536c1b766035e45e03ea2478be0f763b15150e360ea27d",
+    "CANARY-SOURCE-BINDING.json": "9dfd868bb925fdc7749af7b1df31aad1b9824ef406b1c8cab281d53a72f7d274"
+  },
+  "prepared": 13,
+  "executed": 0,
+  "candidate_imports": 0,
+  "finding": "Original release-intent fsync is after the normal-deadline/STOP check but before unconditional RELEASE write. Recheck STOP, normal deadline and original admission expiry immediately before release; child must also check immutable original deadlines before exec. Bound other ordinary effects after durable intents without blocking original cleanup.",
+  "retained_scope": "No-model codex sandbox entry/profile only, not live exec/code_mode_host equivalence. No remote execution performed.",
+  "other_observations": [
+    "Only original owned child and peer cgroups touched; parent positive checks open without writing PIDs.",
+    "Closed gate before cleanup makes unjoined owned child exit without release; failure remains unknown, not retry.",
+    "Actual failed socket creation is not counted as DBus connect refusal.",
+    "Hard regular stdout/stderr file cap64KiB and fixed original evidence export retain raw bytes; limit/cleanup errors prevent success.",
+    "0.5second stable marker is bounded observation, not timeless all-writer fencing."
+  ]
+}

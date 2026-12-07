@@ -1,0 +1,231 @@
+{
+  "decision": "GO_SCOPED_ACTUAL_23_CONTRACT_TESTS",
+  "reviewer": "/root/independent_issue15",
+  "source_sha": "403655d8f6bbcc807e96068f6c20a04412c77d63",
+  "journal_sha256": "40e447d9df5f199f3d26959a9fef065786dcf0f42ada1323aba7c3f37397df23",
+  "author_journal_sha256": "3d6d1593b25bed710ff1d795df544c5ad1342e810b1e8d24cc87c4c84cbc4eed",
+  "controller_sha256": "907b912835dc983d969cc6ac38388e6d3651ddf32a7fd615c9c7ed0990e7d99a",
+  "manifest_sha256": "6b58b6c08ba0e6a1a6f6ba5d5a07c9e83e6eb0bdb04b6b8be24d6aa810d22a34",
+  "started_at": "2026-12-07T15:15:14.773629+00:00",
+  "finished_at": "2026-12-07T15:15:19.034125+00:00",
+  "harness_elapsed_seconds": 1.598,
+  "unique_cases": 23,
+  "new_initial_budget_cases": 12,
+  "original_store_cases": 6,
+  "native_authorization_cases": 5,
+  "both_runs_same_unique_count": 23,
+  "independent_cases": [
+    {
+      "name": "test_initial_budget.InitialBudgetTests.test_before_commit_failure_preserves_original_unknown_and_allows_same_original_request",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_initial_budget.InitialBudgetTests.test_exact_shape_and_field_types_are_required_without_authority_changes",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_initial_budget.InitialBudgetTests.test_exhausted_available_and_paused_states_never_initially_reset",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_initial_budget.InitialBudgetTests.test_existing_authorization_reserved_assignment_and_unknown_effects_are_retained",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_initial_budget.InitialBudgetTests.test_historical_replay_cannot_restore_later_exhaustion_or_erase_pause",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_initial_budget.InitialBudgetTests.test_initial_budget_does_not_replace_separate_native_task_authorization",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_initial_budget.InitialBudgetTests.test_lost_response_replays_original_receipt_without_new_budget_or_decision",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_initial_budget.InitialBudgetTests.test_non_owner_cannot_register_or_impersonate_actor_in_payload",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_initial_budget.InitialBudgetTests.test_original_store_and_project_identity_must_both_match",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_initial_budget.InitialBudgetTests.test_previous_initial_receipt_prevents_reset_even_if_budget_is_unknown_again",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_initial_budget.InitialBudgetTests.test_real_installed_unknown_budget_changes_only_status_and_original_receipt",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_initial_budget.InitialBudgetTests.test_strict_revision_rejects_bool_float_negative_and_stale_values",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_local.LocalTests.test_authorization_budget_quota_and_pause_block_claim",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_local.LocalTests.test_before_commit_preserves_authority",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_local.LocalTests.test_commit_crash_replay_and_payload_mismatch",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_local.LocalTests.test_expired_reservation_reclaims_with_new_token",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_local.LocalTests.test_unauthorized_actor_cannot_claim_or_revoke",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_local.LocalTests.test_wrong_epoch_token_and_expired_lease",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_flow.NativeFlowTests.test_actual_expired_request_does_not_create_native_grant",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_flow.NativeFlowTests.test_default_disabled_and_collect_refuses_without_effects",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_flow.NativeFlowTests.test_normal_restart_preserves_original_grant_and_disables_dependency",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_flow.NativeFlowTests.test_original_cas_actor_scope_expiry_receipts_are_native",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_native_flow.NativeFlowTests.test_original_definition_drift_cannot_bind_old_grant_to_new_contract",
+      "outcome": "passed",
+      "passed": true
+    }
+  ],
+  "preflight_passed": 47,
+  "cached_dependency_files": 118,
+  "input_files_unchanged": 56,
+  "daemon_steps_returned": 20,
+  "raw_stream_hashes_verified": 40,
+  "cid": "c0ba7537666766c0bd7c648984b18e27f886933bc76b6065a7629cb29cb9ce11",
+  "seed_cid": "e2407afe106eb1f5e8f5f84d8442990dfae242a707a2eb7f3c073e964ea14470",
+  "derived_image": "sha256:97b6bff0bf6f8cb5ae0a57ecf739dd57b1ba2f0c6c59d6c0cb77c62985c9076a",
+  "ownership_nonce": "0917f31af7554e268dd883557ab5237e",
+  "cleanup": {
+    "v4-initial-budget-validation-20261207-independent": {
+      "cid": "c0ba7537666766c0bd7c648984b18e27f886933bc76b6065a7629cb29cb9ce11",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-initial-budget-validation-20261207-independent-input": {
+      "cid": "e2407afe106eb1f5e8f5f84d8442990dfae242a707a2eb7f3c073e964ea14470",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:97b6bff0bf6f8cb5ae0a57ecf739dd57b1ba2f0c6c59d6c0cb77c62985c9076a",
+      "removed": true
+    }
+  },
+  "inner_cleanup": true,
+  "post_delete_absence_observed": false,
+  "actual_scope": "Owned temporary Git/Store initial-budget and original CAS/receipt/grant regression fixtures only. No production budget registration.",
+  "not_executed": [
+    "Native worker/CLI or provider",
+    "SSH/Ubuntu",
+    "HTTP/browser/site",
+    "cgroup/bwrap/checker/collector/Gate"
+  ],
+  "raw_streams": {
+    "19.stdout.log": "a03362608c22f3897c7613174fa443fc6fbfbc84854becde511d7592c05b7e0a",
+    "01.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "05.stdout.log": "ec86e3ea1dbe8e4778d95eddd61f7f7f97311404479d0f767ff28cf2eeb325ec",
+    "14.stdout.log": "18be640bb7ac764d32e95b61761bf621f0b72ba666032243a8037bf37f4c5c79",
+    "10.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "08.stdout.log": "e8839cc26902883072872c996861b3d05916461fc61f3d3b04d1f4ac2b732038",
+    "15.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "11.stdout.log": "2c2fe7abb9e0c7dfcdb18c54bbbf9c07fa135ee4383b5bd7cbab4b2ff75b877d",
+    "09.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "18.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "00.stdout.log": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+    "04.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "03.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "07.stdout.log": "ba54e388af977e5ce0ebe502a404f32047214439316ee12bddead98f5c84607d",
+    "16.stdout.log": "e8839cc26902883072872c996861b3d05916461fc61f3d3b04d1f4ac2b732038",
+    "12.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "17.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "13.stdout.log": "18be640bb7ac764d32e95b61761bf621f0b72ba666032243a8037bf37f4c5c79",
+    "02.stdout.log": "e8839cc26902883072872c996861b3d05916461fc61f3d3b04d1f4ac2b732038",
+    "06.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "10.stdout.log": "2c2fe7abb9e0c7dfcdb18c54bbbf9c07fa135ee4383b5bd7cbab4b2ff75b877d",
+    "14.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "08.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "19.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "05.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01.stdout.log": "9afacc84f06d6ff76b7445f41d2480b51413beed907465001ca744df117d4a76",
+    "18.stdout.log": "ba54e388af977e5ce0ebe502a404f32047214439316ee12bddead98f5c84607d",
+    "04.stdout.log": "e8839cc26902883072872c996861b3d05916461fc61f3d3b04d1f4ac2b732038",
+    "00.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "11.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "15.stdout.log": "315efcefe0bfa5367588ceaef789921ce5718af17c2588169188a82fcefb1fb1",
+    "09.stdout.log": "315efcefe0bfa5367588ceaef789921ce5718af17c2588169188a82fcefb1fb1",
+    "12.stdout.log": "877ba2af87996cd103ba53e7a02a7cbc6718475e2ad762717ccf9be5d8bebb44",
+    "16.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "07.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "03.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "06.stdout.log": "6c2463b2e2198adc3da538174a33a7d106d5bedd89c9a9e73ab5be602fe09360",
+    "02.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "13.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "17.stdout.log": "9afacc84f06d6ff76b7445f41d2480b51413beed907465001ca744df117d4a76"
+  },
+  "runtime_versions": {
+    "python": "3.12.3",
+    "architecture": "aarch64",
+    "dependencies": {
+      "attrs": "25.4.0",
+      "jsonschema": "4.25.1",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.36.2",
+      "rpds-py": "0.27.1",
+      "typing_extensions": "4.16.0"
+    }
+  },
+  "resource_limits": {
+    "cpu": 1,
+    "memory_bytes": 536870912,
+    "pids": 64,
+    "tmpfs_bytes": 134217728,
+    "shm_bytes": 67108864,
+    "attach_seconds": 180,
+    "combined_output_limit_bytes": 2097152
+  }
+}

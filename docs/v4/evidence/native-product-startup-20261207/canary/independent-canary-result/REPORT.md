@@ -1,0 +1,7 @@
+# Original no-model canary failure reconciliation
+
+The exact reviewed sender returned 2. Original intent/result hashes, all 8743 stdout bytes, empty sender stderr, both JSON records and every embedded raw file size/hash reconcile. Remote evidence contains original join-intent for PID 13818/start 7784943, but no joined/release/probe/marker-stability record. Both probe streams are empty. The owned child exited 125 after unreleased gate EOF. No sandbox probe or model ran.
+
+Original child inode 20231/device 30 has populated=0, owned wait, removal/absence observations; peer inode 20187 removal is recorded. All cleanup errors are empty. These are the source-reported same-identity observations, not an extra SSH inspection. The original result remains unknown/failed and the slot is consumed.
+
+PermissionError is localized to cgroup.procs open/write after join intent. Exact errno and source membership were not recorded. A cross-delegation migration denial is consistent with the [kernel common-ancestor write rule](https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html#delegation-containment), but this run alone does not establish that cause. The narrow next design is a fixed transient user-manager service which originates the supervisor inside the delegated tree; it needs exact source/domain review before effects. Do not reuse the old slot, renew it, change permissions or replace native admission with this cleanup result.

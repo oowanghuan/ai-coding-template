@@ -1,0 +1,29 @@
+{
+  "decision": "CONSISTENT_FIXED_PATH_ABSENCE_ONLY",
+  "reviewer": "/root/independent_issue15",
+  "fixed_path": "/home/ubuntu/.local/state/v4-setup/native-first-delivery-20261207",
+  "source_sha256": "fce0da6438981f564c1aa6e32635e2a68dd041a821bd3872c954805b0260c022",
+  "controller_sha256": "73bc7fa4b0a15fda86cc0a5bc800e335e15b1be1cd356727fde3d0dbaf1b316f",
+  "original_hashes": {
+    "readonly-intent.json": "c546e28403d37443f91d68aee829b05cf8c70fc5591fad6fb1ef1220a5dd905e",
+    "readonly-result.json": "8bfacfa02a78bb7ba15378bd424fda7f0eccb9c496e00edb3673d76115cf1fc6",
+    "readonly-stdout.log": "4b350c8de2a7598d50a0e6e69dd698eedec76a05c763cad8b59951b7fa44dcab",
+    "readonly-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "host_started_at": "2026-12-07T14:47:51.205920+00:00",
+  "host_finished_at": "2026-12-07T14:47:58.562694+00:00",
+  "remote_observed_at": "2026-12-07T14:47:58.582386+00:00",
+  "remote_and_host_clocks_not_assumed_synchronized": true,
+  "exit_code": 0,
+  "stdout_bytes": 611,
+  "stderr_bytes": 0,
+  "classification": "absent_unverified",
+  "scope": "Original fixed BASE did not resolve during this observation (possibly a missing ancestor). No conclusion about other paths, Store, machine-wide unused state, process liveness or isolation.",
+  "parent_tool_report": {
+    "session": 30847,
+    "final_chunk": "0fc744",
+    "provenance": "parent supplied; raw local result independently verified"
+  },
+  "reviewer_ssh_runs": 0,
+  "retries": 0
+}

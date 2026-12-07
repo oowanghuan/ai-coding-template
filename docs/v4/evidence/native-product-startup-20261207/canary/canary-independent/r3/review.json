@@ -1,0 +1,21 @@
+{
+  "decision": "GO_SOURCE_ONLY",
+  "reviewer": "/root/independent_issue15",
+  "files": {
+    "canary.py": "1f277b7ee019b457b6a2d59e0b489a067314605b53cfb66a3166a250aecb7e38",
+    "canary-probe.py": "b9385d5faa9f48d480cfe8dc1c3adccb54295428612e225f8c6027febfe51cbd",
+    "test_canary.py": "5a529225ed21adec8609422712a5f0ab9fcc5eef51adbd12f812146a46f64364"
+  },
+  "prepared_methods": 15,
+  "tests_run": 0,
+  "candidate_imports": 0,
+  "runtime_admitted": false,
+  "resolved": [
+    "R2 release-intent fsync deadline gap: ordinary guard now after intent immediately before release, before child exec, and before normal cgroup creation/limit/join effects."
+  ],
+  "limitations": [
+    "Fixed codex sandbox entry only, not live exec/code_mode_host equivalence.",
+    "Exact admission bytes and sender final review still required.",
+    "Original owned cgroup cleanup observations do not grant Store acceptance or general writer fence."
+  ]
+}

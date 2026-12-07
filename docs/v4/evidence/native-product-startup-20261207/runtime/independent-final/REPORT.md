@@ -1,0 +1,13 @@
+# Independent installation/console runtime result
+
+GO limited to the 62 exact contract methods at source `7672f66a5eb5c65525184d97260e80ec565b559a`. Independent role ran once, session 90789, chunks 758f83 / 04ecf9, exit 0. Journal interval 2026-12-07T15:00:16.019648+00:00 to 2026-12-07T15:00:18.916327+00:00; harness 1.114 seconds. All 62 passed, zero failures/errors/skips. The reconciled author run passed the same 62 methods; this is not 124 unique tests.
+
+Coverage: 18 new installation tests, 13 new fake console-composition tests, 15 original Bootstrap regressions and 16 original fake fixture-lifecycle regressions. Actual effects were owned temporary Git/Store installation and app/bootstrap provenance, plus the original fork/lock fixture. Fake servers bound no HTTP sockets. Temporary fixture installation is real; no Ubuntu/host node deployment occurred. No native launcher, cgroup, bwrap, provider, checker, collector, Gate, browser or website executed.
+
+All 47 preflight checks and 118 cached dependency bytes/versions passed. All 61 frozen inputs remained unchanged. I verified all 40 raw stream hashes, 20 returned rc0 daemon steps without client cleanup errors, original nonce/CID/image identities, never-started seed, exited case/PID0, exact container deletion responses and derived-image deletion response. Inner fixtures and remaining children were cleared. Cleanup supports stopped inspections and successful removal returns; no post-deletion absence inspect was performed.
+
+The reviewed case retained network none, no host mount/volume/ports/credentials, UID/GID65534, read-only root, dropped capabilities/NNP, 1CPU/512MiB/64PIDs, bounded tmp/shm and 180-second attach. Candidate imports occurred only after fixed preflight. Original author results, source/inputs and prior65 package were not rewritten. The pre-execution missing empty config/home was corrected before either role ran, with no candidate effects during review.
+
+The tests observe original-plan/StoreID preservation, refusal to reapply unknown preparation, committed-receipt reconciliation, original app provenance, one-time capability and listener/app/boundary cleanup ordering. Their mocks are not isolation attestations. Stopping accepts is not stopping workers; this result does not establish whole-writer fencing, recovery, actual HTTP/native deployment, controlled submission or engineering acceptance.
+
+Public projection replaces only the literal private account-home prefix. Each raw stream is included once, with original/projected hashes. No source tree or inputs archive is duplicated. Original raw records remain private and unchanged.

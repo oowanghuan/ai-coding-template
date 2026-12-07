@@ -1,0 +1,38 @@
+{
+  "decision": "READONLY_RESULT_RECONCILED",
+  "source_sha256": "07c7b2550d189f882de45eed03f4d5532c8e3db49e0afbd6b6e6d5339b09323f",
+  "controller_sha256": "57e319b62beadcdaae1029d17bd2d83498c6cc576931f8d1c13e33495a39dd21",
+  "intent_sha256": "8e79b68e1509b3709ed92788dab926149d924232e116b5d6990219d5341b9e90",
+  "result_sha256": "5676641e3a291e718f846109a681f6dfa18edd49c4f65ed4e2f8e604de7ee5e4",
+  "stdout_sha256": "67fedbc58b1f23bf003d55c3fd9c5170fa423f3065e828dd15d6bed5cfa0ff7d",
+  "stdout_bytes": 6857,
+  "stderr_bytes": 0,
+  "exit_code": 0,
+  "conditions": 7,
+  "cgroup_parent": {
+    "device": 30,
+    "exists": true,
+    "inode": 6197,
+    "kind": "directory",
+    "mode": 493,
+    "uid": 1000
+  },
+  "evidence_parent": {
+    "device": 64512,
+    "exists": true,
+    "inode": 6291471,
+    "kind": "directory",
+    "mode": 448,
+    "uid": 1000
+  },
+  "limitations": [
+    "Point-in-time metadata only; no slot-unused proof, Store inspection, isolation or native admission.",
+    "No reviewer SSH, candidate import or execution."
+  ],
+  "files": {
+    "parent-preflight-intent.json": "8e79b68e1509b3709ed92788dab926149d924232e116b5d6990219d5341b9e90",
+    "parent-preflight-result.json": "5676641e3a291e718f846109a681f6dfa18edd49c4f65ed4e2f8e604de7ee5e4",
+    "parent-preflight-stdout.log": "67fedbc58b1f23bf003d55c3fd9c5170fa423f3065e828dd15d6bed5cfa0ff7d",
+    "parent-preflight-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

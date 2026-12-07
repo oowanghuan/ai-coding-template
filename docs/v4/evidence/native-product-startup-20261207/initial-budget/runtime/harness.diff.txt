@@ -1,0 +1,94 @@
+--- original/install-console-validation-harness.py
++++ candidate/budget-validation-harness.py
+@@ -1,7 +1,7 @@
+-"""31 installation/console + 31 existing lifecycle regressions, reviewed container only.
+-Owned temporary Git/Store installation and original bootstrap fork are real;
+-HTTP/server/launcher composition is explicitly fake, no listening socket.
+-No native CLI/cgroup/checker child/provider or deployment occurs.
++"""12 initial budget + 6 Store + 5 native authorization regressions.
++Owned temporary Git/Store only in the reviewed container; no real worker,
++HTTP/browser/provider/cgroup/checker or deployment. Decision references are
++synthetic test input, not evidence of current Owner approval or provider quota.
+ """
+ import contextlib
+ import hashlib
+@@ -19,7 +19,7 @@
+ 
+ ROOT = Path('/input')
+ SOURCE = ROOT / "source"
+-SUITES = (('test_native_install', 'NativeInstallTests', 'tests/console/test_native_install.py'), ('test_native_console', 'NativeConsoleCompositionTests', 'tests/console/test_native_console.py'), ('test_bootstrap', 'ConsoleBootstrapTests', 'tests/console/test_bootstrap.py'), ('test_fixture_launcher', 'FixtureLauncherCompositionTests', 'tests/console/test_fixture_launcher.py'))
++SUITES = (('test_initial_budget', 'InitialBudgetTests', 'tests/local/test_initial_budget.py'), ('test_local', 'LocalTests', 'tests/local/test_local.py'), ('test_native_flow', 'NativeFlowTests', 'tests/console/test_native_flow.py'))
+ 
+ LIMIT = 16384
+ TRACE_LIMIT = 24576
+@@ -131,12 +131,12 @@
+ 
+ 
+ def main():
+-    report = dict(format='v4-native-install-console-validation/1', source_scope='native_install_and_console_with_existing_lifecycle_regressions',
++    report = dict(format='v4-initial-budget-validation/1', source_scope='initial_budget_with_store_and_native_authorization_regressions',
+         test_count=0, passed=0, failed=0, errors=0, skipped=0, expected_failures=0,
+         unexpected_successes=0, unit_cases=[], input_hashes_unchanged=False, cleanup_confirmed=False,
+         provider_live=False, browser_execution=False, http_execution=False, engineering_accepted=False,
+         installation_performed=False, execution_admitted=False, linux_fixture_runner_execution=False, checker_transport="not_executed",
+-        worker_execution_scope='owned_git_and_bootstrap_fork_only', owned_fixture_installation=True, owned_process_regression_enabled=True, cgroup_effects=False, bwrap_execution=False, generic_worker_admitted=False,
++        worker_execution_scope='owned_git_only', owned_fixture_installation=True, budget_registration_scope='owned_fixture_only', owned_process_regression_enabled=True, cgroup_effects=False, bwrap_execution=False, generic_worker_admitted=False,
+         real_checker_execution=False, collector_execution=False, gate_execution=False,
+         native_process_execution=False, proxy_socket_execution=False)
+     phase = 'entry'; start = time.monotonic(); before = None; tmp_before = None
+@@ -144,24 +144,22 @@
+     try:
+         require(sys.platform == 'linux' and os.getpid() == 1 and sys.flags.isolated and sys.flags.dont_write_bytecode,
+                 'fixed_isolated_entry_required')
+-        require(len(sys.argv) == 2 and sys.argv[0] == '/input/install-console-validation-harness.py' and
++        require(len(sys.argv) == 2 and sys.argv[0] == '/input/budget-validation-harness.py' and
+                 re.fullmatch('[0-9a-f]{64}', sys.argv[1]), 'fixed_manifest_argument_required')
+         before = input_hashes(sys.argv[1])
+         tmp_before = set(os.listdir('/tmp'))
+         require(sorted(name for name in os.listdir('/proc') if name.isdigit()) == ['1'], 'unexpected_initial_process')
+         contract = json.loads((ROOT / 'suite-contract.json').read_bytes())
+-        require(contract['format'] == 'v4-native-install-console-validation-suites/1' and
++        require(contract['format'] == 'v4-initial-budget-validation-suites/1' and
+                 [row['module'] for row in contract['suites']] == [row[0] for row in SUITES], 'fixed_suite_contract_required')
+         report['source_sha'] = contract['source_sha']
+         sys.path.insert(0, str(SOURCE))
+         sys.path.insert(0, str(SOURCE / 'tests/console'))
+         sys.path.insert(0, str(SOURCE / 'tests/worker_demo'))
+         sys.path.insert(0, str(SOURCE / 'tests/adapters'))
+-        sys.path.insert(0, str(SOURCE / 'tests/lifecycle'))
++        sys.path.insert(0, str(SOURCE / 'tests/local'))
+         sys.path.insert(0, str(SOURCE / 'tests/quality'))
+         sys.path.insert(0, str(ROOT))
+-        os.environ['V4_NATIVE_CONSOLE_COMPOSITION']='1'
+-        os.environ['V4_ADMITTED_LAUNCHER_UNIT_FIXTURE']='1'
+         os.environ['V4_OUTER_SEATBELT']='1'  # Selectors only, after exact outer preflight.
+         phase = 'fixed_imports'
+         with contextlib.redirect_stdout(output), contextlib.redirect_stderr(error_output):
+@@ -174,14 +172,15 @@
+                 require(Path(module.__file__).resolve() == (SOURCE / relative).resolve(), 'test_import_origin_changed')
+                 cls = getattr(module, class_name)
+                 require(cls.__module__ == module_name, 'imported_class_cannot_be_discovered')
+-                require(loader.getTestCaseNames(cls) == row['methods'], 'test_method_set_changed')
++                require(loader.getTestCaseNames(cls) == row['all_methods'], 'test_class_method_set_changed')
++                require(row['methods'] == sorted(set(row['methods'])) and set(row['methods']) <= set(row['all_methods']), 'selected_methods_changed')
+                 expected.extend(module_name + '.' + class_name + '.' + name for name in row['methods'])
+-                suite.addTests(loader.loadTestsFromTestCase(cls))
++                suite.addTests(cls(name) for name in row['methods'])
+             require(suite.countTestCases() == contract['expected_test_count'] == len(expected), 'test_count_changed')
+             phase = 'fixed_suites'
+             result = Result(expected)
+             suite.run(result)
+-            require('framework.lite.console_native_app' in sys.modules, 'fixed_module_loaded')
++            require('framework.local.store' in sys.modules, 'fixed_module_loaded')
+             dependencies = json.loads((ROOT / 'dependency-contract.json').read_bytes())
+             site = Path(dependencies['site_root'])
+             origins = {}
+@@ -202,7 +201,7 @@
+                 require(key in before and digest(path.read_bytes())==before[key],'loaded_candidate_changed')
+                 source_origins[name]=key
+             report['source_module_origins']=source_origins
+-            for module_name in ('test_lite_intake','test_bootstrap','test_execution_flow'):
++            for module_name in ('test_lite_intake','test_bootstrap'):
+                 loaded=sys.modules[module_name]; path=Path(loaded.__file__).resolve()
+                 require(path.is_relative_to(ROOT),'fixture_import_origin_changed')
+                 key=path.relative_to(ROOT).as_posix()

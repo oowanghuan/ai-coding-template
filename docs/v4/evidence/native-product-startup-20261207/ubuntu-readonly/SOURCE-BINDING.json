@@ -1,0 +1,81 @@
+{
+  "absence_is_not_unused": true,
+  "arguments": [],
+  "bounds": {
+    "control_domain_file_bytes": 65536,
+    "directory_entries": 32,
+    "invocation_reservation_file_bytes": 1048576,
+    "stdout_bytes": 65536,
+    "total_read_bytes": 8388608
+  },
+  "contract_sources": {
+    "framework/adapters/invocation.py": "e1a5d6277a6b0893d47f0ac2c6c7ae17b06423978b6a4ca790a43704cf897853",
+    "framework/adapters/native_cgroup.py": "9ca6a9ac304da682919b2d9ccbe2439346e288c824d7efa74c693bc2ab039788",
+    "framework/adapters/store_binding.py": "a8ecc044245119d6ed37ab40995f5dcec71f96dc2f2369ac11ae19f3f88bc7c2"
+  },
+  "effects_permitted": false,
+  "fixed_base": "/home/ubuntu/.local/state/v4-setup/native-first-delivery-20261207",
+  "format": "native-original-readonly-inspection-source/1",
+  "name_only_ignored": [
+    "control/native_cgroup.py",
+    "invocations/invocation.lock",
+    "reservations/launch.lock"
+  ],
+  "not_observed": [
+    "Store existence/original task authority",
+    "process liveness",
+    "cgroup contents/current emptiness",
+    "kernel isolation/escape prevention",
+    "credential/authentication state",
+    "current exact executable/configuration binding"
+  ],
+  "read_whitelist": {
+    "control": [
+      "launch.json",
+      "launch-review.json"
+    ],
+    "domain": [
+      "domain-intent.json",
+      "domain-created.json",
+      "limits-intent.json",
+      "limits-observed.json",
+      "fork-intent.json",
+      "join-intent.json",
+      "joined.json",
+      "release-intent.json",
+      "stop-intent.json",
+      "empty-observed.json",
+      "remove-intent.json",
+      "removed.json",
+      "external-stop-intent.json",
+      "external-empty-observed.json",
+      "external-remove-intent.json",
+      "external-stop-result.json"
+    ],
+    "invocations": [
+      "inv-<64lowerhex>.json",
+      "inv-<64lowerhex>.stdin",
+      "inv-<64lowerhex>.stdout",
+      "inv-<64lowerhex>.stderr",
+      "inv-<64lowerhex>.stdout.partial",
+      "inv-<64lowerhex>.stderr.partial"
+    ],
+    "reservations": [
+      "launches.json"
+    ]
+  },
+  "revision": "READ-R1: O_NONBLOCK prevents FIFO replacement blocking before fstat; no candidate execution",
+  "source": {
+    "inspect-original.py": "fce0da6438981f564c1aa6e32635e2a68dd041a821bd3872c954805b0260c022",
+    "test_inspect_original.py": "36d7c814793a82daea64a344b1474c4b0a2c2f2c81213a0456d8a1e426fac147"
+  },
+  "state": "PREPARED_NOT_RUN",
+  "superseded_source": {
+    "inspect-original.py": "e644e9428ddd0e1a2a9932dc46e0814d55e6eb2d49be277eb52bdd4000745fa3",
+    "test_inspect_original.py": "59478bbe190a1bb9b7d36195ec27b28ee8085b7b3cd0eabd4b098f5d6de1c4c8",
+    "tests_prepared": 14,
+    "tests_run": 0
+  },
+  "tests_prepared": 15,
+  "tests_run": 0
+}

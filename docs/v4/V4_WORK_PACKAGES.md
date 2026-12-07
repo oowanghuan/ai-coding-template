@@ -3589,6 +3589,30 @@ nonroot/readonly及有界CPU/内存/PID/tmpfs；没有install/pull/SSH/provider/
 下一准备动作不SSH/部署/执行；真实首单、全写者停止后的原字节handoff/submit、Gate及网站仍未完成。
 无需Owner重复批准普通OD09工作；不恢复旧已用900秒窗口或未知作用域。
 
+## 16.100 2026-12-07：补齐首次安装与网站启动，实际发现Ubuntu入组失败并继续修正
+
+Owner明确要求不要在阶段验证后停止，当前持续推进同一首单任务。已核清旧Mac网页为原容器卷内
+synthetic项目、Ubuntu旧CLI基线未调用产品Store安装；缺失首次产品caller是实现问题，不是等待
+Owner再次批准或替换旧Store/PMO的理由。
+
+源码`7672f66`新增固定首次安装与原生console组合，原setup/plan/StoreID/启动回执保持，partial不采用。
+新增31及原回归31组成62个唯一方法，准确隔离域作者/非作者各62通过；实际自有临时Git/Store，
+HTTP生命周期为fake。源码`403655d`在既有Store补Owner初始budget登记，严格unknown→available、
+原operation/CAS/decision，拒已有授权/执行/耗尽恢复；12新+11回归共23项双跑通过，不自动grant。
+两套均47预检/118缓存依赖，分别61/56输入不变，0失败/错误/跳过，原raw与清理证据保全。
+
+[完整证据](evidence/native-product-startup-20261207/README.md)还保留两次准确只读Ubuntu观察：
+14:47固定native BASE为absent_unverified；15:07固定七路径metadata满足探针前提，均未做远端写。
+15:12原无模型canary准确独立准入后一次运行**失败**：join-intent后PermissionError，未到joined/release，
+原child退出125，probe双log空，两个自有cgroup移除。原结果unknown/false、原slot已用；不改成成功。
+共同祖先迁移权限是与原证据及内核文档一致的定位假说，原run没记录errno/当时source membership，
+不能冒充全部已实证。正在实现同一专属user transient service内的受限父子域修正，无chmod/sudo或共享父写。
+
+继续原checker六case raw结果消费者、真实停止证据和原higher-fence受控提交接线。下一准确runtime
+需要其自身非作者input/domain审查，旧失败不重试/换ID抹除或续窗。源码与组件GO不是完整网站交付；
+真实首单、独立Gate、S12/S15仍待完成。原任务ready/in_progress，32项仍27done/4blocked/1ready，
+授权、预算、验收不变，不新增微工作包，不等下次pulse才继续。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3688,17 +3712,17 @@ nonroot/readonly及有界CPU/内存/PID/tmpfs；没有install/pull/SSH/provider/
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue the SAME native-first-delivery task after exact capture author/independent65-method GO: prepare a concrete SOURCE-only native execution/checker admission package, reusing original native_cgroup.BASE /home/ubuntu/.local/state/v4-setup/native-first-delivery-20261207, original launcher/Bootstrap/capture and Store contracts. Prepare bounded readonly inspect-original source with fixed control/launch.json, launch-review.json and original invocation/reservation/domain metadata/hash allowlist; no caller path, recursive search, credentials, writes, process operations or candidate imports. Freeze exact source/tool pins, input/output limits and explicit running/unknown-partial/expired/absent-but-Store-unverified outcomes. Actual native Store locator is not yet evidenced: identify it from existing trusted deployment records only, record the concrete missing locator if absent; never scan or create a replacement Store. Prepare exact execution/checker canary plan for entry-before-exec, cgroup/DBus/FD escape denial, complete writer stop/no later writes, immutable original capture/checkpoint and checker oracle/control/other-case separation, with original intent/identity/expiry and bounded unknown cleanup. Obtain non-author exact SOURCE/input/domain review. Current work is preparation only: no SSH, deployment, cgroup/bwrap/provider/checker execution, website/original-volume activation, new session, install/pull/permissions/fees/main merge/release. Existing Ubuntu metadata and65/140/216contract tests do not establish new BASE unused or actual native admission. Preserve all original failed/unknown identities and consumed Linux900s scopes; no renewal/regrant/rerun/adoption. Then register concrete reviewed original-state observation/runtime successor within existing authorization, leading to independently evidenced all-writer stop and higher-fence original-byte handoff/controlled submit; no inferred Store acceptance or repeated blanket Owner approval.",
+      "next_action": "Continue the SAME native-first-delivery in the active foreground: finish the fixed original checker raw-result consumer and completion integration over existing capture, RecoveryController, higher-fence same-grant handoff and Store.submit; do not fake writer sealing, signatures or engineering acceptance. Prepare corrected no-model Ubuntu domain SOURCE using one fixed transient USER SERVICE whose supervisor/candidate descendants stay inside its owned unit, not an SSH-to-delegated-tree migration or scope. Bind the preserved original failed canary intent/result/raw and independently observed cleanup; original canary remains failed/unknown and its slot/window cannot be retried or renewed. Review exact source, inputs, bounded whole-unit stop/absence and empty candidate environment before separately registering any corrected runtime phase. Do not change shared-parent/host permissions, install a daemon, use sudo, invoke models/providers or activate the website from SOURCE GO. Actual kernel PermissionError lacks errno/source membership and remains a supported migration hypothesis. Original native task/Store has not been deployed; first installation and console composition at7672 plus initial budget403655d are now independently tested62 and23 each, but no actual native delivery. Continue ordinary OD09/OD13 development without repeated general Owner approval; exact live launch/checker/website boundary admission remains required. Preserve original Store history, grants, unknowns, source/canary failures and consumed windows; no fees/main merge/release/new model session.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-07T14:26:44.383092+00:00",
+      "updated_at": "2026-12-07T15:18:29.892167+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "a5ae964cd7af8b5df3806b71ee7ceee89b2c3d55",
-        "milestone": "Exact a5ae964 capture suite actually passed author65/65 and independent65/65 (26capture+24native-flow+15Bootstrap), zero failures/errors/skips;47preflight/118dependency/59input checks each, owned Git/Store/Python/fork only. Native source/linkage synthetic, checker parser-only; no real Ubuntu/domain/site admission. Natural14:10 pulse queued into existing session and actual ACK14:10:39 led to this scoped delivery; not whole#15/S15. Original140failed/R2 and old unknown/windows unchanged. Next exact native original-state/domain preparation; actual Store locator and BASE unused status remain unverified.",
+        "checkpoint": "403655d8f6bbcc807e96068f6c20a04412c77d63",
+        "milestone": "Product first-install/console source7672 passed62unique methods in author+independent; initial budget403655d passed23unique methods in author+independent, all0failure/error/skip. Actual fixed Ubuntu readonly BASE absent_unverified; metadata parent observed. Original no-model canary attempted once and FAILED PermissionError during join before release, childexit125 and both ownedgroups removed; no probe/model. Originalunknown/passfalse retained. Continue corrected user-service domain and original checker-result/completion SOURCE; whole website/native/Gate/S12/S15 not delivered.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -3724,7 +3748,13 @@ nonroot/readonly及有界CPU/内存/PID/tmpfs；没有install/pull/SSH/provider/
           "docs/v4/evidence/native-completion-source-20261207/capture/runtime/README.md",
           "docs/v4/evidence/native-completion-source-20261207/capture/runtime/FILE-MANIFEST.json",
           "docs/v4/evidence/native-completion-source-20261207/capture/runtime/preexecution-review/REPORT.md",
-          "docs/v4/evidence/native-completion-source-20261207/capture/runtime/independent-run/REPORT.md"
+          "docs/v4/evidence/native-completion-source-20261207/capture/runtime/independent-run/REPORT.md",
+          "docs/v4/evidence/native-product-startup-20261207/README.md",
+          "docs/v4/evidence/native-product-startup-20261207/FILE-MANIFEST.json",
+          "docs/v4/evidence/native-product-startup-20261207/source-review/REPORT.md",
+          "docs/v4/evidence/native-product-startup-20261207/runtime/independent-final/REPORT.md",
+          "docs/v4/evidence/native-product-startup-20261207/initial-budget/runtime/independent-final/REPORT.md",
+          "docs/v4/evidence/native-product-startup-20261207/canary/independent-canary-result/REPORT.md"
         ]
       }
     },
@@ -4549,7 +4579,7 @@ nonroot/readonly及有界CPU/内存/PID/tmpfs；没有install/pull/SSH/provider/
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "c6ee58a6a2c33f58725ce3ac7e22b90d37403c8545384784212746389156a184",
+    "task_basis_sha256": "24651ad00b5302fb90f97e802644d7eaf097281071679d735705339e2076fe35",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4607,7 +4637,13 @@ nonroot/readonly及有界CPU/内存/PID/tmpfs；没有install/pull/SSH/provider/
       "docs/v4/evidence/native-completion-source-20261207/capture/README.md",
       "docs/v4/evidence/native-completion-source-20261207/capture/independent/REPORT.md",
       "docs/v4/evidence/native-completion-source-20261207/capture/independent/commit-binding.json",
-      "docs/v4/evidence/native-console-bridge-20261207/stall-7483795318/README.md"
+      "docs/v4/evidence/native-console-bridge-20261207/stall-7483795318/README.md",
+      "docs/v4/evidence/native-product-startup-20261207/README.md",
+      "docs/v4/evidence/native-product-startup-20261207/FILE-MANIFEST.json",
+      "docs/v4/evidence/native-product-startup-20261207/source-review/REPORT.md",
+      "docs/v4/evidence/native-product-startup-20261207/runtime/independent-final/REPORT.md",
+      "docs/v4/evidence/native-product-startup-20261207/initial-budget/runtime/independent-final/REPORT.md",
+      "docs/v4/evidence/native-product-startup-20261207/canary/independent-canary-result/REPORT.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [

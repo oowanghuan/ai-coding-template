@@ -1,0 +1,8 @@
+{
+  "decision": "REVISE_BEFORE_SSH",
+  "reviewer": "/root/independent_issue15",
+  "source_sha256": "fce0da6438981f564c1aa6e32635e2a68dd041a821bd3872c954805b0260c022",
+  "controller_sha256": "a40a3969317fd046af9a28db1e9051c6e9d8480cf4142135c3e792dc4e06892b",
+  "finding": "read() checks lstat before os.open without O_NONBLOCK; a concurrent regular-to-FIFO replacement can block before the subsequent fstat identity rejection. Add O_NONBLOCK to that fixed read open; preserve all existing checks. SSH client timeout is not remote-stop evidence.",
+  "scope": "Static only; no candidate import, tests or SSH performed. Existing Owner connection authorization covers this bounded read; no new authorization required."
+}

@@ -1,0 +1,48 @@
+{
+  "decision": "FAILED_CANARY_ORIGINAL_RECORDS_RECONCILED",
+  "reviewer": "/root/independent_issue15",
+  "operation_id": "native-domain-canary-20261207",
+  "sender_exit_code": 2,
+  "remote_state": "unknown",
+  "remote_pass": false,
+  "probe_started": false,
+  "model_calls": 0,
+  "native_slot_used": false,
+  "original_pid": 13818,
+  "pid_start_ticks": 7784943,
+  "child_identity": {
+    "device": 30,
+    "inode": 20231
+  },
+  "peer_identity": {
+    "device": 30,
+    "inode": 20187
+  },
+  "owned_child_exit_status": 125,
+  "recorded_child_empty_removed": true,
+  "recorded_peer_removed": true,
+  "cleanup_errors": [],
+  "evidence_sha256": "81502c0e9ea1e8b1ab4be3936c5d9111404eb94cd3606135a148ebb2e7038569",
+  "raw_files": {
+    "canary-sender-intent.json": "7866fef4fce6c4d3959fb125c0534945d73d844ac24965814cb8524199dce40f",
+    "canary-sender-result.json": "b352e28ebdcdfcd76d477bb71758765afa7ed502223e41eaef40fb466a352794",
+    "canary-sender-stdout.log": "4abfd0c96c459582a03263ad6d8fd649e758a755835d8869c3dde61faff5e030",
+    "canary-sender-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "decoded_raw_count": 17,
+  "missing": [
+    "records/joined.json",
+    "records/release-intent.json",
+    "records/probe-observed.json",
+    "records/marker-stability.json"
+  ],
+  "failure_localization": "PermissionError after original join-intent, before membership/joined and before release; cgroup.procs open/write stage. No errno/traceback or source membership was captured, so exact failed syscall/common-ancestor cause is not directly proved.",
+  "hypothesis_reference": "https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html#delegation-containment",
+  "next_source_direction": "A fixed transient user-manager service can originate the trusted supervisor within the delegated hierarchy instead of importing an SSH child from outside; exact source/domain and cleanup review required first. No scope migration shortcut, chmod, privilege escalation, old slot retry or renewal.",
+  "limitations": [
+    "Probe assertions were NOT_RUN, including cgroup/DBus denial, PID/network namespace and marker stability.",
+    "Cleanup reconciles source-reported original identity/empty/wait/remove/absence observations, not a new independent remote inspection.",
+    "No general writer-stop, native execution, Store acceptance or provider admission.",
+    "Original unknown state and consumed slot remain unchanged."
+  ]
+}

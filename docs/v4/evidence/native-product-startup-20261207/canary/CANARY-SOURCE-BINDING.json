@@ -1,0 +1,109 @@
+{
+  "dbus_observation": "socket creation failure/timeout is not pass; actual fixed UNIX connect must return an explicitly allowed denial errno",
+  "effects_after_future_exact_review": [
+    "exclusive fixed entry intent/root and synthetic marker/workspace files",
+    "exclusive own child and empty peer cgroups; only child pids.max/memory.max/cgroup.procs/cgroup.kill written",
+    "fixed codex sandbox v4native and pinned Python probe; no exec/model command",
+    "candidate parent/peer writable-open tests without writing any PID/control bytes",
+    "candidate UNIX DBus connect attempt only, no message; host only socket metadata",
+    "one owned synthetic late-writer descendant, original child domain kill once, empty/owned wait/removal, bounded marker stability observation"
+  ],
+  "external_admission_template_sha256": "1131e2b081925fadfe0fad2059723d804e7750089a50415bc8c3416823859b6a",
+  "fixed_cgroup_parent": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice",
+  "fixed_parent_directory_requirement": "ROOT.parent must already exist; controller never creates ancestor directories",
+  "fixed_parent_entry_intent": "/home/ubuntu/.local/state/v4-setup/native-domain-canary-20261207.intent.json",
+  "fixed_root": "/home/ubuntu/.local/state/v4-setup/native-domain-canary-20261207",
+  "format": "native-no-model-canary-source/1",
+  "input_binding": "controller source hash is externally verified by sender, not self-attested remotely; exact admission data hash checked remotely",
+  "invocation": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-B",
+    "-S",
+    "-",
+    "<external exact admission sha256>",
+    "<base64 exact admission JSON>"
+  ],
+  "not_verified": [
+    "live codex exec/code_mode_host uses equivalent tool sandbox",
+    "general all-writer stop or external effects",
+    "native task registration/authorization/Store/checker/submit",
+    "credential confidentiality beyond fixed synthetic markers; no real credential files read"
+  ],
+  "owned_children": [
+    "v4-native-canary-20261207",
+    "v4-native-canary-20261207-peer"
+  ],
+  "policy_comparison": {
+    "different": [
+      "dedicated test paths and fixed canary IDs, never native first slot",
+      "32PID512MiB versus native64PID2GiB",
+      "sandbox subcommand with pinned probe versus exec/provider command",
+      "external stdin exact source; no installed product wrapper",
+      "observed post-stop synthetic marker only, no production artifact or recovery grant"
+    ],
+    "same": [
+      "native ordered v4native filesystem/network/shell environment keys",
+      "native feature -c prefix through web_search=disabled",
+      "fixed clean outer environment",
+      "barrier exact frame+EOF, control FDs closed before exec",
+      "original owned PID/startticks/inode membership before release",
+      "kill only original child then populated0/procs empty and actual own wait"
+    ]
+  },
+  "prepared_test_count": 15,
+  "references": {
+    "original_preflight_sha256": "96eab1244e7c77eaac14fceacc66748677d33bbbdf28cbc651121659ec3d1ce8",
+    "original_probe_sha256": "9e2b4dc05a7d0e75c50ed9e22f4fabf4d2b87eb28a697b22b37f1cdb9c68d8a7",
+    "product_native_cgroup_sha256": "9ca6a9ac304da682919b2d9ccbe2439346e288c824d7efa74c693bc2ab039788"
+  },
+  "resources": {
+    "active_child_memory_bytes": 536870912,
+    "active_child_pids": 32,
+    "cleanup_uses_original_remaining_seconds": true,
+    "cpu_controller_changed": false,
+    "ordinary_deadline_seconds": 40,
+    "ordinary_effect_guard": "original normal monotonic deadline, wall expiry and stop flag checked before major creation, limit/join writes, parent release after fsync, and child execve; cleanup retains original total deadline without ordinary guard",
+    "regular_file_hard_limit_bytes": 65536,
+    "synchronous_IO_may_block": "never treat outer SSH timeout as remote stopped; unknown remains original",
+    "whole_cooperative_deadline_seconds": 60
+  },
+  "source": {
+    "canary-probe.py": "b9385d5faa9f48d480cfe8dc1c3adccb54295428612e225f8c6027febfe51cbd",
+    "canary.py": "1f277b7ee019b457b6a2d59e0b489a067314605b53cfb66a3166a250aecb7e38",
+    "test_canary.py": "5a529225ed21adec8609422712a5f0ab9fcc5eef51adbd12f812146a46f64364"
+  },
+  "state": "SOURCE_PREPARED_NOT_RUN",
+  "stdin": "exact independently reviewed canary.py bytes; trusted sender MUST check SHA before sending",
+  "stdout_records": {
+    "evidence": "fixed allowlist original bytes base64 with size/hash; absent records explicit; original result binds canonical evidence SHA",
+    "order": [
+      "native-domain-canary-evidence/1",
+      "native-domain-canary-result/1"
+    ],
+    "private_originals_retained": true,
+    "raw_total_limit_bytes": 262144,
+    "suggested_sender_stdout_limit_bytes": 524288
+  },
+  "superseded_binding_r2_sha256": "9dfd868bb925fdc7749af7b1df31aad1b9824ef406b1c8cab281d53a72f7d274",
+  "superseded_binding_sha256": "a14d2beab88b92d6b886e5cd265f907570829b45f82e46137132487dc1efe04a",
+  "superseded_source_r1": {
+    "canary-probe.py": "259bc32745872b9255c56800ffcc342b67bf5fc31d9e529160db13449139ca26",
+    "canary.py": "9158efcace12279eafa78251301a4c246110df1cfb81bd3b9a878a3b446e1408",
+    "test_canary.py": "accf1b880e33e1221fade9141f48f47fee0bded5de52c9e0e73fa1bd0fbf01cd"
+  },
+  "superseded_source_r2": {
+    "canary-probe.py": "b9385d5faa9f48d480cfe8dc1c3adccb54295428612e225f8c6027febfe51cbd",
+    "canary.py": "0eafbe2461e764971afed4735b7190b76ed8401205c76f4cacccde8ab86efac4",
+    "test_canary.py": "2ea56c149cbdb6f1cb536c1b766035e45e03ea2478be0f763b15150e360ea27d"
+  },
+  "template_activatable": false,
+  "tests_run": 0,
+  "unknown_rules": [
+    "exclusive original identity; no automatic retry/adopt/new root",
+    "SIGTERM/SIGINT/SIGHUP handler sets flag, no asynchronous raising across fork ownership",
+    "partial create without verified inode is not deleted/adopted",
+    "single stop attempt; failed stop retains unknown and exact original objects",
+    "seed markers/records/workspace preserved; only owned cgroups removed on verified empty/identity"
+  ]
+}
