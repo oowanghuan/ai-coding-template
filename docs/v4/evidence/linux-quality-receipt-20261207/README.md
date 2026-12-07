@@ -1,10 +1,13 @@
-# Linux document receipt chain — SOURCE checkpoint
+# Linux document receipt chain — source and isolated contract validation
 
 This WP-303 slice connects the accepted Linux document capsule to a fixed,
-record-only quality collector and the existing read-only Gate. It is SOURCE
-work: no candidate imports, tests, checker, recorder or container execution took
-place in this checkpoint. The prepared test transcripts are synthetic inputs,
-not observations of Docker or an admitted Linux execution domain.
+record-only quality collector and the existing read-only Gate. The original
+SOURCE checkpoint performed no candidate imports or execution. Subsequently,
+the exact isolated author and independent runs each passed **29/29 contract
+methods**, with 47 preflight conditions, 118 dependency-file hashes and 16
+unchanged inputs. See [actual runtime evidence](runtime/README.md). The test
+case transcripts remain synthetic inputs, not observations of a real quality
+recorder or its protected execution domain.
 
 ## What the code connects
 
@@ -49,9 +52,9 @@ caller's existing authorization and original-operation reconciliation duties.
 
 ## What remains before real Linux quality execution
 
-First validate these exact source inputs and prepared tests in a separately
-reviewed, cached isolated domain, including an independent rerun. That validation
-will exercise record parsing and Gate behavior, not establish a real recorder.
+The exact source inputs and 29 tests have now been validated in a separately
+reviewed, cached isolated domain, including an independent rerun. This exercises
+record parsing and Gate behavior; it does not establish a real recorder.
 
 Actual execution requires a separately reviewed external recorder/controller,
 protected T and receipt paths, per-case tmpfs layout, original intent persistence,
@@ -61,8 +64,10 @@ expired grants, Store acceptance and signing remain outside this slice.
 
 Exact source commit `ac8ec7b0e99f862ca88eb6d326d072cc22796fe5` received
 [independent SOURCE GO](independent/REPORT.md). The [six-file source manifest](SOURCE.json)
-and [29-method inventory](TEST-SOURCE.json) record AST/JSON and Git/hash checks,
-with **29 prepared methods, zero executions**. All eight original schema
+and [29-method inventory](TEST-SOURCE.json) retain the original AST/JSON and
+Git/hash preparation checkpoint, then **29 prepared methods, zero executions**.
+Later execution is recorded in the separate [runtime report](runtime/README.md).
+All eight original schema
 definitions and the original Darwin collector/handoff bytes remain unchanged.
 SOURCE GO is not runtime, frontend, Alpha or S15 acceptance.
 

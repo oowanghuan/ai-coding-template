@@ -1,0 +1,11 @@
+# Exact Linux receipt contract validation preparation
+
+SOURCE package only; no candidate execution during this preparation. Exact Git source ac8ec7b0e99f862ca88eb6d326d072cc22796fe5, 11 source/dependency/schema files plus 5 fixed controls, 29 explicit test methods. No test discovery outside this class.
+
+Tests exercise actual handoff, receipt-aggregation and Gate APIs with synthetic external recorder, Docker observation and cleanup records. They create owned temporary Git capsules. They do not execute the real checker, a real recorder, per-case containers, a provider, a browser or an application service. collector_execution/gate_execution flags mean the APIs on these synthetic records, not real quality case execution.
+
+The outside controller is reused from the accepted capsule validation with exact new source sets/result formats and dependency checks. Cached image and complete base layers/config remain fixed. No image pull/install; never-started input seed, local derived image, no host bind/volume/socket/ports, network none, read-only rootfs, UID/GID65534, cap-drop ALL, no-new-privileges, 1 CPU, 512 MiB memory/swap, 64 PIDs, tmp128MiB/shm64MiB, original 180-second attach bound. The original preflight includes one fixed literal network-denial check, separate from the unexecuted product checker.
+
+Historical cached-image build evidence and six original wheels establish dependency provenance. The new dependency contract derives 112 wheel payload hashes plus six METADATA hashes without importing or installing them. Future preflight checks canonical installed paths, exact non-pyc payload sets, bytes and versions before candidate import. The existing image digest also fixes installed bytecode and the rest of the interpreter environment; no claim of independently revalidating interpreter isolation follows from a matching wheel. Actual module origins and source hashes are checked again by the harness. Current installed dependency matching remains unobserved until that preflight runs.
+
+Exactly one original author slot and one original independent slot. No run permitted before this exact input/controller/domain review and root execution instruction. Preserve failures/unknown operations and original IDs; no automatic retries. The previous capsule package and all earlier evidence remain untouched.

@@ -1,0 +1,91 @@
+{
+  "format": "linux-quality-receipt-runtime-source-binding/1",
+  "product_commit": "ac8ec7b0e99f862ca88eb6d326d072cc22796fe5",
+  "git_files": {
+    "framework/lite/linux_quality_capsule.py": {
+      "sha256": "71d9cd33c665bcd6d4c0616e5622414f351e489d17faacaa10a4cb81cf4b2ef9",
+      "git_blob": "857ce9666ec80cbf8f3147c0e59391d7f548d77a"
+    },
+    "framework/lite/linux_quality_handoff.py": {
+      "sha256": "76df84c3bdb096ca82cbc56b391566b6155b674e5611ad19165ea8c69e6492a3",
+      "git_blob": "67ec08c9ce12e47726263eeae1a885c2a21a1c00"
+    },
+    "framework/lite/quality_handoff.py": {
+      "sha256": "1b6bdec9e8087b42b0c58b034d087ec97d4d99478ec8bf175d2c4d4608be63b2",
+      "git_blob": "dede578676d892f37f1ef5575f17f8a63177e3be"
+    },
+    "framework/lite/__init__.py": {
+      "sha256": "0fca230f3a13c7b68ac9649054bb94f905540f982d2764e0780793d12b821fdd",
+      "git_blob": "6027f9b6700e475ea44979323b7f297e01e1a3fb"
+    },
+    "framework/quality/collector.py": {
+      "sha256": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+      "git_blob": "892bbdd8159173bef2804ccbb14b8f1e40173994"
+    },
+    "framework/quality/linux_contract.py": {
+      "sha256": "db94d11a5854e2044d25c5f5865ead19fe031ca28a7fe4642443f24b3f1ec37a",
+      "git_blob": "673314e6ba330b4d30864f4dff7c6615c98426b0"
+    },
+    "framework/quality/linux_receipt_collector.py": {
+      "sha256": "9bbae7fbe8936b3723bb669cddf26e1b0f7ff68302aeb7509fa175b5fdc720c7",
+      "git_blob": "9761fcd82aed98dcfc9814f9774748b283c20bcb"
+    },
+    "framework/quality/gate.py": {
+      "sha256": "b3c14bae91b244ce16872034dba14b2a749407db2ad338ef95b7ad5619af878e",
+      "git_blob": "052a3b2e79391580599675a1475bee56ee61b557"
+    },
+    "scripts/run_worker_demo.py": {
+      "sha256": "e1dcf96a63994869c770ab6bb954294218d529dced2e33b095c6c114bebd63c1",
+      "git_blob": "e7c10f4003d15269393bb064a18c4210242700ae"
+    },
+    "tests/quality/test_linux_quality_receipt.py": {
+      "sha256": "9189ad2cbcdbc4b8aabed5aa9920d61d5b2c9b510511bfaf785e29ea4ebfdef3",
+      "git_blob": "f63f363e2f8f67d6f9e8576af866cf8b3668e944"
+    },
+    "schemas/evidence.schema.json": {
+      "sha256": "752ebc781dc49f634db3f54aabe767764d6638f443a0780fa705ab6098eb3b64",
+      "git_blob": "abc4af685fe6cd4741d83f4b138367f02e8a822d"
+    }
+  },
+  "input_manifest_sha256": "420a86df85f1e4d24b1ad11abcd7cacfe50644eb965cb1e93f24d04ee719e039",
+  "controller_sha256": "a5215638dbe4fa37368e69f69f91607c155a6d6d16bd5a2c9db5bd3f78c9f8ae",
+  "harness_sha256": "c52d3453e597219e16f9e640a37350770a0048877d0ae2b1768b5593ce5a3f7a",
+  "preflight_sha256": "9fed27a654d446c4afc0fad3cfdf48542aa59e76a6b71eff04918395824f0125",
+  "dependency_contract_sha256": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+  "original_controller_sha256": "f9e8bb8ac0e5759673d912786d0781cd6307666177156a26f1f1de59bb0d4fa8",
+  "test_count": 29,
+  "candidate_executions": 0,
+  "required_inputs": 16,
+  "expected_tests": [
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_boundary_host_access_or_privilege_drift_refused_even_with_updated_hash",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_boundary_identity_and_environment_not_asserted_by_trusted_flag",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_candidate_trust_file_and_own_pin_cannot_replace_external_gate_pin",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_case_identity_operation_command_and_host_path_substitution_rejected",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_case_receipts_cannot_be_transplanted_between_two_registered_cases",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_changed_oracle_and_untrusted_self_asserted_flags_do_not_supply_review",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_complete_synthetic_receipt_reaches_real_gate_without_spawning_or_acceptance",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_completed_aggregation_cannot_overwrite_original_receipt",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_darwin_plan_entry_collector_and_schema_branch_still_reject_linux",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_empty_skipped_optional_duplicate_and_nonzero_exit_cases_rejected",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_every_external_pin_and_original_oracle_identity_is_required",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_explicit_linux_profile_fixed_paths_and_original_files_cannot_drift",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_detects_forged_outcome_and_cannot_accept_linux_as_darwin",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_rechecks_original_records_instead_of_trusting_aggregated_summary",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_rejects_actual_trust_plan_evidence_or_aggregation_change_during_read",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_independent_oracle_mismatch_is_failed_not_passed_or_unverifiable",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_links_and_hardlinks_in_original_records_refused",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_duplicate_conflicting_and_unknown_record_files_refused",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_terminal_preserves_unknown_aggregation_and_never_retries",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_unknown_or_unfinished_stream_cleanup_is_not_stopped_evidence",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_no_stopped_object_running_oom_or_wrong_original_cid_refused",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_nonzero_observed_exit_with_confirmed_stop_is_failed",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_plan_preserves_original_binding_and_independent_expected_output",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_raw_log_hash_length_truncation_and_cross_channel_change_refused",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_registered_nonobject_plan_returns_unverifiable_without_attribute_error",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_runtime_domain_recorder_and_original_run_pin_mismatch_refused",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_two_sequential_original_cases_have_distinct_identities_and_pass_gate",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_unknown_terminal_and_failed_output_collection_are_not_complete",
+    "test_linux_quality_receipt.LinuxQualityReceiptTests.test_wrong_plan_pin_cannot_start_aggregation"
+  ],
+  "scope": "Actual handoff/aggregation/Gate code on synthetic external records, owned Git fixture; no actual checker/recorder/case lifecycle/admission."
+}
