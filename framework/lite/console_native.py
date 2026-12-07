@@ -407,7 +407,8 @@ class ConsoleNativeExecution:
                 and record['stdout_sha256']==request['stdout_sha256']
                 and record['stderr_sha256']==request['stderr_sha256'])
         self.capture_bridge.replay(request=request,result=original['result'])
-        require(self.store.inspect()==observed)
+        latest=self.store.inspect()
+        require(not latest['consistency_errors'] and latest['state']==state)
         return self.configure_completion(reader=reader,
             recovery=RecoveryController(executor,observer=observer),expected_result_sha256=expected_result_sha256,
             recovery_review_sha256=recovery_review_sha256,worker_id=worker_id,session_id=session_id,

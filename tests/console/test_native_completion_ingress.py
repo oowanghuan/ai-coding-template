@@ -105,6 +105,33 @@ class NativeCompletionIngressTests(unittest.TestCase):
         self.assertIsNone(self.f.execution.completion)
         self.assertEqual(self.f.controller.original_provenance(),before)
 
+    def test_read_clock_advancing_does_not_reject_unchanged_original_store(self):
+        original=self.f.execution.store.inspect;calls=[]
+        def inspect(*args,**kwargs):
+            value=original(*args,**kwargs)
+            calls.append(value['state']['revision'])
+            value['observed_at']='2026-12-07T00:%02d:00Z' % len(calls)
+            return value
+        with patch.object(self.f.execution.store,'inspect',side_effect=inspect):
+            self.assertEqual(self.configure()['stage'],'completion_ready')
+        self.assertGreaterEqual(len(calls),2)
+        self.assertEqual(len(set(calls)),1)
+        self.observer.assert_not_called()
+
+    def test_real_store_revision_change_during_capture_replay_still_refuses(self):
+        original=self.f.bridge.replay;before=self.f.controller.original_provenance()
+        def replay(**kwargs):
+            result=original(**kwargs);state=self.f.state()
+            self.f.store.change('worker-event',dict(worker_id=self.f.worker['worker_id'],event='heartbeat'),
+                'fixture-owner',state['revision'],'ingress-concurrent-heartbeat')
+            return result
+        with patch.object(self.f.bridge,'replay',side_effect=replay),self.assertRaises(ValueError):
+            self.configure()
+        self.assertIn('ingress-concurrent-heartbeat',self.f.state()['operations'])
+        self.assertIsNone(self.f.execution.completion)
+        self.assertEqual(self.f.controller.original_provenance(),before)
+        self.observer.assert_not_called()
+
     def test_closed_forked_or_expired_service_facade_never_reaches_controller(self):
         before=self.f.controller.original_provenance()
         for attribute,value in (('_closed',True),('_pid',-1)):
