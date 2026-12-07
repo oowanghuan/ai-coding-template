@@ -1,0 +1,992 @@
+{
+  "format": "v4-linux-quality-domain-contract-runtime/1",
+  "role": "author",
+  "started_at": "2026-12-07T03:15:32.132799+00:00",
+  "controller_sha256": "ec8e4c19ca11090f5332c372bf055f4cac5282bff61fe008d565fabe89ca6d77",
+  "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "manifest_sha256": "c9389b37773e4551f993ee8881eb7349f16e16668891638f0174a23f38b9c1f2",
+  "inputs": {
+    "format": "v4-linux-quality-domain-contract-inputs/1",
+    "sha256": {
+      "container-preflight.py": "e185266b8c27845a59fe48ea27df8c93a7c70c0a873c737dbe4c346dee466924",
+      "dependency-contract.json": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+      "domain-validation-harness.py": "bedb3082ff48ab17cf7367a38990d22d624f4e072a79a0353fcba9bb8e11d5cf",
+      "readonly-sentinel.txt": "43281ba0767d1acc7ccbdaa7ed10a4a98664b56134ba1766b0a0fca8a48fba1e",
+      "source/candidate/control.py": "cde731e6570f1a320df5e8e495928085eb1e505e04daccbe6f743e7b16fd3278",
+      "source/candidate/postprocess-harness.py": "f0fa52aeb39e4c56bae842cd42c78d9a5e4c79aa2a7d25cd6e126ea9c554fed9",
+      "source/candidate/test_control.py": "1c2fa4d73f2e40e6f44fc647fa2722dba51ae51c391e65d2daac70362741f059",
+      "source/candidate/test_postprocess_contract.py": "bb4d5d10ca7c705c76b2eeb7cb5074b8645a106f9e95a8b61658dafceb9fa1f6",
+      "source/framework/quality/collector.py": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+      "suite-contract.json": "f97e16a3542e46f125af25217861790b80324d7867fca742897562f19c0824e0"
+    }
+  },
+  "state": "tests_observed",
+  "steps": [
+    {
+      "index": 0,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "image",
+        "inspect",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:32.135481+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "create",
+        "--name",
+        "v4-linux-quality-domain-contract-20261207-r1-author-input",
+        "--label",
+        "v4.operation=v4-linux-quality-domain-contract-20261207-r1-author-input",
+        "--label",
+        "v4.setup.nonce=e738e65703f14fd09430920c92d0f53c",
+        "--pull=never",
+        "--network=none",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:32.171315+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "f2de47911715dd942243d3be32d30245c6f071fca7636d7538ea10527f791748",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "inspect",
+        "0945ea9f59f874b24031514cc4b1ec36e221ccb04bc1042462cd244bb6df6759"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:32.203666+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "75f48fd785bca2b4cd0bfe2bc077d1e2f9cb7e7154289b2135682134957d591e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "cp",
+        "-",
+        "0945ea9f59f874b24031514cc4b1ec36e221ccb04bc1042462cd244bb6df6759:/"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:32.222091+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "inspect",
+        "0945ea9f59f874b24031514cc4b1ec36e221ccb04bc1042462cd244bb6df6759"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:32.244822+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "75f48fd785bca2b4cd0bfe2bc077d1e2f9cb7e7154289b2135682134957d591e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "diff",
+        "0945ea9f59f874b24031514cc4b1ec36e221ccb04bc1042462cd244bb6df6759"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:32.261305+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "0de7ccc38f5fb8c626b43ceaaecd7fd9ddf7aa3005764c4c2e493382e2e729f9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 6,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "commit",
+        "0945ea9f59f874b24031514cc4b1ec36e221ccb04bc1042462cd244bb6df6759"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:32.610378+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "e1950410c9a0cd6c92c2091ebabb13df2e027dcbad29be861cc089159adaf564",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 7,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "image",
+        "inspect",
+        "sha256:093cfa7e23609e68fbf445e401c128dc0b205c91d8d25e97d6c5a29ec7b72ec9"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:33.629891+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "15a0632235bcd49dd4066e7ac96766f925ce3d350e783bd7b1fc66700e13e7b1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 8,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "inspect",
+        "0945ea9f59f874b24031514cc4b1ec36e221ccb04bc1042462cd244bb6df6759"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:33.655309+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "75f48fd785bca2b4cd0bfe2bc077d1e2f9cb7e7154289b2135682134957d591e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 9,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "create",
+        "--name",
+        "v4-linux-quality-domain-contract-20261207-r1-author",
+        "--label",
+        "v4.operation=v4-linux-quality-domain-contract-20261207-r1-author",
+        "--pull=never",
+        "--label",
+        "v4.setup.nonce=e738e65703f14fd09430920c92d0f53c",
+        "--network=none",
+        "--read-only",
+        "--user",
+        "65534:65534",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=64",
+        "--memory=512m",
+        "--memory-swap=512m",
+        "--cpus=1",
+        "--shm-size=64m",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777",
+        "--hostname",
+        "v4-linux-quality-domain-contract",
+        "--workdir",
+        "/tmp",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "--env",
+        "PATH=/usr/bin:/bin",
+        "--env",
+        "HOME=/tmp/home",
+        "--env",
+        "TMPDIR=/tmp",
+        "--env",
+        "LANG=C.UTF-8",
+        "--env",
+        "LC_ALL=C.UTF-8",
+        "--env",
+        "HOSTNAME=v4-linux-quality-domain-contract",
+        "--env",
+        "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright",
+        "--env",
+        "PYTHONUNBUFFERED=1",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONNOUSERSITE=1",
+        "sha256:093cfa7e23609e68fbf445e401c128dc0b205c91d8d25e97d6c5a29ec7b72ec9",
+        "-I",
+        "-B",
+        "/input/container-preflight.py",
+        "c9389b37773e4551f993ee8881eb7349f16e16668891638f0174a23f38b9c1f2"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:33.671787+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "005d369ea63e67af13f81dbf7beca73b69ffb7e973bbccc6e1813a9aae756602",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 10,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "inspect",
+        "165201d6c2e358decc3bb8bd11150c86aa8a1527475dc1f6793e95c4ef4e1985"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:33.702454+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "a530d8c45bfef8dd29fcbeb7c56f88689bb08593b1ecb39664ea659d1e776a3d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 11,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "inspect",
+        "165201d6c2e358decc3bb8bd11150c86aa8a1527475dc1f6793e95c4ef4e1985"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:33.719956+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "a530d8c45bfef8dd29fcbeb7c56f88689bb08593b1ecb39664ea659d1e776a3d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 12,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "start",
+        "--attach",
+        "165201d6c2e358decc3bb8bd11150c86aa8a1527475dc1f6793e95c4ef4e1985"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:33.735974+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "6a489dfc1b114e4f1ed5f50fa29cc07ce66224eef00ceff171baeeb96c0662fa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 13,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "inspect",
+        "165201d6c2e358decc3bb8bd11150c86aa8a1527475dc1f6793e95c4ef4e1985"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:33.915654+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "284128dc7a6b277ce88dd7a9738381d985ea6825690f874a2e64311f19149579",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 14,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "inspect",
+        "165201d6c2e358decc3bb8bd11150c86aa8a1527475dc1f6793e95c4ef4e1985"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:33.933732+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "284128dc7a6b277ce88dd7a9738381d985ea6825690f874a2e64311f19149579",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 15,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "rm",
+        "165201d6c2e358decc3bb8bd11150c86aa8a1527475dc1f6793e95c4ef4e1985"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:33.950172+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "005d369ea63e67af13f81dbf7beca73b69ffb7e973bbccc6e1813a9aae756602",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 16,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "inspect",
+        "0945ea9f59f874b24031514cc4b1ec36e221ccb04bc1042462cd244bb6df6759"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:33.970563+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "75f48fd785bca2b4cd0bfe2bc077d1e2f9cb7e7154289b2135682134957d591e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 17,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "rm",
+        "0945ea9f59f874b24031514cc4b1ec36e221ccb04bc1042462cd244bb6df6759"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:33.987311+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "f2de47911715dd942243d3be32d30245c6f071fca7636d7538ea10527f791748",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 18,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "image",
+        "inspect",
+        "sha256:093cfa7e23609e68fbf445e401c128dc0b205c91d8d25e97d6c5a29ec7b72ec9"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:34.007306+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "15a0632235bcd49dd4066e7ac96766f925ce3d350e783bd7b1fc66700e13e7b1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 19,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "image",
+        "rm",
+        "sha256:093cfa7e23609e68fbf445e401c128dc0b205c91d8d25e97d6c5a29ec7b72ec9"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T03:15:34.030353+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "9dfd5313c1a3fa9ede167924ee758331b3b7d61fc2d108f64f031e31a750bd51",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cid": "165201d6c2e358decc3bb8bd11150c86aa8a1527475dc1f6793e95c4ef4e1985",
+  "seed_cid": "0945ea9f59f874b24031514cc4b1ec36e221ccb04bc1042462cd244bb6df6759",
+  "derived_image": "sha256:093cfa7e23609e68fbf445e401c128dc0b205c91d8d25e97d6c5a29ec7b72ec9",
+  "ownership_nonce": "e738e65703f14fd09430920c92d0f53c",
+  "tests_passed": true,
+  "cleanup_confirmed": true,
+  "stopped_observed": true,
+  "candidate_host_imported": false,
+  "archive_sha256": "34fa4ae86537dc9076c44a10573db16e577e9aa25b5df0bbd762ac749eded9b8",
+  "seed_create_intent": true,
+  "seed_diff": [
+    "A /input",
+    "A /input/source",
+    "A /input/source/candidate",
+    "A /input/source/candidate/postprocess-harness.py",
+    "A /input/source/candidate/test_control.py",
+    "A /input/source/candidate/test_postprocess_contract.py",
+    "A /input/source/candidate/control.py",
+    "A /input/source/framework",
+    "A /input/source/framework/quality",
+    "A /input/source/framework/quality/collector.py",
+    "A /input/suite-contract.json",
+    "A /input/container-preflight.py",
+    "A /input/dependency-contract.json",
+    "A /input/domain-validation-harness.py",
+    "A /input/input-manifest.json",
+    "A /input/readonly-sentinel.txt"
+  ],
+  "seed_never_started_observed": true,
+  "test_create_intent": true,
+  "boundary_inspect_passed": true,
+  "container_attach_exit_code": 0,
+  "exit_observation": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-07T03:15:33.757136722Z",
+    "FinishedAt": "2026-12-07T03:15:33.897316208Z"
+  },
+  "receipt": {
+    "actual_bootstrap_execution": false,
+    "actual_case_container_execution": false,
+    "browser_execution": false,
+    "captured_stderr": "",
+    "captured_stdout": "",
+    "cleanup_confirmed": true,
+    "collector_execution": false,
+    "dependency_imports_required": false,
+    "elapsed_seconds": 0.056,
+    "engineering_accepted": false,
+    "errors": 0,
+    "exclusive_writer_api_exercised": true,
+    "execution_admitted": false,
+    "expected_failures": 0,
+    "failed": 0,
+    "fake_transport_only": true,
+    "format": "v4-linux-quality-domain-contract/1",
+    "gate_execution": false,
+    "http_execution": false,
+    "input_hashes_unchanged": true,
+    "installation_performed": false,
+    "orchestration_api_exercised": true,
+    "orchestration_cases": 12,
+    "original_website_or_volume_access": false,
+    "passed": 20,
+    "postprocess_route_cases": 8,
+    "provider_live": false,
+    "raw_failure_tracebacks": [],
+    "raw_failure_tracebacks_truncated": false,
+    "raw_output_limit_bytes_per_stream": 16384,
+    "real_checker_execution": false,
+    "recorder_execution": false,
+    "remaining_children_gone": true,
+    "skipped": 0,
+    "source_module_origins": {
+      "framework.quality.collector": "source/framework/quality/collector.py"
+    },
+    "source_scope": "synthetic_orchestration_and_write_routing",
+    "source_sha": "9929efb1d264992f75299426b965f380d6430e14",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "subprocess_attempts": 0,
+    "temporary_fixture_cleanup": true,
+    "test_count": 20,
+    "unexpected_successes": 0,
+    "unit_cases": [
+      {
+        "name": "test_control.OrchestrationTests.test_all_artifact_hashes_prevalidated_before_any_publication",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_control.OrchestrationTests.test_bootstrap_fixed_output_publication_keeps_original_files",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_control.OrchestrationTests.test_completed_snapshot_change_refuses_continuation",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_control.OrchestrationTests.test_exact_hex_pin_is_accepted_without_escaped_anchor_regression",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_control.OrchestrationTests.test_existing_original_artifact_never_overwritten",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_control.OrchestrationTests.test_helper_unknown_cleanup_wrong_pin_and_extra_artifact_do_not_publish",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_control.OrchestrationTests.test_only_exact_two_collector_write_routes_are_accepted",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_control.OrchestrationTests.test_original_preparation_expiry_cannot_be_renewed_by_record_registration",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_control.OrchestrationTests.test_retire_removes_only_known_original_seed_and_image_and_keeps_receipt",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_control.OrchestrationTests.test_retire_wrong_nonce_or_unknown_case_cid_never_deletes",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_control.OrchestrationTests.test_unknown_live_child_is_not_killed_or_reported_as_stopped",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_control.OrchestrationTests.test_unknown_original_phase_blocks_next_phase_without_subprocess",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_postprocess_contract.PostprocessContractTests.test_duplicate_intent_refused_without_overwrite",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_postprocess_contract.PostprocessContractTests.test_evidence_cannot_precede_original_aggregation_intent",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_postprocess_contract.PostprocessContractTests.test_existing_output_keeps_original_exclusive_failure",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_postprocess_contract.PostprocessContractTests.test_json_duplicates_and_output_limit_cannot_supply_complete_artifact",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_postprocess_contract.PostprocessContractTests.test_nonfixed_output_destination_is_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_postprocess_contract.PostprocessContractTests.test_only_two_ordered_original_paths_route_to_distinct_exclusive_outputs",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_postprocess_contract.PostprocessContractTests.test_partial_failed_write_is_not_retried_with_same_router",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_postprocess_contract.PostprocessContractTests.test_third_original_path_is_refused_before_any_write",
+        "outcome": "passed",
+        "passed": true
+      }
+    ]
+  },
+  "preflight": {
+    "candidate_loaded": false,
+    "checks": {
+      "assigned_addresses_only_loopback": true,
+      "bounded_directory_entries": true,
+      "bounded_total_input": true,
+      "bounded_writable_tmpfs_types": true,
+      "dependency_bytes_match_cached_wheels": true,
+      "dependency_directory_no_links": true,
+      "dependency_file_count_bounded": true,
+      "dependency_paths_fixed": true,
+      "dependency_payload_exact_set": true,
+      "dependency_site_canonical": true,
+      "dependency_versions_match_cached_wheels": true,
+      "effective_caps_zero": true,
+      "exact_input_hashes": true,
+      "exact_recursive_input_set": true,
+      "explicit_clean_environment": true,
+      "fixed_dependency_contract": true,
+      "fixed_directory_shape": true,
+      "fixed_entry_and_manifest_pin": true,
+      "fixed_nonroot_identity": true,
+      "fixed_readonly_sentinel": true,
+      "host_paths_and_sockets_absent": true,
+      "inputs_still_fixed": true,
+      "ipv4_route_header": true,
+      "ipv4_routes_only_lo": true,
+      "ipv6_route_shape": true,
+      "ipv6_routes_only_lo": true,
+      "linux_runtime": true,
+      "literal_connect_unreachable": true,
+      "manifest_fixed_required_files": true,
+      "manifest_fixed_scope": true,
+      "manifest_hash_shape": true,
+      "manifest_pinned": true,
+      "manifest_safe_paths": true,
+      "manifest_shape": true,
+      "no_credential_variables": true,
+      "no_host_home_mountpoints": true,
+      "no_linked_input_directories": true,
+      "no_new_privileges": true,
+      "no_unknown_input_files": true,
+      "preflight_only_self_pid_one": true,
+      "proc_dev_16_unsigned_counters": true,
+      "proc_dev_headers": true,
+      "proc_dev_row_shape": true,
+      "proc_dev_unique_names": true,
+      "proc_only_lo_or_observed_idle_tunnels": true,
+      "root_and_input_readonly": true,
+      "sentinel_denied_unchanged": true
+    },
+    "chromium_inner_sandbox_verified": false,
+    "failure": null,
+    "format": "v4-linux-quality-domain-contract-container-preflight/1",
+    "native_boundary_admitted": false,
+    "nested_namespace_tested": false,
+    "observations": {
+      "architecture": "aarch64",
+      "assigned_addresses": [
+        {
+          "address": "127.0.0.1",
+          "interface": "lo"
+        },
+        {
+          "address": "::1",
+          "interface": "lo"
+        }
+      ],
+      "dependency_contract_sha256": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+      "dependency_files_checked": 118,
+      "dependency_versions": {
+        "attrs": "25.4.0",
+        "jsonschema": "4.25.1",
+        "jsonschema-specifications": "2025.9.1",
+        "referencing": "0.36.2",
+        "rpds-py": "0.27.1",
+        "typing_extensions": "4.16.0"
+      },
+      "environment_names": [
+        "HOME",
+        "HOSTNAME",
+        "LANG",
+        "LC_ALL",
+        "PATH",
+        "PLAYWRIGHT_BROWSERS_PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONNOUSERSITE",
+        "PYTHONUNBUFFERED",
+        "TMPDIR"
+      ],
+      "gid": 65534,
+      "ipv4_routes": [],
+      "ipv6_routes": [
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000001",
+          "80",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00000000",
+          "00000002",
+          "00000000",
+          "80200001",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ]
+      ],
+      "literal_connect_result": "ENETUNREACH",
+      "pid": 1,
+      "platform": "linux",
+      "preflight_visible_pids": [
+        "1"
+      ],
+      "proc_counters": {
+        "erspan0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gretap0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6tnl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "lo": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "sit0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "tunl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "python": "3.12.3",
+      "sentinel_write_error": "EACCES",
+      "uid": 65534,
+      "writable_mountpoints": [
+        "/tmp",
+        "/dev/shm"
+      ]
+    },
+    "passed": true
+  },
+  "inputs_unchanged": true,
+  "cleanup": {
+    "v4-linux-quality-domain-contract-20261207-r1-author": {
+      "cid": "165201d6c2e358decc3bb8bd11150c86aa8a1527475dc1f6793e95c4ef4e1985",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-linux-quality-domain-contract-20261207-r1-author-input": {
+      "cid": "0945ea9f59f874b24031514cc4b1ec36e221ccb04bc1042462cd244bb6df6759",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:093cfa7e23609e68fbf445e401c128dc0b205c91d8d25e97d6c5a29ec7b72ec9",
+      "removed": true
+    }
+  },
+  "finished_at": "2026-12-07T03:15:34.050599+00:00"
+}

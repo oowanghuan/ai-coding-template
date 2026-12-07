@@ -1,0 +1,42 @@
+{
+  "format": "v4-linux-quality-domain-suites/1",
+  "source_sha": "9929efb1d264992f75299426b965f380d6430e14",
+  "expected_test_count": 20,
+  "suites": [
+    {
+      "module": "test_control",
+      "class": "OrchestrationTests",
+      "path": "candidate/test_control.py",
+      "methods": [
+        "test_all_artifact_hashes_prevalidated_before_any_publication",
+        "test_bootstrap_fixed_output_publication_keeps_original_files",
+        "test_completed_snapshot_change_refuses_continuation",
+        "test_exact_hex_pin_is_accepted_without_escaped_anchor_regression",
+        "test_existing_original_artifact_never_overwritten",
+        "test_helper_unknown_cleanup_wrong_pin_and_extra_artifact_do_not_publish",
+        "test_only_exact_two_collector_write_routes_are_accepted",
+        "test_original_preparation_expiry_cannot_be_renewed_by_record_registration",
+        "test_retire_removes_only_known_original_seed_and_image_and_keeps_receipt",
+        "test_retire_wrong_nonce_or_unknown_case_cid_never_deletes",
+        "test_unknown_live_child_is_not_killed_or_reported_as_stopped",
+        "test_unknown_original_phase_blocks_next_phase_without_subprocess"
+      ]
+    },
+    {
+      "module": "test_postprocess_contract",
+      "class": "PostprocessContractTests",
+      "path": "candidate/test_postprocess_contract.py",
+      "methods": [
+        "test_duplicate_intent_refused_without_overwrite",
+        "test_evidence_cannot_precede_original_aggregation_intent",
+        "test_existing_output_keeps_original_exclusive_failure",
+        "test_json_duplicates_and_output_limit_cannot_supply_complete_artifact",
+        "test_nonfixed_output_destination_is_refused",
+        "test_only_two_ordered_original_paths_route_to_distinct_exclusive_outputs",
+        "test_partial_failed_write_is_not_retried_with_same_router",
+        "test_third_original_path_is_refused_before_any_write"
+      ]
+    }
+  ],
+  "source_scope": "fake orchestration and fixed collector write routing; no real phase/recorder/case effects"
+}

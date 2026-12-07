@@ -1,0 +1,51 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at": "2026-12-07T03:15:05.964533+00:00",
+  "verdict": "GO_FOR_EXACT_CONTRACT_VALIDATION_ONLY",
+  "source_sha": "9929efb1d264992f75299426b965f380d6430e14",
+  "pins": {
+    "run-tests.py": "ec8e4c19ca11090f5332c372bf055f4cac5282bff61fe008d565fabe89ca6d77",
+    "inputs/input-manifest.json": "c9389b37773e4551f993ee8881eb7349f16e16668891638f0174a23f38b9c1f2",
+    "inputs/domain-validation-harness.py": "bedb3082ff48ab17cf7367a38990d22d624f4e072a79a0353fcba9bb8e11d5cf",
+    "inputs/container-preflight.py": "e185266b8c27845a59fe48ea27df8c93a7c70c0a873c737dbe4c346dee466924",
+    "inputs/dependency-contract.json": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+    "SOURCE_BINDING.json": "ca34a9469b1306b76c887d57fa63b349e93e547814de85097ba9d5e07106bd3d",
+    "CONTROL_DIFF.txt": "ad9fb1535987611c129b9c71f57d52a141f4eb99097a92b606c9792785ebc84f",
+    "PREFLIGHT_DIFF.txt": "274a3fc50fe67c5793d893e862583ba8d71b83ddae3c4a4ab229c6c4c05af394"
+  },
+  "input_count": 10,
+  "git_bound_sources": 5,
+  "test_ids": [
+    "test_control.OrchestrationTests.test_all_artifact_hashes_prevalidated_before_any_publication",
+    "test_control.OrchestrationTests.test_bootstrap_fixed_output_publication_keeps_original_files",
+    "test_control.OrchestrationTests.test_completed_snapshot_change_refuses_continuation",
+    "test_control.OrchestrationTests.test_exact_hex_pin_is_accepted_without_escaped_anchor_regression",
+    "test_control.OrchestrationTests.test_existing_original_artifact_never_overwritten",
+    "test_control.OrchestrationTests.test_helper_unknown_cleanup_wrong_pin_and_extra_artifact_do_not_publish",
+    "test_control.OrchestrationTests.test_only_exact_two_collector_write_routes_are_accepted",
+    "test_control.OrchestrationTests.test_original_preparation_expiry_cannot_be_renewed_by_record_registration",
+    "test_control.OrchestrationTests.test_retire_removes_only_known_original_seed_and_image_and_keeps_receipt",
+    "test_control.OrchestrationTests.test_retire_wrong_nonce_or_unknown_case_cid_never_deletes",
+    "test_control.OrchestrationTests.test_unknown_live_child_is_not_killed_or_reported_as_stopped",
+    "test_control.OrchestrationTests.test_unknown_original_phase_blocks_next_phase_without_subprocess",
+    "test_postprocess_contract.PostprocessContractTests.test_duplicate_intent_refused_without_overwrite",
+    "test_postprocess_contract.PostprocessContractTests.test_evidence_cannot_precede_original_aggregation_intent",
+    "test_postprocess_contract.PostprocessContractTests.test_existing_output_keeps_original_exclusive_failure",
+    "test_postprocess_contract.PostprocessContractTests.test_json_duplicates_and_output_limit_cannot_supply_complete_artifact",
+    "test_postprocess_contract.PostprocessContractTests.test_nonfixed_output_destination_is_refused",
+    "test_postprocess_contract.PostprocessContractTests.test_only_two_ordered_original_paths_route_to_distinct_exclusive_outputs",
+    "test_postprocess_contract.PostprocessContractTests.test_partial_failed_write_is_not_retried_with_same_router",
+    "test_postprocess_contract.PostprocessContractTests.test_third_original_path_is_refused_before_any_write"
+  ],
+  "candidate_imports_on_host": 0,
+  "candidate_tests_run_by_this_review": 0,
+  "author_slot": "one authorized attempt",
+  "independent_slot": "one attempt only after parent reports author outcome and reviewer reconciles originals",
+  "unresolved_source_blockers": [],
+  "limits": [
+    "12 mocked orchestration + 8 owned-temp write routing methods",
+    "No real bootstrap, recorder, checker, collector pipeline, Gate, model, website or original-volume access",
+    "One preflight literal 192.0.2.1:9 denial attempt; no DNS or usable external network",
+    "Actual test results and boundary observations remain pending"
+  ]
+}

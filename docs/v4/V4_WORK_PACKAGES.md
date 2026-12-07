@@ -3041,6 +3041,69 @@ prepare 窗口至多900秒，外部终审不续期；seed/image按原ID保全清
 ```
 <!-- /v4-continuation-ready-archived -->
 
+## 16.86 2026-12-07：固定编排与输出路由20项双轮验证通过
+
+候选仍为 `9929efb1d264992f75299426b965f380d6430e14`，源码与测试无需修改。
+准确10输入/20方法包先获独立预执行GO，再运行原author槽与非作者independent槽。
+作者03:15:32–34 UTC、非作者03:16:34–36 UTC，两轮各20/20，零失败/错误/跳过；
+12项mock编排＋8项真实自有临时文件写入路由，候选真实子进程尝试0。
+每轮47实际隔离检查、118既有依赖文件、10输入不变通过，20外层daemon步骤均有返回，
+内层临时文件与原容器/seed/derived清理通过，无unknown。原始40streams/轮均保全。
+
+Controller `ec8e4c19ca11090f5332c372bf055f4cac5282bff61fe008d565fabe89ca6d77`；
+manifest `c9389b37773e4551f993ee8881eb7349f16e16668891638f0174a23f38b9c1f2`。
+非作者核对实际日志与原身份；[完整运行记录](evidence/linux-quality-recorder-domain-20261207/runtime/README.md)、
+[独立结论](evidence/linux-quality-recorder-domain-20261207/runtime/independent-final/REPORT.md)。
+外层Docker实跑不等同真实recorder/case/checker。collector仅save_new函数被调用，完整管线/Gate未执行。
+没有候选host import/promotion、原网站卷访问、SSH/provider、新会话、安装/拉镜像或权限变化；
+原失败M5/B1与历史失败均未改写。
+
+本项done/accepted。下一项 `wp303-linux-quality-bootstrap-runtime` ready：以已固定22输入、
+11输出与原run/case准备了[准确运行意向](evidence/linux-quality-recorder-domain-20261207/runtime/NEXT-BOOTSTRAP-INTENT.json)。
+必须先核原T/config/operation/phase未用及unknown，并独立审查准确外部副本和隔离域，然后仅一次
+真实Linux capsule builder/Git/Python观察；外部独立核验输出。当前runtime/config pins仍null，
+本20项GO不能代替bootstrap准入。该下一项不进入prepare900s、真实recorder/checker/case或Gate。
+
+03:10自然轮在243评论未变时选中本项，模型实际ACK后取得双轮限定验证；原busy/queued/no start
+不改成显式idle-start，完整工程交付、额度恢复、Lite/S15未验，#15开放。Owner无需重复批准OD09工作。
+
+沿用原32项selector，仅完整归档无入向依赖/goal引用的已完成frontend-flow-source行；
+WF01/pre-spawn两条及更早整批归档保留。本投影live32=27done/4blocked/1ready，连同三条单行历史
+累计35项30done，指有限任务投影，不是产品完成率；预算、授权、expiry/ACK不变。
+
+<!-- v4-continuation-ready-archived:wp303-frontend-flow-source -->
+```json
+{
+  "id": "wp303-frontend-flow-source",
+  "wp_id": "WP-303",
+  "status": "done",
+  "state": "accepted",
+  "owner_role": "Project Lead",
+  "authorization_ref": "OD-09",
+  "authorization_expires_at": null,
+  "depends_on": [
+    "wp303-quality-cli"
+  ],
+  "next_action": "Source-only task closed: Advisor7413064973 grants scoped source GO at exact d02054fa4d12e4046b87afdd0e922301f9c0dfa2, closing7407503201 key-order issue; prior detail source closure remains. No repeat source request or candidate execution. Runtime/transport/bootstrap/fencing absent; frontend behavior, Lite and S15 not accepted.",
+  "acceptance": [
+    "Concrete frontend/backend source for task draft -> existing registration -> finite authorization in an isolated synthetic project, preserving original operations and authority distinction",
+    "Strict inputs and explicit trust boundary; no generic RPC/shell/path/actor or fabricated review/Store acceptance",
+    "Non-author exact source review; all behavioral/browser execution remains not_run until independently admitted, with original runtime failure records preserved"
+  ],
+  "updated_at": "2026-12-04T13:41:29.447497+00:00",
+  "blocked_reason": "",
+  "progress": {
+    "checkpoint": "d02054fa4d12e4046b87afdd0e922301f9c0dfa2",
+    "milestone": "Bounded frontend source and acceptance comparison revised; non-author and Advisor scoped source GO, key-order and detail source issues closed. Client20/backend11/detail4 cases remain not_run; no new implementation or runtime acceptance.",
+    "evidence_refs": [
+      "docs/v4/evidence/console-flow-20261204/README.md",
+      "docs/v4/evidence/console-acceptance-order-20261204/README.md"
+    ]
+  }
+}
+```
+<!-- /v4-continuation-ready-archived -->
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3259,34 +3322,6 @@ prepare 窗口至多900秒，外部终审不续期；seed/image按原ID保全清
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
           "docs/v4/evidence/console-flow-20261204/README.md"
-        ]
-      }
-    },
-    {
-      "id": "wp303-frontend-flow-source",
-      "wp_id": "WP-303",
-      "status": "done",
-      "state": "accepted",
-      "owner_role": "Project Lead",
-      "authorization_ref": "OD-09",
-      "authorization_expires_at": null,
-      "depends_on": [
-        "wp303-quality-cli"
-      ],
-      "next_action": "Source-only task closed: Advisor7413064973 grants scoped source GO at exact d02054fa4d12e4046b87afdd0e922301f9c0dfa2, closing7407503201 key-order issue; prior detail source closure remains. No repeat source request or candidate execution. Runtime/transport/bootstrap/fencing absent; frontend behavior, Lite and S15 not accepted.",
-      "acceptance": [
-        "Concrete frontend/backend source for task draft -> existing registration -> finite authorization in an isolated synthetic project, preserving original operations and authority distinction",
-        "Strict inputs and explicit trust boundary; no generic RPC/shell/path/actor or fabricated review/Store acceptance",
-        "Non-author exact source review; all behavioral/browser execution remains not_run until independently admitted, with original runtime failure records preserved"
-      ],
-      "updated_at": "2026-12-04T13:41:29.447497+00:00",
-      "blocked_reason": "",
-      "progress": {
-        "checkpoint": "d02054fa4d12e4046b87afdd0e922301f9c0dfa2",
-        "milestone": "Bounded frontend source and acceptance comparison revised; non-author and Advisor scoped source GO, key-order and detail source issues closed. Client20/backend11/detail4 cases remain not_run; no new implementation or runtime acceptance.",
-        "evidence_refs": [
-          "docs/v4/evidence/console-flow-20261204/README.md",
-          "docs/v4/evidence/console-acceptance-order-20261204/README.md"
         ]
       }
     },
@@ -3926,30 +3961,62 @@ prepare 窗口至多900秒，外部终审不续期；seed/image按原ID保全清
     {
       "id": "wp303-linux-quality-domain-contract-validation",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-linux-quality-recorder-domain-preparation"
       ],
-      "next_action": "Validate the exact prepared fixed orchestration/postprocess interfaces: freeze the new control.py, postprocess-harness.py, 12 control and 8 routing methods plus exact necessary pure source and bounded unittest harness. Obtain non-author exact harness/input/domain review before any candidate import. Reuse existing cached isolated Python controller with actual no-network/no-credentials/no-host-mount/no-host-port/nonroot limits and fixed cached dependencies; no install/pull. Run 20 prepared methods then non-author rerun; Docker/Popen/clock remain explicit fakes and only owned temporary files may be written. Preserve original failures/raw results/hashes and cleanup. These are interface observations, not actual bootstrap, recorder CLI, checker/case, canary or protected T admission. No promotion to credentialed host, original-volume/website access, SSH/provider/new model session, permissions/fees/main merge/release or Store signing/acceptance. After results prepare separately reviewed original fixed bootstrap execution over frozen historical inputs; dynamic Python/Linux capsule/image/plan/trust remain pending until observed, no replacement IDs or renewed window.",
+      "next_action": "Exact20mock orchestration/write routing methods passed author and non-author; preserve source9929 unchanged and raw scope. Bootstrap needs its own exact runtime review and original-identity checks; no real recorder/case/Gate admitted by these tests.",
       "acceptance": [
         "Exact frozen20-method mock interface suite and independent harness/input/domain review before import; observed isolated limits and cached dependency/source hashes",
         "Author and non-author rerun preserve raw failures/results/unknowns and original cleanup; no actual recorder/checker/Docker effects from candidates",
         "Explicit separation from actual bootstrap/case/protected T admission and concrete separately reviewed bootstrap successor, no new authority or replaced original IDs"
       ],
-      "updated_at": "2026-12-07T03:02:50.956703+00:00",
+      "updated_at": "2026-12-07T03:22:50.603324+00:00",
       "blocked_reason": "",
       "progress": {
         "checkpoint": "9929efb1d264992f75299426b965f380d6430e14",
-        "milestone": "Twelve orchestration and eight collector-output routing methods prepared; all NOT_RUN. Exact runtime harness/domain must be frozen and independently reviewed before execution.",
+        "milestone": "Author and independent20/20 (12mock orchestration+8owned-file routing), zero failures/errors/skips; each47actualpreflight,118cacheddependencies,10unchangedinputs,20knownreturnedoutersteps and cleanup. Candidate subprocess attempts0. Actual bootstrap/recorder/checker/Gate NOT_RUN.",
         "evidence_refs": [
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/test_control.py",
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/test_postprocess_contract.py",
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/independent/REPORT.md",
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/PREPARED-CASES.json"
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/README.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/independent-review/REPORT.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/independent-final/REPORT.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/author-run/12.stdout.log",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/NEXT-BOOTSTRAP-INTENT.json",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/pulse/README.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-linux-quality-bootstrap-runtime",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-linux-quality-domain-contract-validation"
+      ],
+      "next_action": "Execute only the original fixed bootstrap slice prepared in runtime/NEXT-BOOTSTRAP-INTENT.json AFTER non-author exact host-copy/controller/input/domain review. Verify original fixed T/config/operation/helper slot unused and reconcile all unknowns; no replacement IDs/roots. Freeze outside stdlib control cde731e6570f1a320df5e8e495928085eb1e505e04daccbe6f743e7b16fd3278 and helper bb80f8769a115b10cf1d2a16e4f423c28ebeef8cbb05ad54ea334650cefc1d4c,22 bootstrap inputs c0f0a3090c75e9eeb96825069ace3bceb675f9e06675f2b0baff77b4ae6c88f5, exact cached image/binaries and empty credential-free configuration; external review/config pins must be real and retained, not self-approval. Invoke original bootstrap once in reviewed no-network/no-host-mount/no-host-port/nonroot readonly helper; only actual existing Linux capsule builder and owned fixed Git, no checker. Preserve11original output bytes/hashes, rawGit commit/tree/commands, Python binary/version, original phase/CIDs/logs/cleanup; non-author independently verify against preserved capture/binding/independent oracle. Stop on unknown without retry. This precedes and does NOT start/renew prepare900s or generate final plan/domain/trust. No recorder prepare/record, case/checker/canaries, handoff/aggregate/Gate, original volume/website, SSH/provider/new model session, pull/install/permissions/fees/main merge/release or Store signing/acceptance. Previous20method GO is not bootstrap admission.",
+      "acceptance": [
+        "Non-author exact runtime review binds original fixed paths/controller22inputs/cached image and actual no-credential isolation before bootstrap; original phase is unused and unknowns reconciled",
+        "One real bootstrap preserves original Linux capsule/Git/Python observations and11outputs with non-author independent verification, original IDs/rawlogs/cleanup; no renewed or replacement scope",
+        "No recorder/case/checker/Gate or prepare900s activation; actual dynamic outputs remain observations only and no Store engineering acceptance"
+      ],
+      "updated_at": "2026-12-07T03:22:50.603324+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "9929efb1d264992f75299426b965f380d6430e14",
+        "milestone": "22input bootstrap SOURCE package and explicit runtime proposal prepared; prior20 interface tests passed independently. No actual bootstrap outputs or runtime registration yet. Exact new runtime review required.",
+        "evidence_refs": [
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/NEXT-BOOTSTRAP-INTENT.json",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/independent-final/REPORT.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/POSTPROCESS-CONTRACT.json",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/stages/bootstrap/stage-manifest.json"
         ]
       }
     }
@@ -3957,7 +4024,7 @@ prepare 窗口至多900秒，外部终审不续期；seed/image按原ID保全清
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "8644d67b7d8b31ff6a517d705972b540fa85b7e246076380f73b8dd1305f113f",
+    "task_basis_sha256": "efe8693f1decf349eb90e7ed5bdcdcff2e39131c2d357c724a31436a87a9053a",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -3980,7 +4047,9 @@ prepare 窗口至多900秒，外部终审不续期；seed/image按原ID保全清
       "docs/v4/evidence/linux-quality-recorder-20261207/README.md",
       "docs/v4/evidence/linux-quality-recorder-20261207/runtime/README.md",
       "docs/v4/evidence/linux-quality-recorder-domain-20261207/README.md",
-      "docs/v4/evidence/linux-quality-recorder-domain-20261207/independent/REPORT.md"
+      "docs/v4/evidence/linux-quality-recorder-domain-20261207/independent/REPORT.md",
+      "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/README.md",
+      "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/independent-final/REPORT.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -4000,13 +4069,14 @@ prepare 窗口至多900秒，外部终审不续期；seed/image按原ID保全清
           "docs/v4/evidence/linux-quality-receipt-20261207/runtime/pulse/README.md",
           "docs/v4/evidence/linux-quality-recorder-20261207/pulse/README.md",
           "docs/v4/evidence/linux-quality-recorder-20261207/runtime/pulse/README.md",
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/pulse/README.md"
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/pulse/README.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/pulse/README.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Actual no-new-comment finite task selection, native new turn/ACK and delivery recorded on Dec6. Keep broker explicit start-acceptance absence distinct. Remaining candidate promotion/rollback, quota/recovery and complete S15 need actual exact-boundary review/execution evidence; original31 candidate tests remain NOT_RUN.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "02:40scheduled pulse on240unchanged comments selected domain preparation; actualACK and independently reviewed SOURCE delivery preserved. Broker thread busy after add/no start is not explicit idle-start. Full engineering delivery/quota recovery/S15 remains open.",
+          "condition": "03:10natural task pulse selected20validation on243unchanged comments; actualACK and independent20/20 delivery observed. Broker busy/queued/no start remains distinct from idle-start. Full engineering delivery/quota recovery/S15 still open.",
           "not_before": null
         },
         "task_ids": [
@@ -4084,13 +4154,15 @@ prepare 窗口至多900秒，外部终审不续期；seed/image按原ID保全清
           "docs/v4/evidence/linux-quality-recorder-20261207/README.md",
           "docs/v4/evidence/linux-quality-recorder-20261207/runtime/README.md",
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/README.md",
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/independent/REPORT.md"
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/independent/REPORT.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/README.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/independent-final/REPORT.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Same-project live resources and original-volume local upgrade are now independently validated/delivered with5actualhost observations. Remaining full console needs real Ubuntu CLI and Linux independent quality/Gate; finite synthetic expired-authority view is not completeAlpha. No repeat blanket permission or user component assembly.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Concrete same-path external recorder/canary/postprocess SOURCE package independently reviewed. Validate20 prepared interface methods, then separately admit fixed bootstrap and actual original recorder/canaries; dynamic outputs are pending. Full website quality and expired original hosting remain untouched.",
+          "condition": "20fixed control/write-routing methods passed author and independent. Next exact-reviewed original bootstrap must actually produce Linux capsule/Git/Python observations before recorder preparation. Real protectedT/case/quality chain and full website remain unverified; no original hosting renewal.",
           "not_before": null
         },
         "task_ids": [
@@ -4109,7 +4181,8 @@ prepare 窗口至多900秒，外部终审不续期；seed/image按原ID保全清
           "wp303-linux-quality-recorder-source",
           "wp303-linux-quality-recorder-validation",
           "wp303-linux-quality-recorder-domain-preparation",
-          "wp303-linux-quality-domain-contract-validation"
+          "wp303-linux-quality-domain-contract-validation",
+          "wp303-linux-quality-bootstrap-runtime"
         ]
       }
     ]

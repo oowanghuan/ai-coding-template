@@ -1,0 +1,111 @@
+--- accepted-recorder65-runtime-r1/run-tests.py
++++ prepared-domain20-runtime/run-tests.py
+@@ -1,4 +1,4 @@
+-"""Trusted finite controller: reviewed fixed mock-recorder and v1/v2 receipt aggregation/Gate tests, no host candidate import.
++"""Trusted finite controller: fixed fake orchestration and write-routing tests, no host candidate import.
+ 
+ Only author / independent, each once; original operation identities are retained. Package data in a never-started container;
+ no host bind/volume, network, credentials, image pull, app service or model. All
+@@ -22,7 +22,7 @@
+ from datetime import datetime, timezone
+ 
+ ACCOUNT_HOME = Path(pwd.getpwuid(os.getuid()).pw_dir)
+-BASE = ACCOUNT_HOME / '.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1'
++BASE = ACCOUNT_HOME / '.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime'
+ INPUT = BASE / 'inputs'
+ IMAGE = 'sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4'
+ BASE_LAYERS = ['sha256:9a354992483c962fa69075527e7a2690fd9103f53d2c10af083fb31f24335256', 'sha256:4aff305cca15d79431846eb83b1b8b9a5b33f4e84bd0be540fd5354d984562cd', 'sha256:b1a98b49c3c5e9cb6691107911ae403a9474ac804572abc91d3d20e5b6e961a9', 'sha256:faf6422597f2274f88b687bd7f735de7361d44be3f1b55e3151826f7ef4ca105', 'sha256:76fd4ec9d33d54dda2a1e0b76a7b01ea75c15344e734b17825e17bbbd27f43a7', 'sha256:86fd9cfb17fac5cc8f535b4559491e54cf5cc973894357164fb9155f58f9c41f', 'sha256:de78c07a7b96c4981a5bbc6034c012964bf0bfa6ce1ea45ec8dc53c1907c9f65']
+@@ -30,13 +30,12 @@
+ DOCKER = '/usr/local/bin/docker'
+ DOCKER_SHA = 'd47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9'
+ SOCKET = ACCOUNT_HOME / '.docker/run/docker.sock'
+-PIN = '401b9c45b0d9ec1cbdd50f45311c4944600224fd6bca729442561bffe06d4fd5'
+-EXPECTED_TESTS = ['test_linux_document_recorder.LinuxDocumentRecorderTests.test_attach_completion_after_original_expiry_is_unknown', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_capture_eof_wait_uses_original_expiry_and_late_exit_stays_unknown', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_capture_truncation_cannot_produce_terminal_even_with_cleanup', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_cleanup_failure_keeps_unknown_and_no_terminal', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_final_registration_cannot_extend_original_window', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_image_contains_fixed_subject_and_placeholder_not_real_plan_or_receipts', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_nonzero_checker_exit_is_complete_observation_not_acceptance', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_original_expiry_refuses_before_prepare_without_new_intent', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_owner_stop_blocks_new_effect_but_cleanup_is_still_allowed', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_persistence_failure_prevents_next_daemon_effect', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_prepare_real_intent_and_fourteen_raw_steps', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_prepare_revalidation_rejects_empty_steps_even_after_explicit_repin', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_prepare_revalidation_requires_original_raw_files', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_record_is_single_use_no_new_identity_after_complete', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_record_real_producer_original_raw_snapshots_and_final_operation_hash', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_unknown_attach_preserved_despite_known_container_cleanup', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_unknown_case_create_only_reconciles_original_name_no_second_create', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_unknown_create_seed_preserves_original_identity_and_refuses_reprepare', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_wrong_external_pin_has_zero_daemon_effects', 'test_linux_document_recorder.LinuxDocumentRecorderTests.test_wrong_fixed_checker_even_repinned_manifest_is_refused', 'test_linux_recorder_contract.LinuxRecorderContractTests.test_complete_wrong_output_still_fails_independent_oracle', 'test_linux_recorder_contract.LinuxRecorderContractTests.test_created_and_stopped_must_keep_same_original_cid_creation_and_config', 'test_linux_recorder_contract.LinuxRecorderContractTests.test_created_running_nonzero_pid_and_started_timestamp_are_not_preserved_created', 'test_linux_recorder_contract.LinuxRecorderContractTests.test_created_then_real_shaped_stopped_passes_without_running_observation', 'test_linux_recorder_contract.LinuxRecorderContractTests.test_derived_image_wrong_layer_or_configuration_refused', 'test_linux_recorder_contract.LinuxRecorderContractTests.test_explicit_v2_plan_single_case_and_v1_default_refuses_upgrade', 'test_linux_recorder_contract.LinuxRecorderContractTests.test_external_final_registration_must_keep_original_window_and_trust', 'test_linux_recorder_contract.LinuxRecorderContractTests.test_gate_rereads_preparation_raw_bytes_and_manifest', 'test_linux_recorder_contract.LinuxRecorderContractTests.test_image_payload_role_hash_and_subject_binding_cannot_be_replaced', 'test_linux_recorder_contract.LinuxRecorderContractTests.test_original_preparation_unknown_or_other_image_refused_after_repin', 'test_linux_recorder_contract.LinuxRecorderContractTests.test_original_prepare_steps_unknown_missing_eof_and_duplicate_are_refused', 'test_linux_recorder_contract.LinuxRecorderContractTests.test_python_archive_over_four_mib_is_bounded_and_original_member_is_verified', 'test_linux_recorder_contract.LinuxRecorderContractTests.test_record_operation_unknown_and_raw_capture_disagreement_refuse_aggregation', 'test_linux_recorder_contract.LinuxRecorderContractTests.test_unknown_case_preserves_original_aggregation_and_refuses_replay', 'test_linux_recorder_contract.LinuxRecorderContractTests.test_v1_and_v2_raw_record_formats_cannot_be_mixed', 'test_linux_recorder_contract.LinuxRecorderContractTests.test_v2_refuses_extra_case_or_nonempty_stdin', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_boundary_host_access_or_privilege_drift_refused_even_with_updated_hash', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_boundary_identity_and_environment_not_asserted_by_trusted_flag', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_candidate_trust_file_and_own_pin_cannot_replace_external_gate_pin', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_case_identity_operation_command_and_host_path_substitution_rejected', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_case_receipts_cannot_be_transplanted_between_two_registered_cases', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_changed_oracle_and_untrusted_self_asserted_flags_do_not_supply_review', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_complete_synthetic_receipt_reaches_real_gate_without_spawning_or_acceptance', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_completed_aggregation_cannot_overwrite_original_receipt', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_darwin_plan_entry_collector_and_schema_branch_still_reject_linux', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_empty_skipped_optional_duplicate_and_nonzero_exit_cases_rejected', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_every_external_pin_and_original_oracle_identity_is_required', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_explicit_linux_profile_fixed_paths_and_original_files_cannot_drift', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_detects_forged_outcome_and_cannot_accept_linux_as_darwin', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_rechecks_original_records_instead_of_trusting_aggregated_summary', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_rejects_actual_trust_plan_evidence_or_aggregation_change_during_read', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_independent_oracle_mismatch_is_failed_not_passed_or_unverifiable', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_links_and_hardlinks_in_original_records_refused', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_duplicate_conflicting_and_unknown_record_files_refused', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_terminal_preserves_unknown_aggregation_and_never_retries', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_unknown_or_unfinished_stream_cleanup_is_not_stopped_evidence', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_no_stopped_object_running_oom_or_wrong_original_cid_refused', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_nonzero_observed_exit_with_confirmed_stop_is_failed', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_plan_preserves_original_binding_and_independent_expected_output', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_raw_log_hash_length_truncation_and_cross_channel_change_refused', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_registered_nonobject_plan_returns_unverifiable_without_attribute_error', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_runtime_domain_recorder_and_original_run_pin_mismatch_refused', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_two_sequential_original_cases_have_distinct_identities_and_pass_gate', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_unknown_terminal_and_failed_output_collection_are_not_complete', 'test_linux_quality_receipt.LinuxQualityReceiptTests.test_wrong_plan_pin_cannot_start_aggregation']
++PIN = 'c9389b37773e4551f993ee8881eb7349f16e16668891638f0174a23f38b9c1f2'
++EXPECTED_TESTS = ['test_control.OrchestrationTests.test_all_artifact_hashes_prevalidated_before_any_publication', 'test_control.OrchestrationTests.test_bootstrap_fixed_output_publication_keeps_original_files', 'test_control.OrchestrationTests.test_completed_snapshot_change_refuses_continuation', 'test_control.OrchestrationTests.test_exact_hex_pin_is_accepted_without_escaped_anchor_regression', 'test_control.OrchestrationTests.test_existing_original_artifact_never_overwritten', 'test_control.OrchestrationTests.test_helper_unknown_cleanup_wrong_pin_and_extra_artifact_do_not_publish', 'test_control.OrchestrationTests.test_only_exact_two_collector_write_routes_are_accepted', 'test_control.OrchestrationTests.test_original_preparation_expiry_cannot_be_renewed_by_record_registration', 'test_control.OrchestrationTests.test_retire_removes_only_known_original_seed_and_image_and_keeps_receipt', 'test_control.OrchestrationTests.test_retire_wrong_nonce_or_unknown_case_cid_never_deletes', 'test_control.OrchestrationTests.test_unknown_live_child_is_not_killed_or_reported_as_stopped', 'test_control.OrchestrationTests.test_unknown_original_phase_blocks_next_phase_without_subprocess', 'test_postprocess_contract.PostprocessContractTests.test_duplicate_intent_refused_without_overwrite', 'test_postprocess_contract.PostprocessContractTests.test_evidence_cannot_precede_original_aggregation_intent', 'test_postprocess_contract.PostprocessContractTests.test_existing_output_keeps_original_exclusive_failure', 'test_postprocess_contract.PostprocessContractTests.test_json_duplicates_and_output_limit_cannot_supply_complete_artifact', 'test_postprocess_contract.PostprocessContractTests.test_nonfixed_output_destination_is_refused', 'test_postprocess_contract.PostprocessContractTests.test_only_two_ordered_original_paths_route_to_distinct_exclusive_outputs', 'test_postprocess_contract.PostprocessContractTests.test_partial_failed_write_is_not_retried_with_same_router', 'test_postprocess_contract.PostprocessContractTests.test_third_original_path_is_refused_before_any_write']
+ ENV = dict(PATH='/usr/bin:/bin', HOME='/tmp/home', TMPDIR='/tmp', LANG='C.UTF-8',
+-           LC_ALL='C.UTF-8', HOSTNAME='v4-linux-quality-recorder', PLAYWRIGHT_BROWSERS_PATH='/ms-playwright',
++           LC_ALL='C.UTF-8', HOSTNAME='v4-linux-quality-domain-contract', PLAYWRIGHT_BROWSERS_PATH='/ms-playwright',
+            PYTHONUNBUFFERED='1', PYTHONDONTWRITEBYTECODE='1', PYTHONNOUSERSITE='1')
+-REQUIRED = set(['container-preflight.py', 'dependency-contract.json', 'readonly-sentinel.txt', 'recorder-validation-harness.py', 'source/framework/lite/__init__.py', 'source/framework/lite/linux_quality_capsule.py', 'source/framework/lite/linux_quality_handoff.py', 'source/framework/lite/quality_handoff.py', 'source/framework/quality/collector.py', 'source/framework/quality/gate.py', 'source/framework/quality/linux_contract.py', 'source/framework/quality/linux_document_recorder.py', 'source/framework/quality/linux_receipt_collector.py', 'source/schemas/evidence.schema.json', 'source/scripts/run_worker_demo.py', 'source/tests/quality/test_linux_document_recorder.py', 'source/tests/quality/test_linux_quality_receipt.py', 'source/tests/quality/test_linux_recorder_contract.py', 'suite-contract.json'])
+-
++REQUIRED = set(['container-preflight.py', 'dependency-contract.json', 'domain-validation-harness.py', 'readonly-sentinel.txt', 'source/candidate/control.py', 'source/candidate/postprocess-harness.py', 'source/candidate/test_control.py', 'source/candidate/test_postprocess_contract.py', 'source/framework/quality/collector.py', 'suite-contract.json'])
+ 
+ def sha(data): return hashlib.sha256(data).hexdigest()
+ def now(): return datetime.now(timezone.utc).isoformat()
+@@ -55,7 +54,7 @@
+     raw = files['input-manifest.json'].read_bytes()
+     if sha(raw) != PIN: raise ValueError('reviewed manifest pin differs')
+     manifest = json.loads(raw)
+-    if set(manifest) != {'format', 'sha256'} or manifest['format'] != 'v4-linux-quality-recorder-inputs/1' or set(manifest['sha256']) != REQUIRED:
++    if set(manifest) != {'format', 'sha256'} or manifest['format'] != 'v4-linux-quality-domain-contract-inputs/1' or set(manifest['sha256']) != REQUIRED:
+         raise ValueError('manifest scope')
+     for key in REQUIRED:
+         if sha(files[key].read_bytes()) != manifest['sha256'][key]: raise ValueError('frozen input drift')
+@@ -76,11 +75,11 @@
+             or (config/'config.json').is_symlink() or (config/'config.json').read_bytes() != b'{}\n'
+             or list(home.iterdir())): raise ValueError('controller dependency/config drift')
+     run = BASE / (role + '-run'); run.mkdir(mode=0o700, exist_ok=False)
+-    name = 'v4-linux-quality-recorder-20261207-r1-' + role
++    name = 'v4-linux-quality-domain-contract-20261207-r1-' + role
+     seed_name = name + '-input'
+     nonce = uuid.uuid4().hex
+     env = dict(HOME=str(home), PATH='/usr/bin:/bin:/usr/sbin:/sbin', LANG='C')
+-    journal = dict(format='v4-linux-quality-recorder-runtime/1', role=role, started_at=now(),
++    journal = dict(format='v4-linux-quality-domain-contract-runtime/1', role=role, started_at=now(),
+         controller_sha256=sha(Path(__file__).read_bytes()), image=IMAGE, manifest_sha256=PIN,
+         inputs=manifest, state='intent', steps=[], cid=None, seed_cid=None, derived_image=None,
+         ownership_nonce=nonce, tests_passed=False,
+@@ -186,7 +185,7 @@
+     def boundary(v):
+         h=v['HostConfig'];c=v['Config']; expected=['-I','-B','/input/container-preflight.py',PIN]
+         if (not owned(v) or v['State']['Running'] or c['User']!='65534:65534'
+-            or c['Hostname']!='v4-linux-quality-recorder' or c['Entrypoint']!=['/usr/bin/python3'] or c['Cmd']!=expected
++            or c['Hostname']!='v4-linux-quality-domain-contract' or c['Entrypoint']!=['/usr/bin/python3'] or c['Cmd']!=expected
+             or sorted(c['Env'])!=sorted(k+'='+val for k,val in ENV.items())
+             or h['NetworkMode']!='none' or not h['ReadonlyRootfs'] or h['Privileged']
+             or h['PidMode'] not in ('','private') or h['IpcMode'] not in ('','private')
+@@ -251,7 +250,7 @@
+             '--security-opt=no-new-privileges:true','--pids-limit=64','--memory=512m',
+             '--memory-swap=512m','--cpus=1','--shm-size=64m',
+             '--tmpfs','/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777',
+-            '--hostname','v4-linux-quality-recorder','--workdir','/tmp','--entrypoint','/usr/bin/python3']
++            '--hostname','v4-linux-quality-domain-contract','--workdir','/tmp','--entrypoint','/usr/bin/python3']
+         for key,val in ENV.items(): command+=['--env',key+'='+val]
+         command += [derived,'-I','-B','/input/container-preflight.py',PIN]
+         journal['test_create_intent']=True;save();code,raw=call(command)
+@@ -264,23 +263,24 @@
+         if code!=0 or observed['State']['Running'] or observed['State']['ExitCode']!=0:
+             raise ValueError('preflight/tests failed or incomplete')
+         rows=[json.loads(line) for line in raw.decode().splitlines() if line.startswith('{')]
+-        pre=[x for x in rows if x.get('format')=='v4-linux-quality-recorder-container-preflight/1']
+-        results=[x for x in rows if x.get('format')=='v4-linux-quality-recorder/1']
++        pre=[x for x in rows if x.get('format')=='v4-linux-quality-domain-contract-container-preflight/1']
++        results=[x for x in rows if x.get('format')=='v4-linux-quality-domain-contract/1']
+         if len(pre)!=1 or pre[0].get('passed') is not True or len(results)!=1:
+             raise ValueError('missing bounded result')
+         result=results[0]
+-        if (result.get('test_count')!=65 or result.get('passed')!=65 or result.get('failed')!=0 or result.get('errors')!=0
++        if (result.get('test_count')!=20 or result.get('passed')!=20 or result.get('failed')!=0 or result.get('errors')!=0
+             or result.get('skipped')!=0
+             or result.get('expected_failures')!=0 or result.get('unexpected_successes')!=0
+-            or result.get('fixture_actual_execution') is not False or result.get('input_hashes_unchanged') is not True
++            or result.get('input_hashes_unchanged') is not True
+             or result.get('cleanup_confirmed') is not True): raise ValueError('incomplete fixed cases')
+-        if (result.get('recorder_api_exercised') is not True or result.get('synthetic_daemon_only') is not True
+-            or result.get('recorder_daemon_effects') is not False
+-            or result.get('aggregation_api_exercised') is not True or result.get('gate_api_exercised') is not True
+-            or result.get('collector_execution') is not True or result.get('gate_execution') is not True
+-            or len(result.get('unit_cases',[]))!=65 or {r.get('name') for r in result['unit_cases']}!=set(EXPECTED_TESTS)
++        if (result.get('orchestration_api_exercised') is not True or result.get('exclusive_writer_api_exercised') is not True
++            or result.get('fake_transport_only') is not True or result.get('subprocess_attempts')!=0
++            or result.get('orchestration_cases')!=12 or result.get('postprocess_route_cases')!=8
++            or len(result.get('unit_cases',[]))!=20 or {r.get('name') for r in result['unit_cases']}!=set(EXPECTED_TESTS)
+             or not all(r.get('passed') is True for r in result['unit_cases'])
+-            or any(result.get(k) is not False for k in ('browser_execution','http_execution','provider_live','engineering_accepted','generic_worker_admitted','installation_performed','execution_admitted','real_checker_execution','recorder_execution','actual_case_container_execution'))):
++            or any(result.get(k) is not False for k in ('browser_execution','http_execution','provider_live','engineering_accepted',
++                'installation_performed','execution_admitted','real_checker_execution','recorder_execution',
++                'actual_case_container_execution','actual_bootstrap_execution','collector_execution','gate_execution','original_website_or_volume_access'))):
+             raise ValueError('fixed individual outcomes required')
+         frozen();journal.update(state='tests_observed',tests_passed=True,receipt=result,preflight=pre[0],inputs_unchanged=True)
+     except BaseException as exc:
