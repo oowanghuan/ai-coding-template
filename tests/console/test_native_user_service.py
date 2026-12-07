@@ -149,9 +149,10 @@ class NativeUserServiceCompositionTests(unittest.TestCase):
         self.root=Path(self.temp.name);self.records=self.root/'service';self.records.mkdir()
         self.parent=self.root/'owned-unit';self.parent.mkdir();self.leaf=self.parent/'supervisor'
         self.service,self.raw=service_fixture();self.unit=domain.strict_json(self.raw['service-unit-observation'])
-        self.unit['main_pid']=os.getpid();self.unit['unit_identity']=domain.identity(self.parent.stat())
+        self.pid=4242  # Synthetic host MainPID; the isolated test harness itself is PID1.
+        self.unit['main_pid']=self.pid;self.unit['unit_identity']=domain.identity(self.parent.stat())
         self.unit['review_sha256']=domain.sha(b'explicit synthetic review, NOT admission')
-        self.unit['properties_stdout']=self.unit['properties_stdout'].replace('MainPID=42\n','MainPID='+str(os.getpid())+'\n')
+        self.unit['properties_stdout']=self.unit['properties_stdout'].replace('MainPID=42\n','MainPID='+str(self.pid)+'\n')
         self.raw_unit=domain.canonical(self.unit)
         (self.records/'service-unit-observation.json').write_bytes(self.raw_unit)
         (self.records/'service-review.json').write_bytes(b'explicit synthetic review, NOT admission')
@@ -162,13 +163,18 @@ class NativeUserServiceCompositionTests(unittest.TestCase):
         clock.start();self.addCleanup(clock.stop)
         self.args=dict(unit_observation_sha256=domain.sha(self.raw_unit),service_review_sha256=self.unit['review_sha256'])
         self.calls=[];self.moved=False;self.controllers=False
+        # Patch only this product module's OS view, never the shared stdlib:
+        # owned fixture files/other test classes retain their actual PID.
+        os_proxy=SimpleNamespace(**{name:getattr(os,name) for name in dir(os)})
+        os_proxy.getpid=lambda:self.pid
+        local_os=patch.object(product,'os',os_proxy);local_os.start();self.addCleanup(local_os.stop)
 
     def read(self,path,limit=8192):
-        if path==self.parent/'cgroup.procs':return b'' if self.moved else str(os.getpid()).encode()+b'\n'
-        if path==self.leaf/'cgroup.procs':return str(os.getpid()).encode()+b'\n'
+        if path==self.parent/'cgroup.procs':return b'' if self.moved else str(self.pid).encode()+b'\n'
+        if path==self.leaf/'cgroup.procs':return str(self.pid).encode()+b'\n'
         if path==self.parent/'cgroup.controllers':return b'memory pids\n'
         if path==self.parent/'cgroup.subtree_control':return b'memory pids\n' if self.controllers else b'\n'
-        if path==Path('/proc')/str(os.getpid())/'cgroup':return ('0::'+domain.SERVICE_RELATIVE+('/supervisor' if self.moved else '')+'\n').encode()
+        if path==Path('/proc')/str(self.pid)/'cgroup':return ('0::'+domain.SERVICE_RELATIVE+('/supervisor' if self.moved else '')+'\n').encode()
         raise AssertionError('unexpected kernel read: '+str(path))
 
     def write(self,unit,path,raw,leaf):
@@ -186,7 +192,7 @@ class NativeUserServiceCompositionTests(unittest.TestCase):
 
     def test_fixed_layout_journal_before_effect_and_four_records_retained(self):
         service=self.prepare()
-        self.assertEqual(self.calls,[(self.leaf/'cgroup.procs',str(os.getpid()).encode()+b'\n'),
+        self.assertEqual(self.calls,[(self.leaf/'cgroup.procs',str(self.pid).encode()+b'\n'),
                                    (self.parent/'cgroup.subtree_control',b'+memory +pids\n')])
         raw={name:(self.records/(name+'.json')).read_bytes() for name in domain.SERVICE_FILES}
         domain.service_records(service,raw)
