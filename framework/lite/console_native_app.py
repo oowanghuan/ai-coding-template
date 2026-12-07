@@ -65,6 +65,14 @@ class NativeConsoleApp:
     def original_provenance(self):
         return self._controller.original_provenance()
 
+    def configure_capture(self, *, bridge):
+        """Trusted lifecycle dependency, re-supplied identically after restore."""
+        return self._controller.configure_native_capture(bridge=bridge)
+
+    def capture_inputs(self, *, handle, confirm):
+        """Trusted explicit original capture only; does not run checker/submit."""
+        return self._controller.capture_native_inputs({'handle':handle,'confirm':confirm})
+
     def close(self):
         self._controller.close()
 

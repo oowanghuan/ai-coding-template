@@ -134,6 +134,7 @@ class ConsoleNativeExecution:
     def __init__(self, *, root, flow_inputs, flow_status, original, preserve):
         self.root=Path(root);self.store=Store(root);self._flow_inputs=flow_inputs;self._flow_status=flow_status
         self._preserve=preserve;self.inputs=copy.deepcopy(original);self.launcher=None;self.executor=None;self._blocked=False
+        self.capture_bridge=None
         if original is not None:self._shape()
 
     def _shape(self):
@@ -141,7 +142,14 @@ class ConsoleNativeExecution:
         require(type(v) is dict and set(v)=={'format','handle','wp_id','registration_sha256','authorization_sha256','config','operations','observation'})
         require(v['format']=='console-native-execution/1' and type(v['config']) is dict
             and set(v['config'])=={'worker_id','session_id','actor','launcher_binding','lease_seconds'})
-        require(v['observation'] is None)
+        if v['observation'] is not None:
+            from framework.lite.native_capture import validate_observation
+            validate_observation(v['observation'])
+            attempt=v['observation']['attempt']
+            if attempt is not None:
+                require(attempt['operation_id']==self._id('capture') and attempt['preservation_operation_id']==self._id('preserve')
+                    and len(v['operations'])==3 and all(row['observed'] is True for row in v['operations'])
+                    and attempt['launch_operations_sha256']==fingerprint(v['operations']))
         require(type(v['config']['lease_seconds']) is int and 1 <= v['config']['lease_seconds'] <= 3600
             and all(type(v['config'][key]) is str and v['config'][key] for key in ('worker_id','session_id','actor'))
             and type(v['config']['launcher_binding']) is str and HASH.fullmatch(v['config']['launcher_binding']))
@@ -303,6 +311,53 @@ class ConsoleNativeExecution:
         # Do not promote exit0/untrusted stdout to a completed delivery.
         raise ValueError('native completion producer is not implemented')
 
+    def configure_capture(self, bridge):
+        """Trusted dependency ingress only; no HTTP route or inferred admission."""
+        from framework.lite.native_capture import NativeCaptureBridge
+        require(type(bridge) is NativeCaptureBridge and bridge.root==self.root and self.inputs is not None)
+        self._shape()
+        observation=self.inputs['observation']
+        if observation is None:
+            require(not self._blocked)
+            value=copy.deepcopy(self.inputs)
+            value['observation']=dict(format='native-checker-capture/1',spec=copy.deepcopy(bridge.spec),attempt=None,result=None)
+            self._save(value)
+        else:require(fingerprint(observation['spec'])==bridge.binding)
+        self.capture_bridge=bridge
+
+    def capture_inputs(self,payload):
+        """Trusted explicit capture, never checker execution, resume or submit.
+
+        The original bootstrap journals the attempt BEFORE preservation can
+        observe a terminal result or revoke/checkpoint an assignment. A crash
+        never adopts a partial export or calls preservation again. Historical
+        completed replay does not require or renew today's execution grant.
+        """
+        self._handle(payload,True)
+        require(self.inputs is not None and self.capture_bridge is not None and not self._blocked)
+        self._shape();observation=self.inputs['observation'];flow=self._flow_inputs()
+        require(observation is not None and fingerprint(observation['spec'])==self.capture_bridge.binding
+            and self.inputs['handle']==flow['handle']
+            and self.inputs['registration_sha256']==fingerprint(flow['registration'])
+            and self.inputs['authorization_sha256']==fingerprint(flow['authorization']))
+        if observation['attempt'] is not None:
+            require(observation['result'] is not None and observation['attempt']['flow_sha256']==fingerprint(flow))
+            return self.capture_bridge.replay(request=observation['attempt'],result=observation['result'])
+        require(not self._blocked and len(self.inputs['operations'])==3
+            and all(row['observed'] is True for row in self.inputs['operations']))
+        status=self._flow_status({'handle':flow['handle']})
+        require(status['registration']['status']=='committed' and status['authorization']['receipt_status']=='committed')
+        executor,record=self._record(self.store.inspect()['state'])
+        request=self.capture_bridge.preview(executor,record,operation_id=self._id('capture'),
+            preservation_operation_id=self._id('preserve'),flow=flow,operations=self.inputs['operations'])
+        value=copy.deepcopy(self.inputs);value['observation']['attempt']=request;self._save(value)
+        try:
+            result=self.capture_bridge.materialize(executor,record,request=request,flow=flow,operations=self.inputs['operations'])
+            value=copy.deepcopy(self.inputs);value['observation']['result']=result;self._save(value)
+            self._shape()
+            return copy.deepcopy(result)
+        except BaseException:self._blocked=True;raise
+
     def status(self,payload):
         self._handle(payload);flow=self._flow_inputs();draft=flow.get('registration');wp_id=draft['payload']['work_package']['id'] if draft else None
         out=dict(format='lite-console-native/1',source='native_task',task_profile=PROFILE,project_id=flow['binding']['project_id'],
@@ -316,6 +371,9 @@ class ConsoleNativeExecution:
             self._shape();state=self.store.inspect()['state'];rows=self.inputs['operations']
             unknown=(self._blocked or any(not r['observed'] for r in rows)
                 or bool(rows and len(rows)<3) or bool(len(rows)==3 and self.launcher is None))
+            # Capture preserves an unresolved invocation, not a writer fence.
+            # Both partial and complete exports remain blocked for execution.
+            unknown=unknown or bool(self.inputs['observation'] and self.inputs['observation']['attempt'] is not None)
             if len(rows)==3 and self.launcher is None:
                 out['process']=dict(state='unknown',exit_code=None)
             out.update(stage='ready',reconciliation_required=unknown)

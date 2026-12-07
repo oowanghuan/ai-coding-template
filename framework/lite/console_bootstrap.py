@@ -251,6 +251,7 @@ class ConsoleBootstrap:
         previous = _digest(header)
         latest = None
         seen_execution_envelope = False
+        capture_observation = None
         for sequence in range(1, head['sequence'] + 1):
             raw = self._read(self._version_name(sequence))
             record = _decode(raw)
@@ -266,6 +267,14 @@ class ConsoleBootstrap:
                         or type(inputs['execution']) is not dict):
                     raise ValueError('damaged historical execution envelope')
                 seen_execution_envelope = True
+                execution = inputs['execution']
+                if execution.get('format') == 'console-native-execution/1':
+                    from framework.lite.native_capture import validate_transition
+                    current = execution.get('observation')
+                    validate_transition(capture_observation,current)
+                    capture_observation = current
+                elif capture_observation is not None:
+                    raise ValueError('original capture history cannot change execution profile')
             elif inputs.get('format') != 'console-flow-inputs/1' or seen_execution_envelope:
                 raise ValueError('unknown or downgraded original input history')
             previous = _digest(raw)
@@ -520,6 +529,30 @@ class ConsoleBootstrap:
                 raise ValueError('native profile required')
             return self._execution.configure(worker_id=worker_id, session_id=session_id,
                 actor=actor, launcher=launcher, lease_seconds=lease_seconds)
+
+    def configure_native_capture(self, *, bridge):
+        """Trusted protected exporter dependency; never browser configuration."""
+        self._alive()
+        with self._mutex:
+            self._alive(); self._check_current()
+            if self._task_profile != PROFILE:
+                raise ValueError('native profile required')
+            # This journal has a strict file set; raw captures belong outside it.
+            from framework.lite.native_capture import NativeCaptureBridge
+            if type(bridge) is not NativeCaptureBridge:
+                raise ValueError('fixed native capture bridge required')
+            if bridge.export_root==self._directory or self._directory in bridge.export_root.parents or bridge.export_root in self._directory.parents:
+                raise ValueError('capture cannot overlap bootstrap provenance')
+            return self._execution.configure_capture(bridge)
+
+    def capture_native_inputs(self, payload):
+        """Explicit trusted call using only original handle/confirm, no HTTP route."""
+        self._alive()
+        with self._mutex:
+            self._alive(); self._check_current()
+            if self._task_profile != PROFILE:
+                raise ValueError('native profile required')
+            return self._execution.capture_inputs(copy.deepcopy(payload))
 
     def configure_fixture_execution(self, *, worker_id, session_id, actor, path, content, invoke,
                                     lease_seconds=180, timeout=20):
