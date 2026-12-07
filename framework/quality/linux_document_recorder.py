@@ -235,6 +235,14 @@ def tool(op, journal, logroot, label, args, *, data=b'', timeout=30, maximum=4 *
     return out,err,code
 
 
+def container_absent(code, stdout, stderr, cid):
+    """Recognize only original-ID inspect absence; preserve both raw dialects."""
+    return (type(code) is int and code == 1 and type(stdout) is bytes and stdout == b'[]\n'
+        and type(stderr) is bytes and type(cid) is str and re.fullmatch('[0-9a-f]{64}', cid) is not None
+        and stderr in (('error: no such object: ' + cid + '\n').encode('ascii'),
+                       ('Error: No such object: ' + cid + '\n').encode('ascii')))
+
+
 def inspect(op, journal, logs, identity, *, image=False, label='inspect', cleanup=False):
     raw, _, _ = tool(op, journal, logs, label, (['image', 'inspect'] if image else ['inspect']) + [identity], cleanup=cleanup)
     value = parse(raw); require(type(value) is list and len(value) == 1 and type(value[0]) is dict)
@@ -556,8 +564,8 @@ def record(pin):
         write_new(case_root/'stdout',stdout);write_new(case_root/'stderr',stderr);write_new(case_root/'stopped.json',stopped_raw)
         removed,remove_err,remove_code=tool(op,journal,logs,'remove-case',['rm',cid],cleanup=True)
         absent,absent_err,absent_code=tool(op,journal,logs,'confirm-case-absence',['inspect',cid],allowed=(1,),cleanup=True)
-        require(removed== (cid+'\n').encode() and remove_err==b'' and absent==b'[]\n'
-            and absent_err==('Error: No such object: '+cid+'\n').encode())
+        require(removed== (cid+'\n').encode() and remove_err==b''
+            and container_absent(absent_code,absent,absent_err,cid))
         cleanup=dict(format='linux-quality-case-cleanup/2',intent_sha256=digest(canonical(intent)),cid=cid,
             stopped_sha256=digest(stopped_raw),recorder_sha256=reg['recorder_sha256'],state='complete',
             attach_exit_code=exit_code,stdout_eof=True,stderr_eof=True,remove_command=['rm',cid],remove_exit_code=remove_code,

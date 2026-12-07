@@ -41,6 +41,14 @@ def hash_value(value):
     return value
 
 
+def container_absent(code, stdout, stderr, cid):
+    """Recognize only original-ID inspect absence; preserve both raw dialects."""
+    return (type(code) is int and code == 1 and type(stdout) is bytes and stdout == b'[]\n'
+        and type(stderr) is bytes and type(cid) is str and re.fullmatch('[0-9a-f]{64}', cid) is not None
+        and stderr in (('error: no such object: ' + cid + '\n').encode('ascii'),
+                       ('Error: No such object: ' + cid + '\n').encode('ascii')))
+
+
 def timestamp(value):
     require(type(value) is str and len(value) <= 80)
     result = datetime.fromisoformat(value.replace('Z', '+00:00'))
@@ -557,9 +565,9 @@ def read_records(plan, expected_plan_sha, expected_trust_sha=None):
             and type(cleanup['remove_exit_code']) is int and cleanup['remove_exit_code'] == 0
             and cleanup['remove_stdout'] == terminal['cid'] + '\n' and cleanup['remove_stderr'] == ''
             and cleanup['absent_command'] == ['inspect', terminal['cid']]
-            and type(cleanup['absent_exit_code']) is int and cleanup['absent_exit_code'] == 1
-            and cleanup['absent_stdout'] == '[]\n'
-            and cleanup['absent_stderr'] == 'Error: No such object: ' + terminal['cid'] + '\n')
+            and type(cleanup['absent_stdout']) is str and type(cleanup['absent_stderr']) is str
+            and container_absent(cleanup['absent_exit_code'], cleanup['absent_stdout'].encode('utf-8'),
+                cleanup['absent_stderr'].encode('utf-8'), terminal['cid']))
         logs = {}
         for channel in ('stdout', 'stderr'):
             raw = reads.read(case_root / channel, base.LOG_LIMIT)
