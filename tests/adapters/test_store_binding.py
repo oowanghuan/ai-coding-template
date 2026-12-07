@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 import time
 import unittest
 from unittest.mock import patch
@@ -14,6 +15,8 @@ from framework.adapters.registry import AdapterRegistry, descriptor, synthetic_p
 from framework.adapters.store_binding import StoreBinding
 from framework.local.runner import prepare
 from framework.local.storage import atomic_json
+
+PYTHON = str(Path(sys.executable).resolve(strict=True))
 
 
 class StoreBindingTests(unittest.TestCase):
@@ -56,9 +59,9 @@ class StoreBindingTests(unittest.TestCase):
                               authority=authority,selection=selection,cwd=cwd)
         journal = self.root/(journal_name or 'journal-'+letter); journal.mkdir()
         program = program or "from pathlib import Path;p=Path('src/%s/out.txt');p.parent.mkdir(exist_ok=True);p.write_text('fixed result')" % letter
-        e = ProcessExecutor(selection=selection,argv=['/usr/bin/python3','-I','-B','-S','-c',program],
+        e = ProcessExecutor(selection=selection,argv=[PYTHON,'-I','-B','-S','-c',program],
             cwd=cwd,environment={'PATH':'/usr/bin:/bin'},journal_root=journal,
-            pinned_files={'/usr/bin/python3':hashlib.sha256(Path('/usr/bin/python3').read_bytes()).hexdigest()},
+            pinned_files={PYTHON:hashlib.sha256(Path(PYTHON).read_bytes()).hexdigest()},
             authorize=bridge.authorize,launch_reservations=bridge)
         self.executors.append(e); r=AdapterRegistry()
         r.register(d,planner=synthetic_plan,classifier=synthetic_classify,executor=e)
@@ -84,7 +87,7 @@ class StoreBindingTests(unittest.TestCase):
     def test_store_intent_precedes_spawn_and_exit_does_not_release_authority(self):
         job=self.bound(); original_popen=subprocess.Popen; observations=[]
         def observed_popen(argv, **kwargs):
-            if argv[0]=='/usr/bin/python3':
+            if argv[0]==PYTHON:
                 state=self.state();workspace=state['workspaces'][job['authority']['workspace_id']]
                 observations.append(dict(workspace_state=workspace['state'],
                     launch_operations=len([r for r in state['operations'].values() if r['action']=='provider-run-begin']),

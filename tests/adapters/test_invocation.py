@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import sys
 import tempfile
 import threading
 import time
@@ -13,6 +14,8 @@ from unittest.mock import patch
 from framework.adapters.registry import AdapterRegistry, descriptor, synthetic_plan, synthetic_classify
 from framework.adapters.invocation import ProcessExecutor, LaunchReservations
 from framework.local.launch_driver import atomic
+
+PYTHON = str(Path(sys.executable).resolve(strict=True))
 
 
 class InvocationTests(unittest.TestCase):
@@ -38,11 +41,11 @@ class InvocationTests(unittest.TestCase):
                           quota_group='shared', validation_level='synthetic_fixture')
         for field in ('start', 'status', 'stop', 'result'): desc['capabilities'][field] = 'supported'
         selection = {k: desc[k] for k in ('adapter_id', 'agent_tool', 'model_provider', 'model', 'credential_ref', 'quota_group')}
-        executor = ProcessExecutor(selection=selection, argv=['/usr/bin/python3', '-I', '-B', '-S', '-c', program],
+        executor = ProcessExecutor(selection=selection, argv=[PYTHON, '-I', '-B', '-S', '-c', program],
             cwd=str(self.work), environment=dict(PATH='/usr/bin:/bin', HOME=str(self.work), LC_ALL='C'),
             journal_root=str(journal or self.journal),
             launch_reservations=LaunchReservations(self.reservations),
-            pinned_files={'/usr/bin/python3':hashlib.sha256(Path('/usr/bin/python3').read_bytes()).hexdigest()},
+            pinned_files={PYTHON:hashlib.sha256(Path(PYTHON).read_bytes()).hexdigest()},
             authorize=authorize or (lambda a,p:a==self.authority))
         self.executors.append(executor); registry = AdapterRegistry()
         registry.register(desc, planner=synthetic_plan, classifier=synthetic_classify, executor=executor)
@@ -172,7 +175,7 @@ class InvocationTests(unittest.TestCase):
         self.assertEqual(self.finished(r,v['invocation_id'])['state'],'stopped')
 
     def test_changed_pinned_input_prevents_spawn(self):
-        r,e,d=self.configured();e.pins['/usr/bin/python3']='0'*64
+        r,e,d=self.configured();e.pins[PYTHON]='0'*64
         with patch('subprocess.Popen',side_effect=AssertionError('must not spawn')):
             with self.assertRaisesRegex(ValueError,'pin changed'):self.launch(r)
         self.assertEqual(list(self.journal.glob('inv-*.json')),[])

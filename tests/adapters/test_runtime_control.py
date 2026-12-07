@@ -46,7 +46,7 @@ class RuntimeControlTests(unittest.TestCase):
     def test_post_final_guard_revocation_observed_after_real_spawn(self):
         job=self.long_job();real_popen=subprocess.Popen;spawns=[]
         def injected(argv,**kwargs):
-            if argv[0]=='/usr/bin/python3':
+            if argv[0]==helpers.PYTHON:
                 self.event('a','quota_limited')  # After final guard, immediately before actual Popen.
                 spawns.append(time.monotonic())
             return real_popen(argv,**kwargs)

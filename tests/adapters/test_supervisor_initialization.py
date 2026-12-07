@@ -33,7 +33,7 @@ class SupervisorInitializationTests(unittest.TestCase):
         children=[];selectors_created=[];threads=[];observations=[]
         def spawn(argv,**kwargs):
             proc=actual_popen(argv,**kwargs)
-            if argv[0]=='/usr/bin/python3':
+            if argv[0]==helpers.PYTHON:
                 children.append(proc)
                 deadline=time.monotonic()+3
                 while not (job['cwd']/'ready').exists() and time.monotonic()<deadline:time.sleep(.01)
