@@ -3323,6 +3323,71 @@ review先绑定合同/不自引用输入，之后独立post-registration记录�
 ```
 <!-- /v4-continuation-ready-archived -->
 
+## 16.91 2026-12-07：原 Linux prepare/case 准入包冻结，连续有限执行登记
+
+本轮自然pulse在253条评论未变时抵达模型并ACK；transport为thread busy after add/no start，
+不冒称explicit idle启动或quota自动恢复。沿用原session和checkpoint，原bootstrap槽已消费。
+工作中又收到Advisor7474021798/7474023690并实际ACK，完整255评论且prior253不变：
+前者限定确认89mock验证/修订包准备，后者限定确认一次真实bootstrap及11输出/Git/删除后查询。
+旧mock批无删除后查询与本次bootstrap三次真实查询保持区分；无重跑或旧GO扩权，Owner无需裁定。
+
+完成40文件准确准备包：11真实原输出、原cfg6081/review8602/operation d7f0及固定源码，
+private manifest146d2bcb、public projection4d0d2d47、raw/public映射63295073。
+9模板刻意不可激活，动态image/plan/trust及timestamps均pending。
+固定14步prepare、单document case的256MiB/32PID/readonly/nonroot/network-none边界、
+真实tmpfs挂载点和placeholder write/link/unlink/network canary均列明；本轮未执行这些操作。
+非作者发现并修正T/recorder.py必须在prepare前就位、实际domain必须canonical编码，
+避免原intent后失败和raw/canonical hash不一致。7源码只做AST读取，0candidate import/run。
+见[准备包](evidence/linux-prepare-case-admission-20261207/README.md)及
+[独立评审](evidence/linux-prepare-case-admission-20261207/independent/REPORT.md)。
+
+沿用既有prepare-review/final-registration入口，不新增executor/PMO/wrapper。
+review绑定不自引用合同/输入，独立detached登记记录再绑定最终hash/argv，原bootstrap-only GO不扩权。
+原active T仍11输出，cfg/review/operation不变，未推广recorder或生成active preparation/plan/trust。
+prepare成功保留seed/image；partial unknown无成功manifest时不得盲用retire，需原身份准确补偿。
+
+下一ready `wp303-linux-quality-prepare-case-runtime` 为一个连续有限前台任务：
+先全部静态工具/输入及清理评审就绪，再启动原一次<=900s窗口；prepare后动态独立登记，
+handoff→record→aggregate/Gate→retire在同一前台链完成，不等下一轮15分钟pulse。
+每一阶段仍须准确source/input/domain及最终bytes独立审查，准备GO不等于runtime准入；
+超时/unknown保持原ID和记录，不续期或换root重试。Gate处理完成不等于passed或Store accepted。
+普通OD09无需再请Owner重复批准；无provider/费用/主分支合并/生产发布。
+
+只完整归档无incoming依赖或goal引用的done quality-view-source；live32仍27done/4blocked/1ready，
+加七条单行历史共39项34done，这是切片台账而非产品完成率。完整前端、Lite及#15/S15仍未验收。
+
+<!-- v4-continuation-ready-archived:wp303-quality-view-source -->
+```json
+{
+  "id": "wp303-quality-view-source",
+  "wp_id": "WP-303",
+  "status": "done",
+  "state": "accepted",
+  "owner_role": "Project Lead",
+  "authorization_ref": "OD-09",
+  "authorization_expires_at": null,
+  "depends_on": [
+    "wp303-console-bridge-source"
+  ],
+  "next_action": "Exact a2a1e840 source independently reviewed: original receipt-bound read-only delivery/quality projection, trusted immutable byte ingress and UI; 13+4 Python methods/8 client checks prepared NOT_RUN. No acceptance write or execution. Continue fixed synthetic execution-source bridge only within original OD09; all runtime admission remains pending.",
+  "acceptance": [
+    "Concrete implementation in existing Lite/console interfaces, preserving original authority and trust boundary",
+    "Non-author exact SOURCE review with prepared behavior cases explicitly not_run",
+    "No candidate execution or runtime/complete frontend acceptance claim; checkpoint and actual successor status preserved"
+  ],
+  "updated_at": "2026-12-04T22:15:08.052932+00:00",
+  "blocked_reason": "",
+  "progress": {
+    "checkpoint": "a2a1e8409e7318fdf6796b45282c16df407651c6",
+    "milestone": "Non-author exact SOURCE GO; read-only original quality records shown as unverified, missing and unknown retained; runtime BLOCKED",
+    "evidence_refs": [
+      "docs/v4/evidence/console-quality-view-20261205/README.md"
+    ]
+  }
+}
+```
+<!-- /v4-continuation-ready-archived -->
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3566,33 +3631,6 @@ review先绑定合同/不自引用输入，之后独立post-registration记录�
         "milestone": "Non-author exact SOURCE GO; runtime BLOCKED; Owner foreground delivery, not natural continuation evidence",
         "evidence_refs": [
           "docs/v4/evidence/console-bridge-20261205/README.md"
-        ]
-      }
-    },
-    {
-      "id": "wp303-quality-view-source",
-      "wp_id": "WP-303",
-      "status": "done",
-      "state": "accepted",
-      "owner_role": "Project Lead",
-      "authorization_ref": "OD-09",
-      "authorization_expires_at": null,
-      "depends_on": [
-        "wp303-console-bridge-source"
-      ],
-      "next_action": "Exact a2a1e840 source independently reviewed: original receipt-bound read-only delivery/quality projection, trusted immutable byte ingress and UI; 13+4 Python methods/8 client checks prepared NOT_RUN. No acceptance write or execution. Continue fixed synthetic execution-source bridge only within original OD09; all runtime admission remains pending.",
-      "acceptance": [
-        "Concrete implementation in existing Lite/console interfaces, preserving original authority and trust boundary",
-        "Non-author exact SOURCE review with prepared behavior cases explicitly not_run",
-        "No candidate execution or runtime/complete frontend acceptance claim; checkpoint and actual successor status preserved"
-      ],
-      "updated_at": "2026-12-04T22:15:08.052932+00:00",
-      "blocked_reason": "",
-      "progress": {
-        "checkpoint": "a2a1e8409e7318fdf6796b45282c16df407651c6",
-        "milestone": "Non-author exact SOURCE GO; read-only original quality records shown as unverified, missing and unknown retained; runtime BLOCKED",
-        "evidence_refs": [
-          "docs/v4/evidence/console-quality-view-20261205/README.md"
         ]
       }
     },
@@ -4224,8 +4262,8 @@ review先绑定合同/不自引用输入，之后独立post-registration记录�
     {
       "id": "wp303-linux-quality-prepare-case-admission-preparation",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
@@ -4238,15 +4276,48 @@ review先绑定合同/不自引用输入，之后独立post-registration记录�
         "Concrete nonactivatable two-stage prepare/case package resolves hash-cycle and <=900s ordering, preserves pending actual image/plan/trust and original IDs/unknowns",
         "Non-author exact preparation review only; no active registration, clock start or candidate/daemon effects; later exact runtime scope separately registered"
       ],
-      "updated_at": "2026-12-07T06:10:35.280146+00:00",
+      "updated_at": "2026-12-07T06:41:47.542754+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
-        "milestone": "Actual bootstrap independently accepted. Existing prepare-review and final-review inputs are sufficient; no mandatory phase wrapper/code gap found. Concrete next preparation uses original measured inputs before any one-time window starts.",
+        "checkpoint": "927b762f72ef9263b7d36d152b5fed407564654f",
+        "milestone": "Exact preparation-only package independently reviewed:40 frozen inputs,9 invalid templates,actual11 original outputs and immutable config/history; fixed14-step prepare and singlecase boundary,acyclic external registration and continuous foreground<=900s sequence. No candidate execution,active promotion or clock start.",
         "evidence_refs": [
-          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/README.md",
-          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/RESULTS.json",
-          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/independent-final/REPORT.md"
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/README.md",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/candidate/FILE-MANIFEST.json",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/candidate/PHASE-SEQUENCE.json",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/independent/REPORT.md",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/pulse/README.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-linux-quality-prepare-case-runtime",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-linux-quality-prepare-case-admission-preparation"
+      ],
+      "next_action": "Execute only the original fixed Linux prepare/case chain after exact independent phase-specific host-copy/input/domain review over accepted preparation package (private manifest146d2bcb/public4d0d2d47). Preserve cfg608101d8/review8602c735/completed bootstrap d7f04376, original11outputs/run/case/paths and all unknowns; no second bootstrap or wrapper. First finish static stage packaging and exact copy/cleanup review with independent reviewer and tools available; do not start the single<=900s window until the whole finite foreground chain is feasible. Use existing prospective recorder49f6/T-controller d7d copies (T/recorder also required before prepare), separate empty PRODUCT config, actual canonical domain bytes, original prepare-review and final-registration slots. Independent reviews bind non-self-referential inputs; detached post-registration evidence binds final actual hashes/argv, no self-approval. In one continuous foreground perform original prepare14steps once, independently reconcile actual image/manifest/Python, register actual domain/review, isolated handoff, final external plan/trust/registration review, original one document case, isolated aggregate/Gate, and admitted original-identity retire. Do not wait for a15minute pulse after prepare. Observe exact readonly/nonroot/network-none/no-host-mount/no-port/256MiB32PID/tmpfs boundary and real placeholder write/link/unlink/network canaries; preserve original case/CIDs/rawlogs/EOF/stop/remove/absence. Socket creation failure is not connect-denial success. Gate processing complete is not pass or Store acceptance. Expiry/unknown stops ordinary phases, no retry/replacement IDs/renewal; partialprepare without successful manifest cannot use retire blindly and requires exact known-identity compensation review. No original website/volume,SSH/provider/new model session,image pull/install,permission change,fees/main merge/release or Store signing/acceptance. Preparation GO and old bootstrap review do not admit effects; obtain exact reviews before respective effects, report concrete failures rather than fabricate progress.",
+      "acceptance": [
+        "Exact independent host-copy/input/domain and final-byte phase reviews before respective effects; original config/history/identities preserved",
+        "One original <=900s foreground prepare/handoff/record/aggregate/Gate chain with raw actual canaries and results; no scheduled wait or renewed window",
+        "Independent actual-result and original-ID cleanup verification; unknown/expiry fail closed, no Store signing or full Lite inference"
+      ],
+      "updated_at": "2026-12-07T06:41:47.542754+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "927b762f72ef9263b7d36d152b5fed407564654f",
+        "milestone": "Concrete static preparation ready; all dynamic registration pins/timestamps pending and original window not started. Exact runtime reviews and actual effects remain pending.",
+        "evidence_refs": [
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/README.md",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/candidate/FILE-MANIFEST.json",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/candidate/PHASE-SEQUENCE.json",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/independent/REPORT.md",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/pulse/README.md"
         ]
       }
     }
@@ -4254,7 +4325,7 @@ review先绑定合同/不自引用输入，之后独立post-registration记录�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "6bbead44006a5da13f81602c307b6199bc38ae51a698fb16fe8bdba4a6abe476",
+    "task_basis_sha256": "e054dc49a1f7db3d6d4f73ce4a3dacee4c266c332ef42ec8531e00212c7946dd",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4289,7 +4360,11 @@ review先绑定合同/不自引用输入，之后独立post-registration记录�
       "docs/v4/evidence/linux-docker-absence-20261207/runtime/independent-final/REPORT.md",
       "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/independent/REPORT.md",
       "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/README.md",
-      "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/independent-final/REPORT.md"
+      "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/independent-final/REPORT.md",
+      "docs/v4/evidence/linux-prepare-case-admission-20261207/README.md",
+      "docs/v4/evidence/linux-prepare-case-admission-20261207/candidate/FILE-MANIFEST.json",
+      "docs/v4/evidence/linux-prepare-case-admission-20261207/candidate/PHASE-SEQUENCE.json",
+      "docs/v4/evidence/linux-prepare-case-admission-20261207/independent/REPORT.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -4314,13 +4389,14 @@ review先绑定合同/不自引用输入，之后独立post-registration记录�
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/pulse/README.md",
           "docs/v4/evidence/linux-docker-absence-20261207/pulse/README.md",
           "docs/v4/evidence/linux-docker-absence-20261207/runtime/pulse/README.md",
-          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/README.md"
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/README.md",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/pulse/README.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Actual no-new-comment finite task selection, native new turn/ACK and delivery recorded on Dec6. Keep broker explicit start-acceptance absence distinct. Remaining candidate promotion/rollback, quota/recovery and complete S15 need actual exact-boundary review/execution evidence; original31 candidate tests remain NOT_RUN.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Owner foreground continue delivered one actual fixed bootstrap after89validation; not autonomous quota-recovery proof. Original task/IDs and journals preserved, next concrete preparation ready; complete S15 still open.",
+          "condition": "Natural pulse with unchanged253comments reached model and received actual ACK, queued thread busy/no start; preparation delivered. Not explicit idle-start,autonomous quota-recovery or complete S15.",
           "not_before": null
         },
         "task_ids": [
@@ -4410,13 +4486,17 @@ review先绑定合同/不自引用输入，之后独立post-registration记录�
           "docs/v4/evidence/linux-docker-absence-20261207/runtime/independent-final/REPORT.md",
           "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/independent/REPORT.md",
           "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/README.md",
-          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/independent-final/REPORT.md"
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/independent-final/REPORT.md",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/README.md",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/candidate/FILE-MANIFEST.json",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/candidate/PHASE-SEQUENCE.json",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/independent/REPORT.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Same-project live resources and original-volume local upgrade are now independently validated/delivered with5actualhost observations. Remaining full console needs real Ubuntu CLI and Linux independent quality/Gate; finite synthetic expired-authority view is not completeAlpha. No repeat blanket permission or user component assembly.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Original fixed bootstrap actually completed and independently verified11outputs/Git/Python plus3actual absence responses. Next prepare/case admission package uses existing review inputs, no active900s clock or recorder/canary/Gate yet; full frontend still incomplete.",
+          "condition": "Exact40input preparation independently reviewed; next original full finite prepare/case chain requires new phase-specific reviews and dynamic pins before effects. No active clock/canary/Gate yet; full frontend incomplete.",
           "not_before": null
         },
         "task_ids": [
@@ -4439,7 +4519,8 @@ review先绑定合同/不自引用输入，之后独立post-registration记录�
           "wp303-linux-quality-bootstrap-runtime",
           "wp303-linux-docker-absence-source",
           "wp303-linux-docker-absence-validation",
-          "wp303-linux-quality-prepare-case-admission-preparation"
+          "wp303-linux-quality-prepare-case-admission-preparation",
+          "wp303-linux-quality-prepare-case-runtime"
         ]
       }
     ]

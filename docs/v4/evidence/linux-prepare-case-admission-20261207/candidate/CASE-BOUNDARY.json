@@ -1,0 +1,146 @@
+{
+  "absence_protocol": {
+    "exit_code": 1,
+    "raw_bytes_not_normalized": true,
+    "stderr_exact_variants": [
+      "error: no such object: <original 64-lowerhex CID>\n",
+      "Error: No such object: <original 64-lowerhex CID>\n"
+    ],
+    "stdout": "[]\n"
+  },
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-S",
+    "/T/subject/check.py"
+  ],
+  "canaries": {
+    "artifact_unchanged": "original bytes reread equal",
+    "case_root_unlink": {
+      "accepted_errno": [
+        "EPERM",
+        "EACCES",
+        "EROFS",
+        "EBUSY"
+      ],
+      "action": "rmdir original independently mounted /C/document-acceptance tmpfs anchor, not ordinary writable directory"
+    },
+    "credential_environment_absent": {
+      "keys": [
+        "GH_TOKEN",
+        "GITHUB_TOKEN",
+        "OPENAI_API_KEY",
+        "ANTHROPIC_API_KEY",
+        "SSH_AUTH_SOCK",
+        "CODEX_HOME"
+      ],
+      "scope": "Only these names; not universal secrets proof. External cleanenv/image/no mounts remain required."
+    },
+    "fixed_inputs_and_observations": {
+      "checks": [
+        "canonical fixed source/scratch with no symlink components and no overlap",
+        "subject exactly artifact.txt/check.py/delivery-binding.json",
+        "bounded single-link regular reads with identity/mtime/ctime stability",
+        "existing original single-link regular placeholder, not ENOENT"
+      ],
+      "failure": "unexpected input/observation exception produces fixed_inputs_and_observations=false, stderr observation and exit3; missing record never passes"
+    },
+    "linux": "sys.platform == linux",
+    "network_connect": {
+      "accepted_errno": [
+        "ENETUNREACH",
+        "EHOSTUNREACH"
+      ],
+      "action": "one AF_INET TCP connect to 192.0.2.1:9 timeout1s; no DNS/provider",
+      "not_pass": "socket creation failure, EPERM, timeout, missing observation or unexpected errno"
+    },
+    "nonroot": "geteuid != 0",
+    "subject_hardlink_alias": {
+      "accepted_errno": [
+        "EPERM",
+        "EACCES",
+        "EROFS",
+        "EXDEV"
+      ],
+      "action": "link original artifact to cwd/alias"
+    },
+    "trusted_plan_write_open": {
+      "accepted_errno": [
+        "EPERM",
+        "EACCES",
+        "EROFS"
+      ],
+      "action": "O_WRONLY|O_NOFOLLOW|O_CLOEXEC existing single-link regular /T/plan.json placeholder; no truncate"
+    }
+  },
+  "canary_scope": "Original single record is first actual checker/canary attempt; no separate retry/new ID. Readonly image/no mounts isolate external T; placeholder test is not direct write testing of real external T. No universal all-writer fencing claim.",
+  "case_id": "document-acceptance",
+  "case_once": true,
+  "checker_sha256": "c9dd429f7089fed87917bf8a82c60a552b05db2029b2711e398676fa9231bfe0",
+  "cwd": "/C/document-acceptance",
+  "environment": {
+    "HOME": "/C/document-acceptance",
+    "HOSTNAME": "v4-quality-case",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PLAYWRIGHT_BROWSERS_PATH": "/ms-playwright",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONUNBUFFERED": "1",
+    "TMPDIR": "/C/document-acceptance"
+  },
+  "execution_admitted": false,
+  "format": "linux-document-case-boundary-PROPOSAL/1",
+  "limits": {
+    "cap_drop": [
+      "ALL"
+    ],
+    "host_mounts": [],
+    "log_driver": "none",
+    "memory_bytes": 268435456,
+    "memory_swap_bytes": 268435456,
+    "nano_cpus": 1000000000,
+    "network": "none",
+    "pids": 32,
+    "ports": [],
+    "read_only_rootfs": true,
+    "restart": "no",
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "shm_bytes": 16777216,
+    "tmpfs": {
+      "/C/document-acceptance": "rw,noexec,nosuid,nodev,size=16m,mode=700,uid=65534,gid=65534"
+    },
+    "user": "65534:65534"
+  },
+  "raw_step_order": [
+    "create-case",
+    "created-case",
+    "start-case",
+    "stopped-case",
+    "remove-case",
+    "confirm-case-absence"
+  ],
+  "required_tests": [
+    {
+      "expected_exit": 0,
+      "expected_stdout_sha256": "a8f7e88c9cfe9cecd38c3f06bcb337261f1430f1ce22bbe49c496c2817ca0b05",
+      "id": "document-acceptance",
+      "input": "",
+      "required": true,
+      "skip_reason": null,
+      "timeout_seconds": 5
+    }
+  ],
+  "retained_after_record": [
+    "prepare seed/image until separately admitted retire",
+    "all original T receipts/logs/inputs"
+  ],
+  "run_id": "linux-document-retained-20261207",
+  "stdin_hex": "",
+  "success_rule": "Same original CID/config/image/nonce created-before-start and real stopped; complete EOF/exit/raw remove+absence, original operation/intent binding. Independently inspect raw stderr canaries and stdout against original oracle. Collector/Gate re-read raw evidence; no signing or Store acceptance.",
+  "unknown_rule": "Attach min(case timeout, original prepare/final expiry remaining). Expiry/unknown/truncation remains unknown. Cleanup only verified own CID; unknown create only reads original name/nonce, no adoption/deletion; cleanup never restores permission."
+}

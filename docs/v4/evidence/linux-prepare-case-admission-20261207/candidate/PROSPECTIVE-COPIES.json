@@ -1,0 +1,90 @@
+{
+  "copies": [
+    {
+      "bytes": 40447,
+      "copied": false,
+      "destination": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/recorder.py",
+      "needed_before": "prepare",
+      "sha256": "49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54",
+      "source": "source/recorder.py"
+    },
+    {
+      "bytes": 23408,
+      "copied": false,
+      "destination": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/T/controller.py",
+      "needed_before": "prepare",
+      "sha256": "d7d270d5fce7c5c247a9d418294d616f90e5e714cb8eba91227775c08c7ff6d3",
+      "source": "source/control.py"
+    },
+    {
+      "bytes": 40447,
+      "copied": false,
+      "destination": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/T/recorder.py",
+      "needed_before": "prepare",
+      "reason": "Existing control.recorder checks both outside recorder and T/recorder.py before either phase.",
+      "sha256": "49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54",
+      "source": "source/recorder.py"
+    },
+    {
+      "bytes": 2135,
+      "copied": false,
+      "destination": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/T/collector.py",
+      "needed_before": "handoff",
+      "sha256": "969437438b674684904893fd81e459ba7a4f91c80d095c1366d4e0169cf6101c",
+      "source": "source/collector.py"
+    },
+    {
+      "bytes": 44320,
+      "copied": false,
+      "destination": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/T/linux_contract.py",
+      "needed_before": "handoff",
+      "sha256": "8ae0783dc3d916c1db39876fc79b62b2da08e3b0d1f12c0618907eb04736bc13",
+      "source": "source/linux_contract.py"
+    }
+  ],
+  "format": "linux-prepare-case-copy-PROPOSAL-NOT-INSTALL/1",
+  "fresh_prerequisites": [
+    "Original bootstrap complete once and 11 bytes unchanged; original config/review immutable.",
+    "No unknown/pending/live child; original prepare/record slots unused and original lock reconciled.",
+    "New exact non-author reviews and final-byte/argv checks; absence of files is not admission.",
+    "Exact system Python/Docker/socket/owner identity and empty original cli-home/config rules."
+  ],
+  "host_dependencies": {
+    "docker": {
+      "endpoint": "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+      "path": "/usr/local/bin/docker",
+      "sha256": "d47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9",
+      "target": "/Applications/Docker.app/Contents/Resources/bin/docker"
+    },
+    "python": {
+      "path": "/usr/bin/python3",
+      "rule": "Root-owned not group/other writable; original exact system hardlink exception not generalized.",
+      "sha256": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd"
+    }
+  },
+  "preserve": [
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/control-input.json",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/control-review.json",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/control.py",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/postprocess-runner.py",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/operation.json"
+  ],
+  "rule": "Independent exact host-copy review, exclusive current-user regular files/no links and original bytes, no overwrite; independent postcopy verification. No copies to active paths in this task.",
+  "runtime_directories": {
+    "domain": {
+      "cli_home": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/cli-home",
+      "docker_config": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/docker-config/config.json",
+      "unchanged": true
+    },
+    "product": {
+      "bytes": "{}\n",
+      "cli_home": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/cli-home",
+      "docker_config": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/docker-config/config.json",
+      "effect": "recorder.dependencies may create the fixed PRODUCT directories/config if absent, only after admitted activation; separate from DOMAIN config."
+    }
+  },
+  "runtime_local_effects": [
+    "Existing recorder.dependencies may create original PRODUCT/cli-home and PRODUCT/docker-config/config.json bytes {}\\n; exact empty configuration required.",
+    "Existing recorder.main creates/locks original T/recorder.lock; then original preparation and record use their existing exclusive intent/journal/rawlog paths. No second state store."
+  ]
+}

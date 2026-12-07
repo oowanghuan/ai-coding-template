@@ -1,0 +1,32 @@
+{
+  "active_writes": 0,
+  "ast_parsed": [
+    "bootstrap-outputs/subject/check.py",
+    "source/collector.py",
+    "source/control.py",
+    "source/handoff.py",
+    "source/linux_contract.py",
+    "source/postprocess-runner.py",
+    "source/recorder.py"
+  ],
+  "candidate_imports": 0,
+  "candidate_runs": 0,
+  "checks": {
+    "accepted_git_sources_and_installed_control_helper_pins_bound": true,
+    "actual_11_outputs_equal_original_snapshot": true,
+    "all_9_templates_invalid_and_dynamic_timestamps_pending": true,
+    "continuous_foreground_no_scheduled_wait_inside_window": true,
+    "no_hash_cycle_in_review_registration_order": true,
+    "original_cfg_review_operation_unchanged_after_reads": true,
+    "separate_product_cli_home_config_in_effect_inventory": true
+  },
+  "docker_calls": 0,
+  "format": "linux-prepare-case-static-checks/1",
+  "json_parsed_count_before_this_report": 26,
+  "prepare_window_started": false,
+  "source_review_revisions": [
+    "PREP-COPY-R1: T/recorder.py required before prepare, matching existing control.recorder pre-spawn dual pin check.",
+    "Canonical actual domain serialization made explicit to match handoff and consumer pin semantics."
+  ],
+  "static_checks_not_runtime_go": true
+}

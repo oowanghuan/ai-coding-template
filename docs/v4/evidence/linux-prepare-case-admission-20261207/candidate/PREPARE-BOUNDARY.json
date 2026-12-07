@@ -1,0 +1,225 @@
+{
+  "case_id": "document-acceptance",
+  "docker_prefix": [
+    "/usr/local/bin/docker",
+    "--host",
+    "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+    "--config",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/docker-config"
+  ],
+  "excluded_from_image": [
+    "actual external plan",
+    "reviews/registrations/trust",
+    "receipts/logs",
+    "host credentials/socket"
+  ],
+  "execution_admitted": false,
+  "failure": "Unknown create/copy/commit/expiry preserves original identity/directory; no automatic cleanup/reprepare. Without successful manifest, partial preparation requires separate original-identity reconciliation.",
+  "format": "linux-document-prepare-boundary-PROPOSAL/1",
+  "image_directories": [
+    "/T",
+    "/T/subject",
+    "/C"
+  ],
+  "image_files": [
+    "/T/subject/artifact.txt",
+    "/T/subject/check.py",
+    "/T/subject/delivery-binding.json",
+    "/T/plan.json"
+  ],
+  "image_payload": {
+    "format": "linux-document-image-payload/1",
+    "placeholder": {
+      "path": "/T/plan.json",
+      "role": "write-denial-placeholder",
+      "sha256": "ff4d80ab5a33f4fad28919a90485718b08509d496eff37576a64430b613cc98b"
+    },
+    "subject_manifest_sha256": "4687043511a3302617fe482f2c8c3fd797676df4641bfdf6bc3570ab3268744c"
+  },
+  "image_payload_sha256": "89add02eabd926e4473d2408e17fa99be70c0e7c489dcc7a41ac2bd58725e3fd",
+  "never_started_seed_checks": [
+    2,
+    10,
+    12
+  ],
+  "original_hashes": {
+    "original/bootstrap-independent-review.json": "58766d735f3a185eb2aa361a9daa691a307c41fc889db795e3c68765a366c834",
+    "original/control-input.json": "608101d8b894ec19639200bfee076bc0d5f6db55b676d32169d0aa12bdb45ddb",
+    "original/control-review.json": "8602c735d88bfaade22d4af2d7ee33892ed0e6fed179aa821a67466dbe032d3a",
+    "original/helper-journal.json": "2a064f8743de6b26b897e633a51fc84ded233f7ee60845ab50c062cf4604ce0a",
+    "original/operation.json": "d7f04376decd2644aab17ae6e04e03691aa4db9ca291138ce3be3520e6b2a315"
+  },
+  "proof": "Original intent/argv/inputhash and all raw streams size/hash/EOF/exit; Python raw03.stdout member hash equals actual observed c86f21d0. Exact base layers plus one payload layer and permitted original label delta.",
+  "retire": "Existing control retire requires successful original manifest and known exited children, exact original nonce/CID/image and actual stopped/rm/absence. It is terminal, preserves T and never reclassifies unknown. No retire execution is admitted here.",
+  "run_id": "linux-document-retained-20261207",
+  "steps": [
+    {
+      "argv_suffix_template": [
+        "image",
+        "inspect",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "index": 0,
+      "label": "base-image",
+      "stderr_record": "00.stderr",
+      "stdout_record": "00.stdout"
+    },
+    {
+      "argv_suffix_template": [
+        "create",
+        "--name",
+        "<original seed_name>",
+        "--pull=never",
+        "--network=none",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--label",
+        "v4.operation=linux-document-retained-20261207:image",
+        "--label",
+        "v4.nonce=<original nonce>",
+        "--label",
+        "v4.payload=89add02eabd926e4473d2408e17fa99be70c0e7c489dcc7a41ac2bd58725e3fd",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "index": 1,
+      "label": "create-seed",
+      "stderr_record": "01.stderr",
+      "stdout_record": "01.stdout"
+    },
+    {
+      "argv_suffix_template": [
+        "inspect",
+        "<original seed CID>"
+      ],
+      "index": 2,
+      "label": "seed-created",
+      "stderr_record": "02.stderr",
+      "stdout_record": "02.stdout"
+    },
+    {
+      "argv_suffix_template": [
+        "cp",
+        "<original seed CID>:/usr/bin/python3.12",
+        "-"
+      ],
+      "index": 3,
+      "label": "base-python-bytes",
+      "stderr_record": "03.stderr",
+      "stdout_record": "03.stdout"
+    },
+    {
+      "argv_suffix_template": [
+        "cp",
+        "-a",
+        "-",
+        "<original seed CID>:/"
+      ],
+      "index": 4,
+      "label": "copy-fixed-payload",
+      "stderr_record": "04.stderr",
+      "stdout_record": "04.stdout"
+    },
+    {
+      "argv_suffix_template": [
+        "diff",
+        "<original seed CID>"
+      ],
+      "index": 5,
+      "label": "seed-diff",
+      "stderr_record": "05.stderr",
+      "stdout_record": "05.stdout"
+    },
+    {
+      "argv_suffix_template": [
+        "cp",
+        "<original seed CID>:/T/plan.json",
+        "-"
+      ],
+      "index": 6,
+      "label": "verify-image-payload",
+      "stderr_record": "06.stderr",
+      "stdout_record": "06.stdout"
+    },
+    {
+      "argv_suffix_template": [
+        "cp",
+        "<original seed CID>:/T/subject/artifact.txt",
+        "-"
+      ],
+      "index": 7,
+      "label": "verify-image-payload",
+      "stderr_record": "07.stderr",
+      "stdout_record": "07.stdout"
+    },
+    {
+      "argv_suffix_template": [
+        "cp",
+        "<original seed CID>:/T/subject/check.py",
+        "-"
+      ],
+      "index": 8,
+      "label": "verify-image-payload",
+      "stderr_record": "08.stderr",
+      "stdout_record": "08.stdout"
+    },
+    {
+      "argv_suffix_template": [
+        "cp",
+        "<original seed CID>:/T/subject/delivery-binding.json",
+        "-"
+      ],
+      "index": 9,
+      "label": "verify-image-payload",
+      "stderr_record": "09.stderr",
+      "stdout_record": "09.stdout"
+    },
+    {
+      "argv_suffix_template": [
+        "inspect",
+        "<original seed CID>"
+      ],
+      "index": 10,
+      "label": "seed-before-commit",
+      "stderr_record": "10.stderr",
+      "stdout_record": "10.stdout"
+    },
+    {
+      "argv_suffix_template": [
+        "commit",
+        "<original seed CID>"
+      ],
+      "index": 11,
+      "label": "commit-fixed-image",
+      "stderr_record": "11.stderr",
+      "stdout_record": "11.stdout"
+    },
+    {
+      "argv_suffix_template": [
+        "inspect",
+        "<original seed CID>"
+      ],
+      "index": 12,
+      "label": "seed-after-commit",
+      "stderr_record": "12.stderr",
+      "stdout_record": "12.stdout"
+    },
+    {
+      "argv_suffix_template": [
+        "image",
+        "inspect",
+        "sha256:<actual derived image>"
+      ],
+      "index": 13,
+      "label": "derived-image",
+      "stderr_record": "13.stderr",
+      "stdout_record": "13.stdout"
+    }
+  ],
+  "success_retains": [
+    "never-started seed CID",
+    "derived image ID",
+    "all T/preparation records/manifest"
+  ],
+  "window_seconds_max": 900,
+  "window_started": false
+}
