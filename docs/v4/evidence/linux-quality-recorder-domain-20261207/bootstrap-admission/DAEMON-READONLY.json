@@ -1,0 +1,127 @@
+{
+  "format": "fixed-bootstrap-daemon-readonly/1",
+  "actual_mutating_effects": 0,
+  "candidate_runs": 0,
+  "initial_incomplete_metadata": [
+    {
+      "index": 0,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "image",
+        "inspect",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "raw_stdout_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "raw_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": null,
+      "per_call_time": null,
+      "metadata_status": "not persisted before foreground assertion failed; original raw logs retained, later exact readonly observation recorded separately"
+    },
+    {
+      "index": 1,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "inspect",
+        "v4-quality-postprocess-20261207-bootstrap"
+      ],
+      "raw_stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "raw_stderr_sha256": "7b2a2e756342b5ed0fcb221666249232c6b8e9b604c186cebbff14feb6b5c5be",
+      "exit_code": null,
+      "per_call_time": null,
+      "metadata_status": "not persisted before foreground assertion failed; original raw logs retained, later exact readonly observation recorded separately"
+    }
+  ],
+  "records": [
+    {
+      "index": 2,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "inspect",
+        "v4-quality-postprocess-20261207-bootstrap"
+      ],
+      "started_at": "2026-12-07T04:00:42.863899+00:00",
+      "finished_at": "2026-12-07T04:00:42.889646+00:00",
+      "exit_code": 1,
+      "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "stderr_sha256": "7b2a2e756342b5ed0fcb221666249232c6b8e9b604c186cebbff14feb6b5c5be",
+      "readonly": true,
+      "stdout": "[]\n",
+      "stderr": "error: no such object: v4-quality-postprocess-20261207-bootstrap\n"
+    },
+    {
+      "index": 3,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "inspect",
+        "v4-quality-postprocess-20261207-bootstrap-input"
+      ],
+      "started_at": "2026-12-07T04:00:42.889689+00:00",
+      "finished_at": "2026-12-07T04:00:42.911929+00:00",
+      "exit_code": 1,
+      "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "stderr_sha256": "647b67ade347b594e4ec58ccb4b5f4043bd81cad74e172c0884506f4e7fea017",
+      "readonly": true,
+      "stdout": "[]\n",
+      "stderr": "error: no such object: v4-quality-postprocess-20261207-bootstrap-input\n"
+    },
+    {
+      "index": 4,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "inspect",
+        "165201d6c2e358decc3bb8bd11150c86aa8a1527475dc1f6793e95c4ef4e1985"
+      ],
+      "started_at": "2026-12-07T04:00:42.911970+00:00",
+      "finished_at": "2026-12-07T04:00:42.933704+00:00",
+      "exit_code": 1,
+      "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "stderr_sha256": "263a273e98424f6778c5b8f9d780b177b4787e781c38d0a3377790e7142ce247",
+      "readonly": true,
+      "stdout": "[]\n",
+      "stderr": "error: no such object: 165201d6c2e358decc3bb8bd11150c86aa8a1527475dc1f6793e95c4ef4e1985\n"
+    },
+    {
+      "index": 5,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/huan/.docker/run/docker.sock",
+        "--config",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/runtime/docker-config",
+        "image",
+        "inspect",
+        "sha256:093cfa7e23609e68fbf445e401c128dc0b205c91d8d25e97d6c5a29ec7b72ec9"
+      ],
+      "started_at": "2026-12-07T04:00:42.933746+00:00",
+      "finished_at": "2026-12-07T04:00:42.948696+00:00",
+      "exit_code": 1,
+      "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "stderr_sha256": "4ade2e1c32e76af5051d1dc4e398e5e6a684287fb4ea0f8da0bcdea9fd073daf",
+      "readonly": true,
+      "stdout": "[]\n",
+      "stderr": "Error response from daemon: No such image: sha256:093cfa7e23609e68fbf445e401c128dc0b205c91d8d25e97d6c5a29ec7b72ec9\n"
+    }
+  ],
+  "reason_for_followup": "Initial expected stderr capitalization assertion failed before metadata serialization. These repeat/extended queries are read-only, no candidate or effect retry. Prior known removed CID/image come from original successful author20 journal, no invented IDs.",
+  "prior_author_journal_sha256": "df68a0be5c010cc13f419f240531682d70632a4d4b1dd79599913ac6538f480f"
+}

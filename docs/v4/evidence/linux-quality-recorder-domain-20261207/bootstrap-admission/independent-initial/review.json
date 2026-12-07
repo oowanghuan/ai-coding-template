@@ -1,0 +1,23 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "at": "2026-12-07T03:59:38.997385+00:00",
+  "verdict": "NOT_ADMITTED",
+  "candidate_source": "9929efb1d264992f75299426b965f380d6430e14",
+  "helper_sha256": "bb80f8769a115b10cf1d2a16e4f423c28ebeef8cbb05ad54ea334650cefc1d4c",
+  "blocking_finding": "Current CLI absent-object stderr uses lower-case prefix while exact helper cleanup requires historical capitalized prefix; image cleanup also case-sensitive substring. Do not consume original bootstrap slot with known contract mismatch.",
+  "raw_pins": {
+    "readonly-1.stderr.log": "7b2a2e756342b5ed0fcb221666249232c6b8e9b604c186cebbff14feb6b5c5be",
+    "readonly-0.stdout.log": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+    "readonly-1.stdout.log": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "readonly-0.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate_executions": 0,
+  "docker_effects_by_reviewer": 0,
+  "control_review_issued": false,
+  "scope": "bootstrap-only PRE-execution review; no activation",
+  "unchanged_identity": {
+    "run": "linux-document-retained-20261207",
+    "case": "document-acceptance"
+  },
+  "required_revision": "Keep original rc=1, stdout exact [], and original ID. Accept only exact independently observed complete error line formats; include malformed/extra/wrong-ID negative cases. Re-review exact revised helper and caller pins; no fallback directory/ID or automatic retry."
+}

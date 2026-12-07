@@ -34,3 +34,9 @@ prospective 外部 controller 位于固定 `linux-quality-recorder-domain-202612
 上述准备之后，[20项接口测试](runtime/README.md)已由作者与非作者各实跑一次，均20/20通过。
 它们仅验证模拟编排与固定文件写入路由；bootstrap、真实记录器/检查程序及完整验收仍未执行。
 下一次固定bootstrap的准确运行意向已准备，仍须独立审查实际运行域，不能沿用20项结果自动放行。
+
+## 后续准入阻断：2026-12-07 03:55 UTC脉冲
+
+[bootstrap预执行审查](bootstrap-admission/README.md)发现固定helper与当前Docker不存在响应格式不兼容。
+原bootstrap未运行，未安装或消耗原槽；该项blocked。下一项为明确调用点的窄源码修复与模拟字节反例，
+既有20项GO保持原范围，不能据此放行不兼容的运行包。

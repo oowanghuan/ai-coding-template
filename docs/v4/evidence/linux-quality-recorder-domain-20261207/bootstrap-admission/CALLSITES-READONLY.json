@@ -1,0 +1,87 @@
+{
+  "format": "linux-quality-absence-callsite-audit/1",
+  "observed_at": "2026-12-07T04:02:24.709287+00:00",
+  "admission": "NOT_ADMITTED",
+  "source_edits": 0,
+  "candidate_execution": 0,
+  "docker_commands_by_this_audit": 0,
+  "evidence_sha256": "fbb05a5c7d450718034e07045dd6af3ee5e471443c2e728b40cdc7ceadb6772d",
+  "callsites": [
+    {
+      "path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/candidate/postprocess-runner.py",
+      "file_sha256": "bb80f8769a115b10cf1d2a16e4f423c28ebeef8cbb05ad54ea334650cefc1d4c",
+      "line": 363,
+      "kind": "container",
+      "source_line": "                missing=absent==1 and out==b'[]\\n' and err==('Error: No such object: '+original+'\\n').encode()",
+      "impact": "Exact legacy capitalized line rejects actual lowercase line."
+    },
+    {
+      "path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/candidate/postprocess-runner.py",
+      "file_sha256": "bb80f8769a115b10cf1d2a16e4f423c28ebeef8cbb05ad54ea334650cefc1d4c",
+      "line": 380,
+      "kind": "image",
+      "source_line": "            missing=absent==1 and out==b'[]\\n' and b'No such image' in err and derived.encode() in err",
+      "impact": "Substring checks currently match actual image error, but also accept unrelated extra text; tighten full line."
+    },
+    {
+      "path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/candidate/control.py",
+      "file_sha256": "cde731e6570f1a320df5e8e495928085eb1e505e04daccbe6f743e7b16fd3278",
+      "line": 362,
+      "kind": "container",
+      "source_line": "        require(code==1 and out==b'[]\\n' and err==('Error: No such object: '+cid+'\\n').encode())",
+      "impact": "Retire case absence: legacy-only exact line."
+    },
+    {
+      "path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/candidate/control.py",
+      "file_sha256": "cde731e6570f1a320df5e8e495928085eb1e505e04daccbe6f743e7b16fd3278",
+      "line": 370,
+      "kind": "container",
+      "source_line": "    require(out==b'[]\\n' and err==('Error: No such object: '+seed+'\\n').encode())",
+      "impact": "Retire seed absence: legacy-only exact line."
+    },
+    {
+      "path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/candidate/control.py",
+      "file_sha256": "cde731e6570f1a320df5e8e495928085eb1e505e04daccbe6f743e7b16fd3278",
+      "line": 375,
+      "kind": "image",
+      "source_line": "    require(out==b'[]\\n' and err==('Error: No such image: '+image+'\\n').encode())",
+      "impact": "Legacy Error: prefix rejects observed Error response from daemon: prefix."
+    },
+    {
+      "path": "/Users/huan/Desktop/ai-coding-template/framework/quality/linux_document_recorder.py",
+      "file_sha256": "864aaa4731570d2f145e2fec7994af0a9ae4aa842a9e8099de87b84e9050d458",
+      "line": 560,
+      "kind": "container",
+      "source_line": "            and absent_err==('Error: No such object: '+cid+'\\n').encode())",
+      "impact": "Producer case removal requires legacy-only exact line."
+    },
+    {
+      "path": "/Users/huan/Desktop/ai-coding-template/framework/quality/linux_contract.py",
+      "file_sha256": "91c02e3d8900800b8ca871cf56b61eb1193b9cd48a4e8f923fef98e03278357d",
+      "line": 562,
+      "kind": "container",
+      "source_line": "            and cleanup['absent_stderr'] == 'Error: No such object: ' + terminal['cid'] + '\\n')",
+      "impact": "Shared v1/v2 consumer cleanup rejects actual lowercase line; preserve legacy accepted evidence explicitly."
+    }
+  ],
+  "proposed_finite_source_scope": {
+    "container_exact_lines": [
+      "Error: No such object: <exact original ID>\n",
+      "error: no such object: <exact original ID>\n"
+    ],
+    "image_exact_lines": [
+      "Error: No such image: <exact original image>\n",
+      "Error response from daemon: No such image: <exact original image>\n"
+    ],
+    "requires": "All forms require exact original identifier, exit code 1, stdout exactly []\\n; no lowercasing or substring acceptance. Keep raw stderr unchanged in original evidence.",
+    "prepared_negatives": [
+      "wrong original ID/image",
+      "extra prefix/suffix/second line",
+      "wrong exit code",
+      "wrong stdout",
+      "empty/truncated response"
+    ],
+    "compatibility": "Original legacy v1/v2 synthetic evidence stays accepted; new complete raw forms explicit. No reinterpretation of unknown prior operations."
+  },
+  "current_phase": "bootstrap blocked before installation; all seven callsites inventory for one subsequent reviewed SOURCE task only"
+}

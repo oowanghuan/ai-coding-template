@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "operation_id",
+    "run_id",
+    "case_id",
+    "controller_sha256",
+    "recorder_sha256",
+    "postprocess_runner_sha256",
+    "bootstrap_manifest_sha256",
+    "external_review_sha256"
+  ],
+  "properties": {
+    "format": {
+      "const": "linux-document-control-input/1"
+    },
+    "operation_id": {
+      "const": "linux-quality-recorder-domain-20261207"
+    },
+    "run_id": {
+      "const": "linux-document-retained-20261207"
+    },
+    "case_id": {
+      "const": "document-acceptance"
+    },
+    "controller_sha256": {
+      "const": "cde731e6570f1a320df5e8e495928085eb1e505e04daccbe6f743e7b16fd3278"
+    },
+    "recorder_sha256": {
+      "const": "864aaa4731570d2f145e2fec7994af0a9ae4aa842a9e8099de87b84e9050d458"
+    },
+    "postprocess_runner_sha256": {
+      "const": "bb80f8769a115b10cf1d2a16e4f423c28ebeef8cbb05ad54ea334650cefc1d4c"
+    },
+    "bootstrap_manifest_sha256": {
+      "const": "c0f0a3090c75e9eeb96825069ace3bceb675f9e06675f2b0baff77b4ae6c88f5"
+    },
+    "external_review_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

@@ -3104,6 +3104,66 @@ WF01/pre-spawn两条及更早整批归档保留。本投影live32=27done/4blocke
 ```
 <!-- /v4-continuation-ready-archived -->
 
+## 16.87 2026-12-07：bootstrap准确准入被实际Docker错误格式阻断
+
+原 `bb80f876` helper未准入，**bootstrap未运行**。同会话HEAD9d28462，完整247评论未变。
+原外部安装/config/operation/bootstrap槽及T/C未部署；固定cache和host二进制pins匹配。
+只读原helper/seed名称及既有已清理CID实际均rc1、stdout `[]\n`，stderr为小写
+`error: no such object: <原ID>\n`；原镜像错误为 `Error response from daemon: No such image: ...`。
+固定helper却要求另一大小写；同类假设涉及control退役、recorder和consumer，共四文件七处判断。
+helper镜像substring虽然可匹配当前消息但过宽，后继应收窄为完整已知行。
+
+6次只读查询、12份raw streams保留。初始脚本在大小写断言处退出，前两次逐调用metadata未落盘，
+exit/time明确null；后续只读重复/扩展有完整argv/rc/时间，不补造，不属于未知写效果重试。
+没有Docker写效果、候选导入、安装/promotion、激活配置或真实Git/Python输出；原slot/ID未消耗，
+prepare900s未开始。独立审查明确NOT_ADMITTED，不签可激活review。
+见[阻断记录](evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/README.md)、
+[原字节](evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/DAEMON-READONLY.json)、
+[非作者结论](evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/independent-initial/REPORT.md)。
+
+原bootstrap项blocked，不标done、不替换原bb80偷偷执行。下一有限项
+`wp303-linux-docker-absence-source` ready：保留历史包，窄修四源码明确检查与puremock正反例，
+完整匹配当前/旧协议消息、退出码1、空结果和原CID/image；拒额外内容、错对象及权限/daemon错误。
+保留v1/v2原raw，不归一化回执；非作者准确SOURCE审后再登记验证/新runtime pins。
+本轮没有重跑已有20项，也不将其GO撤销或扩大。Owner无需新业务裁定。
+
+03:55自然轮在247评论未变时选中原ready并实际ACK，随后保全真实阻断；原busy/queued/no start不改写。
+#15完整工程交付、额度恢复和Lite/S15仍开放。沿用32项selector，只完整归档无入向/goal引用的
+已完成fixture-launcher-source原行；旧归档/授权/预算不变。live32=26done/5blocked/1ready，
+本投影及四单行历史累计36项30done；本次没有增加完成数。
+
+<!-- v4-continuation-ready-archived:wp303-fixture-launcher-source -->
+```json
+{
+  "id": "wp303-fixture-launcher-source",
+  "wp_id": "WP-303",
+  "status": "done",
+  "state": "accepted",
+  "owner_role": "Project Lead",
+  "authorization_ref": "OD-09",
+  "authorization_expires_at": null,
+  "depends_on": [
+    "wp303-fixture-execution-source"
+  ],
+  "next_action": "Advisor7433446111 SOURCE GO for10180918.19 methods/3browser stages NOT_RUN. Platform matrix in16.62: current runner requires Darwin/sandbox-exec; Linux B2 cannot validate it. Both browser/service and actual runner remain unadmitted; no source reopening or new budget.",
+  "acceptance": [
+    "Concrete fixed startup assembly reuses existing bootstrap/server/runner and original Store; no arbitrary browser or CLI execution surface",
+    "Lifecycle, immutable original references and unknown outcomes remain preserved with actual missing harness/admission explicitly recorded",
+    "Exact non-author SOURCE review with meaningful prepared NOT_RUN cases; no runtime, Lite or S15 acceptance claim"
+  ],
+  "updated_at": "2026-12-05T06:07:42.574088+00:00",
+  "blocked_reason": "",
+  "progress": {
+    "checkpoint": "10180918d84210f852cc7659fe0028ba6ae445d6",
+    "milestone": "Non-author exact SOURCE GO; no imports, server/browser/container/provider execution",
+    "evidence_refs": [
+      "docs/v4/evidence/console-fixture-launcher-20261205/README.md"
+    ]
+  }
+}
+```
+<!-- /v4-continuation-ready-archived -->
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3427,33 +3487,6 @@ WF01/pre-spawn两条及更早整批归档保留。本投影live32=27done/4blocke
         "milestone": "Non-author SOURCE GO; execution/handshake source only, no candidate imports, behavior or service activation",
         "evidence_refs": [
           "docs/v4/evidence/console-execution-20261205/README.md"
-        ]
-      }
-    },
-    {
-      "id": "wp303-fixture-launcher-source",
-      "wp_id": "WP-303",
-      "status": "done",
-      "state": "accepted",
-      "owner_role": "Project Lead",
-      "authorization_ref": "OD-09",
-      "authorization_expires_at": null,
-      "depends_on": [
-        "wp303-fixture-execution-source"
-      ],
-      "next_action": "Advisor7433446111 SOURCE GO for10180918.19 methods/3browser stages NOT_RUN. Platform matrix in16.62: current runner requires Darwin/sandbox-exec; Linux B2 cannot validate it. Both browser/service and actual runner remain unadmitted; no source reopening or new budget.",
-      "acceptance": [
-        "Concrete fixed startup assembly reuses existing bootstrap/server/runner and original Store; no arbitrary browser or CLI execution surface",
-        "Lifecycle, immutable original references and unknown outcomes remain preserved with actual missing harness/admission explicitly recorded",
-        "Exact non-author SOURCE review with meaningful prepared NOT_RUN cases; no runtime, Lite or S15 acceptance claim"
-      ],
-      "updated_at": "2026-12-05T06:07:42.574088+00:00",
-      "blocked_reason": "",
-      "progress": {
-        "checkpoint": "10180918d84210f852cc7659fe0028ba6ae445d6",
-        "milestone": "Non-author exact SOURCE GO; no imports, server/browser/container/provider execution",
-        "evidence_refs": [
-          "docs/v4/evidence/console-fixture-launcher-20261205/README.md"
         ]
       }
     },
@@ -3993,6 +4026,39 @@ WF01/pre-spawn两条及更早整批归档保留。本投影live32=27done/4blocke
     {
       "id": "wp303-linux-quality-bootstrap-runtime",
       "wp_id": "WP-303",
+      "status": "blocked",
+      "state": "blocked",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-linux-quality-domain-contract-validation",
+        "wp303-linux-docker-absence-source"
+      ],
+      "next_action": "Execute only the original fixed bootstrap slice prepared in runtime/NEXT-BOOTSTRAP-INTENT.json AFTER non-author exact host-copy/controller/input/domain review. Verify original fixed T/config/operation/helper slot unused and reconcile all unknowns; no replacement IDs/roots. Freeze outside stdlib control cde731e6570f1a320df5e8e495928085eb1e505e04daccbe6f743e7b16fd3278 and helper bb80f8769a115b10cf1d2a16e4f423c28ebeef8cbb05ad54ea334650cefc1d4c,22 bootstrap inputs c0f0a3090c75e9eeb96825069ace3bceb675f9e06675f2b0baff77b4ae6c88f5, exact cached image/binaries and empty credential-free configuration; external review/config pins must be real and retained, not self-approval. Invoke original bootstrap once in reviewed no-network/no-host-mount/no-host-port/nonroot readonly helper; only actual existing Linux capsule builder and owned fixed Git, no checker. Preserve11original output bytes/hashes, rawGit commit/tree/commands, Python binary/version, original phase/CIDs/logs/cleanup; non-author independently verify against preserved capture/binding/independent oracle. Stop on unknown without retry. This precedes and does NOT start/renew prepare900s or generate final plan/domain/trust. No recorder prepare/record, case/checker/canaries, handoff/aggregate/Gate, original volume/website, SSH/provider/new model session, pull/install/permissions/fees/main merge/release or Store signing/acceptance. Previous20method GO is not bootstrap admission.",
+      "acceptance": [
+        "Non-author exact runtime review binds original fixed paths/controller22inputs/cached image and actual no-credential isolation before bootstrap; original phase is unused and unknowns reconciled",
+        "One real bootstrap preserves original Linux capsule/Git/Python observations and11outputs with non-author independent verification, original IDs/rawlogs/cleanup; no renewed or replacement scope",
+        "No recorder/case/checker/Gate or prepare900s activation; actual dynamic outputs remain observations only and no Store engineering acceptance"
+      ],
+      "updated_at": "2026-12-07T04:05:38.077139+00:00",
+      "blocked_reason": "Project Lead: exact bb80 helper is NOT_ADMITTED. Actual pinned Docker returns rc1/[] with lowercase error: no such object for original names/CID; fixed cleanup expects a different case. Control retirement/image and recorder/consumer have related exact-message gaps. No bootstrap activation or write effects. Release requires narrowly corrected source, exact tests and independent new runtime/input review with original IDs/slot preserved; no Owner decision required.",
+      "progress": {
+        "checkpoint": "9d28462177961d72d65d0238ac98997fc7aa2e40",
+        "milestone": "Actual readonly cache/original-name/CID/image observations and independent pre-execution review expose deterministic cleanup format mismatch. Original install/config/T/phase unused;0candidate runs/0Docker write effects. Initial read-query metadata omission retained honestly. Next is narrow SOURCE correction, not executing old bb80.",
+        "evidence_refs": [
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/README.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/DAEMON-READONLY.json",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/CALLSITES-READONLY.json",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/independent-initial/REPORT.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/proposed-bb80/INSTALL-RUN-MANIFEST.json",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/pulse/README.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-linux-docker-absence-source",
+      "wp_id": "WP-303",
       "status": "ready",
       "state": "ready",
       "owner_role": "Project Lead",
@@ -4001,22 +4067,22 @@ WF01/pre-spawn两条及更早整批归档保留。本投影live32=27done/4blocke
       "depends_on": [
         "wp303-linux-quality-domain-contract-validation"
       ],
-      "next_action": "Execute only the original fixed bootstrap slice prepared in runtime/NEXT-BOOTSTRAP-INTENT.json AFTER non-author exact host-copy/controller/input/domain review. Verify original fixed T/config/operation/helper slot unused and reconcile all unknowns; no replacement IDs/roots. Freeze outside stdlib control cde731e6570f1a320df5e8e495928085eb1e505e04daccbe6f743e7b16fd3278 and helper bb80f8769a115b10cf1d2a16e4f423c28ebeef8cbb05ad54ea334650cefc1d4c,22 bootstrap inputs c0f0a3090c75e9eeb96825069ace3bceb675f9e06675f2b0baff77b4ae6c88f5, exact cached image/binaries and empty credential-free configuration; external review/config pins must be real and retained, not self-approval. Invoke original bootstrap once in reviewed no-network/no-host-mount/no-host-port/nonroot readonly helper; only actual existing Linux capsule builder and owned fixed Git, no checker. Preserve11original output bytes/hashes, rawGit commit/tree/commands, Python binary/version, original phase/CIDs/logs/cleanup; non-author independently verify against preserved capture/binding/independent oracle. Stop on unknown without retry. This precedes and does NOT start/renew prepare900s or generate final plan/domain/trust. No recorder prepare/record, case/checker/canaries, handoff/aggregate/Gate, original volume/website, SSH/provider/new model session, pull/install/permissions/fees/main merge/release or Store signing/acceptance. Previous20method GO is not bootstrap admission.",
+      "next_action": "SOURCE-only narrow Docker absence-result correction from the actual preserved bootstrap-admission/DAEMON-READONLY.json. Keep original bb80/cde evidence package and unused original run/case/phase/install paths intact; place corrected external control/helper in a successor SOURCE bundle, not an active host copy. Address the seven identified checks in four sources: postprocess-runner cleanup, control retirement, framework/quality/linux_document_recorder.py and framework/quality/linux_contract.py receipt validation. Require exit1, exact stdout [] newline, exact original CID or sha256 image and complete explicit current/legacy stderr lines; distinguish container/image. Current container error is lowercase; current image error uses Error response from daemon prefix. No broad substring, strip/lower normalization, extra lines, wrong ID/kind, permission/daemon failures or truncated evidence accepted. Preserve raw receipt bytes and old v1/v2 verification semantics, original unknown identities and windows; no generic daemon backend. Add prepared pure-mock byte positive/negative/current+legacy/unknown cases and affected writer/consumer regressions; obtain non-author exact SOURCE review. No candidate import/execution, promotion/control config/T/operation creation, Docker effects, bootstrap retry, recorder/checker/Gate, original website/volume, SSH/provider/new model session, pull/install/permissions/fees/main merge/release or Store acceptance. Register exact corrected validation as successor; do not silently replace pins or reactivate blocked bootstrap on SOURCE GO.",
       "acceptance": [
-        "Non-author exact runtime review binds original fixed paths/controller22inputs/cached image and actual no-credential isolation before bootstrap; original phase is unused and unknowns reconciled",
-        "One real bootstrap preserves original Linux capsule/Git/Python observations and11outputs with non-author independent verification, original IDs/rawlogs/cleanup; no renewed or replacement scope",
-        "No recorder/case/checker/Gate or prepare900s activation; actual dynamic outputs remain observations only and no Store engineering acceptance"
+        "Exactly scoped four-source/seven-check correction binds preserved actual messages and complete original identity, retains rc1/empty-array requirement and rejects all ambiguous errors",
+        "Prepared mock byte positive/negative and affected legacy/v1/v2 regressions; raw receipt bytes/old SHA evidence/unknowns and original unused execution identity preserved",
+        "Non-author exact SOURCE review only, no activation or candidate execution; separately register corrected validation before any runtime admission"
       ],
-      "updated_at": "2026-12-07T03:22:50.603324+00:00",
+      "updated_at": "2026-12-07T04:05:38.077139+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "9929efb1d264992f75299426b965f380d6430e14",
-        "milestone": "22input bootstrap SOURCE package and explicit runtime proposal prepared; prior20 interface tests passed independently. No actual bootstrap outputs or runtime registration yet. Exact new runtime review required.",
+        "checkpoint": "9d28462177961d72d65d0238ac98997fc7aa2e40",
+        "milestone": "Real readonly stderr mismatch located in four source files/seven checks; independent NOT_ADMITTED, no original bootstrap effects. Concrete compatibility fix ready under existing OD09; no fresh Owner approval.",
         "evidence_refs": [
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/NEXT-BOOTSTRAP-INTENT.json",
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/independent-final/REPORT.md",
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/POSTPROCESS-CONTRACT.json",
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/stages/bootstrap/stage-manifest.json"
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/DAEMON-READONLY.json",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/CALLSITES-READONLY.json",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/independent-initial/REPORT.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/README.md"
         ]
       }
     }
@@ -4024,7 +4090,7 @@ WF01/pre-spawn两条及更早整批归档保留。本投影live32=27done/4blocke
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "efe8693f1decf349eb90e7ed5bdcdcff2e39131c2d357c724a31436a87a9053a",
+    "task_basis_sha256": "52ec5487560ae79bfbe5dd1f8a5b69c9d5632b021a39191490dc049596916540",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4049,7 +4115,9 @@ WF01/pre-spawn两条及更早整批归档保留。本投影live32=27done/4blocke
       "docs/v4/evidence/linux-quality-recorder-domain-20261207/README.md",
       "docs/v4/evidence/linux-quality-recorder-domain-20261207/independent/REPORT.md",
       "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/README.md",
-      "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/independent-final/REPORT.md"
+      "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/independent-final/REPORT.md",
+      "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/README.md",
+      "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/independent-initial/REPORT.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -4070,13 +4138,14 @@ WF01/pre-spawn两条及更早整批归档保留。本投影live32=27done/4blocke
           "docs/v4/evidence/linux-quality-recorder-20261207/pulse/README.md",
           "docs/v4/evidence/linux-quality-recorder-20261207/runtime/pulse/README.md",
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/pulse/README.md",
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/pulse/README.md"
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/pulse/README.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/pulse/README.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Actual no-new-comment finite task selection, native new turn/ACK and delivery recorded on Dec6. Keep broker explicit start-acceptance absence distinct. Remaining candidate promotion/rollback, quota/recovery and complete S15 need actual exact-boundary review/execution evidence; original31 candidate tests remain NOT_RUN.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "03:10natural task pulse selected20validation on243unchanged comments; actualACK and independent20/20 delivery observed. Broker busy/queued/no start remains distinct from idle-start. Full engineering delivery/quota recovery/S15 still open.",
+          "condition": "03:55natural pulse on247unchanged comments received/ACKed; exact pre-execution review found real technical blocker, recorded blocked original item and concrete SOURCE successor. No manufactured bootstrap success; busy/queued/no start, full engineering/quota/S15 remain open.",
           "not_before": null
         },
         "task_ids": [
@@ -4156,13 +4225,15 @@ WF01/pre-spawn两条及更早整批归档保留。本投影live32=27done/4blocke
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/README.md",
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/independent/REPORT.md",
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/README.md",
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/independent-final/REPORT.md"
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/independent-final/REPORT.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/README.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/independent-initial/REPORT.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Same-project live resources and original-volume local upgrade are now independently validated/delivered with5actualhost observations. Remaining full console needs real Ubuntu CLI and Linux independent quality/Gate; finite synthetic expired-authority view is not completeAlpha. No repeat blanket permission or user component assembly.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "20fixed control/write-routing methods passed author and independent. Next exact-reviewed original bootstrap must actually produce Linux capsule/Git/Python observations before recorder preparation. Real protectedT/case/quality chain and full website remain unverified; no original hosting renewal.",
+          "condition": "Exact original bootstrap NOT_ADMITTED due actual Docker absence stderr mismatch. Narrow four-source cleanup/consumer SOURCE correction plus explicit byte regressions is ready; then corrected exact validation/runtime review. Original bootstrap slot remains unused, no website or prepare-window activation.",
           "not_before": null
         },
         "task_ids": [
@@ -4182,7 +4253,8 @@ WF01/pre-spawn两条及更早整批归档保留。本投影live32=27done/4blocke
           "wp303-linux-quality-recorder-validation",
           "wp303-linux-quality-recorder-domain-preparation",
           "wp303-linux-quality-domain-contract-validation",
-          "wp303-linux-quality-bootstrap-runtime"
+          "wp303-linux-quality-bootstrap-runtime",
+          "wp303-linux-docker-absence-source"
         ]
       }
     ]
