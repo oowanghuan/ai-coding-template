@@ -27,6 +27,7 @@ from framework.local.intake import plan_document_task, request_checked
 from framework.local.storage import fingerprint, root_path
 from framework.local.store import Store
 from framework.local.task_authorization import FIELDS
+from framework.lite.native_task import REQUEST as NATIVE_REQUEST
 
 
 def exact(value, fields):
@@ -36,12 +37,21 @@ def exact(value, fields):
 
 class ConsoleFlow:
     def __init__(self, *, root, project_id, actor, allowed_paths, bootstrap_id,
-                 original_inputs, preserve, fresh=False):
+                 original_inputs, preserve, fresh=False, task_profile=None):
         self.root = root_path(root)
         if not isinstance(bootstrap_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', bootstrap_id):
             raise ValueError('trusted bootstrap identifier required')
-        checked = request_checked(dict(goal='scope validation', allowed_paths=allowed_paths,
-            acceptance=dict(positive=['scope'], negative=['scope'])))
+        from framework.lite.native_task import PROFILE, REQUEST
+        if task_profile not in (None, PROFILE): raise ValueError('unsupported trusted task profile')
+        self.task_profile = task_profile
+        self.source = 'native_task' if task_profile else 'synthetic_fixture'
+        self.profile_fields = {'task_profile': task_profile} if task_profile else {}
+        self.register_action = 'register-native-task' if task_profile else 'register-document-task'
+        self.authorize_action = 'authorize-native-task' if task_profile else 'authorize-document-task'
+        self.grant_prefix = 'auth-native-' if task_profile else 'auth-document-'
+        if task_profile and allowed_paths != REQUEST['allowed_paths']: raise ValueError('fixed native scope required')
+        checked = request_checked(REQUEST if task_profile else dict(goal='scope validation', allowed_paths=allowed_paths,
+            acceptance=dict(positive=['scope'], negative=['scope'])), task_profile=task_profile)
         if not callable(preserve) or type(fresh) is not bool:
             raise ValueError('trusted durable input preservation required')
         self.actor = actor
@@ -54,7 +64,7 @@ class ConsoleFlow:
         if project['id'] != project_id or project['profile'] != 'lite' or actor not in project['owner_principals']:
             raise ValueError('trusted fixture identity mismatch')
         self.binding = dict(bootstrap_id=bootstrap_id, root_sha256=fingerprint(str(self.root)),
-            project_id=project_id, actor=actor, allowed_paths=checked['allowed_paths'], store_id=state['store_id'])
+            project_id=project_id, actor=actor, allowed_paths=checked['allowed_paths'], store_id=state['store_id'], **self.profile_fields)
         self.registration_id = 'console:' + bootstrap_id + ':register'
         if fresh:
             if original_inputs is not None or self.registration_id in state['operations']:
@@ -89,8 +99,9 @@ class ConsoleFlow:
         if (registration['operation_id'] != self.registration_id or not isinstance(draft, dict)
                 or draft.get('format') != 'lite-task-draft/1'):
             raise ValueError('original registration binding mismatch')
-        request = request_checked(draft['request'])
-        if (request != draft['request'] or not set(request['allowed_paths']) <= set(self.binding['allowed_paths'])
+        request = request_checked(draft['request'], task_profile=self.task_profile)
+        if (draft.get('task_profile') != self.task_profile
+                or request != draft['request'] or not set(request['allowed_paths']) <= set(self.binding['allowed_paths'])
                 or draft['context']['project_id'] != self.binding['project_id']
                 or draft['context']['authority_revision'] != registration['expected_revision']
                 or draft['work_package']['project_id'] != self.binding['project_id']
@@ -152,7 +163,7 @@ class ConsoleFlow:
             if registered is None or original['expected_revision'] != registered['revision']:
                 raise ValueError('restored original approval revision differs from registration receipt')
         if receipt is not None:
-            action = 'register-document-task' if name == 'registration' else 'authorize-document-task'
+            action = self.register_action if name == 'registration' else self.authorize_action
             if name == 'registration':
                 context = draft['context']
                 expected_result = dict(wp_id=draft['work_package']['id'], state='planned',
@@ -161,7 +172,7 @@ class ConsoleFlow:
             else:
                 request = original['payload']
                 expected_result = dict(wp_id=draft['work_package']['id'],
-                    authorization_ref='auth-document-' + fingerprint(dict(request=request, issuer=self.actor))[:24],
+                    authorization_ref=self.grant_prefix + fingerprint(dict(request=request, issuer=self.actor))[:24],
                     expires_at=request['expires_at'], state='planned', confirmed_risk='medium',
                     decision_ref=request['decision_ref'], registration_operation_id=self.registration_id,
                     worker_started=False, current_execution_admission='not_checked', project_budget_changed=False)
@@ -189,7 +200,7 @@ class ConsoleFlow:
         grant = next((g for g in state['snapshot']['authorizations'] if wp and g['id'] == wp['authorization_ref']), None)
         reconcile = self._blocked or any(name in self.inputs['attempted'] and receipt is None
             for name, receipt in (('registration', registered), ('authorization', authorized)))
-        return dict(format='lite-console-flow/1', source='synthetic_fixture', project_id=self.binding['project_id'],
+        return dict(format='lite-console-flow/1', source=self.source, **self.profile_fields, project_id=self.binding['project_id'],
             handle=self.inputs['handle'], wp_id=draft['work_package']['id'],
             goal=draft['request']['goal'], allowed_paths=copy.deepcopy(draft['request']['allowed_paths']),
             acceptance=copy.deepcopy(draft['request']['acceptance']),
@@ -247,9 +258,10 @@ class ConsoleFlow:
         with self._lock:
             if action == 'describe':
                 exact(payload, ())
-                return dict(format='lite-console-flow/1', source='synthetic_fixture',
+                return dict(format='lite-console-flow/1', source=self.source, **self.profile_fields,
                     project_id=self.binding['project_id'], allowed_paths=copy.deepcopy(self.binding['allowed_paths']),
-                    handle=self.inputs['handle'], flow=self._status(), worker_execution=False)
+                    handle=self.inputs['handle'], flow=self._status(), worker_execution=False,
+                    **({'fixed_request': copy.deepcopy(NATIVE_REQUEST)} if self.task_profile else {}))
             if action == 'status':
                 self._handle_checked(payload)
                 return self._status()
@@ -258,7 +270,7 @@ class ConsoleFlow:
             if self._blocked:
                 raise ValueError('previous mutation outcome requires trusted reconciliation')
             if action == 'draft':
-                request = request_checked(payload)
+                request = request_checked(payload, task_profile=self.task_profile)
                 if not set(request['allowed_paths']) <= set(self.binding['allowed_paths']):
                     raise ValueError('document path outside trusted fixture scope')
                 if self.inputs['attempted'] or self.inputs['authorization'] is not None:
@@ -267,7 +279,7 @@ class ConsoleFlow:
                 state, errors = self._state()
                 if errors or self.registration_id in state['operations']:
                     raise ValueError('cannot replace draft with existing authority or operation')
-                draft = plan_document_task(self.root, request)
+                draft = plan_document_task(self.root, request, task_profile=self.task_profile)
                 if draft['context']['project_id'] != self.binding['project_id']:
                     raise ValueError('draft project changed')
                 value = copy.deepcopy(self.inputs)
@@ -293,7 +305,7 @@ class ConsoleFlow:
                 attempted = copy.deepcopy(self.inputs)
                 attempted['attempted'].append(name)
                 self._persist(attempted)
-                self.store.change('register-document-task' if action == 'register' else 'authorize-document-task',
+                self.store.change(self.register_action if action == 'register' else self.authorize_action,
                     copy.deepcopy(original['payload']), self.actor, original['expected_revision'], original['operation_id'])
                 return self._status()
             except Exception:

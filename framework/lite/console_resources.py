@@ -59,7 +59,7 @@ def _rows(value):
 def validate_resources(value):
     _exact(value, 'format source project_id revision observed_at paused budget '
         'consistency_error_count workers tasks checkpoints read_only execution_authorized')
-    if (value['format'] != 'lite-console-resources/1' or value['source'] != 'synthetic_fixture'
+    if (value['format'] != 'lite-console-resources/1' or value['source'] not in ('synthetic_fixture', 'native_task')
             or value['read_only'] is not True or value['execution_authorized'] is not False):
         raise ValueError('resource projection scope')
     _text(value['project_id']); _text(value['observed_at'])
@@ -90,12 +90,16 @@ def validate_resources(value):
         _text(row['task'], nullable=True); _count(row['unknown_count'])
 
 
-def project_resources(observed, project_id):
+def project_resources(observed, project_id, *, task_profile=None):
     """Observe once; the trusted bootstrap checks authority bytes around this read.
 
     Counts are observations, not approval. Oversized primary lists fail closed;
     blockers retain their total count while at most twenty strings are displayed.
     """
+    from framework.lite.native_task import PROFILE
+    if task_profile not in (None, PROFILE):
+        raise ValueError('unsupported resource task profile')
+    source = 'native_task' if task_profile else 'synthetic_fixture'
     state = observed['state']; snapshot = state['snapshot']; project = snapshot['project']
     if state['format'] != 'local-state/1' or project['id'] != project_id:
         raise ValueError('fixed resource project differs')
@@ -147,7 +151,7 @@ def project_resources(observed, project_id):
                 for k in ('id', 'intent', 'reconciliation')) for item in c['unknown_operations']) else None)
         for c in _rows(snapshot['checkpoints'])]
     errors = observed.get('consistency_errors')
-    value = dict(format='lite-console-resources/1', source='synthetic_fixture', project_id=project_id,
+    value = dict(format='lite-console-resources/1', source=source, project_id=project_id,
         revision=state['revision'], observed_at=observed['observed_at'], paused=tri(project.get('paused')),
         budget=project.get('budget') if project.get('budget') in ('available', 'exhausted', 'unknown') else 'unknown',
         consistency_error_count=len(errors) if type(errors) is list else None,

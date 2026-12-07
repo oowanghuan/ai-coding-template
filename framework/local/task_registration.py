@@ -61,7 +61,7 @@ def clean_baseline(root, draft):
         raise ValueError('registration Git baseline changed during file validation')
 
 
-def append_planned(root, state, draft, actor):
+def append_planned(root, state, draft, actor, *, native=False):
     """Called on the detached Store snapshot, outside its shared authority lock.
 
     Store.change owns final revision/fingerprint CAS and the sole durable write.
@@ -85,7 +85,10 @@ def append_planned(root, state, draft, actor):
             or context.get('authority_sha256') != fingerprint(state)
             or context.get('project_id') != snapshot['project']['id']):
         raise ValueError('draft authority context is stale or belongs to another project')
-    current = intake.plan_document_task(root, draft.get('request'))
+    from framework.lite.native_task import PROFILE
+    profile = PROFILE if native else None
+    if draft.get('task_profile') != profile: raise ValueError('task profile/action mismatch')
+    current = intake.plan_document_task(root, draft.get('request'), task_profile=profile)
     if comparable(draft) != comparable(current):
         raise ValueError('draft differs from current checked request and context')
     clean_baseline(root, current)
@@ -100,7 +103,7 @@ def append_planned(root, state, draft, actor):
             raise ValueError('unresolved scope overlaps this draft; preserve and reconcile the original task')
     # File work remains outside the shared lock. This is an observation bound to
     # a planned definition, not a seal or permission to execute these bytes.
-    if comparable(intake.plan_document_task(root, draft['request'])) != comparable(current):
+    if comparable(intake.plan_document_task(root, draft['request'], task_profile=profile)) != comparable(current):
         raise ValueError('draft inputs changed during registration validation')
     clean_baseline(root, current)
     snapshot['work_packages'].append(copy.deepcopy(current['work_package']))

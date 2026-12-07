@@ -43,7 +43,7 @@ def check_sources(root, draft):
     return fingerprint(journal)
 
 
-def authorize_document(root, state, request, actor, at):
+def authorize_document(root, state, request, actor, at, *, native=False):
     snapshot = state['snapshot']
     project = snapshot['project']
     if actor not in project['owner_principals']:
@@ -66,14 +66,15 @@ def authorize_document(root, state, request, actor, at):
     registration_id = request['registration_operation_id']
     if not isinstance(registration_id, str):
         raise ValueError('original registration operation required')
+    registration_action = 'register-native-task' if native else 'register-document-task'
     original = state['operations'].get(registration_id)
     draft = request['draft']
     if not isinstance(draft, dict) or draft.get('format') != 'lite-task-draft/1':
         raise ValueError('original complete registered document draft required')
-    if (not original or original.get('action') != 'register-document-task'
+    if (not original or original.get('action') != registration_action
             or original.get('status') != 'committed'
             or original.get('actor') not in project['owner_principals']
-            or original.get('intent') != fingerprint(dict(action='register-document-task', payload=draft, actor=original['actor']))):
+            or original.get('intent') != fingerprint(dict(action=registration_action, payload=draft, actor=original['actor']))):
         raise ValueError('original trusted registration receipt does not bind this draft')
     wp = next((w for w in snapshot['work_packages'] if w['id'] == draft['work_package']['id']), None)
     if (wp is None or wp != draft['work_package'] or fingerprint(wp) != request['work_package_sha256']
@@ -84,7 +85,10 @@ def authorize_document(root, state, request, actor, at):
         execution_authorized=False, worker_started=False)
     if original['result'] != expected_receipt:
         raise ValueError('original registration result differs')
-    if (wp['kind'] != 'spec' or wp['risk'] != 'medium' or wp['state'] != 'planned'
+    from framework.lite.native_task import PROFILE, checked
+    if draft.get('task_profile') != (PROFILE if native else None): raise ValueError('task profile/action mismatch')
+    if native: checked(draft['request'])
+    if (wp['kind'] != ('code' if native else 'spec') or wp['risk'] != 'medium' or wp['state'] != 'planned'
             or wp['blocking_conditions'] != [INITIAL_BLOCKER] or wp['external_effects']
             or any(wp[f] is not None for f in ('authorization_ref', 'assignment_ref', 'checkpoint_ref',
                                              'submitted_sha', 'implementer', 'reviewer', 'acceptor', 'merger'))
@@ -105,7 +109,7 @@ def authorize_document(root, state, request, actor, at):
     # A second independent observation catches changes during the first pass.
     if check_sources(root, draft) != source_observation:
         raise ValueError('installation changed between authorization observations')
-    grant = dict(id='auth-document-' + fingerprint(dict(request=request, issuer=actor))[:24],
+    grant = dict(id=('auth-native-' if native else 'auth-document-') + fingerprint(dict(request=request, issuer=actor))[:24],
                  issuer=actor, decision_ref=decision, wp_refs=[wp['id']], role_refs=[wp['accountable_role']],
                  environment_refs=copy.deepcopy(hosts), allowed_paths=copy.deepcopy(wp['allowed_paths']),
                  external_effects=[], state='granted', expires_at=request['expires_at'])

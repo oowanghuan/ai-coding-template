@@ -34,6 +34,8 @@ import threading
 
 from framework.lite.console_flow import ConsoleFlow
 from framework.lite.console_execution import ConsoleExecution
+from framework.lite.console_native import ConsoleNativeExecution
+from framework.lite.native_task import PROFILE
 from framework.lite.console_quality import project_quality_view
 from framework.lite.console_resources import project_resources
 from framework.local.store import Store
@@ -84,7 +86,10 @@ class ConsoleBootstrap:
     lock. Construction errors close descriptors but never erase failed evidence.
     """
     def __init__(self, *, root, project_id, actor, allowed_paths, bootstrap_id,
-                 artifact_root, fresh=False):
+                 artifact_root, fresh=False, task_profile=None):
+        if task_profile not in (None, PROFILE):
+            raise ValueError('unsupported trusted task profile')
+        self._task_profile = task_profile
         self._pid = os.getpid()
         self._mutex = threading.RLock()
         self._closed = False
@@ -106,7 +111,7 @@ class ConsoleBootstrap:
         # These values originate solely in a trusted bootstrap, never a browser.
         self._binding = dict(format='console-bootstrap-binding/1', root=str(self._root),
             project_id=project_id, actor=actor, allowed_paths=copy.deepcopy(allowed_paths),
-            bootstrap_id=bootstrap_id)
+            bootstrap_id=bootstrap_id, **({'task_profile': task_profile} if task_profile else {}))
         self._header_raw = _canonical(self._binding)
         if len(self._header_raw) > MAX_RECORD_BYTES:
             raise ValueError('bounded trusted binding required')
@@ -132,10 +137,11 @@ class ConsoleBootstrap:
                 original = copy.deepcopy(self._flow_inputs())
             self._flow = ConsoleFlow(root=self._root, project_id=project_id, actor=actor,
                 allowed_paths=copy.deepcopy(allowed_paths), bootstrap_id=bootstrap_id,
-                original_inputs=original, preserve=self._preserve_flow, fresh=fresh)
+                original_inputs=original, preserve=self._preserve_flow, fresh=fresh, task_profile=task_profile)
             # Reconcile restored receipt/attempt relationships without mutation.
             self._flow.handle('describe', {})
-            self._execution = ConsoleExecution(root=self._root, flow_inputs=self._flow_inputs,
+            execution_class = ConsoleNativeExecution if task_profile else ConsoleExecution
+            self._execution = execution_class(root=self._root, flow_inputs=self._flow_inputs,
                 flow_status=lambda payload: self._flow.handle('status', payload),
                 original=copy.deepcopy(self._execution_inputs()), preserve=self._preserve_execution)
         except BaseException:
@@ -363,10 +369,18 @@ class ConsoleBootstrap:
                     raise ValueError('resource observation has no browser parameters')
                 before = self._authority_bytes()
                 observed = Store(self._root).inspect()
-                result = project_resources(observed, self._binding['project_id'])
+                result = project_resources(observed, self._binding['project_id'], task_profile=self._task_profile)
                 if before != self._authority_bytes() or json.loads(before) != observed['state']:
                     raise ValueError('resource authority changed during observation')
                 return result
+            if action in ('native-status', 'execute-native', 'collect-native'):
+                if self._task_profile != PROFILE:
+                    raise ValueError('native profile required')
+                if action == 'native-status': return self._execution.status(copy.deepcopy(payload))
+                if action == 'execute-native': return self._execution.execute(copy.deepcopy(payload))
+                return self._execution.collect(copy.deepcopy(payload))
+            if self._task_profile and action in ('quality-status', 'execution-status', 'execute-fixture'):
+                raise ValueError('synthetic fixture route is unavailable for native tasks')
             if action == 'quality-status':
                 return self._quality_status(copy.deepcopy(payload), self._quality_observation)
             if action == 'execution-status':
@@ -407,6 +421,8 @@ class ConsoleBootstrap:
             os.close(root_fd)
 
     def _quality_status(self, payload, observation):
+        if self._task_profile:
+            raise ValueError('native checks require a separate completion producer')
         if type(payload) is not dict or set(payload) != {'handle'}:
             raise ValueError('quality handle only')
         before = self._flow.handle('status', payload)
@@ -491,6 +507,20 @@ class ConsoleBootstrap:
                 value['execution'] = execution
             return copy.deepcopy(value)
 
+    def configure_native_execution(self, *, worker_id, session_id, actor, launcher, lease_seconds=600):
+        """Trusted concrete ProcessExecutor composition; never a browser route.
+
+        This does not admit an environment or create an independent completion
+        recorder. The original finite grant and exact profile must already exist.
+        """
+        self._alive()
+        with self._mutex:
+            self._alive(); self._check_current()
+            if self._task_profile != PROFILE:
+                raise ValueError('native profile required')
+            return self._execution.configure(worker_id=worker_id, session_id=session_id,
+                actor=actor, launcher=launcher, lease_seconds=lease_seconds)
+
     def configure_fixture_execution(self, *, worker_id, session_id, actor, path, content, invoke,
                                     lease_seconds=180, timeout=20):
         """Trusted fixed fixture and admitted-launcher dependency, NEVER browser RPC.
@@ -504,6 +534,8 @@ class ConsoleBootstrap:
         self._alive()
         with self._mutex:
             self._alive(); self._check_current()
+            if self._task_profile:
+                raise ValueError('native task cannot configure synthetic execution')
             return self._execution.configure(worker_id=worker_id, session_id=session_id, actor=actor,
                 path=path, content=content, invoke=invoke, lease_seconds=lease_seconds, timeout=timeout)
 
@@ -512,6 +544,8 @@ class ConsoleBootstrap:
         self._alive()
         with self._mutex:
             self._alive(); self._check_current()
+            if self._task_profile:
+                raise ValueError('native completion producer unavailable')
             return self._execution.capture(handle=handle)
 
     def close(self):

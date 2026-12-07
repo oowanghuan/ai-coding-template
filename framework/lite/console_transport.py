@@ -24,6 +24,7 @@ import re
 import threading
 
 from framework.lite.console_resources import validate_resources
+from framework.lite.native_task import PROFILE, REQUEST, ARTIFACT
 
 MAX_BODY = 128 * 1024
 MAX_RESPONSE = 262144
@@ -37,8 +38,8 @@ RESOURCE_TYPES = {
     '/styles.css': 'text/css; charset=utf-8',
 }
 ACTIONS = frozenset(('describe', 'draft', 'register', 'authorize', 'status', 'quality-status',
-                     'execution-status', 'execute-fixture', 'resource-status'))
-READ_ACTIONS = frozenset(('describe', 'status', 'quality-status', 'execution-status', 'resource-status'))
+                     'execution-status', 'execute-fixture', 'resource-status', 'native-status', 'execute-native', 'collect-native'))
+READ_ACTIONS = frozenset(('describe', 'status', 'quality-status', 'execution-status', 'resource-status', 'native-status'))
 SECURITY_HEADERS = {
     'Cache-Control': 'no-store', 'Pragma': 'no-cache',
     'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY',
@@ -78,10 +79,12 @@ def acceptance(value):
 
 def public_flow(value):
     """Accept only the existing public projection, never a raw controller object."""
-    exact(value, 'format source project_id handle wp_id goal allowed_paths acceptance '
+    native = type(value) is dict and value.get('source') == 'native_task'
+    if native and value.get('task_profile') != PROFILE: raise ValueError('native profile')
+    exact(value, ('task_profile ' if native else '') + 'format source project_id handle wp_id goal allowed_paths acceptance '
         'registration authorization task_state revision consistency_error_count '
         'reconciliation_required writable_phase execution_admission worker_execution_supported')
-    if (value['format'] != 'lite-console-flow/1' or value['source'] != 'synthetic_fixture'
+    if (value['format'] != 'lite-console-flow/1' or value['source'] not in ('synthetic_fixture', 'native_task')
             or value['execution_admission'] != 'not_checked'
             or value['worker_execution_supported'] is not False
             or value['writable_phase'] not in ('none', 'register', 'authorize')):
@@ -108,6 +111,9 @@ def public_flow(value):
 
 
 def public_result(action, value):
+    if action in ('native-status', 'execute-native', 'collect-native'):
+        public_native(value)
+        return
     if action == 'resource-status':
         validate_resources(value)
         return
@@ -120,8 +126,11 @@ def public_result(action, value):
     if action != 'describe':
         public_flow(value)
         return
-    exact(value, 'format source project_id allowed_paths handle flow worker_execution')
-    if (value['format'] != 'lite-console-flow/1' or value['source'] != 'synthetic_fixture'
+    native = type(value) is dict and value.get('source') == 'native_task'
+    if native and (value.get('task_profile') != PROFILE or value.get('fixed_request') != REQUEST):
+        raise ValueError('fixed native profile')
+    exact(value, ('task_profile fixed_request ' if native else '') + 'format source project_id allowed_paths handle flow worker_execution')
+    if (value['format'] != 'lite-console-flow/1' or value['source'] not in ('synthetic_fixture', 'native_task')
             or value['worker_execution'] is not False):
         raise ValueError('unsupported projection')
     text(value['project_id']); text(value['handle'], nullable=True)
@@ -193,6 +202,61 @@ def public_execution(value):
         raise ValueError('export contradiction')
 
 
+def public_native(value):
+    exact(value, 'format source task_profile project_id handle wp_id operation_id configured stage '
+        'can_execute can_collect reconciliation_required invocation_available execution_admission '
+        'process delivery checks engineering_accepted')
+    if (value['format'] != 'lite-console-native/1' or value['source'] != 'native_task'
+            or value['task_profile'] != PROFILE or value['execution_admission'] != 'not_asserted'
+            or value['engineering_accepted'] is not False or value['stage'] not in (
+                'not_configured','ready','running','result_available','observed','submitted','failed','blocked')):
+        raise ValueError('native projection')
+    text(value['project_id'], limit=128); text(value['wp_id'], nullable=True, limit=128)
+    text(value['operation_id'], nullable=True, limit=128)
+    if ((value['configured'] and value['operation_id'] is None)
+            or (value['stage']=='not_configured' and value['operation_id'] is not None)):
+        raise ValueError('native original operation')
+    if type(value['handle']) is not str or not re.fullmatch('[0-9a-f]{32}',value['handle']):
+        raise ValueError('native handle')
+    for key in ('configured','can_execute','can_collect','reconciliation_required','invocation_available'):
+        if type(value[key]) is not bool: raise ValueError('native boolean')
+    exact(value['process'], 'state exit_code')
+    if value['process']['state'] not in ('not_started','running','exited','unknown','failed'):
+        raise ValueError('native process')
+    code=value['process']['exit_code']
+    if code is not None and (type(code) is not int or not -255 <= code <= 255):
+        raise ValueError('native exit')
+    exact(value['delivery'], 'artifact observed submitted sha256')
+    delivery=value['delivery']
+    if (delivery['artifact'] != ARTIFACT or type(delivery['observed']) is not bool
+            or type(delivery['submitted']) is not bool): raise ValueError('native delivery')
+    if delivery['sha256'] is not None and (type(delivery['sha256']) is not str or not re.fullmatch('[0-9a-f]{64}',delivery['sha256'])):
+        raise ValueError('native digest')
+    if (delivery['observed'] != (delivery['sha256'] is not None)
+            or (value['stage']=='submitted' and not delivery['submitted'])
+            or (delivery['submitted'] and not delivery['observed'])):
+        raise ValueError('native delivery contradiction')
+    exact(value['checks'], 'status passed total')
+    checks=value['checks']
+    if checks['status'] not in ('missing','passed','failed','unverified') or any(
+            type(checks[k]) is not int or not 0 <= checks[k] <= 6 for k in ('passed','total')):
+        raise ValueError('native check')
+    if (checks['total'] not in (0,6) or checks['passed'] > checks['total']
+            or (checks['status']=='passed' and (checks['passed'],checks['total']) != (6,6))
+            or (checks['status']=='missing' and (checks['passed'],checks['total']) != (0,0))
+            or (checks['status']=='failed' and not (checks['total']==6 and checks['passed']<6))):
+        raise ValueError('native check count')
+    if (value['can_execute'] or value['can_collect']) and (not value['configured']
+            or not value['invocation_available'] or value['reconciliation_required']):
+        raise ValueError('native writable contradiction')
+    if (value['can_execute'] and (value['stage']!='ready' or value['process']['state']!='not_started'
+            or value['delivery']['observed'])
+            or value['can_collect'] and value['stage'] not in ('running','result_available','observed')
+            or value['process']['state']=='unknown' and (value['can_execute'] or value['can_collect']
+                or not value['reconciliation_required'])):
+        raise ValueError('native stage contradiction')
+
+
 def pairs_object(pairs):
     value = {}
     for key, item in pairs:
@@ -213,10 +277,10 @@ def request_payload(action, payload):
         exact(payload, 'goal allowed_paths acceptance')
         text(payload['goal']); strings(payload['allowed_paths']); acceptance(payload['acceptance'])
     else:
-        exact(payload, 'handle' if action in ('status', 'quality-status', 'execution-status') else 'handle confirm')
+        exact(payload, 'handle' if action in ('status', 'quality-status', 'execution-status', 'native-status') else 'handle confirm')
         if type(payload['handle']) is not str or not re.fullmatch('[0-9a-f]{32}', payload['handle']):
             raise ValueError('handle')
-        if action not in ('status', 'quality-status', 'execution-status') and payload['confirm'] is not True:
+        if action not in ('status', 'quality-status', 'execution-status', 'native-status') and payload['confirm'] is not True:
             raise ValueError('confirmation')
 
 
@@ -331,7 +395,9 @@ class ConsoleTransport:
                 # Detach the projection before adding the transport-only restriction.
                 result = json.loads(json.dumps(result, ensure_ascii=True, allow_nan=False))
                 public_result(action, result)
-                if self._blocked and action in ('execution-status', 'execute-fixture'):
+                if self._blocked and action in ('native-status', 'execute-native', 'collect-native'):
+                    result.update(reconciliation_required=True, can_execute=False, can_collect=False)
+                elif self._blocked and action in ('execution-status', 'execute-fixture'):
                     result['reconciliation_required'] = True
                     result['can_execute'] = False
                 elif self._blocked and action not in ('quality-status', 'resource-status'):
@@ -350,7 +416,7 @@ class ConsoleTransport:
             except Exception:
                 if action == 'resource-status':
                     return self._error(409, 'resource_observation_unavailable')
-                if action in ('quality-status', 'execution-status'):
+                if action in ('quality-status', 'execution-status', 'native-status'):
                     # Failed read cannot clear or create a mutation outcome.
                     return self._error(409, 'quality_observation_unavailable' if action == 'quality-status' else 'execution_observation_unavailable')
                 self._blocked = True

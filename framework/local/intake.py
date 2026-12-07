@@ -23,7 +23,11 @@ def text(value, name):
     return value.strip()
 
 
-def request_checked(request):
+def request_checked(request, *, task_profile=None):
+    if task_profile is not None:
+        from framework.lite.native_task import PROFILE, checked
+        if task_profile != PROFILE: raise ValueError("unsupported trusted task profile")
+        return checked(request)
     if not isinstance(request, dict) or set(request) != {'goal', 'allowed_paths', 'acceptance'}:
         raise ValueError('exact goal, allowed_paths and acceptance fields required')
     goal = text(request['goal'], 'goal')
@@ -52,14 +56,14 @@ def request_checked(request):
     return dict(goal=goal, allowed_paths=sorted(paths), acceptance=criteria)
 
 
-def plan_document_task(root, request):
+def plan_document_task(root, request, *, task_profile=None):
     """Generate a protocol-valid planned WP without changing existing authority.
 
     Only existing V4 installations are supported. The caller must subsequently
     review risk, register the proposal and use the normal explicit authorization
     path; neither a generated ID nor an existing project budget grants rights.
     """
-    request = request_checked(request)
+    request = request_checked(request, task_profile=task_profile)
     root = root_path(root)
     lock_existed = safe_path(root, '.ai-org/lock').exists()
     store = Store(root)
@@ -123,6 +127,10 @@ def plan_document_task(root, request):
               negative_criteria=request['acceptance']['negative'], merger=None,
               risk='medium', test_strategy='Proposed git diff --check plus review of explicit acceptance criteria; not run',
               blocking_conditions=['Risk classification and execution authorization have not been confirmed'])
+    if task_profile is not None:
+        wp.update(id='WP-NATIVE-' + identity, kind='code', required_milestones=sorted(MINIMUM['code']),
+                  milestones={name: copy.deepcopy(pending) for name in MINIMUM['code']},
+                  test_strategy='Fixed external expense-summary oracle; not executed')
     if any(existing['id'] == wp['id'] for existing in snapshot['work_packages']):
         raise ValueError('task identity already registered; inspect the existing task')
     trial = copy.deepcopy(snapshot)
@@ -148,7 +156,7 @@ def plan_document_task(root, request):
                 path.stat().st_mode & 0o777 != item['mode'] or
                 hashlib.sha256(path.read_bytes()).hexdigest() != item['sha256'])):
             raise ValueError('scope changed while drafting; inspect again')
-    return dict(format='lite-task-draft/1', request=request, context=context, work_package=wp,
+    return dict(**({'task_profile': task_profile} if task_profile else {}), format='lite-task-draft/1', request=request, context=context, work_package=wp,
                 proposed_checks=[dict(argv=['git', 'diff', '--check'], basis='existing Git baseline', status='not_run',
                                       coverage='tracked diff only; new file contents require separate acceptance review'),
                                  dict(kind='acceptance-review', basis='user criteria', status='not_run')],

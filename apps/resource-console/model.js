@@ -112,7 +112,7 @@
       groups:Array.from(groups.values()),authority:'snapshot_only',executionAuthorized:false};
     view.attention=attention(view);return view;
   }
-  function live(input,projectId) {
+  function live(input,projectId,expectedSource='synthetic_fixture') {
     function ok(value){if(!value)throw Error('本机资源投影无效');}
     function exact(value,keys){ok(object(value)&&Object.keys(value).sort().join('|')===keys.split(' ').sort().join('|'));}
     function string(value,nullable=false){ok(nullable&&value===null||typeof value==='string'&&value.length>0&&value.length<=512&&!/[\u0000-\u001f\ud800-\udfff]/u.test(value));}
@@ -121,7 +121,8 @@
     function texts(value,max=128){ok(Array.isArray(value)&&value.length<=max);value.forEach(v=>string(v));}
     function bounded(value){ok(Array.isArray(value)&&value.length<=128);rows(value,'本机投影');return value;}
     exact(input,'format source project_id revision observed_at paused budget consistency_error_count workers tasks checkpoints read_only execution_authorized');
-    ok(input.format==='lite-console-resources/1'&&input.source==='synthetic_fixture'&&input.read_only===true&&input.execution_authorized===false);
+    ok(['synthetic_fixture','native_task'].includes(expectedSource)&&input.source===expectedSource&&
+      input.format==='lite-console-resources/1'&&input.read_only===true&&input.execution_authorized===false);
     string(input.project_id);ok(input.project_id===projectId);count(input.revision);ok(input.revision!==null);string(input.observed_at);
     tri(input.paused);ok(['available','exhausted','unknown'].includes(input.budget));count(input.consistency_error_count);
     const shown=v=>v===null?'未提供':v;
@@ -148,7 +149,7 @@
       return {id:c.id,task:shown(c.task),unknown:c.unknown_count,unknownKnown:c.unknown_count!==null,created:null,
         baseline:'未提供',next:[],remaining:[],evidence:[],locations:[]};
     });
-    const view={project:input.project_id,profile:'未提供',backend:'未提供',revision:input.revision,observedAt:input.observed_at,
+    const view={source:input.source,project:input.project_id,profile:'未提供',backend:'未提供',revision:input.revision,observedAt:input.observed_at,
       paused:input.paused,budget:input.budget,consistencyCount:input.consistency_error_count,consistencyKnown:input.consistency_error_count!==null,
       consistencyErrors:input.consistency_error_count===null?null:[],workers,tasks,checkpoints,groups:[],authority:'observation_only',limitedProjection:true,executionAuthorized:false};
     view.attention=attention(view);return view;

@@ -16,11 +16,25 @@
     requireValue(JSON.stringify(result)===JSON.stringify(result.slice().sort()));return result;
   }
   function exact(value,keys){requireValue(value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).sort().join('|')===keys.slice().sort().join('|'));}
-  function base(value){requireValue(value&&value.format==='lite-console-flow/1'&&value.source==='synthetic_fixture');text(value.project_id,256);}
+  const nativeProfile='ubuntu-expense-summary/1';
+  const nativePaths=['README.md','expense_summary.py','tests/test_expense_summary.py'];
+  function nativeSource(value){return value&&value.source==='native_task';}
+  function taskPaths(value,source){
+    if(source==='native_task'){
+      requireValue(JSON.stringify(value)===JSON.stringify(nativePaths));return value.slice();
+    }
+    return paths(value);
+  }
+  function base(value){
+    requireValue(value&&value.format==='lite-console-flow/1'&&['synthetic_fixture','native_task'].includes(value.source));
+    requireValue(nativeSource(value)?value.task_profile===nativeProfile:value.task_profile===undefined);
+    text(value.project_id,256);
+  }
   function status(value,binding){
-    base(value);requireValue(value.project_id===binding.project_id);
+    base(value);requireValue(value.project_id===binding.project_id&&value.source===binding.source);
+    requireValue(!nativeSource(value)||value.task_profile===binding.task_profile);
     requireValue(typeof value.handle==='string'&&/^[0-9a-f]{32}$/.test(value.handle));
-    text(value.wp_id,256);text(value.goal);paths(value.allowed_paths);
+    text(value.wp_id,256);text(value.goal);taskPaths(value.allowed_paths,value.source);
     requireValue(value.allowed_paths.every(p=>binding.allowed_paths.includes(p)));
     exact(value.acceptance,['positive','negative']);list(value.acceptance.positive);list(value.acceptance.negative);
     const r=value.registration,a=value.authorization;
@@ -37,8 +51,9 @@
     requireValue(value.writable_phase!=='register'||(r.status==='absent'&&a.receipt_status==='absent'));
     requireValue(value.writable_phase!=='authorize'||(r.status==='committed'&&a.input_available&&a.receipt_status==='absent'));
     requireValue(!(value.reconciliation_required||value.consistency_error_count)||value.writable_phase==='none');
+    if(nativeSource(value))requireValue(value.goal===binding.fixed_request.goal&&sameAcceptance(value.acceptance,binding.fixed_request.acceptance));
     // Explicit projection: no arbitrary backend diagnostics or authorization payload.
-    return {handle:value.handle,project_id:value.project_id,wp_id:value.wp_id,goal:value.goal,
+    return {source:value.source,task_profile:nativeSource(value)?nativeProfile:null,handle:value.handle,project_id:value.project_id,wp_id:value.wp_id,goal:value.goal,
       allowed_paths:value.allowed_paths.slice(),acceptance:clone(value.acceptance),
       registration:{operation_id:r.operation_id,status:r.status},
       authorization:{input_available:a.input_available,operation_id:a.operation_id,receipt_status:a.receipt_status,current_state:a.current_state,expires_at:a.expires_at},
@@ -52,7 +67,7 @@
   }
   function unchanged(previous,next){
     requireValue(next&&next.revision>=previous.revision);
-    for(const key of ['handle','project_id','wp_id','goal','allowed_paths'])
+    for(const key of ['source','task_profile','handle','project_id','wp_id','goal','allowed_paths'])
       requireValue(JSON.stringify(previous[key])===JSON.stringify(next[key]));
     requireValue(sameAcceptance(previous.acceptance,next.acceptance));
     requireValue(previous.registration.operation_id===next.registration.operation_id);
@@ -101,21 +116,63 @@
     requireValue(!value.can_execute||!['not_configured','blocked','exported'].includes(value.stage));
     return clone(value);
   }
+  function nativeView(value,flow){
+    exact(value,['format','source','task_profile','project_id','handle','wp_id','configured','stage',
+      'can_execute','can_collect','reconciliation_required','invocation_available','execution_admission','operation_id',
+      'process','delivery','checks','engineering_accepted']);
+    requireValue(value.format==='lite-console-native/1'&&value.source==='native_task'&&flow.source==='native_task'&&
+      value.task_profile===nativeProfile&&value.project_id===flow.project_id&&value.handle===flow.handle&&value.wp_id===flow.wp_id&&
+      value.engineering_accepted===false&&value.execution_admission==='not_asserted');
+    requireValue(['not_configured','ready','running','result_available','observed','submitted','failed','blocked'].includes(value.stage));
+    if(value.operation_id!==null)text(value.operation_id,128);
+    requireValue(!value.configured||value.operation_id!==null);
+    requireValue(value.stage!=='not_configured'||value.operation_id===null);
+    for(const key of ['configured','can_execute','can_collect','reconciliation_required','invocation_available'])requireValue(typeof value[key]==='boolean');
+    exact(value.process,['state','exit_code']);
+    requireValue(['not_started','running','exited','unknown','failed'].includes(value.process.state));
+    requireValue(value.process.exit_code===null||Number.isSafeInteger(value.process.exit_code));
+    exact(value.delivery,['artifact','observed','submitted','sha256']);
+    requireValue(value.delivery.artifact==='expense_summary.py'&&typeof value.delivery.observed==='boolean'&&typeof value.delivery.submitted==='boolean');
+    requireValue(value.delivery.sha256===null||(typeof value.delivery.sha256==='string'&&/^[0-9a-f]{64}$/.test(value.delivery.sha256)));
+    requireValue(!value.delivery.submitted||value.delivery.observed);
+    requireValue(value.delivery.observed===(value.delivery.sha256!==null));
+    requireValue(value.stage!=='submitted'||value.delivery.submitted);
+    exact(value.checks,['status','passed','total']);
+    requireValue(['missing','passed','failed','unverified'].includes(value.checks.status));
+    requireValue(Number.isSafeInteger(value.checks.passed)&&Number.isSafeInteger(value.checks.total)&&
+      value.checks.passed>=0&&[0,6].includes(value.checks.total)&&value.checks.total>=value.checks.passed);
+    requireValue(value.checks.status!=='passed'||(value.checks.total===6&&value.checks.passed===6));
+    requireValue(value.checks.status!=='missing'||(value.checks.total===0&&value.checks.passed===0));
+    requireValue(value.checks.status!=='failed'||(value.checks.total===6&&value.checks.passed<6));
+    requireValue(!(value.can_execute||value.can_collect)||(value.configured&&value.invocation_available&&!value.reconciliation_required));
+    requireValue(!value.can_execute||(value.stage==='ready'&&value.process.state==='not_started'&&!value.delivery.observed));
+    requireValue(!value.can_collect||['running','result_available','observed'].includes(value.stage));
+    requireValue(value.process.state!=='unknown'||(!value.can_execute&&!value.can_collect&&value.reconciliation_required));
+    return clone(value);
+  }
   function createClient(send,onChange=()=>{}){
     requireValue(typeof send==='function'&&typeof onChange==='function');
     let binding=null,flow=null,busy=false,dirty=false,uncertain=false,started=false,uncertainAction=null,readVerified=false;
     let message='尚未核对可信控制器。';
     let quality=null,qualityMessage='请先登记任务并核对原操作。';
     let execution=null,executionMessage='执行入口尚未配置；不会启动任务。';
+    let nativeOperation=null,nativeHandle=null,nativeObserved=null,nativeExecuteRequested=false;
+    let native=null,nativeMessage='尚未读取原生执行配置；不会发起任务。';
     function snapshot(){
       const locked=!readVerified||uncertain||!!(flow&&(flow.reconciliation_required||flow.consistency_error_count));
-      const editable=!!binding&&!locked&&(!flow||(flow.registration.status==='absent'&&!flow.authorization.input_available));
-      return clone({binding,flow,busy,dirty,uncertain,message,quality,qualityMessage,execution,executionMessage,
-        canReadExecution:!!flow&&!busy&&!dirty,
+      const draftable=!!binding&&!locked&&(!flow||(flow.registration.status==='absent'&&!flow.authorization.input_available));
+      const editable=draftable&&binding.source==='synthetic_fixture';
+      return clone({binding,flow,busy,dirty,uncertain,message,quality,qualityMessage,execution,executionMessage,native,nativeMessage,
+        canReadNative:!!flow&&flow.source==='native_task'&&!busy&&!dirty,
+        canExecuteNative:!!native&&native.can_execute&&!nativeExecuteRequested&&readVerified&&!busy&&!dirty&&!locked&&
+          !!flow&&flow.authorization.receipt_status==='committed'&&flow.authorization.current_state==='granted'&&
+          Number.isFinite(Date.parse(flow.authorization.expires_at))&&Date.parse(flow.authorization.expires_at)>Date.now(),
+        canCollectNative:!!native&&native.can_collect&&readVerified&&!busy&&!dirty&&!locked&&!!flow&&flow.registration.status==='committed',
+        canReadExecution:!!flow&&flow.source==='synthetic_fixture'&&!busy&&!dirty,
         canExecute:!!execution&&execution.can_execute&&readVerified&&!busy&&!dirty&&!locked&&
           !!flow&&flow.authorization.receipt_status==='committed'&&flow.authorization.current_state==='granted',
-        canQuality:!!flow&&readVerified&&!busy&&!dirty&&flow.registration.status==='committed',editable:editable&&!busy,
-        canPreview:editable&&!busy,canRegister:!busy&&!locked&&!dirty&&!!flow&&flow.writable_phase==='register',
+        canQuality:!!flow&&flow.source==='synthetic_fixture'&&readVerified&&!busy&&!dirty&&flow.registration.status==='committed',editable:editable&&!busy,
+        canPreview:draftable&&!busy,canRegister:!busy&&!locked&&!dirty&&!!flow&&flow.writable_phase==='register',
         canAuthorize:!busy&&!locked&&!dirty&&!!flow&&flow.writable_phase==='authorize',canRefresh:started&&!busy});
     }
     function notify(){
@@ -126,13 +183,23 @@
     async function request(action,payload){
       requireValue(!busy);busy=true;message='正在核对原请求，请等待结果。';
       quality=null;qualityMessage='任务记录正在变化或重新核对，请重新读取质量记录。';
+      native=null;nativeMessage='请重新读取原生执行记录；任务登记与批准不代表已经执行。';
       execution=null;executionMessage='请重新读取执行状态；登记和批准本身不启动任务。';
       if(!notify()){busy=false;return snapshot();}
       try{
         const response=await send(action,clone(payload));
         if(action==='describe'){
-          base(response);requireValue(response.worker_execution===false);paths(response.allowed_paths);
-          const next={project_id:response.project_id,allowed_paths:response.allowed_paths.slice()};
+          base(response);requireValue(response.worker_execution===false);taskPaths(response.allowed_paths,response.source);
+          const next={project_id:response.project_id,source:response.source,task_profile:nativeSource(response)?nativeProfile:null,
+            allowed_paths:response.allowed_paths.slice()};
+          if(nativeSource(response)){
+            exact(response.fixed_request,['goal','allowed_paths','acceptance']);
+            text(response.fixed_request.goal);taskPaths(response.fixed_request.allowed_paths,'native_task');
+            exact(response.fixed_request.acceptance,['positive','negative']);
+            list(response.fixed_request.acceptance.positive);list(response.fixed_request.acceptance.negative);
+            next.fixed_request={goal:response.fixed_request.goal,allowed_paths:response.fixed_request.allowed_paths.slice(),
+              acceptance:{positive:response.fixed_request.acceptance.positive.slice(),negative:response.fixed_request.acceptance.negative.slice()}};
+          }
           if(binding)requireValue(JSON.stringify(next)===JSON.stringify(binding));
           const recovered=response.flow===null?null:status(response.flow,next);
           requireValue(response.handle===(recovered?recovered.handle:null));
@@ -191,6 +258,37 @@
       }finally{busy=false;notify();}
       return snapshot();
     }
+    async function nativeRequest(action){
+      const write=action!=='native-status';
+      requireValue(action==='native-status'?snapshot().canReadNative:action==='execute-native'?snapshot().canExecuteNative:snapshot().canCollectNative);
+      busy=true;native=null;
+      nativeMessage=action==='execute-native'?'正在提交原生任务的原执行请求；请勿重复派发。':
+        action==='collect-native'?'正在核对原执行结果和产物；不会重新启动任务。':'正在读取原生任务的原记录。';
+      if(!notify()){busy=false;return snapshot();}
+      try{
+        if(action==='execute-native')nativeExecuteRequested=true;
+        const next=nativeView(await send(action,write?{handle:flow.handle,confirm:true}:{handle:flow.handle}),flow);
+        if(nativeHandle===flow.handle&&nativeOperation!==null)requireValue(next.operation_id===nativeOperation);
+        if(nativeHandle===flow.handle&&nativeObserved){
+          requireValue(nativeObserved.process.state==='not_started'||next.process.state!=='not_started');
+          if(nativeObserved.process.state==='exited')requireValue(next.process.state==='exited'&&next.process.exit_code===nativeObserved.process.exit_code);
+          if(nativeObserved.delivery.observed)requireValue(next.delivery.observed&&next.delivery.sha256===nativeObserved.delivery.sha256);
+          requireValue(!nativeObserved.delivery.submitted||next.delivery.submitted);
+        }
+        if(next.process.state!=='not_started'||next.delivery.observed)nativeExecuteRequested=true;
+        nativeHandle=flow.handle;nativeOperation=next.operation_id;nativeObserved=clone(next);native=next;
+        if(write){readVerified=false;message='已收到原生操作记录；请核对原任务，再继续读取结果。';}
+        nativeMessage=native.reconciliation_required?'存在未确定结果，请由可信控制器核对原操作；不会自动重试。':
+          native.stage==='not_configured'?'原生执行入口未配置，页面不能启动 Ubuntu 任务。':
+          native.delivery.submitted?'已记录产物提交；外部检查与工程验收仍分别核对。':
+          native.delivery.observed?'已记录产物回收；尚不代表工程验收完成。':'已读取原生执行记录；不会自动派发或回收。';
+      }catch(error){
+        if(write){uncertain=true;uncertainAction=action;readVerified=false;
+          message='原生操作结果未知。保留原任务和操作；只读刷新不会解除重复执行限制。';}
+        native=null;nativeMessage='未取得可核对的原生记录。请核对原操作；不会自动重发、重新执行或代替外部检查。';
+      }finally{busy=false;notify();}
+      return snapshot();
+    }
     return Object.freeze({snapshot,
       connect:()=>{requireValue(!started);started=true;return request('describe',{});},
       edit:()=>{requireValue(snapshot().editable);dirty=true;message='内容已修改，请重新预览后再登记。';notify();},
@@ -204,6 +302,8 @@
           normalized.acceptance[key]=input.acceptance[key].map(x=>x.trim());
           requireValue(normalized.acceptance[key].every(x=>x.length>0&&!x.includes('\0'))&&new Set(normalized.acceptance[key]).size===normalized.acceptance[key].length);
         }
+        if(binding.source==='native_task')requireValue(normalized.goal===binding.fixed_request.goal&&
+          JSON.stringify(normalized.allowed_paths)===JSON.stringify(binding.fixed_request.allowed_paths)&&sameAcceptance(normalized.acceptance,binding.fixed_request.acceptance));
         return request('draft',normalized);
       },
       register:()=>{requireValue(snapshot().canRegister);return request('register',{handle:flow.handle,confirm:true});},
@@ -211,6 +311,9 @@
       readQuality,
       readExecution:()=>executionRequest(false),
       executeFixture:()=>executionRequest(true),
+      readNative:()=>nativeRequest('native-status'),
+      executeNative:()=>nativeRequest('execute-native'),
+      collectNative:()=>nativeRequest('collect-native'),
       refresh:()=>{requireValue(snapshot().canRefresh);return request(flow&&uncertainAction!=='draft'?'status':'describe',flow&&uncertainAction!=='draft'?{handle:flow.handle}:{});}
     });
   }
@@ -223,9 +326,14 @@
     let displayedHandle=null,pathsInstalled=false;
     function node(tag,value){const el=document.createElement(tag);el.textContent=String(value);return el;}
     function render(s){
-      $('flow-connection').textContent=s.binding?'操作项目：'+s.binding.project_id+'（可信控制器指定的合成项目；与导入快照无关）':'可信控制器尚未返回有效绑定。';
+      $('flow-connection').textContent=s.binding?'操作项目：'+s.binding.project_id+(s.binding.source==='native_task'?'（Ubuntu 编程任务）':'（可信控制器指定的合成项目）')+'；与导入快照无关。':'可信控制器尚未返回有效绑定。';
       if(s.binding&&!pathsInstalled){
         $('flow-paths').replaceChildren(...s.binding.allowed_paths.map(p=>{const option=node('option',p);option.value=p;return option;}));pathsInstalled=true;
+      }
+      if(s.binding&&s.binding.source==='native_task'&&!s.flow){
+        const fixed=s.binding.fixed_request;
+        $('flow-goal').value=fixed.goal;$('flow-positive').value=fixed.acceptance.positive.join('\n');$('flow-negative').value=fixed.acceptance.negative.join('\n');
+        Array.from($('flow-paths').options).forEach(o=>{o.selected=fixed.allowed_paths.includes(o.value);});
       }
       if(s.flow&&displayedHandle!==s.flow.handle){
         $('flow-goal').value=s.flow.goal;$('flow-positive').value=s.flow.acceptance.positive.join('\n');$('flow-negative').value=s.flow.acceptance.negative.join('\n');
@@ -234,8 +342,10 @@
       $('flow-inputs').disabled=!s.editable;$('flow-preview').disabled=!s.canPreview;
       $('flow-register').disabled=!s.canRegister;$('flow-authorize').disabled=!s.canAuthorize;$('flow-refresh').disabled=!s.canRefresh;
       $('flow-message').textContent=s.message;$('flow-result').replaceChildren();
+      for(const id of ['flow-fixture-section','flow-quality-section'])if($(id))$(id).hidden=!!s.binding&&s.binding.source==='native_task';
+      $('flow-execution-refresh').hidden=!!s.binding&&s.binding.source==='native_task';$('flow-execute').hidden=!!s.binding&&s.binding.source==='native_task';
       $('flow-execution-refresh').disabled=!s.canReadExecution;$('flow-execute').disabled=!s.canExecute;
-      $('flow-execution-message').textContent=s.executionMessage;$('flow-execution-result').replaceChildren();
+      $('flow-execution-message').textContent=s.binding&&s.binding.source==='native_task'?'当前是原生任务，合成示例入口不适用。':s.executionMessage;$('flow-execution-result').replaceChildren();
       if(s.execution){const e=s.execution;
         const stages={not_configured:'未配置执行入口',ready:'等待执行请求',claimed:'已认领',prepared:'工作目录已准备',
           ran:'已记录运行结束',submitted:'已提交成果',released:'已释放认领',exported:'已导出成果记录',blocked:'需要核对或解除阻塞'};
@@ -244,8 +354,28 @@
           ['成果指纹',e.delivery.sha256||'未观察到'],['工程验收','未验收；合成任务不调用模型供应商']]
           .forEach(([key,value])=>$('flow-execution-result').append(node('dt',key),node('dd',value)));
       }
+      if($('flow-native-refresh')){
+        $('flow-native-refresh').disabled=!s.canReadNative;$('flow-native-execute').disabled=!s.canExecuteNative;
+        $('flow-native-collect').disabled=!s.canCollectNative;
+        $('flow-native-message').textContent=s.binding&&s.binding.source!=='native_task'?
+          '当前绑定为合成任务；未建立原生任务执行权限。':s.nativeMessage;
+        $('flow-native-result').replaceChildren();
+        if(s.native){const n=s.native;
+          const stage={not_configured:'未配置',ready:'等待明确确认',running:'执行记录为运行中',result_available:'原结果可读取',
+            observed:'已观察原结果',submitted:'已记录产物提交',failed:'原记录报告失败',blocked:'原操作需核对'};
+          const process={not_started:'未记录启动',running:'记录为运行中',exited:'已记录进程退出',unknown:'未知',failed:'记录失败'};
+          const checks={missing:'未提供',passed:'外部记录报告通过（非工程验收）',failed:'外部记录报告失败',unverified:'未核验'};
+          [['任务来源','原生任务 · Ubuntu'],['任务',n.wp_id],['原执行操作',n.operation_id||'未提供'],['执行阶段',stage[n.stage]],
+            ['进程记录',process[n.process.state]],['原退出码',n.process.exit_code===null?'未观察到':n.process.exit_code],
+            ['产物',n.delivery.artifact],['产物回收',n.delivery.observed?'已记录回收':'未观察到'],
+            ['产物提交',n.delivery.submitted?'已记录提交':'未观察到'],['产物指纹',n.delivery.sha256||'未观察到'],
+            ['外部检查',checks[n.checks.status]],['外部报告计数',n.checks.passed+' / '+n.checks.total],
+            ['未决结果',n.reconciliation_required?'需要原控制器对账':'未报告未决结果'],['工程验收','尚未独立验收']]
+            .forEach(([key,value])=>$('flow-native-result').append(node('dt',key),node('dd',value)));
+        }
+      }
       $('flow-quality-refresh').disabled=!s.canQuality;
-      $('flow-quality-message').textContent=s.qualityMessage;$('flow-quality-result').replaceChildren();
+      $('flow-quality-message').textContent=s.binding&&s.binding.source==='native_task'?'此处为合成文档质量资料；原生任务的外部检查记录在独立区域展示。':s.qualityMessage;$('flow-quality-result').replaceChildren();
       if(s.quality){const q=s.quality;
         const rows=[['任务',q.wp_id],['登记原操作',q.registration_operation_id],['提交原操作',q.submit_operation_id||'未观察到'],
           ['Store 记录状态',q.store_task_state],['工程验收','未独立核验']];
@@ -283,6 +413,11 @@
     $('flow-quality-refresh').addEventListener('click',()=>act(()=>client.readQuality()));
     $('flow-execution-refresh').addEventListener('click',()=>act(()=>client.readExecution()));
     $('flow-execute').addEventListener('click',()=>act(()=>client.executeFixture()));
+    if($('flow-native-refresh')){
+      $('flow-native-refresh').addEventListener('click',()=>act(()=>client.readNative()));
+      $('flow-native-execute').addEventListener('click',()=>act(()=>client.executeNative()));
+      $('flow-native-collect').addEventListener('click',()=>act(()=>client.collectNative()));
+    }
     return client.connect();
   }
   globalThis.V4TaskFlow=Object.freeze({createClient,bindTrustedAdapter});

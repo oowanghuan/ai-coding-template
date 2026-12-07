@@ -96,11 +96,11 @@
     const separate=['about','task-flow'].includes(tab);
     ['workers','tasks','recovery','about','task-flow'].forEach(id=>{$('panel-'+id).hidden=id!==tab || (!view&&!['about','task-flow'].includes(id));});
     $('loaded').hidden=!view || separate;$('empty').hidden=!!view||separate;
-    $('page-title').textContent={workers:'研发资源池',tasks:'工作包',recovery:'检查点与恢复',about:'项目接入','task-flow':'首个文档任务'}[tab];
+    $('page-title').textContent={workers:'研发资源池',tasks:'工作包',recovery:'检查点与恢复',about:'项目接入','task-flow':'首个研发任务'}[tab];
   }
   function render(next,mode,filename) {
     sourceMode=mode;view=next;$('project-name').textContent=view.project;$('clear-button').hidden=false;$('clear-button').textContent='清除数据';
-    $('source-badge').textContent=mode==='live'?'本机项目 · 合成场景只读观测':mode==='demo'?'演示数据 · 合成场景':'已导入 · 只读快照';
+    $('source-badge').textContent=mode==='live'?(view.source==='native_task'?'本机项目 · 原生任务只读观测':'本机项目 · 合成场景只读观测'):mode==='demo'?'演示数据 · 合成场景':'已导入 · 只读快照';
     $('source-badge').className='chip '+(mode==='demo'?'warn':'neutral');
     $('source-text').textContent=(mode==='live'?'同一任务控制器的资源记录；不证明在线或执行准入。':mode==='demo'?'不代表本机在线资源。':filename+' · ')+
       '观测时间：'+date(view.observedAt)+' · 状态版本：'+(view.revision===null?'未知':view.revision)+
@@ -174,7 +174,7 @@
     try{
       const input=await binding.send('resource-status',{});
       if(current!==generation||sourceMode!=='live'||binding!==liveBinding)return;
-      const next=V4View.live(input,binding.project);
+      const next=V4View.live(input,binding.project,binding.source);
       render(next,'live','');
     }catch(error){
       if(current!==generation||sourceMode!=='live'||binding!==liveBinding)return;
@@ -185,9 +185,9 @@
   }
   $('live-refresh').addEventListener('click',()=>refreshLive(true));
   globalThis.V4Resources=Object.freeze({
-    bindTrustedAdapter:async(send,project)=>{
-      if(liveBinding||typeof send!=='function'||typeof project!=='string'||!project)throw Error('resource binding unavailable');
-      liveBinding={send,project};$('live-refresh').hidden=false;
+    bindTrustedAdapter:async(send,project,source='synthetic_fixture')=>{
+      if(liveBinding||typeof send!=='function'||typeof project!=='string'||!project||!['synthetic_fixture','native_task'].includes(source))throw Error('resource binding unavailable');
+      liveBinding={send,project,source};$('live-refresh').hidden=false;
       await refreshLive(false);
     },
     afterAction:project=>{if(liveBinding&&project===liveBinding.project)return refreshLive(false);}

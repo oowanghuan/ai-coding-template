@@ -36,7 +36,7 @@
     requireValue(Number(origin.split(':').pop())>=1024&&Number(origin.split(':').pop())<=65535);
     requireValue(typeof capability==='string'&&/^[0-9a-f]{64}$/.test(capability));
     return async function send(action,payload){
-      requireValue(['describe','draft','register','authorize','status','quality-status','execution-status','execute-fixture','resource-status'].includes(action));
+      requireValue(['describe','draft','register','authorize','status','quality-status','execution-status','execute-fixture','resource-status','native-status','execute-native','collect-native'].includes(action));
       requireValue(typeof AbortController==='function'&&typeof setTimeout==='function'&&typeof clearTimeout==='function');
       const controller=new AbortController();let expired=false,reader=null,cancelled=false,released=false,timer;
       const lifetime={
@@ -100,7 +100,7 @@
       return result;
     });
     if(resources&&connected&&connected.binding){
-      try{await resources.bindTrustedAdapter(sender,connected.binding.project_id);}catch(ignored){}
+      try{await resources.bindTrustedAdapter(sender,connected.binding.project_id,connected.binding.source);}catch(ignored){}
     }
     return connected;
   }
