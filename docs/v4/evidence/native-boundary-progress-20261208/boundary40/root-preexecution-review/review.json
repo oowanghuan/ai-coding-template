@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-07T19:47:02.401672+00:00",
+  "controller_sha256": "a01d86c2c1fd52cc3117518ab694b355486338900af584ac13177efc69f4adcc",
+  "decision": "GO_SOURCE_AND_EXACT_ISOLATED_40_ONLY",
+  "format": "v4-boundary-criteria-source-preexecution-review/1",
+  "inputs_sha256": "e304d5aa1e4743ef7f7ea0d1c124381ec5ec851eaabd949d3082a02acd1eaa80",
+  "not_admitted": [
+    "SSH/native CLI probe",
+    "provider",
+    "engineering acceptance"
+  ],
+  "package_sha256": "6e4669c8957b6c7cad534e534f9e1fd2561c1bc2e0028a72d1aecef6fdab0ad0",
+  "reviewed": [
+    "actual socket_create EPERM is separate explicit outbound denial, never actual connect evidence",
+    "legacy connect helper keeps narrow semantics; socket EMFILE/EIO/unreachable/timeouts fail",
+    "SHLVL optional singleASCII0..9 only; other17fixed4dynamic+whitelist retained",
+    "explicit probe/2 and diagnostic/2 preserve original18/20 failedscope",
+    "original56hashes and generation checked before successor effects",
+    "8 new negative+positive methods and32 selected regressions",
+    "unchanged cached isolated controller domain/47checks118deps;11 effectbackstops and explicit policy import"
+  ],
+  "reviewer": "/root",
+  "roles": [
+    "author",
+    "independent"
+  ],
+  "source_sha256": "e08180bed5f7ce159ee1336d41f9eaac17108f6560af91598b66aeab8fe4f940"
+}

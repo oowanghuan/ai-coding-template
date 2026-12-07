@@ -3723,6 +3723,24 @@ child64PID/2048MiB边界，实际执行仍需准确独立审查，有限测试�
 [源码、双跑与原现场错误](evidence/native-runtime-diagnosis-20261208/README.md)。
 首单仍ready/in_progress；完整网站、真实交付、Lite/S15及#15未验收，无新增Owner裁定。
 
+## 16.106 2026-12-08：实际隔离探针和依赖ABI通过，协议终态单独待验
+
+单层checker修正后80项双跑通过，原失败保留。CLI先取得18/20：AF_INET socket创建即EPERM、
+可选SHLVL不符；准确修正区分创建拒绝/实际connect拒绝及有限shell计数，其他17固定值/4动态
+格式/白名单不变。40项验证双跑后，实际probe20/20、原child空/移除/回收、marker稳定与unit消失
+通过。但原父探针故意sleep35s/return3、writer继承stdio且控制器提前kill，第二Responses请求
+未出现；保留mock unknown/cancellation，不能称完整CLI/provider准入。正在原时限内完成正常协议。
+
+网站90源码/125依赖投影已保全；原ABI在preflight输出前ValueError，精确首个失败点未知。
+源码发现bwrap固定PWD与旧三变量白名单失配；修正后实际Ubuntu CP314/rpds加载及schema正反例
+通过，4015条目/504423595字节匹配，原PID17145/start9479226退出0/EOF/回收/消失、输入未变。
+旧ABI记录/窗口不改；这不是Store初始化或HTTP交付。新增8方法作者全过但外层遗留7项计数误拒，
+原exit2保留；仅修控制器后独立8项通过，没有重跑作者。
+
+[原始结果、对账和边界](evidence/native-boundary-progress-20261208/README.md)。同一首单保持
+ready/in_progress，继续原prepare/apply/materialize/resources、真实checker和正常CLI协议终态。
+完整前端、首单、Lite/S15、#15和额度恢复未验收，无新增Owner裁定。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3822,17 +3840,17 @@ child64PID/2048MiB边界，实际执行仍需准确独立审查，有限测试�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME native-first-delivery task. Preserve actual hostdiag thread-spawn EAGAIN failure, checker positive nested-namespace failure and consumed slots; do not run remaining negative scenes after failed positive. Implement exact single-level case isolation with original per-case release/PID/stop/receipt semantics and explicit compatibility, without changing host policy. Align zero-provider CLI canary with original product outer96PID/2560MiB and child64PID/2048MiB (40/50/60s bounds unchanged) only after exact independent source/input/domain review, with original resource-event evidence. Complete concrete original setup/dependency125 projection, original prepare/apply/threeStore receipts and website entry using existing APIs; current8 helper dual pass is not actual website or ABI admission. No new model session, fees, permissions, main merge/release, fabricated quota or Store acceptance. Unknown scopes retained; continue authorized concrete source and readiness work.",
+      "next_action": "Continue SAME native-first-delivery task. Actual containment20/20 and original child cleanup/marker observed; deliberately interrupted mock second response remains unknown. Complete bounded normal conversation with original tool output/second response/CLI exit then independently evidenced writer stop, retaining all failed scopes. Actual Ubuntu CP314 dependency ABI passed; continue original prepare/apply/materialize/resources APIs on same BASE without new Store/grant. Single-layer checker80 mocks and synthetic capture passed; real checker/canary and original-byte completion pending. No provider/permissions/fees/main merge/release or inferred engineering acceptance.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-07T19:01:59.506258+00:00",
+      "updated_at": "2026-12-07T20:00:18.250038+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "167b7d1a7ee9b8c8f5ca162ec63b60986d798739",
-        "milestone": "Website fixed entry8 helpers author+independent pass; hostdiag74 mocks dual pass. Actual CLI host stderr now proves thread-spawn OS11/EAGAIN but not which limit; no probe. Actual checker outer launch completes/owned init absent, first inner bwrap permission failure yields1unverifiable/0pass of6planned, manager unknown; later scenes not activated. Fixed policy read observes installed child capability denial and restricted userns; loaded profiles denied, exact cause not proven. Existing original product APIs and concrete installation inputs continue; no native website acceptance.",
+        "checkpoint": "f8724d58cf7c108e599fb1c1ba1ac9f2b63841c8",
+        "milestone": "Single-layer80 dual passed with original R1 failure retained. Actual zero-provider containment20/20 and original child/marker cleanup passed, but no second Responses request due to deliberate early stop. Actual projected CP314 rpds/schema ABI passed after exact PWD correction; original failed ABI retained. Website initialization/HTTP/checker real cases pending. Eight installation methods author passed but stale outer seven-count failed; corrected independent8 passed without author rerun.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -3877,7 +3895,8 @@ child64PID/2048MiB边界，实际执行仍需准确独立审查，有限测试�
           "docs/v4/evidence/native-user-service-20261207/dependency-read/independent-result/REPORT.md",
           "docs/v4/evidence/native-trusted-completion-20261207/README.md",
           "docs/v4/evidence/native-checker-driver-20261208/README.md",
-          "docs/v4/evidence/native-runtime-diagnosis-20261208/README.md"
+          "docs/v4/evidence/native-runtime-diagnosis-20261208/README.md",
+          "docs/v4/evidence/native-boundary-progress-20261208/README.md"
         ]
       }
     },
@@ -4702,7 +4721,7 @@ child64PID/2048MiB边界，实际执行仍需准确独立审查，有限测试�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "bbafb4da116c89c6396c1bf07f4921ed9a9ed47d06c41cdd5cd2f191980edff5",
+    "task_basis_sha256": "040161aa1605a5af537b1820cd99127816efd8fb84e6c6b50675b878b2d97191",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4778,7 +4797,8 @@ child64PID/2048MiB边界，实际执行仍需准确独立审查，有限测试�
       "docs/v4/evidence/native-user-service-20261207/runtime/r2/independent-final/REPORT.md",
       "docs/v4/evidence/native-user-service-20261207/dependency-read/independent-result/REPORT.md",
       "docs/v4/evidence/native-trusted-completion-20261207/README.md",
-      "docs/v4/evidence/native-checker-driver-20261208/README.md"
+      "docs/v4/evidence/native-checker-driver-20261208/README.md",
+      "docs/v4/evidence/native-boundary-progress-20261208/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [

@@ -1,0 +1,99 @@
+{
+  "format": "native-install-abi-failure-reconciliation/1",
+  "source_r1_sha256": "260f35422772c6ff1b695abc03c16e31dd6a1215a57218bf5cfe8d47fab6a755",
+  "transport_result_sha256": "95a5496559e61d99777d7999acdd5b5bb793d93f6babc122473b052ef3a2f32a",
+  "outer_stdout_sha256": "62e4aa53f026e4649003c01cac8ce6e1d6c5e5b5b97e1a3d1d7372d1c8ad617d",
+  "outer_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "original_observation": {
+    "child": {
+      "namespace_pid": 1,
+      "pid": 16732,
+      "pid_namespace": {
+        "device": 5,
+        "inode": 4026532429
+      },
+      "start_ticks": 9409033,
+      "status_sha256": "00987dd5635d1fe7d758cf6de9bef3f148b02ed9adc37ec27382f76a37951ddd"
+    },
+    "cleanup_errors": [],
+    "engineering_accepted": false,
+    "eof": true,
+    "execution_admitted": false,
+    "failure": "ValueError",
+    "format": "native-install-runtime-observation/1",
+    "input_hashes_unchanged": true,
+    "installation_result_sha256": null,
+    "namespace_init_absent": true,
+    "observed_stream_bytes": {
+      "status": 219,
+      "stderr": 0,
+      "stdout": 130
+    },
+    "operation_id": "native-first-delivery-20261207:install-runtime:abi",
+    "output_limit_exceeded": false,
+    "phase": "abi",
+    "process_exit_code": 2,
+    "provider_called": false,
+    "reaped": true,
+    "registration_sha256": "e76402a18aaf275bc2e353afb8ab66f0bfa7ea1d3cbfd2947db19183ff95bd88",
+    "release_attempted": true,
+    "runtime": {
+      "bytes": 504423595,
+      "entries": 4015,
+      "sha256": "aca05f10c8b18bd3d3c903ea04f49cf68f69aa95309069d39762772af204cede"
+    },
+    "source_stop_verified": false,
+    "state": "unknown",
+    "streams": {
+      "status": {
+        "observed_size": 219,
+        "sha256": "2a2d4e5913c9a2d9042a698c060a5e461e04eaf71166198219eebfb0305bdacb",
+        "size": 219,
+        "truncated": false
+      },
+      "stderr": {
+        "observed_size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "truncated": false
+      },
+      "stdout": {
+        "observed_size": 130,
+        "sha256": "055d6c46b3def18eed53f4982aa67b8cf789c90a1e2dee3f2aa6e5fedf636b5d",
+        "size": 130,
+        "truncated": false
+      }
+    },
+    "task_grant_created": false,
+    "truncated_streams": [],
+    "website_started": false
+  },
+  "actual_abi_import_observed": false,
+  "first_failing_stage": "not_recorded",
+  "static_defect": "Exact three-key environment rejects unconditional bubblewrap PWD=/ from fixed --chdir /",
+  "source_reference": "https://raw.githubusercontent.com/containers/bubblewrap/v0.11.1/bubblewrap.c#L3294",
+  "diagnostic_scope": "Fixed enum only. No environment keys, values, paths, command output or credentials added to exception report.",
+  "r2_source_sha256": "3e72d2baf74552fc74810619ffc977be104a3b5ace0a5cbb29fb31848dc1a261",
+  "r2_tests_sha256": "5401fadfc3e3140a68e0e134dbb37eca4329ec5fa221da3b277743e5e8541288",
+  "prepared_methods": 8,
+  "tests_run": 0,
+  "runtime_admitted": false,
+  "original_slot_consumed": true,
+  "active_copy_modified": false,
+  "new_slot_selected": true,
+  "successor_scope": "ABI only, explicit separate provenance root and operation; same original product BASE; no old slot replay",
+  "original_files_sha256": {
+    "source-deployment-result.json": "03f2e3bb96b1dfaccc8820fd6e4e2179d0e5104255776f03a6a850db88cdb56a",
+    "install-domain.py": "260f35422772c6ff1b695abc03c16e31dd6a1215a57218bf5cfe8d47fab6a755",
+    "runtime-inventory.json": "aca05f10c8b18bd3d3c903ea04f49cf68f69aa95309069d39762772af204cede",
+    "abi.json": "e76402a18aaf275bc2e353afb8ab66f0bfa7ea1d3cbfd2947db19183ff95bd88",
+    "abi-review.json": "d0462f4269d124fed37b26ace82388aa5e7099240897ebb22faffd33786c3401",
+    "abi-result.json": "3e38b8f982f45ae937f963d29defcc44c0786b1c4d1503d7504831ea2b55d019",
+    "abi/status": "2a2d4e5913c9a2d9042a698c060a5e461e04eaf71166198219eebfb0305bdacb",
+    "abi/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "abi/stdout": "055d6c46b3def18eed53f4982aa67b8cf789c90a1e2dee3f2aa6e5fedf636b5d"
+  },
+  "runtime_root": "/home/ubuntu/.local/state/v4-setup/native-first-delivery-20261207-install-runtime-abi-r2",
+  "operation_id": "native-first-delivery-20261207:install-runtime:abi-r2",
+  "active_window_created": false
+}

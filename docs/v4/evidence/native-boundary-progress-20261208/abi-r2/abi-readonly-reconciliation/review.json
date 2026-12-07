@@ -1,0 +1,137 @@
+{
+  "format": "native-abi-r2-readonly-reconciliation/1",
+  "decision": "OBSERVED_EXACT_CP314_SMALL_ABI_PATH_PASS",
+  "reviewer": "/root/native_readiness",
+  "hashes": {
+    "source-copy": {
+      "transport_sha256": "efbbf08272fd28a84468a2f0752ecb14fa215d232e15a0a0a21e71f093cf988d",
+      "stdout_sha256": "36e54d42b3e918e7bef50d148ea7bce85b6e072074323e800338ad5cffd6a214",
+      "stdout_size": 9204,
+      "stderr_size": 0
+    },
+    "abi-phase": {
+      "transport_sha256": "2d56fe1d48f7bf45ef636656c734e97006927ea2a342fb34abd407e143136fd1",
+      "stdout_sha256": "952e285ae50d788ce5aab19435a3f811727b052d87ffd84b2a75db73183a3607",
+      "stdout_size": 4317,
+      "stderr_size": 0
+    },
+    "copy_original_result_sha256": "4a50dcc6d726d6375cc55d4c0952f390af11248eabd6dddf72c05e53202f696a"
+  },
+  "copy_records_verified": 6,
+  "copy_files_verified": 2,
+  "actual_inner_stdout_sha256": "592bd44d6c0456458b6faed46a143bbc7c2b89a52cde369d1963acdd6460af07",
+  "actual_inner_stdout_size": 793,
+  "actual_inner_result": [
+    {
+      "facts": {
+        "dependency_sha256": "c118a8ae6688c1da96a368ee839d9ef2c6dd29f0dbc22591f2f2abeee4d826ad",
+        "pid": 1,
+        "python": "3.14.4 (main, Jun 18 2026, 14:25:02) [GCC 15.2.0]",
+        "source_sha256": "2fd7c351eee4ad5e84e9e4caeda50025508e755f521a822d242d94bea61153db",
+        "uid": 1000
+      },
+      "format": "native-install-domain-preflight/1"
+    },
+    {
+      "extension_loaded": true,
+      "format": "native-python314-abi/1",
+      "negative_schema": true,
+      "origins": {
+        "attr": "attr/__init__.py",
+        "attrs": "attrs/__init__.py",
+        "jsonschema": "jsonschema/__init__.py",
+        "jsonschema_specifications": "jsonschema_specifications/__init__.py",
+        "referencing": "referencing/__init__.py",
+        "rpds": "rpds/__init__.py",
+        "rpds.rpds": "rpds/rpds.cpython-314-x86_64-linux-gnu.so",
+        "typing_extensions": "typing_extensions.py"
+      },
+      "positive_schema": true,
+      "state": "observed",
+      "website_started": false
+    }
+  ],
+  "observation": {
+    "child": {
+      "namespace_pid": 1,
+      "pid": 17145,
+      "pid_namespace": {
+        "device": 5,
+        "inode": 4026532429
+      },
+      "start_ticks": 9479226,
+      "status_sha256": "885b5c4df328f414519c6c6e5037fc9b0e1c6e2f6cfd8db74488c75b3e6a44c8"
+    },
+    "cleanup_errors": [],
+    "engineering_accepted": false,
+    "eof": true,
+    "execution_admitted": false,
+    "failure": null,
+    "format": "native-install-runtime-observation/1",
+    "input_hashes_unchanged": true,
+    "installation_result_sha256": "61d2892b1be9ce9a7f3c43f344b85b1bbe7a7e54bec37ec22282c44bcd8ade6b",
+    "namespace_init_absent": true,
+    "observed_stream_bytes": {
+      "status": 219,
+      "stderr": 0,
+      "stdout": 793
+    },
+    "operation_id": "native-first-delivery-20261207:install-runtime:abi-r2",
+    "original_failed_abi": {
+      "original_copy_result_sha256": "03f2e3bb96b1dfaccc8820fd6e4e2179d0e5104255776f03a6a850db88cdb56a",
+      "original_files_sha256": {
+        "abi-result.json": "3e38b8f982f45ae937f963d29defcc44c0786b1c4d1503d7504831ea2b55d019",
+        "abi-review.json": "d0462f4269d124fed37b26ace82388aa5e7099240897ebb22faffd33786c3401",
+        "abi.json": "e76402a18aaf275bc2e353afb8ab66f0bfa7ea1d3cbfd2947db19183ff95bd88",
+        "abi/status": "2a2d4e5913c9a2d9042a698c060a5e461e04eaf71166198219eebfb0305bdacb",
+        "abi/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "abi/stdout": "055d6c46b3def18eed53f4982aa67b8cf789c90a1e2dee3f2aa6e5fedf636b5d",
+        "install-domain.py": "260f35422772c6ff1b695abc03c16e31dd6a1215a57218bf5cfe8d47fab6a755",
+        "runtime-inventory.json": "aca05f10c8b18bd3d3c903ea04f49cf68f69aa95309069d39762772af204cede",
+        "source-deployment-result.json": "03f2e3bb96b1dfaccc8820fd6e4e2179d0e5104255776f03a6a850db88cdb56a"
+      },
+      "original_namespace_init_absent": true,
+      "original_result_sha256": "3e38b8f982f45ae937f963d29defcc44c0786b1c4d1503d7504831ea2b55d019"
+    },
+    "output_limit_exceeded": false,
+    "phase": "abi",
+    "process_exit_code": 0,
+    "provider_called": false,
+    "reaped": true,
+    "registration_sha256": "6d14f2c849e534bde38b824b6ddabf349976d211f16c386a7bc0ab961ddf196b",
+    "release_attempted": true,
+    "runtime": {
+      "bytes": 504423595,
+      "entries": 4015,
+      "sha256": "aca05f10c8b18bd3d3c903ea04f49cf68f69aa95309069d39762772af204cede"
+    },
+    "source_stop_verified": false,
+    "state": "process_observed",
+    "streams": {
+      "status": {
+        "observed_size": 219,
+        "sha256": "b432eff579e343faef33d1d2261a865d6de63e3b211c8e1110262102c19255fd",
+        "size": 219,
+        "truncated": false
+      },
+      "stderr": {
+        "observed_size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "truncated": false
+      },
+      "stdout": {
+        "observed_size": 793,
+        "sha256": "592bd44d6c0456458b6faed46a143bbc7c2b89a52cde369d1963acdd6460af07",
+        "size": 793,
+        "truncated": false
+      }
+    },
+    "task_grant_created": false,
+    "truncated_streams": [],
+    "website_started": false
+  },
+  "scope": "Actual isolated CP314 dependency imports/extension operation/tiny positive+negative schema only; not Store initialization, website, provider or engineering acceptance",
+  "original_failed_abi_retained": true,
+  "remote_effects_by_reviewer": 0
+}

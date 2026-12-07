@@ -1,0 +1,49 @@
+{
+  "actual_case_boundary_proven": false,
+  "at": "2026-12-07T19:45:55.086675+00:00",
+  "canary_subject_executed": false,
+  "cleanup": {
+    "derived_image": {
+      "image": "sha256:01e268b54c39d277a0922e7162303fb0124b461f2756838dc5cad7552dde0039",
+      "removed": true
+    },
+    "v4-single-level-checker-canary-builder-20261207-author": {
+      "cid": "4175fe6b9c87ed76f3de41584d5c4189b44a2a18102ec035ffb7ceaf91580e8a",
+      "removed": true,
+      "stopped": true
+    },
+    "v4-single-level-checker-canary-builder-20261207-author-input": {
+      "cid": "9f5d6c62485c34bd4afe281a7c09f308945fa9b16dbcd3019a71f8b83b67510a",
+      "removed": true,
+      "stopped": true
+    }
+  },
+  "decision": "GO_SYNTHETIC_CAPTURE_BYTES_ONLY",
+  "engineering_accepted": false,
+  "exported_bytes": 48899,
+  "exported_files_verified": 40,
+  "format": "single-level-canary-capture-independent-review/1",
+  "frozen_inputs": 81,
+  "journal_sha256": "8e0ea64db62e7c28a8b8fda911743537500ed7702719b609e5fe8773d6250d84",
+  "raw_results_sha256": "38d4c461fcff3e8fc028bd123a6c36265ff3986712a8090db709b624798890ef",
+  "raw_streams_verified": 40,
+  "reviewer": "/root",
+  "view_tests": {
+    "canary_subject_executed": false,
+    "errors": 0,
+    "exact_ids": [
+      "SingleLevelProbeViewTests.test_linked_gate_is_rejected_without_following_target",
+      "SingleLevelProbeViewTests.test_only_readonly_public_gate_reports_exact_bytes",
+      "SingleLevelProbeViewTests.test_oracle_or_review_name_rejected_without_reading_it",
+      "SingleLevelProbeViewTests.test_oversized_gate_never_becomes_a_pass",
+      "SingleLevelProbeViewTests.test_writable_gate_is_failure_without_any_write"
+    ],
+    "failed": 0,
+    "format": "single-level-probe-view-tests/1",
+    "passed": true,
+    "raw_test_log": "test_linked_gate_is_rejected_without_following_target (fixed_probe_view_tests.SingleLevelProbeViewTests.test_linked_gate_is_rejected_without_following_target) ... ok\ntest_only_readonly_public_gate_reports_exact_bytes (fixed_probe_view_tests.SingleLevelProbeViewTests.test_only_readonly_public_gate_reports_exact_bytes) ... ok\ntest_oracle_or_review_name_rejected_without_reading_it (fixed_probe_view_tests.SingleLevelProbeViewTests.test_oracle_or_review_name_rejected_without_reading_it) ... ok\ntest_oversized_gate_never_becomes_a_pass (fixed_probe_view_tests.SingleLevelProbeViewTests.test_oversized_gate_never_becomes_a_pass) ... ok\ntest_writable_gate_is_failure_without_any_write (fixed_probe_view_tests.SingleLevelProbeViewTests.test_writable_gate_is_failure_without_any_write) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nOK\n",
+    "raw_test_log_truncated": false,
+    "skipped": 0,
+    "total": 5
+  }
+}

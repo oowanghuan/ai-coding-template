@@ -1,0 +1,37 @@
+{
+  "controller_sha256": "4b0060e0426c66f3f69e0f7767b0fce0d8fba14cfc4814196002a0dffed442f9",
+  "decision": "GO_EXACT_ISOLATED_32_METHODS_ONLY",
+  "execution_roles": [
+    "author",
+    "independent"
+  ],
+  "format": "v4-predicate-source-and-preexecution-review/1",
+  "input_manifest_sha256": "0d44104518789adb055291632932e03cdb1ea2ab56c3ce2d226e094710f82ff8",
+  "limits": {
+    "attach_seconds": 180,
+    "cpu": 1,
+    "memory_mib": 512,
+    "pids": 64,
+    "tmp_mib": 128
+  },
+  "not_admitted": [
+    "SSH",
+    "real CLI/cgroup/daemon/bwrap/probe",
+    "provider",
+    "product or engineering acceptance"
+  ],
+  "old_failure_preserved": true,
+  "package_manifest_sha256": "b6dc297b4f79d48f8f7a9ed2a0572b690460c31b6f971b0b5203c6ad2ca639d9",
+  "reviewed": [
+    "five source changes and 13 focused methods",
+    "R2 actual accept/send phase preserved; invalid phase refused",
+    "unchanged original20 acceptance predicates; no arbitrary environment values exported",
+    "all55 original failed records and original generation retained",
+    "canonical sender validation before side effects",
+    "exact13 new plus19 affected method selectors; no imported-class discovery",
+    "controller/preflight diff against reviewed82 case domain; cached image no pull/install; nonroot readonly networknone no host mounts/ports/credentials; 47 actual checks and118 dependency hashes required before candidate import"
+  ],
+  "reviewed_at": "2026-12-07T19:34:20.466240+00:00",
+  "reviewer": "/root",
+  "source_manifest_sha256": "b2dac187486f7ad0d154cdc1b92d313a3465934c8051c67a5ba89b2262cb5735"
+}

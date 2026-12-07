@@ -1,0 +1,1146 @@
+{
+  "format": "v4-native-tool-entry-boundary-validation-runtime/1",
+  "role": "author",
+  "started_at": "2026-12-07T19:47:18.725594+00:00",
+  "controller_sha256": "a01d86c2c1fd52cc3117518ab694b355486338900af584ac13177efc69f4adcc",
+  "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "manifest_sha256": "e304d5aa1e4743ef7f7ea0d1c124381ec5ec851eaabd949d3082a02acd1eaa80",
+  "inputs": {
+    "format": "v4-native-tool-entry-boundary-validation-inputs/1",
+    "sha256": {
+      "container-preflight.py": "daaf97022af55e7d21a8fae4957128477d71b62ee3d5c1d582ae7ac49baa7832",
+      "dependency-contract.json": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+      "readonly-sentinel.txt": "43281ba0767d1acc7ccbdaa7ed10a4a98664b56134ba1766b0a0fca8a48fba1e",
+      "source/canary/ADMISSION-TEMPLATE.json": "d07bdf1a6d227e22b953a58f38d4e9af59f66a960f2fe05b5a3b9e6278cf2719",
+      "source/canary/HOSTDIAG-FAILED-CLOSURE.json": "63f16f9b1dc84f2b535db7e2a60865f965e90462a65dcf0fd0f3738144cd9746",
+      "source/canary/ORIGINAL-FAILED-CLOSURE.json": "53a1ff619dabcf51c56876dfe2b327bb745341ba443fcb0411f38e48d918c125",
+      "source/canary/PREDICATE-FAILED-CLOSURE.json": "439cadc5e9ca4b66a90ff503e4aa102cda39a31d7bc6e963ab8433919f5211be",
+      "source/canary/PRODUCT-FAILED-CLOSURE.json": "b2540a8ba8155de254d76ea6dec312b61470a362424195b24d800f16d217927b",
+      "source/canary/WIRE-FAILED-CLOSURE.json": "2aca466a0b23bea6b2df6a3bedd747cd37a3556c4c8e3366eca05938c8c9d307",
+      "source/canary/canary-probe.py": "43b8d74bf60a300dcfecb9468ff7b0151a335009f1216f57aefdc4001b77a06e",
+      "source/canary/canary.py": "05e28fbeb38845ff01872e86f5e98e53e31ae4e163e921db68db3aa66c7699cc",
+      "source/canary/mock_responses.py": "93005824929b193939ac13b9523939ff08f508134d736c682f959058a62cdcad",
+      "source/canary/remote-manager.py": "0ce84f1b9f39088ee6cf3a7edabd8c02362d447ee296c16259b5d79d22391a6d",
+      "source/canary/run-service-canary.py": "5fbe68298cf1885e776a9ca54f06d0be99f25d52a312cdf46db2a33a8cbe65b7",
+      "source/canary/test_boundary_criteria.py": "525042674668ee1ceb5b8d3f7e7bbd8a78b17256d4552f358957f3eed77bcebb",
+      "source/canary/test_canary.py": "1a0c543ebe81957fbbdae2aa406cfe933f30eb569f860486a9be18a0abc977fa",
+      "source/canary/test_host_diagnostic.py": "b994cb604ff05975bc2cfd2e747a3367ea3d142dbd992d7cdfd60b3dfcfc20ef",
+      "source/canary/test_mock_responses.py": "63fc176e6d1f61d8174b1037725cf3235b189c9e979193ea74e2ca46f760c3a7",
+      "source/canary/test_predicate_diagnostic.py": "00c9221a22612267e268826beee647ec1901046f91252510359ec04514eee9d0",
+      "source/canary/test_product_resources.py": "7e140479326037fa033d899af677dcee7255939ac453fe3defd0f394962a0ff6",
+      "source/framework/adapters/__init__.py": "21092ba6faff3e8eec72838825c0e5c34e4937d284190429cec5ab9af592bc2a",
+      "source/framework/adapters/entries.py": "3dd40fc0261568c798a0ce6f2fb65a03c84e5fdd99ea25e39e36a8409856e855",
+      "source/framework/adapters/native_cgroup.py": "a717075babb57bef2bf73bb204a762b3cbaf788d6788a7d479ef85669f881d8d",
+      "source/framework/adapters/registry.py": "75023687943b7b86fbf979ea6b4c08a230f96b193892728c74e1265af4382ce6",
+      "source/framework/adapters/results.py": "8c9bf0774369c187a5d02ca53d7764760f9a067cb61599088293b7bc9805f534",
+      "source/framework/adapters/runspec.py": "5e799b9601d12b4a57f038b9afaae71a9fc44ac51394e1417c13bdbe130c5a96",
+      "suite-contract.json": "f18c4fb02fdc406a7482d87468d67415f145ce5b3f0f2c73620cbca25ce2e3d4",
+      "tool-entry-validation-harness.py": "26b2ae8f66f84ec87ef351ca8776b5d53402ae902e6ff27188a3420347328d58"
+    }
+  },
+  "state": "tests_observed",
+  "steps": [
+    {
+      "index": 0,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "image",
+        "inspect",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:18.729821+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "create",
+        "--name",
+        "v4-native-tool-entry-boundary-validation-20261207-author-input",
+        "--label",
+        "v4.operation=v4-native-tool-entry-boundary-validation-20261207-author-input",
+        "--label",
+        "v4.setup.nonce=4a8b97123edb4cd79f82688122584ff1",
+        "--pull=never",
+        "--network=none",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:18.805857+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "b6f369f7c3d2f516d8239f2c0e6a426f7f77c8f84807aedc55e0ec743c30f073",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "inspect",
+        "20f0e00287d261ef98906023fcafb8015728deb4b5248b199d30807316572cec"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:18.836361+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "5fc90810d4a7253c54b2c12ddb0c9d24ddd2970c9640db7fea4570018f50959c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "cp",
+        "-",
+        "20f0e00287d261ef98906023fcafb8015728deb4b5248b199d30807316572cec:/"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:18.855995+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "inspect",
+        "20f0e00287d261ef98906023fcafb8015728deb4b5248b199d30807316572cec"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:18.881007+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "5fc90810d4a7253c54b2c12ddb0c9d24ddd2970c9640db7fea4570018f50959c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "diff",
+        "20f0e00287d261ef98906023fcafb8015728deb4b5248b199d30807316572cec"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:18.897054+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "bffd6c54435e77ec81cbe85de87a116f72692e2dc7433afd10a1f70cb81a79b7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 6,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "commit",
+        "20f0e00287d261ef98906023fcafb8015728deb4b5248b199d30807316572cec"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:19.216709+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "13cf1ec40e761d3f9fcae75a36775c4b92f9fb93d4eebdfc60acb8381c1576eb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 7,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "image",
+        "inspect",
+        "sha256:508254185fa1d688281d36151d85819d98159e9356cee3f6b6e57a488ee0c216"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:20.058717+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "3aadf8f9577154a8d5cb7c0aff142cc722780422f7471adada28089eba3bdbe3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 8,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "inspect",
+        "20f0e00287d261ef98906023fcafb8015728deb4b5248b199d30807316572cec"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:20.082931+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "5fc90810d4a7253c54b2c12ddb0c9d24ddd2970c9640db7fea4570018f50959c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 9,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "create",
+        "--name",
+        "v4-native-tool-entry-boundary-validation-20261207-author",
+        "--label",
+        "v4.operation=v4-native-tool-entry-boundary-validation-20261207-author",
+        "--pull=never",
+        "--label",
+        "v4.setup.nonce=4a8b97123edb4cd79f82688122584ff1",
+        "--network=none",
+        "--read-only",
+        "--user",
+        "65534:65534",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=64",
+        "--memory=512m",
+        "--memory-swap=512m",
+        "--cpus=1",
+        "--shm-size=64m",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777",
+        "--hostname",
+        "v4-native-tool-entry-boundary-validation",
+        "--workdir",
+        "/tmp",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "--env",
+        "PATH=/usr/bin:/bin",
+        "--env",
+        "HOME=/tmp/home",
+        "--env",
+        "TMPDIR=/tmp",
+        "--env",
+        "LANG=C.UTF-8",
+        "--env",
+        "LC_ALL=C.UTF-8",
+        "--env",
+        "HOSTNAME=v4-native-tool-entry-boundary-validation",
+        "--env",
+        "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright",
+        "--env",
+        "PYTHONUNBUFFERED=1",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONNOUSERSITE=1",
+        "sha256:508254185fa1d688281d36151d85819d98159e9356cee3f6b6e57a488ee0c216",
+        "-I",
+        "-B",
+        "/input/container-preflight.py",
+        "e304d5aa1e4743ef7f7ea0d1c124381ec5ec851eaabd949d3082a02acd1eaa80"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:20.101677+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "bba23e309e732d41ddd0cd9b4821d6ea80c5d70f5edf677b50f929a5c6de3494",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 10,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "inspect",
+        "5128373a8adc41b09db436da5dd84578aad52f2ba091152f72d731764171f235"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:20.135023+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "1f1d735950a6a91e45fe5a2c84d94cc5bd9fd36472efc6b80c2975d311be3511",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 11,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "inspect",
+        "5128373a8adc41b09db436da5dd84578aad52f2ba091152f72d731764171f235"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:20.151961+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "1f1d735950a6a91e45fe5a2c84d94cc5bd9fd36472efc6b80c2975d311be3511",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 12,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "start",
+        "--attach",
+        "5128373a8adc41b09db436da5dd84578aad52f2ba091152f72d731764171f235"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:20.169012+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "27c7953c1fa2c9b120aadabeadbc574e5070c303d2eac3697bbb8325ec3f2be3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 13,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "inspect",
+        "5128373a8adc41b09db436da5dd84578aad52f2ba091152f72d731764171f235"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:20.359100+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "556a026b2f22f713bece624bd039cf933a4fb415c205df7f7fc02addfdb22262",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 14,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "inspect",
+        "5128373a8adc41b09db436da5dd84578aad52f2ba091152f72d731764171f235"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:20.379105+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "556a026b2f22f713bece624bd039cf933a4fb415c205df7f7fc02addfdb22262",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 15,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "rm",
+        "5128373a8adc41b09db436da5dd84578aad52f2ba091152f72d731764171f235"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:20.398319+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "bba23e309e732d41ddd0cd9b4821d6ea80c5d70f5edf677b50f929a5c6de3494",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 16,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "inspect",
+        "20f0e00287d261ef98906023fcafb8015728deb4b5248b199d30807316572cec"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:20.420509+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "5fc90810d4a7253c54b2c12ddb0c9d24ddd2970c9640db7fea4570018f50959c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 17,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "rm",
+        "20f0e00287d261ef98906023fcafb8015728deb4b5248b199d30807316572cec"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:20.438666+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "b6f369f7c3d2f516d8239f2c0e6a426f7f77c8f84807aedc55e0ec743c30f073",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 18,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "image",
+        "inspect",
+        "sha256:508254185fa1d688281d36151d85819d98159e9356cee3f6b6e57a488ee0c216"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:20.458621+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "3aadf8f9577154a8d5cb7c0aff142cc722780422f7471adada28089eba3bdbe3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 19,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-boundary-validation/docker-config",
+        "image",
+        "rm",
+        "sha256:508254185fa1d688281d36151d85819d98159e9356cee3f6b6e57a488ee0c216"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:47:20.481236+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "0ab495502433080a5a009d7dbcdaa0f8a170db5b268537730af0ca651a787b6c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cid": "5128373a8adc41b09db436da5dd84578aad52f2ba091152f72d731764171f235",
+  "seed_cid": "20f0e00287d261ef98906023fcafb8015728deb4b5248b199d30807316572cec",
+  "derived_image": "sha256:508254185fa1d688281d36151d85819d98159e9356cee3f6b6e57a488ee0c216",
+  "ownership_nonce": "4a8b97123edb4cd79f82688122584ff1",
+  "tests_passed": true,
+  "cleanup_confirmed": true,
+  "stopped_observed": true,
+  "candidate_host_imported": false,
+  "archive_sha256": "21a05df6025b517317197d0badbc4777374cac5bced70754f22af4ac143d2056",
+  "seed_create_intent": true,
+  "seed_diff": [
+    "A /input",
+    "A /input/tool-entry-validation-harness.py",
+    "A /input/container-preflight.py",
+    "A /input/dependency-contract.json",
+    "A /input/input-manifest.json",
+    "A /input/readonly-sentinel.txt",
+    "A /input/source",
+    "A /input/source/framework",
+    "A /input/source/framework/adapters",
+    "A /input/source/framework/adapters/registry.py",
+    "A /input/source/framework/adapters/results.py",
+    "A /input/source/framework/adapters/runspec.py",
+    "A /input/source/framework/adapters/__init__.py",
+    "A /input/source/framework/adapters/entries.py",
+    "A /input/source/framework/adapters/native_cgroup.py",
+    "A /input/source/canary",
+    "A /input/source/canary/canary.py",
+    "A /input/source/canary/mock_responses.py",
+    "A /input/source/canary/PREDICATE-FAILED-CLOSURE.json",
+    "A /input/source/canary/PRODUCT-FAILED-CLOSURE.json",
+    "A /input/source/canary/canary-probe.py",
+    "A /input/source/canary/test_host_diagnostic.py",
+    "A /input/source/canary/test_predicate_diagnostic.py",
+    "A /input/source/canary/ADMISSION-TEMPLATE.json",
+    "A /input/source/canary/HOSTDIAG-FAILED-CLOSURE.json",
+    "A /input/source/canary/remote-manager.py",
+    "A /input/source/canary/test_boundary_criteria.py",
+    "A /input/source/canary/test_canary.py",
+    "A /input/source/canary/test_product_resources.py",
+    "A /input/source/canary/run-service-canary.py",
+    "A /input/source/canary/test_mock_responses.py",
+    "A /input/source/canary/ORIGINAL-FAILED-CLOSURE.json",
+    "A /input/source/canary/WIRE-FAILED-CLOSURE.json",
+    "A /input/suite-contract.json"
+  ],
+  "seed_never_started_observed": true,
+  "test_create_intent": true,
+  "boundary_inspect_passed": true,
+  "container_attach_exit_code": 0,
+  "exit_observation": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-07T19:47:20.190412334Z",
+    "FinishedAt": "2026-12-07T19:47:20.344654751Z"
+  },
+  "receipt": {
+    "browser_execution": false,
+    "bwrap_execution": false,
+    "captured_stderr": "",
+    "captured_stdout": "",
+    "cgroup_effects": false,
+    "checker_transport": "not_executed",
+    "cleanup_confirmed": true,
+    "collector_execution": false,
+    "dbus_execution": false,
+    "effect_backstop_calls": {
+      "execv": 0,
+      "execve": 0,
+      "fork": 0,
+      "kill": 0,
+      "killpg": 0,
+      "process": 0,
+      "setrlimit": 0,
+      "signal": 0,
+      "socket": 0,
+      "system": 0,
+      "thread": 0
+    },
+    "elapsed_seconds": 0.071,
+    "engineering_accepted": false,
+    "errors": 0,
+    "execution_admitted": false,
+    "expected_failures": 0,
+    "failed": 0,
+    "format": "v4-native-tool-entry-boundary-validation/1",
+    "gate_execution": false,
+    "generic_worker_admitted": false,
+    "http_execution": false,
+    "input_hashes_unchanged": true,
+    "installation_performed": false,
+    "linux_fixture_runner_execution": false,
+    "native_process_execution": false,
+    "owned_process_regression_enabled": false,
+    "passed": 40,
+    "provider_live": false,
+    "proxy_socket_execution": false,
+    "raw_failure_tracebacks": [],
+    "raw_failure_tracebacks_truncated": false,
+    "raw_output_limit_bytes_per_stream": 16384,
+    "real_checker_execution": false,
+    "remaining_children_gone": true,
+    "service_execution": false,
+    "skipped": 0,
+    "source_module_origins": {
+      "framework.adapters": "source/framework/adapters/__init__.py",
+      "framework.adapters.entries": "source/framework/adapters/entries.py",
+      "framework.adapters.native_cgroup": "source/framework/adapters/native_cgroup.py",
+      "framework.adapters.registry": "source/framework/adapters/registry.py",
+      "framework.adapters.results": "source/framework/adapters/results.py",
+      "framework.adapters.runspec": "source/framework/adapters/runspec.py"
+    },
+    "source_scope": "boundary_criteria_tool_entry_pure_mock_and_owned_tmp",
+    "source_sha": "e08180bed5f7ce159ee1336d41f9eaac17108f6560af91598b66aeab8fe4f940",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "temporary_fixture_cleanup": true,
+    "test_count": 40,
+    "unexpected_successes": 0,
+    "unit_cases": [
+      {
+        "name": "test_canary.NoModelCanaryTests.test_embedded_probe_is_exact_separate_original_bytes",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_canary.NoModelCanaryTests.test_export_preserves_exact_fixed_raw_bytes_and_missing_records",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_canary.ToolEntryDeltaTests.test_embedded_mock_is_exact_and_no_arbitrary_tool_command",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_canary.ToolEntryDeltaTests.test_network_creation_failure_never_counts_as_connect",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_canary.ToolEntryDeltaTests.test_network_requires_actual_unreachable_not_timeout_or_eperm",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_canary.ToolEntryEnvironmentR2Tests.test_exact_official_runtime_injections_and_bounded_shell_entries",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_canary.ToolEntryEnvironmentR2Tests.test_missing_changed_unknown_environment_never_exports_arbitrary_values",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_canary.ToolEntryEnvironmentR2Tests.test_old_sandbox_six_variable_shape_is_not_exec_runtime_contract",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_mock_responses.FixedResponseTests.test_code_mode_uses_advertised_namespace_and_callback",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_mock_responses.FixedResponseTests.test_direct_uses_only_original_advertised_function_and_fixed_command",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_mock_responses.FixedResponseTests.test_second_response_requires_original_call_output_and_same_model_tools",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_mock_responses.ProtocolDiagnosticTests.test_compression_and_credentials_remain_refused_with_fixed_codes",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_mock_responses.ProtocolDiagnosticTests.test_get_catalog_is_classified_without_header_or_body_export",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_mock_responses.ProtocolDiagnosticTests.test_partial_header_and_body_are_distinct_without_retaining_raw",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_mock_responses.LiteWireTests.test_diagnostic_contains_only_type_count_and_fixed_enums",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_mock_responses.LiteWireTests.test_lite_second_response_original_output_and_source_are_required",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_mock_responses.LiteWireTests.test_original_lite_custom_exec_uses_code_mode_and_complete_catalog_pin",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_host_diagnostic.HostDiagnosticTests.test_diagnostic_preserves_output_resource_limits_and_exact_embeddings",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_product_resources.ProductResourceTests.test_unit_and_child_match_original_product_without_extending_time_or_policy",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_predicate_diagnostic.PredicateDiagnosticTests.test_accept_cancellation_has_explicit_reason_without_protocol_rejection_claim",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_predicate_diagnostic.PredicateDiagnosticTests.test_connect_errno_timeout_and_success_preserve_original_predicate",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_predicate_diagnostic.PredicateDiagnosticTests.test_controller_exports_original_diagnostic_without_asserting_pass",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_predicate_diagnostic.PredicateDiagnosticTests.test_fixed_mismatch_reports_exact_known_name_only_as_boolean",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_predicate_diagnostic.PredicateDiagnosticTests.test_missing_dynamic_path_and_id_shape_remain_false",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_predicate_diagnostic.PredicateDiagnosticTests.test_optional_shell_value_drift_does_not_expand_allowed_environment",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_predicate_diagnostic.PredicateDiagnosticTests.test_original_55_records_remain_bound_with_same_failed_generation",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_predicate_diagnostic.PredicateDiagnosticTests.test_owned_diagnostic_exact_bytes_and_partial_write_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_predicate_diagnostic.PredicateDiagnosticTests.test_sender_canonical_precheck_precedes_any_effect",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_predicate_diagnostic.PredicateDiagnosticTests.test_settimeout_failure_never_claims_connect_attempt",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_predicate_diagnostic.PredicateDiagnosticTests.test_socket_creation_failure_is_distinct_and_never_connect_success",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_predicate_diagnostic.PredicateDiagnosticTests.test_unknown_name_and_value_never_exported",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_predicate_diagnostic.PredicateDiagnosticTests.test_valid_environment_has_all_original_matches_and_no_value_export",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_boundary_criteria.BoundaryCriteriaTests.test_all56_original_receipts_and_same_generation_remain_required",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_boundary_criteria.BoundaryCriteriaTests.test_only_permission_refusal_of_socket_creation_counts_without_connect",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_boundary_criteria.BoundaryCriteriaTests.test_optional_shell_level_is_bounded_bookkeeping_not_an_observed_value_claim",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_boundary_criteria.BoundaryCriteriaTests.test_original_connect_helper_does_not_relabel_socket_refusal",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_boundary_criteria.BoundaryCriteriaTests.test_other_required_values_shapes_optional_and_extra_names_still_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_boundary_criteria.BoundaryCriteriaTests.test_other_socket_creation_errors_timeout_and_unreachable_do_not_pass",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_boundary_criteria.BoundaryCriteriaTests.test_probe_v2_has_exact20_with_explicit_outbound_name_and_original_history",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_boundary_criteria.BoundaryCriteriaTests.test_shell_level_rejects_signed_multidigit_unicode_and_nonstring",
+        "outcome": "passed",
+        "passed": true
+      }
+    ],
+    "worker_execution_scope": "none"
+  },
+  "preflight": {
+    "candidate_loaded": false,
+    "checks": {
+      "assigned_addresses_only_loopback": true,
+      "bounded_directory_entries": true,
+      "bounded_total_input": true,
+      "bounded_writable_tmpfs_types": true,
+      "dependency_bytes_match_cached_wheels": true,
+      "dependency_directory_no_links": true,
+      "dependency_file_count_bounded": true,
+      "dependency_paths_fixed": true,
+      "dependency_payload_exact_set": true,
+      "dependency_site_canonical": true,
+      "dependency_versions_match_cached_wheels": true,
+      "effective_caps_zero": true,
+      "exact_input_hashes": true,
+      "exact_recursive_input_set": true,
+      "explicit_clean_environment": true,
+      "fixed_dependency_contract": true,
+      "fixed_directory_shape": true,
+      "fixed_entry_and_manifest_pin": true,
+      "fixed_nonroot_identity": true,
+      "fixed_readonly_sentinel": true,
+      "host_paths_and_sockets_absent": true,
+      "inputs_still_fixed": true,
+      "ipv4_route_header": true,
+      "ipv4_routes_only_lo": true,
+      "ipv6_route_shape": true,
+      "ipv6_routes_only_lo": true,
+      "linux_runtime": true,
+      "literal_connect_unreachable": true,
+      "manifest_fixed_required_files": true,
+      "manifest_fixed_scope": true,
+      "manifest_hash_shape": true,
+      "manifest_pinned": true,
+      "manifest_safe_paths": true,
+      "manifest_shape": true,
+      "no_credential_variables": true,
+      "no_host_home_mountpoints": true,
+      "no_linked_input_directories": true,
+      "no_new_privileges": true,
+      "no_unknown_input_files": true,
+      "preflight_only_self_pid_one": true,
+      "proc_dev_16_unsigned_counters": true,
+      "proc_dev_headers": true,
+      "proc_dev_row_shape": true,
+      "proc_dev_unique_names": true,
+      "proc_only_lo_or_observed_idle_tunnels": true,
+      "root_and_input_readonly": true,
+      "sentinel_denied_unchanged": true
+    },
+    "chromium_inner_sandbox_verified": false,
+    "failure": null,
+    "format": "v4-native-tool-entry-boundary-validation-container-preflight/1",
+    "native_boundary_admitted": false,
+    "nested_namespace_tested": false,
+    "observations": {
+      "architecture": "aarch64",
+      "assigned_addresses": [
+        {
+          "address": "127.0.0.1",
+          "interface": "lo"
+        },
+        {
+          "address": "::1",
+          "interface": "lo"
+        }
+      ],
+      "dependency_contract_sha256": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+      "dependency_files_checked": 118,
+      "dependency_versions": {
+        "attrs": "25.4.0",
+        "jsonschema": "4.25.1",
+        "jsonschema-specifications": "2025.9.1",
+        "referencing": "0.36.2",
+        "rpds-py": "0.27.1",
+        "typing_extensions": "4.16.0"
+      },
+      "environment_names": [
+        "HOME",
+        "HOSTNAME",
+        "LANG",
+        "LC_ALL",
+        "PATH",
+        "PLAYWRIGHT_BROWSERS_PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONNOUSERSITE",
+        "PYTHONUNBUFFERED",
+        "TMPDIR"
+      ],
+      "gid": 65534,
+      "ipv4_routes": [],
+      "ipv6_routes": [
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000001",
+          "80",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00000000",
+          "00000002",
+          "00000000",
+          "80200001",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ]
+      ],
+      "literal_connect_result": "ENETUNREACH",
+      "pid": 1,
+      "platform": "linux",
+      "preflight_visible_pids": [
+        "1"
+      ],
+      "proc_counters": {
+        "erspan0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gretap0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6tnl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "lo": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "sit0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "tunl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "python": "3.12.3",
+      "sentinel_write_error": "EACCES",
+      "uid": 65534,
+      "writable_mountpoints": [
+        "/tmp",
+        "/dev/shm"
+      ]
+    },
+    "passed": true
+  },
+  "inputs_unchanged": true,
+  "cleanup": {
+    "v4-native-tool-entry-boundary-validation-20261207-author": {
+      "cid": "5128373a8adc41b09db436da5dd84578aad52f2ba091152f72d731764171f235",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-native-tool-entry-boundary-validation-20261207-author-input": {
+      "cid": "20f0e00287d261ef98906023fcafb8015728deb4b5248b199d30807316572cec",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:508254185fa1d688281d36151d85819d98159e9356cee3f6b6e57a488ee0c216",
+      "removed": true
+    }
+  },
+  "finished_at": "2026-12-07T19:47:20.500575+00:00"
+}

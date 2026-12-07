@@ -1,0 +1,29 @@
+--- original-r2/run-tests.py
++++ corrected-cardinality/run-tests.py
+@@ -22,7 +22,7 @@
+ from datetime import datetime, timezone
+ 
+ ACCOUNT_HOME = Path(pwd.getpwuid(os.getuid()).pw_dir)
+-BASE = ACCOUNT_HOME / '.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2'
++BASE = ACCOUNT_HOME / '.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2-corrected'
+ INPUT = BASE / 'inputs'
+ IMAGE = 'sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4'
+ BASE_LAYERS = ['sha256:9a354992483c962fa69075527e7a2690fd9103f53d2c10af083fb31f24335256', 'sha256:4aff305cca15d79431846eb83b1b8b9a5b33f4e84bd0be540fd5354d984562cd', 'sha256:b1a98b49c3c5e9cb6691107911ae403a9474ac804572abc91d3d20e5b6e961a9', 'sha256:faf6422597f2274f88b687bd7f735de7361d44be3f1b55e3151826f7ef4ca105', 'sha256:76fd4ec9d33d54dda2a1e0b76a7b01ea75c15344e734b17825e17bbbd27f43a7', 'sha256:86fd9cfb17fac5cc8f535b4559491e54cf5cc973894357164fb9155f58f9c41f', 'sha256:de78c07a7b96c4981a5bbc6034c012964bf0bfa6ce1ea45ec8dc53c1907c9f65']
+@@ -76,7 +76,7 @@
+             or (config/'config.json').is_symlink() or (config/'config.json').read_bytes() != b'{}\n'
+             or list(home.iterdir())): raise ValueError('controller dependency/config drift')
+     run = BASE / (role + '-run'); run.mkdir(mode=0o700, exist_ok=False)
+-    name = 'v4-native-website-install-domain-validation-r2-20261207-' + role
++    name = 'v4-native-website-install-domain-validation-r2-corrected-20261207-' + role
+     seed_name = name + '-input'
+     nonce = uuid.uuid4().hex
+     env = dict(HOME=str(home), PATH='/usr/bin:/bin:/usr/sbin:/sbin', LANG='C')
+@@ -275,7 +275,7 @@
+             or result.get('linux_fixture_runner_execution') is not False or result.get('input_hashes_unchanged') is not True
+             or result.get('service_execution') is not False or result.get('dbus_execution') is not False
+             or result.get('cleanup_confirmed') is not True): raise ValueError('incomplete fixed cases')
+-        if (len(result.get('unit_cases',[]))!=7 or {r.get('name') for r in result['unit_cases']}!=set(EXPECTED_TESTS)
++        if (len(result.get('unit_cases',[]))!=8 or {r.get('name') for r in result['unit_cases']}!=set(EXPECTED_TESTS)
+             or not all(r.get('passed') is True for r in result['unit_cases'])
+             or any(result.get(k) is not False for k in ('browser_execution','http_execution','provider_live','engineering_accepted','generic_worker_admitted','installation_performed','execution_admitted','real_checker_execution','collector_execution','gate_execution','native_process_execution','proxy_socket_execution','cgroup_effects','bwrap_execution'))):
+             raise ValueError('fixed individual outcomes required')

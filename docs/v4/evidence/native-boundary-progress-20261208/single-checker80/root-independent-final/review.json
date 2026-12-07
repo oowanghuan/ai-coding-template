@@ -1,0 +1,27 @@
+{
+  "format": "v4-independent-result-review/1",
+  "reviewer": "/root",
+  "at": "2026-12-07T19:29:39.508655+00:00",
+  "decision": "GO_80_ISOLATED_CONTRACTS_ONLY",
+  "journals": {
+    "author": "5ebba7317039b80431ea4d4ebd40bd6c7ea0cb8fa9ef0f7ae4da3190061ff12a",
+    "independent": "6426f261b4fbd55f76284705641608618a2707bb3fe08cdec8152f3531b72e82"
+  },
+  "preexecution_review_sha256": "f9a6ac2d92988040c4640ef4dd8a744f9b609cc574d1a0a0180a4275b369e3d4",
+  "source_sha": "f8724d58cf7c108e599fb1c1ba1ac9f2b63841c8",
+  "test_count": 80,
+  "new_methods": 24,
+  "affected_regressions": 56,
+  "raw_streams_verified": 80,
+  "tool": {
+    "session_id": 64181,
+    "chunks": [
+      "23de61",
+      "5d7afd"
+    ],
+    "exit_code": 0
+  },
+  "scope": "Actual ownedGit/Store/capture fixture plus fake single-level bwrap/kernel; originalv1 unchangedsemantics. No actualUbuntuchecker/website/provider, no engineeringacceptance.",
+  "original_failed_result": "78/80 R1 retained with 1fixturefailure1fixtureerror and unusedindependent",
+  "cleanup": "Originalstoppedinspect+rm returns; no new postdeleteabsence inferred"
+}
