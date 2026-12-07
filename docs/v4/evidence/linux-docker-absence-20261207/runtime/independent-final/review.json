@@ -1,0 +1,66 @@
+{
+  "format": "absence89-independent-runtime/1",
+  "reviewer": "/root/independent_issue15",
+  "verdict": "GO_EXACT_89_METHODS_ONLY",
+  "source_sha": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+  "controller_sha256": "576413a04880586e2a5d5fae2f0954d5ed3d7ab1f979e87252a3e34692e1525d",
+  "input_manifest_sha256": "a4bea124497e35791bb5344e2d77b26a422a858e67e3fd064ff225680008d26d",
+  "author_journal_sha256": "67294c8bd3df0628e2a83e03e9ff7bc6ae3c07dd141a8c6b35c028644421d088",
+  "independent_journal_sha256": "5d8fad1af7af73e3579b717231cad89e389c646b5d5ef9f464fab763b8f5ce02",
+  "started_at": "2026-12-07T05:37:20.344206+00:00",
+  "finished_at": "2026-12-07T05:37:27.770814+00:00",
+  "counts": {
+    "prior_regression": 65,
+    "new_product_protocol": 8,
+    "new_outer_protocol": 16,
+    "passed": 89,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "preflight": 47,
+    "cached_dependencies": 118,
+    "unchanged_inputs": 23,
+    "rehash_verified_raw_streams": 40,
+    "returned_daemon_steps": 20,
+    "unknown_steps": 0
+  },
+  "harness_elapsed_seconds": 5.729,
+  "runtime": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "uid": 65534,
+    "gid": 65534
+  },
+  "cleanup": {
+    "v4-linux-docker-absence-20261207-independent": {
+      "cid": "d42a3509f1c3ddfbbd6870a03825a20bdf8c6cd3d60afee551f6f250c38d3e0a",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-linux-docker-absence-20261207-independent-input": {
+      "cid": "9828c2e28a298bdc24add5a4b5c967b87f42052b8d874bda6cca4de1a0666ab2",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:af58c18d8e06e2068b0cef55354e7b4df89324ba0cbb54f59394be9f5d5c3946",
+      "removed": true
+    }
+  },
+  "raw_semantics": {
+    "new_absence_messages": "synthetic protocol tests, not new real post-removal inspect",
+    "outer_cleanup": "original stopped/PID0 inspect plus exact-ID rm and derived-image Deleted response",
+    "five_finalizer_tests": "extracted exact main.finally AST with fake dependencies, not full helper main",
+    "producer_collector_gate": "real APIs with synthetic records/fake daemon",
+    "Git": "owned ephemeral fixture Git inside admitted container"
+  },
+  "limitations": [
+    "no real bootstrap",
+    "no actual recorder Docker CLI/checker/case",
+    "no new website/volume/provider/session",
+    "no new general host/Linux execution admission",
+    "no engineering acceptance or Lite/S15 closure",
+    "temporary fixtures cleaned, not exported as runtime approval or reusable receipt"
+  ]
+}

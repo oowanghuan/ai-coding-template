@@ -1,0 +1,89 @@
+{
+  "format": "linux-quality-postprocess-projection-contract/1",
+  "status": "SOURCE_PREPARED_NOT_RUN",
+  "execution_admitted": false,
+  "runner_install_path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/postprocess-runner.py",
+  "runner_argv": ["/usr/bin/python3", "-I", "-B", "-S", "<fixed-runner-install-path>", "<bootstrap|handoff|aggregate|gate>", "<externally-reviewed-stage-manifest-sha256>"],
+  "stage_source_path": "stages/<phase>/stage-manifest.json",
+  "payload_source_path": "stages/<phase>/payload/<absolute-container-path-with-leading-slash-removed>",
+  "container_argv": ["/usr/bin/python3", "-I", "-B", "/input/postprocess-harness.py", "<phase>", "<same-original-manifest-sha256>"],
+  "logical_base": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207",
+  "actual_host_T_mounted": false,
+  "original_plan_or_trust_rewritten": false,
+  "copy_method": "Never-started owned seed receives fixed regular-file archive, commits one added layer; actual helper is nonroot in a separate read-only container. No Docker build/RUN/pull or bind mounts.",
+  "boundary": {
+    "base_image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+    "user": "65534:65534",
+    "network": "none",
+    "readonly_rootfs": true,
+    "cap_drop": ["ALL"],
+    "security_opt": ["no-new-privileges:true"],
+    "pids": 64,
+    "memory_bytes": 536870912,
+    "memory_swap_bytes": 536870912,
+    "nano_cpus": 1000000000,
+    "shm_bytes": 67108864,
+    "tmpfs": {"/tmp": "rw,noexec,nosuid,nodev,size=128m,mode=1777", "/output": "rw,noexec,nosuid,nodev,size=16m,mode=700,uid=65534,gid=65534"},
+    "host_ports": [],
+    "host_mounts": [],
+    "host_pid_or_ipc": false,
+    "normal_seconds": 180,
+    "cleanup_seconds": 60,
+    "deadline_scope": "Monotonic controller bounds, not hard realtime guarantees for OS spawn/fsync/reap. Cleanup cannot start another candidate or reset unknown state."
+  },
+  "phases": {
+    "bootstrap": {
+      "stage_manifest": "stages/bootstrap/stage-manifest.json",
+      "runtime_values": "No derived image, new capsule, Python observation, plan or review is claimed yet. Cached image identity and source/input bytes are fixed; actual observation only after future separate admission.",
+      "runs_before_preparation_expiry_window": true,
+      "inputs": "Original nine historical files retain their hierarchy under /input/historical, plus /input/INPUT-PROVENANCE.json and separately canonicalized /input/oracle.json; raw originals are never overwritten.",
+      "candidate_apis": ["make_linux_document_subject"],
+      "permitted_subprocess": "Only existing builder's fixed owned Git commands and one fixed git cat-file tree read; no checker, recorder, provider or case container.",
+      "outputs": ["capsule.json", "oracle.json", "runtime-input.json", "source-provenance.json", "subject/artifact.txt", "subject/check.py", "subject/delivery-binding.json", "git-records/commit.raw", "git-records/tree.raw", "git-records/commands.json", "git-records/tree-command.json"]
+    },
+    "handoff": {
+      "stage_manifest": null,
+      "pending": ["actual bootstrap output and independent check", "original recorder preparation and derived image", "externally reviewed final domain and eight reviewed input pins"],
+      "candidate_apis": ["prepare_linux_recorder_plan"],
+      "outputs": ["plan.json"],
+      "creates_trust_or_review": false
+    },
+    "aggregate": {
+      "stage_manifest": null,
+      "pending": ["original external final registration/trust/plan", "actual raw complete recorder case observations and cleanup", "exact stage/domain independent review"],
+      "candidate_apis": ["linux_receipt_collector.collect"],
+      "outputs": ["aggregation-intent.json", "evidence.json"],
+      "persistence_adapter": "Only framework.quality.collector.save_new at original T/aggregation-intent.json then T/evidence.json routes to /output/collection. Module and function origin are pinned. Original exclusive/fsync writer is retained; any exception makes router sticky-failed. No read interception, arbitrary path, overwrite or retry. This is NOT unchanged filesystem semantics."
+    },
+    "gate": {
+      "stage_manifest": null,
+      "pending": ["externally verified aggregate output bytes", "fresh image containing original T plus the exact two collected files", "exact stage/domain independent review"],
+      "candidate_apis": ["verify_bundle"],
+      "outputs": ["gate-report.json"],
+      "reads_previous_process_memory": false,
+      "gate_status_is_independent_of_helper_complete": true
+    }
+  },
+  "output_contract": {
+    "format": "linux-quality-postprocess/1",
+    "state": "complete or unknown; complete means processing observed, never engineering acceptance",
+    "artifacts": "Fixed phase whitelist mapping name to exact sha256/size/base64; total raw <=8MiB, controller stdout/stderr <=16MiB",
+    "required_for_adoption": ["expected phase and original manifest pin", "state complete", "input_hashes_unchanged true", "outer_cleanup_confirmed true", "execution_admitted false", "each exact output hash/length/whitelist"],
+    "unknown": "Retain raw logs, partial artifact bytes, original slot/IDs and journal. Do not retry or publish partial files as complete."
+  },
+  "prepared_checks": [
+    "Original historical pins/capture/binding/independent oracle agree; no new expected output derived from artifact",
+    "Actual bootstrap Git object/manifest and Python observation are verified externally before prepare window starts",
+    "Changed original plan path or trust root is rejected rather than rewritten",
+    "Unexpected input, link, hardlink, duplicate JSON, wrong hash, wrong dependency/module origin rejects before candidate dispatch",
+    "Wrong UID/NNP/capability/rootfs or Docker image/mount/network/port/resource configuration refuses start/import",
+    "Only two ordered exclusive collector writes; third path, preexisting output, failed write and repeated intent all fail closed",
+    "Unknown/truncated recorder originals cannot yield complete aggregation and remain retained",
+    "Separate Gate uses the exact raw collected outputs; wrong oracle returns failed and altered evidence returns unverifiable",
+    "Original deadline checked before operation/Popen and after EOF/wait; no success after original deadline",
+    "Owned seed/helper/image cleanup records exact IDs and absence; original product seed/image belong to the separate recorder orchestration"
+  ],
+  "tests_prepared": 8,
+  "tests_run": 0,
+  "actual_stage_runs": 0
+}

@@ -1,0 +1,1391 @@
+{
+  "format": "v4-linux-docker-absence-runtime/1",
+  "role": "author",
+  "started_at": "2026-12-07T05:36:02.414446+00:00",
+  "controller_sha256": "576413a04880586e2a5d5fae2f0954d5ed3d7ab1f979e87252a3e34692e1525d",
+  "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "manifest_sha256": "a4bea124497e35791bb5344e2d77b26a422a858e67e3fd064ff225680008d26d",
+  "inputs": {
+    "format": "v4-linux-docker-absence-inputs/1",
+    "sha256": {
+      "absence-validation-harness.py": "8b204c51eb726c956ad7b376562fbfb315b5eb77fed70d9b0882520e649cbe2a",
+      "container-preflight.py": "997903b55adc38f175415640b85349ba0e4fde5caf0afdf735b31ac349ac91fe",
+      "dependency-contract.json": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+      "readonly-sentinel.txt": "43281ba0767d1acc7ccbdaa7ed10a4a98664b56134ba1766b0a0fca8a48fba1e",
+      "source/candidate/control.py": "d7d270d5fce7c5c247a9d418294d616f90e5e714cb8eba91227775c08c7ff6d3",
+      "source/candidate/postprocess-runner.py": "ac3f33e0454d55785178f32bd4cecb7678cc6be0b8c5514152eb8ecdb1792d42",
+      "source/candidate/test_absence.py": "b83354a4635341a09c72d887d534be2caf54efaa389858d4e51e2ed86b51901f",
+      "source/framework/lite/__init__.py": "0fca230f3a13c7b68ac9649054bb94f905540f982d2764e0780793d12b821fdd",
+      "source/framework/lite/linux_quality_capsule.py": "71d9cd33c665bcd6d4c0616e5622414f351e489d17faacaa10a4cb81cf4b2ef9",
+      "source/framework/lite/linux_quality_handoff.py": "24d880a3fae8ca220e8d266feb2998b922a67c2caf9ee21038244b485555fa01",
+      "source/framework/lite/quality_handoff.py": "1b6bdec9e8087b42b0c58b034d087ec97d4d99478ec8bf175d2c4d4608be63b2",
+      "source/framework/quality/collector.py": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+      "source/framework/quality/gate.py": "58af8fbafcd110f0a99428f38fc8fd3ab7edbf4c390e905e88abc346efb6e5a5",
+      "source/framework/quality/linux_contract.py": "8ae0783dc3d916c1db39876fc79b62b2da08e3b0d1f12c0618907eb04736bc13",
+      "source/framework/quality/linux_document_recorder.py": "49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54",
+      "source/framework/quality/linux_receipt_collector.py": "969437438b674684904893fd81e459ba7a4f91c80d095c1366d4e0169cf6101c",
+      "source/schemas/evidence.schema.json": "cbf12f8e4623f816b263eb86a10282634cfc6d951a5aabbe2734ede151bbd962",
+      "source/scripts/run_worker_demo.py": "e1dcf96a63994869c770ab6bb954294218d529dced2e33b095c6c114bebd63c1",
+      "source/tests/quality/test_linux_absence_protocol.py": "ec6138d00807fc6c06986982b6922abce3bf5812ffbcad485cb4176a8090506d",
+      "source/tests/quality/test_linux_document_recorder.py": "52b0bb36faee5fff5f240ac74a45fd64c44edd8d42c3cc4f32b61cd18fb36cf4",
+      "source/tests/quality/test_linux_quality_receipt.py": "9189ad2cbcdbc4b8aabed5aa9920d61d5b2c9b510511bfaf785e29ea4ebfdef3",
+      "source/tests/quality/test_linux_recorder_contract.py": "7fa2d55ff6c17b7b5e28e26032b4c6ddef6ad9afda2c52d8dab6f70757a92c9c",
+      "suite-contract.json": "113d7a64298670a82ba8e73e2a8db04c508f85fa79f2f53b63d752326df1fd2a"
+    }
+  },
+  "state": "tests_observed",
+  "steps": [
+    {
+      "index": 0,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "image",
+        "inspect",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:02.418532+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "create",
+        "--name",
+        "v4-linux-docker-absence-20261207-author-input",
+        "--label",
+        "v4.operation=v4-linux-docker-absence-20261207-author-input",
+        "--label",
+        "v4.setup.nonce=426c19b645fc4074968c1704ee9026ba",
+        "--pull=never",
+        "--network=none",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:02.489243+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "9159d61c64721044918774a4bb5aa3d0d4c07e46080f558bcd85d416e53f43d9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "inspect",
+        "f353406ccf8ff2c4010790d9bdf9c3d5ca481cc509af21088e7a00a9daec2a27"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:02.521364+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "2ec6e419aa79a4e74925582b6e2a73ee3ba5e8f0744a5067478f52d308452e65",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "cp",
+        "-",
+        "f353406ccf8ff2c4010790d9bdf9c3d5ca481cc509af21088e7a00a9daec2a27:/"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:02.539874+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "inspect",
+        "f353406ccf8ff2c4010790d9bdf9c3d5ca481cc509af21088e7a00a9daec2a27"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:02.564730+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "2ec6e419aa79a4e74925582b6e2a73ee3ba5e8f0744a5067478f52d308452e65",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "diff",
+        "f353406ccf8ff2c4010790d9bdf9c3d5ca481cc509af21088e7a00a9daec2a27"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:02.580727+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "317ba1fb6fd62ac2c5a0b035f5811b6e8657187d44e0b1ca7102066a8b8d2967",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 6,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "commit",
+        "f353406ccf8ff2c4010790d9bdf9c3d5ca481cc509af21088e7a00a9daec2a27"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:02.909103+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "ec5736ac6ee012d1966c20c6b605a13c04c9d78150176549b99c50f2ad7d0e94",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 7,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "image",
+        "inspect",
+        "sha256:660681e7bedc700214929b22933b710e44fdd7fa2bb30c69b8451860aead8bf1"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:03.717375+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "2c0bfd530d3a0f47ebe0e057778c993c93b59be5ef9361f47a0d066d82c62db2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 8,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "inspect",
+        "f353406ccf8ff2c4010790d9bdf9c3d5ca481cc509af21088e7a00a9daec2a27"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:03.744434+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "2ec6e419aa79a4e74925582b6e2a73ee3ba5e8f0744a5067478f52d308452e65",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 9,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "create",
+        "--name",
+        "v4-linux-docker-absence-20261207-author",
+        "--label",
+        "v4.operation=v4-linux-docker-absence-20261207-author",
+        "--pull=never",
+        "--label",
+        "v4.setup.nonce=426c19b645fc4074968c1704ee9026ba",
+        "--network=none",
+        "--read-only",
+        "--user",
+        "65534:65534",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=64",
+        "--memory=512m",
+        "--memory-swap=512m",
+        "--cpus=1",
+        "--shm-size=64m",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777",
+        "--hostname",
+        "v4-linux-docker-absence",
+        "--workdir",
+        "/tmp",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "--env",
+        "PATH=/usr/bin:/bin",
+        "--env",
+        "HOME=/tmp/home",
+        "--env",
+        "TMPDIR=/tmp",
+        "--env",
+        "LANG=C.UTF-8",
+        "--env",
+        "LC_ALL=C.UTF-8",
+        "--env",
+        "HOSTNAME=v4-linux-docker-absence",
+        "--env",
+        "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright",
+        "--env",
+        "PYTHONUNBUFFERED=1",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONNOUSERSITE=1",
+        "sha256:660681e7bedc700214929b22933b710e44fdd7fa2bb30c69b8451860aead8bf1",
+        "-I",
+        "-B",
+        "/input/container-preflight.py",
+        "a4bea124497e35791bb5344e2d77b26a422a858e67e3fd064ff225680008d26d"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:03.761490+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "5b3435276159920ff51112046fbd62938e0dd814cd21ddfb405c26c31b326ae9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 10,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "inspect",
+        "48a2c6f47dc5b8a9d518d4a16dfe0865913e4bb62860d40332f8169f4cc13a8c"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:03.793394+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "337c7d7eaff5ba0437f82f3bd3cc380002ca224ff662602a0c4eeaaf7327711c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 11,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "inspect",
+        "48a2c6f47dc5b8a9d518d4a16dfe0865913e4bb62860d40332f8169f4cc13a8c"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:03.811760+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "337c7d7eaff5ba0437f82f3bd3cc380002ca224ff662602a0c4eeaaf7327711c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 12,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "start",
+        "--attach",
+        "48a2c6f47dc5b8a9d518d4a16dfe0865913e4bb62860d40332f8169f4cc13a8c"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:03.829413+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "3d7e04e09b44895a43d4c975fbce2bb2de459112a56658cc4dbc1e6d1c5697a5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 13,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "inspect",
+        "48a2c6f47dc5b8a9d518d4a16dfe0865913e4bb62860d40332f8169f4cc13a8c"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:09.746663+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "b24c365ffdf8c52b76a0062875885408a93bec83f82bb324b8fbb8306a3f22a0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 14,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "inspect",
+        "48a2c6f47dc5b8a9d518d4a16dfe0865913e4bb62860d40332f8169f4cc13a8c"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:09.766931+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "b24c365ffdf8c52b76a0062875885408a93bec83f82bb324b8fbb8306a3f22a0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 15,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "rm",
+        "48a2c6f47dc5b8a9d518d4a16dfe0865913e4bb62860d40332f8169f4cc13a8c"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:09.785883+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "5b3435276159920ff51112046fbd62938e0dd814cd21ddfb405c26c31b326ae9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 16,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "inspect",
+        "f353406ccf8ff2c4010790d9bdf9c3d5ca481cc509af21088e7a00a9daec2a27"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:09.807844+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "2ec6e419aa79a4e74925582b6e2a73ee3ba5e8f0744a5067478f52d308452e65",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 17,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "rm",
+        "f353406ccf8ff2c4010790d9bdf9c3d5ca481cc509af21088e7a00a9daec2a27"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:09.826537+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "9159d61c64721044918774a4bb5aa3d0d4c07e46080f558bcd85d416e53f43d9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 18,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "image",
+        "inspect",
+        "sha256:660681e7bedc700214929b22933b710e44fdd7fa2bb30c69b8451860aead8bf1"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:09.848921+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "2c0bfd530d3a0f47ebe0e057778c993c93b59be5ef9361f47a0d066d82c62db2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 19,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "image",
+        "rm",
+        "sha256:660681e7bedc700214929b22933b710e44fdd7fa2bb30c69b8451860aead8bf1"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T05:36:09.872775+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "86353c059641c04d2d7bd43f4eb2bb2ef13583e9457d752949a74140e4772c31",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cid": "48a2c6f47dc5b8a9d518d4a16dfe0865913e4bb62860d40332f8169f4cc13a8c",
+  "seed_cid": "f353406ccf8ff2c4010790d9bdf9c3d5ca481cc509af21088e7a00a9daec2a27",
+  "derived_image": "sha256:660681e7bedc700214929b22933b710e44fdd7fa2bb30c69b8451860aead8bf1",
+  "ownership_nonce": "426c19b645fc4074968c1704ee9026ba",
+  "tests_passed": true,
+  "cleanup_confirmed": true,
+  "stopped_observed": true,
+  "candidate_host_imported": false,
+  "archive_sha256": "a3f1b58f4d8b0454ca68e90b95c5456232561af6c71723b66e1bde76b7e17857",
+  "seed_create_intent": true,
+  "seed_diff": [
+    "A /input",
+    "A /input/absence-validation-harness.py",
+    "A /input/container-preflight.py",
+    "A /input/dependency-contract.json",
+    "A /input/input-manifest.json",
+    "A /input/readonly-sentinel.txt",
+    "A /input/source",
+    "A /input/source/candidate",
+    "A /input/source/candidate/control.py",
+    "A /input/source/candidate/postprocess-runner.py",
+    "A /input/source/candidate/test_absence.py",
+    "A /input/source/framework",
+    "A /input/source/framework/lite",
+    "A /input/source/framework/lite/quality_handoff.py",
+    "A /input/source/framework/lite/__init__.py",
+    "A /input/source/framework/lite/linux_quality_capsule.py",
+    "A /input/source/framework/lite/linux_quality_handoff.py",
+    "A /input/source/framework/quality",
+    "A /input/source/framework/quality/linux_receipt_collector.py",
+    "A /input/source/framework/quality/collector.py",
+    "A /input/source/framework/quality/gate.py",
+    "A /input/source/framework/quality/linux_contract.py",
+    "A /input/source/framework/quality/linux_document_recorder.py",
+    "A /input/source/schemas",
+    "A /input/source/schemas/evidence.schema.json",
+    "A /input/source/scripts",
+    "A /input/source/scripts/run_worker_demo.py",
+    "A /input/source/tests",
+    "A /input/source/tests/quality",
+    "A /input/source/tests/quality/test_linux_absence_protocol.py",
+    "A /input/source/tests/quality/test_linux_document_recorder.py",
+    "A /input/source/tests/quality/test_linux_quality_receipt.py",
+    "A /input/source/tests/quality/test_linux_recorder_contract.py",
+    "A /input/suite-contract.json"
+  ],
+  "seed_never_started_observed": true,
+  "test_create_intent": true,
+  "boundary_inspect_passed": true,
+  "container_attach_exit_code": 0,
+  "exit_observation": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-07T05:36:03.851727096Z",
+    "FinishedAt": "2026-12-07T05:36:09.727087543Z"
+  },
+  "receipt": {
+    "absence_external_case_count": 16,
+    "absence_product_case_count": 8,
+    "actual_case_container_execution": false,
+    "aggregation_api_exercised": true,
+    "browser_execution": false,
+    "captured_stderr": "",
+    "captured_stdout": "",
+    "cleanup_confirmed": true,
+    "collector_execution": true,
+    "dependency_origins": {
+      "attr": "/usr/local/lib/python3.12/dist-packages/attr/__init__.py",
+      "attrs": "/usr/local/lib/python3.12/dist-packages/attrs/__init__.py",
+      "jsonschema": "/usr/local/lib/python3.12/dist-packages/jsonschema/__init__.py",
+      "jsonschema_specifications": "/usr/local/lib/python3.12/dist-packages/jsonschema_specifications/__init__.py",
+      "referencing": "/usr/local/lib/python3.12/dist-packages/referencing/__init__.py",
+      "rpds": "/usr/local/lib/python3.12/dist-packages/rpds/__init__.py",
+      "typing_extensions": "/usr/local/lib/python3.12/dist-packages/typing_extensions.py"
+    },
+    "elapsed_seconds": 5.785,
+    "engineering_accepted": false,
+    "errors": 0,
+    "execution_admitted": false,
+    "expected_failures": 0,
+    "failed": 0,
+    "finalizer_scope": "exact_finally_AST_with_fake_dependencies_not_complete_main",
+    "fixture_actual_execution": false,
+    "format": "v4-linux-docker-absence/1",
+    "gate_api_exercised": true,
+    "gate_execution": true,
+    "generic_worker_admitted": false,
+    "http_execution": false,
+    "input_hashes_unchanged": true,
+    "installation_performed": false,
+    "original_regression_case_count": 65,
+    "passed": 89,
+    "provider_live": false,
+    "raw_failure_tracebacks": [],
+    "raw_failure_tracebacks_truncated": false,
+    "raw_output_limit_bytes_per_stream": 16384,
+    "real_checker_execution": false,
+    "recorder_api_case_count": 20,
+    "recorder_api_exercised": true,
+    "recorder_daemon_effects": false,
+    "recorder_execution": false,
+    "remaining_children_gone": true,
+    "skipped": 0,
+    "source_module_origins": {
+      "framework.lite": "source/framework/lite/__init__.py",
+      "framework.lite.linux_quality_capsule": "source/framework/lite/linux_quality_capsule.py",
+      "framework.lite.linux_quality_handoff": "source/framework/lite/linux_quality_handoff.py",
+      "framework.lite.quality_handoff": "source/framework/lite/quality_handoff.py",
+      "framework.quality.collector": "source/framework/quality/collector.py",
+      "framework.quality.gate": "source/framework/quality/gate.py",
+      "framework.quality.linux_contract": "source/framework/quality/linux_contract.py",
+      "framework.quality.linux_receipt_collector": "source/framework/quality/linux_receipt_collector.py",
+      "scripts.run_worker_demo": "source/scripts/run_worker_demo.py"
+    },
+    "source_scope": "exact_absence_bytes_and_synthetic_recorder_v1_v2_receipts_gate",
+    "source_sha": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "synthetic_daemon_only": true,
+    "synthetic_receipt_case_count": 29,
+    "synthetic_v2_case_count": 16,
+    "temporary_fixture_cleanup": true,
+    "test_count": 89,
+    "unexpected_successes": 0,
+    "unit_cases": [
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_attach_completion_after_original_expiry_is_unknown",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_capture_eof_wait_uses_original_expiry_and_late_exit_stays_unknown",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_capture_truncation_cannot_produce_terminal_even_with_cleanup",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_cleanup_failure_keeps_unknown_and_no_terminal",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_final_registration_cannot_extend_original_window",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_image_contains_fixed_subject_and_placeholder_not_real_plan_or_receipts",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_nonzero_checker_exit_is_complete_observation_not_acceptance",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_original_expiry_refuses_before_prepare_without_new_intent",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_owner_stop_blocks_new_effect_but_cleanup_is_still_allowed",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_persistence_failure_prevents_next_daemon_effect",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_prepare_real_intent_and_fourteen_raw_steps",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_prepare_revalidation_rejects_empty_steps_even_after_explicit_repin",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_prepare_revalidation_requires_original_raw_files",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_record_is_single_use_no_new_identity_after_complete",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_record_real_producer_original_raw_snapshots_and_final_operation_hash",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_unknown_attach_preserved_despite_known_container_cleanup",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_unknown_case_create_only_reconciles_original_name_no_second_create",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_unknown_create_seed_preserves_original_identity_and_refuses_reprepare",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_wrong_external_pin_has_zero_daemon_effects",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_wrong_fixed_checker_even_repinned_manifest_is_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_complete_wrong_output_still_fails_independent_oracle",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_created_and_stopped_must_keep_same_original_cid_creation_and_config",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_created_running_nonzero_pid_and_started_timestamp_are_not_preserved_created",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_created_then_real_shaped_stopped_passes_without_running_observation",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_derived_image_wrong_layer_or_configuration_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_explicit_v2_plan_single_case_and_v1_default_refuses_upgrade",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_external_final_registration_must_keep_original_window_and_trust",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_gate_rereads_preparation_raw_bytes_and_manifest",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_image_payload_role_hash_and_subject_binding_cannot_be_replaced",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_original_preparation_unknown_or_other_image_refused_after_repin",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_original_prepare_steps_unknown_missing_eof_and_duplicate_are_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_python_archive_over_four_mib_is_bounded_and_original_member_is_verified",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_record_operation_unknown_and_raw_capture_disagreement_refuse_aggregation",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_unknown_case_preserves_original_aggregation_and_refuses_replay",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_v1_and_v2_raw_record_formats_cannot_be_mixed",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_v2_refuses_extra_case_or_nonempty_stdin",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_boundary_host_access_or_privilege_drift_refused_even_with_updated_hash",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_boundary_identity_and_environment_not_asserted_by_trusted_flag",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_candidate_trust_file_and_own_pin_cannot_replace_external_gate_pin",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_case_identity_operation_command_and_host_path_substitution_rejected",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_case_receipts_cannot_be_transplanted_between_two_registered_cases",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_changed_oracle_and_untrusted_self_asserted_flags_do_not_supply_review",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_complete_synthetic_receipt_reaches_real_gate_without_spawning_or_acceptance",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_completed_aggregation_cannot_overwrite_original_receipt",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_darwin_plan_entry_collector_and_schema_branch_still_reject_linux",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_empty_skipped_optional_duplicate_and_nonzero_exit_cases_rejected",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_every_external_pin_and_original_oracle_identity_is_required",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_explicit_linux_profile_fixed_paths_and_original_files_cannot_drift",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_detects_forged_outcome_and_cannot_accept_linux_as_darwin",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_rechecks_original_records_instead_of_trusting_aggregated_summary",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_rejects_actual_trust_plan_evidence_or_aggregation_change_during_read",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_independent_oracle_mismatch_is_failed_not_passed_or_unverifiable",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_links_and_hardlinks_in_original_records_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_duplicate_conflicting_and_unknown_record_files_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_terminal_preserves_unknown_aggregation_and_never_retries",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_unknown_or_unfinished_stream_cleanup_is_not_stopped_evidence",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_no_stopped_object_running_oom_or_wrong_original_cid_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_nonzero_observed_exit_with_confirmed_stop_is_failed",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_plan_preserves_original_binding_and_independent_expected_output",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_raw_log_hash_length_truncation_and_cross_channel_change_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_registered_nonobject_plan_returns_unverifiable_without_attribute_error",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_runtime_domain_recorder_and_original_run_pin_mismatch_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_two_sequential_original_cases_have_distinct_identities_and_pass_gate",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_unknown_terminal_and_failed_output_collection_are_not_complete",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_wrong_plan_pin_cannot_start_aggregation",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_absence_protocol.LinuxAbsenceProtocolTests.test_both_helpers_accept_only_two_exact_container_dialects",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_absence_protocol.LinuxAbsenceProtocolTests.test_producer_current_raw_receipt_and_v2_gate_keep_exact_bytes",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_absence_protocol.LinuxAbsenceProtocolTests.test_producer_legacy_raw_receipt_and_v2_gate_remain_compatible",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_absence_protocol.LinuxAbsenceProtocolTests.test_producer_near_match_preserves_unknown_and_original_error_without_terminal",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_absence_protocol.LinuxAbsenceProtocolTests.test_typed_exit_stdout_id_and_full_error_line_reject_near_matches",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_absence_protocol.LinuxAbsenceProtocolTests.test_v1_and_v2_consumers_reject_unknown_exit_eof_wrong_id_and_error_aliases",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_absence_protocol.LinuxAbsenceProtocolTests.test_v1_consumes_current_and_legacy_without_normalizing_cleanup",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_absence_protocol.LinuxAbsenceProtocolTests.test_valid_dialect_replacement_cannot_bypass_v2_original_raw_log_hash",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_absence.AbsenceTests.test_cleanup_boolean_absence_is_unknown",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_absence.AbsenceTests.test_cleanup_current_helper_seed_and_image",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_absence.AbsenceTests.test_cleanup_image_substring_decoy_rejected",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_absence.AbsenceTests.test_cleanup_legacy_preserved",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_absence.AbsenceTests.test_cleanup_wrong_container_retains_image",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_absence.AbsenceTests.test_current_and_legacy_container",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_absence.AbsenceTests.test_current_and_legacy_image",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_absence.AbsenceTests.test_exit_code_is_exact_integer_one",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_absence.AbsenceTests.test_original_identity_and_shape",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_absence.AbsenceTests.test_retire_current_all_three_absence_calls",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_absence.AbsenceTests.test_retire_each_boolean_exit_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_absence.AbsenceTests.test_retire_each_wrong_identity_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_absence.AbsenceTests.test_retire_legacy_preserved",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_absence.AbsenceTests.test_stderr_no_normalization_or_substrings",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_absence.AbsenceTests.test_stdout_exact_bytes",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_absence.AbsenceTests.test_unobserved_case_variant_rejected",
+        "outcome": "passed",
+        "passed": true
+      }
+    ],
+    "worker_execution_scope": "none"
+  },
+  "preflight": {
+    "candidate_loaded": false,
+    "checks": {
+      "assigned_addresses_only_loopback": true,
+      "bounded_directory_entries": true,
+      "bounded_total_input": true,
+      "bounded_writable_tmpfs_types": true,
+      "dependency_bytes_match_cached_wheels": true,
+      "dependency_directory_no_links": true,
+      "dependency_file_count_bounded": true,
+      "dependency_paths_fixed": true,
+      "dependency_payload_exact_set": true,
+      "dependency_site_canonical": true,
+      "dependency_versions_match_cached_wheels": true,
+      "effective_caps_zero": true,
+      "exact_input_hashes": true,
+      "exact_recursive_input_set": true,
+      "explicit_clean_environment": true,
+      "fixed_dependency_contract": true,
+      "fixed_directory_shape": true,
+      "fixed_entry_and_manifest_pin": true,
+      "fixed_nonroot_identity": true,
+      "fixed_readonly_sentinel": true,
+      "host_paths_and_sockets_absent": true,
+      "inputs_still_fixed": true,
+      "ipv4_route_header": true,
+      "ipv4_routes_only_lo": true,
+      "ipv6_route_shape": true,
+      "ipv6_routes_only_lo": true,
+      "linux_runtime": true,
+      "literal_connect_unreachable": true,
+      "manifest_fixed_required_files": true,
+      "manifest_fixed_scope": true,
+      "manifest_hash_shape": true,
+      "manifest_pinned": true,
+      "manifest_safe_paths": true,
+      "manifest_shape": true,
+      "no_credential_variables": true,
+      "no_host_home_mountpoints": true,
+      "no_linked_input_directories": true,
+      "no_new_privileges": true,
+      "no_unknown_input_files": true,
+      "preflight_only_self_pid_one": true,
+      "proc_dev_16_unsigned_counters": true,
+      "proc_dev_headers": true,
+      "proc_dev_row_shape": true,
+      "proc_dev_unique_names": true,
+      "proc_only_lo_or_observed_idle_tunnels": true,
+      "root_and_input_readonly": true,
+      "sentinel_denied_unchanged": true
+    },
+    "chromium_inner_sandbox_verified": false,
+    "failure": null,
+    "format": "v4-linux-docker-absence-container-preflight/1",
+    "native_boundary_admitted": false,
+    "nested_namespace_tested": false,
+    "observations": {
+      "architecture": "aarch64",
+      "assigned_addresses": [
+        {
+          "address": "127.0.0.1",
+          "interface": "lo"
+        },
+        {
+          "address": "::1",
+          "interface": "lo"
+        }
+      ],
+      "dependency_contract_sha256": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+      "dependency_files_checked": 118,
+      "dependency_versions": {
+        "attrs": "25.4.0",
+        "jsonschema": "4.25.1",
+        "jsonschema-specifications": "2025.9.1",
+        "referencing": "0.36.2",
+        "rpds-py": "0.27.1",
+        "typing_extensions": "4.16.0"
+      },
+      "environment_names": [
+        "HOME",
+        "HOSTNAME",
+        "LANG",
+        "LC_ALL",
+        "PATH",
+        "PLAYWRIGHT_BROWSERS_PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONNOUSERSITE",
+        "PYTHONUNBUFFERED",
+        "TMPDIR"
+      ],
+      "gid": 65534,
+      "ipv4_routes": [],
+      "ipv6_routes": [
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000001",
+          "80",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00000000",
+          "00000002",
+          "00000000",
+          "80200001",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ]
+      ],
+      "literal_connect_result": "ENETUNREACH",
+      "pid": 1,
+      "platform": "linux",
+      "preflight_visible_pids": [
+        "1"
+      ],
+      "proc_counters": {
+        "erspan0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gretap0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6tnl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "lo": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "sit0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "tunl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "python": "3.12.3",
+      "sentinel_write_error": "EACCES",
+      "uid": 65534,
+      "writable_mountpoints": [
+        "/tmp",
+        "/dev/shm"
+      ]
+    },
+    "passed": true
+  },
+  "inputs_unchanged": true,
+  "cleanup": {
+    "v4-linux-docker-absence-20261207-author": {
+      "cid": "48a2c6f47dc5b8a9d518d4a16dfe0865913e4bb62860d40332f8169f4cc13a8c",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-linux-docker-absence-20261207-author-input": {
+      "cid": "f353406ccf8ff2c4010790d9bdf9c3d5ca481cc509af21088e7a00a9daec2a27",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:660681e7bedc700214929b22933b710e44fdd7fa2bb30c69b8451860aead8bf1",
+      "removed": true
+    }
+  },
+  "finished_at": "2026-12-07T05:36:09.894755+00:00"
+}

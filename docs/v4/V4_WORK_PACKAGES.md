@@ -3226,6 +3226,40 @@ SOURCE GO不会自动改运行pins或重试。
 ```
 <!-- /v4-continuation-ready-archived -->
 
+## 16.89 2026-12-07：修订absence协议89项双轮通过，回到原bootstrap准确准入
+
+准确c544807源码完成作者/非作者各89/89（65原回归+8新产品+16新外层），零失败/错误/跳过。
+实际UTC作者05:36:02.414446–09.894755，独立05:37:20.344206–27.770814；
+每轮47preflight、118缓存依赖、23输入核对一致，20外层daemon步骤与40rawstreams保全，
+原CID/nonce、未启动seed、stopped/PID0与删除返回独立核对，内外清理确认、无unknown。
+未做新的删除后absence inspect，不把模拟诊断当成真实daemon不存在观察。
+
+实际producer/collector/Gate API处理合成记录，ownedGit只在隔离域；5helper测试仅抽出准确finally。
+没有真实recorder CLI/checker/case/bootstrap、原网站/卷或Store签认。
+见[实际结果](evidence/linux-docker-absence-20261207/runtime/README.md)、
+[非作者复跑](evidence/linux-docker-absence-20261207/runtime/independent-final/REPORT.md)。
+公开副本的home脱敏与raw/public哈希分列，执行前prepared快照不改写为执行结果。
+
+修订bootstrap后继包已另行冻结并作非作者SOURCE准备审查：control d7d270d5、helper ac3f33e0、
+recorder49f6d570，22输入manifest f5dbc4d7，仅linux_contract一份payload更新，其余21份逐字不变。
+原cde/bb80/864/c0f0包和BLOCK记录保持；不是把旧运行包重新标GO。
+见[后继包](evidence/linux-docker-absence-20261207/bootstrap-successor/README.md)与
+[明确运行意向](evidence/linux-docker-absence-20261207/bootstrap-successor/NEXT-BOOTSTRAP-INTENT.json)。
+模板仍不可激活、动态外部review/configpins为空，原run/case/phase/slot/目标路径不换，
+没有T/config/operation创建、recorder promotion或prepare900s开始/续期。
+
+台账将validation记accepted，将原bootstrap工作项显式换为“修订包的准确宿主副本/运行边界审查”ready。
+旧包仍BLOCK；当前SOURCE准备和89方法GO不等于真实bootstrap准入。
+后继先查原槽/unknown与准确pins，非作者准确runtime审查后才一次原bootstrap，
+获得11份真实输出、Git/Python观察及清理证据；不进入真实recorder/quality执行。
+本次没有新增task/归档或更改授权预算。live32=27done/4blocked/1ready；
+加五条历史单行共37项32done，不是产品完成率。原M5/B1与原bootstrap失败准入证据保持。
+
+Advisor7471990753的旧包BLOCK与7471992032的SOURCE限定GO已对账，前项query0/1未知metadata未补造。
+两条实际通知05:40进入模型后ACK；此前前台读评论不冒称模型ACK。
+04:40自然轮249评论未变选中验证；随后usage-limit中断，Owner前台恢复指令后实际完成双轮。
+这不是无人干预额度恢复证据；#15、完整Lite/S15及真实Worker前端仍未验收。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4061,8 +4095,8 @@ SOURCE GO不会自动改运行pins或重试。
     {
       "id": "wp303-linux-quality-bootstrap-runtime",
       "wp_id": "WP-303",
-      "status": "blocked",
-      "state": "blocked",
+      "status": "ready",
+      "state": "ready",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
@@ -4071,24 +4105,29 @@ SOURCE GO不会自动改运行pins或重试。
         "wp303-linux-docker-absence-source",
         "wp303-linux-docker-absence-validation"
       ],
-      "next_action": "Execute only the original fixed bootstrap slice prepared in runtime/NEXT-BOOTSTRAP-INTENT.json AFTER non-author exact host-copy/controller/input/domain review. Verify original fixed T/config/operation/helper slot unused and reconcile all unknowns; no replacement IDs/roots. Freeze outside stdlib control cde731e6570f1a320df5e8e495928085eb1e505e04daccbe6f743e7b16fd3278 and helper bb80f8769a115b10cf1d2a16e4f423c28ebeef8cbb05ad54ea334650cefc1d4c,22 bootstrap inputs c0f0a3090c75e9eeb96825069ace3bceb675f9e06675f2b0baff77b4ae6c88f5, exact cached image/binaries and empty credential-free configuration; external review/config pins must be real and retained, not self-approval. Invoke original bootstrap once in reviewed no-network/no-host-mount/no-host-port/nonroot readonly helper; only actual existing Linux capsule builder and owned fixed Git, no checker. Preserve11original output bytes/hashes, rawGit commit/tree/commands, Python binary/version, original phase/CIDs/logs/cleanup; non-author independently verify against preserved capture/binding/independent oracle. Stop on unknown without retry. This precedes and does NOT start/renew prepare900s or generate final plan/domain/trust. No recorder prepare/record, case/checker/canaries, handoff/aggregate/Gate, original volume/website, SSH/provider/new model session, pull/install/permissions/fees/main merge/release or Store signing/acceptance. Previous20method GO is not bootstrap admission.",
+      "next_action": "Execute only the original unused bootstrap slot with the explicitly corrected package in linux-docker-absence-20261207/bootstrap-successor/NEXT-BOOTSTRAP-INTENT.json AFTER non-author exact host-copy/controller/input/domain pre-execution review. Old cde/bb80/c0f0 package stays BLOCK and immutable; no implicit pin replacement. Verify original fixed T/config/operation/helper slot unused and reconcile all unknowns; no replacement IDs/roots. New outside stdlib control d7d270d5fce7c5c247a9d418294d616f90e5e714cb8eba91227775c08c7ff6d3, helper ac3f33e0454d55785178f32bd4cecb7678cc6be0b8c5514152eb8ecdb1792d42, corrected22manifest f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3; only linux_contract payload changed, original21payloads/oracle remain byte-identical. Verify exact cached image/binaries and empty credential-free config; external review/config pins must be real, not template nulls or self-approval. Invoke bootstrap once in reviewed no-network/no-host-mount/no-host-port/nonroot readonly helper, actual existing Linux capsule builder and owned fixed Git only. Preserve11original output bytes/hashes, rawGit commit/tree/commands, Python binary/version, original phase/CIDs/logs/cleanup; non-author verify against preserved capture/binding/independent oracle. Stop on unknown without retry. No recorder promotion/prepare/record, case/checker/canaries, handoff/aggregate/Gate, original volume/website, SSH/provider/new model session/pull/install/permissions/fees/main merge/release/Store acceptance. Bootstrap precedes and does NOT start/renew prepare900s or finalplan/domain/trust.89mock/API GO and successor SOURCE-preparation GO are not actual bootstrap admission.",
       "acceptance": [
-        "Non-author exact runtime review binds original fixed paths/controller22inputs/cached image and actual no-credential isolation before bootstrap; original phase is unused and unknowns reconciled",
-        "One real bootstrap preserves original Linux capsule/Git/Python observations and11outputs with non-author independent verification, original IDs/rawlogs/cleanup; no renewed or replacement scope",
-        "No recorder/case/checker/Gate or prepare900s activation; actual dynamic outputs remain observations only and no Store engineering acceptance"
+        "Non-author exact corrected host-copy/controller/input/domain review before any activation, with original unused slot and all unknowns reconciled; old package BLOCK retained",
+        "Single original bootstrap produces11real original output files with rawGit object/commands and Python observation; exact input hashes and all cleanup independently checked",
+        "No candidate host import, real recorder/checker/case/Gate, original service/volume, final plan/domain/trust or preparation-window start/renewal; preserve unknown IDs and stop on uncertainty"
       ],
-      "updated_at": "2026-12-07T04:34:36.915432+00:00",
-      "blocked_reason": "Project Lead: original bb80/cde bootstrap remains NOT_ADMITTED. Exact c544807 SOURCE correction is accepted but unexecuted. Need corrected isolated89-method validation, then separately frozen corrected host-copy/controller/input/domain pre-execution review. Historical22input pins are not updated implicitly. Preserve original unused IDs/slot/unknowns/window; no Owner decision required.",
+      "updated_at": "2026-12-07T05:43:59.323659+00:00",
+      "blocked_reason": "",
       "progress": {
-        "checkpoint": "9d28462177961d72d65d0238ac98997fc7aa2e40",
-        "milestone": "Actual readonly cache/original-name/CID/image observations and independent pre-execution review expose deterministic cleanup format mismatch. Original install/config/T/phase unused;0candidate runs/0Docker write effects. Initial read-query metadata omission retained honestly. Next is narrow SOURCE correction, not executing old bb80.",
+        "checkpoint": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+        "milestone": "Original old-package BLOCK preserved in16.87; explicit corrected source c544807 now independently89/89 and successor preparation reviewed. Same original unused slot is ready only for exact new host-copy/runtime review, not yet execution-admitted. Historical cde/bb80/864/c0f0 unchanged, no activeconfig/T/operation or preparewindow.",
         "evidence_refs": [
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/README.md",
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/DAEMON-READONLY.json",
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/CALLSITES-READONLY.json",
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/independent-initial/REPORT.md",
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/proposed-bb80/INSTALL-RUN-MANIFEST.json",
-          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/pulse/README.md"
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/pulse/README.md",
+          "docs/v4/evidence/linux-docker-absence-20261207/runtime/README.md",
+          "docs/v4/evidence/linux-docker-absence-20261207/runtime/independent-final/REPORT.md",
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/README.md",
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/NEXT-BOOTSTRAP-INTENT.json",
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/independent/REPORT.md"
         ]
       }
     },
@@ -4125,8 +4164,8 @@ SOURCE GO不会自动改运行pins或重试。
     {
       "id": "wp303-linux-docker-absence-validation",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
@@ -4139,16 +4178,17 @@ SOURCE GO不会自动改运行pins或重试。
         "Author and independent actual isolated results or concrete blocker; raw failures, original hashes and cleanup preserved; mock observations distinguished from real daemon/bootstrap",
         "Bootstrap remains blocked until separately corrected exact runtime admission, historical pins and original slot/unknown identities/window preserved"
       ],
-      "updated_at": "2026-12-07T04:34:36.915432+00:00",
+      "updated_at": "2026-12-07T05:43:59.323659+00:00",
       "blocked_reason": "",
       "progress": {
         "checkpoint": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
-        "milestone": "Non-author exact SOURCE GO only;24new+65affected regression methods are NOT_RUN on corrected source. Concrete isolated validation successor registered under existing OD09.",
+        "milestone": "Author and non-author each89/89 actual isolated tests,0fail/error/skip,47preflight118cached deps23unchanged inputs; original raw logs/stop/removal preserved, no unknown. Actual synthetic producer/collector/Gate APIs and ownedGit only,5finalizer partial tests. Corrected bootstrap SOURCE successor prepared separately; no actual bootstrap or activation.",
         "evidence_refs": [
-          "docs/v4/evidence/linux-docker-absence-20261207/README.md",
-          "docs/v4/evidence/linux-docker-absence-20261207/SOURCE-MANIFEST.json",
-          "docs/v4/evidence/linux-docker-absence-20261207/independent/REPORT.md",
-          "docs/v4/evidence/linux-docker-absence-20261207/pulse/README.md"
+          "docs/v4/evidence/linux-docker-absence-20261207/runtime/README.md",
+          "docs/v4/evidence/linux-docker-absence-20261207/runtime/RESULTS.json",
+          "docs/v4/evidence/linux-docker-absence-20261207/runtime/independent-final/REPORT.md",
+          "docs/v4/evidence/linux-docker-absence-20261207/runtime/independent-review/REPORT.md",
+          "docs/v4/evidence/linux-docker-absence-20261207/runtime/pulse/README.md"
         ]
       }
     }
@@ -4156,7 +4196,7 @@ SOURCE GO不会自动改运行pins或重试。
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "47c23313f157655f013ae45f52ca3511a5b816765063bd93b4a7225097932989",
+    "task_basis_sha256": "d765968e547a2b01c98c71cb726a2d535610b6b6ecb08643c5f9fd384d24d128",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4186,7 +4226,10 @@ SOURCE GO不会自动改运行pins或重试。
       "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/independent-initial/REPORT.md",
       "docs/v4/evidence/linux-docker-absence-20261207/README.md",
       "docs/v4/evidence/linux-docker-absence-20261207/SOURCE-MANIFEST.json",
-      "docs/v4/evidence/linux-docker-absence-20261207/independent/REPORT.md"
+      "docs/v4/evidence/linux-docker-absence-20261207/independent/REPORT.md",
+      "docs/v4/evidence/linux-docker-absence-20261207/runtime/README.md",
+      "docs/v4/evidence/linux-docker-absence-20261207/runtime/independent-final/REPORT.md",
+      "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/independent/REPORT.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -4209,13 +4252,14 @@ SOURCE GO不会自动改运行pins或重试。
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/pulse/README.md",
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/pulse/README.md",
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/pulse/README.md",
-          "docs/v4/evidence/linux-docker-absence-20261207/pulse/README.md"
+          "docs/v4/evidence/linux-docker-absence-20261207/pulse/README.md",
+          "docs/v4/evidence/linux-docker-absence-20261207/runtime/pulse/README.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Actual no-new-comment finite task selection, native new turn/ACK and delivery recorded on Dec6. Keep broker explicit start-acceptance absence distinct. Remaining candidate promotion/rollback, quota/recovery and complete S15 need actual exact-boundary review/execution evidence; original31 candidate tests remain NOT_RUN.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "04:25natural pulse on248unchanged comments selected sourcefix, modelACK then actual source delivery/review. Broker queued precedence is not explicitstart. Exactvalidation next; complete engineering/quota/S15 remain open.",
+          "condition": "04:40natural pulse on249unchanged comments ACKed, preexecution review followed by usage-limit interruption. Owner foreground resume preceded actual89/89 dual-run delivery. Not unattended quota-recovery proof; brokerbusy/noexplicitstart, complete S15 still open.",
           "not_before": null
         },
         "task_ids": [
@@ -4300,13 +4344,16 @@ SOURCE GO不会自动改运行pins或重试。
           "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/independent-initial/REPORT.md",
           "docs/v4/evidence/linux-docker-absence-20261207/README.md",
           "docs/v4/evidence/linux-docker-absence-20261207/SOURCE-MANIFEST.json",
-          "docs/v4/evidence/linux-docker-absence-20261207/independent/REPORT.md"
+          "docs/v4/evidence/linux-docker-absence-20261207/independent/REPORT.md",
+          "docs/v4/evidence/linux-docker-absence-20261207/runtime/README.md",
+          "docs/v4/evidence/linux-docker-absence-20261207/runtime/independent-final/REPORT.md",
+          "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/independent/REPORT.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Same-project live resources and original-volume local upgrade are now independently validated/delivered with5actualhost observations. Remaining full console needs real Ubuntu CLI and Linux independent quality/Gate; finite synthetic expired-authority view is not completeAlpha. No repeat blanket permission or user component assembly.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Exact Docker absence SOURCE c544807 independently accepted;24new prepared/65unchanged not run on newsource. Need isolated89method validation then corrected original bootstrap runtime/input review. Original slot unused, website unchanged, preparewindow not started.",
+          "condition": "Exact corrected absence source passed89/89 author and independent. Corrected22-input bootstrap package prepared/reviewed with21payloads unchanged; original slot remains unused. Next exact hostcopy/runtime review then one bootstrap, not full quality/case or frontend acceptance.",
           "not_before": null
         },
         "task_ids": [

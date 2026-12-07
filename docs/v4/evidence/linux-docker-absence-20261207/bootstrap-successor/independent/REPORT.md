@@ -1,0 +1,13 @@
+# Independent corrected bootstrap preparation review
+
+Decision: **GO for SOURCE preparation only. Actual bootstrap remains NOT ADMITTED pending separate exact host-copy/runtime review.** Reviewer: `/root/independent_issue15`, non-author. This record is not an activation review, Owner grant or `control-review.json`.
+
+The 63-file private/public package is byte-identical and matches file manifest `5ac63331ff85e6b1a1529f6dfa5da8b752e555704a8217c7a1ddc4ad799b595b`. Revised outer control, runner and recorder match source `c5448078c19cfb6d09a6bccf04642a6ac3292d34`; all nine product files match that Git source. The new 22-input stage manifest is `f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3`. Only the linux_contract payload changed; the other 21 payloads, historical provenance, independent oracle, dependencies and postprocess harness remain byte-identical. Original cde/bb80 source and old stage manifest remain unchanged against their original Git objects.
+
+The proposal preserves original operation/run/case, target paths, bootstrap slot and pre-prepare sequencing. Its activation format is deliberately invalid and its external review, registered config and actual outputs remain null. The proposed copy table binds exact source bytes and forbids overwrite; it does not install anything. Read-only filesystem observations found the listed original installation, config, operation, helper slot, T/C and recorder targets absent at review time. This is not a daemon inventory, reservation or proof of their state at later execution.
+
+Author and independent 89/89 results remain limited to isolated mock/API validation. They do not demonstrate real bootstrap, corrected absence handling against a live daemon, recorder/checker protection, current Store authority or Gate acceptance. The old bb80 NOT_ADMITTED evidence remains valid for that old package.
+
+Before execution, independently review the exact host copy, current original slot/effects/unknown state, cached image/system dependencies and concrete isolated boundary, then issue a separate bootstrap-only external review and bind its config. Preserve original IDs and unknown records; no blind replay or replacement root. This slice must not enter prepare/record, real checker/case, aggregate/Gate, or start/renew the <=900-second window. Mid-build failure may preserve only exported outputs and bounded logs, not every container intermediate.
+
+This review used text, JSON, hashes, Git object reads and read-only filesystem metadata. Candidate imports, candidate execution and Docker calls: **0**. No source edits or promotion were performed. No unresolved blocker was found in the non-activatable preparation package.

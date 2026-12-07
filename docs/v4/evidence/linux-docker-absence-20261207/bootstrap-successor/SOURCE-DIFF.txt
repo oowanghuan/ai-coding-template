@@ -1,0 +1,401 @@
+--- historical/CONTROL-INPUT-TEMPLATE.json
++++ bootstrap-successor/CONTROL-INPUT-TEMPLATE.json
+@@ -3,9 +3,9 @@
+   "operation_id": "linux-quality-recorder-domain-20261207",
+   "run_id": "linux-document-retained-20261207",
+   "case_id": "document-acceptance",
+-  "controller_sha256": "cde731e6570f1a320df5e8e495928085eb1e505e04daccbe6f743e7b16fd3278",
+-  "recorder_sha256": "864aaa4731570d2f145e2fec7994af0a9ae4aa842a9e8099de87b84e9050d458",
+-  "postprocess_runner_sha256": "bb80f8769a115b10cf1d2a16e4f423c28ebeef8cbb05ad54ea334650cefc1d4c",
+-  "bootstrap_manifest_sha256": "c0f0a3090c75e9eeb96825069ace3bceb675f9e06675f2b0baff77b4ae6c88f5",
++  "controller_sha256": "d7d270d5fce7c5c247a9d418294d616f90e5e714cb8eba91227775c08c7ff6d3",
++  "recorder_sha256": "49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54",
++  "postprocess_runner_sha256": "ac3f33e0454d55785178f32bd4cecb7678cc6be0b8c5514152eb8ecdb1792d42",
++  "bootstrap_manifest_sha256": "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3",
+   "external_review_sha256": null
+ }
+--- historical/CONTROL-SOURCE-BINDING.json
++++ bootstrap-successor/CONTROL-SOURCE-BINDING.json
+@@ -3,8 +3,8 @@
+   "status": "SOURCE_PREPARED_NOT_RUN",
+   "files": {
+     "control.py": {
+-      "sha256": "cde731e6570f1a320df5e8e495928085eb1e505e04daccbe6f743e7b16fd3278",
+-      "bytes": 22474
++      "sha256": "d7d270d5fce7c5c247a9d418294d616f90e5e714cb8eba91227775c08c7ff6d3",
++      "bytes": 23408
+     },
+     "test_control.py": {
+       "sha256": "1c2fa4d73f2e40e6f44fc647fa2722dba51ae51c391e65d2daac70362741f059",
+@@ -15,21 +15,21 @@
+       "bytes": 7877
+     },
+     "CONTROL-INPUT-TEMPLATE.json": {
+-      "sha256": "dd45545dbc27594747583a18c4ce2d1bf54d429a5958b63a7d626c81bd02c056",
++      "sha256": "e7b32365a12844375be0f8adaeb70a1661cd8576e0c17fb5dda2470272259467",
+       "bytes": 629
+     },
+     "recorder.py": {
+-      "sha256": "864aaa4731570d2f145e2fec7994af0a9ae4aa842a9e8099de87b84e9050d458",
+-      "bytes": 39980
++      "sha256": "49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54",
++      "bytes": 40447
+     }
+   },
+-  "accepted_recorder_source_commit": "0003bbb43519a8c466fe8e01c68bbf436e7aa3ed",
++  "accepted_recorder_source_commit": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+   "recorder_promoted": false,
+   "control_promoted": false,
+   "activation_input_created": false,
+   "source_ast_passed": true,
+-  "helper_runner_sha256": "bb80f8769a115b10cf1d2a16e4f423c28ebeef8cbb05ad54ea334650cefc1d4c",
+-  "helper_bootstrap_manifest_sha256": "c0f0a3090c75e9eeb96825069ace3bceb675f9e06675f2b0baff77b4ae6c88f5",
++  "helper_runner_sha256": "ac3f33e0454d55785178f32bd4cecb7678cc6be0b8c5514152eb8ecdb1792d42",
++  "helper_bootstrap_manifest_sha256": "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3",
+   "historical_inputs_provenance_sha256": "6f87d497cdbdbc7b7c773953918efd5ade38ebe29da6f6d231eca50c0d407c3c",
+   "methods": [
+     "test_exact_hex_pin_is_accepted_without_escaped_anchor_regression",
+@@ -56,6 +56,8 @@
+     "observed_nlink": 78,
+     "guard": "Only exact root-owned, not group/other writable system Python may have multiple links; every other input is single-link."
+   },
+-  "review_verdict": "pending",
+-  "execution_admitted": false
++  "review_verdict": "pending_source_preparation_review",
++  "execution_admitted": false,
++  "historical_recorder_source_commit": "0003bbb43519a8c466fe8e01c68bbf436e7aa3ed",
++  "successor_source_commit": "c5448078c19cfb6d09a6bccf04642a6ac3292d34"
+ }
+--- historical/POSTPROCESS-SOURCE.json
++++ bootstrap-successor/POSTPROCESS-SOURCE.json
+@@ -9,8 +9,8 @@
+     },
+     {
+       "path": "postprocess-runner.py",
+-      "sha256": "bb80f8769a115b10cf1d2a16e4f423c28ebeef8cbb05ad54ea334650cefc1d4c",
+-      "bytes": 26214
++      "sha256": "ac3f33e0454d55785178f32bd4cecb7678cc6be0b8c5514152eb8ecdb1792d42",
++      "bytes": 27165
+     },
+     {
+       "path": "test_postprocess_contract.py",
+@@ -24,8 +24,8 @@
+     },
+     {
+       "path": "PRODUCT-SOURCE.json",
+-      "sha256": "6b85d285502036622a65693a5f55700c1c25afffd0a7dd0f099118400efea050",
+-      "bytes": 2130
++      "sha256": "ce5c433acf264b13c48b0f2827751f38ee352a63bbb8dcaa4b3d1962333e8959",
++      "bytes": 2315
+     },
+     {
+       "path": "dependency-contract.json",
+@@ -34,7 +34,7 @@
+     },
+     {
+       "path": "stages/bootstrap/stage-manifest.json",
+-      "sha256": "c0f0a3090c75e9eeb96825069ace3bceb675f9e06675f2b0baff77b4ae6c88f5",
++      "sha256": "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3",
+       "bytes": 3915
+     }
+   ],
+@@ -55,6 +55,7 @@
+   "host_candidate_imports": 0,
+   "bootstrap_stage_frozen": true,
+   "later_stage_manifests_pending": true,
+-  "review_verdict": "pending",
+-  "execution_admitted": false
++  "review_verdict": "pending_source_preparation_review",
++  "execution_admitted": false,
++  "successor_source_commit": "c5448078c19cfb6d09a6bccf04642a6ac3292d34"
+ }
+--- historical/PRODUCT-SOURCE.json
++++ bootstrap-successor/PRODUCT-SOURCE.json
+@@ -1,53 +1,57 @@
+ {
+   "format": "postprocess-product-source/1",
+-  "source": "2221b48f037e0a1307c9143fd6720ef4543bf441",
++  "source": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+   "files": [
+     {
+       "path": "framework/lite/__init__.py",
+       "sha256": "0fca230f3a13c7b68ac9649054bb94f905540f982d2764e0780793d12b821fdd",
+-      "git_source": "2221b48f037e0a1307c9143fd6720ef4543bf441"
++      "git_source": "c5448078c19cfb6d09a6bccf04642a6ac3292d34"
+     },
+     {
+       "path": "framework/lite/linux_quality_capsule.py",
+       "sha256": "71d9cd33c665bcd6d4c0616e5622414f351e489d17faacaa10a4cb81cf4b2ef9",
+-      "git_source": "2221b48f037e0a1307c9143fd6720ef4543bf441"
++      "git_source": "c5448078c19cfb6d09a6bccf04642a6ac3292d34"
+     },
+     {
+       "path": "framework/lite/linux_quality_handoff.py",
+       "sha256": "24d880a3fae8ca220e8d266feb2998b922a67c2caf9ee21038244b485555fa01",
+-      "git_source": "2221b48f037e0a1307c9143fd6720ef4543bf441"
++      "git_source": "c5448078c19cfb6d09a6bccf04642a6ac3292d34"
+     },
+     {
+       "path": "framework/quality/collector.py",
+       "sha256": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+-      "git_source": "2221b48f037e0a1307c9143fd6720ef4543bf441"
++      "git_source": "c5448078c19cfb6d09a6bccf04642a6ac3292d34"
+     },
+     {
+       "path": "framework/quality/linux_contract.py",
+-      "sha256": "91c02e3d8900800b8ca871cf56b61eb1193b9cd48a4e8f923fef98e03278357d",
+-      "git_source": "2221b48f037e0a1307c9143fd6720ef4543bf441"
++      "sha256": "8ae0783dc3d916c1db39876fc79b62b2da08e3b0d1f12c0618907eb04736bc13",
++      "git_source": "c5448078c19cfb6d09a6bccf04642a6ac3292d34"
+     },
+     {
+       "path": "framework/quality/linux_receipt_collector.py",
+       "sha256": "969437438b674684904893fd81e459ba7a4f91c80d095c1366d4e0169cf6101c",
+-      "git_source": "2221b48f037e0a1307c9143fd6720ef4543bf441"
++      "git_source": "c5448078c19cfb6d09a6bccf04642a6ac3292d34"
+     },
+     {
+       "path": "framework/quality/gate.py",
+       "sha256": "58af8fbafcd110f0a99428f38fc8fd3ab7edbf4c390e905e88abc346efb6e5a5",
+-      "git_source": "2221b48f037e0a1307c9143fd6720ef4543bf441"
++      "git_source": "c5448078c19cfb6d09a6bccf04642a6ac3292d34"
+     },
+     {
+       "path": "schemas/evidence.schema.json",
+       "sha256": "cbf12f8e4623f816b263eb86a10282634cfc6d951a5aabbe2734ede151bbd962",
+-      "git_source": "2221b48f037e0a1307c9143fd6720ef4543bf441"
++      "git_source": "c5448078c19cfb6d09a6bccf04642a6ac3292d34"
+     },
+     {
+       "path": "scripts/run_worker_demo.py",
+       "sha256": "e1dcf96a63994869c770ab6bb954294218d529dced2e33b095c6c114bebd63c1",
+-      "git_source": "2221b48f037e0a1307c9143fd6720ef4543bf441"
++      "git_source": "c5448078c19cfb6d09a6bccf04642a6ac3292d34"
+     }
+   ],
+-  "accepted_product_source": "0003bbb43519a8c466fe8e01c68bbf436e7aa3ed",
+-  "accepted_source_blobs_identical": true
++  "historical_accepted_product_source": "0003bbb43519a8c466fe8e01c68bbf436e7aa3ed",
++  "accepted_product_source": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
++  "historical_accepted_source_blobs_identical": true,
++  "prior_source_blobs_unchanged_except": [
++    "framework/quality/linux_contract.py"
++  ]
+ }
+--- historical/control.py
++++ bootstrap-successor/control.py
+@@ -30,7 +30,7 @@
+ RECORDER = PRODUCT / 'recorder.py'
+ PYTHON = '/usr/bin/python3'
+ PYTHON_SHA = 'ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd'
+-RECORDER_SHA = '864aaa4731570d2f145e2fec7994af0a9ae4aa842a9e8099de87b84e9050d458'
++RECORDER_SHA = '49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54'
+ DOCKER = '/usr/local/bin/docker'
+ DOCKER_TARGET = Path('/Applications/Docker.app/Contents/Resources/bin/docker')
+ DOCKER_SHA = 'd47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9'
+@@ -52,6 +52,24 @@
+ }
+ STOP = [False]
+ HASH = re.compile('[0-9a-f]{64}')
++
++
++def container_absent(code, stdout, stderr, identity):
++    """Only complete known Docker absence records for the original full CID."""
++    return (type(code) is int and code == 1 and type(identity) is str
++        and re.fullmatch('[0-9a-f]{64}', identity) is not None
++        and type(stdout) is bytes and stdout == b'[]\n' and type(stderr) is bytes
++        and stderr in (('Error: No such object: ' + identity + '\n').encode(),
++                       ('error: no such object: ' + identity + '\n').encode()))
++
++
++def image_absent(code, stdout, stderr, identity):
++    """No substring matching, normalization, or acceptance of another image."""
++    return (type(code) is int and code == 1 and type(identity) is str
++        and re.fullmatch('sha256:[0-9a-f]{64}', identity) is not None
++        and type(stdout) is bytes and stdout == b'[]\n' and type(stderr) is bytes
++        and stderr in (('Error: No such image: ' + identity + '\n').encode(),
++                       ('Error response from daemon: No such image: ' + identity + '\n').encode()))
+ 
+ 
+ def require(value):
+@@ -359,20 +377,20 @@
+                 require(value['Id']==cid and value['Config']['Labels'].get('v4.nonce')==original['nonce'])
+             require(value['State']['Running'] is False and value['State']['Pid']==0)
+             docker(journal,['rm',cid]);code,out,err=docker(journal,['inspect',cid],allowed=(1,))
+-        require(code==1 and out==b'[]\n' and err==('Error: No such object: '+cid+'\n').encode())
++        require(container_absent(code,out,err,cid))
+     _,raw,_=docker(journal,['inspect',seed]);value=one(raw);labels=value['Config']['Labels']
+     require(value['Id']==seed and value['Image']==BASE_IMAGE and labels.get('v4.operation')==op['operation_id']
+         and labels.get('v4.nonce')==op['nonce'] and labels.get('v4.payload')==op['image_payload_sha256']
+         and value['Name']=='/v4-linux-document-input-'+op['registration_sha256'][:24]
+         and value['State']['Status']=='created' and value['State']['Running'] is False
+         and value['State']['Pid']==0 and value['State']['StartedAt']=='0001-01-01T00:00:00Z')
+-    docker(journal,['rm',seed]);_,out,err=docker(journal,['inspect',seed],allowed=(1,))
+-    require(out==b'[]\n' and err==('Error: No such object: '+seed+'\n').encode())
++    docker(journal,['rm',seed]);code,out,err=docker(journal,['inspect',seed],allowed=(1,))
++    require(container_absent(code,out,err,seed))
+     _,raw,_=docker(journal,['image','inspect',image]);value=one(raw)
+     original=one(readpin(T/'preparation/derived-image.json',manifest['records']['derived-image.json']))
+     require(value['Id']==original['Id']==image and value['Config']==original['Config'] and value['RootFS']==original['RootFS'])
+-    docker(journal,['image','rm',image]);_,out,err=docker(journal,['image','inspect',image],allowed=(1,))
+-    require(out==b'[]\n' and err==('Error: No such image: '+image+'\n').encode())
++    docker(journal,['image','rm',image]);code,out,err=docker(journal,['image','inspect',image],allowed=(1,))
++    require(image_absent(code,out,err,image))
+     return dict(seed_removed=seed,image_removed=image,original_record_reclassified=False)
+ 
+ 
+--- historical/postprocess-runner.py
++++ bootstrap-successor/postprocess-runner.py
+@@ -43,6 +43,24 @@
+ 
+ def sha(data): return hashlib.sha256(data).hexdigest()
+ def now(): return datetime.now(timezone.utc).isoformat()
++
++
++def container_absent(code, stdout, stderr, identity):
++    """Only complete known Docker absence records for the original full CID."""
++    return (type(code) is int and code == 1 and type(identity) is str
++        and re.fullmatch('[0-9a-f]{64}', identity) is not None
++        and type(stdout) is bytes and stdout == b'[]\n' and type(stderr) is bytes
++        and stderr in (('Error: No such object: ' + identity + '\n').encode(),
++                       ('error: no such object: ' + identity + '\n').encode()))
++
++
++def image_absent(code, stdout, stderr, identity):
++    """No substring matching, normalization, or acceptance of another image."""
++    return (type(code) is int and code == 1 and type(identity) is str
++        and re.fullmatch('sha256:[0-9a-f]{64}', identity) is not None
++        and type(stdout) is bytes and stdout == b'[]\n' and type(stderr) is bytes
++        and stderr in (('Error: No such image: ' + identity + '\n').encode(),
++                       ('Error response from daemon: No such image: ' + identity + '\n').encode()))
+ 
+ 
+ def read_fixed(path,limit):
+@@ -360,7 +378,7 @@
+                 if code!=0:raise ValueError('original remove unconfirmed')
+                 absent,out=call(['inspect',original]);last=journal['steps'][-1]
+                 err=(run/('%02d.stderr.log'%last['index'])).read_bytes()
+-                missing=absent==1 and out==b'[]\n' and err==('Error: No such object: '+original+'\n').encode()
++                missing=container_absent(absent,out,err,original)
+                 journal['cleanup'][fallback]=dict(cid=original,stopped=stopped,removed=missing,absence_observed=missing)
+             except BaseException as exc:
+                 journal['cleanup'][fallback]=dict(removed=False,error_type=type(exc).__name__)
+@@ -377,7 +395,7 @@
+             if code!=0:raise ValueError('original derived image remove unconfirmed')
+             absent,out=call(['image','inspect',derived]);last=journal['steps'][-1]
+             err=(run/('%02d.stderr.log'%last['index'])).read_bytes()
+-            missing=absent==1 and out==b'[]\n' and b'No such image' in err and derived.encode() in err
++            missing=image_absent(absent,out,err,derived)
+             journal['cleanup']['derived_image']=dict(image=derived,removed=missing,absence_observed=missing)
+         except BaseException as exc:
+             journal['cleanup']['derived_image']=dict(removed=False,error_type=type(exc).__name__)
+--- historical/recorder.py
++++ bootstrap-successor/recorder.py
+@@ -233,6 +233,14 @@
+     save(journal,op)
+     if error: raise ValueError('original CLI effect or capture unknown')
+     return out,err,code
++
++
++def container_absent(code, stdout, stderr, cid):
++    """Recognize only original-ID inspect absence; preserve both raw dialects."""
++    return (type(code) is int and code == 1 and type(stdout) is bytes and stdout == b'[]\n'
++        and type(stderr) is bytes and type(cid) is str and re.fullmatch('[0-9a-f]{64}', cid) is not None
++        and stderr in (('error: no such object: ' + cid + '\n').encode('ascii'),
++                       ('Error: No such object: ' + cid + '\n').encode('ascii')))
+ 
+ 
+ def inspect(op, journal, logs, identity, *, image=False, label='inspect', cleanup=False):
+@@ -556,8 +564,8 @@
+         write_new(case_root/'stdout',stdout);write_new(case_root/'stderr',stderr);write_new(case_root/'stopped.json',stopped_raw)
+         removed,remove_err,remove_code=tool(op,journal,logs,'remove-case',['rm',cid],cleanup=True)
+         absent,absent_err,absent_code=tool(op,journal,logs,'confirm-case-absence',['inspect',cid],allowed=(1,),cleanup=True)
+-        require(removed== (cid+'\n').encode() and remove_err==b'' and absent==b'[]\n'
+-            and absent_err==('Error: No such object: '+cid+'\n').encode())
++        require(removed== (cid+'\n').encode() and remove_err==b''
++            and container_absent(absent_code,absent,absent_err,cid))
+         cleanup=dict(format='linux-quality-case-cleanup/2',intent_sha256=digest(canonical(intent)),cid=cid,
+             stopped_sha256=digest(stopped_raw),recorder_sha256=reg['recorder_sha256'],state='complete',
+             attach_exit_code=exit_code,stdout_eof=True,stderr_eof=True,remove_command=['rm',cid],remove_exit_code=remove_code,
+--- historical/source/framework/quality/linux_contract.py
++++ bootstrap-successor/source/framework/quality/linux_contract.py
+@@ -39,6 +39,14 @@
+ def hash_value(value):
+     require(type(value) is str and base.HASH.fullmatch(value) is not None)
+     return value
++
++
++def container_absent(code, stdout, stderr, cid):
++    """Recognize only original-ID inspect absence; preserve both raw dialects."""
++    return (type(code) is int and code == 1 and type(stdout) is bytes and stdout == b'[]\n'
++        and type(stderr) is bytes and type(cid) is str and re.fullmatch('[0-9a-f]{64}', cid) is not None
++        and stderr in (('error: no such object: ' + cid + '\n').encode('ascii'),
++                       ('Error: No such object: ' + cid + '\n').encode('ascii')))
+ 
+ 
+ def timestamp(value):
+@@ -557,9 +565,9 @@
+             and type(cleanup['remove_exit_code']) is int and cleanup['remove_exit_code'] == 0
+             and cleanup['remove_stdout'] == terminal['cid'] + '\n' and cleanup['remove_stderr'] == ''
+             and cleanup['absent_command'] == ['inspect', terminal['cid']]
+-            and type(cleanup['absent_exit_code']) is int and cleanup['absent_exit_code'] == 1
+-            and cleanup['absent_stdout'] == '[]\n'
+-            and cleanup['absent_stderr'] == 'Error: No such object: ' + terminal['cid'] + '\n')
++            and type(cleanup['absent_stdout']) is str and type(cleanup['absent_stderr']) is str
++            and container_absent(cleanup['absent_exit_code'], cleanup['absent_stdout'].encode('utf-8'),
++                cleanup['absent_stderr'].encode('utf-8'), terminal['cid']))
+         logs = {}
+         for channel in ('stdout', 'stderr'):
+             raw = reads.read(case_root / channel, base.LOG_LIMIT)
+--- historical/stages/bootstrap/payload/input/source/framework/quality/linux_contract.py
++++ bootstrap-successor/stages/bootstrap/payload/input/source/framework/quality/linux_contract.py
+@@ -39,6 +39,14 @@
+ def hash_value(value):
+     require(type(value) is str and base.HASH.fullmatch(value) is not None)
+     return value
++
++
++def container_absent(code, stdout, stderr, cid):
++    """Recognize only original-ID inspect absence; preserve both raw dialects."""
++    return (type(code) is int and code == 1 and type(stdout) is bytes and stdout == b'[]\n'
++        and type(stderr) is bytes and type(cid) is str and re.fullmatch('[0-9a-f]{64}', cid) is not None
++        and stderr in (('error: no such object: ' + cid + '\n').encode('ascii'),
++                       ('Error: No such object: ' + cid + '\n').encode('ascii')))
+ 
+ 
+ def timestamp(value):
+@@ -557,9 +565,9 @@
+             and type(cleanup['remove_exit_code']) is int and cleanup['remove_exit_code'] == 0
+             and cleanup['remove_stdout'] == terminal['cid'] + '\n' and cleanup['remove_stderr'] == ''
+             and cleanup['absent_command'] == ['inspect', terminal['cid']]
+-            and type(cleanup['absent_exit_code']) is int and cleanup['absent_exit_code'] == 1
+-            and cleanup['absent_stdout'] == '[]\n'
+-            and cleanup['absent_stderr'] == 'Error: No such object: ' + terminal['cid'] + '\n')
++            and type(cleanup['absent_stdout']) is str and type(cleanup['absent_stderr']) is str
++            and container_absent(cleanup['absent_exit_code'], cleanup['absent_stdout'].encode('utf-8'),
++                cleanup['absent_stderr'].encode('utf-8'), terminal['cid']))
+         logs = {}
+         for channel in ('stdout', 'stderr'):
+             raw = reads.read(case_root / channel, base.LOG_LIMIT)
+--- historical/stages/bootstrap/stage-manifest.json
++++ bootstrap-successor/stages/bootstrap/stage-manifest.json
+@@ -73,8 +73,8 @@
+       "size": 19636
+     },
+     "/input/source/framework/quality/linux_contract.py": {
+-      "sha256": "91c02e3d8900800b8ca871cf56b61eb1193b9cd48a4e8f923fef98e03278357d",
+-      "size": 43792
++      "sha256": "8ae0783dc3d916c1db39876fc79b62b2da08e3b0d1f12c0618907eb04736bc13",
++      "size": 44320
+     },
+     "/input/source/framework/quality/linux_receipt_collector.py": {
+       "sha256": "969437438b674684904893fd81e459ba7a4f91c80d095c1366d4e0169cf6101c",
+@@ -93,7 +93,7 @@
+   "logical_base": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207",
+   "phase": "bootstrap",
+   "plan_sha256": null,
+-  "product_commit": "2221b48f037e0a1307c9143fd6720ef4543bf441",
++  "product_commit": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+   "python_sha256": null,
+   "python_version": null,
+   "reviewed": null,

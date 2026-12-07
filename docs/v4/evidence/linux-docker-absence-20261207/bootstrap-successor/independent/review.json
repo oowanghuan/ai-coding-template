@@ -1,0 +1,81 @@
+{
+  "format": "independent-bootstrap-successor-review/1",
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at": "2026-12-07T05:42:49.932496+00:00",
+  "decision": "GO_SOURCE_PREPARATION_ONLY",
+  "execution_admitted": false,
+  "source_commit": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+  "package_manifest": {
+    "sha256": "5ac63331ff85e6b1a1529f6dfa5da8b752e555704a8217c7a1ddc4ad799b595b",
+    "size": 10157
+  },
+  "stage_manifest": {
+    "sha256": "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3",
+    "size": 3915
+  },
+  "intent": {
+    "sha256": "32bf69a6705ccd146d317b4be4ac49ea68c155338f8d2532aa0c9be5b834be31",
+    "size": 27174
+  },
+  "package_file_count_including_manifest": 63,
+  "public_private_identical": true,
+  "product_git_files_verified": 9,
+  "stage_input_count": 22,
+  "changed_payload": [
+    "/input/source/framework/quality/linux_contract.py"
+  ],
+  "unchanged_payload_count": 21,
+  "original_package_git_bytes_preserved": true,
+  "activation_template_invalid": true,
+  "dynamic_pins_null": true,
+  "activation_path_exists_readonly_observation": {
+    "linux-quality-recorder-domain-20261207/control.py": false,
+    "linux-quality-recorder-domain-20261207/postprocess-runner.py": false,
+    "linux-quality-recorder-domain-20261207/control-input.json": false,
+    "linux-quality-recorder-domain-20261207/control-review.json": false,
+    "linux-quality-recorder-domain-20261207/operation.json": false,
+    "linux-quality-recorder-domain-20261207/operation.json.pending": false,
+    "linux-quality-recorder-domain-20261207/bootstrap-run": false,
+    "linux-quality-recorder-domain-20261207/stages": false,
+    "linux-quality-recorder-domain-20261207/control-logs": false,
+    "linux-quality-recorder-domain-20261207/cli-home": false,
+    "linux-quality-recorder-domain-20261207/docker-config": false,
+    "linux-quality-recorder-20261207/T": false,
+    "linux-quality-recorder-20261207/C": false,
+    "linux-quality-recorder-20261207/recorder.py": false
+  },
+  "candidate_imports": 0,
+  "docker_calls": 0,
+  "candidate_runs": 0,
+  "required_before_execution": [
+    "Fresh original slot/effects/unknown reconciliation and exact trusted host-copy/environment review",
+    "Externally issued bootstrap-only runtime review and registered config pins, not this preparation report",
+    "No prepare/record/case/checker/aggregate/Gate; original IDs and window remain fixed"
+  ],
+  "pins": {
+    "control.py": {
+      "sha256": "d7d270d5fce7c5c247a9d418294d616f90e5e714cb8eba91227775c08c7ff6d3",
+      "size": 23408
+    },
+    "postprocess-runner.py": {
+      "sha256": "ac3f33e0454d55785178f32bd4cecb7678cc6be0b8c5514152eb8ecdb1792d42",
+      "size": 27165
+    },
+    "postprocess-harness.py": {
+      "sha256": "f0fa52aeb39e4c56bae842cd42c78d9a5e4c79aa2a7d25cd6e126ea9c554fed9",
+      "size": 17578
+    },
+    "recorder.py": {
+      "sha256": "49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54",
+      "size": 40447
+    },
+    "REVISION-MAPPING.json": {
+      "sha256": "e984d77f79715f87ee1d9b97a703579679cec3a6134ee834a0365d4531c9b634",
+      "size": 5254
+    },
+    "CONTROL-INPUT-TEMPLATE.json": {
+      "sha256": "e7b32365a12844375be0f8adaeb70a1661cd8576e0c17fb5dda2470272259467",
+      "size": 629
+    }
+  }
+}

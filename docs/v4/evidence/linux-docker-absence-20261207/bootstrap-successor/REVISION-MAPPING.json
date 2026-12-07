@@ -1,0 +1,128 @@
+{
+  "format": "linux-bootstrap-source-successor/1",
+  "status": "SOURCE_PREPARED_NOT_ACTIVATED",
+  "source_commit": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+  "original_candidate_public_ref": "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate",
+  "original_candidate_unchanged": true,
+  "old_stage_manifest_sha256": "c0f0a3090c75e9eeb96825069ace3bceb675f9e06675f2b0baff77b4ae6c88f5",
+  "new_stage_manifest_sha256": "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3",
+  "stage_input_count": 22,
+  "changed_payload": [
+    "/input/source/framework/quality/linux_contract.py"
+  ],
+  "unchanged_payload_count": 21,
+  "changed_package_files": [
+    {
+      "path": "CONTROL-INPUT-TEMPLATE.json",
+      "old_sha256": "dd45545dbc27594747583a18c4ce2d1bf54d429a5958b63a7d626c81bd02c056",
+      "new_sha256": "e7b32365a12844375be0f8adaeb70a1661cd8576e0c17fb5dda2470272259467",
+      "old_size": 629,
+      "new_size": 629
+    },
+    {
+      "path": "CONTROL-SOURCE-BINDING.json",
+      "old_sha256": "1973c7833130ff4498c1601a7a7973044dc2ccc84bfd64157c23b52ae764ebcc",
+      "new_sha256": "984aa4d084153ffc21e940fc3bddc4999585b1b75536776167aa28eaeb58bd1b",
+      "old_size": 2646,
+      "new_size": 2828
+    },
+    {
+      "path": "POSTPROCESS-SOURCE.json",
+      "old_sha256": "56c08a850d1bc70ffe991d7aeb8bb2e8bcc782f0530d9a186ddf2abab962202c",
+      "new_sha256": "76160d8d9827b004dcbaf7938b1d4da3fd97d9907126b77923831934fae58cd3",
+      "old_size": 2023,
+      "new_size": 2122
+    },
+    {
+      "path": "PRODUCT-SOURCE.json",
+      "old_sha256": "6b85d285502036622a65693a5f55700c1c25afffd0a7dd0f099118400efea050",
+      "new_sha256": "ce5c433acf264b13c48b0f2827751f38ee352a63bbb8dcaa4b3d1962333e8959",
+      "old_size": 2130,
+      "new_size": 2315
+    },
+    {
+      "path": "control.py",
+      "old_sha256": "cde731e6570f1a320df5e8e495928085eb1e505e04daccbe6f743e7b16fd3278",
+      "new_sha256": "d7d270d5fce7c5c247a9d418294d616f90e5e714cb8eba91227775c08c7ff6d3",
+      "old_size": 22474,
+      "new_size": 23408
+    },
+    {
+      "path": "postprocess-runner.py",
+      "old_sha256": "bb80f8769a115b10cf1d2a16e4f423c28ebeef8cbb05ad54ea334650cefc1d4c",
+      "new_sha256": "ac3f33e0454d55785178f32bd4cecb7678cc6be0b8c5514152eb8ecdb1792d42",
+      "old_size": 26214,
+      "new_size": 27165
+    },
+    {
+      "path": "recorder.py",
+      "old_sha256": "864aaa4731570d2f145e2fec7994af0a9ae4aa842a9e8099de87b84e9050d458",
+      "new_sha256": "49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54",
+      "old_size": 39980,
+      "new_size": 40447
+    },
+    {
+      "path": "source/framework/quality/linux_contract.py",
+      "old_sha256": "91c02e3d8900800b8ca871cf56b61eb1193b9cd48a4e8f923fef98e03278357d",
+      "new_sha256": "8ae0783dc3d916c1db39876fc79b62b2da08e3b0d1f12c0618907eb04736bc13",
+      "old_size": 43792,
+      "new_size": 44320
+    },
+    {
+      "path": "stages/bootstrap/payload/input/source/framework/quality/linux_contract.py",
+      "old_sha256": "91c02e3d8900800b8ca871cf56b61eb1193b9cd48a4e8f923fef98e03278357d",
+      "new_sha256": "8ae0783dc3d916c1db39876fc79b62b2da08e3b0d1f12c0618907eb04736bc13",
+      "old_size": 43792,
+      "new_size": 44320
+    },
+    {
+      "path": "stages/bootstrap/stage-manifest.json",
+      "old_sha256": "c0f0a3090c75e9eeb96825069ace3bceb675f9e06675f2b0baff77b4ae6c88f5",
+      "new_sha256": "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3",
+      "old_size": 3915,
+      "new_size": 3915
+    }
+  ],
+  "added_source_checks": {
+    "path": "test_absence.py",
+    "sha256": "b83354a4635341a09c72d887d534be2caf54efaa389858d4e51e2ed86b51901f",
+    "methods": 16
+  },
+  "validation": {
+    "author": {
+      "journal_sha256": "67294c8bd3df0628e2a83e03e9ff7bc6ae3c07dd141a8c6b35c028644421d088",
+      "source_commit": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+      "test_count": 89,
+      "passed": 89,
+      "failed": 0,
+      "inner_cleanup_confirmed": true,
+      "outer_cleanup_confirmed": true,
+      "input_hashes_unchanged": true,
+      "public_ref": "docs/v4/evidence/linux-docker-absence-20261207/runtime/author-run/journal.json",
+      "public_journal_sha256": "7350176a24d4ea9fce4b8ad10f9c246bfbaedcd1735d78712a9093a534a7db70"
+    },
+    "independent": {
+      "journal_sha256": "5d8fad1af7af73e3579b717231cad89e389c646b5d5ef9f464fab763b8f5ce02",
+      "source_commit": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+      "test_count": 89,
+      "passed": 89,
+      "failed": 0,
+      "inner_cleanup_confirmed": true,
+      "outer_cleanup_confirmed": true,
+      "input_hashes_unchanged": true,
+      "public_ref": "docs/v4/evidence/linux-docker-absence-20261207/runtime/independent-final/journal.json",
+      "public_journal_sha256": "b8c24a4125f5b27996bc3c81daedc3dd3fd6dbb40b525d82c323cec82ce67390"
+    }
+  },
+  "active_paths_written": [],
+  "candidate_imported": false,
+  "bootstrap_executed": false,
+  "original_operation_id": "linux-quality-recorder-domain-20261207",
+  "run_id": "linux-document-retained-20261207",
+  "case_id": "document-acceptance",
+  "run_phase": "bootstrap",
+  "logical_paths_or_slot_changed": false,
+  "prepare_window_started": false,
+  "old_review_replaced": false,
+  "new_execution_admission": false
+}

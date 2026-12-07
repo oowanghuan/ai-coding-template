@@ -1,0 +1,44 @@
+--- prior65/preflight
++++ absence89/preflight
+@@ -17,7 +17,7 @@
+ import sys
+ 
+ ROOT = Path('/input')
+-REQUIRED = frozenset(['container-preflight.py', 'dependency-contract.json', 'readonly-sentinel.txt', 'recorder-validation-harness.py', 'source/framework/lite/__init__.py', 'source/framework/lite/linux_quality_capsule.py', 'source/framework/lite/linux_quality_handoff.py', 'source/framework/lite/quality_handoff.py', 'source/framework/quality/collector.py', 'source/framework/quality/gate.py', 'source/framework/quality/linux_contract.py', 'source/framework/quality/linux_document_recorder.py', 'source/framework/quality/linux_receipt_collector.py', 'source/schemas/evidence.schema.json', 'source/scripts/run_worker_demo.py', 'source/tests/quality/test_linux_document_recorder.py', 'source/tests/quality/test_linux_quality_receipt.py', 'source/tests/quality/test_linux_recorder_contract.py', 'suite-contract.json'])
++REQUIRED = frozenset(['absence-validation-harness.py', 'container-preflight.py', 'dependency-contract.json', 'readonly-sentinel.txt', 'source/candidate/control.py', 'source/candidate/postprocess-runner.py', 'source/candidate/test_absence.py', 'source/framework/lite/__init__.py', 'source/framework/lite/linux_quality_capsule.py', 'source/framework/lite/linux_quality_handoff.py', 'source/framework/lite/quality_handoff.py', 'source/framework/quality/collector.py', 'source/framework/quality/gate.py', 'source/framework/quality/linux_contract.py', 'source/framework/quality/linux_document_recorder.py', 'source/framework/quality/linux_receipt_collector.py', 'source/schemas/evidence.schema.json', 'source/scripts/run_worker_demo.py', 'source/tests/quality/test_linux_absence_protocol.py', 'source/tests/quality/test_linux_document_recorder.py', 'source/tests/quality/test_linux_quality_receipt.py', 'source/tests/quality/test_linux_recorder_contract.py', 'suite-contract.json'])
+ 
+ SENTINEL = b'v4 hosting validation read-only sentinel\n'
+ TUNNELS = {'erspan0', 'gre0', 'gretap0', 'ip6_vti0', 'ip6gre0', 'ip6tnl0', 'ip_vti0', 'sit0', 'tunl0'}
+@@ -71,7 +71,7 @@
+     check('manifest_pinned', digest(raw) == pin)
+     manifest = json.loads(raw, object_pairs_hook=unique_pairs)
+     check('manifest_shape', type(manifest) is dict and set(manifest) == {'format', 'sha256'}
+-          and manifest['format'] == 'v4-linux-quality-recorder-inputs/1' and type(manifest['sha256']) is dict)
++          and manifest['format'] == 'v4-linux-docker-absence-inputs/1' and type(manifest['sha256']) is dict)
+     files = manifest['sha256']
+     check('manifest_fixed_required_files', set(files) == REQUIRED)
+     expected_dirs = {''}
+@@ -265,7 +265,7 @@
+     observations['preflight_visible_pids'] = pids
+     check('preflight_only_self_pid_one', os.getpid() == 1 and pids == ['1'])
+     fixed_env = dict(HOME='/tmp/home', TMPDIR='/tmp', LANG='C.UTF-8', LC_ALL='C.UTF-8',
+-        HOSTNAME='v4-linux-quality-recorder', PLAYWRIGHT_BROWSERS_PATH='/ms-playwright',
++        HOSTNAME='v4-linux-docker-absence', PLAYWRIGHT_BROWSERS_PATH='/ms-playwright',
+         PYTHONUNBUFFERED='1', PYTHONDONTWRITEBYTECODE='1', PYTHONNOUSERSITE='1')
+     observations['environment_names'] = sorted(os.environ)
+     check('explicit_clean_environment', set(os.environ) == set(fixed_env) | {'PATH'}
+@@ -306,7 +306,7 @@
+ 
+ 
+ def report(passed, failure=None):
+-    print(json.dumps(dict(format='v4-linux-quality-recorder-container-preflight/1', passed=passed,
++    print(json.dumps(dict(format='v4-linux-docker-absence-container-preflight/1', passed=passed,
+         checks=checks, observations=observations, failure=failure, candidate_loaded=False,
+         chromium_inner_sandbox_verified=False, native_boundary_admitted=False,
+         nested_namespace_tested=False), sort_keys=True), flush=True)
+@@ -321,4 +321,4 @@
+     report(True)
+     # Exact reviewed harness loads only fixed document quality receipt contract tests.
+     # No candidate is loaded before successful preflight; no browser/provider.
+-    runpy.run_path('/input/recorder-validation-harness.py', run_name='__main__')
++    runpy.run_path('/input/absence-validation-harness.py', run_name='__main__')

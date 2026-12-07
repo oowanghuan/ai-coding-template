@@ -1,0 +1,408 @@
+{
+  "format": "linux-document-bootstrap-PROPOSED-NOT-ACTIVATION/1",
+  "state": "prepared_pending_exact_runtime_review",
+  "execution_admitted": false,
+  "source_commit": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+  "fixed_run_id": "linux-document-retained-20261207",
+  "fixed_case_id": "document-acceptance",
+  "source_pins": {
+    "control.py": "d7d270d5fce7c5c247a9d418294d616f90e5e714cb8eba91227775c08c7ff6d3",
+    "postprocess-runner.py": "ac3f33e0454d55785178f32bd4cecb7678cc6be0b8c5514152eb8ecdb1792d42",
+    "postprocess-harness.py": "f0fa52aeb39e4c56bae842cd42c78d9a5e4c79aa2a7d25cd6e126ea9c554fed9",
+    "recorder.py": "49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54"
+  },
+  "stage_manifest_sha256": "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3",
+  "stage_input_count": 22,
+  "stage_manifest_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/stage-manifest.json",
+  "input_set": {
+    "/input/INPUT-PROVENANCE.json": {
+      "sha256": "6f87d497cdbdbc7b7c773953918efd5ade38ebe29da6f6d231eca50c0d407c3c",
+      "size": 3760
+    },
+    "/input/dependency-contract.json": {
+      "sha256": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+      "size": 14257
+    },
+    "/input/historical/authority.json": {
+      "sha256": "44c4f5bf828a3a036eef3f0010ae8537895b2c094556e4943cfba6987e358a78",
+      "size": 13244
+    },
+    "/input/historical/authority.raw.json": {
+      "sha256": "5815c8104ae18ce88527b1b1340266b8990bb97346b91c9eecd0d51684329a72",
+      "size": 9214
+    },
+    "/input/historical/capsule.json": {
+      "sha256": "d44391671afad9b54b51d36f3c5b6a6bc4db5660f880ffec5262824ff96b0cba",
+      "size": 986
+    },
+    "/input/historical/capture.json": {
+      "sha256": "777ef6ce13e9345f4fd649d9cc571957c8dc24cf4e20825fabeac4bc5e6fc326",
+      "size": 1165
+    },
+    "/input/historical/cli-export.json": {
+      "sha256": "5643225a634c8d0e8c863c29cafaf9c7bbebc285801300b4172c132ccd77f930",
+      "size": 13894
+    },
+    "/input/historical/oracle.json": {
+      "sha256": "ce5969ac43b7fceeb0b88419fdeb42102715c4295e1885a764f764d3a26defb5",
+      "size": 462
+    },
+    "/input/historical/quality/subject/artifact.txt": {
+      "sha256": "a8f7e88c9cfe9cecd38c3f06bcb337261f1430f1ce22bbe49c496c2817ca0b05",
+      "size": 57
+    },
+    "/input/historical/quality/subject/delivery-binding.json": {
+      "sha256": "817a9d024ad6ca42c8cadc0026206f96d06592a78f85476f13d6a9773a7e708f",
+      "size": 624
+    },
+    "/input/historical/requests.json": {
+      "sha256": "53a619c00e45acb9968b737ca7cfd4c83e4850675f1d87871f25758bfc840ed3",
+      "size": 10520
+    },
+    "/input/oracle.json": {
+      "sha256": "2a6bef042067774407c93d4513d0dc93116bd135cb6d1864ead7bbfb679c07ed",
+      "size": 371
+    },
+    "/input/postprocess-harness.py": {
+      "sha256": "f0fa52aeb39e4c56bae842cd42c78d9a5e4c79aa2a7d25cd6e126ea9c554fed9",
+      "size": 17578
+    },
+    "/input/source/framework/lite/__init__.py": {
+      "sha256": "0fca230f3a13c7b68ac9649054bb94f905540f982d2764e0780793d12b821fdd",
+      "size": 78
+    },
+    "/input/source/framework/lite/linux_quality_capsule.py": {
+      "sha256": "71d9cd33c665bcd6d4c0616e5622414f351e489d17faacaa10a4cb81cf4b2ef9",
+      "size": 12900
+    },
+    "/input/source/framework/lite/linux_quality_handoff.py": {
+      "sha256": "24d880a3fae8ca220e8d266feb2998b922a67c2caf9ee21038244b485555fa01",
+      "size": 3407
+    },
+    "/input/source/framework/quality/collector.py": {
+      "sha256": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+      "size": 18966
+    },
+    "/input/source/framework/quality/gate.py": {
+      "sha256": "58af8fbafcd110f0a99428f38fc8fd3ab7edbf4c390e905e88abc346efb6e5a5",
+      "size": 19636
+    },
+    "/input/source/framework/quality/linux_contract.py": {
+      "sha256": "8ae0783dc3d916c1db39876fc79b62b2da08e3b0d1f12c0618907eb04736bc13",
+      "size": 44320
+    },
+    "/input/source/framework/quality/linux_receipt_collector.py": {
+      "sha256": "969437438b674684904893fd81e459ba7a4f91c80d095c1366d4e0169cf6101c",
+      "size": 2135
+    },
+    "/input/source/schemas/evidence.schema.json": {
+      "sha256": "cbf12f8e4623f816b263eb86a10282634cfc6d951a5aabbe2734ede151bbd962",
+      "size": 41567
+    },
+    "/input/source/scripts/run_worker_demo.py": {
+      "sha256": "e1dcf96a63994869c770ab6bb954294218d529dced2e33b095c6c114bebd63c1",
+      "size": 33454
+    }
+  },
+  "original_paths": {
+    "controller": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/control.py",
+    "helper": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/postprocess-runner.py",
+    "operation": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/operation.json",
+    "helper_slot": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/bootstrap-run",
+    "T": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/T",
+    "config": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/control-input.json",
+    "review": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/control-review.json"
+  },
+  "current_contract_validation_scope": "89 exact isolated mock producer/consumer/absence methods passed for author and independent; no real bootstrap, recorder CLI or checker admission.",
+  "runtime_review_sha256": null,
+  "registered_control_input_sha256": null,
+  "bootstrap_outputs_observed": null,
+  "prepared_at": "2026-12-07T05:41:10.901830+00:00",
+  "steps": [
+    "Inspect original fixed operation/helper slot/T/config and all existing effects before preparing; any unknown or used phase stops, no replacement roots/IDs",
+    "Freeze independently reviewed exact outside controller/helper/input bytes; preserve candidate copies and original journals; no arbitrary argv or callbacks",
+    "Verify exact cached base image/binary pins and empty no-credential controller config; no pull/install; verify source control/helper defaults and scope",
+    "After exact non-author runtime/domain review, register external bootstrap-only review and config pins; hashes correlate review and do not grant authority",
+    "Invoke exactly one original control.py bootstrap with external config hash and f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3; parent original operation records intent before helper effects",
+    "Observe actual fixed Linux capsule builder/Git and Python binary/version within isolated readonly nonroot no-network/no-host-mount/no-host-port helper; no checker or recorder invocation",
+    "Preserve raw streams, actual original Git objects/commands and fixed output hashes; verify inner/outer cleanup and original helper/seed/image absence",
+    "Non-author independently verifies raw outputs against original historical capture/binding/oracle/source; do not repeat bootstrap or start prepare"
+  ],
+  "fixed_argv_template": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-S",
+    "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/control.py",
+    "bootstrap",
+    "<externally-registered-control-input-sha256>",
+    "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3"
+  ],
+  "outputs": [
+    "capsule.json",
+    "oracle.json",
+    "runtime-input.json",
+    "source-provenance.json",
+    "subject/artifact.txt",
+    "subject/check.py",
+    "subject/delivery-binding.json",
+    "git-records/commit.raw",
+    "git-records/tree.raw",
+    "git-records/commands.json",
+    "git-records/tree-command.json"
+  ],
+  "window": "Bootstrap precedes original<=900s prepare window. This slice does not create preparation.json, start its clock, register final plan/domain/trust, or renew any prior scope.",
+  "forbidden": [
+    "recorder prepare or record",
+    "real checker/case/container canaries",
+    "handoff/aggregate/Gate execution",
+    "original website volume access or restart",
+    "provider/SSH/new model session",
+    "image pull/install/permission change/fees/main merge/release",
+    "Store acceptance/signing"
+  ],
+  "unknown_rule": "preserve original raw bytes/partial outputs/operation/CIDs; report blocker; no new ID/directory or blind retry",
+  "prior_intent_public_ref": "docs/v4/evidence/linux-quality-recorder-domain-20261207/runtime/NEXT-BOOTSTRAP-INTENT.json",
+  "prior_intent_sha256": "9938c7889b4eb4532c09ef8c3c368f3f2702725ae01152dc3d49b06d797072f9",
+  "validation_evidence": {
+    "author": {
+      "journal_sha256": "67294c8bd3df0628e2a83e03e9ff7bc6ae3c07dd141a8c6b35c028644421d088",
+      "source_commit": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+      "test_count": 89,
+      "passed": 89,
+      "failed": 0,
+      "inner_cleanup_confirmed": true,
+      "outer_cleanup_confirmed": true,
+      "input_hashes_unchanged": true,
+      "public_ref": "docs/v4/evidence/linux-docker-absence-20261207/runtime/author-run/journal.json",
+      "public_journal_sha256": "7350176a24d4ea9fce4b8ad10f9c246bfbaedcd1735d78712a9093a534a7db70"
+    },
+    "independent": {
+      "journal_sha256": "5d8fad1af7af73e3579b717231cad89e389c646b5d5ef9f464fab763b8f5ce02",
+      "source_commit": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+      "test_count": 89,
+      "passed": 89,
+      "failed": 0,
+      "inner_cleanup_confirmed": true,
+      "outer_cleanup_confirmed": true,
+      "input_hashes_unchanged": true,
+      "public_ref": "docs/v4/evidence/linux-docker-absence-20261207/runtime/independent-final/journal.json",
+      "public_journal_sha256": "b8c24a4125f5b27996bc3c81daedc3dd3fd6dbb40b525d82c323cec82ce67390"
+    }
+  },
+  "revision_reason": "Exact current/legacy original-ID Docker absence protocol; original package remains blocked and immutable.",
+  "actual_linux_capsule": null,
+  "actual_python_observation": null,
+  "actual_git_outputs": null,
+  "preparation_window_started": false,
+  "promotion_performed": false,
+  "activation_input_created": false,
+  "run_performed": false,
+  "future_host_copy_proposal": [
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/control.py",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/control.py",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/control.py",
+      "sha256": "d7d270d5fce7c5c247a9d418294d616f90e5e714cb8eba91227775c08c7ff6d3",
+      "bytes": 23408,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/postprocess-runner.py",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/postprocess-runner.py",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/postprocess-runner.py",
+      "sha256": "ac3f33e0454d55785178f32bd4cecb7678cc6be0b8c5514152eb8ecdb1792d42",
+      "bytes": 27165,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/stage-manifest.json",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/stage-manifest.json",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/stage-manifest.json",
+      "sha256": "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3",
+      "bytes": 3915,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/INPUT-PROVENANCE.json",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/INPUT-PROVENANCE.json",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/INPUT-PROVENANCE.json",
+      "sha256": "6f87d497cdbdbc7b7c773953918efd5ade38ebe29da6f6d231eca50c0d407c3c",
+      "bytes": 3760,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/dependency-contract.json",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/dependency-contract.json",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/dependency-contract.json",
+      "sha256": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+      "bytes": 14257,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/authority.json",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/authority.json",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/historical/authority.json",
+      "sha256": "44c4f5bf828a3a036eef3f0010ae8537895b2c094556e4943cfba6987e358a78",
+      "bytes": 13244,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/authority.raw.json",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/authority.raw.json",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/historical/authority.raw.json",
+      "sha256": "5815c8104ae18ce88527b1b1340266b8990bb97346b91c9eecd0d51684329a72",
+      "bytes": 9214,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/capsule.json",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/capsule.json",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/historical/capsule.json",
+      "sha256": "d44391671afad9b54b51d36f3c5b6a6bc4db5660f880ffec5262824ff96b0cba",
+      "bytes": 986,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/capture.json",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/capture.json",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/historical/capture.json",
+      "sha256": "777ef6ce13e9345f4fd649d9cc571957c8dc24cf4e20825fabeac4bc5e6fc326",
+      "bytes": 1165,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/cli-export.json",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/cli-export.json",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/historical/cli-export.json",
+      "sha256": "5643225a634c8d0e8c863c29cafaf9c7bbebc285801300b4172c132ccd77f930",
+      "bytes": 13894,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/oracle.json",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/oracle.json",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/historical/oracle.json",
+      "sha256": "ce5969ac43b7fceeb0b88419fdeb42102715c4295e1885a764f764d3a26defb5",
+      "bytes": 462,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/quality/subject/artifact.txt",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/quality/subject/artifact.txt",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/historical/quality/subject/artifact.txt",
+      "sha256": "a8f7e88c9cfe9cecd38c3f06bcb337261f1430f1ce22bbe49c496c2817ca0b05",
+      "bytes": 57,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/quality/subject/delivery-binding.json",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/quality/subject/delivery-binding.json",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/historical/quality/subject/delivery-binding.json",
+      "sha256": "817a9d024ad6ca42c8cadc0026206f96d06592a78f85476f13d6a9773a7e708f",
+      "bytes": 624,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/requests.json",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/historical/requests.json",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/historical/requests.json",
+      "sha256": "53a619c00e45acb9968b737ca7cfd4c83e4850675f1d87871f25758bfc840ed3",
+      "bytes": 10520,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/oracle.json",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/oracle.json",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/oracle.json",
+      "sha256": "2a6bef042067774407c93d4513d0dc93116bd135cb6d1864ead7bbfb679c07ed",
+      "bytes": 371,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/postprocess-harness.py",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/postprocess-harness.py",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/postprocess-harness.py",
+      "sha256": "f0fa52aeb39e4c56bae842cd42c78d9a5e4c79aa2a7d25cd6e126ea9c554fed9",
+      "bytes": 17578,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/framework/lite/__init__.py",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/framework/lite/__init__.py",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/source/framework/lite/__init__.py",
+      "sha256": "0fca230f3a13c7b68ac9649054bb94f905540f982d2764e0780793d12b821fdd",
+      "bytes": 78,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/framework/lite/linux_quality_capsule.py",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/framework/lite/linux_quality_capsule.py",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/source/framework/lite/linux_quality_capsule.py",
+      "sha256": "71d9cd33c665bcd6d4c0616e5622414f351e489d17faacaa10a4cb81cf4b2ef9",
+      "bytes": 12900,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/framework/lite/linux_quality_handoff.py",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/framework/lite/linux_quality_handoff.py",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/source/framework/lite/linux_quality_handoff.py",
+      "sha256": "24d880a3fae8ca220e8d266feb2998b922a67c2caf9ee21038244b485555fa01",
+      "bytes": 3407,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/framework/quality/collector.py",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/framework/quality/collector.py",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/source/framework/quality/collector.py",
+      "sha256": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+      "bytes": 18966,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/framework/quality/gate.py",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/framework/quality/gate.py",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/source/framework/quality/gate.py",
+      "sha256": "58af8fbafcd110f0a99428f38fc8fd3ab7edbf4c390e905e88abc346efb6e5a5",
+      "bytes": 19636,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/framework/quality/linux_contract.py",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/framework/quality/linux_contract.py",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/source/framework/quality/linux_contract.py",
+      "sha256": "8ae0783dc3d916c1db39876fc79b62b2da08e3b0d1f12c0618907eb04736bc13",
+      "bytes": 44320,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/framework/quality/linux_receipt_collector.py",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/framework/quality/linux_receipt_collector.py",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/source/framework/quality/linux_receipt_collector.py",
+      "sha256": "969437438b674684904893fd81e459ba7a4f91c80d095c1366d4e0169cf6101c",
+      "bytes": 2135,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/schemas/evidence.schema.json",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/schemas/evidence.schema.json",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/source/schemas/evidence.schema.json",
+      "sha256": "cbf12f8e4623f816b263eb86a10282634cfc6d951a5aabbe2734ede151bbd962",
+      "bytes": 41567,
+      "overwrite_permitted": false
+    },
+    {
+      "source_public_ref": "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/scripts/run_worker_demo.py",
+      "source_private": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/bootstrap-successor/stages/bootstrap/payload/input/source/scripts/run_worker_demo.py",
+      "destination": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/stages/bootstrap/payload/input/source/scripts/run_worker_demo.py",
+      "sha256": "e1dcf96a63994869c770ab6bb954294218d529dced2e33b095c6c114bebd63c1",
+      "bytes": 33454,
+      "overwrite_permitted": false
+    }
+  ],
+  "not_promoted_for_bootstrap": [
+    "recorder.py",
+    "CONTROL-INPUT-TEMPLATE.json"
+  ],
+  "slot_policy": "The original operation/helper slot/run/case/phase and target paths remain unchanged. Their unused/known-state evidence must be freshly rechecked at later exact runtime review; this preparation performs no live-state inspection or reservation."
+}

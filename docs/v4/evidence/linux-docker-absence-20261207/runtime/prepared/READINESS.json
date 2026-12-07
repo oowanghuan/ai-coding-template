@@ -1,0 +1,71 @@
+{
+  "format": "linux-docker-absence-validation-readiness/1",
+  "status": "PREPARED_NOT_RUN",
+  "observed_at": "2026-12-07T04:43:29.409202+00:00",
+  "dependencies": [
+    {
+      "path": "/usr/bin/python3",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "nlink": 78,
+      "symlink": false,
+      "socket": false,
+      "sha256": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd"
+    },
+    {
+      "path": "/usr/local/bin/docker",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "symlink": true,
+      "socket": false,
+      "link_target": "/Applications/Docker.app/Contents/Resources/bin/docker"
+    },
+    {
+      "path": "/Applications/Docker.app/Contents/Resources/bin/docker",
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 80,
+      "nlink": 1,
+      "symlink": false,
+      "socket": false,
+      "sha256": "d47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9"
+    },
+    {
+      "path": "<ACCOUNT_HOME>/.docker/run/docker.sock",
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "nlink": 1,
+      "symlink": false,
+      "socket": true
+    }
+  ],
+  "docker_commands": 0,
+  "image_fresh_observation": false,
+  "image_source": "Exact cached image pinned by prior independently passed runtime-r1 and retained dependency contract; execution preflight must verify actual metadata and payloads.",
+  "test_slots": {
+    "author-run": false,
+    "independent-run": false
+  },
+  "bootstrap_slot_untouched": true,
+  "root_command": [
+    "/usr/bin/env",
+    "-i",
+    "HOME=<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/cli-home",
+    "PATH=/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG=C",
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-S",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/run-tests.py",
+    "author"
+  ],
+  "independent_command_note": "Identical fixed command with final argument independent; each role once, after exact review only.",
+  "candidate_host_imports": 0,
+  "actual_tests": 0,
+  "admission": "pending independent exact package/domain review"
+}
