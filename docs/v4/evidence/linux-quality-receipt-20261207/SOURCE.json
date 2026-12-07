@@ -1,0 +1,85 @@
+{
+  "format": "linux-quality-receipt-source-checkpoint/1",
+  "source_commit": "ac8ec7b0e99f862ca88eb6d326d072cc22796fe5",
+  "source_base": "2a7d819670da66da5f358b7b91d767a9a912dcb5",
+  "checks": "stdlib AST/JSON parsing, Git byte/hash comparison only",
+  "candidate_imports": 0,
+  "candidate_runs": 0,
+  "prepared_methods": 29,
+  "test_status": "NOT_RUN",
+  "source_inputs": [
+    {
+      "path": "framework/lite/linux_quality_handoff.py",
+      "bytes": 2367,
+      "sha256": "76df84c3bdb096ca82cbc56b391566b6155b674e5611ad19165ea8c69e6492a3"
+    },
+    {
+      "path": "framework/quality/linux_contract.py",
+      "bytes": 20772,
+      "sha256": "db94d11a5854e2044d25c5f5865ead19fe031ca28a7fe4642443f24b3f1ec37a"
+    },
+    {
+      "path": "framework/quality/linux_receipt_collector.py",
+      "bytes": 2062,
+      "sha256": "9bbae7fbe8936b3723bb669cddf26e1b0f7ff68302aeb7509fa175b5fdc720c7"
+    },
+    {
+      "path": "framework/quality/gate.py",
+      "bytes": 19288,
+      "sha256": "b3c14bae91b244ce16872034dba14b2a749407db2ad338ef95b7ad5619af878e"
+    },
+    {
+      "path": "schemas/evidence.schema.json",
+      "bytes": 27918,
+      "sha256": "752ebc781dc49f634db3f54aabe767764d6638f443a0780fa705ab6098eb3b64"
+    },
+    {
+      "path": "tests/quality/test_linux_quality_receipt.py",
+      "bytes": 37857,
+      "sha256": "9189ad2cbcdbc4b8aabed5aa9920d61d5b2c9b510511bfaf785e29ea4ebfdef3"
+    }
+  ],
+  "unchanged_dependencies": [
+    {
+      "path": "framework/quality/collector.py",
+      "sha256": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+      "unchanged_from": "2a7d819670da66da5f358b7b91d767a9a912dcb5"
+    },
+    {
+      "path": "framework/lite/quality_handoff.py",
+      "sha256": "1b6bdec9e8087b42b0c58b034d087ec97d4d99478ec8bf175d2c4d4608be63b2",
+      "unchanged_from": "2a7d819670da66da5f358b7b91d767a9a912dcb5"
+    },
+    {
+      "path": "framework/lite/linux_quality_capsule.py",
+      "sha256": "71d9cd33c665bcd6d4c0616e5622414f351e489d17faacaa10a4cb81cf4b2ef9",
+      "unchanged_from": "2a7d819670da66da5f358b7b91d767a9a912dcb5"
+    },
+    {
+      "path": "scripts/run_worker_demo.py",
+      "sha256": "e1dcf96a63994869c770ab6bb954294218d529dced2e33b095c6c114bebd63c1",
+      "unchanged_from": "2a7d819670da66da5f358b7b91d767a9a912dcb5"
+    }
+  ],
+  "old_schema_definitions_unchanged": [
+    "case",
+    "environment",
+    "evidence",
+    "log",
+    "plan",
+    "subject",
+    "test",
+    "trust"
+  ],
+  "new_schema_definitions": [
+    "linux_binding",
+    "linux_case",
+    "linux_environment",
+    "linux_evidence",
+    "linux_evidence_binding",
+    "linux_plan",
+    "linux_test"
+  ],
+  "runtime_admission": false,
+  "store_acceptance": false
+}
