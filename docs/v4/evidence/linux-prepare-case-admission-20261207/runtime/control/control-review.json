@@ -1,0 +1,133 @@
+{
+  "format": "linux-document-external-bootstrap-review/1",
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at": "2026-12-07T05:59:31.555849+00:00",
+  "decision": "GO_BOOTSTRAP_ONCE_CONDITIONAL_POSTCOPY",
+  "record_kind": "non-author engineering execution-boundary review, not new Owner authorization",
+  "source_commit": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+  "allowed_phase": "bootstrap",
+  "allowed_invocations": 1,
+  "original_operation_id": "linux-quality-recorder-domain-20261207",
+  "run_id": "linux-document-retained-20261207",
+  "case_id": "document-acceptance",
+  "host_copy_manifest_sha256": "3ff2ef05ee98aa8262b522da167c16d5976e7f997d2cc1fa8c832f3b6ca85a21",
+  "paths_readonly_sha256": "4bb2399b158251bca67482bef34b50a7094ccd42701e9846e0c07e3139a286b2",
+  "independent_daemon_readonly_sha256": "63873ced6d3f783c8dc4604de4faccaab5339b74362c47b2d2e3cc1feb6bac76",
+  "stage_manifest_sha256": "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3",
+  "package_manifest_sha256": "5ac63331ff85e6b1a1529f6dfa5da8b752e555704a8217c7a1ddc4ad799b595b",
+  "controller_sha256": "d7d270d5fce7c5c247a9d418294d616f90e5e714cb8eba91227775c08c7ff6d3",
+  "helper_sha256": "ac3f33e0454d55785178f32bd4cecb7678cc6be0b8c5514152eb8ecdb1792d42",
+  "recorder_sha256_not_promoted": "49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54",
+  "harness_sha256": "f0fa52aeb39e4c56bae842cd42c78d9a5e4c79aa2a7d25cd6e126ea9c554fed9",
+  "expected_control_input_fields_except_external_review_sha256": {
+    "operation_id": "linux-quality-recorder-domain-20261207",
+    "run_id": "linux-document-retained-20261207",
+    "case_id": "document-acceptance",
+    "controller_sha256": "d7d270d5fce7c5c247a9d418294d616f90e5e714cb8eba91227775c08c7ff6d3",
+    "recorder_sha256": "49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54",
+    "postprocess_runner_sha256": "ac3f33e0454d55785178f32bd4cecb7678cc6be0b8c5514152eb8ecdb1792d42",
+    "bootstrap_manifest_sha256": "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3",
+    "format": "linux-document-control-input/1"
+  },
+  "external_review_binding": "control-input.external_review_sha256 MUST equal SHA256 of these exact review bytes; hash correlates external review, does not grant authority",
+  "invocation_template": [
+    "/usr/bin/env",
+    "-i",
+    "HOME=<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/cli-home",
+    "PATH=/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG=C",
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-S",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/control.py",
+    "bootstrap",
+    "<sha256 of independently post-copy-verified control-input.json>",
+    "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3"
+  ],
+  "host_dependencies": {
+    "python": {
+      "path": "/usr/bin/python3",
+      "sha256": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd",
+      "uid": 0,
+      "no_group_or_other_write": true
+    },
+    "docker": {
+      "path": "/usr/local/bin/docker",
+      "target": "/Applications/Docker.app/Contents/Resources/bin/docker",
+      "sha256": "d47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9"
+    },
+    "endpoint": "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+    "configuration_bytes": "{}\n",
+    "cli_home_empty": true
+  },
+  "isolated_domain": {
+    "cached_image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+    "seed_never_started": true,
+    "seed_inputs": "fixed regular-file archive only; original nonce plus fixed base seven layers and one derived layer",
+    "network": "none",
+    "uid_gid": "65534:65534",
+    "readonly_root": true,
+    "host_mounts": false,
+    "host_ports": false,
+    "credentials": false,
+    "capabilities": "drop ALL",
+    "no_new_privileges": true,
+    "cpu": 1,
+    "memory_bytes": 536870912,
+    "pids": 64,
+    "shm_bytes": 67108864,
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=128m,mode=1777",
+      "/output": "rw,noexec,nosuid,nodev,size=16m,mode=700,uid=65534,gid=65534"
+    },
+    "normal_deadline_seconds": 180,
+    "cleanup_additional_max_seconds": 60,
+    "candidate_execution": "fixed Linux capsule builder plus fixed owned Git commands and actual image Python byte/version observation only",
+    "fresh_candidate_namespace_canaries": false
+  },
+  "required_postcopy_before_execute": [
+    "Non-author verify all25 copied bytes and17 newdirectories/modes/owners/single-link/no-symlink, exact emptydockerconfig andemptyclihome.",
+    "Non-author verify original T empty, original operation/pending/helper-slot/control.lock unused and no unexpected files/effects.",
+    "Non-author verify exact external review bytes and control-input exact fields/values/hash; no template/null pins.",
+    "Lead binds that final configuration hash and invokes only exact bootstrap once; no activation after drift or unknown."
+  ],
+  "retention_and_cleanup": [
+    "Original phase intent and bounded raw logs are persisted before effects.",
+    "Original owned seed/container/image only; stopped/removal and exact current/legacy absence records must be confirmed before outputs adopted.",
+    "On partial failure retain original journals/IDs/exported outputs, mark unknown; no new roots/IDs/retry or window reset.",
+    "Mid-builder failure may not export all container intermediate files; no complete preservation claim."
+  ],
+  "prohibited": [
+    "prepare/record/retire/handoff/aggregate/gate phases",
+    "recorder promotion",
+    "real checker/case/canary execution",
+    "prepare<=900s window start or renewal",
+    "current Store authority/signing/acceptance",
+    "provider/SSH/new model session",
+    "website/original volume access",
+    "pull/install/new permissions/fees/main merge/release"
+  ],
+  "outputs_expected": [
+    "capsule.json",
+    "oracle.json",
+    "runtime-input.json",
+    "source-provenance.json",
+    "subject/artifact.txt",
+    "subject/check.py",
+    "subject/delivery-binding.json",
+    "git-records/commit.raw",
+    "git-records/tree.raw",
+    "git-records/commands.json",
+    "git-records/tree-command.json"
+  ],
+  "postexecution_required": "Independent raw11output/Git object/Python/provenance/input/cleanup verification; no second bootstrap",
+  "old_package_block_preserved": true,
+  "review_activity": {
+    "candidate_imports": 0,
+    "candidate_runs": 0,
+    "docker_readonly_commands": 3,
+    "docker_write_effects": 0
+  },
+  "overall_product_acceptance": false
+}

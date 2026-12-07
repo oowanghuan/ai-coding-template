@@ -3388,6 +3388,42 @@ handoff→record→aggregate/Gate→retire在同一前台链完成，不等下�
 ```
 <!-- /v4-continuation-ready-archived -->
 
+## 16.92 2026-12-07：实际 prepare/handoff 完成，record 宿主时间戳失败；网站真实 Worker 接线回到主线
+
+本轮pulse实际ACK，完整256评论未变，原session/配置/11输出核对后，准确独立host-copy及
+postcopy通过。固定5副本安装、一次原preparation登记，原窗口07:08:18.507579–07:23:18.507579 UTC。
+没有新wrapper、替换原bootstrap或续期。实际prepare14步/35记录成功，独立核从未启动seed、
+固定payload与Python字节、实际派生镜像。随后准确67输入的隔离handoff实际23步成功，
+产出plan06a4b132；两阶段review/domain/trust/final-registration按实际hash登记。
+
+准确record准入后仅执行一次，07:16:00 exit2：创建容器后，宿主Python3.9.6不能解析
+Docker Created `2026-12-07T07:16:00.143087927Z` 的9位小数，在写created.json/start-case前失败。
+Lead与非作者只用准确宿主stdlib独立复现，不导入candidate。原6步创建/inspect/清理日志完整，
+无checker/canary、无aggregate/Gate；此前Python3.12容器测试不等于3.9宿主兼容通过。
+control和record保留unknown，pending_effect原样。准确独立补偿审查后，原retire7calls
+证实原case、从未启动seed及派生image均删除且按原ID不存在；所有原CLI退出，不改失败为通过。
+最终operation62947c8f，见[实际失败与清理](evidence/linux-prepare-case-admission-20261207/runtime/README.md)。
+
+`wp303-linux-quality-prepare-case-runtime`记blocked。原ID/窗口/失败槽不重跑、不换ID掩盖；
+后续源修复应准确处理Docker纳秒时间戳、保留原bytes并拒绝畸形值，独立验证后另审未来运行，
+不能替换本次活动副本或借清理解除unknown。201份公开快照保留原投影hash映射；Python tar等
+6binary只保全私有原件并公开hash/member证明。完整前端和工程Gate验收仍未完成。
+
+Owner本轮连续追问Ubuntu已连接为何完整测试未完成，以及昨天要求由PL搭建并交付的网站。
+PL明确承认未完成交付：Ubuntu曾有实际单任务6/6与有限负载；并发原批次产物位置失败保留。
+当前网页只连synthetic runner，Mac上的固定Linux质量链不是Ubuntu实际接线。
+实际缺口在console_fixture_app/console_execution的native调用、原Store任务/操作回执绑定，
+以及console_bootstrap/console_quality的真实产物与独立结果回显，不是继续安装或压测机器。
+
+不新建PMO或更多微任务：恢复原 `wp303-native-first-delivery` 为in_progress/ready，
+下一有限动作直接实现固定Ubuntu编程任务的可信派发/回执适配与页面状态接线源码、准备必要
+行为用例并做非作者准确SOURCE审查。原三条验收条件不变，源码GO不会记done。
+其旧blocked原行完整保留在native-task-transition.json；未验证真实执行域仍限制实际调用，
+但不再拿它作为停止已授权源码实现的理由。不在此源码片段SSH/启动供应商/网站/改权限。
+
+live32保持27done/4blocked/1ready，未改授权或预算，未归档/删除历史。唯一ready回到真实
+首任务产品接线；#15、完整Lite/S15和Owner网站验收仍开放，不以组件数量宣称完成率。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3481,25 +3517,30 @@ handoff→record→aggregate/Gate→retire在同一前台链完成，不等下�
     {
       "id": "wp303-native-first-delivery",
       "wp_id": "WP-303",
-      "status": "blocked",
-      "state": "planned",
+      "status": "ready",
+      "state": "in_progress",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Join first-task authorization to an independently admitted native runner and independent Gate; retain exact delivery evidence.",
+      "next_action": "Owner again requests the already-authorized complete visual website and real Ubuntu Worker flow. Advance this original first-delivery work package with a bounded SOURCE implementation of one fixed real Ubuntu coding task bridge, rather than another synthetic demo or PMO. Read the preserved Ubuntu single-task launcher/artifact/oracle contract and existing adapters/invocation.py plus Store claim/CAS/receipt, console_fixture_app/console_execution/console_bootstrap/console_quality interfaces. Implement a separately named trusted native dispatch/receipt adapter and matching frontend state/result wiring; keep existing synthetic behavior explicitly synthetic. Trusted configuration owns exact Ubuntu node/worker, admitted launcher and fixed task/allowed artifact path, original authorization/operation/expiry, model boundary and independent oracle. Browser may only submit original task handle/finite confirmation, never SSH credentials, hostpath, command, actor or signature pins. Persist original intent before external effects and reconcile same-operation unknown responses without automatic regrant/retry/newIDs; return actual original artifact and external test observations with honest provenance, not Store acceptance. Prepare positive, wrong-artifact-path, CLI/tool failure, expiry, duplicate/lost-response and restart behavior cases. Non-author exact SOURCE review before any candidate import/execution. SOURCE work requires no new Owner approval; actual Ubuntu SSH/provider invocation, website activation and tests need the already-required exact reviewed runtime scope, with original failed runs/limits retained. Do not perform those effects in this source slice, add fees, alter permissions, open a new model session, merge main or release. Keep this task in progress until the original real task+independent Gate+S12 acceptance is actually delivered; source GO alone is not done.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-03T17:00:00Z",
-      "blocked_reason": "Project Lead: exact real-provider/CLI first-task and quality integration remain unverified. Explicit Linux fixed synthetic runner and assembled browser flows now pass independently; these do not establish native Ubuntu Codex Worker, two-provider or Gate acceptance. Original failed M5/B1 remain preserved.",
+      "updated_at": "2026-12-07T07:22:56.518032+00:00",
+      "blocked_reason": "",
       "progress": {
-        "checkpoint": "515d2a7d926fb4487878bb82c740ee28577b3913",
-        "milestone": "Original OD-09 implementation continues; existing scoped GO preserved",
+        "checkpoint": "47d4aa9d585a4f0030eb9efbd3eaa4bc7fb3daba",
+        "milestone": "Owner reconfirmed website delivery expectation. Concrete code gap: console entry still invokes fixed synthetic runner, no Ubuntu native dispatch/receipt bridge or real quality result return. Source implementation can proceed within existing OD09/13 scope despite real runtime admission remaining pending; prior blocked condition retained in16.92.",
         "evidence_refs": [
-          "docs/v4/V4_WORK_PACKAGES.md"
+          "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
+          "framework/lite/console_fixture_app.py",
+          "framework/lite/console_execution.py",
+          "framework/lite/console_bootstrap.py",
+          "framework/lite/console_quality.py",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/README.md"
         ]
       }
     },
@@ -4293,31 +4334,30 @@ handoff→record→aggregate/Gate→retire在同一前台链完成，不等下�
     {
       "id": "wp303-linux-quality-prepare-case-runtime",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "blocked",
+      "state": "blocked",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-linux-quality-prepare-case-admission-preparation"
       ],
-      "next_action": "Execute only the original fixed Linux prepare/case chain after exact independent phase-specific host-copy/input/domain review over accepted preparation package (private manifest146d2bcb/public4d0d2d47). Preserve cfg608101d8/review8602c735/completed bootstrap d7f04376, original11outputs/run/case/paths and all unknowns; no second bootstrap or wrapper. First finish static stage packaging and exact copy/cleanup review with independent reviewer and tools available; do not start the single<=900s window until the whole finite foreground chain is feasible. Use existing prospective recorder49f6/T-controller d7d copies (T/recorder also required before prepare), separate empty PRODUCT config, actual canonical domain bytes, original prepare-review and final-registration slots. Independent reviews bind non-self-referential inputs; detached post-registration evidence binds final actual hashes/argv, no self-approval. In one continuous foreground perform original prepare14steps once, independently reconcile actual image/manifest/Python, register actual domain/review, isolated handoff, final external plan/trust/registration review, original one document case, isolated aggregate/Gate, and admitted original-identity retire. Do not wait for a15minute pulse after prepare. Observe exact readonly/nonroot/network-none/no-host-mount/no-port/256MiB32PID/tmpfs boundary and real placeholder write/link/unlink/network canaries; preserve original case/CIDs/rawlogs/EOF/stop/remove/absence. Socket creation failure is not connect-denial success. Gate processing complete is not pass or Store acceptance. Expiry/unknown stops ordinary phases, no retry/replacement IDs/renewal; partialprepare without successful manifest cannot use retire blindly and requires exact known-identity compensation review. No original website/volume,SSH/provider/new model session,image pull/install,permission change,fees/main merge/release or Store signing/acceptance. Preparation GO and old bootstrap review do not admit effects; obtain exact reviews before respective effects, report concrete failures rather than fabricate progress.",
+      "next_action": "Preserve original failed runtime and exact cleanup. Fix narrow Docker RFC3339 nanosecond parsing compatibility in reviewed source and validate original failure plus malformed/time-boundary negatives in an admitted domain; do not replace active source, retry original slot or erase unknown. Reconcile any future exact runtime separately under existing goal.",
       "acceptance": [
         "Exact independent host-copy/input/domain and final-byte phase reviews before respective effects; original config/history/identities preserved",
         "One original <=900s foreground prepare/handoff/record/aggregate/Gate chain with raw actual canaries and results; no scheduled wait or renewed window",
         "Independent actual-result and original-ID cleanup verification; unknown/expiry fail closed, no Store signing or full Lite inference"
       ],
-      "updated_at": "2026-12-07T06:41:47.542754+00:00",
-      "blocked_reason": "",
+      "updated_at": "2026-12-07T07:22:56.518032+00:00",
+      "blocked_reason": "Actual original record exited2 before checker start: pinned host Python3.9.6 rejects Docker Created with9fractional digits. Original record/control unknown preserved; originalcase/seed/image cleanup independently verified. No retry, newIDs or renewal. Release requires corrected exact timestamp source/validation and separately reviewed future execution scope; old consumed slot stays failed.",
       "progress": {
-        "checkpoint": "927b762f72ef9263b7d36d152b5fed407564654f",
-        "milestone": "Concrete static preparation ready; all dynamic registration pins/timestamps pending and original window not started. Exact runtime reviews and actual effects remain pending.",
+        "checkpoint": "47d4aa9d585a4f0030eb9efbd3eaa4bc7fb3daba",
+        "milestone": "Actual prepare14steps and isolated handoff23steps complete; actualrecord failed at hostPython3.9 DockerCreated timestamp check before checker start. Original6recordsteps and7retirecalls preserved, all owned resources removed/absent independently verified, unknown kept.0checker/aggregate/Gate; window not renewed.",
         "evidence_refs": [
-          "docs/v4/evidence/linux-prepare-case-admission-20261207/README.md",
-          "docs/v4/evidence/linux-prepare-case-admission-20261207/candidate/FILE-MANIFEST.json",
-          "docs/v4/evidence/linux-prepare-case-admission-20261207/candidate/PHASE-SEQUENCE.json",
-          "docs/v4/evidence/linux-prepare-case-admission-20261207/independent/REPORT.md",
-          "docs/v4/evidence/linux-prepare-case-admission-20261207/pulse/README.md"
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/README.md",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/SNAPSHOT.json",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/runtime/independent/retire-result.json",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/FILE-MANIFEST.json"
         ]
       }
     }
@@ -4325,7 +4365,7 @@ handoff→record→aggregate/Gate→retire在同一前台链完成，不等下�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "e054dc49a1f7db3d6d4f73ce4a3dacee4c266c332ef42ec8531e00212c7946dd",
+    "task_basis_sha256": "c0b18a00d3b8b91314bc6a91161fb22a3ed42e6a9e649628739237a3f7c4eeb3",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4364,7 +4404,11 @@ handoff→record→aggregate/Gate→retire在同一前台链完成，不等下�
       "docs/v4/evidence/linux-prepare-case-admission-20261207/README.md",
       "docs/v4/evidence/linux-prepare-case-admission-20261207/candidate/FILE-MANIFEST.json",
       "docs/v4/evidence/linux-prepare-case-admission-20261207/candidate/PHASE-SEQUENCE.json",
-      "docs/v4/evidence/linux-prepare-case-admission-20261207/independent/REPORT.md"
+      "docs/v4/evidence/linux-prepare-case-admission-20261207/independent/REPORT.md",
+      "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/README.md",
+      "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/SNAPSHOT.json",
+      "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/runtime/independent/retire-result.json",
+      "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/FILE-MANIFEST.json"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -4434,13 +4478,17 @@ handoff→record→aggregate/Gate→retire在同一前台链完成，不等下�
           "docs/v4/evidence/m5-preflight-20261204/README.md",
           "docs/v4/evidence/ubuntu-worker-setup-20261207/NODE_READINESS.md",
           "docs/v4/evidence/worker-setup-preflight-20261207/README.md",
-          "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md"
+          "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/README.md",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/SNAPSHOT.json",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/runtime/independent/retire-result.json",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/FILE-MANIFEST.json"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Exact finite Ubuntu native CLI baseline ran under OD13 and passed its independent external oracle; original two-way batch failed artifact location and remains failed. This does not integrate the Darwin-only framework Runner or establish Store first-task/Gate/two-provider delivery. Implement and independently validate Linux integration without repeated blanket OD09 approvals.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Linux fixed synthetic Store/runner/export now independently42/42. Need exactrealUbuntu CLI bridge/first-task and independentquality; synthetichelper isnotCodexWorker.",
+          "condition": "Originalprepare/handoff ran, record blocked by real hostPython3.9 timestamp parsing before checker. Cleanup verified, no Gate. Ownerwebsite still missing actualUbuntu dispatch/receipt/qualitybackfeed; originalnative task now inprogress for bounded SOURCE bridge, runtime requires exact review and no synthetic acceptance.",
           "not_before": null
         },
         "task_ids": [
@@ -4490,13 +4538,17 @@ handoff→record→aggregate/Gate→retire在同一前台链完成，不等下�
           "docs/v4/evidence/linux-prepare-case-admission-20261207/README.md",
           "docs/v4/evidence/linux-prepare-case-admission-20261207/candidate/FILE-MANIFEST.json",
           "docs/v4/evidence/linux-prepare-case-admission-20261207/candidate/PHASE-SEQUENCE.json",
-          "docs/v4/evidence/linux-prepare-case-admission-20261207/independent/REPORT.md"
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/independent/REPORT.md",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/README.md",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/SNAPSHOT.json",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/runtime/independent/retire-result.json",
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/FILE-MANIFEST.json"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Same-project live resources and original-volume local upgrade are now independently validated/delivered with5actualhost observations. Remaining full console needs real Ubuntu CLI and Linux independent quality/Gate; finite synthetic expired-authority view is not completeAlpha. No repeat blanket permission or user component assembly.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Exact40input preparation independently reviewed; next original full finite prepare/case chain requires new phase-specific reviews and dynamic pins before effects. No active clock/canary/Gate yet; full frontend incomplete.",
+          "condition": "Originalprepare/handoff ran, record blocked by real hostPython3.9 timestamp parsing before checker. Cleanup verified, no Gate. Ownerwebsite still missing actualUbuntu dispatch/receipt/qualitybackfeed; originalnative task now inprogress for bounded SOURCE bridge, runtime requires exact review and no synthetic acceptance.",
           "not_before": null
         },
         "task_ids": [
@@ -4520,7 +4572,8 @@ handoff→record→aggregate/Gate→retire在同一前台链完成，不等下�
           "wp303-linux-docker-absence-source",
           "wp303-linux-docker-absence-validation",
           "wp303-linux-quality-prepare-case-admission-preparation",
-          "wp303-linux-quality-prepare-case-runtime"
+          "wp303-linux-quality-prepare-case-runtime",
+          "wp303-native-first-delivery"
         ]
       }
     ]
