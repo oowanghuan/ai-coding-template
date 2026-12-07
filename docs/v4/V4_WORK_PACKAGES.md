@@ -3452,6 +3452,31 @@ user@1000.service报告Delegate=yes；app.slice报告Delegate=no、subtree只mem
 独立六case checker生产端源码，复用原任务/执行/封存/恢复记录。live32仍27done/4blocked/1ready，
 授权、预算、原三条验收不变；真实首单、完整网站、Gate、#15/S15继续开放。
 
+## 16.94 2026-12-07：原生停止接线与固定独立检查源码交付
+
+继续原 wp303-native-first-delivery；源码 `9089e31ecbbedb38585699a620c712e17c22599f`。
+固定子域接入原 UbuntuNativeLauncher/ProcessExecutor，沿原调用/授权/期限保留入组门、
+原 inode 停止和未知结果；合法释放前 EOF/失败不启动候选，不能把这一点扩成释放后未执行。
+原执行器超时、撤权、输出限与恢复路径连接准确停止控制器；外部原域止损没有原子进程
+等待记录时保持 unknown，不把 cgroup 为空/移除或 wrapper 退出冒充所有写者停止。
+
+固定 expense checker 源码绑定原执行器六字段 canonical 字节、检查点与根产物，
+使用原独立六用例 oracle 和固定 bwrap/Python 调用，保留 stdout/stderr/status；
+报告仍不签认工程验收。两组独立 R1 REVISE 和修订原件保留：checker 修复异常清理日志、
+真实 binding 合同及数字类型；执行器修复停止异常后的 partial 双流保全与旧文案。
+两组 R2 准确 SOURCE GO 分别覆盖 6 和 3 文件，53+23=76 方法均 prepared/NOT_RUN，
+本段 0 candidate import/execution，不继承旧 216 用例为本次通过。
+
+[准确清单与范围](evidence/native-completion-source-20261207/README.md)、
+[停止接线审查](evidence/native-completion-source-20261207/domain-review/r2/REPORT.md)、
+[checker 审查](evidence/native-completion-source-20261207/checker-review/r2/REPORT.md)。
+原子域防逃逸/全部写者停止准入、可信产物封存、受控提交和完整页面仍待完成；collect 禁用。
+下一步在原任务内冻结准确隔离验证包并独立审查后运行，再推进原封存/提交接线；
+live32 仍 27done/4blocked/1ready，原验收、授权和预算不改，不新建微任务。
+
+巡检7476470878已处理：PR13历史26项快照与当前32项分开，并注明原资源升级及
+原期限网站已退出；实际通知ACK与[处理回执](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7476577840)保留，不重复触发执行。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3551,17 +3576,17 @@ user@1000.service报告Delegate=yes；app.slice报告Delegate=no、subtree只mem
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue this same native-first-delivery task after exact31e0140 limited launch/status SOURCE GO and author/non-author216unique contract tests (117JS+99Python). Implement SOURCE-only fixed Ubuntu native execution-domain and fixed expense-summary independent six-case result producer, using the actual readonly Ubuntu observation rather than assumed containment. Reuse original ProcessExecutor/StoreBinding and original invocation/intent/assignment/expiry; no generic executor or second Store. Only one exclusive child cgroup may be controlled: never write shared parent kill/procs/controllers; app.slice currently enables memory+pids only, no CPU claim. Candidate must remain blocked before verified membership; EOF/parent failure never releases it. Persist original inode/child/raw stop/empty/removal evidence and unknowns; wrapper exit/finally or JSON flags are not an all-writer fence. Fixed checker uses immutable original artifact, separate independently specified six-case oracle and private per-case inputs/results; candidate cannot see oracle/control/other cases or choose argv/path/pins. Prepare fixed bwrap/Python checks from observed existing binaries, no installation; candidate escape via parent cgroup, DBus or inherited descriptors needs later real exact canaries. Integrate only through existing preserve_invocation, RecoveryController and controlled handoff/submit after actual trusted domain evidence; no invented finished state, signing, acceptance, regrant or CLI retry. Non-author exact SOURCE review and prepared positive/negative/recovery cases; no actual cgroup/namespace/worker/provider/checker execution, SSH, website activation, permission changes, fees, new model session, main merge or release in this source followup. Keep original task in_progress until real task+independent Gate+S12 actually delivered; collect remains disabled until its real producer and completion path exist.",
+      "next_action": "Continue the same native-first-delivery task: validate exact SOURCE9089e31 fixed native cgroup/caller/stop and expense checker contracts. Freeze the nine reviewed files, exact necessary dependencies/package inits, 76 prepared methods and affected original ProcessExecutor/runtime-control/supervisor/native-flow regression classes with no imported-class duplicate discovery. Reuse the existing cached isolated controller; obtain non-author exact harness/input/domain review before candidate imports or execution, verify no-network/no-credentials/no-host-mount/no-host-port/nonroot/readonly limits and cached dependencies without install/pull. Use only explicitly mocked native cgroup/fork/signals/bwrap/provider transport; any old owned-process regression requires explicit exact fixture review. Author and independent runs preserve failures/raw output/hashes/cleanup and do not replace unknown identities. This is contract validation only: no real cgroup/namespace/worker/provider/checker effects, SSH, website activation, deployment, permissions, fees, new model session, main merge or release. SOURCE GO does not admit runtime or all-writer stop. After contract results continue the original protected checkpoint/artifact capture, independently admitted stop evidence and controlled handoff/submit chain; do not create another executor/Store or unlock collect from unverified receipt flags. Keep the three original acceptance conditions open until actual Ubuntu task, independent Gate and S12 are delivered. Original M5/B1/record failures and consumed scopes remain unchanged.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-07T08:29:18.332088+00:00",
+      "updated_at": "2026-12-07T08:57:20.793733+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "31e0140d3cf148158b65249c989ff88732c51a2d",
-        "milestone": "Fixed native code task, original finite approval, launch/status caller and native UI/resource/proxy source delivered with limited independent GO. Author and non-author each passed117JS+99Python unique contract cases; no native CLI/browser/website delivery. Real Ubuntu readonly metadata obtained after preserving original key-auth failure and using historical password method; metadata does not admit containment. Completion/checker/fence/submit producer remains explicit SOURCE gap and next implementation.",
+        "checkpoint": "9089e31ecbbedb38585699a620c712e17c22599f",
+        "milestone": "Fixed original native-domain/caller/stop and six-case independent expense checker SOURCE delivered; two exact non-author R2 SOURCE GO conclusions after preserving R1 REVISE. 53 domain/caller/stop plus23 checker methods prepared, 0 run. New source does not establish all-writer stop, protected capture/Store submission or live website. Original launch/status216 contract results retain their prior31e0140 scope.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -3573,7 +3598,10 @@ user@1000.service报告Delegate=yes；app.slice报告Delegate=no、subtree只mem
           "docs/v4/evidence/native-console-bridge-20261207/independent/REPORT.md",
           "docs/v4/evidence/native-console-bridge-20261207/js-runtime/independent/REPORT.md",
           "docs/v4/evidence/native-console-bridge-20261207/python-runtime/independent/REPORT.md",
-          "docs/v4/evidence/native-console-bridge-20261207/ubuntu-readonly/independent-result/REPORT.md"
+          "docs/v4/evidence/native-console-bridge-20261207/ubuntu-readonly/independent-result/REPORT.md",
+          "docs/v4/evidence/native-completion-source-20261207/README.md",
+          "docs/v4/evidence/native-completion-source-20261207/domain-review/r2/REPORT.md",
+          "docs/v4/evidence/native-completion-source-20261207/checker-review/r2/REPORT.md"
         ]
       }
     },
@@ -4398,7 +4426,7 @@ user@1000.service报告Delegate=yes；app.slice报告Delegate=no、subtree只mem
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "87647ec181f001a98f9664e4537c68e80303d9096a53b5febc1c74d902e3dfa0",
+    "task_basis_sha256": "c5f48e5d3355d693a8cbc929aed7250290d6647a60ea8104a582a0fab0afbaf5",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4446,7 +4474,10 @@ user@1000.service报告Delegate=yes；app.slice报告Delegate=no、subtree只mem
       "docs/v4/evidence/native-console-bridge-20261207/independent/REPORT.md",
       "docs/v4/evidence/native-console-bridge-20261207/js-runtime/independent/REPORT.md",
       "docs/v4/evidence/native-console-bridge-20261207/python-runtime/independent/REPORT.md",
-      "docs/v4/evidence/native-console-bridge-20261207/ubuntu-readonly/independent-result/REPORT.md"
+      "docs/v4/evidence/native-console-bridge-20261207/ubuntu-readonly/independent-result/REPORT.md",
+      "docs/v4/evidence/native-completion-source-20261207/README.md",
+      "docs/v4/evidence/native-completion-source-20261207/domain-review/r2/REPORT.md",
+      "docs/v4/evidence/native-completion-source-20261207/checker-review/r2/REPORT.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
