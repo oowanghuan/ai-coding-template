@@ -224,6 +224,15 @@ class NativeCompletionTests(unittest.TestCase):
         self.assertEqual(before,self.store.path.read_bytes())
         self.assertEqual(len(self.execution.inputs['completion']['steps']),1)
 
+    def test_current_original_invocation_unknown_cannot_bypass_button_through_collect(self):
+        self.configure();before=self.store.path.read_bytes()
+        path=self.execution.executor._path(self.record['invocation_id'])
+        changed=copy.deepcopy(self.record);changed.update(state='outcome_unknown',exit_code=None)
+        path.write_bytes(canonical(changed))
+        with self.assertRaises(ValueError):self.collect()
+        self.assertEqual(before,self.store.path.read_bytes())
+        self.assertEqual(len(self.execution.inputs['completion']['steps']),1)
+
     def test_paused_budget_and_replaced_grant_block_new_effect(self):
         self.configure();state=self.state()
         for key,value in (('paused',True),('budget','exhausted')):

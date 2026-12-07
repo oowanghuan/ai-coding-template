@@ -158,6 +158,13 @@ class NativeCompletion:
 
     def _write_guard(self, expected_revision=None):
         state, wp, grant, record = self._history(); project = state['snapshot']['project']
+        captured = self.owner.inputs['observation']['attempt']
+        require(record['state']=='exited' and type(record['exit_code']) is int and record['exit_code']==0
+                and record['invocation_id']==captured['invocation_id']
+                and record['binding_sha256']==captured['binding_sha256']
+                and record['intent_sha256']==captured['invocation_intent_sha256']
+                and record['stdout_sha256']==captured['stdout_sha256']
+                and record['stderr_sha256']==captured['stderr_sha256'])
         current = self.owner.store.inspect()
         require(not current['consistency_errors'] and current['state'] == state)
         for row in self.value['steps']:
