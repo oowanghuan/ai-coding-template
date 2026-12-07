@@ -2981,6 +2981,66 @@ CLI/checker/case容器未执行，临时合成receipt/Git已清理未逐件永�
 ```
 <!-- /v4-continuation-ready-archived -->
 
+## 16.85 2026-12-07：固定外部记录器运行包准备交付
+
+准确准备源码 `9929efb1d264992f75299426b965f380d6430e14`；产品原 `0003bbb` 与测试修订 `188189f` 不变。
+固定 control、外部 recorder 原字节副本，以及 bootstrap/handoff/aggregate/gate 四个隔离阶段已接齐。
+历史九原件逐字保全，独立 oracle 仅做另存的 canonical 投影；bootstrap 22 项输入已冻结。
+新 Linux capsule、Python 二进制观察、真实派生镜像及最终 plan/domain/trust 尚未产生，明确 pending。
+
+非作者已审准确源码、输入与 prospective 边界，结论仅为准备源码限定 GO。
+20 项接口方法（12 编排＋8 输出路由）及真实 canary 均 NOT_RUN；本轮无候选导入、Docker、
+真实 recorder/checker/case、host promote、网站/原卷访问、SSH/provider、安装或权限变更。
+静态评审修正了 pin/环境 regex、效果前后截止检查、原期限跨持久化操作保留及跨文件 argv 一致性。
+没有把 AST、配置或相邻 65 项结果当成本包运行证明。
+
+同一原绝对 T 路径在隔离镜像中保留；collector 只对两个固定输出使用显式写入适配，原计划/读路径不改。
+Gate 在另一只读副本重新读取原件，processing complete 与 quality passed 分开。
+prepare 窗口至多900秒，外部终审不续期；seed/image按原ID保全清理，unknown不得换ID重来。
+见[完整准备包](evidence/linux-quality-recorder-domain-20261207/README.md)、
+[非作者准确源码审查](evidence/linux-quality-recorder-domain-20261207/independent/REPORT.md)。
+
+7470049642、7470050977 两条 Advisor 限定 GO 已对账；02:55 UTC 实际通知收到后 ACK。
+02:40 自然轮在240条评论未变时选中本项，实际模型ACK后交付源码准备；原 broker 是 busy/queued/no start，
+不冒称显式idle-start或完整S15。#15仍开放，Owner无需重复裁定普通OD09研发。
+
+本准备项done/accepted，下一项 `wp303-linux-quality-domain-contract-validation` ready：
+先准确冻结20方法有限模拟接口测试及隔离harness，独立预审后作者/非作者实跑，随后登记具体bootstrap运行边界。
+真实record/canary仍需动态原件与准确边界评审，不得直接激活当前模板。
+
+为沿用原32项selector，仅将无入向依赖、无goal引用的已完成pre-spawn-cancellation原行完整归档；
+此前WF01归档保留。live32=27done/4blocked/1ready，历史归档2done，累计34项29done；
+授权、过期、批次与历史预算不变。原行及哈希见[投影归档](evidence/linux-quality-recorder-domain-20261207/projection-archive.json)。
+
+<!-- v4-continuation-ready-archived:wp302-pre-spawn-cancellation -->
+```json
+{
+  "id": "wp302-pre-spawn-cancellation",
+  "wp_id": "WP-302",
+  "status": "done",
+  "state": "accepted",
+  "owner_role": "Project Lead",
+  "authorization_ref": "OD-09",
+  "authorization_expires_at": null,
+  "depends_on": [],
+  "next_action": "Completed bounded empty-domain recovery component; do not generalize to launched processes",
+  "acceptance": [
+    "Independent exact source review and A01 regression",
+    "Original unknown preservation, irreversible reservation, higher fence and logical delivery once"
+  ],
+  "updated_at": "2026-12-04T04:19:21.084468+00:00",
+  "blocked_reason": "",
+  "progress": {
+    "checkpoint": "734be77eed7aabc3dc270a5f78392e9e91b341e4",
+    "milestone": "Independent218+8 and focused8+9 passed; empty-domain scope only",
+    "evidence_refs": [
+      "docs/v4/evidence/pre-spawn-cancellation-20261204/README.md"
+    ]
+  }
+}
+```
+<!-- /v4-continuation-ready-archived -->
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3093,30 +3153,6 @@ CLI/checker/case容器未执行，临时合成receipt/Git已清理未逐件永�
         "milestone": "Original OD-09 implementation continues; existing scoped GO preserved",
         "evidence_refs": [
           "docs/v4/V4_WORK_PACKAGES.md"
-        ]
-      }
-    },
-    {
-      "id": "wp302-pre-spawn-cancellation",
-      "wp_id": "WP-302",
-      "status": "done",
-      "state": "accepted",
-      "owner_role": "Project Lead",
-      "authorization_ref": "OD-09",
-      "authorization_expires_at": null,
-      "depends_on": [],
-      "next_action": "Completed bounded empty-domain recovery component; do not generalize to launched processes",
-      "acceptance": [
-        "Independent exact source review and A01 regression",
-        "Original unknown preservation, irreversible reservation, higher fence and logical delivery once"
-      ],
-      "updated_at": "2026-12-04T04:19:21.084468+00:00",
-      "blocked_reason": "",
-      "progress": {
-        "checkpoint": "734be77eed7aabc3dc270a5f78392e9e91b341e4",
-        "milestone": "Independent218+8 and focused8+9 passed; empty-domain scope only",
-        "evidence_refs": [
-          "docs/v4/evidence/pre-spawn-cancellation-20261204/README.md"
         ]
       }
     },
@@ -3857,30 +3893,63 @@ CLI/checker/case容器未执行，临时合成receipt/Git已清理未逐件永�
     {
       "id": "wp303-linux-quality-recorder-domain-preparation",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "ready",
+      "status": "done",
+      "state": "accepted",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [
         "wp303-linux-quality-recorder-validation"
       ],
-      "next_action": "Prepare a concrete exact external Linux document recorder/canary package over accepted0003 product source and188189f test correction: fixed prospective outside-repository stdlib copy, fixed Docker/cache/Python pins and existing never-started seed/image pattern; no candidate import or activation on the credentialed host. Freeze one original synthetic capsule/binding and independent oracle, two-stage preparation review then externally supplied final plan/domain/trust registration within the original<=900s window; no self-approval/renewal or replacement IDs. Prepare protected external T/records layout, fixed readonly nonroot/no-network/no-host-mount/no-host-port case tmpfs and explicit checker write/link/unlink/network observations, same-CID raw created/stopped/EOF/remove/absence. Resolve actual plan absolute-path binding for isolated collector/Gate postprocessing: stage frozen originals at the same logical paths without host mount or rewriting plan/trust to evade pins. Include bounded cleanup/reconciliation for original seed/image retained by recorder, separate from case removal. Produce exact controller/input/domain manifests and non-author pre-execution review plus prepared failure/unknown/canary cases. Preparation only: no real recorder/ Docker effects/case/checker activation, original-volume access/website restart, SSH/provider/new model session, image pull/install/permission change, fees/main merge/release or Store signing/acceptance. Actual effects require a separately registered exact runtime slice after this concrete boundary is reviewed; ordinaryOD09 work needs no repeated Owner approval.",
+      "next_action": "SOURCE preparation delivered with independent exact-package review. No actual bootstrap/recorder/case/checker or new controller tests executed. Validate the twenty prepared interfaces in the separately frozen isolated successor before separately reviewed actual bootstrap/case work.",
       "acceptance": [
         "Exact two-stage external recorder/case/postprocessing package binds original source/runtime/input/oracle/review pins; image excludes realplan/records and cannot self-approve",
         "Same original absolute plan paths can be verified in isolated collector/Gate without host credentials/mount or pin rewriting; original unknowns and expiry never reset",
         "Non-author exact package/domain review and prepared explicit canary/negative/cleanup cases; zero actual recorder/case effects in this preparation and no full engineering acceptance claim"
       ],
-      "updated_at": "2026-12-07T02:26:06.013423+00:00",
+      "updated_at": "2026-12-07T03:02:50.956703+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "188189f7a3ba8a7374774b4dc9dd5b2a2b84995d",
-        "milestone": "65synthetic methods independently passed; actual external recorder/protectedT/case domain remains unadmitted. Concrete remaining seams are external original record authenticity, checker canaries, same-path isolated postprocessing, and original seed/image cleanup.",
+        "checkpoint": "9929efb1d264992f75299426b965f380d6430e14",
+        "milestone": "Concrete fixed external control/recorder copy plus four isolated postprocessing stages prepared and independently SOURCE reviewed. Historical raw originals and canonical independent oracle preserved; bootstrap22 inputs frozen. Twenty tests and actual canaries NOT_RUN; future dynamic capsule/Python/image/plan/trust pending, not self-approved.",
         "evidence_refs": [
-          "docs/v4/evidence/linux-quality-recorder-20261207/runtime/README.md",
-          "docs/v4/evidence/linux-quality-recorder-20261207/runtime/corrected/independent-final/REPORT.md",
-          "framework/quality/linux_document_recorder.py",
-          "framework/quality/linux_contract.py"
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/README.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/independent/REPORT.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/DOMAIN-MANIFEST.json",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/CONTROL-CONTRACT.json",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/POSTPROCESS-CONTRACT.json",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/PREPARED-CASES.json",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/pulse/README.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-linux-quality-domain-contract-validation",
+      "wp_id": "WP-303",
+      "status": "ready",
+      "state": "ready",
+      "owner_role": "Project Lead",
+      "authorization_ref": "OD-09",
+      "authorization_expires_at": null,
+      "depends_on": [
+        "wp303-linux-quality-recorder-domain-preparation"
+      ],
+      "next_action": "Validate the exact prepared fixed orchestration/postprocess interfaces: freeze the new control.py, postprocess-harness.py, 12 control and 8 routing methods plus exact necessary pure source and bounded unittest harness. Obtain non-author exact harness/input/domain review before any candidate import. Reuse existing cached isolated Python controller with actual no-network/no-credentials/no-host-mount/no-host-port/nonroot limits and fixed cached dependencies; no install/pull. Run 20 prepared methods then non-author rerun; Docker/Popen/clock remain explicit fakes and only owned temporary files may be written. Preserve original failures/raw results/hashes and cleanup. These are interface observations, not actual bootstrap, recorder CLI, checker/case, canary or protected T admission. No promotion to credentialed host, original-volume/website access, SSH/provider/new model session, permissions/fees/main merge/release or Store signing/acceptance. After results prepare separately reviewed original fixed bootstrap execution over frozen historical inputs; dynamic Python/Linux capsule/image/plan/trust remain pending until observed, no replacement IDs or renewed window.",
+      "acceptance": [
+        "Exact frozen20-method mock interface suite and independent harness/input/domain review before import; observed isolated limits and cached dependency/source hashes",
+        "Author and non-author rerun preserve raw failures/results/unknowns and original cleanup; no actual recorder/checker/Docker effects from candidates",
+        "Explicit separation from actual bootstrap/case/protected T admission and concrete separately reviewed bootstrap successor, no new authority or replaced original IDs"
+      ],
+      "updated_at": "2026-12-07T03:02:50.956703+00:00",
+      "blocked_reason": "",
+      "progress": {
+        "checkpoint": "9929efb1d264992f75299426b965f380d6430e14",
+        "milestone": "Twelve orchestration and eight collector-output routing methods prepared; all NOT_RUN. Exact runtime harness/domain must be frozen and independently reviewed before execution.",
+        "evidence_refs": [
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/test_control.py",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/test_postprocess_contract.py",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/independent/REPORT.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/PREPARED-CASES.json"
         ]
       }
     }
@@ -3888,7 +3957,7 @@ CLI/checker/case容器未执行，临时合成receipt/Git已清理未逐件永�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "a2ee3fb31c67b683e1c47a51b5d71997de23addb6593be9f13be384176ebb48b",
+    "task_basis_sha256": "8644d67b7d8b31ff6a517d705972b540fa85b7e246076380f73b8dd1305f113f",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -3909,7 +3978,9 @@ CLI/checker/case容器未执行，临时合成receipt/Git已清理未逐件永�
       "docs/v4/evidence/linux-quality-receipt-20261207/README.md",
       "docs/v4/evidence/linux-quality-receipt-20261207/runtime/README.md",
       "docs/v4/evidence/linux-quality-recorder-20261207/README.md",
-      "docs/v4/evidence/linux-quality-recorder-20261207/runtime/README.md"
+      "docs/v4/evidence/linux-quality-recorder-20261207/runtime/README.md",
+      "docs/v4/evidence/linux-quality-recorder-domain-20261207/README.md",
+      "docs/v4/evidence/linux-quality-recorder-domain-20261207/independent/REPORT.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -3928,13 +3999,14 @@ CLI/checker/case容器未执行，临时合成receipt/Git已清理未逐件永�
           "docs/v4/evidence/linux-quality-receipt-20261207/pulse/README.md",
           "docs/v4/evidence/linux-quality-receipt-20261207/runtime/pulse/README.md",
           "docs/v4/evidence/linux-quality-recorder-20261207/pulse/README.md",
-          "docs/v4/evidence/linux-quality-recorder-20261207/runtime/pulse/README.md"
+          "docs/v4/evidence/linux-quality-recorder-20261207/runtime/pulse/README.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/pulse/README.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Actual no-new-comment finite task selection, native new turn/ACK and delivery recorded on Dec6. Keep broker explicit start-acceptance absence distinct. Remaining candidate promotion/rollback, quota/recovery and complete S15 need actual exact-boundary review/execution evidence; original31 candidate tests remain NOT_RUN.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "02:10scheduled pulse selected65validation on239unchanged comments; actualACK, originalfailedfixture and correctedindependent65/65 delivery preserved. Broker queued/other queue entries take precedence remains distinct from explicitstart acceptance. Full real engineering delivery/quota recovery/S15 remains open.",
+          "condition": "02:40scheduled pulse on240unchanged comments selected domain preparation; actualACK and independently reviewed SOURCE delivery preserved. Broker thread busy after add/no start is not explicit idle-start. Full engineering delivery/quota recovery/S15 remains open.",
           "not_before": null
         },
         "task_ids": [
@@ -4010,13 +4082,15 @@ CLI/checker/case容器未执行，临时合成receipt/Git已清理未逐件永�
           "docs/v4/evidence/linux-quality-receipt-20261207/README.md",
           "docs/v4/evidence/linux-quality-receipt-20261207/runtime/README.md",
           "docs/v4/evidence/linux-quality-recorder-20261207/README.md",
-          "docs/v4/evidence/linux-quality-recorder-20261207/runtime/README.md"
+          "docs/v4/evidence/linux-quality-recorder-20261207/runtime/README.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/README.md",
+          "docs/v4/evidence/linux-quality-recorder-domain-20261207/independent/REPORT.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Same-project live resources and original-volume local upgrade are now independently validated/delivered with5actualhost observations. Remaining full console needs real Ubuntu CLI and Linux independent quality/Gate; finite synthetic expired-authority view is not completeAlpha. No repeat blanket permission or user component assembly.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Fixed recorder APIs and v1/v2 contracts now author+independent65/65 in reviewed synthetic domain. Prepare concrete true external recorder/canary/postprocessing package, preserving realplan absolute paths and original seed/image identities. Actual protectedT/case/checker and full console quality remain unadmitted; no expired website restart.",
+          "condition": "Concrete same-path external recorder/canary/postprocess SOURCE package independently reviewed. Validate20 prepared interface methods, then separately admit fixed bootstrap and actual original recorder/canaries; dynamic outputs are pending. Full website quality and expired original hosting remain untouched.",
           "not_before": null
         },
         "task_ids": [
@@ -4034,7 +4108,8 @@ CLI/checker/case容器未执行，临时合成receipt/Git已清理未逐件永�
           "wp303-linux-quality-receipt-validation",
           "wp303-linux-quality-recorder-source",
           "wp303-linux-quality-recorder-validation",
-          "wp303-linux-quality-recorder-domain-preparation"
+          "wp303-linux-quality-recorder-domain-preparation",
+          "wp303-linux-quality-domain-contract-validation"
         ]
       }
     ]

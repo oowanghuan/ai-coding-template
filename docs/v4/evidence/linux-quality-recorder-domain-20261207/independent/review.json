@@ -1,0 +1,99 @@
+{
+  "format": "independent-domain-preparation-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at": "2026-12-07T03:02:09.643760+00:00",
+  "source_commit": "9929efb1d264992f75299426b965f380d6430e14",
+  "verdict": "GO",
+  "scope": "SOURCE preparation only, not runtime approval",
+  "unresolved_source_blockers": [],
+  "pins": {
+    "control.py": "cde731e6570f1a320df5e8e495928085eb1e505e04daccbe6f743e7b16fd3278",
+    "postprocess-runner.py": "bb80f8769a115b10cf1d2a16e4f423c28ebeef8cbb05ad54ea334650cefc1d4c",
+    "postprocess-harness.py": "f0fa52aeb39e4c56bae842cd42c78d9a5e4c79aa2a7d25cd6e126ea9c554fed9",
+    "recorder.py": "864aaa4731570d2f145e2fec7994af0a9ae4aa842a9e8099de87b84e9050d458",
+    "test_control.py": "1c2fa4d73f2e40e6f44fc647fa2722dba51ae51c391e65d2daac70362741f059",
+    "test_postprocess_contract.py": "bb4d5d10ca7c705c76b2eeb7cb5074b8645a106f9e95a8b61658dafceb9fa1f6",
+    "CONTROL-SOURCE-BINDING.json": "1973c7833130ff4498c1601a7a7973044dc2ccc84bfd64157c23b52ae764ebcc",
+    "POSTPROCESS-SOURCE.json": "56c08a850d1bc70ffe991d7aeb8bb2e8bcc782f0530d9a186ddf2abab962202c",
+    "stages/bootstrap/stage-manifest.json": "c0f0a3090c75e9eeb96825069ace3bceb675f9e06675f2b0baff77b4ae6c88f5",
+    "dependency-contract.json": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d"
+  },
+  "public_manifest_entries_checked": 66,
+  "private_candidate_bytes_match_public_git": true,
+  "accepted_product_source": "0003bbb43519a8c466fe8e01c68bbf436e7aa3ed",
+  "product_blobs_unchanged": 9,
+  "recorder_bytes_unchanged": true,
+  "historical_raw_inputs_exact": 9,
+  "bootstrap_manifest_files_checked": 22,
+  "prepared_methods": {
+    "test_control.py": [
+      "OrchestrationTests.test_exact_hex_pin_is_accepted_without_escaped_anchor_regression",
+      "OrchestrationTests.test_bootstrap_fixed_output_publication_keeps_original_files",
+      "OrchestrationTests.test_helper_unknown_cleanup_wrong_pin_and_extra_artifact_do_not_publish",
+      "OrchestrationTests.test_all_artifact_hashes_prevalidated_before_any_publication",
+      "OrchestrationTests.test_existing_original_artifact_never_overwritten",
+      "OrchestrationTests.test_only_exact_two_collector_write_routes_are_accepted",
+      "OrchestrationTests.test_original_preparation_expiry_cannot_be_renewed_by_record_registration",
+      "OrchestrationTests.test_completed_snapshot_change_refuses_continuation",
+      "OrchestrationTests.test_retire_removes_only_known_original_seed_and_image_and_keeps_receipt",
+      "OrchestrationTests.test_retire_wrong_nonce_or_unknown_case_cid_never_deletes",
+      "OrchestrationTests.test_unknown_original_phase_blocks_next_phase_without_subprocess",
+      "OrchestrationTests.test_unknown_live_child_is_not_killed_or_reported_as_stopped"
+    ],
+    "test_postprocess_contract.py": [
+      "PostprocessContractTests.test_only_two_ordered_original_paths_route_to_distinct_exclusive_outputs",
+      "PostprocessContractTests.test_third_original_path_is_refused_before_any_write",
+      "PostprocessContractTests.test_evidence_cannot_precede_original_aggregation_intent",
+      "PostprocessContractTests.test_duplicate_intent_refused_without_overwrite",
+      "PostprocessContractTests.test_existing_output_keeps_original_exclusive_failure",
+      "PostprocessContractTests.test_partial_failed_write_is_not_retried_with_same_router",
+      "PostprocessContractTests.test_nonfixed_output_destination_is_refused",
+      "PostprocessContractTests.test_json_duplicates_and_output_limit_cannot_supply_complete_artifact"
+    ]
+  },
+  "prepared_method_count": 20,
+  "prepared_runtime_observations_not_run": 10,
+  "tests_run": 0,
+  "candidate_imports": 0,
+  "Docker_calls": 0,
+  "host_promotions": 0,
+  "actual_recorder_or_checker_runs": 0,
+  "findings": [
+    {
+      "id": "R1",
+      "finding": "Escaped regex anchors/whitespace in initial control/helper prevented valid pins/runtime facts.",
+      "resolution": "Final fullmatch64hex and single-backslash raw patterns; static closure only."
+    },
+    {
+      "id": "R2",
+      "finding": "Helper runner could create next Docker client after its predictable total deadline; EOF/wait also needed final deadline check.",
+      "resolution": "Deadline checked before intent, immediately before Popen and after EOF/wait; normal180s and cleanup<=60s remain bounded."
+    },
+    {
+      "id": "R3",
+      "finding": "Host helper argv lacked -S although contract required it.",
+      "resolution": "Control itself requires isolated/no-bytecode/no-site; host runner/recorder use-I-B-S. Inside helper uses-I-B for pinned cached dependencies."
+    },
+    {
+      "id": "R4",
+      "finding": "Outer orchestration began timeout only after durable intent, allowing slow fsync to consume remaining absolute window before launch.",
+      "resolution": "Final call starts monotonic budget before intent and carries original absolute expiry through Popen/capture/completion. Existing prepared test includes slow-save refusal; NOT_RUN."
+    }
+  ],
+  "prerequisites": [
+    "First independently freeze and review isolated20-method simulation harness; no automatic imports from this review.",
+    "Separately review exact bootstrap helper/domain/promoted copies and external control review; template is deliberately not activatable.",
+    "Observe actual Linux Git capsule/Python hash/version before registering original<=900s prepare window.",
+    "After actual prepared image, freeze domain/review pins then handoff plan, external trust/final registration, same expiry. No invented dynamic pins or automatic renewal.",
+    "Re-review exact real checker case domain and canaries; preserve original raw created/stopped/attach/EOF/rm/absence; failures or unknown cannot be relabelled.",
+    "Freeze actual original T snapshot for aggregation and separate later Gate image; verify exact routed output bytes, do not rewrite logical paths.",
+    "Retire only proven original seed/image/CID after all invoked children exited; unknown retains original operation and blocks replacement."
+  ],
+  "limitations": [
+    "Historical Dec4 capture/authority is retained synthetic provenance, not current Store freshness or approval.",
+    "Collector write routing changes persistence destinations explicitly; only two original paths map to exclusive output files.",
+    "Gate processing complete is not Gate passed, independent signature or Store acceptance.",
+    "Hash pins select externally registered records and cannot self-authenticate approval.",
+    "Original site volume/expired grant not touched; Alpha/S15 remain incomplete."
+  ]
+}
