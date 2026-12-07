@@ -1,0 +1,11 @@
+--- original-known-failed/container-preflight.py
++++ r2/container-preflight.py
+@@ -265,7 +265,7 @@
+     observations['preflight_visible_pids'] = pids
+     check('preflight_only_self_pid_one', os.getpid() == 1 and pids == ['1'])
+     fixed_env = dict(HOME='/tmp/home', TMPDIR='/tmp', LANG='C.UTF-8', LC_ALL='C.UTF-8',
+-        HOSTNAME='v4-native-cgroup-validation', PLAYWRIGHT_BROWSERS_PATH='/ms-playwright',
++        HOSTNAME='v4-native-cgroup-validation-r2', PLAYWRIGHT_BROWSERS_PATH='/ms-playwright',
+         PYTHONUNBUFFERED='1', PYTHONDONTWRITEBYTECODE='1', PYTHONNOUSERSITE='1')
+     observations['environment_names'] = sorted(os.environ)
+     check('explicit_clean_environment', set(os.environ) == set(fixed_env) | {'PATH'}

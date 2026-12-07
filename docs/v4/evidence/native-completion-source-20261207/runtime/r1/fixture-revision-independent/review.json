@@ -1,0 +1,36 @@
+{
+  "format": "independent-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "SOURCE_GO_FIXED_PYTHON_FIXTURE_CORRECTION",
+  "files": [
+    {
+      "path": "tests/adapters/test_invocation.py",
+      "sha256": "719ea4fecd43cab7e28ffd66ba849ac265b08b0416325025b1cca957ff509358",
+      "unchanged_method_set": true
+    },
+    {
+      "path": "tests/adapters/test_store_binding.py",
+      "sha256": "fb2998da74f0da345e0226a20267d88041d47510fe634f2260d594755001ddce",
+      "unchanged_method_set": true
+    },
+    {
+      "path": "tests/adapters/test_runtime_control.py",
+      "sha256": "fcf2a6af8288a105a8fe0818afd5777c23c4e97aa1e7f17a94583071e89e320e",
+      "unchanged_method_set": true
+    },
+    {
+      "path": "tests/adapters/test_supervisor_initialization.py",
+      "sha256": "461608eb0ca0a9d883a398ba97ca620dc28b86c7fb4617355fd54c8bd8efc082",
+      "unchanged_method_set": true
+    }
+  ],
+  "failed_original_source": "11fa7d016efdd759aa79ef90b1ec1e4071ed0675",
+  "change": "Resolve sys.executable strictly to its canonical regular path in fixed-entry container, use the same path for argv/hash pins and launch observation comparisons.",
+  "product_guard_unchanged": true,
+  "test_assertions_preserved": true,
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "runtime_admission": false,
+  "old_independent_slot_unused": true,
+  "requires": "Separate frozen revised input/controller/domain review before any revised run."
+}

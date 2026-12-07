@@ -1,0 +1,67 @@
+{
+  "boundary_changed": false,
+  "format": "native-cgroup-validation-revision/1",
+  "input_changes": {
+    "container-preflight.py": {
+      "new_sha256": "480e576ace3e282afa544232f672b480da643b1ef7804f57187c9005ff12f9bf",
+      "old_sha256": "9f05488f09c6fb3f6143c6a489a9d9670a24334ba5670657325b6509b92210c4"
+    },
+    "source/tests/adapters/test_invocation.py": {
+      "new_sha256": "719ea4fecd43cab7e28ffd66ba849ac265b08b0416325025b1cca957ff509358",
+      "old_sha256": "2b595a6fc7bc71b9c3fbcb901dd0f7bbf31ac35fb20d18314084d3d56b262c18"
+    },
+    "source/tests/adapters/test_runtime_control.py": {
+      "new_sha256": "fcf2a6af8288a105a8fe0818afd5777c23c4e97aa1e7f17a94583071e89e320e",
+      "old_sha256": "7b91b22007d094986ca7ae577e108c64f2e00a2d4020071aa06705d422f6073d"
+    },
+    "source/tests/adapters/test_store_binding.py": {
+      "new_sha256": "fb2998da74f0da345e0226a20267d88041d47510fe634f2260d594755001ddce",
+      "old_sha256": "74a7794fa79fb0198fe602830cfabec3f6c85924c549bff5458113c299c406ce"
+    },
+    "source/tests/adapters/test_supervisor_initialization.py": {
+      "new_sha256": "461608eb0ca0a9d883a398ba97ca620dc28b86c7fb4617355fd54c8bd8efc082",
+      "old_sha256": "8a8cc8f2e423b1741db7a92029c584852d728ea3f6c9fdaddb26e406b98dad30"
+    },
+    "suite-contract.json": {
+      "new_sha256": "636cb891a221119160010d74785f4c1b2b113837dce1bbc2b608ac29115b0099",
+      "old_sha256": "c5decb5d9f30cd474da74dc5380b7ac3c04d5a0bdcf5f2b581c2ab251d806d67"
+    }
+  },
+  "new_admission": "pending exact independent R2 package/domain review",
+  "new_slot_reason": "known-closed failed fixture run; independently reviewed test-only correction, not replay of unknown effects",
+  "old_package_modified": false,
+  "original_author_journal_sha256": "2fd801a15fe1550c3f6575dde3616245540f4ed552bc858526d48696e809b0ea",
+  "original_author_stdout_sha256": "825eea6a2ca39b98616f61ea942cc81d8e8802d5571927a36ad48143b924c95e",
+  "original_controller_sha256": "8ae393ae3b49370f93996b95fd973d2d1d085ad682c268109989c87889f5d811",
+  "original_input_manifest_sha256": "42beffbf2e4331c5be03b3728081560ac51f2aa37e03c84ff8a25a9d5644bfea",
+  "original_package_sha256": "7b06e91de5907118dcc3a51da1365d51079ffdfe63a4c5d5830fb30dcce59331",
+  "original_result": {
+    "cleanup_confirmed": true,
+    "errors": 37,
+    "independent_slot_unused": true,
+    "passed": 103,
+    "steps_returned": 20,
+    "test_count": 140,
+    "unknown_steps": 0
+  },
+  "source_sha": "d284ea9da92a6299ee4778a19f64cea8805a4f78",
+  "test_only_changes": {
+    "tests/adapters/test_invocation.py": {
+      "new_sha256": "719ea4fecd43cab7e28ffd66ba849ac265b08b0416325025b1cca957ff509358",
+      "old_sha256": "2b595a6fc7bc71b9c3fbcb901dd0f7bbf31ac35fb20d18314084d3d56b262c18"
+    },
+    "tests/adapters/test_runtime_control.py": {
+      "new_sha256": "fcf2a6af8288a105a8fe0818afd5777c23c4e97aa1e7f17a94583071e89e320e",
+      "old_sha256": "7b91b22007d094986ca7ae577e108c64f2e00a2d4020071aa06705d422f6073d"
+    },
+    "tests/adapters/test_store_binding.py": {
+      "new_sha256": "fb2998da74f0da345e0226a20267d88041d47510fe634f2260d594755001ddce",
+      "old_sha256": "74a7794fa79fb0198fe602830cfabec3f6c85924c549bff5458113c299c406ce"
+    },
+    "tests/adapters/test_supervisor_initialization.py": {
+      "new_sha256": "461608eb0ca0a9d883a398ba97ca620dc28b86c7fb4617355fd54c8bd8efc082",
+      "old_sha256": "8a8cc8f2e423b1741db7a92029c584852d728ea3f6c9fdaddb26e406b98dad30"
+    }
+  },
+  "test_selection_unchanged": true
+}

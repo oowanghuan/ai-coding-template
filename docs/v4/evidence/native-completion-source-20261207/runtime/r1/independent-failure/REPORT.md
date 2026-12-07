@@ -1,0 +1,9 @@
+# Original 140-test attempt — independent failure reconciliation
+
+**Known failed attempt; no retry or independent execution of this package.** Original author journal/raw records remain untouched. Controller exited 2; container attached with exit 1.
+
+The original result records 140 methods: 103 passed, 37 errors, no assertion failures/skips. All 77 new domain/checker methods and 24 native-flow methods passed; the remaining 39 regressions had two passing methods and 37 setup errors (23 Invocation, 9 RuntimeControl, 5 SupervisorInitialization). Every error location ends at invocation.py:234, the product's regular/non-symlink pinned-file guard. The retained original trace shows the fixture passed /usr/bin/python3 there. This supports a fixture-path correction, not weakening the product guard or claiming those 37 regression bodies passed. Twenty original traceback entries occupy the full 24KiB cap; truncation is explicitly true.
+
+Independently reconciled all 40 raw-stream hashes, 20 returned Docker operations with no client-cleanup errors/unknown steps, 47 passed preflight checks, 118 cached dependency files and all 63 unchanged inputs. Container cleanup observations bind the original nonce and CIDs: case exited with PID0, seed remained never-started/PID0, both rm outputs identify the original CIDs and image rm identifies the original derived image. Inner temporary/descendant cleanup passed. This is stopped-inspect plus removal-return evidence, not a post-deletion absence inspection.
+
+The independent slot remains unused. A minimal corrected fixture may resolve the fixed /usr/bin/python3 path to its regular canonical target and update the exact pin key/argv comparisons. It requires fresh source/input/controller review and separate preserved attempt records. No native cgroup, bwrap, provider, SSH or website execution occurred or is approved here.

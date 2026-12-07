@@ -3477,6 +3477,36 @@ live32 仍 27done/4blocked/1ready，原验收、授权和预算不改，不新�
 巡检7476470878已处理：PR13历史26项快照与当前32项分开，并注明原资源升级及
 原期限网站已退出；实际通知ACK与[处理回执](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7476577840)保留，不重复触发执行。
 
+## 16.95 2026-12-07：checker 汇总修正与140项实际双轮验证
+
+实际收件并ACK7477740399/7477743072，完整读取265条评论。前者对31e0140启动/状态
+及216夹具的限定GO保持，PR摘要巡检已收口；后者指出第六例unverifiable仍被汇总为observed。
+源码11fa7d0将任一unverifiable保持incomplete，新增同夹具末例failed/unverifiable对照，
+保留原逐项字节与engineering_accepted=false；准确非作者R3源码限定GO，原R2报告不追改。
+
+新140包先经过准确输入/控制器/边界独立审查。原R1作者实跑140=103pass/37errors：
+77新增与24native-flow通过，旧39进程回归中37个夹具因/usr/bin/python3为symlink被
+产品已有regular-file门拒绝。原20条完整trace达到24KiB并明确truncated，37错误位置保留；
+原20控制调用全返回、清理获独立核对，无未知外层操作，旧independent槽未用。
+仅修四个测试文件以已预检解释器的真实regular路径统一argv/pins/篡改键/注入判断，
+产品安全校验、140项选择和断言不放宽；修订源码d284ea9另经独立SOURCE核对。
+
+R2准确包另审后，作者09:56:49–09:57:06 UTC与非作者09:58:01–09:58:17 UTC分别
+140/140通过，0fail/error/skip；每轮47预检、118缓存依赖、63输入不变、内层夹具及
+子进程清理通过。各20控制调用/40raw streams与原nonce/CID/seed/image停止及删除返回
+独立核对；没有新增post-delete absence inspect。实际是Python3.12.3/Linux aarch64
+隔离合同验证：77新增mock、39原owned-process、24native-flow，不是280独立用例，
+不等于真实Ubuntu/cgroup/bwrap/provider/网站或全域停写通过。
+
+[完整运行记录](evidence/native-completion-source-20261207/runtime/README.md)与
+[非作者实际复跑](evidence/native-completion-source-20261207/runtime/r2/independent-run/REPORT.md)
+保留原失败和原/公开哈希，公开184文件快照manifest31a58908。原新代码检查程序逻辑
+已实际覆盖；真实可信封存、恢复/受控提交与页面首单仍缺。原preserve会撤销旧Assignment，
+不能把恢复后的旧授权直接拿去submit；后续须保留原checkpoint再沿现有更高fence认领/恢复机制。
+下一步在同一原任务内实现固定capture八输入和原操作对账，根产物提前限64KiB，
+不使用passed或未验证stop标志解锁提交。32项仍27done/4blocked/1ready，原三条验收、
+授权和预算不改，旧M5/B1/record失败与unknown保留。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3576,17 +3606,17 @@ live32 仍 27done/4blocked/1ready，原验收、授权和预算不改，不新�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue the same native-first-delivery task: validate exact SOURCE9089e31 fixed native cgroup/caller/stop and expense checker contracts. Freeze the nine reviewed files, exact necessary dependencies/package inits, 76 prepared methods and affected original ProcessExecutor/runtime-control/supervisor/native-flow regression classes with no imported-class duplicate discovery. Reuse the existing cached isolated controller; obtain non-author exact harness/input/domain review before candidate imports or execution, verify no-network/no-credentials/no-host-mount/no-host-port/nonroot/readonly limits and cached dependencies without install/pull. Use only explicitly mocked native cgroup/fork/signals/bwrap/provider transport; any old owned-process regression requires explicit exact fixture review. Author and independent runs preserve failures/raw output/hashes/cleanup and do not replace unknown identities. This is contract validation only: no real cgroup/namespace/worker/provider/checker effects, SSH, website activation, deployment, permissions, fees, new model session, main merge or release. SOURCE GO does not admit runtime or all-writer stop. After contract results continue the original protected checkpoint/artifact capture, independently admitted stop evidence and controlled handoff/submit chain; do not create another executor/Store or unlock collect from unverified receipt flags. Keep the three original acceptance conditions open until actual Ubuntu task, independent Gate and S12 are delivered. Original M5/B1/record failures and consumed scopes remain unchanged.",
+      "next_action": "SOURCE-only next part of this SAME native-first-delivery task after d284ea9 author and independent140/140 contract results: implement a trusted fixed original invocation/checkpoint to expense-checker capture bridge, narrowly wired through existing native console provenance. Reuse preserve_invocation, load_snapshot/check_workspace_snapshot, original Store receipts and six-field canonical executor binding; no second PMO or generic executor. Bind original bootstrap/request/claim/start/launch operations, invocation/reservation/intent/authority/expiry, actual stdout/stderr references, original cgroup records/observation and original checkpoint manifest/Store row. Fixed root artifact is expense_summary.py <=65536bytes; preserve the complete checkpoint and its dirty/untracked context, do not derive expectations from actual output. Stage the fixed eight checker inputs including original artifact, unchanged independent oracle ff1a764b, original binding/checkpoint/receipt and externally reviewed checker-domain bytes; browser may supply only original handle and finite confirmation, never paths/actor/argv/content/pins. Record capture intent before effects in existing bootstrap provenance, replay only identical original bytes; partial/unknown must not be erased using replacement IDs/roots. A provisional capture or writer_stop_confirmed=false observation cannot unlock execution, RecoveryController reconciliation or Store.submit. Preserve original unknowns; actual recovery requires independent sealed_and_stopped/confirmed_absent evidence. Existing recovery revokes the old Assignment: the later legitimate submission path is a separately recorded higher-fence claim under still-valid original authorization, prepare_handoff of original sealed bytes, then Store.submit accepted:false, with no CLI rerun/regrant/engineering signature. Prepare exact positive/negative/replay/mismatch/64KiB cases and obtain non-author SOURCE review. No candidate import/execution, cgroup/namespace/checker/provider effects, SSH, host deployment/website restart, install/pull/permissions/new model session/fees/main merge/release in this source step. Actual containment/checker canaries and complete S12/Gate/native first-task acceptance remain open; retain original R1 failed140 and all earlier failed scopes.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-07T08:57:20.793733+00:00",
+      "updated_at": "2026-12-07T10:06:33.754699+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "9089e31ecbbedb38585699a620c712e17c22599f",
-        "milestone": "Fixed original native-domain/caller/stop and six-case independent expense checker SOURCE delivered; two exact non-author R2 SOURCE GO conclusions after preserving R1 REVISE. 53 domain/caller/stop plus23 checker methods prepared, 0 run. New source does not establish all-writer stop, protected capture/Store submission or live website. Original launch/status216 contract results retain their prior31e0140 scope.",
+        "checkpoint": "d284ea9da92a6299ee4778a19f64cea8805a4f78",
+        "milestone": "Advisor checker summary REVISE corrected: any unverifiable remains incomplete; failed vs unverifiable final-case pair actually covered. Original R1 140 run retained103pass/37fixtureerrors and known cleanup; four fixture paths corrected without relaxing product checks. R2 author and independent each140/140 passed (77new mocks+39owned-process regression+24native-flow),47preflight/118cacheddeps/63unchangedinputs and cleanup verified. No native Ubuntu/cgroup/bwrap/provider or website acceptance. Next original capture/handoff/submit source gap remains.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -3601,7 +3631,10 @@ live32 仍 27done/4blocked/1ready，原验收、授权和预算不改，不新�
           "docs/v4/evidence/native-console-bridge-20261207/ubuntu-readonly/independent-result/REPORT.md",
           "docs/v4/evidence/native-completion-source-20261207/README.md",
           "docs/v4/evidence/native-completion-source-20261207/domain-review/r2/REPORT.md",
-          "docs/v4/evidence/native-completion-source-20261207/checker-review/r2/REPORT.md"
+          "docs/v4/evidence/native-completion-source-20261207/checker-review/r2/REPORT.md",
+          "docs/v4/evidence/native-completion-source-20261207/checker-review/r3/REPORT.md",
+          "docs/v4/evidence/native-completion-source-20261207/runtime/README.md",
+          "docs/v4/evidence/native-completion-source-20261207/runtime/r2/independent-run/REPORT.md"
         ]
       }
     },
@@ -4426,7 +4459,7 @@ live32 仍 27done/4blocked/1ready，原验收、授权和预算不改，不新�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "c5f48e5d3355d693a8cbc929aed7250290d6647a60ea8104a582a0fab0afbaf5",
+    "task_basis_sha256": "0afc58d606a0a1d2c461102c602c7ea6ea33b024a1eae366fd0c31848b4b4f81",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4477,7 +4510,10 @@ live32 仍 27done/4blocked/1ready，原验收、授权和预算不改，不新�
       "docs/v4/evidence/native-console-bridge-20261207/ubuntu-readonly/independent-result/REPORT.md",
       "docs/v4/evidence/native-completion-source-20261207/README.md",
       "docs/v4/evidence/native-completion-source-20261207/domain-review/r2/REPORT.md",
-      "docs/v4/evidence/native-completion-source-20261207/checker-review/r2/REPORT.md"
+      "docs/v4/evidence/native-completion-source-20261207/checker-review/r2/REPORT.md",
+      "docs/v4/evidence/native-completion-source-20261207/checker-review/r3/REPORT.md",
+      "docs/v4/evidence/native-completion-source-20261207/runtime/README.md",
+      "docs/v4/evidence/native-completion-source-20261207/runtime/r2/independent-run/REPORT.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [

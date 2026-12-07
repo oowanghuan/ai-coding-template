@@ -1,0 +1,79 @@
+{
+  "format": "independent-preexecution-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "GO_EXACT_AUTHOR_ONCE_INDEPENDENT_RESERVED",
+  "source_sha": "11fa7d016efdd759aa79ef90b1ec1e4071ed0675",
+  "pins": {
+    "run-tests.py": "8ae393ae3b49370f93996b95fd973d2d1d085ad682c268109989c87889f5d811",
+    "inputs/input-manifest.json": "42beffbf2e4331c5be03b3728081560ac51f2aa37e03c84ff8a25a9d5644bfea",
+    "inputs/cgroup-validation-harness.py": "ba83824440f233155878df7fb00e10447a32e7c89c515e4614ee3c77d20e0226",
+    "inputs/container-preflight.py": "9f05488f09c6fb3f6143c6a489a9d9670a24334ba5670657325b6509b92210c4",
+    "PACKAGE-MANIFEST.json": "7b06e91de5907118dcc3a51da1365d51079ffdfe63a4c5d5830fb30dcce59331"
+  },
+  "author_argv": [
+    "/usr/bin/env",
+    "-i",
+    "HOME=<ACCOUNT_HOME>",
+    "PATH=/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG=C",
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-S",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/cgroup-checker-validation/run-tests.py",
+    "author"
+  ],
+  "independent_argv": [
+    "/usr/bin/env",
+    "-i",
+    "HOME=<ACCOUNT_HOME>",
+    "PATH=/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG=C",
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-S",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/cgroup-checker-validation/run-tests.py",
+    "independent"
+  ],
+  "independent_condition": "Only after parent handoff and independent reconciliation of the original author raw results and cleanup; no automatic retry after failed/unknown effects.",
+  "expected_methods": 140,
+  "groups": {
+    "new_domain_checker_mock": 77,
+    "original_owned_process_regression": 39,
+    "native_flow_regression": 24
+  },
+  "inputs": 63,
+  "git_sources": 58,
+  "candidate_imports_during_review": 0,
+  "candidate_runs_during_review": 0,
+  "daemon_calls_during_review": 0,
+  "boundary": {
+    "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+    "network": "none",
+    "host_mounts": false,
+    "published_ports": false,
+    "credentials": false,
+    "uid": "65534:65534",
+    "readonly_root": true,
+    "capabilities_dropped": "ALL",
+    "no_new_privileges": true,
+    "memory_bytes": 536870912,
+    "pids": 64,
+    "cpus": 1,
+    "tmpfs_bytes": 134217728,
+    "shm_bytes": 67108864,
+    "attach_seconds": 180
+  },
+  "conditions": [
+    "Exact cached image/config/layers and effective case boundary must pass actual inspect before start.",
+    "Actual preflight gates candidate imports; dependencies 118 cached payload bytes/versions and exact source paths must match.",
+    "Preflight includes one bounded literal 192.0.2.1:9 refusal attempt; no external DNS/provider/host connection.",
+    "New cgroup/fork/signals/bwrap/provider effects remain fake; original 39 tests may run fixed owned Python processes and synthetic Git/Store operations only inside the container.",
+    "Original seed is never started; nonce-bound seed/case/image cleanup only. Unknown operations retain original identity and records, no retry.",
+    "No SSH, native CLI, real checker artifact execution, website/browser, deployment, package install or image pull."
+  ],
+  "cleanup_evidence_limit": "The inherited controller uses original stopped inspect plus rm/image-rm returned success; it does not add a post-deletion absence inspect.",
+  "runtime_success_claim": false,
+  "native_domain_admission": false
+}

@@ -1,0 +1,41 @@
+{
+  "admission_state": "pending exact independent input/controller/domain review",
+  "domain": {
+    "attach_timeout_seconds": 180,
+    "cpus": 1,
+    "dependency_files": 118,
+    "host_mounts": false,
+    "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+    "memory_bytes": 536870912,
+    "network": "none",
+    "nonroot": "65534:65534",
+    "pids": 64,
+    "preflight_checks": 47,
+    "root_readonly": true,
+    "tmpfs_bytes": 134217728
+  },
+  "forbidden": [
+    "host candidate imports",
+    "Ubuntu SSH/cgroup changes",
+    "provider/model calls",
+    "real artifact checker CLI",
+    "browser/HTTP/app service",
+    "host mounts/ports/credentials",
+    "install/pull/new authorization"
+  ],
+  "format": "native-cgroup-checker-validation-scope/1",
+  "mock_only": [
+    "new cgroup/fork/barrier/signals/stop-controller effects",
+    "bwrap checker transport and candidate artifact output",
+    "native CLI and provider"
+  ],
+  "new_prepared_cases": 77,
+  "original_native_flow_cases": 24,
+  "original_owned_process_cases": 39,
+  "real_effects_in_future_reviewed_container": [
+    "owned temporary Git and synthetic Store writes",
+    "fixed Python children and threads in the original 39 regression methods",
+    "owned process cleanup and PID1 descendant reap"
+  ],
+  "total": 140
+}

@@ -1,0 +1,217 @@
+{
+  "expected_test_count": 140,
+  "format": "v4-native-cgroup-validation-suites/1",
+  "source_sha": "d284ea9da92a6299ee4778a19f64cea8805a4f78",
+  "suites": [
+    {
+      "class": "NativeCgroupTests",
+      "methods": [
+        "test_arbitrary_pid_cannot_join",
+        "test_barrier_exact_release_and_eof",
+        "test_barrier_extra_bytes_and_partial_eof_refused",
+        "test_barrier_parent_eof_without_release",
+        "test_barrier_timeout_does_not_read",
+        "test_boolean_alias_cannot_mint_stopped_or_admitted",
+        "test_changed_original_domain_identity_refused",
+        "test_duplicate_json_field_refused",
+        "test_events_rejects_duplicate_and_unknown_keys",
+        "test_executor_configuration_has_no_invocation_hash_cycle",
+        "test_expired_spawn_never_forks",
+        "test_fixed_argv_no_shell_systemd_or_arbitrary_command",
+        "test_fixed_prompt_pin_cannot_be_replaced",
+        "test_fsync_failure_prevents_cgroup_creation",
+        "test_missing_stop_or_removal_receipt_refused",
+        "test_monitor_always_stops_original_domain_even_on_wait_error",
+        "test_original_intent_cannot_be_replaced",
+        "test_populated_or_nonterminal_wait_status_refused",
+        "test_registration_exact_original_identity",
+        "test_registration_pin_mismatch_before_effect",
+        "test_registration_rejects_extra_boolean_epoch_and_wrong_workspace",
+        "test_regular_reader_rejects_symlink",
+        "test_release_failure_always_closes_without_sending",
+        "test_standalone_entry_is_disabled_without_exact_fixed_argv",
+        "test_synthetic_receipt_never_becomes_recovery_admission"
+      ],
+      "module": "test_native_cgroup",
+      "path": "tests/adapters/test_native_cgroup.py"
+    },
+    {
+      "class": "NativeStopIntegrationTests",
+      "methods": [
+        "test_authority_revocation_routes_same_scope",
+        "test_captured_both_streams_survive_native_stop_failure",
+        "test_default_none_retains_existing_owned_process_stop",
+        "test_eof_wait_timeout_routes_same_scope_without_extra_wait_budget",
+        "test_explicit_stop_uses_original_scope_before_owned_wrapper_exit",
+        "test_external_stop_without_child_wait_keeps_invocation_unknown",
+        "test_natural_exit_still_requires_original_domain_receipt",
+        "test_output_limit_routes_same_scope",
+        "test_partial_capture_collision_preserves_old_bytes_and_other_stream",
+        "test_popen_error_without_owned_handle_does_not_guess_domain",
+        "test_scope_failure_does_not_add_another_wait_budget",
+        "test_supervision_error_preserves_unknown_and_uses_scope_once",
+        "test_supervisor_failure_does_not_repeat_scope_cleanup_budget",
+        "test_thread_initialization_error_calls_scope_for_actual_owned_handle",
+        "test_wall_timeout_routes_same_scope"
+      ],
+      "module": "test_native_cgroup_stop",
+      "path": "tests/adapters/test_native_cgroup_stop.py"
+    },
+    {
+      "class": "NativeExternalStopTests",
+      "methods": [
+        "test_domain_close_error_does_not_skip_owned_wrapper_or_result",
+        "test_existing_unknown_stop_intent_does_not_send_again",
+        "test_lost_wrapper_external_empty_is_never_child_wait",
+        "test_missing_original_creation_cannot_kill_or_adopt_a_group",
+        "test_original_complete_receipt_does_not_signal"
+      ],
+      "module": "test_native_cgroup_stop",
+      "path": "tests/adapters/test_native_cgroup_stop.py"
+    },
+    {
+      "class": "NativeCgroupCompositionTests",
+      "methods": [
+        "test_changed_expiry_does_not_replace_original_registration",
+        "test_document_scope_cannot_register_coding_boundary",
+        "test_expired_original_request_cannot_create_registration",
+        "test_original_assignment_binds_existing_executor_and_finite_expiry",
+        "test_restore_identical_bytes_does_not_renew_or_rewrite",
+        "test_trusted_composition_does_not_create_launch_registration",
+        "test_untrusted_extra_deployment_fields_rejected",
+        "test_wrong_external_review_does_not_create_registration"
+      ],
+      "module": "test_native_cgroup_composition",
+      "path": "tests/console/test_native_cgroup_composition.py"
+    },
+    {
+      "class": "ExpenseCheckerTests",
+      "methods": [
+        "test_actual_capture_popen_failure_keeps_intent_without_fake_exit",
+        "test_binding_requires_actual_canonical_executor_descriptor",
+        "test_changed_oracle_artifact_checkpoint_fail_closed",
+        "test_changed_original_after_child_never_passes",
+        "test_cleanup_faults_do_not_erase_captured_bytes_or_skip_other_cleanup",
+        "test_close_failure_after_actual_fake_eof_preserves_facts_but_not_success",
+        "test_decimal_chinese_crlf_and_empty_have_distinct_expected",
+        "test_duplicate_nonfinite_and_bool_status_rejected",
+        "test_exact_original_oracle_and_binding",
+        "test_exclusive_writer_does_not_clear_partial_record",
+        "test_fixed_command_hides_oracle_control_other_cases",
+        "test_full_fake_transport_produces_original_six_raw_records",
+        "test_independent_positive_and_wrong_output",
+        "test_invalid_input_requires_unchanged_or_absent_output_and_stderr",
+        "test_last_case_failed_and_unverifiable_have_distinct_completion",
+        "test_links_hardlinks_and_parent_escape_rejected",
+        "test_original_observation_identity_and_self_admission_rejected",
+        "test_original_operation_cannot_be_repeated",
+        "test_output_symlink_preserves_failure_no_follow",
+        "test_partial_tool_observation_stops_later_cases",
+        "test_root_artifact_and_checkpoint_original_identity_cannot_be_swapped",
+        "test_timeout_unknown_or_missing_eof_is_unverifiable",
+        "test_tool_failure_cannot_pass_negative_case",
+        "test_wrong_manifest_pin_and_unrequested_field"
+      ],
+      "module": "test_expense_checker",
+      "path": "tests/quality/test_expense_checker.py"
+    },
+    {
+      "class": "InvocationTests",
+      "methods": [
+        "test_changed_pinned_input_prevents_spawn",
+        "test_concurrent_duplicate_start_creates_one_actual_process",
+        "test_cross_adapter_concurrent_starts_share_persistent_lock",
+        "test_cross_adapter_lost_receipt_restarted_controller_and_independent_work",
+        "test_denied_authority_or_boolean_token_does_not_launch",
+        "test_direct_only_namespace_cannot_gain_an_external_launch_path",
+        "test_failure_exit_is_observed_not_promoted_to_success",
+        "test_n_adapters_execute_through_same_interface_without_provider_branches",
+        "test_new_operation_cannot_repeat_same_authority_or_workspace",
+        "test_output_tampering_and_binding_change_are_rejected",
+        "test_proposal_argv_cannot_select_program_or_environment",
+        "test_real_process_input_output_exit_and_no_engineering_acceptance",
+        "test_registry_refuses_mixed_launch_domains",
+        "test_replay_after_lost_response_does_not_launch_twice",
+        "test_reservation_commit_then_local_journal_failure_never_rearms",
+        "test_restarted_controller_cannot_treat_running_record_as_stopped_or_restart",
+        "test_same_path_with_changed_workspace_identity_cannot_bypass_fence",
+        "test_shared_output_journal_allows_independent_binding_and_same_operation",
+        "test_stop_is_request_then_owned_exit_not_claimed_descendant_stop",
+        "test_stop_still_observed_after_child_closes_output_pipes",
+        "test_timeout_and_output_bound_are_distinct_and_never_accepted",
+        "test_unknown_capability_and_unbound_executor_cannot_start",
+        "test_unknown_launch_cannot_be_retried_with_new_operation_id",
+        "test_unknown_launch_intent_never_replays_and_does_not_kill_by_pid"
+      ],
+      "module": "test_invocation",
+      "path": "tests/adapters/test_invocation.py"
+    },
+    {
+      "class": "RuntimeControlTests",
+      "methods": [
+        "test_busy_store_lock_cannot_hold_the_owned_process_alive",
+        "test_late_successful_guard_cannot_restore_freshness",
+        "test_output_tamper_cannot_be_recorded_as_store_result",
+        "test_post_final_guard_revocation_observed_after_real_spawn",
+        "test_running_quota_loss_stops_owned_process_preserves_dirty_and_other_group",
+        "test_runtime_check_error_fails_closed",
+        "test_runtime_lease_expiry_stops_without_pmo",
+        "test_stuck_authority_check_does_not_block_owned_stop_deadline",
+        "test_terminal_observation_replay_does_not_release_or_increment_revision",
+        "test_terminal_store_commit_lost_receipt_replays_without_new_process"
+      ],
+      "module": "test_runtime_control",
+      "path": "tests/adapters/test_runtime_control.py"
+    },
+    {
+      "class": "SupervisorInitializationTests",
+      "methods": [
+        "test_nonblocking_setup_failure_stops_owned_child_without_rearm",
+        "test_second_pipe_registration_failure_stops_owned_child_without_rearm",
+        "test_selector_creation_failure_stops_owned_child_without_rearm",
+        "test_thread_construction_failure_stops_owned_child_without_rearm",
+        "test_thread_start_failure_stops_owned_child_without_rearm"
+      ],
+      "module": "test_supervisor_initialization",
+      "path": "tests/adapters/test_supervisor_initialization.py"
+    },
+    {
+      "class": "NativeFlowTests",
+      "methods": [
+        "test_actual_expired_request_does_not_create_native_grant",
+        "test_changed_browser_scope_goal_or_actor_is_rejected",
+        "test_default_disabled_and_collect_refuses_without_effects",
+        "test_document_routes_cannot_execute_native_task",
+        "test_fixed_code_draft_and_native_resources_do_not_grant_or_claim",
+        "test_legacy_document_default_remains_separate",
+        "test_native_app_is_actual_bootstrap_caller_without_launcher_or_auto_authority",
+        "test_native_transport_response_loss_locks_mutation_but_allows_read",
+        "test_normal_restart_preserves_original_grant_and_disables_dependency",
+        "test_original_cas_actor_scope_expiry_receipts_are_native",
+        "test_original_definition_drift_cannot_bind_old_grant_to_new_contract",
+        "test_profile_cannot_change_on_reopen"
+      ],
+      "module": "test_native_flow",
+      "path": "tests/console/test_native_flow.py"
+    },
+    {
+      "class": "NativeMockOrchestrationTests",
+      "methods": [
+        "test_app_authorize_connects_only_fixed_worker_without_start",
+        "test_app_bind_loss_propagates_without_retry_or_authorization_replacement",
+        "test_browser_handle_cannot_select_another_native_task",
+        "test_callable_or_boolean_cannot_replace_concrete_launcher",
+        "test_claim_intent_is_durable_before_effect_and_unknown_prevents_replay",
+        "test_collect_is_missing_not_fake_success_even_with_exit_zero",
+        "test_fixed_launch_handoff_uses_original_authority_and_prompt_mock_only",
+        "test_fixed_prompt_has_exact_root_paths_not_original_ambiguous_directory",
+        "test_persistence_failure_cannot_reach_store",
+        "test_restore_without_launcher_cannot_report_original_launch_as_not_started",
+        "test_restored_unknown_attempt_remains_non_replayable",
+        "test_transport_refuses_native_result_contradictions"
+      ],
+      "module": "test_native_flow",
+      "path": "tests/console/test_native_flow.py"
+    }
+  ]
+}
