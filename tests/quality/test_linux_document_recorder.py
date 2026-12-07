@@ -277,7 +277,8 @@ class LinuxDocumentRecorderTests(unittest.TestCase):
 
     def test_wrong_fixed_checker_even_repinned_manifest_is_refused(self):
         capsule=self.read('capsule.json');bad=b'print("unreviewed arbitrary code")\n'
-        (self.m.T/'subject/check.py').write_bytes(bad)
+        # Replace only this owned temporary fixture; its original file is read-only.
+        checker=self.m.T/'subject/check.py';checker.unlink();checker.write_bytes(bad)
         capsule['capsule']['manifest']['check.py']['sha256']=self.m.digest(bad)
         capsule['capsule']['subject']['manifest_sha256']=self.m.digest(self.m.canonical(capsule['capsule']['manifest']))
         raw=self.m.canonical(capsule);(self.m.T/'capsule.json').write_bytes(raw)
