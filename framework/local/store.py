@@ -151,7 +151,7 @@ class Store:
                         state['worker_runtime']['workers'][assignment['worker_ref']]['stop_confirmed'] = False
 
     def change(self, action, payload, actor, expected_revision, operation_id, at=None, fault=None):
-        if action in ('register-document-task', 'authorize-document-task', 'register-native-task', 'authorize-native-task') and type(expected_revision) is not int:
+        if action in ('register-document-task', 'authorize-document-task', 'register-native-task', 'authorize-native-task', 'register-initial-budget') and type(expected_revision) is not int:
             raise ValueError('expected_revision must be an integer')
         if not re.fullmatch(r'[A-Za-z0-9._:-]{1,128}', operation_id):
             raise ValueError('invalid operation_id')
@@ -173,7 +173,10 @@ class Store:
                 # CAS semantics, including conflicts with unrelated commits.
                 version = fingerprint(state)
             else:
-                self._expire(state, observed)
+                # Initial budget registration must inspect original execution
+                # history, not expire/fence assignments as a side effect.
+                if action != 'register-initial-budget':
+                    self._expire(state, observed)
                 result = self._apply(state, action, payload, actor, observed)
                 return self._commit_change(state, result, action, actor, operation_id,
                                            intent, observed, fault)
@@ -229,6 +232,35 @@ class Store:
 
     def _apply(self, state, action, payload, actor, at):
         snapshot = state['snapshot']
+        if action == 'register-initial-budget':
+            # Trusted Owner-controller ingress only. A decision reference is
+            # retained provenance, not authentication or a task/provider grant.
+            # This is initial status registration, never a quota reset/top-up.
+            self._owner(state, actor)
+            if type(payload) is not dict or set(payload) != {'store_id', 'project_id', 'budget', 'decision_ref'}:
+                raise ValueError('exact initial budget fields required')
+            if any(type(payload[key]) is not str for key in payload):
+                raise ValueError('initial budget fields must be strings')
+            project = snapshot['project']
+            decision = payload['decision_ref']
+            if (payload['store_id'] != state['store_id'] or payload['project_id'] != project['id']
+                    or payload['budget'] != 'available' or not decision.strip()
+                    or len(decision) > 2048 or '\x00' in decision):
+                raise ValueError('original Store/project and bounded Owner decision required')
+            if (project['profile'] != 'lite' or project['state_backend'] != 'local_git'
+                    or project['paused'] or project['budget'] != 'unknown'):
+                raise ValueError('only unpaused unknown initial Lite budget may be registered')
+            if (snapshot['authorizations'] or snapshot['assignments'] or snapshot['checkpoints']
+                    or state['workspaces'] or state['tokens'] or state['deliveries']
+                    or any(receipt.get('action') == action for receipt in state['operations'].values())
+                    or any(wp['state'] != 'planned' or any(wp[key] is not None for key in
+                           ('authorization_ref', 'assignment_ref', 'checkpoint_ref', 'submitted_sha'))
+                           for wp in snapshot['work_packages'])):
+                raise ValueError('existing authorization/execution history requires separate reconciliation')
+            project['budget'] = 'available'
+            return dict(store_id=state['store_id'], project_id=project['id'], previous_budget='unknown',
+                        budget='available', decision_ref=decision, execution_authorized=False,
+                        worker_started=False, task_grants_created=0, fees_incurred=False)
         if action in ('register-document-task', 'register-native-task'):
             from framework.local.task_registration import append_planned
             return append_planned(self.root, state, payload, actor, native=action == 'register-native-task')
