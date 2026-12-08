@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>V4 · 项目交付总览</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="management.css">
+  <script defer src="management-model.js"></script>
+  <script defer src="management-snapshot.js"></script>
+  <script defer src="management.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳转到内容</a>
+  <aside class="sidebar">
+    <a class="brand" href="#main"><span class="brand-mark">V4</span><span>ENGINEERING<br><strong>RESOURCE POOL</strong></span></a>
+    <div class="side-label">项目协作</div>
+    <nav aria-label="主导航">
+      <a class="nav active" href="management.html" aria-current="page"><span>◷</span>项目交付总览</a>
+      <a class="nav" href="index.html"><span>◈</span>资源与任务操作</a>
+    </nav>
+    <div class="side-note"><span class="tiny-label">ONE PROJECT · ONE LEDGER</span><p>明确目标与标准<br>落实责任与交付<br>持续检查下一步</p><span class="version">只读项目记录</span></div>
+  </aside>
+  <main id="main">
+    <header class="topbar"><span>项目 <span class="slash">/</span> <strong id="management-project">来源待核对</strong></span><span class="chip neutral">原账本的只读投影</span></header>
+    <section class="heading"><div><div class="eyebrow">PROJECT DELIVERY</div><h1>目标不丢，工作有着落</h1><p>看清当前计划、谁负责、如何验收，以及下一步。</p></div><a class="button secondary" href="#management-sources">核对原始来源</a></section>
+    <div id="management-error" role="alert" hidden></div>
+    <noscript><p class="empty">此页面需要 JavaScript 显示冻结的项目记录。没有加载数据时不能判断进展。</p></noscript>
+    <div id="management-content" hidden>
+      <section class="goal-panel" aria-labelledby="management-goal-title">
+        <div class="goal-top"><span class="eyebrow">最终用户结果</span><span id="management-assessment" class="chip warn">未核对</span></div>
+        <h2 id="management-goal-title"></h2>
+        <p>从目标与标准出发，拆解工作、分配责任、检查成果，再推进下一项；更换人员、模型或机器后保留原目标与工作状态。</p>
+        <div class="goal-bottom"><div><span class="muted">本阶段</span><strong id="management-stage"></strong></div><div><span class="muted">总体交付</span><strong>按完整用户旅程验收</strong></div></div>
+        <p class="muted">局部任务完成、测试通过、页面可访问，均不能代替完整产品验收。</p>
+      </section>
+      <section id="management-warnings" class="management-notices" aria-label="数据完整性与时效"></section>
+      <div class="management-section-title"><h2>当前执行片段</h2><p>这是原台账登记的有限任务集合，不是全产品完成率。任务状态不等于实际机器在线或当前执行授权。</p></div>
+      <section id="management-counts" class="stats" aria-label="有限任务计数"></section>
+      <section class="panel" aria-labelledby="management-tasks-title">
+        <div class="panel-heading"><div><h2 id="management-tasks-title">计划与责任</h2><p>先看当前可推进的工作。优先级与任务状态分别核对，不从任务编号推断重要性。</p></div><span id="management-task-count" class="muted" aria-live="polite"></span></div>
+        <div class="filters"><label class="search"><span>查找任务或责任角色</span><input id="management-search" type="search" placeholder="工作包、目标、负责人"></label><label><span>记录状态</span><select id="management-filter"><option value="ready">可推进</option><option value="blocked">受阻塞</option><option value="done">局部已完成</option><option value="all">全部记录</option><option value="unknown">信息待核对</option></select></label></div>
+        <div id="management-tasks" class="cards"></div>
+        <p id="management-no-tasks" class="empty" hidden>没有符合条件的记录。没有可推进项不代表总目标完成；请核对验收缺口与可解除的阻塞。</p>
+      </section>
+      <section class="panel" aria-labelledby="management-gaps-title"><div class="panel-heading"><div><h2 id="management-gaps-title">距离交付还缺什么</h2><p>沿原验收条件检查缺口，明确责任和下一检查条件。</p></div></div><div id="management-gaps" class="cards"></div></section>
+      <section class="panel" aria-labelledby="management-roles-title"><div class="panel-heading"><h2 id="management-roles-title">谁负责什么</h2></div><div class="role-grid"><article><h3>Owner</h3><p>确定目标、重大取舍与资源授权。</p></article><article><h3>Project Lead</h3><p>维护计划、分解任务、安排责任、解除阻塞并推进交付。</p></article><article><h3>Worker / Reviewer</h3><p>分别实施和独立检查成果。角色名称不证明已有实际人员接单。</p></article><article><h3>Advisor</h3><p>独立核对目标、风险、证据和关键路径；不代替 Lead 派单。</p></article></div></section>
+      <section id="management-sources" class="panel" aria-labelledby="management-sources-title"><div class="panel-heading"><div><h2 id="management-sources-title">来源与观察时间</h2><p>此页面随已冻结的公开账本交付，不自动刷新，不写任务，不连接 Worker。资源页的演示或 Store 数据不会改变这里的项目。</p></div></div><div class="management-source-body"><dl id="management-provenance"></dl><div id="management-source-links" class="actions"></div></div></section>
+    </div>
+    <footer>AI Coding Template V4 <span>计划 → 分工 → 交付检查 → 下一步</span></footer>
+  </main>
+  <dialog id="management-detail" aria-labelledby="management-detail-title"><div class="dialog-top"><h2 id="management-detail-title">任务详情</h2><button id="management-close" class="button secondary">关闭</button></div><dl id="management-detail-fields"></dl><div id="management-detail-links" class="evidence-links"></div></dialog>
+</body>
+</html>
