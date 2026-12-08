@@ -50,3 +50,17 @@ not successful future idle-session activation.
 Original private records remain under the existing broker evidence directory;
 the hashes above are navigation to retained records, not a claim that this short
 report publishes every raw byte or establishes product acceptance.
+
+The subsequent natural run20261208T054005979906Z finished at05:41:23Z with the
+original LaunchAgent trigger, pending0, empty review audit and no authorization
+blockers. It deferred only because the same thread was active; no queue writes.
+Independent observation: `9b16fcf3b87a2df4c18b3fccb000f1a03004e60b9dcc25b1a3872269cbc5e690`.
+
+At05:44:14Z the fixed read-only Ubuntu reconciliation attempt returned SSH255
+with a connection timeout and no stdout. The65-byte stderr hash is
+`387914d81bd8da18efdfb2be6d4314e4ed9261bc7cf0ed7e8df17bd103fe1a2a`.
+No password was supplied. Bytes written to the local SSH stdin are not evidence
+of remote receipt or execution. Remote apply effects remain unknown; this
+attempt was not retried. Source development continues locally while connection
+availability is unresolved. Source-author result audit (not independent product
+acceptance): `6ed5e043b1e24fd8df4d17685e389d39de8d711d45e9f6bfdadcd5a98c66a327`.
