@@ -1,0 +1,43 @@
+--- failed-original/hosting-readback.py
++++ correction/hosting-readback.py
+@@ -17,16 +17,16 @@
+ from datetime import datetime, timezone
+ 
+ TASK_HOME=Path(pwd.getpwuid(os.getuid()).pw_dir)
+-BASE=TASK_HOME/'.codex/v4-project-lead/wp303-evidence/live-resource-projection-20261207/management-hosting-20261209'
+-PREVIOUS=BASE.parent/'readonly-recovery-20261208'
++BASE=TASK_HOME/'.codex/v4-project-lead/wp303-evidence/live-resource-projection-20261207/management-hosting-correction-20261209'
++PREVIOUS=BASE.parent/'management-hosting-20261209'
+ DOCKER='/usr/local/bin/docker'
+ DOCKER_SHA='d47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9'
+ SOCKET=TASK_HOME/'.docker/run/docker.sock'
+-OPERATION='v4-local-console-management-upgrade-20261209'
+-INPUT_PIN='fcca02d1a9e5d1972a59bcb3bb84b4d522df57dc05d60d65220c95c2344ada06'
++OPERATION='v4-local-console-management-correction-20261209'
++INPUT_PIN='d2a53315dfd0cf4fe49b8ec8807eccced2d2f99583d684ff5cb5f3fc90804635'
+ DEADLINE=1796803773
+-PREVIOUS_CID='c38a3ae2e11280bd35eed2cd2d97c5c425e76093e57d2710d8688c8a79379dee'
+-PREVIOUS_NONCE='fbc9f10ef448477399ed9ce50585bec4'
++PREVIOUS_CID='3d7590a854fd0f186d7ebb4655e590a0e20d05f288fbc8a10de29563165ff27b'
++PREVIOUS_NONCE='499ab2a062c94c91bdfc1999a60060d0'
+ FIXED_ASSETS=('index.html','model.js','demo.js','app.js','task-flow.js','local-bridge.js','styles.css','management.html','management.css','management.js','management-model.js','management-snapshot.js','management-proposal.js','management-current-snapshot.js','management-reconcile.js','management-receipt.js','management-receipt-data.js')
+ 
+ def digest(raw):return hashlib.sha256(raw).hexdigest()
+@@ -111,7 +111,7 @@
+     result=dict(format='v4-management-hosting-readback/1',operation=OPERATION,cid=ORIGINAL_CID,started_at=intent['started_at'],success=False,requests=[],deadline_renewed=False,store_written=False,capability_persisted=False)
+     try:
+         previous=json.loads(fixed(PREVIOUS/'journal.json',262144))
+-        if previous.get('cid')!=PREVIOUS_CID or previous.get('nonce')!=PREVIOUS_NONCE or previous.get('state')!='stopped' or previous.get('starts')!=2 or previous.get('pending_effect') or previous.get('pending_relay'):raise ValueError('original predecessor not stopped unchanged')
++        if previous.get('cid')!=PREVIOUS_CID or previous.get('nonce')!=PREVIOUS_NONCE or previous.get('state')!='stopped' or previous.get('starts')!=1 or previous.get('pending_effect') or previous.get('pending_relay'):raise ValueError('original predecessor not stopped unchanged')
+         previous_raw=command(['inspect',PREVIOUS_CID]);pv=json.loads(previous_raw)
+         if len(pv)!=1 or pv[0]['State']['Running'] or pv[0]['State']['Pid']!=0:raise ValueError('original writer not stopped')
+         write_new('management-readback-predecessor-inspect.json',previous_raw)
+@@ -150,7 +150,7 @@
+                     result['requests'].append(dict(path='/'+asset,status=200,bytes=len(body),sha256=digest(body),content_type=wanted))
+                 finally:connection.close()
+         if time.time()>=DEADLINE:raise ValueError('original deadline elapsed')
+-        result.update(success=True,original_tree_unchanged=True,predecessor_stopped=True,original_starts_preserved=2,upgrade_starts=1,management_url='http://127.0.0.1:18743/management.html',finished_at=now())
++        result.update(success=True,original_tree_unchanged=True,predecessor_stopped=True,original_starts_preserved=2,failed_upgrade_starts_preserved=1,upgrade_starts=1,management_url='http://127.0.0.1:18743/management.html',finished_at=now())
+     except BaseException as error:
+         result.update(error_type=type(error).__name__,error=str(error),finished_at=now())
+     write_new('management-readback.json',(json.dumps(result,ensure_ascii=False,indent=2)+'\n').encode())

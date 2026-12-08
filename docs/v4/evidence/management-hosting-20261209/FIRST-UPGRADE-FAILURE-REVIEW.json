@@ -1,0 +1,83 @@
+{
+  "format": "v4-independent-management-hosting-failed-readback-review/1",
+  "decision": "REVISE_FIXED_CONTAINER_RELAY_ROUTE_ALLOWLIST",
+  "reviewer": "guardian_independent_review",
+  "reviewed_at": "2026-12-08T18:15:39.619127+00:00",
+  "readback_sha256": "3079686b0436d71bbe428f4a33a435bab37a521e517a2176ba1eb2aa0ca52b11",
+  "journal_sha256_at_review": "0868f68c45e0c0872acd173624e939fe4fe9494d4e53acc416ff29700954f17e",
+  "controller_sha256": "8bc2eb76f12cf3228a69dc4f40f94c13bd075c885ebaafb7a25898ba50a04d52",
+  "client_sha256": "f64ea48e1bdf5ed3e21d6fc83d24bfe26d2cacc851d7834df1bce46c58b7e63c",
+  "cid": "3d7590a854fd0f186d7ebb4655e590a0e20d05f288fbc8a10de29563165ff27b",
+  "starts": 1,
+  "absolute_deadline": 1796803773,
+  "state_at_review": "serving",
+  "pending_effect": null,
+  "pending_relay": null,
+  "observed": {
+    "resource_status": {
+      "status": 200,
+      "sha256": "8e5b3e56e75b9c56448469c98d3efc750ee951ce61ea1ff9a86092ad30e9fd49",
+      "bytes": 692,
+      "action": "resource-status",
+      "payload": {}
+    },
+    "fixed_assets_passed": [
+      {
+        "path": "/index.html",
+        "status": 200,
+        "bytes": 11912,
+        "sha256": "b395dc2a12f5d226ffbdbc35ac4c1ed7ea3eb358dd0590d0bcaae5acb38e5062",
+        "content_type": "text/html; charset=utf-8"
+      },
+      {
+        "path": "/model.js",
+        "status": 200,
+        "bytes": 13310,
+        "sha256": "cfbe9e8e0963195dd84bca8909b1272efd58be8b8d97e983a64bf64e0a7c2d61",
+        "content_type": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "/demo.js",
+        "status": 200,
+        "bytes": 3186,
+        "sha256": "a42ecf3384b86146afdbe7810a9df80718884dd2fce6124eaabb471f58884f13",
+        "content_type": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "/app.js",
+        "status": 200,
+        "bytes": 15667,
+        "sha256": "7dab07ba0fcc4d7f1302e46c5fbfeea46e349adfb08e15d602677b4d9aee3080",
+        "content_type": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "/task-flow.js",
+        "status": 200,
+        "bytes": 23813,
+        "sha256": "8ca0786b16d1996fe321f866114a6182bd1db5f1fc11fbb015c46cbb6be21a65",
+        "content_type": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "/local-bridge.js",
+        "status": 200,
+        "bytes": 6642,
+        "sha256": "3c6d5a81393f6152372bf4df93222fb8837d372c382cc245d4f41a52f790af60",
+        "content_type": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "/styles.css",
+        "status": 200,
+        "bytes": 9785,
+        "sha256": "4a75beaaf808eec5eee2e7094c9161d0f637977a5a7071bbd344d4bd97eb8888",
+        "content_type": "text/css; charset=utf-8"
+      }
+    ],
+    "before_archive_sha256": "a21fdd44ca274e35c96d89ac725aa3ed90b8011e3304f0778429f64a8e49bb34",
+    "after_tree_observed": false
+  },
+  "finding": "Outer proxy and backend list management assets but original container-side loopback-client TARGETS still has only prior assets; fixedclient rejects /management.html before socket forwarding. Actual RemoteDisconnected on first management asset after seven original assets200 is consistent with exact source route mismatch.",
+  "review_miss": "Independent assembled-source review kept original loopback-client bytes; isolated4groupHTTP suite connects directly to backend and therefore did not cover this relay seam. This limitation was missed before actual promotion.",
+  "required": "Preserve original failure/known identity/consumed start/window; narrow fixed client allowlist correction and exact relay-route validation. No hot replacement, silent retry or originalstartreset.",
+  "whole_task_accepted": false,
+  "management_live_delivery_accepted": false
+}

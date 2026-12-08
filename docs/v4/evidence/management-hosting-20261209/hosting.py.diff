@@ -1,0 +1,100 @@
+--- failed-original/hosting.py
++++ correction/hosting.py
+@@ -26,16 +26,16 @@
+ 
+ TASK_HOME = Path(pwd.getpwuid(os.getuid()).pw_dir)
+ OLD_BASE = TASK_HOME / '.codex/v4-project-lead/wp303-evidence/local-console-hosting-20261207'
+-BASE = TASK_HOME / '.codex/v4-project-lead/wp303-evidence/live-resource-projection-20261207/management-hosting-20261209'
++BASE = TASK_HOME / '.codex/v4-project-lead/wp303-evidence/live-resource-projection-20261207/management-hosting-correction-20261209'
+ INPUT = BASE / 'inputs'
+ DOCKER = '/usr/local/bin/docker'
+ DOCKER_SHA = 'd47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9'
+ SOCKET = TASK_HOME / '.docker/run/docker.sock'
+ IMAGE = 'sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4'
+-INPUT_PIN = 'fcca02d1a9e5d1972a59bcb3bb84b4d522df57dc05d60d65220c95c2344ada06'  # Exact SOURCE package only; still requires boundary review before promotion.
++INPUT_PIN = 'd2a53315dfd0cf4fe49b8ec8807eccced2d2f99583d684ff5cb5f3fc90804635'  # Exact SOURCE package only; still requires boundary review before promotion.
+ PROXY_PIN = 'b4832322095d281d331c518f9243cde903d599f33c91806f83222da4c5d2056a'
+ ORIGINAL_OPERATION = 'v4-local-console-20261207'
+-OPERATION = 'v4-local-console-management-upgrade-20261209'
++OPERATION = 'v4-local-console-management-correction-20261209'
+ NAME = OPERATION + '-app'
+ SEED = OPERATION + '-input'
+ VOLUME = ORIGINAL_OPERATION + '-data'
+@@ -70,6 +70,14 @@
+ CURRENT_REGISTRATION_SHA = '660cadab248b41d0586a8459f56cab8d66736f96dbbe149a32f4078c5295be1d'
+ INHERITED_CREATED_EPOCH = 1796717373
+ INHERITED_DEADLINE_EPOCH = 1796803773
++FAILED_BASE = CURRENT_BASE.parent/'management-hosting-20261209'
++FAILED_OPERATION = 'v4-local-console-management-upgrade-20261209'
++FAILED_CID = '3d7590a854fd0f186d7ebb4655e590a0e20d05f288fbc8a10de29563165ff27b'
++FAILED_NONCE = '499ab2a062c94c91bdfc1999a60060d0'
++FAILED_IMAGE = 'sha256:a7347d67dd367a11269b4391c02f00c6d037a5a90d6d2b332127e38207b0bda5'
++FAILED_INPUT_PIN = 'fcca02d1a9e5d1972a59bcb3bb84b4d522df57dc05d60d65220c95c2344ada06'
++FAILED_REGISTRATION_SHA = '25d69a42e3870467fea0640a462c8e3ef8eedf86e9fcb9dfe4f27b5c4808b7ab'
++
+ 
+ 
+ 
+@@ -264,9 +272,9 @@
+             or value['CreatedAt'] != '2026-12-06T22:42:36Z'):
+         raise ValueError('original owned volume differs')
+     attached = call(['ps', '-aq', '--filter', 'volume=' + VOLUME]).decode().splitlines()
+-    allowed = {OLD_CID[:12], OLD_CID, UPGRADE_CID[:12], UPGRADE_CID, CURRENT_CID[:12], CURRENT_CID}
++    allowed = {OLD_CID[:12], OLD_CID, UPGRADE_CID[:12], UPGRADE_CID, CURRENT_CID[:12], CURRENT_CID, FAILED_CID[:12], FAILED_CID}
+     if journal.get('cid'): allowed.update({journal['cid'], journal['cid'][:12]})
+-    required = {OLD_CID, UPGRADE_CID, CURRENT_CID}
++    required = {OLD_CID, UPGRADE_CID, CURRENT_CID, FAILED_CID}
+     if journal.get('cid'): required.add(journal['cid'])
+     if (len(attached) != len(required) or not set(attached) <= allowed
+             or {x[:12] for x in attached} != {x[:12] for x in required}):
+@@ -338,7 +346,7 @@
+     journal = dict(format='v4-local-console-hosting/1', operation=OPERATION, nonce=uuid.uuid4().hex,
+         state='preparing', input_pin=INPUT_PIN, pending_effect=None, pending_relay=None,
+         relay_sequence=0, starts=0, cid=None, seed=None, derived_image=None,
+-        predecessor=dict(operation=CURRENT_OPERATION,cid=CURRENT_CID,nonce=CURRENT_NONCE,starts=2,registration_sha256=CURRENT_REGISTRATION_SHA),
++        predecessor=dict(operation=FAILED_OPERATION,cid=FAILED_CID,nonce=FAILED_NONCE,starts=1,registration_sha256=FAILED_REGISTRATION_SHA),
+         upgrade_start_limit=1, inherited_created_epoch=INHERITED_CREATED_EPOCH, inherited_deadline_epoch=INHERITED_DEADLINE_EPOCH,
+         absolute_deadline=SERVICE_DEADLINE, service_created_epoch=SERVICE_REGISTRATION['created_epoch'],
+         service_registration_sha256=digest(canonical(SERVICE_REGISTRATION)), service_review_sha256=SERVICE_REVIEW_SHA256)
+@@ -627,7 +635,8 @@
+ def predecessors():
+     return [(OLD_CID,OLD_NONCE,OLD_IMAGE,OLD_INPUT_PIN,ORIGINAL_OPERATION),
+         (UPGRADE_CID,UPGRADE_NONCE,UPGRADE_IMAGE,'185c748b50d8640df1874b64422fa7d48ee6d85f42afba7a228b5bc45600cdef','v4-local-console-resource-upgrade-20261207'),
+-        (CURRENT_CID,CURRENT_NONCE,CURRENT_IMAGE,CURRENT_INPUT_PIN,CURRENT_OPERATION)]
++        (CURRENT_CID,CURRENT_NONCE,CURRENT_IMAGE,CURRENT_INPUT_PIN,CURRENT_OPERATION),
++        (FAILED_CID,FAILED_NONCE,FAILED_IMAGE,FAILED_INPUT_PIN,FAILED_OPERATION)]
+ 
+ 
+ def old_state(running=None):
+@@ -692,7 +701,7 @@
+ 
+ def lock_predecessors():
+     # Existing exact locks, no unlink/reset or alternate writer identity.
+-    for path,which in zip((OLD_BASE,UPGRADE_BASE,CURRENT_BASE),predecessors()):
++    for path,which in zip((OLD_BASE,UPGRADE_BASE,CURRENT_BASE,FAILED_BASE),predecessors()):
+         if any((path/n).exists() for n in ('unknown.flag','journal.pending')):
+             raise ValueError('historical service unknown remains unresolved')
+         fd=os.open(path/'hosting.lock',os.O_RDWR|os.O_NOFOLLOW)
+@@ -713,15 +722,20 @@
+                     or value.get('service_created_epoch') != INHERITED_CREATED_EPOCH
+                     or digest(regular(path/'service-registration.json',16384)) != CURRENT_REGISTRATION_SHA):
+                 raise ValueError('original consumed starts or window changed')
++        if path == FAILED_BASE:
++            if (value.get('starts') != 1 or value.get('absolute_deadline') != INHERITED_DEADLINE_EPOCH
++                    or value.get('service_created_epoch') != INHERITED_CREATED_EPOCH
++                    or digest(regular(path/'service-registration.json',16384)) != FAILED_REGISTRATION_SHA):
++                raise ValueError('original failed upgrade consumed start or window changed')
+ 
+ 
+ def capture_original():
+     old_state(False)
+-    raw=call(['cp',CURRENT_CID+':/data/fixture','-'],timeout=30,maximum=32*1024*1024)
++    raw=call(['cp',FAILED_CID+':/data/fixture','-'],timeout=30,maximum=32*1024*1024)
+     records=archive_records(raw)
+     write_new('original-fixture.tar',raw)
+     write_new('original-fixture-manifest.json',canonical(dict(format='v4-readonly-original-tree/1',
+-        cid=CURRENT_CID,volume=VOLUME,archive_sha256=digest(raw),records=records))+b'\n')
++        cid=FAILED_CID,volume=VOLUME,archive_sha256=digest(raw),records=records))+b'\n')
+ 
+ 
+ def compare_original(journal,stage):

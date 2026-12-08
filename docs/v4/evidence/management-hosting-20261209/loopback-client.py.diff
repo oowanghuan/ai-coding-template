@@ -1,0 +1,14 @@
+--- failed-original/loopback-client.py
++++ correction/loopback-client.py
+@@ -8,7 +8,10 @@
+ 
+ ORIGIN = '127.0.0.1:18743'
+ TARGETS = {'/', '/index.html', '/model.js', '/demo.js', '/app.js', '/task-flow.js',
+-           '/local-bridge.js', '/styles.css'}
++           '/local-bridge.js', '/styles.css', '/management.html', '/management.js',
++           '/management.css', '/management-model.js', '/management-snapshot.js',
++           '/management-proposal.js', '/management-current-snapshot.js', '/management-reconcile.js',
++           '/management-receipt.js', '/management-receipt-data.js'}
+ LIMIT = 128 * 1024 + 16384 + 2048
+ RESPONSE_LIMIT = 2 * 1024 * 1024 + 16384
+ 

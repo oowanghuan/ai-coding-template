@@ -1,0 +1,18 @@
+{
+  "before_sha256": "f64ea48e1bdf5ed3e21d6fc83d24bfe26d2cacc851d7834df1bce46c58b7e63c",
+  "candidate_executed": false,
+  "candidate_imported": false,
+  "decision": "GO_EXACT_FIXED_MANAGEMENT_CLIENT_TARGETS_SOURCE",
+  "first_failed_host_upgrade_preserved": true,
+  "format": "v4-independent-fixed-client-source-review/1",
+  "input_manifest_sha256": "d2a53315dfd0cf4fe49b8ec8807eccced2d2f99583d684ff5cb5f3fc90804635",
+  "observations": [
+    "Only10 exact management GET target strings added; original8 GET routes and POST /api/flow remain unchanged.",
+    "Fixed input path,127.0.0.1:18743,body/headers/timeout/size limits and secret-free errors unchanged.",
+    "Unknown target still raises before socket creation; actual relay validation is separately required."
+  ],
+  "reviewed_at": "2026-12-08T18:17:29.516290+00:00",
+  "reviewer": "guardian_source_recovery",
+  "runtime_admitted": false,
+  "source_sha256": "cdc5addf4760c1f28055d20b2930352b5e07c2483af2c4433b20414c8b4827b7"
+}

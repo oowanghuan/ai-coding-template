@@ -1,0 +1,69 @@
+{
+  "format": "v4-independent-management-hosting-actual-readback-review/1",
+  "decision": "GO_EXACT_EXISTING_LOCAL_WEBSITE_MANAGEMENT_INTEGRATION",
+  "reviewer": "guardian_independent_review",
+  "reviewed_at": "2026-12-08T18:25:38.671038+00:00",
+  "readback_sha256": "4a56817ead6b7ccfd113748e3e88517c53b01c8eb3ff722b264d9910ff8e99c6",
+  "journal_sha256_at_review": "f1fa933cd3df49b9d463b368e07f3f9916d747bcebe77364504eeae08cda3cc7",
+  "service_review_sha256": "fd60b1a349a84d67fb2e667fa313acf4712be50658f9b5ef98c1f88fce9597ae",
+  "registration_sha256": "3f57f1c9a51c4daf8c6a95cea995eeb1ef0ff912ce6ec97e4695a505881f6497",
+  "controller_sha256": "fac2ae7787fd9eb4242877f01b8a3e783bb9ad3ff099aa2c3a3ebf3cbf1dd2b8",
+  "input_manifest_sha256": "d2a53315dfd0cf4fe49b8ec8807eccced2d2f99583d684ff5cb5f3fc90804635",
+  "cid": "cec9e4539922ae6ac95d5a008b7f55e5ea899ed2d7b6470075b330231f4c4ab8",
+  "nonce": "545c703b2b124087b5f28013ccc812e3",
+  "starts": 1,
+  "created_epoch": 1796717373,
+  "absolute_deadline": 1796803773,
+  "management_url": "http://127.0.0.1:18743/management.html",
+  "predecessors": [
+    {
+      "operation": "v4-local-console-20261207",
+      "cid": "8fb7b8daba0a330c092782da6767d395db25a6d0150dbaa95766398da9da2a6b",
+      "nonce": "42327b94ece7496d9a13bdfedb66ca41",
+      "starts": 2,
+      "state": "stopped",
+      "journal_sha256": "9a3a05e94d1f32fd27cd7853748f5cc7fb2d26450c4ec16790579decede137be"
+    },
+    {
+      "operation": "v4-local-console-resource-upgrade-20261207",
+      "cid": "2e156e22871441cf863842bd634bc9a9db583e96873871e4297edd6ee31f28f9",
+      "nonce": "83e27d89b3074804adc6fe35e0126863",
+      "starts": 1,
+      "state": "stopped",
+      "journal_sha256": "328171ff8dbcf219e138179bc5f1edf870f9681c66a8061f1502ec287acbf7d6"
+    },
+    {
+      "operation": "v4-local-console-readonly-recovery-20261208",
+      "cid": "c38a3ae2e11280bd35eed2cd2d97c5c425e76093e57d2710d8688c8a79379dee",
+      "nonce": "fbc9f10ef448477399ed9ce50585bec4",
+      "starts": 2,
+      "state": "stopped",
+      "journal_sha256": "9de96e7dea14b88934d4e112aa61e47f35b7bac66dc3ec88de854bd3a98f81c3"
+    },
+    {
+      "operation": "v4-local-console-management-upgrade-20261209",
+      "cid": "3d7590a854fd0f186d7ebb4655e590a0e20d05f288fbc8a10de29563165ff27b",
+      "nonce": "499ab2a062c94c91bdfc1999a60060d0",
+      "starts": 1,
+      "state": "stopped",
+      "journal_sha256": "9e18f6504eabf096db6b0efb9123354f343d6322075c75c632bcc76549715eab"
+    }
+  ],
+  "observations": [
+    "Independently reconciled trusted actual readback and stored inspect/registration/controller/input bytes; reviewer issued no new network request or lifecycle effect.",
+    "17actualGET records bind exact served assetbytes/MIME, including patchedindex and10management assets; readonly resource-status200 actual JSON ok/result andrawhash checked.",
+    "Fulloriginalfixturetar/before/after byte-identical, independent stdlibtar parsing matches originalcompletefile/directory/hash manifest. No freshStore or altered originalrequest/grant.",
+    "Allfourpredecessor journals stopped/pendingnull/no unknown; controllerlocks independently rootreviewed. Stored immediatepredecessor inspect confirms PID0/notrunning; currentinspect confirms exactrunningCID and admittedboundary. Originalreadonly2starts/failedfirstupgrade1start/newcorrective1 retained.",
+    "Originaldeadline1796803773/created1796717373 unchanged. Rootruntime review is independent of this reviewer-authored hosting/readback; actualpromotion successfulwithinexistingOwnerinstruction.",
+    "Original firstupgrade failure RemoteDisconnected caused missingclientallowlist remains preserved. Narrowrealrelay author/independentgroup and previousdirectHTTP4groups bindchangedchain, no oldscope regrant."
+  ],
+  "original_tree_sha256": "a21fdd44ca274e35c96d89ac725aa3ed90b8011e3304f0778429f64a8e49bb34",
+  "tree_file_count": 40,
+  "resource_raw_sha256": "1d37c32223877fb267ae8f8f9290f6e3f2b4b613be1ffde652124bca69ed02fe",
+  "scope": "Local readonly website management navigation and historical fixed receipt presentation delivered; no liveWorker CLI completejourney or overallV4acceptance",
+  "whole_task_accepted": false,
+  "wp303_accepted": false,
+  "store_accepted": false,
+  "new_worker_assignment": false,
+  "deadline_renewed": false
+}

@@ -1,0 +1,67 @@
+{
+  "format": "v4-independent-management-relay-result-review/1",
+  "decision": "GO_EXACT_CORRECTED_FIXED_CLIENT_RELAY_OBSERVATION",
+  "reviewer": "guardian_independent_review",
+  "reviewed_at": "2026-12-08T18:23:23.296839+00:00",
+  "test_input_manifest_sha256": "292c821cdcabf20b4dabc251e3577b2b6e24ddf5c5757a6daf8e834bac1f4277",
+  "execution_review_sha256": "316f906c9feb3370261415c3a4bd6f061e6e7d413a00583a825a5482e9af25c4",
+  "controller_sha256": "3d6aaea9a49eec543b0218a60f2f417424393b91b4e0e508d4c58b10489fd3b0",
+  "corrective_package_sha256": "27af456b63f81a12573e356015c0d1ee1a0d44230f30f668661210edee033061",
+  "corrective_input_manifest_sha256": "d2a53315dfd0cf4fe49b8ec8807eccced2d2f99583d684ff5cb5f3fc90804635",
+  "client_source_review_sha256": "b957d79e413bbc5b8db74a01b0b17a52c9c8f7f93b1db9b389d918484f3a2b31",
+  "original_failed_readback_sha256": "3079686b0436d71bbe428f4a33a435bab37a521e517a2176ba1eb2aa0ca52b11",
+  "original_failure_review_sha256": "a825a63ecc7810ee57f4a8ef1e5024f346ec20219f116b998c72fd08bd6de246",
+  "unique_group_count": 1,
+  "runs": {
+    "author": {
+      "journal_sha256": "e010cbc723996a7594af15eda6b2cb35d6cdf6c3a1fa16eb5c151ab30191e696",
+      "stdout_sha256": "9531e55753aa4e094a4891b7bf29cc6ceafc04e6e58956fe1d3fe1c697b46551",
+      "finished_at": "2026-12-08T18:22:30.798989+00:00",
+      "group_passed": 1,
+      "real_child_calls": 13,
+      "real_successful_gets": 12,
+      "unknown_route_refused_before_accept": true,
+      "preflight_checks": 39,
+      "outer_raw_streams_verified": 40,
+      "child_raw_streams_verified": 26,
+      "lifecycle": {
+        "joined": 1,
+        "started": 1
+      },
+      "cleanup_confirmed": true,
+      "stopped_observed": true,
+      "input_hashes_unchanged": true,
+      "original_fixture_tree_sha256": "da31fdb8e17199df5721f09452fefc904ec7a69b1fc8ed94922223bde6f06f52"
+    },
+    "independent": {
+      "journal_sha256": "5407ffb5802a27685e4ef618bd305129a6982a4219308de6e065d04ba26e1702",
+      "stdout_sha256": "38831471aee4346790853aa66737cc1540d7de39c70a7e38f5ad2716bea7c1d5",
+      "finished_at": "2026-12-08T18:22:52.888410+00:00",
+      "group_passed": 1,
+      "real_child_calls": 13,
+      "real_successful_gets": 12,
+      "unknown_route_refused_before_accept": true,
+      "preflight_checks": 39,
+      "outer_raw_streams_verified": 40,
+      "child_raw_streams_verified": 26,
+      "lifecycle": {
+        "joined": 1,
+        "started": 1
+      },
+      "cleanup_confirmed": true,
+      "stopped_observed": true,
+      "input_hashes_unchanged": true,
+      "original_fixture_tree_sha256": "3372c4ae46b1923e80a8ede69b06aeb99e0182107317efc99e606b0ef52ab0a8"
+    }
+  },
+  "observations": [
+    "One actual fixed client relay group eachrole passed:13realchildinvocations,12originalsocketaccepts/GETresponses and1unknownroute exit2 beforeconnect; allchildraw bytes/hash and originalfixturetree preserved.",
+    "Original4browsergroups not rerun; this exact narrowgroup closes previouslymissed client route seam without claiming alloriginalfullproductchecks.",
+    "Correctivepackage85 files still matchfreeze; originalfailure/raw/review unchanged; onlycandidatepayloadchange fixedclient10managementGETpaths.",
+    "Fourthpredecessor/currentfailureCID andconsumedstart1 are retained inpreparedcontroller; previousreadonly2starts, originaldeadline1796803773 andsameport/Storepreserved. This reviewer authoredhostcorrection; its actualruntimeboundary remains subject toRootnonauthorreview."
+  ],
+  "limitations": [
+    "Isolated actualrelay observation only; no correctivehostdeploymenteffects performed byreviewer. ActualnewHTTPreadback/tree/oldwritersstop stillrequired.",
+    "No overallWP303 acceptance,newtask authority,provider/SSH/nativeworker or Storeacceptance."
+  ]
+}
