@@ -1,0 +1,82 @@
+{
+  "format": "v4-readonly-website-public-result/1",
+  "source": "historical_synthetic_project",
+  "observed_at": "2026-12-08T08:11:49Z",
+  "service_deadline_epoch": 1796803773,
+  "read_only": true,
+  "task_grant_renewed": false,
+  "provider_live": false,
+  "engineering_accepted": false,
+  "full_v4_acceptance": false,
+  "isolated_author": {
+    "python_passed": 20,
+    "browser_passed": 5
+  },
+  "isolated_independent": {
+    "python_passed": 20,
+    "browser_passed": 5
+  },
+  "unique_cases": 25,
+  "actual_preflight_checks_per_run": 39,
+  "preserved_failed_rounds": 4,
+  "original_volume_bytes_unchanged": true,
+  "same_cid_restart": true,
+  "host_cases": {
+    "before_restart_original_bytes_unchanged": true,
+    "foreign_origin_rejected": {
+      "action": "resource-status",
+      "response_sha256": "25f6453fa448cc4df73e5ea67680543b7674b0e79d5bf71632b80b7292cf8bf8",
+      "status": 400
+    },
+    "old_capability_rejected": {
+      "action": "resource-status",
+      "response_sha256": "25f6453fa448cc4df73e5ea67680543b7674b0e79d5bf71632b80b7292cf8bf8",
+      "status": 400
+    },
+    "original_describe": {
+      "response_sha256": "29326b079129da23d98d40abc8cc32b127d1a9f00250aca8a546fa6281f63287",
+      "status": 200
+    },
+    "readonly_get": {
+      "html_sha256": "76911a25d489a6d4ee5c98925216ce1f071d47173d0f31ddb1336c724f69f5f4",
+      "read_only_marker": true,
+      "status": 200
+    },
+    "restored_readonly_get": {
+      "html_sha256": "76911a25d489a6d4ee5c98925216ce1f071d47173d0f31ddb1336c724f69f5f4",
+      "read_only_marker": true,
+      "status": 200
+    },
+    "same_cid_restore_original_bytes_unchanged": true,
+    "write_routes_rejected": {
+      "authorize": {
+        "action": "authorize",
+        "response_sha256": "25f6453fa448cc4df73e5ea67680543b7674b0e79d5bf71632b80b7292cf8bf8",
+        "status": 400
+      },
+      "draft": {
+        "action": "draft",
+        "response_sha256": "25f6453fa448cc4df73e5ea67680543b7674b0e79d5bf71632b80b7292cf8bf8",
+        "status": 400
+      },
+      "execute-fixture": {
+        "action": "execute-fixture",
+        "response_sha256": "25f6453fa448cc4df73e5ea67680543b7674b0e79d5bf71632b80b7292cf8bf8",
+        "status": 400
+      },
+      "register": {
+        "action": "register",
+        "response_sha256": "25f6453fa448cc4df73e5ea67680543b7674b0e79d5bf71632b80b7292cf8bf8",
+        "status": 400
+      }
+    }
+  },
+  "source_review_sha256": "0bd1545da3e0e4e1cca95bec9498ae9d741a96334ed5829424dc31bec88f7a7c",
+  "isolated_result_review_sha256": "411150d9e60bd03b7655c5e7511ea992c58a8e70f5ab4b7fd6a4257455d68f82",
+  "runtime_review_sha256": "0f356bdf5807a0b013a2c48a7a55dbcdb5fbe654fc04663277b456637ff5b5fe",
+  "private_runtime_observation_sha256": "b4912506de29f0f0e49a349a3d9f9fb64ace9f08fb4ea6133a6972ceecfbf17c",
+  "browser_harness_sha256": "ee2e798e0545d2d8225bb892220f84587d0a3b11ddf5cfffa005e1601a53b6ac",
+  "complete_native_website_delivered": false,
+  "ubuntu_current_status": "unknown",
+  "runtime_result_review_sha256": "ea46d6e622ca78c8522c93d2cffb1e5c36b9452f370e65aa45eedf443671ee11"
+}

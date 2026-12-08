@@ -55,7 +55,10 @@ def console_resources(directory):
 
 
 class _LoopbackServer(HTTPServer):
-    allow_reuse_address = False
+    # Reuse a fully closed fixed loopback listener after TCP TIME_WAIT.
+    # Never share a live listener: SO_REUSEPORT remains explicitly disabled.
+    allow_reuse_address = True
+    allow_reuse_port = False
 
     def get_request(self):
         connection, address = super().get_request()

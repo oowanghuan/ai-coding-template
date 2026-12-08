@@ -3846,6 +3846,22 @@ open_fixture_console恢复组合，fixture/invoke关闭，proxy/backend/UI均只
 下一代网页服务最长24小时，期限由准确运行登记绑定，只约束网页服务，不修改任何任务期限。
 本轮是原授权内交付次序调整，非另开平台、发布、生产部署或新增费用。
 
+## 16.113 2026-12-08：15:11实际恢复原历史只读网站，完整native目标继续保留
+
+本机loopback18743已实际恢复，Owner已获私有访问链接；服务至2026-12-09 15:09:33（UTC+7）。
+本次读取原历史synthetic项目，不是V4 PMO全量监管或Ubuntu实时接入。18:00只读入口目标提前完成，
+完整流程差距已列于[交付证据](evidence/local-readonly-website-20261208/README.md)，不等待18:30才告知。
+
+准确隔离包作者/独立各20项Python+5项真实Chromium通过，25唯一用例；实际每轮39项环境检查。
+四轮原失败保留：不足诊断、测试等待被CSP拒绝、实际TIME_WAIT重启缺陷、测试同文档hash导航。
+产品仅整合固定server地址复用修复，禁止SO_REUSEPORT并实测活动监听排他；旧前端未覆盖native源。
+真实原卷服务独立复核通过：40文件/25目录保全、同CID两次启动、全树字节守恒，四写路由/外来源/
+旧capability拒绝；原task授权及期限不变，无pending/unknown。服务仍运行，不宣称终态cleanup。
+
+原WP-303仍ready/in_progress；完整native首任务、独立质量链、受控提交、两CLI联合验收和S15未通过。
+本地继续原已准备guardian/sender24项准确隔离验证；网络恢复先对账原远端效果，不重放过期8d9e包。
+原500ms失败、SSH255零stdout、未知远端状态全部保留。此页面是阶段可见交付，不能替代原总目标。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3945,17 +3961,17 @@ open_fixture_console恢复组合，fixture/invoke关闭，proxy/backend/UI均只
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME native-first-delivery, prioritize Owner-visible local website under existing complete-local-site request/OD09. Target2026-12-08 18:00+07: same original project readonly HTTP service, real resource/task/checkpoint views, expired/missing/unknown clearly labeled, no task mutations, restart preserves original Store bytes. By18:30+07 report full journey actual results/gaps and revised estimate if needed; do not silently move deadlines. Existing two old service generations terminated at original deadlines; reconcile actual fixed Docker/cache/volume/writers before effects. Author prepares fixed readonly successor composition over existing open_fixture_console(fresh=False,fixture=None,invoke=None), no SyntheticConsoleApp._synchronize/dispatch/tick/auth injection; fixed proxy/backend/UI READ only. Independent exact source/behavior/harness/input/domain review and bounded validation before activation. Reuse original Store/named volume and existing isolated hosting/proxy mechanism; new webpage generation<=24h separately registered, never extend old service deadline or expired taskgrant, no replacement state or unknown IDs. Retain guardian/source/sender GO and24 NOT_RUN/old226909500ms failure; no new guardian expansion until webpage visible. Ubuntu remains different subnet/unreachable observation; no SSH replay or expired8d9e apply renewal. No provider/model session/permission/fees/main merge/release/Store acceptance. Preserve A01; no host candidate import.",
+      "next_action": "Continue SAME native-first-delivery after actual readonly historical website delivery at2026-12-08T08:11:49Z (25 unique cases, author/independent passed; original volume unchanged). Existing service remains finite through2026-12-09T08:09:33Z, same original registered generation and two consumed starts; preserve it, no recreation/retry/renewal. It is historical synthetic data, not V4 PMO or actual Ubuntu/complete native acceptance. Resume the ALREADY prepared guardian canary/sender24-method bounded isolated validation, exact source/input/harness/domain review before import and author/independent run; do not expand guardian source or activate real Ubuntu canaries before exact review. Preserve original226909 500ms failure, original apply8d9e expired packet and remote unknown; different LAN remains unresolved. When reachable network is supplied, independently reconcile original effects/Store and exact continuation path before installation; no old observation replay/expired packet renewal/replacement IDs. Keep complete frontend task -> actual CLI -> independent evidence/Gate -> controlled submit and recovery as original delivery goal. No provider/new model session/permissions/fees/main merge/release/Store acceptance inference. Preserve A01 and existing scheduler.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-08T07:39:15.768865+00:00",
+      "updated_at": "2026-12-08T08:15:33.239409+00:00",
       "blocked_reason": "",
       "progress": {
         "checkpoint": "72964620b9052804e6b870488f94e2925eef06ca",
-        "milestone": "Concrete fixed three-scene guardian canary source received exact independent SOURCE GO;80 files/132 copy entries/39dirs/40 original capture files. Fixed local senders separately prepared and exact independent SOURCE GO.24 new prepared mocks NOT_RUN,0 real guardian/SSH effects. Original500ms failure and expired apply/remote unknown preserved. Actual local18743 connection refused; full website not delivered.",
+        "milestone": "Local readonly historical website actually restored15:11+07 before18:00target; author and independent each20 Python+5 real Chromium pass, four failed/cleaned rounds retained. Original40 files/25dirs unchanged, sameCID2starts, four write routes/foreign origin/oldcap rejected. Runtime independently reviewed. Complete native website, Ubuntu realtime/CLI delivery and S15 remain incomplete; guardian24 prepared methods NOT_RUN.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -4006,7 +4022,8 @@ open_fixture_console恢复组合，fixture/invoke关闭，proxy/backend/UI均只
           "docs/v4/evidence/native-namespace-fixes-20261208/README.md",
           "docs/v4/evidence/native-poll-resumption-20261208/README.md",
           "docs/v4/evidence/native-guardian-validation-20261208/README.md",
-          "docs/v4/evidence/native-guardian-canary-20261208/README.md"
+          "docs/v4/evidence/native-guardian-canary-20261208/README.md",
+          "docs/v4/evidence/local-readonly-website-20261208/README.md"
         ]
       }
     },
@@ -4831,7 +4848,7 @@ open_fixture_console恢复组合，fixture/invoke关闭，proxy/backend/UI均只
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "abc65c8d91cdc780cf61c27e209edcd5768155ba3c0d87144b08b808f8bff0e9",
+    "task_basis_sha256": "84d4752c8a6da837603bbf519ad6895a24948ef68defd94d548ad36e685ca4a0",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4910,7 +4927,8 @@ open_fixture_console恢复组合，fixture/invoke关闭，proxy/backend/UI均只
       "docs/v4/evidence/native-checker-driver-20261208/README.md",
       "docs/v4/evidence/native-boundary-progress-20261208/README.md",
       "docs/v4/evidence/native-original-flow-20261208/README.md",
-      "docs/v4/evidence/native-namespace-fixes-20261208/README.md"
+      "docs/v4/evidence/native-namespace-fixes-20261208/README.md",
+      "docs/v4/evidence/local-readonly-website-20261208/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
