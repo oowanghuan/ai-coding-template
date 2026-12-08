@@ -18,7 +18,7 @@ The corrected r3 author and independent runs each passed the same 12 Node method
 
 Both runs observed unchanged input hashes, no unexpected requests, no page errors and no downloads. The original test containers and never-started seeds were observed stopped and removed; derived images were removed. The controller records removal results, not a separate post-removal absence probe. Candidate source executed only in the reviewed cached offline container: nonroot, readonly, no host mount/port/credentials, bounded memory/PIDs/CPU and tmpfs. Chromium's inner sandbox remains disabled; the outer container is the isolation boundary.
 
-`AUTHOR-RAW-OUTPUT.log` and `INDEPENDENT-RAW-OUTPUT.log` retain exact preflight, progress and final observations. The summaries bind all original phase streams; full private controller journals remain outside Git. `validation/` preserves the exact corrected controller, harness, input manifest, source/input/domain review and failure lineage. The screenshot is a historical isolated test capture, not an observation of the running HTTP service.
+`AUTHOR-RAW-OUTPUT.txt` and `INDEPENDENT-RAW-OUTPUT.txt` retain exact preflight, progress and final observations. The summaries bind all original phase streams; full private controller journals remain outside Git. `validation/` preserves the exact corrected controller, harness, input manifest, source/input/domain review and failure lineage. The screenshot is a historical isolated test capture, not an observation of the running HTTP service.
 
 ## Operational and delivery boundaries
 
