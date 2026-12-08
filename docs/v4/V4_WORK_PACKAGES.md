@@ -3770,6 +3770,21 @@ mock分别作者/非作者各11/11通过，15项禁止真实效果调用计数�
 准确独立审查后再复制和安装；本节无SSH、实际安装或网站启动。首单仍ready/in_progress，
 完整网站、真实交付、Lite/S15和#15未验收，无新增Owner裁定。
 
+## 16.109 2026-12-08：原安装准备成功，保留过期apply与真实停止失败，恢复原轮询
+
+同一 native-first-delivery 的87文件复制、prepare-r2和Git修正单文件复制已有实际原件；
+prepare原PID退出0/EOF/回收/消失并经非作者核对。Git挂载修正5项双方通过。
+原apply300秒窗口已过期，本地未见sender intent/result；远端效果仍须准确对账。
+不改旧时间或重放；安装Store及网站仍待完成。
+真实parent-death诊断确认原init在约510ms仍存活且marker1→20，仅补偿后消失；
+继续固定guardian源码实现、独立审查与准确隔离验证，500ms条件不放宽。
+
+两条Advisor意见已由7507216024处理；296全页回读与installed selector核对pending0，
+核验原授权来源后仅刷新原Owner-read缓存。原LaunchAgent已加载于:10/:25/:40/:55，
+未建第二调度器、未重置预算。前台轮询检查单列为manual，不等同自然连续交付。
+完整网站、真实首单、Lite/S15、#15仍未验收。原31项状态与授权不变。
+[实际进展与原件哈希](evidence/native-poll-resumption-20261208/README.md)。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3869,17 +3884,17 @@ mock分别作者/非作者各11/11通过，15项禁止真实效果调用计数�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME native-first-delivery item: finish exact87-payload side-by-side deployment/phase transport review over tested namespace-owner correction, preserve old90 copies/125 dependencies/ABI/prepare failure and original diagnostic hashes/PIDs plus original setup and installation identity. After non-author exact copy/input/domain review perform fixed copies, then separately reviewed original prepare-r2/apply/materialize/resources chain using actual receipts and unused slots, never reset unknowns or renew old windows. Parent-death diagnostic11 mocks passed but actual automatic-stop failure remains; prepare an exact reviewed diagnostic only if needed, no inferred production/checker/provider admission. No new Store, permission change, fees, main merge/release or acceptance claim.",
+      "next_action": "Continue SAME native-first-delivery: implement and independently review fixed external guardian over original launcher/init pidfds, gate-before-ready and original deadline, with bounded isolated validation before effects. Preserve actual parent-death diagnostic failure226909 and500ms criterion; no repeated diagnostic. Website87file copy, original prepare-r2 and onefile Git correction copy succeeded; original apply packet8d9e expired at2026-12-07T21:50:49Z with no local sender intent/result; remote effects and slot state await reconciliation. Reconcile original apply/Store identities and exact continuation path without renewing/replaying that packet or creating replacement IDs. Preserve original plan/receipts/unknowns; no provider, permissions, fees, main merge/release or acceptance inference. Original existing scheduler remains enabled; handled Advisor receipts7507216024 and full-read Owner cache reconciled.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-07T21:08:11.662289+00:00",
+      "updated_at": "2026-12-08T05:39:04.661862+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "2ef7f6f9255d382d31c19f2459290a9b705f746e",
-        "milestone": "Website fixed namespace-owner/source-projection10 methods author inner passed but original outer stale-scope exit2 retained; corrected independent10 passed. Parent-death diagnostic11 mocks author/independent passed with zero real-effect calls. Original Ubuntu parent-death and website prepare failures unchanged. Exact side-by-side copy/phase preparation underway; no actual installation or website yet.",
+        "checkpoint": "c0cc6941ef0040e83bd8502fc2e7d394076866c7",
+        "milestone": "Original prepare succeeded with independently verified exit0/EOF/reap/absence; Git mount correction5 methods author/independent passed and onefile copy complete. Apply window expired with no local sender intent/result; remote effects await reconciliation. Actual parent-death still live at510ms and compensated. Guardian source work continues; poll receipt/cache blockers reconciled, no full delivery.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -3927,7 +3942,8 @@ mock分别作者/非作者各11/11通过，15项禁止真实效果调用计数�
           "docs/v4/evidence/native-runtime-diagnosis-20261208/README.md",
           "docs/v4/evidence/native-boundary-progress-20261208/README.md",
           "docs/v4/evidence/native-original-flow-20261208/README.md",
-          "docs/v4/evidence/native-namespace-fixes-20261208/README.md"
+          "docs/v4/evidence/native-namespace-fixes-20261208/README.md",
+          "docs/v4/evidence/native-poll-resumption-20261208/README.md"
         ]
       }
     },
@@ -4752,7 +4768,7 @@ mock分别作者/非作者各11/11通过，15项禁止真实效果调用计数�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "afbcfb9c3f3f7cbfd6fb7278c67efd03e6cdb276645d6d9f8f99796647a5704c",
+    "task_basis_sha256": "0a539dbd2eb386d2d56076768aacc5aee88805f8a15a61f63b33efea30a524ff",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
