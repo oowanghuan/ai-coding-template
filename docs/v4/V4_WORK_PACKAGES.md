@@ -4227,6 +4227,32 @@ Store.inspect投影和部分导入/清除/详情行为已有隔离实测；原�
 
 无需新增Owner审批来准备这项OD-09既有工作。原HTTP端口/卷/截止`2026-12-09T08:09:33Z`及old2/failed1/corrective1启动保留，不重启/续期；其余31项、原角色/预算/授权/5条验收不变。Ubuntu网络/原未知效果、CLI→独立质量→受控提交与恢复、WP-303/Lite/#15总体验收仍未通过。
 
+## 16.127 2026-12-09：冻结attention16准备包，按Owner要求收尾并转向完整前端重构
+
+续做事件`e6089c46b439d68b381967276bba80cdfa5e1a5718231d896115ac15f6420ae7`已实际ACK。
+已冻结11-input/16-case原断言验证包，非作者给予SOURCE准备限定GO；input manifest
+`11491f70cb53bf8f2e60c681569cc99a96be710f4c3d32819b9d1413810e1a2f`，controller
+`6fa0d1c2938a6d7f5bdee20a53c37d5ef8ef434346b3527bc864c56f99c9e7a6`。
+原函数体/断言未改，仅抽取原DOM必要初始化并排除旧25项入口；实际历史托管4资产与当前
+native源分开。只读缓存镜像/Docker指纹可用不等于运行准入；未导入/执行候选、未建测试
+容器，16项全部NOT_RUN。见[准确准备包及审查](evidence/attention-validation-preparation-20261209/README.md)。
+
+Owner随后明确表示整体前端功能与UI设计很糟，要求完整前端重构，并先收尾、写handoff、
+重启session后resume，已转记OD-14。现有页面的技术交付不覆盖这个设计否定意见。
+恢复后优先围绕计划/规范/拆目标/分派/验收/推进设计完整功能流程、信息结构与UI，
+不是自动接着执行旧16项或堆叠旧页面补丁。旧测试包保留，是否复用由新设计范围决定。
+
+原LaunchAgent已实际卸载，原continuation.enabled=false/owner_paused=true，通知binding.enabled=false；
+原thread/cwd、定义文件、ACK/journal、预算/授权/截止未变。暂停前配置与实际读回已保存在
+原私有broker交接目录。当前Lead仅完成收尾发布，不提前声称原生session已退出；Owner
+负责重启resume，接续方核对实际身份/旧写者/未知效果后再恢复。原网站本轮未改，原截止
+2026-12-09T08:09:33Z及old2/failed1/corrective1仍保留，重启后需重新观察是否存活/到期。
+
+本片段全局control=paused；console-attention为status=blocked / state=paused，原因是Owner重启与设计
+方向切换，不是断言产品新失败或一般授权不足。其余31任务、原5条验收和历史授权保持，
+不注册立即执行后继。新[交接入口](PROJECT_LEAD_HANDOFF_20261209.md)已挂到原handoff顶部。
+完整V4/Lite/#15、Ubuntu网络/原未知效果及失败范围仍不通过；不新建PMO或重置历史。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4234,7 +4260,7 @@ Store.inspect投影和部分导入/清除/详情行为已有隔离实测；原�
   "batch_id": "m5-issue15-lite",
   "scope_ref": "OD-09+OD-10",
   "authorization_ref": "owner-20261203-issue15-lite",
-  "control": "running",
+  "control": "paused",
   "expires_at": null,
   "activation_budget": null,
   "items": [
@@ -4475,13 +4501,13 @@ Store.inspect投影和部分导入/清除/详情行为已有隔离实测；原�
     {
       "id": "wp303-console-attention",
       "wp_id": "WP-303",
-      "status": "ready",
-      "state": "in_progress",
+      "status": "blocked",
+      "state": "paused",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME console-attention after original five-criteria reconciliation found16attention methods still NOT_RUN. Prepare SOURCE-only exact isolated validation package for these existing16assertions (original12 plus4full-blocker-detail cases), reusing original deterministic console DOM fixture setup and a bounded selector without re-executing unchanged25checks. Bind exact deployed74-input historical synthetic model/demo/app/index bytes and original attention source; current native model/app increments are a different subject and must not be silently substituted. Freeze harness, selectors, source provenance and cached offline Node/controller domain; obtain non-author exact source/input/domain review BEFORE imports or execution, then register bounded author/independent once-only validation. Do not weaken assertions, rewrite product, add a framework or treat preparation as pass. No candidate execution in this preparation, no unchanged suite reruns, no hostsite/volume/restart/renewal. Preserve original service deadline2026-12-09T08:09:33Z and old2/failed1/corrective1 starts, original5criteria/roles/grants, M5/B1 failures and native network/unknowns. Existing cached dependencies only, no pull/install/permissions/SSH/provider/new model session/fees/main merge/release. Record concrete unavailable-domain blockers without manufacturing acceptance; ordinary OD09 preparation requires no renewed Owner approval.",
+      "next_action": "On Owner resume/continue, first read PROJECT_LEAD_HANDOFF_20261209.md and OD14, reconcile actual session identity, Git/Issue3/private pause and original unknowns. Prioritize a complete frontend functional/interaction/UI design around planning, task decomposition, responsibility/assignment, delivery checks and plan progress; current frontend is rejected as final design. Prepare reviewable journeys, information architecture, wireframes/prototype, visual system and scoped acceptance before implementation. Reuse existing backend/ledger/evidence, no second PMO. Historical attention16 exact11input package is SOURCE-prepared/NOT_RUN; decide its relevance under redesign, do not auto-execute it or restart/renew original website. Retain original service deadline2026-12-09T08:09:33Z and old2/failed1/corrective1 starts, grants/roles/budgets/5originalcriteria, M5/B1 failures and native network/unknowns. Restore only existing automation switches under original lock after valid resume identity and Owner continuation; no new scheduler/session/permissions/fees/provider/main merge/release.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4489,11 +4515,11 @@ Store.inspect投影和部分导入/清除/详情行为已有隔离实测；原�
         "Accurately sourced V4 goal-to-task/responsibility/acceptance/evidence/next-action view; no synthetic Store or task-count percentage presented as project completion",
         "Explicit missing/stale/conflict handling and original authority preserved; readonly view does not imply management write-loop or Alpha acceptance"
       ],
-      "updated_at": "2026-12-08T18:45:08.587124+00:00",
-      "blocked_reason": "",
+      "updated_at": "2026-12-08T19:05:51.321629+00:00",
+      "blocked_reason": "Owner OD-14 requested current work wrap-up and session restart/resume, with complete frontend functional/interaction/UI redesign as next priority. Automation paused; historical16 package prepared NOT_RUN, not scheduled. Resume real identity/ledger/unknown reconciliation and Owner continue instruction before further work.",
       "progress": {
-        "checkpoint": "6aa1242390647e38234489030a286eac87f91c53",
-        "milestone": "Independent original-five-criteria reconciliation: management hosting remains delivered; original16attention methods absent from later runtime load chain, so task not accepted; precise missing validation and Lead/Reviewer next action recorded",
+        "checkpoint": "663dabfffb5590bed9b8512835408dc03230a608",
+        "milestone": "Exact11input historical attention16 package SOURCE-reviewed, allNOT_RUN; Owner OD14 rejects current frontend design and requests complete redesign plus session-restart handoff. Original automation paused and handoff preserved.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -4510,7 +4536,9 @@ Store.inspect投影和部分导入/清除/详情行为已有隔离实测；原�
           "docs/v4/evidence/management-receipt-ui-20261208/README.md",
           "docs/v4/evidence/management-confirmation-20261209/README.md",
           "docs/v4/evidence/management-hosting-20261209/README.md",
-          "docs/v4/evidence/console-acceptance-reconciliation-20261209/README.md"
+          "docs/v4/evidence/console-acceptance-reconciliation-20261209/README.md",
+          "docs/v4/evidence/attention-validation-preparation-20261209/README.md",
+          "docs/v4/PROJECT_LEAD_HANDOFF_20261209.md"
         ]
       }
     },
@@ -5229,7 +5257,7 @@ Store.inspect投影和部分导入/清除/详情行为已有隔离实测；原�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "e233cf2530e6e807e70e6b70c9306db75944b39799f4d2f776c4362c72ea1df5",
+    "task_basis_sha256": "36acc63d682badad1e19bbe2f47ae7f57225fb9892b8996ed43e77c75f088c1f",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5318,7 +5346,9 @@ Store.inspect投影和部分导入/清除/详情行为已有隔离实测；原�
       "docs/v4/evidence/management-actual-registration-20261208/README.md",
       "docs/v4/evidence/management-confirmation-20261209/README.md",
       "docs/v4/evidence/management-hosting-20261209/README.md",
-      "docs/v4/evidence/console-acceptance-reconciliation-20261209/README.md"
+      "docs/v4/evidence/console-acceptance-reconciliation-20261209/README.md",
+      "docs/v4/evidence/attention-validation-preparation-20261209/README.md",
+      "docs/v4/PROJECT_LEAD_HANDOFF_20261209.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -5472,13 +5502,15 @@ Store.inspect投影和部分导入/清除/详情行为已有隔离实测；原�
           "docs/v4/evidence/management-receipt-ui-20261208/README.md",
           "docs/v4/evidence/management-confirmation-20261209/README.md",
           "docs/v4/evidence/management-hosting-20261209/README.md",
-          "docs/v4/evidence/console-acceptance-reconciliation-20261209/README.md"
+          "docs/v4/evidence/console-acceptance-reconciliation-20261209/README.md",
+          "docs/v4/evidence/attention-validation-preparation-20261209/README.md",
+          "docs/v4/PROJECT_LEAD_HANDOFF_20261209.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Original16attention methods remain without runtime evidence; actual later25console+12live JS never loaded attention hook. Prepare exact deployed-historical-input16method isolated harness and non-author domain review, then author/independent validation; currentnative source distinct. Management website delivered but original5criteria not fully accepted.",
+        "minimum_unblock": "Owner OD14 requires session wrap-up and complete frontend redesign. Resume identity/ledger/unknown reconciliation and Owner continue instruction, then design full management journey and reviewable UI. Historicalattention16 package is prepared but not run; choose its regression role after redesign scope, no automatic execution.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Exact missing16attention source/input/harness preparation and independent boundary review, no unchanged suite rerun or website renewal.",
+          "condition": "Owner resume/continue and valid single-writer identity; concrete complete frontend design/prototype and acceptance scope, not automatic old16 execution or site renewal.",
           "not_before": null
         },
         "task_ids": [

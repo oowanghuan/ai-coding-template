@@ -1,5 +1,10 @@
 # V4 Project Lead 跨机器交接
 
+**当前恢复入口：2026-12-09 [同会话重启交接与完整前端重构要求](PROJECT_LEAD_HANDOFF_20261209.md)。**
+Owner要求当前工作收尾、完整前端功能/UI重构并重启后resume。原轮询已卸载，
+续做和通知开关暂时关闭；历史绑定/授权/预算保留。本页以下为旧日期快照，
+不要用其“最新”字样覆盖上述接续文档和后来的Issue/工作包事件。
+
 快照日期：2026-12-02。Owner 要求将当前工作汇总入仓，交给另一台机器继续。
 本文件是接手导航和交接快照；任务权威仍为 [工作包账本](V4_WORK_PACKAGES.md)，
 授权/评审事件权威仍为 [Issue #3](https://github.com/oowanghuan/ai-coding-template/issues/3)。

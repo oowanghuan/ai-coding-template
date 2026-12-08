@@ -1,0 +1,27 @@
+# 关注事项16项验证包：源码准备完成，未运行
+
+本轮按原续做事件准备缺失16项验证。Owner随后要求完整前端重构并收尾重启会话，
+因此只冻结当前包，不登记或启动后继运行。16项全部NOT_RUN，原任务未验收。
+
+固定11个输入：实际已托管的4个历史synthetic资源文件、两份完整原测试源、
+精确Node选择器、Python有限子进程harness、固定预检、原只读哨兵和suite contract。
+原attention函数体、断言和用例顺序逐字保留；仅去掉末尾旧suite加载入口。
+从原console提取assert/copy及DOM必要初始化，不执行旧25项或其imports主体。
+
+- input manifest：11491f70cb53bf8f2e60c681569cc99a96be710f4c3d32819b9d1413810e1a2f
+- controller：6fa0d1c2938a6d7f5bdee20a53c37d5ef8ef434346b3527bc864c56f99c9e7a6
+- 原package manifest：85620506db42856e1542e2677f3efc86dd4d74de267d9669a173c829c8941df5
+- 独立SOURCE review：7e5fe44d40ead8846716af55a46a2853e726247d6e8942b7da8b8a18b198ec4d
+
+源码审查覆盖16唯一有序原结果、终态summary、await、20秒外部超时、有限raw输出、
+kill/reap与原输入校验；固定缓存c581外层无网络/凭据/宿主挂载/宿主端口、非root及只读根。
+Node vm仅为fixture上下文，不独立提供安全隔离。缓存镜像只读inspect成功，不是实际
+运行边界准入；Node指纹/版本和真实运行限制仍须在未来准确审查后、候选加载前确认。
+
+本轮无candidate import/执行、无新测试容器、无HTTP/浏览器/原网站操作。
+`package/`保留可公开的准确源及原manifest；私有LINEAGE中宿主路径不公开，其原哈希
+仍在SOURCE-REVIEW内。PUBLIC-MANIFEST另列本次公开文件，不能拿缺失的私有路径伪造复现。
+
+恢复后先执行Owner完整前端设计方向，再决定此历史16项是保留回归还是需随新UI重写。
+不得因包已准备就自动运行或宣称当前native源码/完整前端验收；原M5/B1失败、
+Ubuntu未知效果和原服务有限截止全部保留。

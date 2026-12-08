@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN" data-v4-read-only="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>V4 · 研发资源池</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="model.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="task-flow.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳转到内容</a>
+  <aside class="sidebar">
+    <a class="brand" href="#main"><span class="brand-mark">V4</span><span>ENGINEERING<br><strong>RESOURCE POOL</strong></span></a>
+    <div class="side-label">工作空间</div>
+    <nav aria-label="主导航">
+      <a class="nav" id="management-entry" href="management.html" target="_blank" rel="noopener noreferrer"><span>◷</span>项目交付总览（新标签页）</a>
+      <button class="nav active" data-tab="workers" aria-current="page"><span>◈</span>资源总览</button>
+      <button class="nav" data-tab="tasks"><span>▤</span>工作包</button>
+      <button class="nav" data-tab="task-flow"><span>＋</span>原文档任务记录</button>
+      <button class="nav" data-tab="recovery"><span>↺</span>检查点与恢复</button>
+      <button class="nav" data-tab="about"><span>◎</span>接入说明</button>
+    </nav>
+    <div class="side-note"><span class="tiny-label">MULTI-PROVIDER</span><p>统一任务协议<br>独立执行资源<br>可恢复的工作成果</p><span class="version">LOCAL PREVIEW · 0.1</span></div>
+  </aside>
+  <main id="main">
+    <section class="panel" role="status"><h2>原项目只读恢复</h2><p>此入口显示原合成项目、原任务与历史回执。原任务决策窗口已到期；不会登记、授权或执行新任务。Ubuntu Worker 当前状态未验证，本页面不代表实时跨机运行。</p></section>
+    <header class="topbar"><span>工作空间 <span class="slash">/</span> <strong id="project-name">未连接项目</strong></span><span class="chip neutral">本地快照视图</span></header>
+    <section class="heading"><div><div class="eyebrow">ENGINEERING OPERATIONS</div><h1 id="page-title">研发资源池</h1><p>看清执行资源，接续每一份工作。</p></div><div class="actions"><button id="live-refresh" class="button secondary" hidden>查看本机项目</button><button id="demo-button" class="button secondary">查看演示</button><label class="button primary" for="snapshot-file">导入项目快照</label><input class="file-input" id="snapshot-file" type="file" accept=".json,application/json"><button id="clear-button" class="button secondary" hidden>清除数据</button></div></section>
+    <div id="message" role="alert" hidden></div>
+    <div class="source-strip"><span id="source-badge" class="chip neutral">未加载数据</span><span id="source-text">导入现有 Store 状态文件，或先查看演示。</span></div>
+    <section id="empty" class="empty hero-empty"><div class="empty-symbol">◈</div><h2>让研发资源变得可见</h2><p>从项目的状态快照开始，查看 Worker、共享额度组、工作包和检查点。文件只在此页面内读取，不上传、不改写任务。</p><button id="empty-demo" class="button primary">浏览资源池演示</button><p class="muted">无需登录 · 无需启动模型 · 支持 N 个供应商</p></section>
+    <div id="loaded" hidden>
+      <section class="stats" aria-label="快照统计"><article><span>登记 Worker</span><strong id="count-total">0</strong><small id="count-providers">0 个模型供应商</small></article><article><span>记录为可用</span><strong id="count-available">0</strong><small>快照状态不等于派单准入</small></article><article><span>执行中</span><strong id="count-running">0</strong><small>Worker 状态，不等于交付完成</small></article><article><span>资源状态需关注</span><strong id="count-attention">0</strong><small>仅计受限、离线、恢复或未知状态</small></article></section>
+      <section class="panel attention" aria-label="需关注与执行前核对">
+        <div class="panel-heading"><div><h2>需关注 / 执行前核对</h2><p>先看项目记录，再定位资源、任务和恢复事项。本页不判断授权有效或下一允许动作。</p></div></div>
+        <div id="attention-project" class="attention-project"></div>
+        <p id="attention-summary" class="attention-summary"></p>
+        <div id="attention-items" class="attention-items"></div>
+      </section>
+      <section id="panel-workers" class="panel">
+        <div class="panel-heading"><div><h2>执行资源</h2><p>角色、工具、模型与机器分别记录。</p></div><span id="worker-count" class="muted"></span></div>
+        <div class="filters"><label class="search"><span>搜索资源</span><input id="search" type="search" placeholder="Worker、工具、供应商或能力"></label><label class="status-filter"><span>运行状态</span><select id="status-filter"><option value="all">全部状态</option></select></label></div>
+        <div class="table-scroll"><table><thead><tr><th>Worker / 能力</th><th>工具 / 模型供应商</th><th>状态</th><th>执行机器</th><th>当前工作包</th><th>详情</th></tr></thead><tbody id="worker-rows"></tbody></table></div>
+        <p id="no-workers" class="empty" hidden>没有符合条件的 Worker。调整搜索或状态筛选。</p>
+        <div class="section-divider"></div><div class="panel-heading"><div><h2>共享额度组</h2><p>多个 Worker 可能共用一份额度；恢复时间未知时不推测。</p></div></div><div id="quota-groups" class="quota-grid"></div>
+      </section>
+      <section id="panel-tasks" class="panel" hidden><div class="panel-heading"><div><h2>工作包</h2><p>任务进度与工程验收分别展示。</p></div></div><div id="task-cards" class="cards"></div></section>
+      <section id="panel-recovery" class="panel" hidden><div class="panel-heading"><div><h2>检查点与恢复</h2><p>保存成果不代表执行者已停止，也不自动授予接管权限。</p></div></div><div id="checkpoint-cards" class="cards"></div></section>
+    </div>
+    <section id="panel-task-flow" class="panel" hidden aria-labelledby="flow-title">
+      <div class="panel-heading"><div><h2 id="flow-title">原文档任务记录</h2><p>在固定的合成项目中准备文档任务，分别查看登记、已有批准、执行和质量记录。</p></div></div>
+      <div class="flow-body">
+        <p id="flow-connection" class="flow-notice" role="status">可信控制器未连接；当前不能预览、登记或写入授权。</p>
+        <p class="muted">本入口仍待运行验收。导入快照或查看演示不会选择操作项目，也不会建立执行权限。</p>
+        <form id="flow-form">
+          <fieldset id="flow-inputs" disabled>
+            <legend>任务内容</legend>
+            <label for="flow-goal">要完成什么</label><textarea id="flow-goal" rows="3" maxlength="2048" required placeholder="说明文档的目标和范围"></textarea>
+            <label for="flow-paths">允许修改的文档（由控制器提供，可多选）</label><select id="flow-paths" multiple size="3" required aria-describedby="flow-path-help"></select>
+            <p id="flow-path-help" class="muted">只可选择已绑定项目中的文档；不能在页面输入宿主目录或命令。</p>
+            <label for="flow-positive">应该通过的验收条件（每行一项）</label><textarea id="flow-positive" rows="3" maxlength="8192" required></textarea>
+            <label for="flow-negative">应该拒绝的情况（每行一项）</label><textarea id="flow-negative" rows="3" maxlength="8192" required></textarea>
+          </fieldset>
+          <div class="actions flow-actions">
+            <button id="flow-preview" class="button primary" type="submit" disabled>预览任务</button>
+            <button id="flow-register" class="button secondary" type="button" disabled>确认登记</button>
+            <button id="flow-authorize" class="button secondary" type="button" disabled>使用已有有限批准</button>
+            <button id="flow-refresh" class="button secondary" type="button" disabled>核对原操作</button>
+          </div>
+        </form>
+        <p id="flow-message" role="status" aria-live="polite">未连接时不会发送请求。</p>
+        <section aria-labelledby="flow-result-title"><h3 id="flow-result-title">当前任务与原操作结果</h3><dl id="flow-result"></dl></section>
+        <section aria-labelledby="flow-execution-title">
+          <h3 id="flow-execution-title">固定合成任务</h3>
+          <p>仅运行可信控制器预先指定的文档示例，不调用模型供应商。提交成果和导出记录均不代表验收完成。</p>
+          <div class="actions flow-actions">
+            <button id="flow-execution-refresh" class="button secondary" type="button" disabled>读取执行状态</button>
+            <button id="flow-execute" class="button primary" type="button" disabled>运行已授权的合成任务</button>
+          </div>
+          <p id="flow-execution-message" role="status" aria-live="polite">执行入口尚未配置；不会启动任务。</p>
+          <dl id="flow-execution-result"></dl>
+        </section>
+        <section aria-labelledby="flow-quality-title">
+          <h3 id="flow-quality-title">成果与质量记录</h3>
+          <p>查看当前任务的导出、质量计划和验收报告记录。记录通过不代表已经独立验收；此入口不会执行任务或运行验收。</p>
+          <button id="flow-quality-refresh" class="button secondary" type="button" disabled>读取质量记录</button>
+          <p id="flow-quality-message" role="status" aria-live="polite">请先登记任务并核对原操作。</p>
+          <dl id="flow-quality-result"></dl>
+        </section>
+        <p class="muted">使用已有批准不会创造 Owner 授权；缺少与准确任务绑定的批准时保持等待。结果未知时保留原操作，核对后再决定下一步。</p>
+      </div>
+    </section>
+    <section id="panel-about" class="panel" hidden><div class="panel-heading"><h2>接入现有项目</h2></div><div class="guide"><h3>读取同一份权威状态</h3><p>选择项目中的 <code>.ai-org/state.json</code>，或受信控制器的 <code>Store.inspect()</code> JSON 输出。此页面只生成展示视图，不创建第二套任务数据库。</p><h3>快照不是实时连接</h3><p>文件导入后不会自动刷新。要查看最新状态，请重新导入；没有观测时间的文件会明确标为未知。页面不会从心跳或额度记录推导新的开工授权。</p><h3>首任务操作需要受信绑定</h3><p>首任务表单与快照查看分开；默认没有控制器连接。仅在准确边界独立准入后，由受信入口绑定固定合成项目、原请求与已有批准。本页没有安装服务、派单、执行或恢复功能，不启动 Claude Code、Codex 或其他模型。</p><h3>数据留在本地</h3><p>当前静态入口不发送网络请求，不写入浏览器持久存储。清除数据只清除快照视图，不撤销已经提交的任务操作。演示内容是合成数据，不是本机实际 Worker 或验收证据。</p></div></section>
+    <footer>AI Coding Template V4 <span>组织模型能力 · 保留工程事实</span></footer>
+  </main>
+  <dialog id="detail"><div class="dialog-top"><h2 id="detail-title">资源详情</h2><button id="close-detail" class="button secondary">关闭</button></div><div id="detail-body"></div></dialog>
+</body>
+</html>
