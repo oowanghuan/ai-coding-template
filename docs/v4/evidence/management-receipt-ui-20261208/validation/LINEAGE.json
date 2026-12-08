@@ -1,0 +1,26 @@
+{
+  "format": "v4-receipt-harness-correction-lineage/2",
+  "created_at": "2026-12-08T17:06:43.379101+00:00",
+  "previous_package_sha256": "1fda556273e20a582f67e9ffa898b3970c9ed6a6f349f88c56eb0f21a9a93260",
+  "previous_lineage_sha256": "15a965670a372ecab5689a4ab390a8a1dc8a4dc24ce5db90e2327a99cdd58b36",
+  "original_author_journal_sha256": "4455dbbbe29242a964cd6c9a1f86af080b814add9415f256c7d3237a7a5e72a9",
+  "original_author_stdout_sha256": "e4d6a8a5e8234a97606444937c9f806b9f6ca6397c1b97a30e0eb22d2dca0340",
+  "original_author_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "actual_failure": {
+    "original_attach_state": "unknown_or_failed",
+    "error_type": "TimeoutError",
+    "exit_code": null,
+    "preflight_passed": true,
+    "final_test_receipt": "ABSENT",
+    "no_intermediate_case_pass_claim": true,
+    "cleanup_confirmed": true,
+    "stopped_observed": true,
+    "independent": "NOT_RUN"
+  },
+  "static_diagnosis": "CaseB page.evaluate assignment returns held original Promise and Playwright waits before release. Actual runtime retained only preflight and attach timeout; no claim to have observed a specific intermediate case or PASS.",
+  "correction": "Void-return assignment; bound every original page.evaluate with10second asyncio.wait_for; emit10fixed progress markers before originalNode+9browser groups. FinalPASS semantics unchanged.",
+  "product_source_unchanged": true,
+  "node_methods": 12,
+  "browser_groups": 9,
+  "r1_and_r2_originals_preserved": true
+}

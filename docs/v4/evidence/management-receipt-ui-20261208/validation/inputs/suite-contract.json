@@ -1,0 +1,28 @@
+{
+  "format": "v4-management-receipt-validation-contract/1",
+  "node_cases": [
+    "bundled_original_receipt_is_historical_recorded_advice_with_advanced_source",
+    "recorded_advice_has_readonly_followup_without_assignment_or_acceptance",
+    "any_raw_byte_change_is_not_blessed_by_caller_recomputed_hash",
+    "forged_authority_and_completion_claims_cannot_enter_recorded_advice",
+    "partial_or_malformed_receipt_has_no_success_state",
+    "missing_receipt_and_wrong_original_task_are_explicit",
+    "oversized_or_nonstring_receipt_is_bounded_and_refused",
+    "same_revision_changed_fragment_or_ledger_hash_cannot_be_current_source",
+    "different_project_revision_or_source_url_cannot_inherit_the_receipt",
+    "stale_future_and_invalid_source_times_fail_without_refresh",
+    "deterministic_readonly_result_never_mutates_inputs_or_uses_external_effects",
+    "missing_crypto_does_not_downgrade_hash_verification_to_a_boolean"
+  ],
+  "browser_cases": [
+    "historical_receipt_exact_original_refs",
+    "responsibility_and_delivery_handoffs_are_pending",
+    "other_task_cannot_borrow_record",
+    "changed_missing_partial_receipt_refused",
+    "changed_and_stale_source_invalidates_handoff",
+    "missing_crypto_has_no_success",
+    "asynchronous_close_reselection_and_source_change",
+    "receipt_mobile_320_layout",
+    "refreshed_source_proposal_comparison_regression"
+  ]
+}

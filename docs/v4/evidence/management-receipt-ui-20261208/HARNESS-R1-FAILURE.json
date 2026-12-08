@@ -1,0 +1,25 @@
+{
+  "format": "v4-receipt-harness-correction-lineage/1",
+  "created_at": "2026-12-08T17:02:10.780219+00:00",
+  "previous_package_sha256": "d4e0d0c8e242c19251ce695ecec0501c802005c37bf289a5e4272417eaf5fa01",
+  "original_author_journal_sha256": "47576d7580f34438bd66be7625a413277b62512b22a94f9a6a6120dcae09fbd5",
+  "original_author_stdout_sha256": "d14be3eaf07c210c58661c3c678a91cfab3eb5c6ed933be4853e0167b89a1b4d",
+  "original_author_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "actual_failure": {
+    "stage": "responsibility_and_delivery_handoffs_are_pending",
+    "message": "handoff_original_and_pending",
+    "node_passed": 12,
+    "browser_passed": [
+      "historical_receipt_exact_original_refs"
+    ],
+    "cleanup_confirmed": true,
+    "independent": "NOT_RUN"
+  },
+  "diagnosis": "Harness incorrectly required original Unicode evidence path as substring, while fixed model uses absolute same-source GitHub URL with encodeURI. The Chinese #16115 fragment cannot be that substring. Original failed delivery text was not saved before assertion; diagnosis derives from actual failure position and exact source/input, not a fabricated missing raw observation.",
+  "correction": "Independently derive exact expected URLs from frozen original references via urllib quote matching encodeURI for these actual inputs; compare full evidence lines exactly. Save handoff raw bytes before assertions.",
+  "product_source_unchanged": true,
+  "node_methods": 12,
+  "browser_groups": 9,
+  "old_independent_slot_unused": true,
+  "old_identities_preserved": true
+}

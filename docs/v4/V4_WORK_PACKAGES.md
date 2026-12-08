@@ -4136,6 +4136,37 @@ d6270063ac19725ee8f00061ca2eced94f817fed，仅原账本一处34行建议插入�
       "task_id": "wp303-console-attention"
     }
 
+## 16.122 2026-12-09：原建议登记回执接入管理页，有限展示验证通过
+
+同一 `wp303-console-attention` 源码提交 `742fbfa6a060fb4fc335bd5e37bd94908ea8f33e`
+已将实际 d627 登记、Issue #3 原评论7523210748及独立核对材料接入原任务详情。
+页面明确区分 f743 原提案、d627 历史登记及 d967 冻结来源，显示目标/职责建议、
+原评审和登记链接、来源摘要、原验收标准；当前分支后续推进不改写这些历史身份。
+固定回执摘要只标识评审过的原件，不冒充实时远端认证。
+
+新增责任确认、交付检查两份只读待处理材料，明确 Lead 和独立 Reviewer 的下一动作。
+查看材料不提交、不分派、不授权、不验收。缺失、冲突、过时、篡改或校验能力缺失时拒绝成功显示；
+异步核对期间关闭/换任务/来源变化不采用旧结果。原提案及对账机制没有被另一个 PMO 替代。
+
+准确非作者源码评审后，隔离域作者和独立各通过12项新Node、9组真实Chromium行为，
+各39项实际环境检查；共21个不同测试分组，不将重复执行累加为完成度。
+包括原引用、两个待处理材料、错误任务、缺失/部分/篡改、来源变化/过期、缺crypto、
+异步关闭/换任务/变更、320px布局和更新快照后的原提案/对账一条回归。
+输入不变、无异常网络请求/页面错误，原测试容器与seed观察停止后移除，派生镜像移除。
+未额外声称移除后的absence探测；Chromium内sandbox禁用，边界是准确审查的外层离线容器。
+
+两次harness缺陷完整保留：r1将中文锚点原路径误与正确编码的链接比较，12Node及首browser组通过后失败；
+r2将被gate持有的Promise返回Playwright，原180秒attach超时，只留下preflight，未编造中间通过。
+两个原对象均已观察清理；r3仅修正harness，加入10秒evaluate上限和阶段输出，产品源码不变。
+详见 [准确展示证据与独立结果](evidence/management-receipt-ui-20261208/README.md)。
+
+原16:40 UTC自然轮询完整读310条、pending0并排入本事件，模型16:40:36实际ACK；
+这补充上节手动恢复后的自然恢复证据，不是#15自主产品交付验收。
+原HTTP generation/volume/有限窗口与两次已用start未改变，本轮没有升级运行服务。
+下一步由当前Lead沿原Git/Issue3发布记录完成真实责任确认及一次准确交付检查，
+保留原角色/授权/验收与未知效果，再把实际处理回执回传页面。WP-303仍进行中，
+完整前端至真实Worker闭环、Ubuntu网络/原效果对账及历史失败继续保留。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4390,7 +4421,7 @@ d6270063ac19725ee8f00061ca2eced94f817fed，仅原账本一处34行建议插入�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME console-attention with the existing management page: prepare SOURCE integration of actual historical registration d627006/Issue3 7523210748 and independently checked original receipt into the selected original-task view. Reuse existing fixed bundled snapshot/receipt inputs and original Lead workflow; clearly distinguish preview, recorded advice, responsibility confirmation and engineering acceptance. Bind exact proposal/selection/source/review/registered commit/comment provenance; absent, conflicting, partial, stale or advanced-source observations remain explicit, never trust a browser success flag. Show the concrete next responsible action and original delivery criteria/evidence without granting assignment or acceptance. No second PMO store, generic publisher, browser credentials or automatic authority changes. Obtain exact non-author source and affected-input/domain review before candidate execution; validate only changed presentation/behavior, not unchanged suites. Prepare responsibility-confirmation and delivery-check handoff to the existing Lead journal path. Preserve original HTTP generation/volume/window; no restart or renewal in this source item. No SSH/provider/new model session/permissions/fees/main merge/release; native network/unknowns and all failed scopes remain.",
+      "next_action": "Continue SAME console-attention through one actual responsibility confirmation and one scoped delivery check using the EXISTING trusted Lead Git/Issue3 journals. Reconcile complete Issue3/current Git and original publication unknowns; bind the original d627 advice and exact742fbfa receipt presentation/source review plus21unique author/independent cases to current ledger bytes/CAS. Current Lead must record actual responsibility acknowledgement; obtain the actual independent Reviewer delivery conclusion for this limited slice, not an invented Worker assignment or whole-product acceptance. Prepare and independently review the concrete original-record amendment/publication/readback through the established single-writer path; preserve intent and unknowns, no resend/replacement identity or automatic authority change. Return actual confirmation/check receipts to the existing page through its reviewed fixed-input seam; preview/material text is not a receipt. No second PMO, generic publisher or another broad source framework. Preserve original roles, authorization, budget, acceptance, original HTTP generation/volume/window and native network/unknowns. No SSH/provider/new service or model session/permissions/fees/main merge/release. Do not rerun unchanged suites.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4398,11 +4429,11 @@ d6270063ac19725ee8f00061ca2eced94f817fed，仅原账本一处34行建议插入�
         "Accurately sourced V4 goal-to-task/responsibility/acceptance/evidence/next-action view; no synthetic Store or task-count percentage presented as project completion",
         "Explicit missing/stale/conflict handling and original authority preserved; readonly view does not imply management write-loop or Alpha acceptance"
       ],
-      "updated_at": "2026-12-08T16:27:25.418151+00:00",
+      "updated_at": "2026-12-08T17:09:55.041062+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "d6270063ac19725ee8f00061ca2eced94f817fed",
-        "milestone": "One actual original-task goal/responsibility advice registered via existing Lead tools: current-source draft, independent review7522954080, reviewed original-byte ledger commitd627 and one registration push/POST7523210748, full11page309 readback with original308 unchanged.3affected role contracts each author/independent; isolated prepare and actual-capture verify complete with independent raw result review. Original temp-mode failure and same-inode continuation preserved. Pure verifier authenticates nothing; all32task objects unchanged at registration. Page receipt material prepared, webpage/assignment/acceptance not completed.",
+        "checkpoint": "742fbfa6a060fb4fc335bd5e37bd94908ea8f33e",
+        "milestone": "Actual d627/Issue3 registration receipt integrated in selected original-task view with fixed original provenance and explicit f743/d627/d967 history. Exact non-author source and input/domain review; r3 author and independent each12Node+9realbrowser groups and39preflight passed, cleanup confirmed. Responsibility/delivery handoffs are pending text, not assignment or acceptance. r1 UnicodeURL harness failure and r2 Promise timeout preserved; no intermediate r2PASS invented. Original HTTP generation/window unchanged. Actual responsibility confirmation and delivery adjudication remain next.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -4415,7 +4446,8 @@ d6270063ac19725ee8f00061ca2eced94f817fed，仅原账本一处34行建议插入�
           "docs/v4/evidence/management-reconciliation-20261208/README.md",
           "docs/v4/evidence/management-amendment-20261208/README.md",
           "docs/v4/evidence/management-registration-20261208/README.md",
-          "docs/v4/evidence/management-actual-registration-20261208/README.md"
+          "docs/v4/evidence/management-actual-registration-20261208/README.md",
+          "docs/v4/evidence/management-receipt-ui-20261208/README.md"
         ]
       }
     },
@@ -5134,7 +5166,7 @@ d6270063ac19725ee8f00061ca2eced94f817fed，仅原账本一处34行建议插入�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "8ee8ea903e09f7d8858900ed686bf27e607aa292a06a55b5e6355b272df9bc64",
+    "task_basis_sha256": "aa9029ece6590999acd496e6df57cd2c3c4c41071103f5502d7950a8b5715b28",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5370,13 +5402,14 @@ d6270063ac19725ee8f00061ca2eced94f817fed，仅原账本一处34行建议插入�
           "docs/v4/evidence/management-reconciliation-20261208/README.md",
           "docs/v4/evidence/management-amendment-20261208/README.md",
           "docs/v4/evidence/management-registration-20261208/README.md",
-          "docs/v4/evidence/management-actual-registration-20261208/README.md"
+          "docs/v4/evidence/management-actual-registration-20261208/README.md",
+          "docs/v4/evidence/management-receipt-ui-20261208/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Actual first original-task advice registration and original Git/Issue3 receipt independently reconciled. Connect actual historical receipt to the existing management page, then responsibility confirmation and delivery checks. Advice recording is not worker assignment or acceptance; native runtime remains separately blocked.",
+        "minimum_unblock": "Historical original registration receipt presentation independently verified in21unique affected Node/browser groups. Complete actual Lead responsibility acknowledgement and one independent scoped delivery check in existing Git/Issue3 workflow; pending page material is not submission/assignment/acceptance. Original native delivery remains separately blocked.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Exact source/presentation integration over actual original capture and bounded affected validation; no new publisher/service or inferred authority. Original HTTP generation/window unchanged.",
+          "condition": "Actual original-record confirmation/check with source CAS, independent exact review and real publication/readback; no generic publisher, host service change or inferred authority.",
           "not_before": null
         },
         "task_ids": [
