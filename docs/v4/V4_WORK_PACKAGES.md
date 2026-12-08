@@ -4,18 +4,20 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
-### 当前交付总览（2026-12-08，优先阅读；依据 §16.115）
+### 当前交付总览（2026-12-08，优先阅读；依据 §16.115–116）
 
-**产品尚未达到 Lite Alpha。当前管理工作台未交付；可访问页面仅为历史合成项目只读视图。**
+**产品尚未达到 Lite Alpha。真实 V4 只读管理总览已交付；任务提案、分派和验收回写闭环仍未交付。**
+新静态入口为 [management.html](../../apps/resource-console/management.html)，随包加载真实原账本，
+作者及独立各24项Node+8组真实浏览器通过。原HTTP服务仍是历史合成项目，只读管理页未覆盖该服务。
 本阶段的用户结果是：明确目标和标准 → 拆成可验收工作 → 分配责任/执行资源 → 检查交付 → 推进下一项。
 下面六项按实际可用性汇报，不以有限任务集合、源码 GO 或测试数量计算产品完成百分比。
 
 | 能力 | 已有基础 | 用户仍不能完成的事 | 下一交付及责任 |
 |---|---|---|---|
-| 计划 | 纲领、唯一工作包账本、依赖和检查点 | 页面看不到总目标、阶段计划、优先级及剩余缺口 | Lead 将原账本投影到管理总览；保留来源和观察时间 |
-| 规范/标准 | 协议、任务正反验收、质量 Gate 和签认规则 | 无法沿任务查清适用标准、结论与缺失证据 | Lead 展示原标准/证据引用；独立 Reviewer 核对，不新增一套规范 |
+| 计划 | 纲领、唯一工作包账本、依赖和检查点；真实只读总览已可查 | 计划修改/任务提案尚不能回写；当前是冻结快照 | Lead 接原任务提案路径，保留来源和观察时间 |
+| 规范/标准 | 协议、任务正反验收、质量 Gate；页面可查原标准/证据引用 | 查看引用不等于完成独立交付检查 | 独立 Reviewer 核对原产物，Lead 接退回/检查结果入口，不新增一套规范 |
 | 拆工作目标 | goal_refs/requirement_refs、单文档任务草拟 | 自动生成引用 ID 不等于完成上位目标追溯；没有完整分解入口 | Lead 补目标→任务→验收的可核对关系；缺来源显示未关联 |
-| 分派工作 | Store claim/dispatch-next、排他认领及资源门禁 | 缺责任安排与确认结果的管理旅程；按 ID 遍历不是项目优先级 | 先展示原责任与未分配项，后接原提案/登记机制；不从浏览器授予执行权 |
+| 分派工作 | Store claim/dispatch-next、排他认领；页面可查原责任角色 | 缺责任安排与确认结果的管理旅程；角色记录不证明人员已认领 | 接原提案/登记机制；不从浏览器授予执行权 |
 | 检查交付 | 原提交回执、导出、collector/Gate、签认组件 | 缺待审→检查标准→退回/通过→下一步的完整入口 | 独立 Reviewer 检查交付，Lead 处理退回和推进；提交不等于验收 |
 | 推进计划 | 原轮询、continuation、lifecycle 与检查点 | #15 连续无人干预交付未验；本地可做工作被远端阻塞遮住 | Lead 分离本地管理产品工作和 Ubuntu 运行阻塞，按真实产物更新状态 |
 
@@ -3937,6 +3939,30 @@ Advisor 的原要求并非“无限补测试”：
 实际服务与原卷不变，native-first-delivery 保持 blocked。目标仍 incomplete，#15/#16 和 Alpha 均未关闭。
 该 ready 来自已确认的管理产品缺口和 Owner 最新重点，不能用于重复已完成 guardian 测试或制造续做进展。
 
+## 16.116 2026-12-08：真实管理总览实现与实际浏览器交付
+
+本轮按 Owner“继续”的指令直接实现，而非再写计划。源码 `711467e8453d64128f7e8639d423be6c52d2ed98` 新增独立
+[管理页面](../../apps/resource-console/management.html)、纯JS模型、冻结源快照、交互与样式及Node测试。
+由既有实现者负责模型/契约，Lead负责UI/数据投影与整合，非作者负责产品审查和独立执行；
+测试harness/外控制器由非作者编写、Lead交叉审查，未自签自己的实现。
+
+从原 `c301581c9e6b91974a39ac11ef4f1ab5e020bbd8` 原账本逐字抽取32项片段和goal_review，
+无需用户手动导入；默认可推进任务、状态筛选/搜索、任务责任/验收/证据/下一步、总体验收缺口、
+来源版本/观察时间均已实装。任务的缺口关联与未登记上位目标分开显示；非法/冲突行保留unknown，
+过时快照不能继续显示当前ready；没有从27done计算产品完成率，也没有创建另一PMO Store。
+
+准确交叉SOURCE/input/harness/domain审查后，作者、独立各24项Node+8组真实Chromium通过，
+无失败/跳过；实际39预检、冻结输入和原身份清理核验通过，独立最终GO
+`47da9b259adc636591e1589c345aafadcfd18091ae44af8206faf46e588fcfbd`。
+已实际查看1280px页面截图，320px无整页横溢已实测。[原输出、截图、清单和范围](evidence/management-console-20261208/README.md)。
+r1准备包因测试最后断言与freeze交叉而保留未运行，r2正确接续，两执行槽各一次；不抹去准备历史。
+
+该交付是本地独立静态页面，不是原HTTP服务升级，不声称有任务分派/验收回写或完整管理闭环。
+原资源页、HTTP网站、原卷、授权和过期历史未改。没有供应商、SSH、实际Worker或宿主服务操作。
+本轮原任务console-attention继续ready，下一实际缺口是基于原任务与冻结版本的目标关联/任务提案入口，
+先做可核对的提案，沿既有权威登记，不把浏览器建议当作授权、认领或验收。完整闭环仍待交付。
+native-first-delivery及原失败/未知保持blocked；不要求Owner再次批准普通开发，原调度继续接续此本地工作。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4191,7 +4217,7 @@ Advisor 的原要求并非“无限补测试”：
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Owner priority correction in ledger16.115: SOURCE-only extend the EXISTING resource console with a separate explicitly sourced readonly V4 management view over frozen original public work ledger/charter/acceptance references. Reuse original task; no new PMO Store and never mislabel Markdown authority as synthetic Store or live worker data. Show overall goal/stage, goal contribution, task responsibility/state/dependencies/blockers, acceptance/evidence gaps and next action; preserve unknown/missing/stale/conflicting data and distinguish proposed/assigned/implemented/reviewed/accepted. No overall percentage from27done. Lead owns planning and assignment; independent Reviewer checks source truth and exact diff. Prepare meaningful projection/UI cases and exact non-author SOURCE review; run changed candidate only after separately reviewed exact isolated input/harness/domain, no host imports. No changes to running historical website/generation/volume/window, SSH/native guardian/provider or permissions/fees/main merge/release. Native-first-delivery remains blocked on original network/effect reconciliation. No guardian test expansion. Report actual implementation and availability at2026-12-08 18:30+07, not promised Alpha completion. After readonly view, continue original proposal/assignment/review-result workflow; readonly view alone is not management acceptance.",
+      "next_action": "Continue SAME console-attention management journey after exact24Node+8browser static-page delivery. SOURCE-only implement goal-association/task-plan proposal over original task IDs, frozen ledger revision and charter/acceptance references, plus readonly proposal preview. Reuse existing page and original PMO ledger/Lead registration workflow; no second Store or browser direct ledger mutation. Proposed goal links, responsibility suggestions and acceptance criteria must be labelled proposals, never approved/assigned/accepted or execution authority; fixed task selection and no browser actor/path/shell/provider/pins. Preserve original source provenance and missing/conflict/stale behavior. First identify existing proposal/intake interfaces and exact minimal mapping; obtain non-author SOURCE review and separately review changed test inputs/domain before candidate execution. Do not rerun unchanged guardian/Node suites to produce pulses. Existing running historical HTTP service/generation/volume/window unchanged; no new service/SSH/guardian/provider/new model session/permissions/fees/main merge/release. Native first-delivery remains blocked on original network/effects. Report actual progress against18:30+07 checkpoint and carry original management proposal -> responsible assignment -> delivery check -> next action goal; readonly dashboard alone is not completion.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4199,18 +4225,19 @@ Advisor 的原要求并非“无限补测试”：
         "Accurately sourced V4 goal-to-task/responsibility/acceptance/evidence/next-action view; no synthetic Store or task-count percentage presented as project completion",
         "Explicit missing/stale/conflict handling and original authority preserved; readonly view does not imply management write-loop or Alpha acceptance"
       ],
-      "updated_at": "2026-12-08T09:03:49.665432+00:00",
+      "updated_at": "2026-12-08T09:24:07.925960+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "7bd975bfcb3c6955c5a88e8369d8074d08a8f87c",
-        "milestone": "Owner priority audit and independent read-only capability audit identify missing end-to-end management workflow. Existing source has intake/claim/dispatch/Gate pieces; actual page is historical synthetic readonly, not V4 management. Concrete local SOURCE successor registered; no new implementation/test pass claimed. Native runtime blocked separately.",
+        "checkpoint": "711467e8453d64128f7e8639d423be6c52d2ed98",
+        "milestone": "Actual frozen-public-ledger management page implemented. Exact non-author product review plus cross-author harness/domain review; author and independent each24Node+8realChromium passed,39preflight,input/cleanup verified. Source and missing goal association, responsibility, acceptance gaps and next actions visible; no synthetic Store substituted. Static page only, no existing HTTP upgrade, assignment/write-loop or Alpha acceptance.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
           "docs/v4/evidence/console-flow-20261204/README.md",
           "docs/v4/V4_WORK_PACKAGES.md#16115-2026-12-08纠正项目主线按管理用户旅程恢复计划与分工",
           "docs/v4/V4_CHARTER.md",
-          "docs/v4/evidence/local-readonly-website-20261208/README.md"
+          "docs/v4/evidence/local-readonly-website-20261208/README.md",
+          "docs/v4/evidence/management-console-20261208/README.md"
         ]
       }
     },
@@ -4929,7 +4956,7 @@ Advisor 的原要求并非“无限补测试”：
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "ed80837d2527215169e101080d458e828d9f90821740bd2d895bbf726cb18655",
+    "task_basis_sha256": "f63fff11e7fb23eaa88d568e458481e79274da44a89914947c0de641a4ebcd47",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5011,7 +5038,8 @@ Advisor 的原要求并非“无限补测试”：
       "docs/v4/evidence/native-namespace-fixes-20261208/README.md",
       "docs/v4/evidence/local-readonly-website-20261208/README.md",
       "docs/v4/evidence/guardian-canary-sender-validation-20261208/README.md",
-      "docs/v4/V4_WORK_PACKAGES.md#16115-2026-12-08纠正项目主线按管理用户旅程恢复计划与分工"
+      "docs/v4/V4_WORK_PACKAGES.md#16115-2026-12-08纠正项目主线按管理用户旅程恢复计划与分工",
+      "docs/v4/evidence/management-console-20261208/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -5155,13 +5183,14 @@ Advisor 的原要求并非“无限补测试”：
           "docs/v4/evidence/native-console-bridge-20261207/independent/REPORT.md",
           "docs/v4/evidence/native-console-bridge-20261207/js-runtime/independent/REPORT.md",
           "docs/v4/evidence/native-console-bridge-20261207/python-runtime/independent/REPORT.md",
-          "docs/v4/evidence/native-console-bridge-20261207/ubuntu-readonly/independent-result/REPORT.md"
+          "docs/v4/evidence/native-console-bridge-20261207/ubuntu-readonly/independent-result/REPORT.md",
+          "docs/v4/evidence/management-console-20261208/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Same-project live resources and original-volume local upgrade are now independently validated/delivered with5actualhost observations. Remaining full console needs real Ubuntu CLI and Linux independent quality/Gate; finite synthetic expired-authority view is not completeAlpha. No repeat blanket permission or user component assembly.",
+        "minimum_unblock": "Real V4 readonly management projection now implemented and independently browser-validated. Complete goal/plan proposal, responsibility arrangement, delivery-check result and next-action management journey through original authority; local SOURCE work is independent of Ubuntu. Original native task -> CLI -> independent Gate remains separately required for full S12/Alpha. No repeated general Owner approval.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Launch/status SOURCE and216contract cases independently passed; actual Ubuntu metadata observed only. Implement real fixed native domain/checker/completion producers; require exact actual canaries and real first-task/Gate/S12 before closing. No repeated blanket Owner approval.",
+          "condition": "Concrete management proposal/source integration and exact tests, plus separately actual native first-task evidence when original network/effects are reconciled. Readonly snapshot is not full user journey or acceptance.",
           "not_before": null
         },
         "task_ids": [
