@@ -1,0 +1,69 @@
+{
+  "format": "fixed-guardian-independent-source-review/1",
+  "reviewer": "/root/guardian_independent_review",
+  "decision": "GO_EXACT_SOURCE_ONLY",
+  "reviewed_at": "2026-12-08T05:50:40.612875+00:00",
+  "source_manifest_sha256": "cabfb00c4682063638c56b13e231057cdb9fee5c9894b34d0c43d31f69cad89d",
+  "source_files": {
+    "BASELINE.json": "6d65cb794f096be07bf71bee978427838322316020ebbbf01b8ef3696c914249",
+    "README.md": "9fa033244773d2a57ce23c033b0906181413a4a07e2906ba58846b8d45e48bd1",
+    "SOURCE.json": "94acf2de583608b650c1948d67e962a2fee93f64ea8021aec80ce2bdd8c6370e",
+    "TEST-METHODS.json": "ab6943241d78497411bc7b638865a358e2636e27cbf9c248fbfd0926ee27bcfd",
+    "diffs/expense_checker_launcher.py.diff": "e684b2135aea209f4722de126ef60eee632620a1d220948bb55656497e5a6ba3",
+    "diffs/expense_checker_single.py.diff": "82b474a79ba7be4f0e573f90090c18d6d79a72f0248ae0b4a74436fb7cb30d57",
+    "diffs/native_check_driver.py.diff": "7f58c5abcfb0eceb8bcb7ad1206c1389265ede0e2f25e8eb87d10e4e04e914a8",
+    "diffs/native_check_result.py.diff": "875c5cdfc132467feedce214284d43a4d66b8a5aef5b81295ec2fbda8c02b9fb",
+    "framework/lite/native_check_driver.py": "b90947dfd996a85aad4710735160340844899243e24f2912225cc3e2d36601df",
+    "framework/lite/native_check_result.py": "8d3e3a84538e9d4d98e1dd8b7488212d8ff86abd85a6676a988e13bb3f66dae6",
+    "framework/quality/expense_checker_launcher.py": "4a89f5dd4a8e1ad1a8139c35d583d031cc62d17777304488cea094e560b919ed",
+    "framework/quality/expense_checker_single.py": "2a950ff179cd77afc31443b4416af92cd00b3da9144d83803d35591a7ca2941f",
+    "tests/quality/test_expense_checker_guardian.py": "31dfad3f7958132ba1f991060315521867c40be7dfd81491d29d4cca7e2f20c6"
+  },
+  "source_file_count": 13,
+  "product_files": 4,
+  "prepared_methods": 30,
+  "syntax_only_parsed_python_files": 5,
+  "original_r2_manifest_sha256": "e1c788faad85a5f97a5d46d4bbc84d5f33e04be41003088a4940afc694bd19b8",
+  "original_r2_unchanged": true,
+  "original_product_baselines_unchanged": true,
+  "driver_pins": {
+    "V2_LAUNCHER_SHA": "57eb1d5fd13bf4fe70e6b986d328f27f6c2b6e99bd15b38f1e657be3dc88a0a5",
+    "SINGLE_SHA": "dcfc53fdb91491e246f043d128dd87574433ef71fb1fdb3b9e50e9e92b0998ed",
+    "V3_LAUNCHER_SHA": "4a89f5dd4a8e1ad1a8139c35d583d031cc62d17777304488cea094e560b919ed",
+    "V3_SINGLE_SHA": "2a950ff179cd77afc31443b4416af92cd00b3da9144d83803d35591a7ca2941f"
+  },
+  "resolved_findings": [
+    {
+      "id": "GUARD-STRICT-01",
+      "prior_review_sha256": "4e8c3d2dd9bc1fbdb815f3e25d74804659e7d59bbe2479945ac757a3b0e35743",
+      "resolution": "Original nested child/fork/ready/observed identity bindings now use canonical JSON equality; one valid-hash bool substitution negative is prepared."
+    }
+  ],
+  "findings": [],
+  "reviewed_behavior": [
+    "Gate release requires original conditional stop intent, original guardian fork/ready/observed records, exact ACK+EOF, live guardian and unchanged original deadline.",
+    "Guardian has original launcher/init pidfds and fixed descriptor allowlist; detected parent death signals only original init before result filesystem I/O.",
+    "Startup failures preserve original fork identity when observed, retain original exception and bounded cleanup failures; no replacement guardian or operation retry.",
+    "Normal completion requires actual guardian wait exit0 plus no emergency signal/failure, original init absence, original stream EOF and bwrap reaping.",
+    "Explicit version3 registration/domain/report consumers require guardian records and original hashes; historical version2 pins and semantics remain.",
+    "Prepared cases cover mocked parent death/readiness failure, FD allowlist, startup cleanup, normal/unknown capture, strict record binding, valid-hash downgrade, original v2 positive and actual-wait/result disagreement."
+  ],
+  "candidate_imported": false,
+  "candidate_executed": false,
+  "tests_run": 0,
+  "ssh": false,
+  "runtime_admission": false,
+  "actual_parent_death_fixed": false,
+  "engineering_acceptance": false,
+  "conditions": [
+    "Freeze exact source/dependencies/harness and obtain separate independent isolated execution-boundary review before any candidate import.",
+    "Select only explicit30 new methods and necessary original regression selectors; avoid imported-class duplicate discovery.",
+    "Preserve original4497/226909 failures; source GO does not renew consumed diagnostic slots.",
+    "Actual parent-death canary must demonstrate original500ms init/descendant stop and cleanup distinctions without manager intervention; no claim based on mocks."
+  ],
+  "limitations": [
+    "Readiness/source review does not establish actual fd closure, scheduler latency, filesystem stall behavior or whole-host/service stopping.",
+    "The guardian covers original launcher death while guardian survives; simultaneous loss is not claimed covered.",
+    "No provider, Store acceptance, website deployment or original apply admission is granted."
+  ]
+}

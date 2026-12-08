@@ -3786,6 +3786,22 @@ prepare原PID退出0/EOF/回收/消失并经非作者核对。Git挂载修正5�
 完整网站、真实首单、Lite/S15、#15仍未验收。原31项状态与授权不变。
 [实际进展与原件哈希](evidence/native-poll-resumption-20261208/README.md)。
 
+## 16.110 2026-12-08：固定guardian修复整合，110项隔离验证双方通过
+
+原native-first-delivery实际推进：4份产品源码与1份新测试已整合。固定外部guardian
+绑定原launcher/init pidfd，gate前条件stop intent与ready握手，父死/原deadline先signal
+后结果写入；v3结果链显式校验guardian原件，保留旧v2 pins和语义，不把清理当交付。
+r2独立审查发现nested bool/int相等漏洞，原件保留；r3 canonical修正后获准确SOURCE GO。
+
+独立准确harness/input/domain预审后，作者与非作者各110/110通过：30新+80原回归，
+零失败/跳过，47实际隔离预检、118缓存依赖与88输入核验；5项真实guardian效果计数零。
+原容器停止、成功删除/派生镜像删除与fixture清理均保留，不宣称另做删除后absence inspect。
+
+真实500ms停止仍未验证，原226909失败不解除。Owner表示可能已离开Ubuntu所在局域网，
+这与SSH超时相容但不是独立网络诊断；不重复旧观察，不重放过期apply。继续准备准确实际
+canary边界，联网后对账原安装效果。原轮询正常、原31项/授权预算不变；网站/首单/Lite/S15/#15未验收。
+[源码、110项结果与限定评审](evidence/native-guardian-validation-20261208/README.md)。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3885,17 +3901,17 @@ prepare原PID退出0/EOF/回收/消失并经非作者核对。Git挂载修正5�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME native-first-delivery: implement and independently review fixed external guardian over original launcher/init pidfds, gate-before-ready and original deadline, with bounded isolated validation before effects. Preserve actual parent-death diagnostic failure226909 and500ms criterion; no repeated diagnostic. Website87file copy, original prepare-r2 and onefile Git correction copy succeeded; original apply packet8d9e expired at2026-12-07T21:50:49Z with no local sender intent/result; remote effects and slot state await reconciliation. Read-only reconciliation at2026-12-08T05:44Z hit SSH connection timeout/255 with zero stdout; preserve remote unknown and do not repeat the original observation slot. Reconcile original apply/Store identities after network availability and exact continuation path without renewing/replaying that packet or creating replacement IDs. Preserve original plan/receipts/unknowns; no provider, permissions, fees, main merge/release or acceptance inference. Original existing scheduler remains enabled; handled Advisor receipts7507216024 and full-read Owner cache reconciled.",
+      "next_action": "Continue SAME native-first-delivery after fixed guardian r3 SOURCE review and110-method author/independent isolated contract pass. Prepare exact real guardian parent-death/gate/normal-completion canary package with original pidfd/identity/EOF/reap/marker and500ms criterion; obtain phase-specific independent input/domain review before effects. No real guardian has run and original failure226909 remains. Ubuntu readonly reconciliation timed out SSH255 with zero stdout; Owner reports likely different LAN. Reconcile reachable network and original apply/Store effects before any installation continuation; retain expired8d9e packet and original observation slot, no replay/renewal/replacement IDs. No provider, permissions, new service, fees, main merge/release or acceptance inference. Preserve A01 and all prior failures. Existing15minute scheduler and receipt/cache recovery remain active.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-08T05:39:04.661862+00:00",
+      "updated_at": "2026-12-08T06:04:55.759203+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "c0cc6941ef0040e83bd8502fc2e7d394076866c7",
-        "milestone": "Original prepare succeeded with independently verified exit0/EOF/reap/absence; Git mount correction5 methods author/independent passed and onefile copy complete. Apply window expired with no local sender intent/result; remote effects await reconciliation. Actual parent-death still live at510ms and compensated. Guardian source work continues; poll receipt/cache blockers reconciled, no full delivery.",
+        "checkpoint": "d21fe80ffad323b8586d16f19f7a0519c623f13e",
+        "milestone": "Four guardian source files and new tests integrated after independent r3 SOURCE GO and110/110 methods in author and independent runs;30new+80unchanged,47preflight,88inputs,5 real-effect counters zero, original cleanup retained. No real guardian/Ubuntu/canary or website acceptance. SSH network blocker and expired original apply remain.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -3944,7 +3960,8 @@ prepare原PID退出0/EOF/回收/消失并经非作者核对。Git挂载修正5�
           "docs/v4/evidence/native-boundary-progress-20261208/README.md",
           "docs/v4/evidence/native-original-flow-20261208/README.md",
           "docs/v4/evidence/native-namespace-fixes-20261208/README.md",
-          "docs/v4/evidence/native-poll-resumption-20261208/README.md"
+          "docs/v4/evidence/native-poll-resumption-20261208/README.md",
+          "docs/v4/evidence/native-guardian-validation-20261208/README.md"
         ]
       }
     },
@@ -4769,7 +4786,7 @@ prepare原PID退出0/EOF/回收/消失并经非作者核对。Git挂载修正5�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "0a539dbd2eb386d2d56076768aacc5aee88805f8a15a61f63b33efea30a524ff",
+    "task_basis_sha256": "ddd6b3b2e8883797585d5bddb1e430f523d5a49bb6b419d64d0b50a62ffc1dd6",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",

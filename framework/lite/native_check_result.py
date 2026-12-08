@@ -174,18 +174,18 @@ class NativeCheckResultReader:
         report_raw = reads.read(self.output / 'result.json')
         require(checker.digest(report_raw) == expected_result_sha256)
         report = checker.parsed(report_raw)
-        require(type(report) is dict and report.get('format') in ('expense-check-result/1','expense-check-result/2'))
+        require(type(report) is dict and report.get('format') in ('expense-check-result/1','expense-check-result/2','expense-check-result/3'))
         version=report['format'].rsplit('/',1)[1]
         registration={}
-        if version=='2':
-            reads.max_files=96  # Six original domain/gate receipts plus fixed registration/source bytes.
+        if version in ('2','3'):
+            reads.max_files=126 if version=='3' else 96  # Six original domain/gate receipts plus fixed registration/source bytes.
             config_raw=reads.read(launcher.CONFIG)
             pin=checker.digest(config_raw);config=checker.parsed(config_raw)
             require(report.get('registration_sha256')==pin and type(config) is dict
                 and set(config)=={'format','operation_id','capture_relative_path','capture_request_sha256','capture_result_sha256',
                     'capture_files_sha256','input_manifest_sha256','inputs_sha256','checker_sha256','launcher_sha256',
                     'single_sha256','review_sha256','created_at','expires_at'}
-                and config['format']=='protected-expense-launch/2'
+                and config['format']=='protected-expense-launch/'+version
                 and config['operation_id']==request['operation_id'] and config['capture_relative_path']==result['relative_path']
                 and config['input_manifest_sha256']==result['input_manifest_sha256']
                 and 0<launcher.timestamp(config['expires_at'])-launcher.timestamp(config['created_at'])<=180
@@ -210,7 +210,8 @@ class NativeCheckResultReader:
         for case in oracle:
             root = self.output / case['id']
             names = {'input.csv', 'intent.json', 'stdout', 'stderr', 'bwrap-status', 'terminal.json', 'work'}
-            if version=='2':names|={'domain.json','namespace-observed.json','release-intent.json'}
+            if version in ('2','3'):names|={'domain.json','namespace-observed.json','release-intent.json'}
+            if version=='3':names|=set(single.GUARD_FILES)
             has_output = os.path.lexists(root / 'work/output.json')
             if has_output:
                 names.add('output.raw')
@@ -228,7 +229,7 @@ class NativeCheckResultReader:
                     input_sha256=checker.digest(csv), state='attempted')))
             else:
                 require(len(argv)>4 and type(argv[4]) is str and argv[4].isascii() and argv[4].isdecimal())
-                require(same(case_intent,dict(format='expense-case-intent/2',
+                require(same(case_intent,dict(format='expense-case-intent/'+version,
                     operation_id=manifest['operation_id']+':'+case['id'],registration_sha256=pin,
                     argv=single.command(launcher.CAPTURES/config['capture_relative_path']/'inputs',
                         launcher.OUTPUT/'expense-check'/case['id'],int(argv[4]),int(argv[2]),
@@ -237,12 +238,14 @@ class NativeCheckResultReader:
             stdout, stderr = reads.read(root / 'stdout'), reads.read(root / 'stderr')
             status = reads.read(root / 'bwrap-status', 16384)
             domain_binding={}
-            if version=='2':
+            if version in ('2','3'):
                 domain_raw=reads.read(root/'domain.json');domain=checker.parsed(domain_raw)
                 single.validate_domain(domain,reads.read(root/'namespace-observed.json'),reads.read(root/'release-intent.json'),
                     {'stdout':stdout,'stderr':stderr,'status':status},pin=pin,
                     operation_id=manifest['operation_id']+':'+case['id'],case_id=case['id'],
-                    release_frame=launcher.RELEASE,parse=checker.parsed)
+                    release_frame=launcher.RELEASE,parse=checker.parsed,expected_version=version,
+                    guardian_records={name:reads.read(root/name,16384) for name in single.GUARD_FILES} if version=='3' else None,
+                    expires_at=config['expires_at'] if version=='3' else None)
                 domain_binding={'domain_sha256':checker.digest(domain_raw)}
             output = reads.read(root / 'output.raw') if has_output else None
             if has_output:

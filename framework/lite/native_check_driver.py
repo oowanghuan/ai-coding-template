@@ -31,6 +31,8 @@ CHECKER_SHA='ddcdc61981200a743cc10f7648bf0c5389fe61a8d3e139aadd4499281c976c25'
 # their original meaning. No v1 result is relabelled as single-level evidence.
 V2_LAUNCHER_SHA='57eb1d5fd13bf4fe70e6b986d328f27f6c2b6e99bd15b38f1e657be3dc88a0a5'
 SINGLE_SHA='dcfc53fdb91491e246f043d128dd87574433ef71fb1fdb3b9e50e9e92b0998ed'
+V3_LAUNCHER_SHA='4a89f5dd4a8e1ad1a8139c35d583d031cc62d17777304488cea094e560b919ed'
+V3_SINGLE_SHA='2a950ff179cd77afc31443b4416af92cd00b3da9144d83803d35591a7ca2941f'
 CALLER_INTENT=launcher.ROOT/'caller-intent.json'
 CALLER_RESULT=launcher.ROOT/'caller-result.json'
 CALLER_STREAMS={name:launcher.ROOT/('caller-'+name) for name in ('stdout','stderr')}
@@ -87,17 +89,18 @@ def validate_launch(request,spec):
         and request['caller_binding']==fingerprint(spec) and type(request['config']) is dict
         and digest(launcher.canonical(request['config']))==request['config_sha256'])
     config=request['config']
-    version='2' if spec.get('format')=='native-protected-checker-deployment/2' else '1'
+    require(spec.get('format') in ('native-protected-checker-deployment/1','native-protected-checker-deployment/2','native-protected-checker-deployment/3'))
+    version=spec['format'].rsplit('/',1)[1]
     fields={'format','operation_id','capture_relative_path','capture_request_sha256','capture_result_sha256',
         'capture_files_sha256','input_manifest_sha256','inputs_sha256','checker_sha256','launcher_sha256',
         'review_sha256','created_at','expires_at'}
-    if version=='2':fields|={'single_sha256'}
+    if version in ('2','3'):fields|={'single_sha256'}
     require(set(config)==fields and config['format']=='protected-expense-launch/'+version
         and type(config['operation_id']) is str and config['capture_relative_path']=='capture-'+digest(launcher.canonical(config['operation_id']))
         and config['launcher_sha256']==spec['launcher_sha256'] and config['checker_sha256']==spec['checker_sha256']
         and config['review_sha256']==spec['review_sha256']
         and type(config['inputs_sha256']) is dict and set(config['inputs_sha256'])==launcher.INPUTS)
-    if version=='2':require(config['single_sha256']==spec['single_sha256'])
+    if version in ('2','3'):require(config['single_sha256']==spec['single_sha256'])
     for key,value in config.items():
         if key.endswith('_sha256') and key!='inputs_sha256':require(type(value) is str and launcher.HASH.fullmatch(value))
     require(all(type(v) is str and launcher.HASH.fullmatch(v) for v in config['inputs_sha256'].values()))
@@ -114,13 +117,14 @@ def observed_single_cases(outer,request):
     or a source-writer fence; exact deployment admission remains external.
     """
     config=request['config'];pin=request['config_sha256'];retained={}
+    version=config['format'].rsplit('/',1)[1];require(version in ('2','3'))
     def read(path,limit=launcher.LIMIT):
         raw=launcher.read(path,limit);require(path not in retained or retained[path]==raw)
         retained[path]=raw;return raw
     require(type(outer) is dict and set(outer)=={'format','registration_sha256','operation_id','state',
         'controller_completed','input_hashes_unchanged','all_six_cases_stopped','case_domain_sha256',
         'checker_result_sha256','failure','cleanup_errors','engineering_accepted','source_stop_verified','execution_admitted'}
-        and outer['format']=='protected-expense-observation/2' and outer['registration_sha256']==pin
+        and outer['format']=='protected-expense-observation/'+version and outer['registration_sha256']==pin
         and outer['operation_id']==config['operation_id'] and outer['state']=='process_observed'
         and outer['controller_completed'] is True and outer['input_hashes_unchanged'] is True
         and outer['all_six_cases_stopped'] is True and outer['failure'] is None and outer['cleanup_errors']==[]
@@ -128,11 +132,11 @@ def observed_single_cases(outer,request):
         and type(outer['case_domain_sha256']) is dict and set(outer['case_domain_sha256'])==set(checker.IDS))
     require(launcher.canonical(launcher.parsed(read(launcher.ROOT/'launch-result.json')))==launcher.canonical(outer))
     require(read(launcher.CONFIG)==launcher.canonical(config))
-    require(launcher.parsed(read(launcher.ROOT/'launch-intent.json'))==dict(format='protected-expense-intent/2',
+    require(launcher.parsed(read(launcher.ROOT/'launch-intent.json'))==dict(format='protected-expense-intent/'+version,
         registration_sha256=pin,registration=config,state='attempted'))
     raw=read(launcher.OUTPUT/'expense-check/result.json');report=launcher.parsed(raw)
     require(digest(raw)==outer['checker_result_sha256'] and type(report) is dict
-        and report.get('format')=='expense-check-result/2' and report.get('registration_sha256')==pin
+        and report.get('format')=='expense-check-result/'+version and report.get('registration_sha256')==pin
         and report.get('manifest_sha256')==config['input_manifest_sha256'] and report.get('status')=='observed'
         and type(report.get('cases')) is list and len(report['cases'])==6
         and [row.get('case_id') for row in report['cases']]==list(checker.IDS))
@@ -144,7 +148,9 @@ def observed_single_cases(outer,request):
         streams={n:read(root/('bwrap-status' if n=='status' else n),16384 if n=='status' else launcher.LIMIT)
                  for n in ('stdout','stderr','status')}
         single.validate_domain(domain,read(root/'namespace-observed.json'),read(root/'release-intent.json'),streams,
-            pin=pin,operation_id=config['operation_id']+':'+name,case_id=name,release_frame=launcher.RELEASE,parse=launcher.parsed)
+            pin=pin,operation_id=config['operation_id']+':'+name,case_id=name,release_frame=launcher.RELEASE,parse=launcher.parsed,expected_version=version,
+            guardian_records={n:read(root/n,16384) for n in single.GUARD_FILES} if version=='3' else None,
+            expires_at=config['expires_at'] if version=='3' else None)
         require(row['process']['exit_code']==launcher.parsed(streams['status'].splitlines()[1])['exit-code']
             and row['process']['eof'] is True and row['process']['reaped'] is True
             and row['process']['cleanup_errors']==[] and row['process']['stop_reason'] is None)
@@ -163,15 +169,15 @@ class ProtectedCheckerCaller:
     def __init__(self, *, original_deployment_bytes, expected_sha256):
         require(type(original_deployment_bytes) is bytes and digest(original_deployment_bytes)==expected_sha256)
         spec=launcher.parsed(original_deployment_bytes)
-        require(type(spec) is dict and spec.get('format') in ('native-protected-checker-deployment/1','native-protected-checker-deployment/2'))
+        require(type(spec) is dict and spec.get('format') in ('native-protected-checker-deployment/1','native-protected-checker-deployment/2','native-protected-checker-deployment/3'))
         fields={'format','launcher_sha256','checker_sha256','review_sha256','created_at','expires_at'}
         version=spec['format'].rsplit('/',1)[1]
-        if version=='2':fields|={'single_sha256'}
+        if version in ('2','3'):fields|={'single_sha256'}
         require(set(spec)==fields
-            and spec['launcher_sha256']==(V2_LAUNCHER_SHA if version=='2' else LAUNCHER_SHA) and spec['checker_sha256']==CHECKER_SHA
+            and spec['launcher_sha256']==(V3_LAUNCHER_SHA if version=='3' else V2_LAUNCHER_SHA if version=='2' else LAUNCHER_SHA) and spec['checker_sha256']==CHECKER_SHA
             and type(spec['review_sha256']) is str and launcher.HASH.fullmatch(spec['review_sha256'])
             and 0<launcher.timestamp(spec['expires_at'])-launcher.timestamp(spec['created_at'])<=900)
-        if version=='2':require(spec['single_sha256']==SINGLE_SHA and launcher.HASH.fullmatch(SINGLE_SHA))
+        if version in ('2','3'):require(spec['single_sha256']==(V3_SINGLE_SHA if version=='3' else SINGLE_SHA))
         self.spec=copy.deepcopy(spec);self.binding=fingerprint(spec);self._pid=os.getpid()
         self._process=None;self._pidfd=None;self._request=None;self._streams={k:bytearray() for k in CALLER_STREAMS}
         self._eof=set();self._seen={k:0 for k in CALLER_STREAMS};self._truncated=[]
@@ -185,7 +191,7 @@ class ProtectedCheckerCaller:
         for path,pin in ((launcher.LAUNCHER,self.spec['launcher_sha256']),(launcher.CHECKER,CHECKER_SHA),
                 (launcher.REVIEW,self.spec['review_sha256']),(launcher.PYTHON,launcher.PYTHON_SHA),(launcher.BWRAP,launcher.BWRAP_SHA)):
             require(digest(launcher.read(path,32*launcher.LIMIT))==pin)
-        if self.spec['format']=='native-protected-checker-deployment/2':
+        if self.spec['format'] in ('native-protected-checker-deployment/2','native-protected-checker-deployment/3'):
             require(digest(launcher.read(launcher.SINGLE))==self.spec['single_sha256'])
 
     def request(self, *, bridge, capture_request, capture_result, source_expires_at):
@@ -207,7 +213,7 @@ class ProtectedCheckerCaller:
             inputs_sha256={name:digest(launcher.read(root/'inputs'/name)) for name in sorted(launcher.INPUTS)},
             checker_sha256=CHECKER_SHA,launcher_sha256=self.spec['launcher_sha256'],review_sha256=self.spec['review_sha256'],
             created_at=stamp(created),expires_at=stamp(end))
-        if version=='2':config['single_sha256']=self.spec['single_sha256']
+        if version in ('2','3'):config['single_sha256']=self.spec['single_sha256']
         return dict(caller_binding=self.binding,config=config,config_sha256=digest(launcher.canonical(config)),source_expires_at=source_expires_at)
 
     def start(self, request):
@@ -264,7 +270,7 @@ class ProtectedCheckerCaller:
         try:
             if not self._unknown and code==0 and value['eof'] and not errors:
                 outer=launcher.parsed(launcher.read(launcher.ROOT/'launch-result.json'))
-                if self._request['config']['format']=='protected-expense-launch/2':
+                if self._request['config']['format'] in ('protected-expense-launch/2','protected-expense-launch/3'):
                     value['result_sha256']=observed_single_cases(outer,self._request)
                 else:
                     require(outer['format']=='protected-expense-observation/1'
@@ -299,7 +305,7 @@ class ProtectedCheckerCaller:
                 require(launcher.read(launcher.CONFIG)==launcher.canonical(request['config']))
                 require(value['result_sha256']==digest(launcher.read(launcher.OUTPUT/'expense-check/result.json')))
                 outer=launcher.parsed(launcher.read(launcher.ROOT/'launch-result.json'))
-                if request['config']['format']=='protected-expense-launch/2':
+                if request['config']['format'] in ('protected-expense-launch/2','protected-expense-launch/3'):
                     require(observed_single_cases(outer,request)==value['result_sha256'])
                 else:
                     require(outer['format']=='protected-expense-observation/1'

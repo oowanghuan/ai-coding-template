@@ -126,8 +126,8 @@ def load(pin):
         'review_sha256','created_at','expires_at'}
     require(type(config) is dict)
     version=config.get('format')
-    require(version in ('protected-expense-launch/1','protected-expense-launch/2'))
-    if version=='protected-expense-launch/2':fields=fields|{'single_sha256'}
+    require(version in ('protected-expense-launch/1','protected-expense-launch/2','protected-expense-launch/3'))
+    if version in ('protected-expense-launch/2','protected-expense-launch/3'):fields=fields|{'single_sha256'}
     require(set(config)==fields)
     require(type(config['operation_id']) is str and re.fullmatch('[A-Za-z0-9_.:-]{1,160}',config['operation_id']))
     require(config['capture_relative_path']=='capture-'+sha(canonical(config['operation_id'])))
@@ -146,7 +146,7 @@ def load(pin):
     frozen={CONFIG:raw,REVIEW:read(REVIEW),CHECKER:read(CHECKER),LAUNCHER:read(LAUNCHER),
         capture/'intent.json':read(capture/'intent.json'),capture/'result.json':read(capture/'result.json'),
         capture/'files.json':read(capture/'files.json',4*LIMIT)}
-    if version=='protected-expense-launch/2':
+    if version in ('protected-expense-launch/2','protected-expense-launch/3'):
         frozen[SINGLE]=read(SINGLE)
         require(sha(frozen[SINGLE])==config['single_sha256'])
     for path,key in ((REVIEW,'review_sha256'),(CHECKER,'checker_sha256'),(LAUNCHER,'launcher_sha256'),
@@ -305,7 +305,7 @@ def _platform():
 def run(pin):
     _platform()
     config,inputs,frozen=load(pin)
-    if config['format']=='protected-expense-launch/2':
+    if config['format'] in ('protected-expense-launch/2','protected-expense-launch/3'):
         # Only these two fixed, externally pinned trusted stdlib files execute
         # outside the case namespace. Never compile/import the captured subject.
         # Dedicated module instances keep repository imports and v1 globals intact.
