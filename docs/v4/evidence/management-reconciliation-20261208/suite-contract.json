@@ -1,0 +1,37 @@
+{
+  "format": "v4-management-reconciliation-validation-contract/1",
+  "node_cases": [
+    "same_frozen_source_preserves_existing_task_and_advice_only",
+    "strict_complete_proposal_comparison_ignores_only_key_order",
+    "changed_revision_or_full_ledger_hash_is_source_advanced_not_rebased",
+    "same_revision_changed_hash_or_text_and_same_hash_changed_text_conflict",
+    "next_action_progress_and_updated_at_only_advance_source",
+    "owner_authority_acceptance_dependency_and_lifecycle_changes_conflict",
+    "plan_pause_expiry_and_changed_goal_review_are_not_silent_authority",
+    "missing_unknown_task_or_authority_fails_unverifiable",
+    "stale_current_snapshot_is_unverifiable_without_fake_refresh",
+    "original_snapshot_rebuilt_at_prepared_time_not_current_time",
+    "future_prepared_time_and_invalid_comparison_time_rejected",
+    "current_future_or_older_observation_is_not_current_evidence",
+    "wrong_project_source_shape_duplicate_fragment_or_missing_goal_rejected",
+    "original_history_tamper_cannot_be_adopted_as_valid_proposal",
+    "bounded_json_rejects_sparse_deep_oversized_accessors_cycles_and_extra_options",
+    "draft_text_is_quoted_json_without_active_markdown_or_html",
+    "preview_is_deterministic_preserves_inputs_and_returns_separate_data",
+    "expired_effective_authority_blocks_even_unchanged_original_bytes"
+  ],
+  "browser_cases": [
+    "original_proposal_preview_and_exact_download",
+    "advanced_source_comparison_preview",
+    "current_authority_conflict",
+    "missing_current_refusal",
+    "stale_current_refusal",
+    "literal_advice_comparison_text",
+    "input_and_clear_invalidate_comparison"
+  ],
+  "unique_case_count": 25,
+  "node_timeout_seconds": 30,
+  "attach_timeout_seconds": 180,
+  "max_result_bytes": 524288,
+  "scope": "18 new pure Node cases plus 7 targeted reconciliation and affected proposal browser groups; original24model/15proposal/8overview suites not rerun"
+}

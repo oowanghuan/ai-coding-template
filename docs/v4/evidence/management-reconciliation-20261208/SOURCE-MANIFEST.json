@@ -1,0 +1,79 @@
+{
+  "format": "v4-management-reconciliation-source-freeze/1",
+  "entries": [
+    {
+      "path": "apps/resource-console/management.html",
+      "bytes": 9747,
+      "sha256": "d0217d6077a955426208d1484f91b2a8507c867ac689ffdd6fe0eae1118b692b"
+    },
+    {
+      "path": "apps/resource-console/management.js",
+      "bytes": 20551,
+      "sha256": "07b31640b87eefdae2b3ff12e260532ada4d7bda4e22f4a75e20f54922812053"
+    },
+    {
+      "path": "apps/resource-console/management.css",
+      "bytes": 3931,
+      "sha256": "62058a4faf2043162baf91b320f467f985aadc8c764a702f011bc96e19a6decf"
+    },
+    {
+      "path": "apps/resource-console/management-model.js",
+      "bytes": 20330,
+      "sha256": "8331e3d2bf60613b9b2ec9ef0f219c016c4b26d982d4650af77e148d3096f20a"
+    },
+    {
+      "path": "apps/resource-console/management-snapshot.js",
+      "bytes": 96145,
+      "sha256": "9928c419fbaf8243b8febd01889b95cca69ddadd4e12de02f395e9756e2318f1"
+    },
+    {
+      "path": "apps/resource-console/management-proposal.js",
+      "bytes": 5150,
+      "sha256": "23c5e5f280c268edb69b7fd3ab84fa7417dba6b8fd2130ef2bd38125dee08797"
+    },
+    {
+      "path": "apps/resource-console/management-current-snapshot.js",
+      "bytes": 96295,
+      "sha256": "cf5c366805f2eb4978d985b5a732a887e3d18185397c33c0e0228d539fd7f1f4"
+    },
+    {
+      "path": "apps/resource-console/management-reconcile.js",
+      "bytes": 11083,
+      "sha256": "69cb3bf0e50c2d26a1be12e4494d725057e1aa10475c37f1066cc7bffb39185b"
+    },
+    {
+      "path": "apps/resource-console/styles.css",
+      "bytes": 10017,
+      "sha256": "fc5e879f969a48e50ed9b0e3c31fd4942846c68ba95f6c18c507ac90939d9e47"
+    },
+    {
+      "path": "tests/console/test_management_reconcile.js",
+      "bytes": 14660,
+      "sha256": "1febca41b78f5284f6e64fb3648dafe5152459dc93ce16f3023fad4a850d193c"
+    },
+    {
+      "path": "apps/resource-console/index.html",
+      "bytes": 12569,
+      "sha256": "5dad389343d35d0a9daee9b8bd29709d46b48f30a8eb9d93878eab1c29e4eab6"
+    }
+  ],
+  "original_proposal_source_manifest_sha256": "c9fe2cfc56736d16907a93fc7bfcb3de6678a4678dc1c411f4b076a4a30b4c9c",
+  "snapshots": [
+    {
+      "path": "management-snapshot.js",
+      "revision": "c301581c9e6b91974a39ac11ef4f1ab5e020bbd8",
+      "full_ledger_sha256": "4e096dbd0aa9c23037f92d9fdcc116417509894100e192b22994f50a1fea029e",
+      "snapshot_sha256": "9928c419fbaf8243b8febd01889b95cca69ddadd4e12de02f395e9756e2318f1",
+      "exact_git_fragment": true
+    },
+    {
+      "path": "management-current-snapshot.js",
+      "revision": "a195d31c38643442f8e2b401e41068d8be291f49",
+      "full_ledger_sha256": "5b9e5a25ad0295c96d7a2c28740d60e43b9fc274436ac4089c0b870a8b6396f2",
+      "snapshot_sha256": "cf5c366805f2eb4978d985b5a732a887e3d18185397c33c0e0228d539fd7f1f4",
+      "exact_git_fragment": true
+    }
+  ],
+  "scope": "six new or changed sources including new Node suite; unchanged original model/proposal/snapshot/styles/index preserved; static reconciliation preview only; explicit current-versus-proposed goal/role/acceptance material remains advice only",
+  "previous_unexecuted_source_manifest_sha256": "be4ff06a4ebb4fede7272f7a3f0617b9c07f303438edb9b6466bbc06ab924fad"
+}
