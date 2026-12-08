@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="management.css">
   <script defer src="management-model.js"></script>
   <script defer src="management-snapshot.js"></script>
+  <script defer src="management-proposal.js"></script>
   <script defer src="management.js"></script>
 </head>
 <body>
@@ -44,12 +45,25 @@
         <div id="management-tasks" class="cards"></div>
         <p id="management-no-tasks" class="empty" hidden>没有符合条件的记录。没有可推进项不代表总目标完成；请核对验收缺口与可解除的阻塞。</p>
       </section>
+      <section id="management-proposal-panel" class="panel" aria-labelledby="management-proposal-title">
+        <div class="panel-heading"><div><h2 id="management-proposal-title">提出计划调整</h2><p>针对原任务说明目标贡献、责任建议和验收补充。这里生成待 Lead 核对的提案，不修改任务或授予执行权。</p></div></div>
+        <form id="management-proposal-form" class="management-source-body">
+          <label for="proposal-task">原任务</label><select id="proposal-task" required><option value="">选择原任务</option></select>
+          <label for="proposal-goal">这项工作如何推进总目标</label><textarea id="proposal-goal" rows="3" maxlength="2048" required placeholder="说明目标贡献及任务完成后仍然欠缺的交付"></textarea>
+          <label for="proposal-responsibility">责任安排建议</label><textarea id="proposal-responsibility" rows="2" maxlength="512" required placeholder="例如：Lead 负责目标追溯，Reviewer 独立核对来源"></textarea>
+          <label for="proposal-acceptance">补充验收条件（每行一项，可留空）</label><textarea id="proposal-acceptance" rows="3" maxlength="8192" placeholder="例如：局部任务完成不能误报为整体交付"></textarea>
+          <div class="actions"><button class="button primary" type="submit">预览提案</button><button id="proposal-download" class="button secondary" type="button" disabled>下载待核对提案</button><button id="proposal-clear" class="button secondary" type="button">清除草稿</button></div>
+          <p id="proposal-message" role="status" aria-live="polite">尚未草拟。提案不会自动提交；登记结果以 Lead 更新原账本及事件记录为准。</p>
+          <dl id="proposal-preview" hidden></dl>
+          <details id="proposal-raw" hidden><summary>查看提案原文与来源</summary><pre id="proposal-result"></pre></details>
+        </form>
+      </section>
       <section class="panel" aria-labelledby="management-gaps-title"><div class="panel-heading"><div><h2 id="management-gaps-title">距离交付还缺什么</h2><p>沿原验收条件检查缺口，明确责任和下一检查条件。</p></div></div><div id="management-gaps" class="cards"></div></section>
       <section class="panel" aria-labelledby="management-roles-title"><div class="panel-heading"><h2 id="management-roles-title">谁负责什么</h2></div><div class="role-grid"><article><h3>Owner</h3><p>确定目标、重大取舍与资源授权。</p></article><article><h3>Project Lead</h3><p>维护计划、分解任务、安排责任、解除阻塞并推进交付。</p></article><article><h3>Worker / Reviewer</h3><p>分别实施和独立检查成果。角色名称不证明已有实际人员接单。</p></article><article><h3>Advisor</h3><p>独立核对目标、风险、证据和关键路径；不代替 Lead 派单。</p></article></div></section>
       <section id="management-sources" class="panel" aria-labelledby="management-sources-title"><div class="panel-heading"><div><h2 id="management-sources-title">来源与观察时间</h2><p>此页面随已冻结的公开账本交付，不自动刷新，不写任务，不连接 Worker。资源页的演示或 Store 数据不会改变这里的项目。</p></div></div><div class="management-source-body"><dl id="management-provenance"></dl><div id="management-source-links" class="actions"></div></div></section>
     </div>
     <footer>AI Coding Template V4 <span>计划 → 分工 → 交付检查 → 下一步</span></footer>
   </main>
-  <dialog id="management-detail" aria-labelledby="management-detail-title"><div class="dialog-top"><h2 id="management-detail-title">任务详情</h2><button id="management-close" class="button secondary">关闭</button></div><dl id="management-detail-fields"></dl><div id="management-detail-links" class="evidence-links"></div></dialog>
+  <dialog id="management-detail" aria-labelledby="management-detail-title"><div class="dialog-top"><h2 id="management-detail-title">任务详情</h2><button id="management-close" class="button secondary">关闭</button></div><dl id="management-detail-fields"></dl><div id="management-detail-links" class="evidence-links"></div><button id="management-propose-task" class="button secondary" type="button">为此任务草拟调整</button></dialog>
 </body>
 </html>

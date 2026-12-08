@@ -30,6 +30,8 @@
     entries.forEach(ref => container.append(safeLink(ref.label || ref.path, ref.href)));
   }
   function showTask(task) {
+    $('management-propose-task').dataset.taskId = task.id;
+    $('management-propose-task').disabled = task.status === 'unknown';
     $('management-detail-title').textContent = titles[task.id] || task.id;
     const dl = $('management-detail-fields'); dl.replaceChildren();
     field(dl,'原任务 / 工作包',task.id + ' / ' + task.wpId);
@@ -47,6 +49,54 @@
     field(dl,'信息待核对',task.issues.length ? task.issues.map(i => i.message).join('\n') : '本页字段检查未发现问题；不是工程验收');
     evidenceLinks($('management-detail-links'),task.evidence);
     $('management-detail').showModal();
+  }
+  function proposalForm(view, snapshot) {
+    const select = $('proposal-task');
+    view.tasks.forEach(task => {
+      const option = el('option',task.wpId+' · '+(titles[task.id] || task.id));
+      option.value=task.id;option.disabled=task.status==='unknown';select.append(option);
+    });
+    let draft = null;
+    function invalidate(message) {
+      draft=null;$('proposal-raw').hidden=true;$('proposal-raw').open=false;$('proposal-result').textContent='';
+      $('proposal-preview').hidden=true;$('proposal-preview').replaceChildren();
+      $('proposal-download').disabled=true;$('proposal-message').textContent=message;
+    }
+    $('management-proposal-form').addEventListener('input',()=>invalidate('草稿已变更，请重新预览；原提案不能继续导出。'));
+    select.addEventListener('change',()=>invalidate('已更换原任务，请核对目标和责任建议，再重新预览。'));
+    $('management-propose-task').addEventListener('click',()=>{
+      select.value=$('management-propose-task').dataset.taskId;
+      invalidate('已选中原任务。填写建议并预览，不会改变该任务的登记状态。');
+      $('management-detail').close();$('management-proposal-panel').scrollIntoView();$('proposal-goal').focus();
+    });
+    $('management-proposal-form').addEventListener('submit',event=>{
+      event.preventDefault();invalidate('正在核对原任务与来源。');
+      try {
+        if (!globalThis.V4ManagementProposal) throw new Error('提案组件未加载；原任务未修改。');
+        const input={taskId:select.value,goalContribution:$('proposal-goal').value,
+          responsibilitySuggestion:$('proposal-responsibility').value,
+          acceptanceAdditions:$('proposal-acceptance').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)};
+        draft=globalThis.V4ManagementProposal.createDraft({ledgerText:snapshot.ledgerText,metadata:{...snapshot.metadata,now:new Date().toISOString()}},input);
+        $('proposal-result').textContent=JSON.stringify(draft,null,2);$('proposal-raw').hidden=false;$('proposal-download').disabled=false;
+        const preview=$('proposal-preview');field(preview,'原任务',draft.subject.taskId);
+        field(preview,'目标贡献建议',draft.proposed.goalContribution);field(preview,'责任建议',draft.proposed.responsibilitySuggestion);
+        field(preview,'验收补充',draft.proposed.acceptanceAdditions.length?joined(draft.proposed.acceptanceAdditions):'未增加条件，原验收标准保持不变');
+        field(preview,'提案状态','待核对，尚未提交或登记；没有分派任务或签认验收');preview.hidden=false;
+        $('proposal-message').textContent='待核对提案已生成，尚未提交、登记、分派或验收。Lead 核对原来源后才能更新原账本。';
+      } catch(error) {
+        const reasons={invalid_input:'请核对目标与责任建议的长度，以及最多8项、每项不超过1024字的验收补充',invalid_snapshot:'原项目、版本或来源存在缺失或冲突',stale_snapshot:'原快照已过时，须先核对最新账本',unknown_task:'原任务或必要字段无法确认',source_unavailable:'来源组件未加载'};
+        invalidate('无法生成提案：'+(reasons[error.code] || '提案组件不可用')+'；原任务未修改。');
+      }
+    });
+    $('proposal-clear').addEventListener('click',()=>{$('management-proposal-form').reset();invalidate('草稿已清除；没有任务或授权被修改。');});
+    $('proposal-download').addEventListener('click',()=>{
+      if (!draft) return;
+      const blob=new Blob([JSON.stringify(draft,null,2)+'\n'],{type:'application/json'});
+      const url=URL.createObjectURL(blob);const link=document.createElement('a');
+      link.href=url;link.download='v4-management-proposal.json';link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),0);
+      $('proposal-message').textContent='已请求下载待核对提案；下载不代表已提交或登记，原任务状态不变。';
+    });
   }
   function renderTasks(view) {
     const query = $('management-search').value.trim().toLocaleLowerCase();
@@ -100,6 +150,7 @@
     if (!snapshot || !globalThis.V4Management) throw new Error('缺少冻结的账本或解析组件，未显示任何成功状态。');
     const view=globalThis.V4Management.parseLedger(snapshot.ledgerText,{...snapshot.metadata,now:new Date().toISOString()});
     render(view);
+    proposalForm(view,snapshot);
     $('management-search').addEventListener('input',()=>renderTasks(view));
     $('management-filter').addEventListener('change',()=>renderTasks(view));
     $('management-close').addEventListener('click',()=>$('management-detail').close());
