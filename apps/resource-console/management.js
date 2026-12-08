@@ -57,10 +57,19 @@
       option.value=task.id;option.disabled=task.status==='unknown';select.append(option);
     });
     let draft = null;
+    function clearComparison() {
+      $('proposal-comparison').hidden=true;$('proposal-comparison-status').textContent='';
+      delete $('proposal-comparison-status').dataset.outcome;
+      ['proposal-comparison-source','proposal-comparison-issues','proposal-comparison-diffs','proposal-suggested-changes'].forEach(id=>$(id).replaceChildren());
+      $('proposal-changes-title').hidden=true;$('proposal-suggested-changes').hidden=true;
+      $('proposal-registration-preview').hidden=true;$('proposal-registration-preview').open=false;
+      $('proposal-registration-text').textContent='';
+    }
     function invalidate(message) {
       draft=null;$('proposal-raw').hidden=true;$('proposal-raw').open=false;$('proposal-result').textContent='';
       $('proposal-preview').hidden=true;$('proposal-preview').replaceChildren();
       $('proposal-download').disabled=true;$('proposal-message').textContent=message;
+      $('proposal-reconcile').disabled=true;clearComparison();
     }
     $('management-proposal-form').addEventListener('input',()=>invalidate('草稿已变更，请重新预览；原提案不能继续导出。'));
     select.addEventListener('change',()=>invalidate('已更换原任务，请核对目标和责任建议，再重新预览。'));
@@ -78,6 +87,7 @@
           acceptanceAdditions:$('proposal-acceptance').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)};
         draft=globalThis.V4ManagementProposal.createDraft({ledgerText:snapshot.ledgerText,metadata:{...snapshot.metadata,now:new Date().toISOString()}},input);
         $('proposal-result').textContent=JSON.stringify(draft,null,2);$('proposal-raw').hidden=false;$('proposal-download').disabled=false;
+        $('proposal-reconcile').disabled=false;
         const preview=$('proposal-preview');field(preview,'原任务',draft.subject.taskId);
         field(preview,'目标贡献建议',draft.proposed.goalContribution);field(preview,'责任建议',draft.proposed.responsibilitySuggestion);
         field(preview,'验收补充',draft.proposed.acceptanceAdditions.length?joined(draft.proposed.acceptanceAdditions):'未增加条件，原验收标准保持不变');
@@ -89,6 +99,54 @@
       }
     });
     $('proposal-clear').addEventListener('click',()=>{$('management-proposal-form').reset();invalidate('草稿已清除；没有任务或授权被修改。');});
+    $('proposal-reconcile').addEventListener('click',()=>{
+      clearComparison();if (!draft) return;
+      $('proposal-comparison').hidden=false;
+      const outcomes={reviewable_preview:'字段未发现冲突，仍须 Lead 核对后登记',source_advanced:'账本版本已推进：保留差异，不能自动套用旧提案',conflict:'原任务或来源存在冲突：须先处理差异',unverifiable:'缺少可核对的来源或来源已过时',invalid_proposal:'提案与原来源不一致，不能用于登记'};
+      const reasons={proposal_not_bounded_json:'提案格式或大小超出可核对范围',comparison_context_invalid:'检查时间或来源输入无效',proposal_time_invalid:'提案时间无效或晚于检查时间',source_api_unavailable:'来源组件未加载',original_proposal_mismatch:'提案与原任务、来源或建议不一致',original_proposal_unverifiable:'原提案无法从原始来源重新核对',current_observation_older_than_original:'对照来源早于提案原来源，不能据此判断最新状态',current_source_or_task_unverifiable:'较新来源或任务缺失、过期或存在未知字段',source_identity_inconsistent:'同一来源标识对应不同内容，需核对原件',original_task_or_authority_changed:'原任务或授权的关键字段已变化',source_advanced_requires_lead_reconciliation:'来源已推进，请按显示的差异核对，不会自动迁移旧建议',same_supplied_source_and_task:'两份来源与任务字段一致；这不是实时权威核验',preview_size_limit:'差异超出单次预览大小，请由 Lead 核对原始记录'};
+      try {
+        if (!globalThis.V4ManagementReconcile) throw new Error('missing_component');
+        const result=globalThis.V4ManagementReconcile.preview(draft,{originalSnapshot:snapshot,currentSnapshot:globalThis.V4_MANAGEMENT_CURRENT_SNAPSHOT,now:new Date().toISOString()});
+        if (!result || !Object.hasOwn(outcomes,result.outcome) || result.readOnly!==true || ['registered','assigned','accepted','executionAuthorized','authorityWritten','providerLive'].some(key=>result[key]!==false)) throw new Error('invalid_result');
+        $('proposal-comparison-status').textContent=outcomes[result.outcome];$('proposal-comparison-status').dataset.outcome=result.outcome;
+        const dl=$('proposal-comparison-source');
+        for (const [key,name] of [['original','提案原来源'],['current','本次对照来源']]) {
+          const source=result.source && result.source[key];
+          field(dl,name+'版本',source && source.revision);field(dl,name+'观察时间',source && source.observedAt);
+          field(dl,name+'原文 SHA256',source && source.ledgerSha256);
+        }
+        field(dl,'来源核实范围','随包冻结的公开来源声明；本页未实时查询 GitHub，也未证明当前写入权限');
+        const issues=$('proposal-comparison-issues');
+        (result.reasonCodes || []).forEach(code=>issues.append(el('p',reasons[code] || '存在待核对记录，详见差异；未变更任何任务')));
+        const fieldNames={id:'任务标识',wpId:'工作包',status:'原投影状态',state:'任务生命周期',ownerRole:'责任角色',authorization:'原授权',dependencies:'依赖',acceptance:'原验收标准',nextAction:'下一步',blockedReason:'阻塞记录',updatedAt:'任务更新时间',progress:'进展与证据',effectiveStatus:'可用状态',authorizationCondition:'授权条件',batch_id:'原批次',scope_ref:'原范围',authorization_ref:'原批准引用',control:'计划运行状态',expires_at:'原期限',activation_budget:'原激活预算',goal_review:'总体目标与验收缺口',ledgerSha256:'原文 SHA256',revision:'来源版本'};
+        const diffs=$('proposal-comparison-diffs');
+        for (const diff of result.differences || []) {
+          const name=fieldNames[diff.field.replace(/^(task|plan|source)\./,'')] || '待核对字段';
+          const detail=el('details');detail.append(el('summary',name+(diff.critical?' · 关键冲突':' · 已变化')));
+          const fields=el('dl');field(fields,'提案原记录',typeof diff.before==='string'?diff.before:JSON.stringify(diff.before,null,2));
+          field(fields,'对照记录',typeof diff.current==='string'?diff.current:JSON.stringify(diff.current,null,2));
+          detail.append(fields);diffs.append(detail);
+        }
+        if (result.proposedChanges) {
+          const changes=result.proposedChanges,preview=$('proposal-suggested-changes');
+          field(preview,'目标关联原记录','原任务未登记明确的上位目标关联；下面只是目标贡献建议');
+          field(preview,'目标贡献建议',changes.goalContribution.proposedAdvice);
+          field(preview,'对照账本责任角色',changes.responsibility.currentRole);
+          field(preview,'责任安排建议',changes.responsibility.proposedAdvice+'\n建议不修改原责任角色，也不代表人员已认领。');
+          field(preview,'对照账本原验收条件',joined(changes.acceptance.current));
+          field(preview,'建议补充条件',changes.acceptance.additions.length?joined(changes.acceptance.additions):'无补充，保留原验收条件');
+          $('proposal-changes-title').hidden=false;preview.hidden=false;
+        }
+        if (result.drafts && typeof result.drafts.markdown==='string' && result.drafts.markdown) {
+          $('proposal-registration-text').textContent=result.drafts.markdown+'\n\n'+result.drafts.issue3;
+          $('proposal-registration-preview').hidden=false;
+        }
+      } catch (_) {
+        clearComparison();$('proposal-comparison').hidden=false;
+        $('proposal-comparison-status').textContent='对账组件或来源不可用；原任务未修改，也未生成登记结果。';
+        $('proposal-comparison-status').dataset.outcome='unverifiable';
+      }
+    });
     $('proposal-download').addEventListener('click',()=>{
       if (!draft) return;
       const blob=new Blob([JSON.stringify(draft,null,2)+'\n'],{type:'application/json'});

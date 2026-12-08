@@ -10,6 +10,8 @@
   <script defer src="management-model.js"></script>
   <script defer src="management-snapshot.js"></script>
   <script defer src="management-proposal.js"></script>
+  <script defer src="management-current-snapshot.js"></script>
+  <script defer src="management-reconcile.js"></script>
   <script defer src="management.js"></script>
 </head>
 <body>
@@ -52,10 +54,21 @@
           <label for="proposal-goal">这项工作如何推进总目标</label><textarea id="proposal-goal" rows="3" maxlength="2048" required placeholder="说明目标贡献及任务完成后仍然欠缺的交付"></textarea>
           <label for="proposal-responsibility">责任安排建议</label><textarea id="proposal-responsibility" rows="2" maxlength="512" required placeholder="例如：Lead 负责目标追溯，Reviewer 独立核对来源"></textarea>
           <label for="proposal-acceptance">补充验收条件（每行一项，可留空）</label><textarea id="proposal-acceptance" rows="3" maxlength="8192" placeholder="例如：局部任务完成不能误报为整体交付"></textarea>
-          <div class="actions"><button class="button primary" type="submit">预览提案</button><button id="proposal-download" class="button secondary" type="button" disabled>下载待核对提案</button><button id="proposal-clear" class="button secondary" type="button">清除草稿</button></div>
+          <div class="actions"><button class="button primary" type="submit">预览提案</button><button id="proposal-download" class="button secondary" type="button" disabled>下载待核对提案</button><button id="proposal-reconcile" class="button secondary" type="button" disabled>对照较新账本</button><button id="proposal-clear" class="button secondary" type="button">清除草稿</button></div>
           <p id="proposal-message" role="status" aria-live="polite">尚未草拟。提案不会自动提交；登记结果以 Lead 更新原账本及事件记录为准。</p>
           <dl id="proposal-preview" hidden></dl>
           <details id="proposal-raw" hidden><summary>查看提案原文与来源</summary><pre id="proposal-result"></pre></details>
+          <section id="proposal-comparison" class="proposal-comparison" aria-labelledby="proposal-comparison-title" hidden>
+            <h3 id="proposal-comparison-title">登记前对账</h3>
+            <p id="proposal-comparison-status" role="status" aria-live="polite"></p>
+            <p>对照随页面冻结的较新版本，不是实时查询。预览不提交、更改责任或授予执行权；正式登记仍由 Lead 核对原账本与既有决定。</p>
+            <dl id="proposal-comparison-source"></dl>
+            <div id="proposal-comparison-issues"></div>
+            <div id="proposal-comparison-diffs"></div>
+            <h4 id="proposal-changes-title" hidden>建议改什么（尚未登记）</h4>
+            <dl id="proposal-suggested-changes" hidden></dl>
+            <details id="proposal-registration-preview" hidden><summary>查看供 Lead 核对的登记文本</summary><pre id="proposal-registration-text"></pre></details>
+          </section>
         </form>
       </section>
       <section class="panel" aria-labelledby="management-gaps-title"><div class="panel-heading"><div><h2 id="management-gaps-title">距离交付还缺什么</h2><p>沿原验收条件检查缺口，明确责任和下一检查条件。</p></div></div><div id="management-gaps" class="cards"></div></section>
