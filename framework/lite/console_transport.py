@@ -36,6 +36,16 @@ RESOURCE_TYPES = {
     '/task-flow.js': 'text/javascript; charset=utf-8',
     '/local-bridge.js': 'text/javascript; charset=utf-8',
     '/styles.css': 'text/css; charset=utf-8',
+    '/management.html': 'text/html; charset=utf-8',
+    '/management.css': 'text/css; charset=utf-8',
+    '/management.js': 'text/javascript; charset=utf-8',
+    '/management-model.js': 'text/javascript; charset=utf-8',
+    '/management-snapshot.js': 'text/javascript; charset=utf-8',
+    '/management-proposal.js': 'text/javascript; charset=utf-8',
+    '/management-current-snapshot.js': 'text/javascript; charset=utf-8',
+    '/management-reconcile.js': 'text/javascript; charset=utf-8',
+    '/management-receipt.js': 'text/javascript; charset=utf-8',
+    '/management-receipt-data.js': 'text/javascript; charset=utf-8',
 }
 ACTIONS = frozenset(('describe', 'draft', 'register', 'authorize', 'status', 'quality-status',
                      'execution-status', 'execute-fixture', 'resource-status', 'native-status', 'execute-native', 'collect-native'))

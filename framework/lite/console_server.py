@@ -20,7 +20,10 @@ from framework.local.storage import root_path, safe_path
 BODY_LIMIT = 128 * 1024
 HEADER_LIMIT = 16 * 1024
 ASSETS = ('index.html', 'model.js', 'demo.js', 'app.js', 'task-flow.js',
-          'local-bridge.js', 'styles.css')
+          'local-bridge.js', 'styles.css', 'management.html', 'management.css',
+          'management.js', 'management-model.js', 'management-snapshot.js',
+          'management-proposal.js', 'management-current-snapshot.js',
+          'management-reconcile.js', 'management-receipt.js', 'management-receipt-data.js')
 
 
 def console_resources(directory):
