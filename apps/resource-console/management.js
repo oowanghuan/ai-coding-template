@@ -29,6 +29,40 @@
     container.append(el('p','原记录引用（此页面未核验原件或独立验收）：','muted'));
     entries.forEach(ref => container.append(safeLink(ref.label || ref.path, ref.href)));
   }
+  let receiptGeneration=0,receiptHandoffs=null,receiptContext=null;
+  function clearReceipt(message) {
+    receiptHandoffs=null;receiptContext=null;$('receipt-content').hidden=true;
+    $('receipt-fields').replaceChildren();$('receipt-links').replaceChildren();
+    $('receipt-handoff').hidden=true;$('receipt-handoff').textContent='';
+    $('receipt-responsibility').disabled=true;$('receipt-delivery').disabled=true;
+    $('receipt-status').textContent=message;delete $('receipt-status').dataset.status;
+    $('receipt-handoff-status').textContent='材料仍须交给 Lead 沿原记录处理；查看不等于提交。';
+  }
+  async function showReceipt(task) {
+    const generation=++receiptGeneration,snapshot=globalThis.V4_MANAGEMENT_SNAPSHOT;
+    const raw=globalThis.V4_MANAGEMENT_RECEIPT_RAW,serial=JSON.stringify(snapshot);
+    clearReceipt('正在核对原任务的固定历史回执；尚未显示登记结果。');
+    try {
+      if(!globalThis.V4ManagementReceipt)throw Error('receipt_component_missing');
+      const result=await globalThis.V4ManagementReceipt.inspect(raw,{snapshot,taskId:task.id,now:new Date().toISOString()});
+      if(generation!==receiptGeneration)return;
+      if(snapshot!==globalThis.V4_MANAGEMENT_SNAPSHOT || serial!==JSON.stringify(globalThis.V4_MANAGEMENT_SNAPSHOT) || raw!==globalThis.V4_MANAGEMENT_RECEIPT_RAW){clearReceipt('来源在核对期间变化，请关闭后重新选择任务；没有采用旧回执。');return;}
+      const statuses={recorded_advice:'历史建议已登记；当前冻结来源已推进，责任确认与交付检查尚待处理',wrong_task:'本任务没有随包核对的登记回执；不能借用其他任务的记录',missing_receipt:'缺少随包原回执，不能判断登记结果',partial_receipt:'原回执材料不完整，请由 Lead 核对原记录',conflicting_receipt:'回执与固定原件不一致，未采用',unverifiable_receipt:'回执或校验组件不可用，未显示登记成功',unverifiable_source:'当前来源无法核对，未将历史回执套用到该来源',conflicting_source:'当前来源已变化或冲突，请由 Lead 对账；未自动迁移旧建议',stale_source:'当前冻结来源已过期，请先核对最新账本；不据此推进处理'};
+      if(!result || !Object.hasOwn(statuses,result.status) || result.readOnly!==true || ['assigned','accepted','executionAuthorized','authorityWritten','live'].some(k=>result[k]!==false))throw Error('receipt_result_invalid');
+      $('receipt-status').textContent=statuses[result.status];$('receipt-status').dataset.status=result.status;
+      if(result.status!=='recorded_advice')return;
+      const d=result.details,fields=$('receipt-fields');
+      field(fields,'已记录的目标贡献',d.goalAdvice);field(fields,'已记录的职责建议',d.responsibilityAdvice);
+      field(fields,'原提案来源',d.proposalSource);field(fields,'历史登记提交',d.registeredCommit);field(fields,'当前冻结来源（已推进）',d.currentSource);
+      field(fields,'原回执观察时间',d.observedAt);field(fields,'当前快照观察时间',d.currentObservedAt);
+      field(fields,'原责任角色',d.ownerRole+'；角色记录不等于实际人员已认领');field(fields,'原验收标准',joined(d.acceptance));
+      field(fields,'提案 / 选择 SHA256',d.proposalSha256+'\n'+d.selectionSha256);field(fields,'原评审 / 登记正文 SHA256',d.reviewBodySha256+'\n'+d.commentBodySha256);
+      d.links.forEach(ref=>$('receipt-links').append(safeLink(ref.label,ref.href)));
+      receiptHandoffs=result.handoffs;receiptContext={snapshot,serial,raw};$('receipt-content').hidden=false;
+      $('receipt-responsibility').disabled=false;$('receipt-delivery').disabled=false;
+    } catch (_) {if(generation===receiptGeneration)clearReceipt('回执组件或原始材料无法核对；没有显示登记成功，也没有修改任务。');}
+  }
+  function closeDetail(){receiptGeneration++;clearReceipt('尚未核对随包回执。');$('management-detail').close();}
   function showTask(task) {
     $('management-propose-task').dataset.taskId = task.id;
     $('management-propose-task').disabled = task.status === 'unknown';
@@ -48,6 +82,7 @@
     field(dl,'下一步',task.nextAction);
     field(dl,'信息待核对',task.issues.length ? task.issues.map(i => i.message).join('\n') : '本页字段检查未发现问题；不是工程验收');
     evidenceLinks($('management-detail-links'),task.evidence);
+    showReceipt(task);
     $('management-detail').showModal();
   }
   function proposalForm(view, snapshot) {
@@ -76,7 +111,7 @@
     $('management-propose-task').addEventListener('click',()=>{
       select.value=$('management-propose-task').dataset.taskId;
       invalidate('已选中原任务。填写建议并预览，不会改变该任务的登记状态。');
-      $('management-detail').close();$('management-proposal-panel').scrollIntoView();$('proposal-goal').focus();
+      closeDetail();$('management-proposal-panel').scrollIntoView();$('proposal-goal').focus();
     });
     $('management-proposal-form').addEventListener('submit',event=>{
       event.preventDefault();invalidate('正在核对原任务与来源。');
@@ -211,7 +246,19 @@
     proposalForm(view,snapshot);
     $('management-search').addEventListener('input',()=>renderTasks(view));
     $('management-filter').addEventListener('change',()=>renderTasks(view));
-    $('management-close').addEventListener('click',()=>$('management-detail').close());
+    $('management-close').addEventListener('click',closeDetail);
+    $('management-detail').addEventListener('cancel',()=>{receiptGeneration++;clearReceipt('尚未核对随包回执。');});
+    for(const [id,kind] of [['receipt-responsibility','responsibility'],['receipt-delivery','delivery']]){
+      $(id).addEventListener('click',()=>{
+        if(!receiptHandoffs || !receiptContext)return;
+        const c=receiptContext,at=Date.parse(c.snapshot.metadata.observedAt),now=Date.now();
+        if(c.snapshot!==globalThis.V4_MANAGEMENT_SNAPSHOT || c.serial!==JSON.stringify(globalThis.V4_MANAGEMENT_SNAPSHOT) || c.raw!==globalThis.V4_MANAGEMENT_RECEIPT_RAW || !Number.isFinite(at) || now<at || now-at>86400000){
+          receiptGeneration++;clearReceipt('来源已变化或过期，请关闭后重新核对；未生成处理材料。');return;
+        }
+        $('receipt-handoff').textContent=receiptHandoffs[kind];$('receipt-handoff').hidden=false;
+        $('receipt-handoff-status').textContent='待处理材料已展示；尚未提交。请由 Lead 沿原账本与 Issue #3 核对处理，不能当作分派或签认。';
+      });
+    }
   } catch (error) {
     $('management-content').hidden=true;const box=$('management-error');box.hidden=false;box.textContent='无法展示项目计划：'+error.message+' 请核对原账本。';
   }

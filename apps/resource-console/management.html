@@ -12,6 +12,8 @@
   <script defer src="management-proposal.js"></script>
   <script defer src="management-current-snapshot.js"></script>
   <script defer src="management-reconcile.js"></script>
+  <script defer src="management-receipt-data.js"></script>
+  <script defer src="management-receipt.js"></script>
   <script defer src="management.js"></script>
 </head>
 <body>
@@ -77,6 +79,24 @@
     </div>
     <footer>AI Coding Template V4 <span>计划 → 分工 → 交付检查 → 下一步</span></footer>
   </main>
-  <dialog id="management-detail" aria-labelledby="management-detail-title"><div class="dialog-top"><h2 id="management-detail-title">任务详情</h2><button id="management-close" class="button secondary">关闭</button></div><dl id="management-detail-fields"></dl><div id="management-detail-links" class="evidence-links"></div><button id="management-propose-task" class="button secondary" type="button">为此任务草拟调整</button></dialog>
+  <dialog id="management-detail" aria-labelledby="management-detail-title">
+    <div class="dialog-top"><h2 id="management-detail-title">任务详情</h2><button id="management-close" class="button secondary">关闭</button></div>
+    <dl id="management-detail-fields"></dl><div id="management-detail-links" class="evidence-links"></div>
+    <section id="management-receipt" class="receipt-panel" aria-labelledby="receipt-title">
+      <h3 id="receipt-title">建议登记与后续处理</h3>
+      <p id="receipt-status" role="status" aria-live="polite">尚未核对随包回执。</p>
+      <div id="receipt-content" hidden>
+        <p>以下是随包独立核对过的历史记录。本页只核对固定材料是否一致，不实时查询，也不授予执行权。</p>
+        <dl id="receipt-fields"></dl><div id="receipt-links" class="evidence-links"></div>
+        <h4>下一步由谁处理</h4>
+        <p>责任确认：Project Lead 核对具体承担者、范围及实际确认记录。交付检查：独立 Reviewer 按原标准核对产物，Lead 记录处理结果并推进下一项。</p>
+        <p>当前没有据此分派 Worker，也没有新增验收结论。</p>
+        <div class="actions"><button id="receipt-responsibility" class="button secondary" type="button" disabled>查看责任确认材料</button><button id="receipt-delivery" class="button secondary" type="button" disabled>查看交付检查材料</button></div>
+        <pre id="receipt-handoff" hidden aria-live="polite"></pre>
+        <p id="receipt-handoff-status" role="status">材料仍须交给 Lead 沿原记录处理；查看不等于提交。</p>
+      </div>
+    </section>
+    <button id="management-propose-task" class="button secondary" type="button">为此任务草拟调整</button>
+  </dialog>
 </body>
 </html>
