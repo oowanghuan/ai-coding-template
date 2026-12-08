@@ -3802,6 +3802,26 @@ r2独立审查发现nested bool/int相等漏洞，原件保留；r3 canonical修
 canary边界，联网后对账原安装效果。原轮询正常、原31项/授权预算不变；网站/首单/Lite/S15/#15未验收。
 [源码、110项结果与限定评审](evidence/native-guardian-validation-20261208/README.md)。
 
+## 16.111 2026-12-08：真实 guardian 三景准备与固定发送器接续
+
+同一 native-first-delivery 已交付正常完成、gate EOF、父死三景固定源码准备包，
+80 项原件和 132 份复制输入/39 目录获得非作者准确 SOURCE GO；复用 r3 产品与原 40 capture。
+500ms 从原 SIGKILL 前计时，原 pidfd/EOF/reap/marker 和补偿清理分开；父死不伪造正常结果。
+固定 local sender addon 另行冻结并获独立准确 SOURCE GO，原机制和历史范围保留。
+14+10 项准备 mock 均 NOT_RUN，真实 guardian 未运行，原 226909 失败不解除。
+
+本机只读路由确认目标不属于直连子网、走默认网关；跨网段可达性仍未知，无 SSH 重试。
+原 expired apply 与远端 Store/安装效果继续 unknown。应 Owner 问询核对原本机18743端口，
+无对应服务监听、HTTP连接被拒绝；历史有限演示不等于目前可用网站。完整网页尚未交付。
+下一步在本地完成准确准备测试验证；网络恢复先对账原效果，再分别准入真实 canary 和原安装。
+原任务仍 ready/in_progress，另31项/授权预算不变，不把源包或局部测试当首次用户交付。
+[准确准备包与限制](evidence/native-guardian-canary-20261208/README.md)。
+
+Owner 要求的跨人员/账号总目标连续性经验已单独登记
+[#16](https://github.com/oowanghuan/ai-coding-template/issues/16)，属于现有目标对账/交接工作的补充，
+复用纲领、goal_refs/goal_review 和本账本；交接演练尚未运行，不新增另一任务状态源。
+SaaS 联调与通用 Agent Runtime 的目标关系作为脱敏案例，不能改写 V4 已批准的本轮范围。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3901,17 +3921,17 @@ canary边界，联网后对账原安装效果。原轮询正常、原31项/授�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME native-first-delivery after fixed guardian r3 SOURCE review and110-method author/independent isolated contract pass. Prepare exact real guardian parent-death/gate/normal-completion canary package with original pidfd/identity/EOF/reap/marker and500ms criterion; obtain phase-specific independent input/domain review before effects. No real guardian has run and original failure226909 remains. Ubuntu readonly reconciliation timed out SSH255 with zero stdout; Owner reports likely different LAN. Reconcile reachable network and original apply/Store effects before any installation continuation; retain expired8d9e packet and original observation slot, no replay/renewal/replacement IDs. No provider, permissions, new service, fees, main merge/release or acceptance inference. Preserve A01 and all prior failures. Existing15minute scheduler and receipt/cache recovery remain active.",
+      "next_action": "Continue SAME native-first-delivery: frozen guardian canary r1 (03295773, SOURCE GO76ad9bd6) and sender addon50529a1e (SOURCE GO0dd3db22) are prepared, not activated. Prepare bounded isolated mock validation of14 canary +10 sender-binding methods (24 NOT_RUN); exact independent harness/input/domain review before imports, author run and independent rerun only if admitted. Reuse existing cached controller, no real guardian/SSH/case/provider effects or image pull. Real parent-death/gate/normal-completion still needs phase-specific independent review and actual original pidfd/EOF/reap/marker/500ms evidence; retained226909 failure is not cleared. Local route shows different subnet/default gateway, not remote reachability; original readonly SSH255/zero stdout and expired8d9e apply/remote Store unknown remain. Restore reachable network and independently reconcile original identities before installation continuation; no old observation replay/window renewal/replacement IDs. Original local18743 service is not listening; complete website remains undelivered. No new service, permission, model session, fees, main merge/release or Store acceptance. Preserve A01 and existing scheduler.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-08T06:04:55.759203+00:00",
+      "updated_at": "2026-12-08T07:23:48.035812+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "d21fe80ffad323b8586d16f19f7a0519c623f13e",
-        "milestone": "Four guardian source files and new tests integrated after independent r3 SOURCE GO and110/110 methods in author and independent runs;30new+80unchanged,47preflight,88inputs,5 real-effect counters zero, original cleanup retained. No real guardian/Ubuntu/canary or website acceptance. SSH network blocker and expired original apply remain.",
+        "checkpoint": "72964620b9052804e6b870488f94e2925eef06ca",
+        "milestone": "Concrete fixed three-scene guardian canary source received exact independent SOURCE GO;80 files/132 copy entries/39dirs/40 original capture files. Fixed local senders separately prepared and exact independent SOURCE GO.24 new prepared mocks NOT_RUN,0 real guardian/SSH effects. Original500ms failure and expired apply/remote unknown preserved. Actual local18743 connection refused; full website not delivered.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -3961,7 +3981,8 @@ canary边界，联网后对账原安装效果。原轮询正常、原31项/授�
           "docs/v4/evidence/native-original-flow-20261208/README.md",
           "docs/v4/evidence/native-namespace-fixes-20261208/README.md",
           "docs/v4/evidence/native-poll-resumption-20261208/README.md",
-          "docs/v4/evidence/native-guardian-validation-20261208/README.md"
+          "docs/v4/evidence/native-guardian-validation-20261208/README.md",
+          "docs/v4/evidence/native-guardian-canary-20261208/README.md"
         ]
       }
     },
@@ -4786,7 +4807,7 @@ canary边界，联网后对账原安装效果。原轮询正常、原31项/授�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "ddd6b3b2e8883797585d5bddb1e430f523d5a49bb6b419d64d0b50a62ffc1dd6",
+    "task_basis_sha256": "abc65c8d91cdc780cf61c27e209edcd5768155ba3c0d87144b08b808f8bff0e9",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
