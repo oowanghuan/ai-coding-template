@@ -4,20 +4,20 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
-### 当前交付总览（2026-12-08，优先阅读；依据 §16.115–116）
+### 当前交付总览（2026-12-08，优先阅读；依据 §16.115–117）
 
-**产品尚未达到 Lite Alpha。真实 V4 只读管理总览已交付；任务提案、分派和验收回写闭环仍未交付。**
+**产品尚未达到 Lite Alpha。真实 V4 管理总览与原任务提案预览/导出已交付；登记、分派和验收回写闭环仍未交付。**
 新静态入口为 [management.html](../../apps/resource-console/management.html)，随包加载真实原账本，
-作者及独立各24项Node+8组真实浏览器通过。原HTTP服务仍是历史合成项目，只读管理页未覆盖该服务。
+总览作者及独立各24项Node+8组真实浏览器通过；提案新增15项Node+10组受影响浏览器各通过。原HTTP服务仍是历史合成项目，管理页未覆盖该服务。
 本阶段的用户结果是：明确目标和标准 → 拆成可验收工作 → 分配责任/执行资源 → 检查交付 → 推进下一项。
 下面六项按实际可用性汇报，不以有限任务集合、源码 GO 或测试数量计算产品完成百分比。
 
 | 能力 | 已有基础 | 用户仍不能完成的事 | 下一交付及责任 |
 |---|---|---|---|
-| 计划 | 纲领、唯一工作包账本、依赖和检查点；真实只读总览已可查 | 计划修改/任务提案尚不能回写；当前是冻结快照 | Lead 接原任务提案路径，保留来源和观察时间 |
+| 计划 | 纲领、唯一工作包账本、依赖和检查点；真实只读总览已可查 | 可生成绑定原任务/版本的提案；尚不能核对登记/回写，当前是冻结快照 | Lead 接当前来源核对和原台账登记，保留原来源 |
 | 规范/标准 | 协议、任务正反验收、质量 Gate；页面可查原标准/证据引用 | 查看引用不等于完成独立交付检查 | 独立 Reviewer 核对原产物，Lead 接退回/检查结果入口，不新增一套规范 |
 | 拆工作目标 | goal_refs/requirement_refs、单文档任务草拟 | 自动生成引用 ID 不等于完成上位目标追溯；没有完整分解入口 | Lead 补目标→任务→验收的可核对关系；缺来源显示未关联 |
-| 分派工作 | Store claim/dispatch-next、排他认领；页面可查原责任角色 | 缺责任安排与确认结果的管理旅程；角色记录不证明人员已认领 | 接原提案/登记机制；不从浏览器授予执行权 |
+| 分派工作 | Store claim/dispatch-next、排他认领；页面可查原责任角色 | 已有责任建议预览/导出；缺正式安排与确认，角色记录不证明人员已认领 | 接原提案/登记机制；不从浏览器授予执行权 |
 | 检查交付 | 原提交回执、导出、collector/Gate、签认组件 | 缺待审→检查标准→退回/通过→下一步的完整入口 | 独立 Reviewer 检查交付，Lead 处理退回和推进；提交不等于验收 |
 | 推进计划 | 原轮询、continuation、lifecycle 与检查点 | #15 连续无人干预交付未验；本地可做工作被远端阻塞遮住 | Lead 分离本地管理产品工作和 Ubuntu 运行阻塞，按真实产物更新状态 |
 
@@ -3963,6 +3963,25 @@ r1准备包因测试最后断言与freeze交叉而保留未运行，r2正确接�
 先做可核对的提案，沿既有权威登记，不把浏览器建议当作授权、认领或验收。完整闭环仍待交付。
 native-first-delivery及原失败/未知保持blocked；不要求Owner再次批准普通开发，原调度继续接续此本地工作。
 
+## 16.117 2026-12-08：原任务目标、责任与验收提案入口交付
+
+源码 `f13104a6cc92ea27647c2280ebcea07c16d87e70` 在原管理页增加选原任务 → 填目标贡献、责任建议及可选验收补充 → 可读预览 → 下载待核对提案。
+保留原任务、来源版本/观察时间、原授权与验收；补充为空时保持原标准。变更输入会作废旧草稿，
+即使绕过按钮禁用也不能下载旧草稿。浏览器建议始终是 draft/not_submitted，不能自动赋予责任、执行权或验收。
+原冻结32项模型/快照字节未改；提出上位目标关联不冒充已经登记的目标关系。
+
+既有实现者负责纯提案API与15项契约，Lead负责页面，非作者审产品；非作者写测试harness/控制器，
+Lead交叉审准确输入/运行边界后才执行。作者与独立各15项新增Node+10组真实Chromium通过，
+其中8组为受影响页面回归、2组为原字段/下载逐字核验及修改失效/清除；原24项模型检查没有重复运行。
+39项实际预检、原输入不变、浏览器/子进程/临时文件清理及原容器/派生镜像清理有原记录。
+[实际截图、原输出及审查](evidence/management-proposal-20261208/README.md)。只读离线容器域，无宿主服务或原卷操作。
+
+明确后继缺口：现有 intake/task_registration/ConsoleFlow 服务于产品 Store，不是本项目Markdown PMO。
+因此下载只能是待Lead核对的提案，下一段需比较当前原台账与提案来源、显示冲突和确切修改，
+再沿原工作包/Issue3登记；不得把导出冒充提交成功或创建第二PMO。责任确认、交付检查、结果回写仍未交付。
+原 console-attention 保持 ready/in_progress，native-first-delivery 及原未知/失败保持 blocked；
+原网站、轮询、预算和审批未重置。完整管理闭环与Alpha仍未通过。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4217,7 +4236,7 @@ native-first-delivery及原失败/未知保持blocked；不要求Owner再次批�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME console-attention management journey after exact24Node+8browser static-page delivery. SOURCE-only implement goal-association/task-plan proposal over original task IDs, frozen ledger revision and charter/acceptance references, plus readonly proposal preview. Reuse existing page and original PMO ledger/Lead registration workflow; no second Store or browser direct ledger mutation. Proposed goal links, responsibility suggestions and acceptance criteria must be labelled proposals, never approved/assigned/accepted or execution authority; fixed task selection and no browser actor/path/shell/provider/pins. Preserve original source provenance and missing/conflict/stale behavior. First identify existing proposal/intake interfaces and exact minimal mapping; obtain non-author SOURCE review and separately review changed test inputs/domain before candidate execution. Do not rerun unchanged guardian/Node suites to produce pulses. Existing running historical HTTP service/generation/volume/window unchanged; no new service/SSH/guardian/provider/new model session/permissions/fees/main merge/release. Native first-delivery remains blocked on original network/effects. Report actual progress against18:30+07 checkpoint and carry original management proposal -> responsible assignment -> delivery check -> next action goal; readonly dashboard alone is not completion.",
+      "next_action": "Continue SAME console-attention management journey after actual original-task proposal preview/export delivery. Implement a bounded SOURCE-only proposal reconciliation preview over v4-management-proposal/1 and current original V4_WORK_PACKAGES task. Compare original revision/task/authority/acceptance to current source and surface conflicts rather than silently adopting stale advice; present exact proposed goal/responsibility/acceptance changes for Lead registration in existing Markdown/Issue3 workflow. First inspect existing trusted registration/publication seams; product Store/intake is not this checkout PMO. No second state store, browser credentials or direct authority mutation; advice is not assignment/authorization/acceptance. Obtain non-author source and exact affected-input/domain review before execution; do not rerun unchanged suites. Preserve fixed snapshot provenance and original running HTTP service/volume/window, native blocked network/unknowns and all failed scopes. No SSH/provider/new service/model session/permissions/fees/main merge/release. Carry through responsible assignment, delivery check and next action; JSON export alone does not complete management workflow.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4225,11 +4244,11 @@ native-first-delivery及原失败/未知保持blocked；不要求Owner再次批�
         "Accurately sourced V4 goal-to-task/responsibility/acceptance/evidence/next-action view; no synthetic Store or task-count percentage presented as project completion",
         "Explicit missing/stale/conflict handling and original authority preserved; readonly view does not imply management write-loop or Alpha acceptance"
       ],
-      "updated_at": "2026-12-08T09:24:07.925960+00:00",
+      "updated_at": "2026-12-08T09:43:00.609717+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "711467e8453d64128f7e8639d423be6c52d2ed98",
-        "milestone": "Actual frozen-public-ledger management page implemented. Exact non-author product review plus cross-author harness/domain review; author and independent each24Node+8realChromium passed,39preflight,input/cleanup verified. Source and missing goal association, responsibility, acceptance gaps and next actions visible; no synthetic Store substituted. Static page only, no existing HTTP upgrade, assignment/write-loop or Alpha acceptance.",
+        "checkpoint": "f13104a6cc92ea27647c2280ebcea07c16d87e70",
+        "milestone": "Existing-task goal/responsibility/acceptance proposal implemented and actually verified: non-author source review, cross-author harness/domain review, author and independent each15newNode+10realChromium passed, original source preserved and cleanup observed. Readable preview/exact JSON download; input changes invalidate draft. Draft/not_submitted only, no assignment, authority or acceptance. Original management24Node results retained, not rerun.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -4237,7 +4256,8 @@ native-first-delivery及原失败/未知保持blocked；不要求Owner再次批�
           "docs/v4/V4_WORK_PACKAGES.md#16115-2026-12-08纠正项目主线按管理用户旅程恢复计划与分工",
           "docs/v4/V4_CHARTER.md",
           "docs/v4/evidence/local-readonly-website-20261208/README.md",
-          "docs/v4/evidence/management-console-20261208/README.md"
+          "docs/v4/evidence/management-console-20261208/README.md",
+          "docs/v4/evidence/management-proposal-20261208/README.md"
         ]
       }
     },
@@ -4956,7 +4976,7 @@ native-first-delivery及原失败/未知保持blocked；不要求Owner再次批�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "f63fff11e7fb23eaa88d568e458481e79274da44a89914947c0de641a4ebcd47",
+    "task_basis_sha256": "ce52d62ab29272119e90878e4ece121413d1f35ad19344d2a997ec6873441cf8",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5184,13 +5204,14 @@ native-first-delivery及原失败/未知保持blocked；不要求Owner再次批�
           "docs/v4/evidence/native-console-bridge-20261207/js-runtime/independent/REPORT.md",
           "docs/v4/evidence/native-console-bridge-20261207/python-runtime/independent/REPORT.md",
           "docs/v4/evidence/native-console-bridge-20261207/ubuntu-readonly/independent-result/REPORT.md",
-          "docs/v4/evidence/management-console-20261208/README.md"
+          "docs/v4/evidence/management-console-20261208/README.md",
+          "docs/v4/evidence/management-proposal-20261208/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Real V4 readonly management projection now implemented and independently browser-validated. Complete goal/plan proposal, responsibility arrangement, delivery-check result and next-action management journey through original authority; local SOURCE work is independent of Ubuntu. Original native task -> CLI -> independent Gate remains separately required for full S12/Alpha. No repeated general Owner approval.",
+        "minimum_unblock": "Readonly real V4 overview and original-task proposal preview/export are implemented and independently browser-validated. Complete current-source reconciliation and Lead registration, responsibility confirmation, delivery-check result and next action through original authority; local work does not depend on Ubuntu. Native task -> CLI -> independent Gate separately remains required; no repeated general Owner approval.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Concrete management proposal/source integration and exact tests, plus separately actual native first-task evidence when original network/effects are reconciled. Readonly snapshot is not full user journey or acceptance.",
+          "condition": "Concrete current-ledger proposal reconciliation and original-authority registration path; then responsible assignment and delivery-check integration. Downloaded draft is not registered/assigned/accepted. Separately reconcile actual native effects when network returns.",
           "not_before": null
         },
         "task_ids": [
