@@ -4215,6 +4215,18 @@ Owner明确要求“增加管理页面计入本地网站，现在就做这个”
 
 当前Lead负责后续有限范围交付对账，独立Reviewer对原5条console-attention验收逐条引用已有证据；不再重复开发、登记或测试已完成的网站集成。全部满足才登记该任务accepted，否则只保留具体缺口和责任。真实Ubuntu网络/原未知效果、CLI到独立质量检查/提交/恢复及WP-303/Lite Alpha/#15仍未验收；原授权、角色、预算、验收及其余31项任务不变。Chrome DevTools MCP当前未加载（本机配置残留旧路径），本轮使用既有真实Chromium隔离行为验证与实际HTTP核验，未声称使用该MCP。
 
+## 16.126 2026-12-09：管理/资源页原五条验收对账，定位关注项运行遗漏
+
+本次原状态续做事件`ecd2991e19837b493b3966f573eed27c6c0d23be322e9834adf7da938a17151b`已实际ACK；完整读取Issue #3全部11页314条，旧评论无变化、pending为0。原本地管理网站的有限交付及§16.125结果继续有效。本轮只读核对原证据，没有运行候选、测试、HTTP请求或改变服务。
+
+对账发现：`tests/console/attention_checks.js`的16项原断言（最初12项及后补4种完整阻塞详情）只有SOURCE/旧执行域失败记录，尚缺成功运行证据。后续live-resource实际包加载`live_resource_checks.js`与`console_checks.js`，未包含/加载`V4AttentionChecks`，其12项新JS和25项原JS不能替代这16项。缺口不是此前已通过的bridge16，也不是新的产品失败。缺失/错类型保留未知、对象payload不展开、矛盾Worker状态、关注列表上界、关注项详情直达、导入保留/替换/清除及阻塞详情一致性仍需准确验证。
+
+Store.inspect投影和部分导入/清除/详情行为已有隔离实测；原管理来源、责任/有限检查回执与实际托管均有独立证据，但不足以把原console-attention五条整体登记accepted。独立逐条结论见[验收对账](evidence/console-acceptance-reconciliation-20261209/README.md)。本任务保留ready/in_progress；没有以通过项数量推导产品百分比，也不将历史M5/B1失败抹去。
+
+下一有限项由Lead准备缺失16项的精确隔离验证包：绑定实际已托管74输入中的历史synthetic model/demo/app/index原字节，复用原attention断言与DOM夹具，准确抽取必要初始化/选择器；避免把旧25项再次执行或计为新增覆盖，不修改产品与原断言以取绿。独立Reviewer审准确harness/input/缓存离线Node边界后，才另行作者与独立各一次。当前仓库model/app含后来的native source增量，必须与已托管历史版本明确区分；本准备不能顺带准入native。现有缓存条件不可用时记录实际技术阻塞，不pull/install/换权限。
+
+无需新增Owner审批来准备这项OD-09既有工作。原HTTP端口/卷/截止`2026-12-09T08:09:33Z`及old2/failed1/corrective1启动保留，不重启/续期；其余31项、原角色/预算/授权/5条验收不变。Ubuntu网络/原未知效果、CLI→独立质量→受控提交与恢复、WP-303/Lite/#15总体验收仍未通过。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4469,7 +4481,7 @@ Owner明确要求“增加管理页面计入本地网站，现在就做这个”
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME console-attention with a bounded independent delivery reconciliation of its original five acceptance criteria using existing evidence and now-delivered original local management website. Exact integration ae31ae6 and corrected client passed original4 browser groups plus one added actual relay group in author/independent; actual17HTTPassets/resource200/original40filetree unchanged and independent hosting readback recorded. Do not redo implementation, responsibility confirmation, publication or unchanged tests. Reviewer must map each original criterion to exact existing evidence and limitations; register this task accepted only if all five are actually covered, otherwise name the concrete missing behavior, responsible role and finite next action. Keep historical snapshot freshness explicit; website availability is not actual Ubuntu/CLI/quality/submit/recovery or whole V4 acceptance. Preserve original service port/volume/deadline2026-12-09T08:09:33Z and consumed old2/failed1/corrective1 starts; no restart/renewal or unreviewed service effects. Existing Lead Git/Issue3 journals only; preserve native blocked network/unknowns and all failures. No SSH/provider/new model session/permissions/fees/main merge/release.",
+      "next_action": "Continue SAME console-attention after original five-criteria reconciliation found16attention methods still NOT_RUN. Prepare SOURCE-only exact isolated validation package for these existing16assertions (original12 plus4full-blocker-detail cases), reusing original deterministic console DOM fixture setup and a bounded selector without re-executing unchanged25checks. Bind exact deployed74-input historical synthetic model/demo/app/index bytes and original attention source; current native model/app increments are a different subject and must not be silently substituted. Freeze harness, selectors, source provenance and cached offline Node/controller domain; obtain non-author exact source/input/domain review BEFORE imports or execution, then register bounded author/independent once-only validation. Do not weaken assertions, rewrite product, add a framework or treat preparation as pass. No candidate execution in this preparation, no unchanged suite reruns, no hostsite/volume/restart/renewal. Preserve original service deadline2026-12-09T08:09:33Z and old2/failed1/corrective1 starts, original5criteria/roles/grants, M5/B1 failures and native network/unknowns. Existing cached dependencies only, no pull/install/permissions/SSH/provider/new model session/fees/main merge/release. Record concrete unavailable-domain blockers without manufacturing acceptance; ordinary OD09 preparation requires no renewed Owner approval.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4477,11 +4489,11 @@ Owner明确要求“增加管理页面计入本地网站，现在就做这个”
         "Accurately sourced V4 goal-to-task/responsibility/acceptance/evidence/next-action view; no synthetic Store or task-count percentage presented as project completion",
         "Explicit missing/stale/conflict handling and original authority preserved; readonly view does not imply management write-loop or Alpha acceptance"
       ],
-      "updated_at": "2026-12-08T18:26:27.266736+00:00",
+      "updated_at": "2026-12-08T18:45:08.587124+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "ae31ae696950c6d5b5f3ab00339a0f80c576915e",
-        "milestone": "Management page actually delivered on existing local website; initial fixed-client route failure preserved and narrowly corrected; independent actual17GET/resource200/originaltree readback pass; remaining original5criteria scope reconciliation, not whole product acceptance",
+        "checkpoint": "6aa1242390647e38234489030a286eac87f91c53",
+        "milestone": "Independent original-five-criteria reconciliation: management hosting remains delivered; original16attention methods absent from later runtime load chain, so task not accepted; precise missing validation and Lead/Reviewer next action recorded",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -4497,7 +4509,8 @@ Owner明确要求“增加管理页面计入本地网站，现在就做这个”
           "docs/v4/evidence/management-actual-registration-20261208/README.md",
           "docs/v4/evidence/management-receipt-ui-20261208/README.md",
           "docs/v4/evidence/management-confirmation-20261209/README.md",
-          "docs/v4/evidence/management-hosting-20261209/README.md"
+          "docs/v4/evidence/management-hosting-20261209/README.md",
+          "docs/v4/evidence/console-acceptance-reconciliation-20261209/README.md"
         ]
       }
     },
@@ -5216,7 +5229,7 @@ Owner明确要求“增加管理页面计入本地网站，现在就做这个”
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "cc57b5e14fbad312ee5f0a9357f77298881482e3123062f8f139f25fdcb500a5",
+    "task_basis_sha256": "e233cf2530e6e807e70e6b70c9306db75944b39799f4d2f776c4362c72ea1df5",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5304,7 +5317,8 @@ Owner明确要求“增加管理页面计入本地网站，现在就做这个”
       "docs/v4/evidence/management-registration-20261208/README.md",
       "docs/v4/evidence/management-actual-registration-20261208/README.md",
       "docs/v4/evidence/management-confirmation-20261209/README.md",
-      "docs/v4/evidence/management-hosting-20261209/README.md"
+      "docs/v4/evidence/management-hosting-20261209/README.md",
+      "docs/v4/evidence/console-acceptance-reconciliation-20261209/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -5457,13 +5471,14 @@ Owner明确要求“增加管理页面计入本地网站，现在就做这个”
           "docs/v4/evidence/management-actual-registration-20261208/README.md",
           "docs/v4/evidence/management-receipt-ui-20261208/README.md",
           "docs/v4/evidence/management-confirmation-20261209/README.md",
-          "docs/v4/evidence/management-hosting-20261209/README.md"
+          "docs/v4/evidence/management-hosting-20261209/README.md",
+          "docs/v4/evidence/console-acceptance-reconciliation-20261209/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Original local management website delivered with independent actual HTTP/tree readback. Independent Reviewer now maps the original5console criteria to existing evidence; accept only covered scope, retain precise gaps. Native full-delivery network/unknowns remain separately blocked.",
+        "minimum_unblock": "Original16attention methods remain without runtime evidence; actual later25console+12live JS never loaded attention hook. Prepare exact deployed-historical-input16method isolated harness and non-author domain review, then author/independent validation; currentnative source distinct. Management website delivered but original5criteria not fully accepted.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Existing-evidence delivery reconciliation, no unchanged reruns or service renewal; explicit task acceptance only on all original criteria.",
+          "condition": "Exact missing16attention source/input/harness preparation and independent boundary review, no unchanged suite rerun or website renewal.",
           "not_before": null
         },
         "task_ids": [
