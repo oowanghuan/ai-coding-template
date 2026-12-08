@@ -88,12 +88,22 @@
       <div id="receipt-content" hidden>
         <p>以下是随包独立核对过的历史记录。本页只核对固定材料是否一致，不实时查询，也不授予执行权。</p>
         <dl id="receipt-fields"></dl><div id="receipt-links" class="evidence-links"></div>
-        <h4>下一步由谁处理</h4>
-        <p>责任确认：Project Lead 核对具体承担者、范围及实际确认记录。交付检查：独立 Reviewer 按原标准核对产物，Lead 记录处理结果并推进下一项。</p>
-        <p>当前没有据此分派 Worker，也没有新增验收结论。</p>
-        <div class="actions"><button id="receipt-responsibility" class="button secondary" type="button" disabled>查看责任确认材料</button><button id="receipt-delivery" class="button secondary" type="button" disabled>查看交付检查材料</button></div>
+        <section id="receipt-followup" class="receipt-panel" hidden aria-labelledby="receipt-followup-title">
+          <h4 id="receipt-followup-title">后续历史责任确认与有限交付检查</h4>
+          <p id="receipt-followup-status" role="status"></p>
+          <p id="receipt-followup-source" class="muted"></p>
+          <dl id="receipt-followup-fields"></dl>
+          <div id="receipt-followup-links" class="evidence-links"></div>
+          <h4>按原标准逐项说明本次范围</h4>
+          <div id="receipt-followup-coverage"></div>
+          <p id="receipt-followup-next"></p>
+        </section>
+        <h4>历史准备材料（不是本次处理回执）</h4>
+        <p>以下保留原交接文本，用于追溯当时需要谁处理；不替代上方实际历史确认，也不自动提交新的责任或验收决定。</p>
+        <p>有限检查结论不等于整个任务通过；本页没有分派 Worker 或变更原任务授权、状态和标准。</p>
+        <div class="actions"><button id="receipt-responsibility" class="button secondary" type="button" disabled>查看原责任确认准备材料</button><button id="receipt-delivery" class="button secondary" type="button" disabled>查看原交付检查准备材料</button></div>
         <pre id="receipt-handoff" hidden aria-live="polite"></pre>
-        <p id="receipt-handoff-status" role="status">材料仍须交给 Lead 沿原记录处理；查看不等于提交。</p>
+        <p id="receipt-handoff-status" role="status">以下是原历史准备文本；实际处理以独立回执为准，查看不会再次提交。</p>
       </div>
     </section>
     <button id="management-propose-task" class="button secondary" type="button">为此任务草拟调整</button>

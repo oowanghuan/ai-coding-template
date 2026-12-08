@@ -16,18 +16,22 @@ function environment(withCrypto=true){
 const context=environment(),api=context.V4ManagementReceipt;
 const receipt=context.V4_MANAGEMENT_RECEIPT_RAW,snapshot=context.V4_MANAGEMENT_SNAPSHOT;
 const bundle=JSON.parse(receipt),proposal=JSON.parse(bundle.proposalRaw),binding=JSON.parse(bundle.bindingRaw),observation=JSON.parse(bundle.observationRaw);
+const followupParts=JSON.parse(bundle.followupRaw),followupRecord=JSON.parse(followupParts.recordRaw),followupObservation=JSON.parse(followupParts.observationRaw),followupReview=JSON.parse(followupParts.finalReviewRaw),deliveryCheck=JSON.parse(followupParts.deliveryRaw);
 const clone=value=>JSON.parse(JSON.stringify(value));
+const canonical=v=>Array.isArray(v)?'['+v.map(canonical).join(',')+']':v!==null&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}':JSON.stringify(v);
+const hash=value=>crypto.createHash('sha256').update(value).digest('hex');
 const taskId='wp303-console-attention';
-function options(){return {snapshot:clone(snapshot),taskId,now:new Date(Date.parse(snapshot.metadata.observedAt)+60000).toISOString()};}
+function options(){return {snapshot:clone(snapshot),taskId,now:new Date(Date.parse(followupReview.reviewed_at)+60000).toISOString()};}
 async function inspect(raw=receipt,opts=options()){return api.inspect(raw,opts);}
 function flags(result){assert.equal(result.readOnly,true);for(const key of ['assigned','accepted','executionAuthorized','authorityWritten','live'])assert.equal(result[key],false,key+' must remain false');}
-function refused(result){assert.notEqual(result.status,'recorded_advice');flags(result);}
+function refused(result){assert.notEqual(result.status,'recorded_advice');flags(result);assert.equal(result.followup,null);}
 const cases=[];
 async function test(name,fn){try{await fn();cases.push({name,passed:true});}catch(error){cases.push({name,passed:false,error:error.message,stack:String(error.stack).slice(0,4096)});}}
 (async()=>{
 await test('bundled_original_receipt_is_historical_recorded_advice_with_advanced_source',async()=>{
   assert.equal(typeof receipt,'string');assert.equal(snapshot.metadata.project,'oowanghuan/ai-coding-template');
-  assert.equal(crypto.createHash('sha256').update(receipt).digest('hex'),'4f7f711f939aa5c33cafa41840d1f0d5ccc2528ec2ed66b637ad2e4b9aa0e0e9');
+  assert.equal(crypto.createHash('sha256').update(receipt).digest('hex'),'4f95c8da8a5a272838bdc8127c9b3c2aa70c081ac0bd2de3455932488a21be38');
+  assert.equal(bundle.format,'v4-management-bundled-receipt/2');
   assert.equal(snapshot.metadata.revision,'d9671fa120d2f684cd6bff3a8d6d548f4dd58568');
   assert.equal(observation.observed_commit,'d6270063ac19725ee8f00061ca2eced94f817fed');
   const result=await inspect();assert.equal(result.status,'recorded_advice');assert.equal(result.sourceAdvanced,true);flags(result);
@@ -89,6 +93,34 @@ await test('deterministic_readonly_result_never_mutates_inputs_or_uses_external_
 });
 await test('missing_crypto_does_not_downgrade_hash_verification_to_a_boolean',async()=>{
   const untrusted=environment(false);const result=await untrusted.V4ManagementReceipt.inspect(untrusted.V4_MANAGEMENT_RECEIPT_RAW,options());assert.equal(result.status,'unverifiable_receipt');assert(result.reasonCodes.includes('digest_unavailable'));flags(result);
+  assert.deepEqual(effects,{fetch:0,storage:0,worker:0});
+});
+await test('actual_followup_preserves_original_bundle_and_binds_limited_five_criteria',async()=>{
+  const original=clone(bundle);delete original.followupRaw;original.format='v4-management-bundled-receipt/1';
+  assert.equal(hash(canonical(original)),'4f7f711f939aa5c33cafa41840d1f0d5ccc2528ec2ed66b637ad2e4b9aa0e0e9');
+  assert.equal(followupParts.format,'v4-management-followup-bundle/1');
+  const result=await inspect();assert.equal(result.status,'recorded_advice');const f=result.followup;flags(f);
+  assert.equal(f.status,'recorded_historical_followup');assert.equal(f.sourceRevision,'63a54e8e86049194872e76e762186e07f6eef3bc');
+  assert.equal(f.snapshotRevision,snapshot.metadata.revision);assert.equal(f.sourceNewerThanSnapshot,true);
+  assert.equal(f.recordCommit,'ebbdc0ac0119a14241e1c6f0e68ddca262e84102');assert.equal(f.commentUrl,'https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7525468467');
+  assert.equal(f.leadIdentity,'Current authorized Project Lead / root');assert.equal(f.leadConclusion,'CONFIRMED_EXISTING_LEAD_RESPONSIBILITY');assert.equal(f.deliveryConclusion,'GO_LIMITED_HISTORICAL_RECEIPT_PRESENTATION');
+  assert.equal(f.recordIdentity,hash(f.sourceRevision+'\n'+hash(followupParts.leadRaw)+'\n'+hash(followupParts.deliveryRaw)));
+  assert.equal(f.hashes.lead,hash(followupParts.leadRaw));assert.equal(f.hashes.delivery,hash(followupParts.deliveryRaw));assert.equal(f.hashes.record,hash(followupParts.recordRaw));assert.equal(f.hashes.comment,hash(followupParts.commentBodyRaw));assert.equal(f.hashes.readback,followupObservation.readback_pages_sha256);
+  assert.equal(f.reviewedAt,followupReview.reviewed_at);assert(Date.parse(f.observedAt)>Date.parse(snapshot.metadata.observedAt));
+  assert.equal(f.acceptanceCoverage.length,5);for(let i=0;i<5;i++){const row=f.acceptanceCoverage[i],old=deliveryCheck.acceptance_coverage[i];assert.equal(row.criterion,proposal.subject.originalTask.acceptance[i]);assert.equal(row.index,i+1);assert.equal(row.conclusion,old.conclusion);assert.deepEqual(clone(row.observed),old.observed);assert.deepEqual(clone(row.notEstablished),old.not_established);}
+  assert.equal(f.acceptanceCoverage[1].conclusion,'NOT_ASSESSED_BY_THIS_SLICE');
+  assert(f.links.some(row=>row.href===f.commentUrl));assert(f.links.some(row=>row.href.endsWith('/commit/'+f.recordCommit)));assert(f.links.every(row=>row.href.startsWith('https://github.com/oowanghuan/ai-coding-template/')));
+  assert.equal(followupRecord.publication_observed,false);assert.equal(followupRecord.task_state,'in_progress');assert(f.nextAction.includes('in_progress'));
+  assert(result.handoffs.responsibility.includes('待处理材料'));assert(result.handoffs.delivery.includes('未验收'));
+});
+await test('followup_missing_tampered_forged_or_future_never_leaks_a_success_card',async()=>{
+  const missing=clone(bundle);delete missing.followupRaw;const absent=await inspect(JSON.stringify(missing));assert.equal(absent.status,'partial_receipt');refused(absent);
+  for(const key of ['leadRaw','deliveryRaw','recordRaw','commentBodyRaw','publicationReviewRaw','observationRaw','finalReviewRaw']){
+    const outer=clone(bundle),parts=JSON.parse(outer.followupRaw);delete parts[key];outer.followupRaw=canonical(parts);refused(await inspect(canonical(outer)));
+  }
+  const outer=clone(bundle),parts=JSON.parse(outer.followupRaw),record=JSON.parse(parts.recordRaw);record.whole_task_accepted=true;record.new_worker_assignment=true;record.publication_observed=true;parts.recordRaw=canonical(record);outer.followupRaw=canonical(parts);refused(await inspect(canonical(outer)));
+  const opts=options();opts.now=new Date(Date.parse(followupReview.reviewed_at)-1).toISOString();refused(await inspect(receipt,opts));
+  const claimed=options();claimed.trusted=true;claimed.pin=hash(receipt);refused(await inspect(receipt,claimed));
   assert.deepEqual(effects,{fetch:0,storage:0,worker:0});
 });
 const result={format:'v4-management-receipt-tests/1',count:cases.length,passed:cases.filter(row=>row.passed).length,failed:cases.filter(row=>!row.passed).length,cases,effects,
