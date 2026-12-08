@@ -230,7 +230,9 @@ def verify_registration(base_capture, proposal, reviewed_selection, prepared_at,
             raise amendment.AmendmentError('review_encoding') from None
         review_subject_hash = _sha(amendment._canonical({k: v for k, v in reviewed_selection.items() if k != 'review_ref'}))
         review_marker = '<!-- v4-management-selection-subject:' + review_subject_hash + ' -->'
-        _need(review_body.startswith('[Advisor · 评审]\n') and review_body.count(review_marker) == 1
+        transcript_header = '[Project Lead · 意见处理]\n\n独立评审转录：guardian_independent_review（由 Project Lead 代发布）\n\n'
+        review_role_matches = review_body.startswith('[Advisor · 评审]\n') or review_body.startswith(transcript_header)
+        _need(review_role_matches and review_body.count(review_marker) == 1
               and review_marker in review_body.splitlines(), 'review_subject_binding')
         binding = _binding(packet, expected_publication_identity, _sha(review_raw), review_subject_hash)
         intent, final = _json(capture['intent_raw'], 131072), _json(capture['final_raw'], 131072)

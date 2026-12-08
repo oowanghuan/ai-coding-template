@@ -79,7 +79,7 @@ class ManagementRegistrationTests(unittest.TestCase):
                     'trees': {'': data['root-tree.raw'], 'docs': data['docs-tree.raw'], 'docs/v4': data['v4-tree.raw']}, 'ledger_raw': data['ledger.md']}
         cls.original = json.loads(data['proposal.json'])
 
-    def fixture(self):
+    def fixture(self, review_header='[Advisor · 评审]\n\n'):
         base = copy.deepcopy(self.base)
         proposal = create_current_proposal(base, self.original['proposed'], DRAFT_AT)['proposal']
         selection = {'format': 'v4-management-selection/1', 'task_id': 'wp303-console-attention',
@@ -89,7 +89,7 @@ class ManagementRegistrationTests(unittest.TestCase):
         packet = prepare_amendment(base['ledger_raw'], REVISION, proposal, selection, PREPARED_AT)
         git = new_git(base, packet['amended_ledger'])
         subject_hash = sha(canon({k: v for k, v in selection.items() if k != 'review_ref'}))
-        review_body = '[Advisor · 评审]\n\n<!-- v4-management-selection-subject:' + subject_hash + ' -->\n\nSynthetic review observation; not actual approval.\n'
+        review_body = review_header + '<!-- v4-management-selection-subject:' + subject_hash + ' -->\n\nSynthetic review observation; not actual approval.\n'
         binding = {'format': 'v4-management-registration-binding/1', 'publication_identity': IDENTITY,
                    'task_id': 'wp303-console-attention', 'repository': PROJECT, 'branch': 'v4/coordination-design',
                    'base_revision': REVISION, 'before_ledger_sha256': sha(base['ledger_raw']), 'after_ledger_sha256': sha(packet['amended_ledger']),
@@ -315,6 +315,13 @@ class ManagementRegistrationTests(unittest.TestCase):
             self.refuse(f, 'comment_readback_binding')
 
     def test_non_self_referential_review_subject_and_raw_original_review_are_required(self):
+        transcript = '[Project Lead · 意见处理]\n\n独立评审转录：guardian_independent_review（由 Project Lead 代发布）\n\n'
+        result = self.verify(self.fixture(review_header=transcript))
+        self.assertEqual(result['status'], 'internally_consistent_observations')
+        self.assertIs(result['review_authenticity_verified'], False)
+        self.assertIs(result['registered'], False)
+        for header in ('[Owner · 裁定]\n\n', '[Project Lead · 意见处理]\n\n', transcript.replace('guardian_independent_review', 'arbitrary_reviewer'), '[Independent Reviewer · 评审]\n\n'):
+            self.refuse(self.fixture(review_header=header), 'review_subject_binding')
         f = self.fixture()
         f[3]['review_body_raw'] = b'[Advisor \xc2\xb7 \xe8\xaf\x84\xe5\xae\xa1]\nGO only'
         self.refuse(f, 'review_subject_binding')
