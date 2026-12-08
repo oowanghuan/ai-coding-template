@@ -4,9 +4,9 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
-### 当前交付总览（2026-12-08，优先阅读；依据 §16.115–120）
+### 当前交付总览（2026-12-08，优先阅读；依据 §16.115–121）
 
-**产品尚未达到 Lite Alpha。真实 V4 管理总览、提案与对账已交付，原台账修改准备、准确同源提案和登记材料一致性接口已通过独立验证；实际登记、分派和验收回写闭环仍未交付。**
+**产品尚未达到 Lite Alpha。真实 V4 管理总览、提案与对账已交付；首条经独立评审的原任务目标/职责建议已实际登记到原账本和 Issue #3，并核对完整回执。网页尚未接入该回执，责任确认、分派和交付检查闭环仍未完成。**
 新静态入口为 [management.html](../../apps/resource-console/management.html)，随包加载真实原账本，
 总览作者及独立各24项Node+8组真实浏览器通过；提案新增15项Node+10组受影响浏览器各通过；对账新增18项Node+7条受影响浏览器各通过。修改准备22项Python作者/独立各通过；同源提案/登记观察新增20项经修正后作者/独立各通过，首轮12通过8失败保留。原HTTP服务仍是历史合成项目，管理页未覆盖该服务。
 本阶段的用户结果是：明确目标和标准 → 拆成可验收工作 → 分配责任/执行资源 → 检查交付 → 推进下一项。
@@ -14,7 +14,7 @@
 
 | 能力 | 已有基础 | 用户仍不能完成的事 | 下一交付及责任 |
 |---|---|---|---|
-| 计划 | 纲领、唯一工作包账本、依赖和检查点；真实只读总览已可查 | 可生成提案并对照较新冻结版本；正式登记/回写尚未完成 | Lead 沿原工具做一次准确评审后的真实登记与回读，保留原来源 |
+| 计划 | 纲领、唯一工作包账本、依赖和检查点；真实只读总览已可查 | 首条真实建议已登记，网页尚未展示实际回执 | Lead 接入原提交/评审/评论回执，明确历史版本及责任待确认 |
 | 规范/标准 | 协议、任务正反验收、质量 Gate；页面可查原标准/证据引用 | 查看引用不等于完成独立交付检查 | 独立 Reviewer 核对原产物，Lead 接退回/检查结果入口，不新增一套规范 |
 | 拆工作目标 | goal_refs/requirement_refs、单文档任务草拟 | 自动生成引用 ID 不等于完成上位目标追溯；没有完整分解入口 | Lead 补目标→任务→验收的可核对关系；缺来源显示未关联 |
 | 分派工作 | Store claim/dispatch-next、排他认领；页面可查原责任角色 | 已有责任建议预览/导出；缺正式安排与确认，角色记录不证明人员已认领 | 接原提案/登记机制；不从浏览器授予执行权 |
@@ -26,7 +26,7 @@
 真实运行仍保留原停止保护、未知效果和网络阻塞；不降低验收条件。原 guardian 已完成规则验证不重复扩测。
 `wp303-console-attention` 接续本地 SOURCE 工作；`wp303-native-first-delivery` 的实际运行后继仍 blocked。
 **2026-12-08 18:30 UTC+7 的报告检查点未按时履行，18:38 已向 Owner 承认晚报。**
-当时22项尚未运行；后来作者和独立各22项通过（见§16.119），不倒填为18:30完成。实际登记、分派和交付检查仍未交付。
+当时22项尚未运行；后来作者和独立各22项通过（见§16.119），不倒填为18:30完成。当时实际登记尚未交付；后来首条建议登记见§16.121，分派与交付检查仍未完成。
 
 以下为此前阶段导航快照；后续事实以本总览及 §16 最新增量为准，旧 NOT_RUN/阻塞结论不自动覆盖后来准确验证。
 
@@ -4069,6 +4069,40 @@ publication身份/意图/终态、独立选择的评审原正文、实际提交�
 完整管理闭环、Alpha与#15连续完整交付仍未验收。
 
 
+## 16.121 2026-12-08：首条原任务建议实际登记，保留准确回执
+
+同一 `wp303-console-attention` 的具体建议已沿原 Lead Git/Issue3 流程实际写入。
+原来源 f743a4830cdd851a382b9f56105da1c1a1f65fc1，实际登记提交
+d6270063ac19725ee8f00061ca2eced94f817fed，仅原账本一处34行建议插入。
+[独立评审准确转录](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7522954080)
+及[原登记事件](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7523210748)已完整读回。
+建议贯通总目标、规范、拆任务、责任确认、独立交付检查与下一动作；
+没有新增验收项、人员/Worker分派或执行权，登记时32项原任务对象逐项未变。
+
+角色兼容最小修正允许 Lead 准确转录非作者意见，保留原 Advisor 格式及原校验。
+受影响3项契约作者/独立各通过；一次真实同源草拟、一次修改准备、一次实际回执校验
+分别在准确审查的隔离域完成，未重复原20/22/JS/browser套件。
+实际登记push和POST各一次，11页309条完整读回保持前308条未变；
+原提交parent/tree/blob、发布intent/final及正文原件已保全。
+独立核对原Lead采集、本地Git和全部原始验证输出，没有另做独立外网查询。
+纯校验返回内部一致，其认证/登记/分派/验收flags仍false；实际记录事实由原工具证据另行支持。
+
+首次临时文件模式0600不等于预定0644，检查停止时原账本未改写。
+保留原失败及inode/hash后，经准确续行审查首次写入原target inode，保持0644，
+只清理原临时文件，没有chmod/umask修改、替换ID或重试未知效果。该次原地写入非原子。
+证据见 [management-actual-registration](evidence/management-actual-registration-20261208/README.md)。
+
+[页面展示材料](evidence/management-actual-registration-20261208/PAGE-RECEIPT.md)已准备，
+网页尚未接入；责任确认及交付检查仍待完成。下一步直接接入现有管理页，
+不把预览/下载当实际登记，也不把登记当分派或验收。
+原HTTP generation/volume/window、Ubuntu网络/未知效果和历史失败保留。
+收尾发现本轮新增私有operation缺少已装轮询器必需的key，导致16:10、16:25两次自然轮询失败。
+已保全原件，经独立审查只在同一记录追加其原basename身份key；未改轮询源码、调度、预算或ACK。
+16:30一次明确标注manual的原轮询验证exit0并完成全部步骤：309条、pending0，
+因本前台仍active而正确deferred/no queue writes。原:10/:25/:40/:55调度仍已加载，
+下一自然轮询恢复尚未观察；手动恢复不能当作自然或S15验收。失败和实际恢复记录见同一证据目录。
+本报告提交会推进分支，因此d627是保留的准确历史登记版本。
+
 ### 原任务建议登记准备（待 Lead 核对，未赋权）
 
 <!-- v4-management-amendment:ed0281afd3064251c54e595c40b5272c381beabffbc12d5d281f36cd411c5422 proposal:bc5d2d89c85cd3c4be2689c83819752b2e9854e1d9ec8cb1e2fc1ed2da2686c8 selection:9edf2cbfb69d729cec8f6d2760c1375f3cf5d992b83f24fd1f859b6d3d314d5d -->
@@ -4356,7 +4390,7 @@ publication身份/意图/终态、独立选择的评审原正文、实际提交�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME console-attention with one concrete original-task registration through the EXISTING trusted Lead Git/Issue3 workflow, not another generic writer/service. Prepare a bounded actual current-source capture and a concrete goal/responsibility suggestion under the existing charter; no new authorization, worker assignment or acceptance widening. Reconcile complete Issue3/Git/original publication unknowns and freeze original ledger bytes/revision, intended exact amendment, selected changes and independent review subject before effects. Keep candidate preparation/verification in an exactly reviewed isolated domain; no credentialed-host candidate import. Obtain non-author exact input/capture/output/publication-boundary review; then perform only the reviewed original-identity Git/Issue registration through existing trusted tools and journals, rechecking source CAS under original writer/lock. Preserve intent/raw outcomes and actual commit parent/tree/blob, original review/comment/full-pages readback; unknown stops without resend, replacement identity, rebase or renewal. Feed independently checked actual readback into the bounded verifier and prepare truthful page receipt presentation; no success inferred from consistency flags, preview or download. If no concrete reviewed proposal or exact domain exists, retain explicit preparation/blocking evidence, not fabricated registration. Do not activate a generic host writer or change the original HTTP service/volume/window in this item; no SSH/provider/new model session/permissions/fees/main merge/release. Responsibility confirmation and delivery check remain after actual registration; preserve native network/unknowns and all failed scopes.",
+      "next_action": "Continue SAME console-attention with the existing management page: prepare SOURCE integration of actual historical registration d627006/Issue3 7523210748 and independently checked original receipt into the selected original-task view. Reuse existing fixed bundled snapshot/receipt inputs and original Lead workflow; clearly distinguish preview, recorded advice, responsibility confirmation and engineering acceptance. Bind exact proposal/selection/source/review/registered commit/comment provenance; absent, conflicting, partial, stale or advanced-source observations remain explicit, never trust a browser success flag. Show the concrete next responsible action and original delivery criteria/evidence without granting assignment or acceptance. No second PMO store, generic publisher, browser credentials or automatic authority changes. Obtain exact non-author source and affected-input/domain review before candidate execution; validate only changed presentation/behavior, not unchanged suites. Prepare responsibility-confirmation and delivery-check handoff to the existing Lead journal path. Preserve original HTTP generation/volume/window; no restart or renewal in this source item. No SSH/provider/new model session/permissions/fees/main merge/release; native network/unknowns and all failed scopes remain.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4364,11 +4398,11 @@ publication身份/意图/终态、独立选择的评审原正文、实际提交�
         "Accurately sourced V4 goal-to-task/responsibility/acceptance/evidence/next-action view; no synthetic Store or task-count percentage presented as project completion",
         "Explicit missing/stale/conflict handling and original authority preserved; readonly view does not imply management write-loop or Alpha acceptance"
       ],
-      "updated_at": "2026-12-08T15:43:52.276039+00:00",
+      "updated_at": "2026-12-08T16:27:25.418151+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "7686d1cb0746606a89e7c12052151eab1e2a0ec2",
-        "milestone": "Current-source Git-byte proposal producer and original registration observation verifier delivered. Exact non-author source and cross-author isolated domain review; r1 actual12pass8fail false marker refusal preserved, minimal fixed-header correction then r2 author/independent20methods each PASS with39preflight/cleanup. Raw commit/tree/blob plus unchanged off-path entries, original journal/review/comment/all-pages bindings checked. Internal consistency never authenticates remote registration/approval; webpage and actual writer not activated. Original22/JS/browser suites not rerun.",
+        "checkpoint": "d6270063ac19725ee8f00061ca2eced94f817fed",
+        "milestone": "One actual original-task goal/responsibility advice registered via existing Lead tools: current-source draft, independent review7522954080, reviewed original-byte ledger commitd627 and one registration push/POST7523210748, full11page309 readback with original308 unchanged.3affected role contracts each author/independent; isolated prepare and actual-capture verify complete with independent raw result review. Original temp-mode failure and same-inode continuation preserved. Pure verifier authenticates nothing; all32task objects unchanged at registration. Page receipt material prepared, webpage/assignment/acceptance not completed.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -4380,7 +4414,8 @@ publication身份/意图/终态、独立选择的评审原正文、实际提交�
           "docs/v4/evidence/management-proposal-20261208/README.md",
           "docs/v4/evidence/management-reconciliation-20261208/README.md",
           "docs/v4/evidence/management-amendment-20261208/README.md",
-          "docs/v4/evidence/management-registration-20261208/README.md"
+          "docs/v4/evidence/management-registration-20261208/README.md",
+          "docs/v4/evidence/management-actual-registration-20261208/README.md"
         ]
       }
     },
@@ -5099,7 +5134,7 @@ publication身份/意图/终态、独立选择的评审原正文、实际提交�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "dd20595e45a56d7af5dded880571322fb7e77777da9ff3193d9e8c775463a7be",
+    "task_basis_sha256": "8ee8ea903e09f7d8858900ed686bf27e607aa292a06a55b5e6355b272df9bc64",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5184,7 +5219,8 @@ publication身份/意图/终态、独立选择的评审原正文、实际提交�
       "docs/v4/V4_WORK_PACKAGES.md#16115-2026-12-08纠正项目主线按管理用户旅程恢复计划与分工",
       "docs/v4/evidence/management-console-20261208/README.md",
       "docs/v4/evidence/management-amendment-20261208/README.md",
-      "docs/v4/evidence/management-registration-20261208/README.md"
+      "docs/v4/evidence/management-registration-20261208/README.md",
+      "docs/v4/evidence/management-actual-registration-20261208/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -5333,13 +5369,14 @@ publication身份/意图/终态、独立选择的评审原正文、实际提交�
           "docs/v4/evidence/management-proposal-20261208/README.md",
           "docs/v4/evidence/management-reconciliation-20261208/README.md",
           "docs/v4/evidence/management-amendment-20261208/README.md",
-          "docs/v4/evidence/management-registration-20261208/README.md"
+          "docs/v4/evidence/management-registration-20261208/README.md",
+          "docs/v4/evidence/management-actual-registration-20261208/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Same-source producer and original registration observation consistency verifier now pass20new methods author/independent after retained r1 failure. Execute one independently reviewed actual original-task registration through existing Lead tools/journals; return actual evidence to page, then responsibility confirmation and delivery checks. Supplied-data consistency is not authenticated remote registration.",
+        "minimum_unblock": "Actual first original-task advice registration and original Git/Issue3 receipt independently reconciled. Connect actual historical receipt to the existing management page, then responsibility confirmation and delivery checks. Advice recording is not worker assignment or acceptance; native runtime remains separately blocked.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Concrete reviewed same-source proposal, exact isolated preparation and original trusted publication/readback boundary; one original-identity registration if admitted. No new writer service or old-packet replay.",
+          "condition": "Exact source/presentation integration over actual original capture and bounded affected validation; no new publisher/service or inferred authority. Original HTTP generation/window unchanged.",
           "not_before": null
         },
         "task_ids": [
