@@ -3822,6 +3822,30 @@ Owner 要求的跨人员/账号总目标连续性经验已单独登记
 复用纲领、goal_refs/goal_review 和本账本；交接演练尚未运行，不新增另一任务状态源。
 SaaS 联调与通用 Agent Runtime 的目标关系作为脱敏案例，不能改写 V4 已批准的本轮范围。
 
+## 16.112 2026-12-08：先交付可访问网站，明确目标与时间
+
+Owner再次指出无法知道何时完成何种目标。Project Lead承认把底层guardian整改与本地入口
+可用性绑在一起，导致已有网页仍无运行地址。保持原WP-303/native-first-delivery，暂停新增
+guardian扩展，先恢复同一网站的只读服务。真实执行所需的24项准备测试和旧500ms失败保留，
+不把它们降级或虚报通过；它们不阻塞只读页面。既有完整本地网站交付授权继续有效，
+新网页服务生命周期与旧已到期的服务/任务批准分别记录，不修改旧窗口、不续任务授权。
+
+| 时间目标（2026-12-08 UTC+7） | 可验收结果 | 判定与限制 |
+|---|---|---|
+| 18:00 | 已实际验证的本地HTTP入口；原项目资源/任务/检查点和已有操作状态；明确历史合成数据、过期批准、缺失和未知；写操作禁用；重启保留原状态 | 读取原Store/volume，不建立新Store，不调用Worker/provider；不是静态截图，也不是完整任务执行验收 |
+| 18:30 | 完整任务流程逐步骤的实际已测结果、尚缺项、阻塞责任与后续工时 | 不以SOURCE GO/测试总数替代用户流程；Ubuntu可达及旧效果对账前，真实CLI闭环无可靠完成日期 |
+
+原先未经完整评估报出的16:30已向Owner当场纠正；18:00是交付目标，不是已完成事实。
+独立估计约3小时、作者初估4–6小时；实现/审测并行，以准确结果更新风险，不为赶时限跳过
+独立运行边界核验。到点必须明确达标或未达标、具体卡点与修订时间，不静默顺延。
+
+已确定最小技术改动：避开SyntheticConsoleApp._synchronize自动授权写入，复用已有
+open_fixture_console恢复组合，fixture/invoke关闭，proxy/backend/UI均只读。仅代理禁写不足。
+沿用原隔离容器/loopback proxy和原named volume，保留原过期任务授权、历史和unknown；
+准确源码/行为/运行域审查及实际状态对账先于激活。本地网站可用不等待Ubuntu或guardian。
+下一代网页服务最长24小时，期限由准确运行登记绑定，只约束网页服务，不修改任何任务期限。
+本轮是原授权内交付次序调整，非另开平台、发布、生产部署或新增费用。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -3921,13 +3945,13 @@ SaaS 联调与通用 Agent Runtime 的目标关系作为脱敏案例，不能改
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME native-first-delivery: frozen guardian canary r1 (03295773, SOURCE GO76ad9bd6) and sender addon50529a1e (SOURCE GO0dd3db22) are prepared, not activated. Prepare bounded isolated mock validation of14 canary +10 sender-binding methods (24 NOT_RUN); exact independent harness/input/domain review before imports, author run and independent rerun only if admitted. Reuse existing cached controller, no real guardian/SSH/case/provider effects or image pull. Real parent-death/gate/normal-completion still needs phase-specific independent review and actual original pidfd/EOF/reap/marker/500ms evidence; retained226909 failure is not cleared. Local route shows different subnet/default gateway, not remote reachability; original readonly SSH255/zero stdout and expired8d9e apply/remote Store unknown remain. Restore reachable network and independently reconcile original identities before installation continuation; no old observation replay/window renewal/replacement IDs. Original local18743 service is not listening; complete website remains undelivered. No new service, permission, model session, fees, main merge/release or Store acceptance. Preserve A01 and existing scheduler.",
+      "next_action": "Continue SAME native-first-delivery, prioritize Owner-visible local website under existing complete-local-site request/OD09. Target2026-12-08 18:00+07: same original project readonly HTTP service, real resource/task/checkpoint views, expired/missing/unknown clearly labeled, no task mutations, restart preserves original Store bytes. By18:30+07 report full journey actual results/gaps and revised estimate if needed; do not silently move deadlines. Existing two old service generations terminated at original deadlines; reconcile actual fixed Docker/cache/volume/writers before effects. Author prepares fixed readonly successor composition over existing open_fixture_console(fresh=False,fixture=None,invoke=None), no SyntheticConsoleApp._synchronize/dispatch/tick/auth injection; fixed proxy/backend/UI READ only. Independent exact source/behavior/harness/input/domain review and bounded validation before activation. Reuse original Store/named volume and existing isolated hosting/proxy mechanism; new webpage generation<=24h separately registered, never extend old service deadline or expired taskgrant, no replacement state or unknown IDs. Retain guardian/source/sender GO and24 NOT_RUN/old226909500ms failure; no new guardian expansion until webpage visible. Ubuntu remains different subnet/unreachable observation; no SSH replay or expired8d9e apply renewal. No provider/model session/permission/fees/main merge/release/Store acceptance. Preserve A01; no host candidate import.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
         "No synthetic evidence promoted to native acceptance"
       ],
-      "updated_at": "2026-12-08T07:23:48.035812+00:00",
+      "updated_at": "2026-12-08T07:39:15.768865+00:00",
       "blocked_reason": "",
       "progress": {
         "checkpoint": "72964620b9052804e6b870488f94e2925eef06ca",
