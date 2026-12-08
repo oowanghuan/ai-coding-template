@@ -4,17 +4,17 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
-### 当前交付总览（2026-12-08，优先阅读；依据 §16.115–119）
+### 当前交付总览（2026-12-08，优先阅读；依据 §16.115–120）
 
-**产品尚未达到 Lite Alpha。真实 V4 管理总览、提案与对账已交付，原台账修改准备已通过独立验证；实际登记、分派和验收回写闭环仍未交付。**
+**产品尚未达到 Lite Alpha。真实 V4 管理总览、提案与对账已交付，原台账修改准备、准确同源提案和登记材料一致性接口已通过独立验证；实际登记、分派和验收回写闭环仍未交付。**
 新静态入口为 [management.html](../../apps/resource-console/management.html)，随包加载真实原账本，
-总览作者及独立各24项Node+8组真实浏览器通过；提案新增15项Node+10组受影响浏览器各通过；对账新增18项Node+7条受影响浏览器各通过。本轮准确同源修改准备新增22项Python作者/独立各通过。原HTTP服务仍是历史合成项目，管理页未覆盖该服务。
+总览作者及独立各24项Node+8组真实浏览器通过；提案新增15项Node+10组受影响浏览器各通过；对账新增18项Node+7条受影响浏览器各通过。修改准备22项Python作者/独立各通过；同源提案/登记观察新增20项经修正后作者/独立各通过，首轮12通过8失败保留。原HTTP服务仍是历史合成项目，管理页未覆盖该服务。
 本阶段的用户结果是：明确目标和标准 → 拆成可验收工作 → 分配责任/执行资源 → 检查交付 → 推进下一项。
 下面六项按实际可用性汇报，不以有限任务集合、源码 GO 或测试数量计算产品完成百分比。
 
 | 能力 | 已有基础 | 用户仍不能完成的事 | 下一交付及责任 |
 |---|---|---|---|
-| 计划 | 纲领、唯一工作包账本、依赖和检查点；真实只读总览已可查 | 可生成提案并对照较新冻结版本；正式登记/回写尚未完成 | Lead 接准确原台账修改与实际登记回执，保留原来源 |
+| 计划 | 纲领、唯一工作包账本、依赖和检查点；真实只读总览已可查 | 可生成提案并对照较新冻结版本；正式登记/回写尚未完成 | Lead 沿原工具做一次准确评审后的真实登记与回读，保留原来源 |
 | 规范/标准 | 协议、任务正反验收、质量 Gate；页面可查原标准/证据引用 | 查看引用不等于完成独立交付检查 | 独立 Reviewer 核对原产物，Lead 接退回/检查结果入口，不新增一套规范 |
 | 拆工作目标 | goal_refs/requirement_refs、单文档任务草拟 | 自动生成引用 ID 不等于完成上位目标追溯；没有完整分解入口 | Lead 补目标→任务→验收的可核对关系；缺来源显示未关联 |
 | 分派工作 | Store claim/dispatch-next、排他认领；页面可查原责任角色 | 已有责任建议预览/导出；缺正式安排与确认，角色记录不证明人员已认领 | 接原提案/登记机制；不从浏览器授予执行权 |
@@ -4036,6 +4036,38 @@ before/after与CAS前置条件。过期/冲突/未知或旧版本提案拒绝，
 18:30 UTC+7检查点未按时报告，18:38已明确承认，当时22项尚未运行，不倒填完成时间。
 本次实际交付增量是修改准备及有限验证，不把源码、下载、测试数量当成用户完整交付。
 
+## 16.120 2026-12-08：当前来源提案与原登记观察校验交付
+
+原自然事件 `v4-continue:02f25d359bbc635becbc8760025aa462265be1458407eb0188a3e427e95f4acf`
+15:26:11 UTC实际到达原会话并由原helper ACK。Issue3完整11页306条与前轮逐条一致，
+发布前再全读仍无变化、pending0。ACK未算完成；未重新绑定会话或重置原激活/审批记录。
+
+源码 `7686d1cb0746606a89e7c12052151eab1e2a0ec2` 新增同源提案生成和原登记观察校验。
+生成器要求原commit、三层tree、完整账本原字节并重算Git对象身份，不接受旧提案重基参数。
+校验器重新调用已验修改准备器，核对父提交/准确文件内容及三层树中其他条目不变；绑定原
+publication身份/意图/终态、独立选择的评审原正文、实际提交观察、正文及Issue全分页回读。
+原read_count保持发布前计数，回读另列；评审选择绑定去掉自身评论引用避免自引用，后续登记
+再绑定完整选择及原评审正文。位置标记不自证身份或批准。未知、部分终态、冲突与过时显式保留。
+
+准确非作者SOURCE和交叉执行域审查后，r1原作者槽实际20项中12通过、8失败：全文标记计数
+把合法独立header和JSON字段中的同一标记误判重复，正常路径被提前拒绝；静态审查遗漏如实保留。
+39项边界检查通过、效果计数0、原测试对象停止/清理确认，r1独立槽未执行。原包和失败输出未改。
+最小修正为固定角色/header及唯一独立行，JSON引用仅作数据；原方法内增加重复/代码块/引用块
+伪标记负例，仍20方法。新r2准确复审后，作者15:42:01 UTC、独立15:42:26 UTC各20/20通过，
+各39项实际预检、16API/10audit为0、输入/临时目录/子进程守恒及清理均保留。
+未重跑旧22项或JS/浏览器全集。[准确原件、首轮失败与修正证据](evidence/management-registration-20261208/README.md)。
+
+原c301 Git原件与原P1下载是历史正向fixture；后续登记commit/评论/评审是明确合成的测试bytes，
+没有真实登记用户提案。成功输出仅为内部一致，所有registered/assigned/accepted及来源/评审
+真实性仍false；不能从caller布尔值、完整自制Git对象或下载推断远端真实性。接口已有面向页面的
+状态/下一步字段，但尚未接入页面或启用宿主写者，原冻结页面/HTTP/卷/期限均未变。
+
+下一段沿既有Lead工具与原锁/publication记录，准备一个具体原任务建议及独立准确评审，
+在准确隔离准备/真实写入/回读边界审查通过后，受控执行原身份的一次登记。不开新通用PMO或
+写入服务，不扩执行授权、分派或验收范围。真实采集与回执呈现、责任确认、交付检查仍需完成。
+原console-attention继续ready/in_progress，其余31项、native网络/未知/失败及原轮询保留；
+完整管理闭环、Alpha与#15连续完整交付仍未验收。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4290,7 +4322,7 @@ before/after与CAS前置条件。过期/冲突/未知或旧版本提案拒绝，
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME console-attention toward actual original-ledger registration. SOURCE-only integrate a bounded current-source proposal and actual-readback validation path over accepted prepare_amendment: consume externally verified exact original Git ledger bytes/revision and real reviewed selections; show a genuinely same-source proposal instead of silently rebasing the old c301 export. Bind actual registered commit parent/file bytes, original publication journal/comment body/readback and proposal/selection/review identities; no receipt from preview/download or a caller boolean. Preserve original single-writer/lock/unknown reconciliation and installed continuation validation seam; no new PMO store or product Store replacement. Keep conflict, expired source, partial push/comment and unknown outcomes visible without retry/regrant. Obtain exact non-author SOURCE review then separately reviewed affected isolated validation before candidate imports. This item does not activate a host writer/service or publish user proposal automatically; actual controlled registration requires the exact reviewed original journal path. Preserve original HTTP generation/volume/window, native blocked network/unknowns and failures, scheduler and approvals. No SSH/provider/new model session/permissions/fees/main merge/release. Carry through actual receipt presentation, responsibility confirmation and delivery check; preparation alone does not complete the management journey.",
+      "next_action": "Continue SAME console-attention with one concrete original-task registration through the EXISTING trusted Lead Git/Issue3 workflow, not another generic writer/service. Prepare a bounded actual current-source capture and a concrete goal/responsibility suggestion under the existing charter; no new authorization, worker assignment or acceptance widening. Reconcile complete Issue3/Git/original publication unknowns and freeze original ledger bytes/revision, intended exact amendment, selected changes and independent review subject before effects. Keep candidate preparation/verification in an exactly reviewed isolated domain; no credentialed-host candidate import. Obtain non-author exact input/capture/output/publication-boundary review; then perform only the reviewed original-identity Git/Issue registration through existing trusted tools and journals, rechecking source CAS under original writer/lock. Preserve intent/raw outcomes and actual commit parent/tree/blob, original review/comment/full-pages readback; unknown stops without resend, replacement identity, rebase or renewal. Feed independently checked actual readback into the bounded verifier and prepare truthful page receipt presentation; no success inferred from consistency flags, preview or download. If no concrete reviewed proposal or exact domain exists, retain explicit preparation/blocking evidence, not fabricated registration. Do not activate a generic host writer or change the original HTTP service/volume/window in this item; no SSH/provider/new model session/permissions/fees/main merge/release. Responsibility confirmation and delivery check remain after actual registration; preserve native network/unknowns and all failed scopes.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4298,11 +4330,11 @@ before/after与CAS前置条件。过期/冲突/未知或旧版本提案拒绝，
         "Accurately sourced V4 goal-to-task/responsibility/acceptance/evidence/next-action view; no synthetic Store or task-count percentage presented as project completion",
         "Explicit missing/stale/conflict handling and original authority preserved; readonly view does not imply management write-loop or Alpha acceptance"
       ],
-      "updated_at": "2026-12-08T11:43:54.017747+00:00",
+      "updated_at": "2026-12-08T15:43:52.276039+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "42fbf350d815c63af2adf3f0b4e46b7e87b95b5b",
-        "milestone": "Fixed same-source amendment preparation delivered: independently reviewed source and exact isolated harness; author/independent22purePython cases each passed with39preflight, inputs unchanged and cleanup confirmed. Full-ledger/revision/proposal/selected changes bound; only open-task selected criteria append, other31tasks/authorization/budgets unchanged. Prepared bytes/CAS/readback expectations are not actual registration, assignment or receipt. Historical c301 fixture is not current authority. No unchanged JS/browser suites rerun.",
+        "checkpoint": "7686d1cb0746606a89e7c12052151eab1e2a0ec2",
+        "milestone": "Current-source Git-byte proposal producer and original registration observation verifier delivered. Exact non-author source and cross-author isolated domain review; r1 actual12pass8fail false marker refusal preserved, minimal fixed-header correction then r2 author/independent20methods each PASS with39preflight/cleanup. Raw commit/tree/blob plus unchanged off-path entries, original journal/review/comment/all-pages bindings checked. Internal consistency never authenticates remote registration/approval; webpage and actual writer not activated. Original22/JS/browser suites not rerun.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -4313,7 +4345,8 @@ before/after与CAS前置条件。过期/冲突/未知或旧版本提案拒绝，
           "docs/v4/evidence/management-console-20261208/README.md",
           "docs/v4/evidence/management-proposal-20261208/README.md",
           "docs/v4/evidence/management-reconciliation-20261208/README.md",
-          "docs/v4/evidence/management-amendment-20261208/README.md"
+          "docs/v4/evidence/management-amendment-20261208/README.md",
+          "docs/v4/evidence/management-registration-20261208/README.md"
         ]
       }
     },
@@ -5032,7 +5065,7 @@ before/after与CAS前置条件。过期/冲突/未知或旧版本提案拒绝，
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "18c5c5f59dc8b341785c4dfc2a11e0463df629bef79a2919a6eb83c072bbec8e",
+    "task_basis_sha256": "dd20595e45a56d7af5dded880571322fb7e77777da9ff3193d9e8c775463a7be",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5116,7 +5149,8 @@ before/after与CAS前置条件。过期/冲突/未知或旧版本提案拒绝，
       "docs/v4/evidence/guardian-canary-sender-validation-20261208/README.md",
       "docs/v4/V4_WORK_PACKAGES.md#16115-2026-12-08纠正项目主线按管理用户旅程恢复计划与分工",
       "docs/v4/evidence/management-console-20261208/README.md",
-      "docs/v4/evidence/management-amendment-20261208/README.md"
+      "docs/v4/evidence/management-amendment-20261208/README.md",
+      "docs/v4/evidence/management-registration-20261208/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -5264,13 +5298,14 @@ before/after与CAS前置条件。过期/冲突/未知或旧版本提案拒绝，
           "docs/v4/evidence/management-console-20261208/README.md",
           "docs/v4/evidence/management-proposal-20261208/README.md",
           "docs/v4/evidence/management-reconciliation-20261208/README.md",
-          "docs/v4/evidence/management-amendment-20261208/README.md"
+          "docs/v4/evidence/management-amendment-20261208/README.md",
+          "docs/v4/evidence/management-registration-20261208/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Reviewed same-source amendment preparation now has author/independent22pure contract passes. Complete genuinely current-source proposal, exact actual publication/readback validation and controlled original-ledger registration; then responsibility confirmation and delivery checks. Prepared bytes are not registration or native acceptance.",
+        "minimum_unblock": "Same-source producer and original registration observation consistency verifier now pass20new methods author/independent after retained r1 failure. Execute one independently reviewed actual original-task registration through existing Lead tools/journals; return actual evidence to page, then responsibility confirmation and delivery checks. Supplied-data consistency is not authenticated remote registration.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Exact same-source producer and actual commit/Issue readback consumer with original journal/unknown handling; then reviewed controlled registration. Native network/unknown effects separately reconciled when reachable.",
+          "condition": "Concrete reviewed same-source proposal, exact isolated preparation and original trusted publication/readback boundary; one original-identity registration if admitted. No new writer service or old-packet replay.",
           "not_before": null
         },
         "task_ids": [

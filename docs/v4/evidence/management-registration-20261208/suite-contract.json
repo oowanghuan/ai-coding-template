@@ -1,0 +1,33 @@
+{
+  "format": "v4-management-registration-contract/1",
+  "count": 20,
+  "suites": [
+    {
+      "module": "test_management_registration",
+      "cls": "ManagementRegistrationTests",
+      "path": "tests/console/test_management_registration.py",
+      "methods": [
+        "test_bounded_raw_json_duplicate_keys_and_malformed_objects_fail_without_dump",
+        "test_branch_repository_or_remote_advance_is_not_current_success",
+        "test_comment_author_issue_url_identity_and_body_must_match_original_capture",
+        "test_commit_parent_tree_path_type_and_duplicate_entries_are_not_hash_only",
+        "test_complete_captures_prove_only_internal_consistency_not_registration_authority",
+        "test_complete_page_shape_duplicate_ids_and_missing_original_comments_rejected",
+        "test_exact_body_hash_and_all_pages_raw_hash_are_different_bindings",
+        "test_historical_read_count_is_not_the_later_readback_comment_count",
+        "test_input_capture_and_returned_proposal_never_share_mutable_state",
+        "test_non_self_referential_review_subject_and_raw_original_review_are_required",
+        "test_original_publication_identity_and_intent_must_survive_terminal_journal",
+        "test_producer_does_not_accept_old_proposal_as_advice_or_rebase_it",
+        "test_producer_matches_actual_p1_download_from_complete_historical_git_objects",
+        "test_producer_refuses_future_stale_invalid_time_and_arbitrary_advice_keys",
+        "test_producer_requires_raw_commit_tree_and_blob_not_boolean_hash_claims",
+        "test_review_before_preparation_intent_before_comment_and_capture_time_are_checked",
+        "test_unknown_posting_and_incomplete_journals_never_succeed_or_authorize_retry",
+        "test_unrelated_tree_entry_change_is_not_a_fixed_ledger_amendment",
+        "test_verifier_reconstructs_amendment_and_refuses_stale_or_tampered_proposal",
+        "test_wrong_after_blob_content_with_valid_git_objects_refuses"
+      ]
+    }
+  ]
+}

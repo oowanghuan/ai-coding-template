@@ -1,0 +1,18 @@
+{
+  "format": "v4-management-registration-lossless-corrections/1",
+  "reason": "Preserve original unified diff bytes in JSON strings so blank context lines do not introduce trailing whitespace in the public Git change. Original private diff files remain unchanged.",
+  "entries": [
+    {
+      "name": "registration-source-correction.diff",
+      "original_bytes": 921,
+      "original_sha256": "bdad661fc900ebf2185178f4e7d5dc5dfd6f89440b883e3e9649aa70ac33de4b",
+      "raw_diff_utf8": "--- r1/inputs/framework/local/management_registration.py\n+++ r2/inputs/framework/local/management_registration.py\n@@ -276,7 +276,8 @@\n             body = raw_body.decode('utf-8')\n         except UnicodeError:\n             raise amendment.AmendmentError('comment_encoding') from None\n-        _need(body.startswith('[Project Lead \u00b7 \u610f\u89c1\u5904\u7406]\\n') and body.count(packet['marker']) == 1, 'comment_role_or_marker')\n+        header = '[Project Lead \u00b7 \u610f\u89c1\u5904\u7406]\\n\\n' + packet['marker'] + '\\n\\n'\n+        _need(body.startswith(header) and body.splitlines().count(packet['marker']) == 1, 'comment_role_or_marker')\n         _need(intent.get('body_sha256') == _sha(raw_body) and final.get('body_sha256') == _sha(raw_body), 'comment_body_hash')\n         _need(body.count(BIND_BEGIN) == body.count(BIND_END) == 1, 'comment_binding_count')\n         start, end = body.index(BIND_BEGIN) + len(BIND_BEGIN), body.index(BIND_END)\n"
+    },
+    {
+      "name": "registration-test-correction.diff",
+      "original_bytes": 1041,
+      "original_sha256": "bbdbcfaab0c61704ac0646c679cd271896569c0a4b989ffe1497d11146ecfa3a",
+      "raw_diff_utf8": "--- r1/inputs/tests/console/test_management_registration.py\n+++ r2/inputs/tests/console/test_management_registration.py\n@@ -279,6 +279,16 @@\n         f = self.fixture()\n         f[3]['comment_body_raw'] += b'\\nchanged'\n         self.refuse(f, 'comment_body_hash')\n+        # The header is one standalone record; the same marker inside JSON is data.\n+        for wrapper in ('duplicate', 'fence', 'quote'):\n+            f = self.fixture()\n+            marker = json.loads(f[3]['intent_raw'])['marker']\n+            body = f[3]['comment_body_raw'].decode()\n+            replacement = {'duplicate': marker + '\\n' + marker + '\\n\\n',\n+                           'fence': '```\\n' + marker + '\\n```\\n\\n',\n+                           'quote': '> ' + marker + '\\n\\n'}[wrapper]\n+            f[3]['comment_body_raw'] = body.replace(marker + '\\n\\n', replacement, 1).encode()\n+            self.refuse(f, 'comment_role_or_marker')\n \n     def test_complete_page_shape_duplicate_ids_and_missing_original_comments_rejected(self):\n         f = self.fixture()\n"
+    }
+  ]
+}
