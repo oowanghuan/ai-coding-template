@@ -4,6 +4,30 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
+### 当前交付总览（2026-12-08，优先阅读；依据 §16.115）
+
+**产品尚未达到 Lite Alpha。当前管理工作台未交付；可访问页面仅为历史合成项目只读视图。**
+本阶段的用户结果是：明确目标和标准 → 拆成可验收工作 → 分配责任/执行资源 → 检查交付 → 推进下一项。
+下面六项按实际可用性汇报，不以有限任务集合、源码 GO 或测试数量计算产品完成百分比。
+
+| 能力 | 已有基础 | 用户仍不能完成的事 | 下一交付及责任 |
+|---|---|---|---|
+| 计划 | 纲领、唯一工作包账本、依赖和检查点 | 页面看不到总目标、阶段计划、优先级及剩余缺口 | Lead 将原账本投影到管理总览；保留来源和观察时间 |
+| 规范/标准 | 协议、任务正反验收、质量 Gate 和签认规则 | 无法沿任务查清适用标准、结论与缺失证据 | Lead 展示原标准/证据引用；独立 Reviewer 核对，不新增一套规范 |
+| 拆工作目标 | goal_refs/requirement_refs、单文档任务草拟 | 自动生成引用 ID 不等于完成上位目标追溯；没有完整分解入口 | Lead 补目标→任务→验收的可核对关系；缺来源显示未关联 |
+| 分派工作 | Store claim/dispatch-next、排他认领及资源门禁 | 缺责任安排与确认结果的管理旅程；按 ID 遍历不是项目优先级 | 先展示原责任与未分配项，后接原提案/登记机制；不从浏览器授予执行权 |
+| 检查交付 | 原提交回执、导出、collector/Gate、签认组件 | 缺待审→检查标准→退回/通过→下一步的完整入口 | 独立 Reviewer 检查交付，Lead 处理退回和推进；提交不等于验收 |
+| 推进计划 | 原轮询、continuation、lifecycle 与检查点 | #15 连续无人干预交付未验；本地可做工作被远端阻塞遮住 | Lead 分离本地管理产品工作和 Ubuntu 运行阻塞，按真实产物更新状态 |
+
+当前优先顺序：**原管理工作台的真实账本投影 → 任务提案/责任安排/交付检查闭环 → 实际 Worker 执行联通**。
+三个方向可在条件满足时并行，不要求先完成所有底层保护工作才展示计划与责任。
+真实运行仍保留原停止保护、未知效果和网络阻塞；不降低验收条件。原 guardian 已完成规则验证不重复扩测。
+`wp303-console-attention` 接续本地 SOURCE 工作；`wp303-native-first-delivery` 的实际运行后继仍 blocked。
+下一报告检查点为 **2026-12-08 18:30 UTC+7**：报告管理总览的具体实现/独立复核状态、可访问性及剩余项，
+未交付必须明确写未交付。该时间是进度检查点，不是完整管理闭环或 Alpha 的虚假完成承诺。
+
+以下为此前阶段导航快照；后续事实以本总览及 §16 最新增量为准，旧 NOT_RUN/阻塞结论不自动覆盖后来准确验证。
+
 当前写者为 huans-mbp-m5 的 Project Lead。2026-12-03 16:39 UTC已停用旧机入口，
 16:54 UTC完成全量校验、新绑定及原15分钟轮询恢复，16:55首自然周期成功。
 Owner明确授权全面接管、启用轮询和#15目标型持续推进，见OD-10、§16.43–44及
@@ -3879,6 +3903,40 @@ queued，实际模型08:25:35 ACK与后续执行分别保留。原14 canary+10 s
 然后核原写者/安装/Store/原capture/运行环境与未知效果；准确独立审查后续做，不重放已用观察槽
 或过期包，不换身份掩盖unknown，无需重复一般业务授权。原轮询继续保留，等待真实状态变化。
 
+## 16.115 2026-12-08：纠正项目主线，按管理用户旅程恢复计划与分工
+
+Owner 本轮指出重点应为计划、规范、目标拆分、分派、检查交付和推进，而当前无法判断整体进展。
+Lead 重新全分页读取 Issue #3 共301条（截至7511218473），核对纲领、OD-09/10/11、#16、
+intake/Store/lifecycle/console 实现，并由既有独立复核者进行只读能力审计。
+结论：已有组件，但尚未组成用户可操作的研发组织管理闭环；不能用历史合成只读页面代替交付。
+
+Advisor 的原要求并非“无限补测试”：
+[7425210907](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7425210907)
+要求每轮先对账目标、关键路径和真实解阻，区分有限任务集合与整个项目；目标未完成但 ready=0
+时查找可行路径或证明合法等待，且不制造任务/重复测试。
+[7496798052](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7496798052)
+明确已有协议交互无需重复验证，下一步对齐原安装回执、真实工程成果与独立质量结果。
+此前技术意见已有处理记录，但 Lead 没有充分落实目标级排期、分工和可见交付，这一责任不转给 Advisor 或 Owner。
+
+本轮更正已有 `wp303-console-attention` 的下一步：复用原前端，SOURCE-only 制作真实 V4 账本的
+单向只读管理投影；原 `V4_WORK_PACKAGES.md` 仍是唯一人工任务权威，Issue #3 仍为事件源。
+使用精确冻结的公开来源、版本与观察时间；不把 V4 Markdown 账本伪装成 synthetic Store，
+不把两类数据混入同一个项目，不建立新的 PMO 数据库或自动写入回路。
+展示总目标/阶段、任务的目标贡献、责任、状态、依赖阻塞、标准/证据和下一动作；缺失字段明确缺失，
+27 个局部 done 不转换成产品完成率；Owner/Lead/Worker/Reviewer 职责与实际账号、会话分别表达。
+只读总览之后仍需原任务提案、责任安排、结果回写与交付检查旅程，不能把总览当闭环完成。
+
+| 工作线 | 当前动作和责任 | 可核验完成条件 | 阻塞与下一检查 |
+|---|---|---|---|
+| 管理总览（P0） | Lead 集成原账本/前端；既有独立 Reviewer 核对来源和状态语义 | 能从真实项目目标追到任务、责任、标准、证据及下一步；无伪造总体完成度 | 源码工作不依赖 Ubuntu；变更后的运行包需准确独立审查；18:30 UTC+7报告实际状态 |
+| 管理操作闭环（P1） | Lead 在原 intake/Store 或项目现有账本路径接任务提案、分工和交付检查；不得混用两个权威 | 原请求/决定/责任/验收结论可追溯，退回后有明确后继，Owner无需拼组件 | 先固定P0来源与接口，再给实现估时；本轮未宣布已实现或运行准入 |
+| 真实 Worker 交付（并行条件线） | Lead 核原网络、旧效果和执行保护；独立 Reviewer 验实际原件 | 原前端→真实CLI→独立质量→受控提交→恢复完整通过 | 当前跨网可达未证；原226909、expired8d9e及unknown保留，不重放；有可达路径后检查 |
+
+本次只有优先级、能力总账和已授权任务接续的变更，不宣称新增产品实现或测试通过。
+原32项中仅 console-attention 恢复 ready/in_progress；另31项原字节语义、授权、预算、期限、
+实际服务与原卷不变，native-first-delivery 保持 blocked。目标仍 incomplete，#15/#16 和 Alpha 均未关闭。
+该 ready 来自已确认的管理产品缺口和 Owner 最新重点，不能用于重复已完成 guardian 测试或制造续做进展。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4127,27 +4185,32 @@ queued，实际模型08:25:35 ACK与后续执行分别保留。原14 canary+10 s
     {
       "id": "wp303-console-attention",
       "wp_id": "WP-303",
-      "status": "blocked",
-      "state": "blocked",
+      "status": "ready",
+      "state": "in_progress",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Preserve exact UI source and all environment failures; resume author/non-author tests only after a valid independently reviewed isolation boundary. No candidate execution in failed M5 profile, no B replay/extra container/provider.",
+      "next_action": "Owner priority correction in ledger16.115: SOURCE-only extend the EXISTING resource console with a separate explicitly sourced readonly V4 management view over frozen original public work ledger/charter/acceptance references. Reuse original task; no new PMO Store and never mislabel Markdown authority as synthetic Store or live worker data. Show overall goal/stage, goal contribution, task responsibility/state/dependencies/blockers, acceptance/evidence gaps and next action; preserve unknown/missing/stale/conflicting data and distinguish proposed/assigned/implemented/reviewed/accepted. No overall percentage from27done. Lead owns planning and assignment; independent Reviewer checks source truth and exact diff. Prepare meaningful projection/UI cases and exact non-author SOURCE review; run changed candidate only after separately reviewed exact isolated input/harness/domain, no host imports. No changes to running historical website/generation/volume/window, SSH/native guardian/provider or permissions/fees/main merge/release. Native-first-delivery remains blocked on original network/effect reconciliation. No guardian test expansion. Report actual implementation and availability at2026-12-08 18:30+07, not promised Alpha completion. After readonly view, continue original proposal/assignment/review-result workflow; readonly view alone is not management acceptance.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
-        "Non-author exact-source review and independent edge-case verification; browser layout explicitly unverified"
+        "Non-author exact-source review and independent edge-case verification; browser layout explicitly unverified",
+        "Accurately sourced V4 goal-to-task/responsibility/acceptance/evidence/next-action view; no synthetic Store or task-count percentage presented as project completion",
+        "Explicit missing/stale/conflict handling and original authority preserved; readonly view does not imply management write-loop or Alpha acceptance"
       ],
-      "updated_at": "2026-12-07T00:20:00.858846+00:00",
-      "blocked_reason": "Project Lead: bounded original localhost resource projection/volume upgrade and deadline stop are now independently observed. Full console still needs real Ubuntu CLI first-task and Linux independent quality/Gate; capsule builder/mock validation is complete but is not protected receipt/case runtime admission. Original failed M5/B1 remain preserved.",
+      "updated_at": "2026-12-08T09:03:49.665432+00:00",
+      "blocked_reason": "",
       "progress": {
-        "checkpoint": "3c3bf1019063dc10e196c778510d29259f0981e4",
-        "milestone": "Advisor missing/malformed blocker detail contradiction corrected; 4 full detail cases prepared/not_run, exact source reviewed; runtime remains BLOCKED",
+        "checkpoint": "7bd975bfcb3c6955c5a88e8369d8074d08a8f87c",
+        "milestone": "Owner priority audit and independent read-only capability audit identify missing end-to-end management workflow. Existing source has intake/claim/dispatch/Gate pieces; actual page is historical synthetic readonly, not V4 management. Concrete local SOURCE successor registered; no new implementation/test pass claimed. Native runtime blocked separately.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
-          "docs/v4/evidence/console-flow-20261204/README.md"
+          "docs/v4/evidence/console-flow-20261204/README.md",
+          "docs/v4/V4_WORK_PACKAGES.md#16115-2026-12-08纠正项目主线按管理用户旅程恢复计划与分工",
+          "docs/v4/V4_CHARTER.md",
+          "docs/v4/evidence/local-readonly-website-20261208/README.md"
         ]
       }
     },
@@ -4866,7 +4929,7 @@ queued，实际模型08:25:35 ACK与后续执行分别保留。原14 canary+10 s
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "dcdb83d4e6a197c20b251d9e10236792556d13250a0679275140ee9c1b965b8f",
+    "task_basis_sha256": "ed80837d2527215169e101080d458e828d9f90821740bd2d895bbf726cb18655",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -4947,7 +5010,8 @@ queued，实际模型08:25:35 ACK与后续执行分别保留。原14 canary+10 s
       "docs/v4/evidence/native-original-flow-20261208/README.md",
       "docs/v4/evidence/native-namespace-fixes-20261208/README.md",
       "docs/v4/evidence/local-readonly-website-20261208/README.md",
-      "docs/v4/evidence/guardian-canary-sender-validation-20261208/README.md"
+      "docs/v4/evidence/guardian-canary-sender-validation-20261208/README.md",
+      "docs/v4/V4_WORK_PACKAGES.md#16115-2026-12-08纠正项目主线按管理用户旅程恢复计划与分工"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
