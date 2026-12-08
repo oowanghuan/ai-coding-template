@@ -1,0 +1,24 @@
+{
+  "format": "v4-management-followup-validation-contract/1",
+  "node_cases": [
+    "bundled_original_receipt_is_historical_recorded_advice_with_advanced_source",
+    "recorded_advice_has_readonly_followup_without_assignment_or_acceptance",
+    "any_raw_byte_change_is_not_blessed_by_caller_recomputed_hash",
+    "forged_authority_and_completion_claims_cannot_enter_recorded_advice",
+    "partial_or_malformed_receipt_has_no_success_state",
+    "missing_receipt_and_wrong_original_task_are_explicit",
+    "oversized_or_nonstring_receipt_is_bounded_and_refused",
+    "same_revision_changed_fragment_or_ledger_hash_cannot_be_current_source",
+    "different_project_revision_or_source_url_cannot_inherit_the_receipt",
+    "stale_future_and_invalid_source_times_fail_without_refresh",
+    "deterministic_readonly_result_never_mutates_inputs_or_uses_external_effects",
+    "missing_crypto_does_not_downgrade_hash_verification_to_a_boolean",
+    "actual_followup_preserves_original_bundle_and_binds_limited_five_criteria",
+    "followup_missing_tampered_forged_or_future_never_leaks_a_success_card"
+  ],
+  "browser_cases": [
+    "actual_followup_original_refs_and_five_criteria",
+    "missing_tampered_followup_has_no_success_card",
+    "async_followup_clear_and_historical_handoff"
+  ]
+}

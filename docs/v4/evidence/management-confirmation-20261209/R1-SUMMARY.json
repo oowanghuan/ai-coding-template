@@ -1,0 +1,454 @@
+{
+  "format": "v4-management-followup-observed-run/1",
+  "role": "author",
+  "version": "r1",
+  "journal_sha256": "512f223be9945fd92b632f3a0f77a201b7c4d5e93f23b6b4b7acf2ea92aa23ff",
+  "raw_stdout_sha256": "c2491009f3f0cfc9d2f796a58eb09a4d6555dfe0c94d931364b6de1b60d2c627",
+  "state": "failed",
+  "tests_passed": false,
+  "cleanup_confirmed": true,
+  "stopped_observed": true,
+  "cleanup": {
+    "v4-management-followup-validation-r1-20261208-author": {
+      "cid": "6232d5c8fc889830cb4f44dc04508ea108370d1e56cea6fd4160a350735c1e7c",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-management-followup-validation-r1-20261208-author-input": {
+      "cid": "67e5ae54d9fa7d96456d81b0ee9659e944dfc80a856c98cace81b09caa0eb5d0",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:3e1534f612824e0c1f24391a8041b2756ca7bd8786073297388e3ae6d1ff13aa",
+      "removed": true
+    }
+  },
+  "result": {
+    "bounded_error_message": "followup_dialog_overflow",
+    "browser_actual_now": "2026-12-08T17:52:45.057071+00:00",
+    "browser_closed": true,
+    "browser_version": "156.0.8078.4",
+    "chromium_inner_sandbox_enabled": false,
+    "cleanup_confirmed": true,
+    "download_count": 0,
+    "engineering_accepted": false,
+    "error_type": "AssertionError",
+    "expected": [
+      "actual_followup_original_refs_and_five_criteria",
+      "missing_tampered_followup_has_no_success_card",
+      "async_followup_clear_and_historical_handoff"
+    ],
+    "failure_stage": "actual_followup_original_refs_and_five_criteria",
+    "followup_coverage_observed": [
+      "1. Conservative snapshot facts and unknown handling, no credentials/payload or execution grants\n\n仅本次固定回执范围通过\n\n已观察：\n\nFixed bundled original public evidence and immutable source pin; explicit original/history/current frozen source distinction.\nMissing/partial/tampered receipt and unavailable WebCrypto fail without success. Readonly/no-assignment/no-acceptance/no-execution-authority flags maintained.\n\n尚未证明：\n\nFresh remote or current branch authenticity from browser hash alone.\nAdmission of a general executor, private credentials or unreviewed payload.",
+      "2. Actual Store.inspect projection and affected import/clear/detail flows under existing A01\n\n本次未评估\n\n已观察：\n\nThis delivery is a separate original V4-ledger receipt projection; it does not call or mutate Store.inspect or original synthetic Store.\n\n尚未证明：\n\nCurrent Store.inspect/import/clear behavior or native A01 worker runtime through this receipt test suite.\nEarlier Store/browser GO is not promoted to this slice or whole-task acceptance.",
+      "3. Non-author exact-source review and independent edge-case verification; browser layout explicitly unverified\n\n仅准确源码与已列测试通过\n\n已观察：\n\nNon-author product SOURCE review and Root cross-review of reviewer-authored external harness/input/domain.\nOriginal r3 author and independent each12Node methods+9realChromium groups;39preflight checks each, exact input preservation and cleanup.\nOne1280x1000 actual screenshot visually inspected;320px page/dialog overflow case passed.\n\n尚未证明：\n\nGeneral browser layout, accessibility, all viewports or expert design acceptance. The original criterion is not silently rewritten.\nR1 UnicodeURL harness failure and R2 heldPromise attach timeout remain failures; no intermediate R2PASS invented.",
+      "4. Accurately sourced V4 goal-to-task/responsibility/acceptance/evidence/next-action view; no synthetic Store or task-count percentage presented as project completion\n\n仅所选原任务回执视图通过\n\n已观察：\n\nSelected wp303-console-attention displays actual goal/responsibility advice, original owner role, acceptance/evidence references and next Lead/Reviewer handling duties.\nProposal f743, registration d627, current frozen d967, original review/comment links and hashes independently bound. Synthetic Store and task-count percentage are not substituted for this original management record.\n\n尚未证明：\n\nComplete project-wide goal decomposition, concrete worker assignment or an automatically advancing plan.\nFormal upstream goal links absent in the original ledger are not manufactured by the displayed advice.",
+      "5. Explicit missing/stale/conflict handling and original authority preserved; readonly view does not imply management write-loop or Alpha acceptance\n\n仅固定输入拒绝与历史待处理材料行为通过\n\n已观察：\n\nExplicit missing/partial/conflict/stale/unavailable-crypto handling; actual async close/reselection/source-drift rejection.\nResponsibility and delivery handoffs retain original source/receipt identities and explicitly remain unsubmitted/unassigned/unauthorized/unaccepted text.\nOne affected proposal/comparison regression uses the refreshed snapshot and retains invalidation guard.\n\n尚未证明：\n\nActual responsibility confirmation or delivery adjudication returned to the page by that historical742fbfa build.\nManagement write-loop, whole WP303 acceptance, LiteAlpha or S15 autonomous delivery."
+    ],
+    "followup_fields_observed": "实际承担者 / 原角色\nCurrent authorized Project Lead / root / Project Lead\n责任确认\nCONFIRMED_EXISTING_LEAD_RESPONSIBILITY\n独立有限检查\nGO_LIMITED_HISTORICAL_RECEIPT_PRESENTATION\n确认 / 检查时间\n2026-12-08T17:27:57.275353+00:00\n2026-12-08T17:28:29.285841+00:00\n原发布观察 / 独立读回时间\n2026-12-08T17:38:52.742976+00:00\n2026-12-08T17:40:47.089919+00:00\n实际记录提交\nebbdc0ac0119a14241e1c6f0e68ddca262e84102\n本次检查的历史页面源码\n742fbfa6a060fb4fc335bd5e37bd94908ea8f33e\nLead 确认 / 独立检查 SHA256\n9d050032a0439ac9a3ed4a6d5032bac82e5bdce134e39542862d19579736a3ce\n0b5f14973061bd3a2ab177f99f84c489eb5ab13d7ecf6535eb2ecf5030bd132b",
+    "followup_original_refs_verified": true,
+    "format": "v4-management-followup-validation-result/1",
+    "host_service_started": false,
+    "input_hashes_unchanged": true,
+    "node": {
+      "cases": [
+        "bundled_original_receipt_is_historical_recorded_advice_with_advanced_source",
+        "recorded_advice_has_readonly_followup_without_assignment_or_acceptance",
+        "any_raw_byte_change_is_not_blessed_by_caller_recomputed_hash",
+        "forged_authority_and_completion_claims_cannot_enter_recorded_advice",
+        "partial_or_malformed_receipt_has_no_success_state",
+        "missing_receipt_and_wrong_original_task_are_explicit",
+        "oversized_or_nonstring_receipt_is_bounded_and_refused",
+        "same_revision_changed_fragment_or_ledger_hash_cannot_be_current_source",
+        "different_project_revision_or_source_url_cannot_inherit_the_receipt",
+        "stale_future_and_invalid_source_times_fail_without_refresh",
+        "deterministic_readonly_result_never_mutates_inputs_or_uses_external_effects",
+        "missing_crypto_does_not_downgrade_hash_verification_to_a_boolean",
+        "actual_followup_preserves_original_bundle_and_binds_limited_five_criteria",
+        "followup_missing_tampered_forged_or_future_never_leaks_a_success_card"
+      ],
+      "count": 14,
+      "effects": {
+        "fetch": 0,
+        "storage": 0,
+        "worker": 0
+      },
+      "exit_code": 0,
+      "failed": 0,
+      "format": "v4-management-receipt-tests/1",
+      "node_sha256": "c8c5721679d8d1a09e9987e345d5f9a64899bb85f7a384783ba8a93e6e62348a",
+      "output_truncated": false,
+      "passed": 14,
+      "sourceHashes": {
+        "model": "8331e3d2bf60613b9b2ec9ef0f219c016c4b26d982d4650af77e148d3096f20a",
+        "receipt": "f3a65347c8041f4a3ec7859b9c341d1760125b8b9775bb134b5b590875cd1419",
+        "receipt-data": "904519f607f3641af9fc416da8ad952ce4bf014f31bbe77fc83cf598e1c487f1",
+        "snapshot": "73b08c12631549863a25aaa813f74c8e14a0697e0df8c7a2d519b47f6f5e2ce0"
+      },
+      "stderr": "",
+      "stdout": "{\"format\":\"v4-management-receipt-tests/1\",\"count\":14,\"passed\":14,\"failed\":0,\"cases\":[{\"name\":\"bundled_original_receipt_is_historical_recorded_advice_with_advanced_source\",\"passed\":true},{\"name\":\"recorded_advice_has_readonly_followup_without_assignment_or_acceptance\",\"passed\":true},{\"name\":\"any_raw_byte_change_is_not_blessed_by_caller_recomputed_hash\",\"passed\":true},{\"name\":\"forged_authority_and_completion_claims_cannot_enter_recorded_advice\",\"passed\":true},{\"name\":\"partial_or_malformed_receipt_has_no_success_state\",\"passed\":true},{\"name\":\"missing_receipt_and_wrong_original_task_are_explicit\",\"passed\":true},{\"name\":\"oversized_or_nonstring_receipt_is_bounded_and_refused\",\"passed\":true},{\"name\":\"same_revision_changed_fragment_or_ledger_hash_cannot_be_current_source\",\"passed\":true},{\"name\":\"different_project_revision_or_source_url_cannot_inherit_the_receipt\",\"passed\":true},{\"name\":\"stale_future_and_invalid_source_times_fail_without_refresh\",\"passed\":true},{\"name\":\"deterministic_readonly_result_never_mutates_inputs_or_uses_external_effects\",\"passed\":true},{\"name\":\"missing_crypto_does_not_downgrade_hash_verification_to_a_boolean\",\"passed\":true},{\"name\":\"actual_followup_preserves_original_bundle_and_binds_limited_five_criteria\",\"passed\":true},{\"name\":\"followup_missing_tampered_forged_or_future_never_leaks_a_success_card\",\"passed\":true}],\"effects\":{\"fetch\":0,\"storage\":0,\"worker\":0},\"sourceHashes\":{\"model\":\"8331e3d2bf60613b9b2ec9ef0f219c016c4b26d982d4650af77e148d3096f20a\",\"receipt\":\"f3a65347c8041f4a3ec7859b9c341d1760125b8b9775bb134b5b590875cd1419\",\"receipt-data\":\"904519f607f3641af9fc416da8ad952ce4bf014f31bbe77fc83cf598e1c487f1\",\"snapshot\":\"73b08c12631549863a25aaa813f74c8e14a0697e0df8c7a2d519b47f6f5e2ce0\"}}\n"
+    },
+    "original_host_volume_accessed": false,
+    "page_errors": [],
+    "passed": [],
+    "provider_live": false,
+    "remaining_children_gone": true,
+    "success": false,
+    "trace_frames": [
+      {
+        "file": "validation-harness.py",
+        "function": "main",
+        "line": 257
+      },
+      {
+        "file": "runners.py",
+        "function": "run",
+        "line": 194
+      },
+      {
+        "file": "runners.py",
+        "function": "run",
+        "line": 118
+      },
+      {
+        "file": "base_events.py",
+        "function": "run_until_complete",
+        "line": 687
+      },
+      {
+        "file": "validation-harness.py",
+        "function": "journey",
+        "line": 198
+      },
+      {
+        "file": "validation-harness.py",
+        "function": "require",
+        "line": 40
+      }
+    ],
+    "unexpected_requests": [],
+    "screenshot": {
+      "byte_count": 92922,
+      "mime": "image/jpeg",
+      "page_only": true,
+      "sha256": "b4508b7d0f7aff273fa8c433244bae548e06fb07b25ab2fbcc912ca5a0b17f19",
+      "stage": "actual_followup_confirmation_and_limited_check",
+      "viewport": {
+        "height": 1000,
+        "width": 1280
+      }
+    }
+  },
+  "preflight": {
+    "candidate_loaded": false,
+    "checks": {
+      "assigned_addresses_only_loopback": true,
+      "bounded_directory_entries": true,
+      "bounded_total_input": true,
+      "bounded_writable_tmpfs_types": true,
+      "effective_caps_zero": true,
+      "exact_input_hashes": true,
+      "exact_recursive_input_set": true,
+      "explicit_clean_environment": true,
+      "fixed_directory_shape": true,
+      "fixed_entry_and_manifest_pin": true,
+      "fixed_nonroot_identity": true,
+      "fixed_readonly_sentinel": true,
+      "host_paths_and_sockets_absent": true,
+      "inputs_still_fixed": true,
+      "ipv4_route_header": true,
+      "ipv4_routes_only_lo": true,
+      "ipv6_route_shape": true,
+      "ipv6_routes_only_lo": true,
+      "linux_runtime": true,
+      "literal_connect_unreachable": true,
+      "manifest_fixed_required_files": true,
+      "manifest_fixed_scope": true,
+      "manifest_hash_shape": true,
+      "manifest_pinned": true,
+      "manifest_safe_paths": true,
+      "manifest_shape": true,
+      "no_credential_variables": true,
+      "no_host_home_mountpoints": true,
+      "no_linked_input_directories": true,
+      "no_new_privileges": true,
+      "no_unknown_input_files": true,
+      "preflight_only_self_pid_one": true,
+      "proc_dev_16_unsigned_counters": true,
+      "proc_dev_headers": true,
+      "proc_dev_row_shape": true,
+      "proc_dev_unique_names": true,
+      "proc_only_lo_or_observed_idle_tunnels": true,
+      "root_and_input_readonly": true,
+      "sentinel_denied_unchanged": true
+    },
+    "chromium_inner_sandbox_verified": false,
+    "failure": null,
+    "format": "v4-management-followup-validation-preflight/1",
+    "native_boundary_admitted": false,
+    "nested_namespace_tested": false,
+    "observations": {
+      "architecture": "aarch64",
+      "assigned_addresses": [
+        {
+          "address": "127.0.0.1",
+          "interface": "lo"
+        },
+        {
+          "address": "::1",
+          "interface": "lo"
+        }
+      ],
+      "environment_names": [
+        "HOME",
+        "HOSTNAME",
+        "LANG",
+        "LC_ALL",
+        "PATH",
+        "PLAYWRIGHT_BROWSERS_PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONNOUSERSITE",
+        "PYTHONUNBUFFERED",
+        "TMPDIR"
+      ],
+      "gid": 65534,
+      "ipv4_routes": [],
+      "ipv6_routes": [
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000001",
+          "80",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00000000",
+          "00000002",
+          "00000000",
+          "80200001",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ]
+      ],
+      "literal_connect_result": "ENETUNREACH",
+      "pid": 1,
+      "platform": "linux",
+      "preflight_visible_pids": [
+        "1"
+      ],
+      "proc_counters": {
+        "erspan0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gretap0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6tnl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "lo": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "sit0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "tunl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "python": "3.12.3",
+      "sentinel_write_error": "EACCES",
+      "uid": 65534,
+      "writable_mountpoints": [
+        "/tmp",
+        "/dev/shm"
+      ]
+    },
+    "passed": true
+  }
+}

@@ -4193,6 +4193,18 @@ Store.inspect 本片段不评估，320px和枚举浏览器行为不能扩为通�
 网页待处理材料不是回执；完整工作包仍进行中。原HTTP generation/volume/窗口、
 Ubuntu网络及原未知效果、所有历史失败继续保留，没有服务重启、权限/费用或执行授权变化。
 
+## 16.124 2026-12-09：真实责任确认与有限检查回到原管理页
+
+当前Lead已完成§16.123的实际确认登记与完整读回：原记录提交`ebbdc0ac0119a14241e1c6f0e68ddca262e84102`，Issue #3评论[7525468467](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7525468467)。独立Reviewer核验原Git parent/file bytes、准确评论和全部11页312条；没有用预览或boolean替代真实回执。
+
+页面源码`c9350e6df3a63cb358470933381a626f950cb4a4`已把Lead实际责任确认、独立有限检查、5条原验收标准的已验证/未证明范围和原提交/评论链接接入所选原任务。原d967快照、63a处理依据、ebbd登记身份分别展示，没有重写旧观察时间或冒充实时源。旧交接文本仍是历史准备材料，不是本轮回执或再次提交。
+
+准确非作者源码评审、执行包交叉评审后，作者与独立各通过14项受影响Node方法和3组真实Chromium行为（17个不同测试），各39项隔离预检；原输入不变，测试容器停止和移除结果已记录。首轮320px详情溢出失败及原始输出保留；仅追加继承换行规则后，原断言实测width282/client280/scroll280通过。未运行首轮独立槽，未重跑其他未变套件。
+
+有限结论为`GO_EXACT_HISTORICAL_FOLLOWUP_RECEIPT_PRESENTATION`，不是WP-303/Lite Alpha/#15或整个管理闭环验收。本轮没有改变原HTTP服务generation/volume/有限窗口，两个已消费启动次数不补回；Ubuntu网络与原未知效果保留。下一项由Lead负责只读核对现有托管路径、路由及到期约束，准备已验证管理页的可见交付；独立Reviewer核具体发布边界。不得再安排重复确认、另造server或重置状态。
+
+证据：[实际登记、独立读回、源码及运行结果](evidence/management-confirmation-20261209/README.md)。原角色/授权/预算/验收与其余31项任务不变；本任务仍ready/in_progress。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4447,7 +4459,7 @@ Ubuntu网络及原未知效果、所有历史失败继续保留，没有服务�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Continue SAME console-attention through one actual responsibility confirmation and one scoped delivery check using the EXISTING trusted Lead Git/Issue3 journals. Reconcile complete Issue3/current Git and original publication unknowns; bind the original d627 advice and exact742fbfa receipt presentation/source review plus21unique author/independent cases to current ledger bytes/CAS. Current Lead must record actual responsibility acknowledgement; obtain the actual independent Reviewer delivery conclusion for this limited slice, not an invented Worker assignment or whole-product acceptance. Prepare and independently review the concrete original-record amendment/publication/readback through the established single-writer path; preserve intent and unknowns, no resend/replacement identity or automatic authority change. Return actual confirmation/check receipts to the existing page through its reviewed fixed-input seam; preview/material text is not a receipt. No second PMO, generic publisher or another broad source framework. Preserve original roles, authorization, budget, acceptance, original HTTP generation/volume/window and native network/unknowns. No SSH/provider/new service or model session/permissions/fees/main merge/release. Do not rerun unchanged suites.",
+      "next_action": "Continue SAME console-attention toward Owner-visible management delivery using the EXISTING local website path. The actual Lead confirmation/independent scoped check is recorded at ebbdc0a/Issue3 7525468467 and source c9350e6 returns it through the original fixed-input seam. Do not register the same confirmation again. First read-only reconcile the original HTTP generation, finite window, two consumed starts, serving source/routes and original Store bytes; prepare a concrete exact publication/readonly presentation plan for the already reviewed management page and honest snapshot freshness. No service restart/recreation/renewal, new server, replacement identity or silent refreshed evidence in this preparation. If the existing hosting path cannot deliver the page within its original authorization, record the exact technical/expiry conflict and permitted next step, not a generic new framework. Obtain independent exact source/input/serving-boundary review before any changed runtime or publication effect. Keep original goal/roles/authorization/budget/acceptance, one ledger and Issue3; original native network/unknowns and failures remain. Full task-to-CLI-to-independent-check-to-submit/recovery and #15 remain unaccepted. No SSH/provider/new model session/permissions/fees/main merge/release. Do not rerun unchanged suites.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4455,11 +4467,11 @@ Ubuntu网络及原未知效果、所有历史失败继续保留，没有服务�
         "Accurately sourced V4 goal-to-task/responsibility/acceptance/evidence/next-action view; no synthetic Store or task-count percentage presented as project completion",
         "Explicit missing/stale/conflict handling and original authority preserved; readonly view does not imply management write-loop or Alpha acceptance"
       ],
-      "updated_at": "2026-12-08T17:09:55.041062+00:00",
+      "updated_at": "2026-12-08T17:58:11.471960+00:00",
       "blocked_reason": "",
       "progress": {
-        "checkpoint": "742fbfa6a060fb4fc335bd5e37bd94908ea8f33e",
-        "milestone": "Actual d627/Issue3 registration receipt integrated in selected original-task view with fixed original provenance and explicit f743/d627/d967 history. Exact non-author source and input/domain review; r3 author and independent each12Node+9realbrowser groups and39preflight passed, cleanup confirmed. Responsibility/delivery handoffs are pending text, not assignment or acceptance. r1 UnicodeURL harness failure and r2 Promise timeout preserved; no intermediate r2PASS invented. Original HTTP generation/window unchanged. Actual responsibility confirmation and delivery adjudication remain next.",
+        "checkpoint": "c9350e6df3a63cb358470933381a626f950cb4a4",
+        "milestone": "Actual current Lead acknowledgement and independent limited delivery check recorded once at ebbdc0a/Issue3 7525468467 with independent full312-comment readback. Source c9350e6 returns exact original confirmation/check and all5criteria coverage to selected task. Corrected author/independent each14Node+3Chromium groups and39preflight pass;17unique cases. Original320px failure preserved, only inherited wrapping corrected, actual width282/client280/scroll280. Whole task remains in_progress; original HTTP generation/window unchanged. Next: exact existing-hosting read-only reconciliation and management-page publication preparation, no repeat confirmation or authority renewal.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -4473,7 +4485,8 @@ Ubuntu网络及原未知效果、所有历史失败继续保留，没有服务�
           "docs/v4/evidence/management-amendment-20261208/README.md",
           "docs/v4/evidence/management-registration-20261208/README.md",
           "docs/v4/evidence/management-actual-registration-20261208/README.md",
-          "docs/v4/evidence/management-receipt-ui-20261208/README.md"
+          "docs/v4/evidence/management-receipt-ui-20261208/README.md",
+          "docs/v4/evidence/management-confirmation-20261209/README.md"
         ]
       }
     },
@@ -5192,7 +5205,7 @@ Ubuntu网络及原未知效果、所有历史失败继续保留，没有服务�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "aa9029ece6590999acd496e6df57cd2c3c4c41071103f5502d7950a8b5715b28",
+    "task_basis_sha256": "5b2030d01cb7a7f96a9de53ed73511bd32ae3844262dd29c81df04cb132d338d",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5278,7 +5291,8 @@ Ubuntu网络及原未知效果、所有历史失败继续保留，没有服务�
       "docs/v4/evidence/management-console-20261208/README.md",
       "docs/v4/evidence/management-amendment-20261208/README.md",
       "docs/v4/evidence/management-registration-20261208/README.md",
-      "docs/v4/evidence/management-actual-registration-20261208/README.md"
+      "docs/v4/evidence/management-actual-registration-20261208/README.md",
+      "docs/v4/evidence/management-confirmation-20261209/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -5429,13 +5443,14 @@ Ubuntu网络及原未知效果、所有历史失败继续保留，没有服务�
           "docs/v4/evidence/management-amendment-20261208/README.md",
           "docs/v4/evidence/management-registration-20261208/README.md",
           "docs/v4/evidence/management-actual-registration-20261208/README.md",
-          "docs/v4/evidence/management-receipt-ui-20261208/README.md"
+          "docs/v4/evidence/management-receipt-ui-20261208/README.md",
+          "docs/v4/evidence/management-confirmation-20261209/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Historical original registration receipt presentation independently verified in21unique affected Node/browser groups. Complete actual Lead responsibility acknowledgement and one independent scoped delivery check in existing Git/Issue3 workflow; pending page material is not submission/assignment/acceptance. Original native delivery remains separately blocked.",
+        "minimum_unblock": "Actual confirmation/check and fixed page return complete within reviewed scope. Prepare Owner-visible management serving through existing original HTTP path; reconcile generation/routes/window/two consumed starts and original Store without new service, restart or renewal. Native delivery remains separately blocked.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Actual original-record confirmation/check with source CAS, independent exact review and real publication/readback; no generic publisher, host service change or inferred authority.",
+          "condition": "Exact existing-site read-only serving reconciliation and independently reviewed bounded next step; no stale timestamp refresh, replacement service or implied full acceptance.",
           "not_before": null
         },
         "task_ids": [
