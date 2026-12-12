@@ -140,12 +140,54 @@ footer{padding:24px 0 36px}
  .card .actions button{flex:1}
  .line,.actions{gap:8px}
 }
+#conditions,#roles{padding:18px 20px;margin:14px 0}
+#conditions .actions{gap:6px}
+#conditions button,.inspect{font-size:14px;padding:8px 12px}
+#conditions [aria-pressed=true]{background:#0e5854;color:white;border-color:#0e5854}
+#conditions p{color:var(--ink);margin:10px 0 3px}
+.inspect{color:var(--sea);background:#f4faf8;border-color:#c9e2db}
+.timeline .inspect{display:block;margin-top:5px;padding:4px 10px;min-height:34px;font-size:13px}
+[data-held=true] .tag,#board [data-held=true] .tag{background:#ffe6d8;color:var(--bad)}
+#board [data-held=true] .card{border-color:#dba781}
+.duties{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:16px 0 18px;gap:9px}
+.duties>div{display:grid;gap:3px;background:var(--soft);border-radius:10px;padding:11px 14px}
+.duties span{font-size:14px;color:var(--sea);font-weight:600}
+.role-job{display:flex;flex-direction:column;gap:7px;border:1px solid var(--line);border-radius:12px;padding:14px}
+.role-job p{font-size:14px}
+.role-job button{margin-top:auto}
+dialog{width:min(92%,740px);max-width:none;max-height:90vh;max-height:90dvh;padding:0;color:var(--ink);
+  border:0;border-radius:18px;box-shadow:0 22px 72px #0b2b3440;overscroll-behavior:contain}
+dialog::backdrop{background:#102f3599}
+body:has(dialog[open]){overflow:hidden}
+.trace-top{position:sticky;top:0;background:#fff;padding:16px 24px;border-bottom:1px solid var(--line);z-index:1}
+.trace-body{padding:18px 24px 24px;font-size:14px}
+.trace-body .tip p{margin:5px 0;color:#354953}
+#identity{margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 22px}
+#identity div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line);padding:7px 0}
+#identity dd{font-weight:600}
+#assess{min-width:0;border:1px solid #d2dedb;padding:14px 16px;margin-inline:0;border-radius:12px}
+#assess legend{font-weight:700;padding:0 5px}
+#assess label{display:flex;align-items:center;gap:9px;cursor:pointer;padding:7px 0;font-weight:500}
+#assess input{flex:none;width:18px;height:18px;accent-color:var(--sea);margin:0;scroll-margin:90px 0 14px}
+#verdict,.past-binding{background:var(--soft);border-radius:8px;padding:10px 12px;margin-top:7px}
+#verdict{background:#fff3e8;color:var(--bad);font-weight:650}
+#verdict[data-eligible=true]{background:#e6f5ef;color:var(--sea)}
+@media(max-width:800px){.duties{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){
+ #conditions,#roles,.trace-top,.trace-body{padding:14px}
+ .trace-top h2{font-size:16px}
+ #trace-close{font-size:13px;padding:6px 9px}
+ #identity{grid-template-columns:minmax(0,1fr)}
+ #assess input{scroll-margin-top:140px}
+ .duties>div{padding:9px 10px}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap line"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>团队交付工作台</div><div class="menu"><small>组织模式 · 离线模拟</small><button id="reset">重新体验</button></div></div></header>
 <main class="wrap" id="app"></main>
-<footer class="wrap">虚构门店与团队 · 数据只在本页内存中保留。所有认领、工程检查和 Owner 决定均为模拟，不产生真实执行权。Lite 流程不受影响。</footer>
+<dialog id="trace" aria-labelledby="trace-title"></dialog>
+<footer class="wrap">虚构门店与团队 · 数据只在本页内存中保留。所有认领、工程检查和 Owner 决定均为模拟，不产生真实执行权。Lite 流程不受影响。本页含资源演练。旧版 5f0307a 的签认范围与原件见 TEAM.md。</footer>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -174,7 +216,7 @@ function objective(){
     <small id="budget">成本上限 ¥${plan.cap}　·　首版计划 ¥${estimate}　·　真实工期与费用未知</small></div>`;
 }
 function intro(){
-  page=0;plan=null;tasks=[];log=[];slot='';reserved=false;
+  page=0;scenario='normal';plan=null;tasks=[];log=[];slot='';reserved=false;
   app.innerHTML=steps(0)+`
   <div class="stage">
     <section class="panel spaced">
@@ -189,7 +231,7 @@ function intro(){
       <button class="primary" id="map">查看功能地图 →</button>
     </section>
     <aside class="panel poster">
-      <div class="spaced"><span class="kicker">G1　/　从业务到交付</span><h2>一次退回，哪些人还能继续？</h2><p>两支小组先并行。时段组件被退回后，观察取货凭证和到店指引的不同走向。</p></div>
+      <div class="spaced"><span class="kicker">G1　/　从业务到交付</span><h2>一台设备离线，哪些人还能继续？</h2><p>先试用预约，再对比单机离线与共享额度耗尽。沿团队看板追到角色、设备和交期。</p></div>
       <svg viewBox="0 0 420 230" aria-hidden="true" fill="none">
         <path d="M12 184 178 95l222 64-166 64z" fill="#1d5251"/>
         <path d="M98 57h205v126H98z" fill="#ffeac0"/>
@@ -223,7 +265,7 @@ function define(){
     <div class="line headline"><h2>功能地图</h2><span class="tag">PMO · 草案，尚未派单</span></div>
     <div class="grid">${specs.map(t=>`<article class="panel feature spaced ${t.id}">
       <h2>${letter(t)}${t.name}</h2><p>${t.scope}</p>
-      <div class="tip">${t.depends?'依赖 A 的有效预约，A 通过后才能安排':'可独立开始，与 '+(t.id==='A'?'C':'A')+' 并行'}</div>
+      <div class="tip">${t.depends?'依赖 A 的有效预约，A 通过后才能安排':'没有功能前置，与 '+(t.id==='A'?'C':'A')+' 共用额度组 Q1'}</div>
       <small>计划投入 ¥${t.cost}　·　${t.days} 个模拟工作日</small>
     </article>`).join('')}</div>
     <section class="panel spaced"><div class="kicker">进入实施前 · 体验检查</div>
@@ -264,73 +306,116 @@ function start(){
   page=3;
   tasks=specs.map(s=>({...s,state:s.depends?'waiting':'ready',version:1,records:[],check:'',reason:'',rounds:0}));
   record('Owner · 通过 G1 的顾客端体验，预约样例 '+slot+'。尚无工程签认。');
-  record('本地 PMO · 按规范 v1 拆分 A、B、C。A 与 C 独立，B 等 A 的当前版本验收。');
+  record('本地 PMO · 按规范 v1 拆分 A、B、C。A 与 C 无功能依赖，共用 Q1。B 等 A 的当前版本验收。');
   draw();window.scrollTo(0,0);
+}
+// These references belong to the fictional pickup project only. A host is not a quota.
+const resources = Object.freeze({
+  A:Object.freeze({supplier:'自有设备',device:'终端 01',host:'H1',capacity:'1 个执行槽',tool:'工具甲',provider:'模型方甲',seat:'席位 01',login:'H1',verified:'演练 D1 · 排期前',group:'Q1'}),
+  B:Object.freeze({supplier:'托管设备方乙',device:'实例 03',host:'H3',capacity:'1 个执行槽',tool:'工具乙',provider:'模型方乙',seat:'席位 03',login:'H3',verified:null,group:'Q2'}),
+  C:Object.freeze({supplier:'托管设备方乙',device:'实例 02',host:'H2',capacity:'1 个执行槽',tool:'工具甲',provider:'模型方甲',seat:'席位 02',login:'H2',verified:'演练 D1 · 排期前',group:'Q1'})
+});
+const conditions = {
+  normal:{label:'基准条件',hint:'假设主机和额度可用。A 与 C 无前置关系，但共用 Q1。B 仍依赖 A。'},
+  offline:{label:'H1 单机离线',hint:'H1 不能执行。H2 不受单机离线影响。B 等待 A 时，交期随 A 变化。'},
+  quota:{label:'Q1 共享额度耗尽',hint:'H1 和 H2 仍在线，共用的 Q1 无法接新单。Q2 不受影响，B 的依赖不变。'}
+};
+let scenario='normal';
+const lastCheck = t => t.records.at(-1)?.check || '未提交';
+const available = r => ({
+  offline:scenario==='offline' && r.host==='H1',
+  exhausted:scenario==='quota' && r.group==='Q1'
+});
+function restriction(t){
+  // Already delivered versions can still be inspected, returned or accepted.
+  if(!['ready','offered','running','returned'].includes(t.state))return '';
+  const at=available(t.binding || resources[t.id]);
+  if(at.offline)return 'H1 离线';
+  if(at.exhausted)return 'Q1 共享额度耗尽';
+  return '';
+}
+function nextDecision(t,held){
+  if(held)return ['PMO',t.state==='running'?'保留原认领，核对检查点和未决结果。':'先核对资源，暂不安排新执行。'];
+  switch(t.state){
+    case 'waiting':return ['PMO','等待 A 本版验收后重排。'];
+    case 'ready':return ['PMO','核对前置与资源，提出分派。'];
+    case 'offered':return ['Worker',t.worker+' 核对当前工作包并认领。'];
+    case 'running':return ['Worker',t.worker+' 提交本版和检查点。'];
+    case 'review':return ['Reviewer','独立核查本版成果，决定通过或退回。'];
+    case 'owner':return ['Owner','对照版本与检查结论，验收或退回。'];
+    case 'returned':return hasRevision(t)?['Worker','按退回要求认领下一版。']:['PMO','样例修订次数已到，需另行规划。'];
+    case 'done':return ['PMO','保留验收记录，核对后续安排。'];
+  }
 }
 function schedule(){
   const [a,b,c]=tasks;
   const endA=a.days+a.version-1;
-  const endC=c.days+c.version-1;
-  const spans=[endA,b.days+b.version-1,endC];
+  const spans=[endA,b.days+b.version-1,c.days+c.version-1];
   const starts=[1,endA+1,1];
+  const aUncertain=a.state==='returned'||!!restriction(a);
   const rows=tasks.map((t,i)=>{
-    const uncertain=t.state==='returned'||(t.depends && a.state==='returned');
+    const limit=restriction(t);
+    const held=!!limit;
+    const uncertain=held||t.state==='returned'||(t.state==='waiting' && aUncertain);
     const worker=['ready','waiting'].includes(t.state)?'未分派':t.worker;
-    const state=stateName[t.state];
-    const reason={
-      ready:t.depends?'A 已验收。PMO 可另行分派 B。':'无前置依赖。等待 PMO 分派。',
-      waiting:'依赖 A v'+a.version+' 的有效预约，验收前不能认领。',
-      offered:'PMO 已发出安排，等待 '+t.worker+' 独立认领。',
+    const state=held?(t.state==='running'?'模拟暂停':'资源受限'):stateName[t.state];
+    const resource=t.binding || resources[t.id];
+    const [next,decision]=nextDecision(t,held);
+    const reason=held ? limit+'。'+decision+(t.state==='returned'?' '+t.reason:'') : {
+      ready:t.depends?'A 已验收。PMO 可另行分派 B。':'无功能前置。等待 PMO 分派。',
+      waiting:'依赖 A v'+a.version+' 的有效预约，验收前不能认领。'+(aUncertain?'A 交期未定。':''),
+      offered:'PMO 已提出安排，等待 '+t.worker+' 独立认领。',
       running:(t.version>1?'修订 v'+t.version+' · ':'已认领 · ')+t.scope,
       review:'已提交 '+t.file+'。待非作者查验当前版本。',
       returned:t.reason,
       owner:'独立检查已通过，等待 Owner 核对本版。',
       done:'Owner 已验收 v'+t.version+'，已模拟回写。'
     }[t.state];
-    return {t,worker,state,reason,uncertain,start:starts[i],span:spans[i],end:starts[i]+spans[i]-1};
+    const end=starts[i]+spans[i]-1;
+    const range=uncertain?'工期未知':'D'+starts[i]+(spans[i]===1?'':'–D'+end);
+    return {t,worker,state,reason,uncertain,held,resource,next,decision,range,start:starts[i],span:spans[i],end};
   });
   const unknown=rows.some(r=>r.uncertain);
   const days=Math.max(3,...rows.filter(r=>!r.uncertain).map(r=>r.end));
   return {rows,days,unknown,done:tasks.every(t=>t.state==='done')};
 }
 function impact(s){
-  const [a,b,c]=tasks;
-  const title=s.done?'全部模拟验收完成':s.unknown?'退回后，整体交期未知':s.days>3?'修订后重排至第 '+s.days+' 个工作日':'基准计划 · 3 个工作日';
-  let why;
-  if(a.state==='returned')why='A 由青禾负责，工期未知。B 依赖 A 的签认，继续等待。C '+stateName[c.state]+'，不受 A 影响。';
-  else if(s.done)why='A、B、C 已模拟回写。PMO 汇总本轮交付记录，没有发布或生产操作。';
-  else if(b.state==='returned'||c.state==='returned')why='需修订 '+tasks.filter(t=>t.state==='returned').map(t=>t.id).join('、')+'，其余工作包按各自条件推进。';
-  else why=(a.state==='done'?'A 已验收，B '+stateName[b.state]+'。':'A 验收前 B 等待。')+'C '+stateName[c.state]+'，不依赖 A。每次认领修订增加 1 个模拟工作日。';
+  const title=s.done?'全部模拟验收完成':s.unknown?'整体交期未知':s.days>3?'修订后重排至第 '+s.days+' 个工作日':'基准计划 · 3 个工作日';
+  const why=s.done?'A、B、C 已模拟回写。没有发布或生产操作。':
+    s.rows.map(r=>r.t.id+' '+r.state+' · '+r.range).join('　/　');
   return `<section id="impact" class="${s.unknown?'warn':''}" aria-live="polite"><div class="line">
     <h2>${title}</h2><b>PMO · ${s.unknown?'待重估':'较基准 +'+(s.days-3)+' 天'}</b></div><p>${why}</p></section>`;
 }
-function attrs({t,worker}){
-  return `class="${t.id}" data-state="${t.state}" data-version="${t.version}" data-worker="${worker}"`;
+function attrs({t,worker,held,uncertain,resource,next}){
+  return `data-state="${t.state}" data-version="${t.version}" data-worker="${worker}" data-held="${held}" data-uncertain="${uncertain}"
+    data-host="${resource.host}" data-group="${resource.group}" data-next="${next}" data-checkpoint="${lastCheck(t)}"`;
 }
 function stageActions(t){
+  const held=!!restriction(t);
   const button=(id,text,style='primary',off=false)=>`<button class="${style}" id="${id}-${t.id}" ${off?'disabled':''}>${text}</button>`;
   switch(t.state){
-    case 'offered':return button('claim',t.worker+' 认领');
-    case 'running':return button('submit','提交 v'+t.version+' 检查');
+    case 'offered':return button('claim',t.worker+' 认领','primary',held);
+    case 'running':return button('submit','提交 v'+t.version+' 检查','primary',held);
     case 'review':{
       const flawed=defect(t);
       return (flawed?button('reject','Reviewer 退回','danger'):'')+button('pass','独立检查通过','primary',flawed);
     }
     case 'owner':return button('accept','Owner 验收')+button('return','退回修订','danger');
-    case 'returned':return hasRevision(t)?button('revise','认领修订 · 预计 +1 天'):'<small>本样例无后续版本，保持退回，等待新方案。</small>';
+    case 'returned':return hasRevision(t)?button('revise','认领修订 · 预计 +1 天','primary',held):'<small>本样例无后续版本，保持退回，等待新方案。</small>';
     default:return '';
   }
 }
 function card(r){
   const {t,state,worker,reason}=r;
-  return `<article id="card-${t.id}" ${attrs(r)}><div class="card">
+  return `<article id="card-${t.id}" class="${t.id}" ${attrs(r)}><div class="card">
     <div class="line"><h3>${letter(t)}${t.name}</h3><span class="tag">${state}</span></div>
     <div class="who">${worker} · ${t.pool}　/　v${t.version}</div>
     <p class="why">${escapeText(reason)}</p>
-    <small>${t.depends?'前置 A':'独立工作包'}　·　检查点 ${t.check||'未提交'}</small>
+    <small>${t.depends?'前置 A':'无功能前置'} · 最近检查点 ${lastCheck(t)} · ${r.range}</small>
+    <small>下一步 · ${r.next}　${r.decision}</small>
     ${['owner','review'].includes(t.state)?'<div class="role">'+(t.state==='owner'?'切至 Owner · 核对差异与投入':'切至 Reviewer · 对照固定条件')+'</div>'+versionInfo(t):''}
     ${t.state==='owner'?'<small>若退回：'+ownerReason(t)+(hasRevision(t)?'':' 此分支将停在待修订。')+'</small>':''}
-    <div class="actions">${stageActions(t)}</div></div></article>`;
+    <div class="actions">${stageActions(t)}${traceButton('board',r,r.resource.host+' / '+r.resource.group+' · 角色与资源')}</div></div></article>`;
 }
 function gantt(s){
   const days=Array.from({length:s.days},(_,i)=>'<span>D'+(i+1)+'</span>').join('');
@@ -339,8 +424,9 @@ function gantt(s){
   ${s.rows.map(r=>{
     const {t,state,worker,reason}=r;
     const range='D'+r.start+(r.end===r.start?'':'–D'+r.end);
-    return `<div id="bar-${t.id}" data-state="${t.state}" data-worker="${worker}" data-version="${t.version}" class="timeline ${t.id}">
-      <b>${t.id} v${t.version} · ${worker} · ${state}</b>
+    return `<div id="bar-${t.id}" ${attrs(r)} class="timeline ${t.id}">
+      <div><b>${t.id} v${t.version} · ${worker} · ${state}</b>
+      ${traceButton('gantt',r,r.resource.host+' / '+r.resource.group+' · '+r.next)}</div>
       ${r.uncertain?'<div class="unknown">工期未知 · 待重新估算</div>':
       `<div class="lane" aria-label="${range}" style="--days:${s.days}"><div class="block" style="--from:${r.start};--span:${r.span}"></div></div>`}
       <small>${r.uncertain?'':range+'　'}${escapeText(reason)}</small></div>`;
@@ -381,18 +467,131 @@ function detail(t){
     <dl><dt>验收依据 · 规范 v1</dt><dd>${t.scope}</dd>
     <dt>检查点</dt><dd>${t.check||'当前版本尚未提交'}</dd></dl>
     ${versionInfo(t)||'<p class="item">待提交 '+t.file+'。当前版尚无独立结论。</p>'}
-    ${t.records.length?`<details><summary>版本记录（${t.records.length}）</summary><ol>${t.records.map(x=>`<li><b>v${x.version} · ${x.check}</b> ${escapeText(x.content)}<p>${x.review} / ${x.owner}</p></li>`).join('')}</ol></details>`:''}
+    ${t.records.length?`<details><summary>版本记录（${t.records.length}）</summary><ol>${t.records.map(x=>`<li><b>v${x.version} · ${x.check}</b> ${escapeText(x.content)}<p>${x.review} / ${x.owner}</p><small>${x.worker} · ${resourceLine(x.binding)}</small></li>`).join('')}</ol></details>`:''}
   </article>`;
+}
+function controls(){
+  return `<section id="conditions" class="panel">
+    <div class="line"><h2>比较执行条件</h2>
+    <div class="actions" role="group" aria-label="模拟资源情景">${Object.entries(conditions).map(([id,item])=>
+      `<button id="sim-${id}" aria-pressed="${scenario===id}">${item.label}</button>`).join('')}</div></div>
+    <p>${conditions[scenario].hint}</p>
+    <small>仅对比假设。受限时保留在途认领，暂停模拟提交。回到基准只退出对比，不授予执行权。</small>
+  </section>`;
+}
+function traceButton(from,r,text){
+  return `<button class="inspect" id="trace-${from}-${r.t.id}" aria-haspopup="dialog" aria-label="查看工作包 ${r.t.id} 的角色与资源">${text} ↗</button>`;
+}
+function roles(s){
+  const responsibility=(role,text)=>{
+    const ids=s.rows.filter(r=>r.next===role&&r.t.state!=='done').map(r=>r.t.id);
+    return `<div><b>${role}</b><small>${text}</small><span>${role==='Advisor'?'不接单':ids.length?'待处理 '+ids.join('、'):'暂无待办'}</span></div>`;
+  };
+  return `<section id="roles" class="panel">
+    <div class="line"><h2>角色与在手工作</h2><small>按下一步责任归类 · 一个演练者切换角色</small></div>
+    <div class="duties" id="duties">
+      ${responsibility('PMO','计划与分派')+responsibility('Worker','认领与提交')+responsibility('Reviewer','独立检查')+responsibility('Owner','验收或退回')+responsibility('Advisor','提供意见')}
+    </div>
+    <div class="grid">${s.rows.map(r=>`<article class="role-job ${r.t.id}" id="role-${r.t.id}" ${attrs(r)}>
+      <div class="line"><h3>${letter(r.t)}${r.worker}</h3><span class="tag">${r.state}</span></div>
+      <p>${r.t.name} · v${r.t.version} · ${r.range}</p>
+      <small>最近检查点 ${lastCheck(r.t)} · ${bindingLabel(r.t)}</small>
+      <p>下一步 · ${r.next}　${r.decision}</p>
+      ${traceButton('role',r,'核对 '+r.resource.host+' / '+r.resource.group)}
+    </article>`).join('')}</div></section>`;
+}
+function bindingLabel(t){
+  if(t.state==='ready'||t.state==='waiting')return '候选资源，未分派';
+  if(t.state==='offered')return '已提议，未认领';
+  return t.state==='running'?'本版认领绑定':'本版提交时绑定';
+}
+function resourceLine(res){
+  return [res.supplier,res.device,res.host,res.capacity,res.tool,res.provider,res.seat,'登录 '+res.login,
+    '核验 '+(res.verified || '未知'),res.group].join(' · ');
+}
+function versions(t){
+  if(!t.records.length)return '<p>没有提交记录。当前版没有检查结论。</p>';
+  return t.records.map(v=>`<div class="past-binding"><b>v${v.version} · ${v.check} · ${v.worker}</b>
+    <p>${v.review} / ${v.owner}</p><small>${resourceLine(v.binding)}</small></div>`).join('');
+}
+const requirements=[
+  ['independent','备用资源独立于受限设备和额度组'],
+  ['qualified','能力、容量和登录状态已核实合格'],
+  ['authorized','本包与本版的替代执行已获授权'],
+  ['fenced','原执行权已收回，原写者已停止或隔离'],
+  ['reconciled','未决结果已逐项核清，检查点可接续']
+];
+function assessment(r){
+  if(!r.held||r.t.state!=='running')return '<p class="tip">当前没有需要接管的受限在途任务。未授予替代执行权。</p>';
+  return `<fieldset id="assess"><legend>接管条件推演 · 仅本次查看</legend>
+    <p>假设备用资源 H4 / Q3。逐项选择已满足的条件，未知项留空。此处不会更换执行人。</p>
+    ${requirements.map(([key,text])=>`<label><input id="check-${key}" type="checkbox">${text}</label>`).join('')}
+    <div id="verdict" role="status" data-eligible="false">条件未核清，保留原认领。</div></fieldset>`;
+}
+function openTrace(from,r){
+  const {t,resource:res}=r;
+  const status=available(res);
+  const binding=[
+    ['设备供应方',res.supplier],['设备',res.device],['Host',res.host+' · '+(status.offline?'离线':'在线')],
+    ['容量',res.capacity],['工具',res.tool],['模型供应商',res.provider],['席位',res.seat],['登录位置',res.login],
+    ['最近核验',res.verified || '未知'],['额度组',res.group+' · '+(status.exhausted?'耗尽':'基准可用')]
+  ];
+  const dialog=$('trace');
+  dialog.className=t.id;
+  for(const [key,value] of Object.entries(from.closest('[data-worker]').dataset))dialog.dataset[key]=value;
+  dialog.dataset.task=t.id;
+  dialog.innerHTML=`<div class="line trace-top"><h2 id="trace-title">${letter(t)}${t.name} · v${t.version}</h2>
+    <button id="trace-close" autofocus>返回${from.id.includes('gantt')?'甘特图':from.id.includes('board')?'看板':'角色'}</button></div>
+    <div class="trace-body spaced"><p>${conditions[scenario].label} · 模拟数据 · ${bindingLabel(t)}</p>
+    <div class="tip"><b>${r.worker} · ${r.state} · ${r.range}</b>
+      <p>最近检查点 ${lastCheck(t)}　/　本版 ${t.check||'未提交'}　/　${t.depends?'依赖 A 验收':'无功能前置'}</p>
+      <p>${escapeText(r.reason)}</p><b>下一步 · ${r.next}　${r.decision}</b></div>
+    <div><h3>人员与执行资源</h3>
+    <dl id="identity">${binding.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl></div>
+    <p>同组工作包 · ${tasks.filter(other=>resources[other.id].group===res.group).map(other=>other.id).join('、')}。设备来源、模型供应商和额度组分别核对。容量为模拟配置，实际可用量未知。</p>
+    ${assessment(r)}
+    <div id="trace-records"><h3>历史版本 · 提交时的绑定</h3>${versions(t)}</div>
+    <div><h3>定位同一工作包 · ${t.id}</h3>
+      <div class="actions"><button id="jump-board">看板</button><button id="jump-gantt">甘特图</button><button id="jump-role">角色</button></div>
+    </div>
+    <small>所有身份、核验和额度均为虚构样例。没有登录、扣费、派单或写回。</small></div>`;
+  let destination=from;
+  for(const view of ['board','gantt','role']){
+    $('jump-'+view).onclick=()=>{
+      destination=$('trace-'+view+'-'+t.id);
+      dialog.close();
+    };
+  }
+  dialog.onclose=()=>{
+    if(dialog.open)return;
+    dialog.replaceChildren();
+    destination.focus();
+    if(destination!==from)destination.scrollIntoView({block:'center'});
+  };
+  dialog.showModal();
+  dialog.scrollTop=0;
+}
+$('trace').addEventListener('change',()=>{
+  const check=$('assess');
+  if(!check)return;
+  const ok=requirements.every(([key])=>$('check-'+key).checked);
+  $('verdict').dataset.eligible=String(ok);
+  $('verdict').textContent=ok?'模拟条件齐全，可接管，仍须 PMO 另行安排。原绑定未改变。':'条件未核清，保留原认领。';
+});
+
+function canOffer(t){
+  return t.state==='ready'&&!restriction(t)&&(!t.depends||tasks[0].state==='done');
 }
 function draw(){
   const s=schedule();
-  const ready=tasks.filter(t=>t.state==='ready').map(t=>t.id);
+  const ready=tasks.filter(canOffer).map(t=>t.id);
   const phases=s.done?'模拟交付摘要 · 未发布':tasks.some(t=>t.state==='review'||t.state==='owner')?'测试与验收':'设计与实施';
-  app.innerHTML=steps(3)+objective()+impact(s)+`
+  app.innerHTML=steps(3)+objective()+controls()+impact(s)+`
     <div class="line headline"><div class="actions"><h2>团队看板</h2><span class="tag">${phases}</span></div>
-      ${ready.length?`<button class="primary" id="dispatch">PMO 分派 ${ready.join(' 和 ')}</button>`:'<small>'+(s.done?'模拟收尾 · 未发布':'按工作包逐项操作')+'</small>'}</div>
+      ${ready.length?`<button class="primary" id="dispatch">PMO 分派 ${ready.join(' 和 ')}</button>`:tasks.some(t=>t.state==='ready')?'<button id="dispatch" disabled>暂无可分派工作</button>':'<small>'+(s.done?'模拟收尾 · 未发布':'按工作包逐项操作')+'</small>'}</div>
     <section class="grid" id="board" aria-label="工作包看板">${s.rows.map(card).join('')}</section>
     ${gantt(s)}
+    ${roles(s)}
     <section id="details"><div class="line headline"><h2>交付物与版本</h2><small>内存样例 · 非真实文件或签名</small></div>
       <div class="grid">${tasks.map(detail).join('')}</div>
     </section>
@@ -408,24 +607,26 @@ function replan(){
     record('本地 PMO · A v'+a.version+' 已验收。B 可安排，未继承 A 的执行权。');
   }
   const s=schedule();
-  record('本地 PMO · '+(s.done?'模拟回写完成，无后继派单。':s.unknown?'仍有退回，整体交期未知。':'条件计划 D'+s.days+'，按已认领的修订重排。'));
+  record('本地 PMO · '+(s.done?'模拟回写完成，无后继派单。':s.unknown?'有退回或资源限制，整体交期未知。':'条件计划 D'+s.days+'，按已认领的修订重排。'));
 }
 function act(verb,t){
+  if(restriction(t) && ['claim','submit','revise'].includes(verb))return;
   const v=t.version;
   const who=t.worker+' · '+t.id+' v'+v;
   const submitted=t.records.at(-1);
   if(verb==='claim'&&t.state==='offered'){
-    t.state='running';t.rounds++;record('Worker '+who+' 已认领。');
+    t.binding=resources[t.id];
+    t.state='running';t.rounds++;record('Worker '+who+' 已认领 · '+t.binding.host+' / '+t.binding.group+'。');
   }else if(verb==='submit'&&t.state==='running'){
     t.check=t.id+'-'+v;
-    t.records.push({version:v,check:t.check,content:artifact(t),review:'等待独立检查',owner:'尚未送验'});
+    t.records.push({version:v,check:t.check,worker:t.worker,binding:t.binding,content:artifact(t),review:'等待独立检查',owner:'尚未送验'});
     t.state='review';record('Worker '+who+' 提交 '+t.file+'，检查点 '+t.check+'。');
   }else if(verb==='reject'&&t.state==='review'&&defect(t)){
     t.reason='Reviewer 退回 A · 满额仍可选，需禁用。';
     t.state='returned';submitted.review=t.reason;
     record(t.reason+' 受影响版本 v'+v+'。B 继续等待，C 无此依赖。');replan();
   }else if(verb==='revise'&&t.state==='returned'&&hasRevision(t)){
-    t.version++;t.rounds++;t.state='running';t.check='';t.reason='';
+    t.version++;t.rounds++;t.binding=resources[t.id];t.state='running';t.check='';t.reason='';
     record('Worker '+t.worker+' 重新认领 '+t.id+' v'+t.version+'。旧结论仅属于原版，新增 1 个模拟工作日。');replan();
   }else if(verb==='pass'&&t.state==='review'&&!defect(t)&&submitted.version===v){
     submitted.review='Reviewer · v'+v+' 固定场景通过';submitted.owner='待决定';
@@ -471,8 +672,22 @@ document.addEventListener('click',e=>{
     return;
   }
   if(page!==3)return;
+  if(id==='trace-close'){$('trace').close();return;}
+  if($('trace').open)return;
+  if(id.startsWith('trace-')){
+    const selected=schedule().rows.find(r=>r.t.id===id.split('-')[2]);
+    if(selected)openTrace(target,selected);
+    return;
+  }
+  if(id.startsWith('sim-')){
+    const scenarioId=id.slice(4);
+    if(Object.hasOwn(conditions,scenarioId)&&scenarioId!==scenario){
+      scenario=scenarioId;draw();$(id).focus({preventScroll:true});
+    }
+    return;
+  }
   if(id==='dispatch'){
-    tasks.filter(t=>t.state==='ready'&&(!t.depends||tasks[0].state==='done')).forEach(t=>{
+    tasks.filter(canOffer).forEach(t=>{
       t.state='offered';record('本地 PMO · 提议 '+t.worker+' 负责 '+t.id+'，尚待认领。');
     });
     draw();return;
