@@ -4,7 +4,19 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
-### 当前交付（2026-12-12 19:51 新加坡时间）
+### 当前交付（2026-12-12 20:20 新加坡时间）
+
+[团队演练](prototype/team.html) · [走查步骤](prototype/TEAM.md) · [单机离线](evidence/od14-resume-20261212/trace-desktop-offline.jpg) · [共享额度耗尽](evidence/od14-resume-20261212/trace-desktop-quota.jpg) · [原版绑定](evidence/od14-resume-20261212/trace-desktop-binding.jpg) · [独立结论](evidence/od14-resume-20261212/trace-review.json)
+
+原型通过后切换执行条件。H1 离线影响 A，C 可继续。Q1 耗尽限制 A 和 C。B 始终依赖 A 的验收。
+从任务查看角色与资源，再定位同包的看板、甘特或角色入口。备用条件全部满足也只作模拟判断，未发生接管。
+真实绑定、交期和费用未知。[实际项目计划](../../apps/resource-console/delivery.html)与演练分开。
+
+Project Lead 下一步回到真实任务的计划建议预览，保留原标准与权限。调整移动端模拟入口顺序和桌面标题换行，
+将前端第八项的历史原件入口与最新演练区分。依据已核对的工作包导航和既有提案组件，
+预计下次有效续做后 30 分钟内给出源码检查点（新加坡时间，取决于会话和额度）。独立实测另计。
+
+### 上版目标与计划（2026-12-12 19:51 新加坡时间）
 
 [项目目标与计划](../../apps/resource-console/delivery.html) · [看首屏](evidence/od14-resume-20261212/goal-desktop.jpg) · [共用缺口](evidence/od14-resume-20261212/goal-shared-gap.jpg) · [前置任务标题](evidence/od14-resume-20261212/goal-done-list.jpg) · [独立结果](evidence/od14-resume-20261212/goal-plan-review.json)
 
@@ -4540,6 +4552,22 @@ Project Lead 将新增检查点排在计划建议预览之前。工作台按原�
 原执行权与未知效果未核清，或没有独立合格且获准的替代资源，都不能显示可接管。角色、看板、甘特应一致。
 未核实的真实绑定保持未知。不测试真实耗尽，不登录或新增权限。原整项 BLOCK、旧 Store、#15 与 Lite 边界不变。
 
+## 16.140 2026-12-12：WP-303 团队任务、角色与资源反查
+
+[自然轮询](evidence/od14-resume-20261212/trace-pulse.json)（新加坡时间）19:55 受冷却保护，20:10 读到 334 条评论，
+无新待处理意见。20:10:43 实际确认收件。原账本 `471ed859d99486eb7dbac0fce1f080f98bf5b161`，
+演练实现 `e0a7492344cc2670f99185ec6a18a417b23cf1f9`。按 [7650994371 的处理记录](evidence/od14-resume-20261212/trace-sources.json)
+在原团队原型内区分工作包依赖、单个设备离线和共用额度组约束。历史签认范围只对应旧提交。
+
+[源码复核](evidence/od14-resume-20261212/trace-source-review.json) · [双轮记录](evidence/od14-resume-20261212/trace-checks.json) · [独立走查](evidence/od14-resume-20261212/trace-review.json)。
+作者和非作者各通过 39 项预检、7 组 Chromium 检查，26 个状态点逐项核对三个视图，
+验证 12 次反查、3 次跨视图定位、8 个接管判定和 22 处布局。9 对图与浏览器原始输出字节一致。
+A v1 和 v2 分别保留原绑定。结束时 A v2 模拟验收，B 可安排但未分派，C 仍在执行。
+本轮未走完全程。窄屏需滚动，受限原因与下一步略有重复。
+
+未登录或消耗真实额度，未发生执行权切换。原 attention16 全 NOT_RUN。既有四项阻塞、旧 Store 和原整项缺证保留，
+不推定真实接管、工程验收、Owner 设计认可、Lite 或 #15 通过。按 §16.139 顺序恢复被后移的计划建议和版式修订。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4796,7 +4824,7 @@ Project Lead 将新增检查点排在计划建议预览之前。工作台按原�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "OD-14 WP-303 next: address Advisor 7650994371 in the existing team walkthrough. Link roles, board and Gantt so a task can be traced to its responsible role, last checkpoint, version, resource and next decision and back. Distinguish PMO, claim, independent check, Advisor and Owner. Use separate sanitized device provider, device, Host, capacity, tool, model provider, seat, login location, last verification and quota group, unknown if absent. In the simulation contrast one machine offline vs a shared exhausted quota on two machines for A and C. Keep B dependent on A. No takeover unless a separate eligible authorized resource exists and prior execution rights and effects are reconciled. Preserve historical bindings. Keep the real ledger separate and do not imply actual availability. Exact non-author review and isolated Chromium required. No real exhaustion, login, provider, dispatch, site, persistence, historical attention16, Lite change or writes. Keep the goal-plan preview and visual follow-up queued.",
+      "next_action": "OD-14 WP-303 next: from the real goal and a selected work package let an Owner preview a proposed plan revision in memory. Reuse the original proposal model where appropriate. Compare the recorded scope, responsibility and acceptance with a proposed goal contribution, responsibility suggestion and extra testable criterion. Keep absent facts unknown. Bind the preview to the exact version and task. Invalidate on changes, cancel or task switch. Preserve the original plan and return path. Address the mobile ordering of simulation versus actual work and the desktop headline wrap. Point historical criterion 8 to the original 5f0307a submission while keeping the latest team demo separate. Require exact non-author review and isolated Chromium walk. No registration, downloads, storage, dispatch, runtime, provider, website, historical attention16 or writes. Keep team simulation separate, Lite and original acceptance gaps unchanged.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4807,10 +4835,10 @@ Project Lead 将新增检查点排在计划建议预览之前。工作台按原�
         "OD-14 prototype: inspect goal, criteria, A and dependent B, assignment and delivery. Returning A must keep B waiting. Verify the revised version before writeback. Show B as eligible for planning without inheriting authority. Label simulations and snapshot operations and retain non-author browser results.",
         "OD-14 organization walkthrough: one goal, scope, cap and criteria through feature map and customer trial to a shared board and Gantt. Independent return of A blocks B while C progresses. Owner compares version, work and evidence, returns or accepts. Replan with unknowns and no inherited authority. Keep Lite unchanged."
       ],
-      "updated_at": "2026-12-12T11:51:17.783218+00:00",
+      "updated_at": "2026-12-12T12:20:11.130426+00:00",
       "progress": {
-        "checkpoint": "ad8bac8d2c7e7a8d7e6c0de4d0a7429db7b86578",
-        "milestone": "The actual project goal and stage lead to five unfinished deliveries across four overlapping acceptance gaps. Both isolated walks verified plan context and 27 completed task titles. No dates, cost, assignment or live readiness inferred. Original attention16 NOT_RUN and real acceptance gaps preserved.",
+        "checkpoint": "e0a7492344cc2670f99185ec6a18a417b23cf1f9",
+        "milestone": "Simulated team walkthrough connects roles, board, Gantt and version-bound resources. Single host outage and shared quota limits have distinct effects. Two isolated Chromium runs checked 26 states, 12 detail visits and 8 takeover decisions each. No takeover, real resource assumption, engineering signoff or Lite acceptance.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -4839,7 +4867,8 @@ Project Lead 将新增检查点排在计划建议预览之前。工作台按原�
           "docs/v4/evidence/od14-resume-20261212/facts-review.json",
           "docs/v4/evidence/od14-resume-20261212/navigation-review.json",
           "docs/v4/evidence/od14-resume-20261212/goal-plan-review.json",
-          "docs/v4/evidence/od14-resume-20261212/goal-events.json"
+          "docs/v4/evidence/od14-resume-20261212/goal-events.json",
+          "docs/v4/evidence/od14-resume-20261212/trace-review.json"
         ]
       },
       "blocked_reason": ""
@@ -5559,7 +5588,7 @@ Project Lead 将新增检查点排在计划建议预览之前。工作台按原�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "fcbf3b84e4ecb5fb099f8b6ab0a8b71568f3d146299d8ac858049cdab3bc0fdd",
+    "task_basis_sha256": "036722dccf3e93396b2d6e50107923bef2fc8dc3f53a94d51c4a723370eefce5",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5659,7 +5688,8 @@ Project Lead 将新增检查点排在计划建议预览之前。工作台按原�
       "docs/v4/evidence/od14-resume-20261212/facts-review.json",
       "docs/v4/evidence/od14-resume-20261212/navigation-review.json",
       "docs/v4/evidence/od14-resume-20261212/goal-plan-review.json",
-      "docs/v4/evidence/od14-resume-20261212/goal-events.json"
+      "docs/v4/evidence/od14-resume-20261212/goal-events.json",
+      "docs/v4/evidence/od14-resume-20261212/trace-review.json"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -5825,13 +5855,14 @@ Project Lead 将新增检查点排在计划建议预览之前。工作台按原�
           "docs/v4/evidence/od14-resume-20261212/facts-review.json",
           "docs/v4/evidence/od14-resume-20261212/navigation-review.json",
           "docs/v4/evidence/od14-resume-20261212/goal-plan-review.json",
-          "docs/v4/evidence/od14-resume-20261212/goal-events.json"
+          "docs/v4/evidence/od14-resume-20261212/goal-events.json",
+          "docs/v4/evidence/od14-resume-20261212/trace-review.json"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Trace one affected task to the role and resource in the existing simulation. Keep hardware outage, shared quota and explicit task dependencies separate. Real bindings unknown. Plan preview and earlier acceptance gaps remain.",
+        "minimum_unblock": "Resume a reversible preview of plan proposals on the selected real task. Preserve original task, scope and unknown resource bindings. Keep the latest team simulation separate from its historical verdict and real work.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Independent exact-source and isolated browser walk distinguishes a single offline host from a shared quota restriction with consistent role, board and schedule impact. Preserve conditional takeover and real unknowns.",
+          "condition": "Independently check an exact goal-to-proposed-revision walkthrough with invalidation, cancel and return. Review mobile plan ordering and heading wrapping. Preserve unmet original gaps.",
           "not_before": null
         },
         "task_ids": [

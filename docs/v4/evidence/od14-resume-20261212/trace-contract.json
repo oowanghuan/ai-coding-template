@@ -1,0 +1,1264 @@
+{
+  "browser_cases": [
+    "same_resources_three_views",
+    "dispatch_and_claim_constraints",
+    "running_worker_constraints",
+    "eligibility_without_reassignment",
+    "review_and_return_during_disruption",
+    "retained_checkpoint_and_new_review",
+    "release_without_auto_assignment"
+  ],
+  "chromium": "156.0.8078.4",
+  "format": "v4-od14-trace-contract/1",
+  "identities": {
+    "A": [
+      "自有设备",
+      "终端 01",
+      "H1",
+      "1 个执行槽",
+      "工具甲",
+      "模型方甲",
+      "席位 01",
+      "H1",
+      "演练 D1 · 排期前",
+      "Q1"
+    ],
+    "B": [
+      "托管设备方乙",
+      "实例 03",
+      "H3",
+      "1 个执行槽",
+      "工具乙",
+      "模型方乙",
+      "席位 03",
+      "H3",
+      "未知",
+      "Q2"
+    ],
+    "C": [
+      "托管设备方乙",
+      "实例 02",
+      "H2",
+      "1 个执行槽",
+      "工具甲",
+      "模型方甲",
+      "席位 02",
+      "H2",
+      "演练 D1 · 排期前",
+      "Q1"
+    ]
+  },
+  "jumps": [
+    "gantt",
+    "role",
+    "board"
+  ],
+  "resources": [
+    [
+      "H1",
+      "Q1"
+    ],
+    [
+      "H3",
+      "Q2"
+    ],
+    [
+      "H2",
+      "Q1"
+    ]
+  ],
+  "screenshots": {
+    "desktop-binding": [
+      1440,
+      960
+    ],
+    "desktop-guard": [
+      1440,
+      960
+    ],
+    "desktop-identity": [
+      1440,
+      960
+    ],
+    "desktop-offline": [
+      1440,
+      960
+    ],
+    "desktop-quota": [
+      1440,
+      960
+    ],
+    "desktop-released": [
+      1440,
+      960
+    ],
+    "mobile-guard": [
+      390,
+      844
+    ],
+    "narrow-board": [
+      320,
+      760
+    ],
+    "narrow-trace": [
+      320,
+      760
+    ]
+  },
+  "takeover_checks": [
+    [
+      "initial",
+      [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      false
+    ],
+    [
+      "complete",
+      [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      true
+    ],
+    [
+      "minus-independent",
+      [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      false
+    ],
+    [
+      "minus-qualified",
+      [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      false
+    ],
+    [
+      "minus-authorized",
+      [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      false
+    ],
+    [
+      "minus-fenced",
+      [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      false
+    ],
+    [
+      "minus-reconciled",
+      [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      false
+    ],
+    [
+      "reopened",
+      [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      false
+    ]
+  ],
+  "timeline": [
+    {
+      "action": "approve",
+      "checkpoints": [
+        "未提交",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        false
+      ],
+      "mode": "normal",
+      "next": [
+        "PMO",
+        "PMO",
+        "PMO"
+      ],
+      "states": [
+        "ready",
+        "waiting",
+        "ready"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "未分派",
+        "未分派",
+        "未分派"
+      ]
+    },
+    {
+      "action": "sim-quota",
+      "checkpoints": [
+        "未提交",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        true,
+        false,
+        true
+      ],
+      "mode": "quota",
+      "next": [
+        "PMO",
+        "PMO",
+        "PMO"
+      ],
+      "states": [
+        "ready",
+        "waiting",
+        "ready"
+      ],
+      "uncertain": [
+        true,
+        true,
+        true
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "未分派",
+        "未分派",
+        "未分派"
+      ]
+    },
+    {
+      "action": "sim-offline",
+      "checkpoints": [
+        "未提交",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        true,
+        false,
+        false
+      ],
+      "mode": "offline",
+      "next": [
+        "PMO",
+        "PMO",
+        "PMO"
+      ],
+      "states": [
+        "ready",
+        "waiting",
+        "ready"
+      ],
+      "uncertain": [
+        true,
+        true,
+        false
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "未分派",
+        "未分派",
+        "未分派"
+      ]
+    },
+    {
+      "action": "dispatch",
+      "checkpoints": [
+        "未提交",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        true,
+        false,
+        false
+      ],
+      "mode": "offline",
+      "next": [
+        "PMO",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "ready",
+        "waiting",
+        "offered"
+      ],
+      "uncertain": [
+        true,
+        true,
+        false
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "未分派",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "sim-normal",
+      "checkpoints": [
+        "未提交",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        false
+      ],
+      "mode": "normal",
+      "next": [
+        "PMO",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "ready",
+        "waiting",
+        "offered"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "未分派",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "dispatch",
+      "checkpoints": [
+        "未提交",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        false
+      ],
+      "mode": "normal",
+      "next": [
+        "Worker",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "offered",
+        "waiting",
+        "offered"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "sim-quota",
+      "checkpoints": [
+        "未提交",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        true,
+        false,
+        true
+      ],
+      "mode": "quota",
+      "next": [
+        "PMO",
+        "PMO",
+        "PMO"
+      ],
+      "states": [
+        "offered",
+        "waiting",
+        "offered"
+      ],
+      "uncertain": [
+        true,
+        true,
+        true
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "sim-normal",
+      "checkpoints": [
+        "未提交",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        false
+      ],
+      "mode": "normal",
+      "next": [
+        "Worker",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "offered",
+        "waiting",
+        "offered"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "claim-A",
+      "checkpoints": [
+        "未提交",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        false
+      ],
+      "mode": "normal",
+      "next": [
+        "Worker",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "running",
+        "waiting",
+        "offered"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "claim-C",
+      "checkpoints": [
+        "未提交",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        false
+      ],
+      "mode": "normal",
+      "next": [
+        "Worker",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "running",
+        "waiting",
+        "running"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "sim-offline",
+      "checkpoints": [
+        "未提交",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        true,
+        false,
+        false
+      ],
+      "mode": "offline",
+      "next": [
+        "PMO",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "running",
+        "waiting",
+        "running"
+      ],
+      "uncertain": [
+        true,
+        true,
+        false
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "sim-quota",
+      "checkpoints": [
+        "未提交",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        true,
+        false,
+        true
+      ],
+      "mode": "quota",
+      "next": [
+        "PMO",
+        "PMO",
+        "PMO"
+      ],
+      "states": [
+        "running",
+        "waiting",
+        "running"
+      ],
+      "uncertain": [
+        true,
+        true,
+        true
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "sim-normal",
+      "checkpoints": [
+        "未提交",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        false
+      ],
+      "mode": "normal",
+      "next": [
+        "Worker",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "running",
+        "waiting",
+        "running"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "submit-A",
+      "checkpoints": [
+        "A-1",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        false
+      ],
+      "mode": "normal",
+      "next": [
+        "Reviewer",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "review",
+        "waiting",
+        "running"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "sim-offline",
+      "checkpoints": [
+        "A-1",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        false
+      ],
+      "mode": "offline",
+      "next": [
+        "Reviewer",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "review",
+        "waiting",
+        "running"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "reject-A",
+      "checkpoints": [
+        "A-1",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        true,
+        false,
+        false
+      ],
+      "mode": "offline",
+      "next": [
+        "PMO",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "returned",
+        "waiting",
+        "running"
+      ],
+      "uncertain": [
+        true,
+        true,
+        false
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "sim-quota",
+      "checkpoints": [
+        "A-1",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        true,
+        false,
+        true
+      ],
+      "mode": "quota",
+      "next": [
+        "PMO",
+        "PMO",
+        "PMO"
+      ],
+      "states": [
+        "returned",
+        "waiting",
+        "running"
+      ],
+      "uncertain": [
+        true,
+        true,
+        true
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "sim-normal",
+      "checkpoints": [
+        "A-1",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        false
+      ],
+      "mode": "normal",
+      "next": [
+        "Worker",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "returned",
+        "waiting",
+        "running"
+      ],
+      "uncertain": [
+        true,
+        true,
+        false
+      ],
+      "versions": [
+        "1",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "revise-A",
+      "checkpoints": [
+        "A-1",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        false
+      ],
+      "mode": "normal",
+      "next": [
+        "Worker",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "running",
+        "waiting",
+        "running"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false
+      ],
+      "versions": [
+        "2",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "sim-offline",
+      "checkpoints": [
+        "A-1",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        true,
+        false,
+        false
+      ],
+      "mode": "offline",
+      "next": [
+        "PMO",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "running",
+        "waiting",
+        "running"
+      ],
+      "uncertain": [
+        true,
+        true,
+        false
+      ],
+      "versions": [
+        "2",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "sim-normal",
+      "checkpoints": [
+        "A-1",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        false
+      ],
+      "mode": "normal",
+      "next": [
+        "Worker",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "running",
+        "waiting",
+        "running"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false
+      ],
+      "versions": [
+        "2",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "submit-A",
+      "checkpoints": [
+        "A-2",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        false
+      ],
+      "mode": "normal",
+      "next": [
+        "Reviewer",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "review",
+        "waiting",
+        "running"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false
+      ],
+      "versions": [
+        "2",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "pass-A",
+      "checkpoints": [
+        "A-2",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        false
+      ],
+      "mode": "normal",
+      "next": [
+        "Owner",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "owner",
+        "waiting",
+        "running"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false
+      ],
+      "versions": [
+        "2",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "sim-quota",
+      "checkpoints": [
+        "A-2",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        true
+      ],
+      "mode": "quota",
+      "next": [
+        "Owner",
+        "PMO",
+        "PMO"
+      ],
+      "states": [
+        "owner",
+        "waiting",
+        "running"
+      ],
+      "uncertain": [
+        false,
+        false,
+        true
+      ],
+      "versions": [
+        "2",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "sim-normal",
+      "checkpoints": [
+        "A-2",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        false
+      ],
+      "mode": "normal",
+      "next": [
+        "Owner",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "owner",
+        "waiting",
+        "running"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false
+      ],
+      "versions": [
+        "2",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    },
+    {
+      "action": "accept-A",
+      "checkpoints": [
+        "A-2",
+        "未提交",
+        "未提交"
+      ],
+      "held": [
+        false,
+        false,
+        false
+      ],
+      "mode": "normal",
+      "next": [
+        "PMO",
+        "PMO",
+        "Worker"
+      ],
+      "states": [
+        "done",
+        "ready",
+        "running"
+      ],
+      "uncertain": [
+        false,
+        false,
+        false
+      ],
+      "versions": [
+        "2",
+        "1",
+        "1"
+      ],
+      "workers": [
+        "青禾",
+        "未分派",
+        "白露"
+      ]
+    }
+  ],
+  "trace_views": [
+    [
+      "board",
+      "A"
+    ],
+    [
+      "gantt",
+      "A"
+    ],
+    [
+      "role",
+      "A"
+    ],
+    [
+      "gantt",
+      "B"
+    ],
+    [
+      "role",
+      "C"
+    ],
+    [
+      "gantt",
+      "A"
+    ],
+    [
+      "role",
+      "C"
+    ],
+    [
+      "role",
+      "A"
+    ],
+    [
+      "board",
+      "A"
+    ],
+    [
+      "board",
+      "A"
+    ],
+    [
+      "gantt",
+      "A"
+    ],
+    [
+      "role",
+      "A"
+    ]
+  ]
+}

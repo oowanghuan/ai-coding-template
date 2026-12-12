@@ -1,0 +1,489 @@
+"""Only the fixed outer container may load this offline Chromium walkthrough.
+
+Check a single frozen OD-14 page as presented. No server, authenticated context,
+test-only browser globals, page script replacement, or production data adapter.
+"""
+import asyncio
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import time
+import traceback
+
+ROOT = Path('/input')
+PAGE = ROOT / 'docs/v4/prototype/team.html'
+CONTRACT = json.loads((ROOT / 'suite-contract.json').read_bytes())
+CASES = CONTRACT['browser_cases']
+IMAGES = CONTRACT['screenshots']
+STAGE = 'entry'
+
+
+def require(value, reason):
+    if not value:
+        raise AssertionError(reason)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def frozen(pin):
+    raw = (ROOT / 'input-manifest.json').read_bytes()
+    require(sha(raw) == pin, 'input_manifest_pin')
+    mapping = json.loads(raw)['sha256']
+    require(all(sha((ROOT / name).read_bytes()) == digest for name, digest in mapping.items()),
+            'input_bytes_changed')
+
+
+async def journey(result):
+    from playwright.async_api import async_playwright, expect
+
+    def stage(name):
+        global STAGE
+        require(name == CASES[len(result['passed'])], 'fixed_case_order')
+        STAGE = name
+        print(json.dumps(dict(format='v4-od14-trace-progress/1',stage=name)),flush=True)
+
+    def done():
+        require(not result['storage_writes'] and not result['unexpected_requests'] and not result['page_errors']
+                and result['download_count'] == result['popup_count'] == 0,
+                'page_errors_or_unexpected_effects')
+        result['passed'].append(STAGE)
+
+    async with async_playwright() as playwright:
+        browser = await playwright.chromium.launch(headless=True, chromium_sandbox=False, timeout=20000)
+        try:
+            result['browser_version'] = browser.version
+            require(browser.version == CONTRACT['chromium'], 'cached_chromium_version')
+            context = await browser.new_context(service_workers='block', accept_downloads=False,
+                viewport=dict(width=1440,height=960), locale='zh-CN', reduced_motion='reduce')
+            context.set_default_timeout(6500)
+            try:
+                page = await context.new_page()
+
+                cdp = await context.new_cdp_session(page)
+                await cdp.send('DOMStorage.enable')
+                for event in ('domStorageItemAdded','domStorageItemRemoved','domStorageItemUpdated','domStorageItemsCleared'):
+                    cdp.on('DOMStorage.'+event, lambda _,tag=event:result['storage_writes'].append(tag))
+                def request(q):
+                    if q.url!=PAGE.as_uri() or q.method!='GET' or q.resource_type!='document':
+                        result['unexpected_requests'].append(dict(method=q.method,type=q.resource_type,
+                                                                  scheme=q.url.split(':',1)[0][:32]))
+                context.on('request',request)
+                async def only_page(route):
+                    q = route.request
+                    if q.url == PAGE.as_uri() and q.method == 'GET' and q.resource_type == 'document':
+                        await route.continue_()
+                    else:
+                        result['unexpected_requests'].append(dict(method=q.method, type=q.resource_type,
+                                                                  scheme=q.url.split(':',1)[0][:32]))
+                        await route.abort()
+
+                await context.route('**/*', only_page)
+                context.on('page', lambda _: result.__setitem__('popup_count', result['popup_count'] + 1))
+                page.on('download', lambda _: result.__setitem__('download_count', result['download_count'] + 1))
+                page.on('pageerror', lambda exc: result['page_errors'].append(str(exc)[:768]))
+                page.on('websocket', lambda _: result['unexpected_requests'].append('websocket'))
+                loc = page.locator
+
+                async def load():
+                    await page.goto(PAGE.as_uri(),wait_until='load')
+                    require(page.url == PAGE.as_uri(), 'only_frozen_page')
+
+                async def fit(label):
+                    geometry = await asyncio.wait_for(page.evaluate("""async () => {
+                      await document.fonts.ready
+                      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+                      return {width:innerWidth, height:innerHeight, scroll:document.documentElement.scrollWidth,
+                              body:document.body.scrollWidth, visibleText:document.body.innerText.trim().length,
+                              dialogs:[...document.querySelectorAll('dialog[open]')].map(el=>{
+                                const r=el.getBoundingClientRect()
+                                return {left:r.left, right:r.right, scroll:el.scrollWidth, client:el.clientWidth}
+                              })}
+                    }"""), timeout=8)
+                    result['geometry'][label]=geometry
+                    require(geometry['visibleText']>=24, 'empty_screen_' + label)
+                    require(max(geometry['body'],geometry['scroll'])<=geometry['width']+1,
+                            'horizontal_overflow_' + label)
+                    require(all(d['left']>=-1 and d['right']<=geometry['width']+1 and d['scroll']<=d['client']+1
+                                for d in geometry['dialogs']), 'dialog_overflow_' + label)
+
+                async def capture(label):
+                    await fit(label)
+                    g = result['geometry'][label]
+                    require([g['width'],g['height']] == IMAGES[label], 'viewport_' + label)
+                    raw = await page.screenshot(type='jpeg',quality=74,animations='disabled',full_page=False)
+                    require(512<=len(raw)<=(265000 if g['width']==1440 else 140000),'bounded_screenshot')
+                    require(len(result['screenshots'])<9 and
+                            sum(v['bytes'] for v in result['screenshots'].values())+len(raw)<=2130000,
+                            'aggregate_image_bound')
+                    result['screenshots'][label]=dict(viewport=IMAGES[label],bytes=len(raw),sha256=sha(raw),
+                                                      jpeg_base64=base64.b64encode(raw).decode('ascii'))
+
+                async def see(selector):
+                    await expect(loc(selector)).to_be_visible()
+
+                async def text_contains(value):
+                    await expect(loc('body')).to_contain_text(value, use_inner_text=True)
+
+                async def click(name):
+                    node=loc('#'+name)
+                    result['last_action']=name
+                    await expect(node).to_be_visible()
+                    await expect(node).to_be_enabled()
+                    await node.click()
+
+                async def barred(*names):
+                    for name in names:
+                        node=loc('#'+name)
+                        require(await node.count()==0 or await node.is_disabled(), 'premature_'+name)
+
+                async def align(selector):
+                    await loc(selector).evaluate("el=>el.scrollIntoView({block:'start',behavior:'instant'})")
+
+                async def resize(width,height):
+                    await page.set_viewport_size(dict(width=width,height=height))
+                    await page.evaluate("()=>window.scrollTo({top:0,left:0,behavior:'instant'})")
+
+                async def snapshot():
+                    return await page.evaluate("""() => {
+                        const read=(task,kind)=>{
+                            const node=document.getElementById(kind+'-'+task)
+                            if(!node||!node.getClientRects().length) return null
+                            const {state,version,checkpoint,held,uncertain,next,worker,host,group}=node.dataset
+                            return {state,version,checkpoint,held,uncertain,next,worker,host,group}
+                        }
+                        return [...'ABC'].map(task=>['card','bar','role'].map(kind=>read(task,kind)))
+                    }""")
+
+                async def advance(name):
+                    await click(name)
+                    current=await snapshot()
+                    result['rows'].append(current)
+                    require(page.url==PAGE.as_uri(),'unexpected_navigation')
+                    for i,views in enumerate(current):
+                        row=views[0]
+                        require(row and len(row)==9 and all(s==row for s in views),'trace_views_differ_'+'ABC'[i])
+                        require(row['held'] in ('true','false') and row['uncertain'] in ('true','false'),'invalid_flags')
+                        require([row['host'],row['group']]==CONTRACT['resources'][i],'wrong_resource')
+                        require(row['next'] in ('PMO','Worker','Reviewer','Owner'),'missing_next_role')
+                    rows=[triple[0] for triple in current]
+                    mode=await loc('#conditions button[aria-pressed="true"]').get_attribute('id')
+                    actual=dict(action=name,workers=[r['worker'] for r in rows],next=[r['next'] for r in rows],mode=mode[4:],states=[r['state'] for r in rows],versions=[r['version'] for r in rows],
+                                checkpoints=[r['checkpoint'] for r in rows],held=[r['held']=='true' for r in rows],
+                                uncertain=[r['uncertain']=='true' for r in rows])
+                    expected_step=CONTRACT['timeline'][len(result['timeline'])]
+                    result['timeline'].append(actual)
+                    require(actual==expected_step,'transition_mismatch_'+name)
+                    for task,row in zip('ABC',rows):
+                        if row['held']=='true':
+                            guarded={'running':'submit','offered':'claim','returned':'revise'}.get(row['state'])
+                            if guarded:
+                                await expect(loc('#'+guarded+'-'+task)).to_be_disabled()
+                        if row['uncertain']=='true':
+                            await expect(loc('#bar-'+task)).to_contain_text('未知',use_inner_text=True)
+                    if any(actual['uncertain']):
+                        await expect(loc('#impact')).to_contain_text('未知',use_inner_text=True)
+                    if actual['states'][1]=='waiting':
+                        await barred('claim-B','submit-B','pass-B','accept-B')
+                    available=any(r['state']=='ready' and r['held']=='false' for r in rows)
+                    if available:
+                        await expect(loc('#dispatch')).to_be_enabled()
+                    else:
+                        await barred('dispatch')
+                    if actual['states']==['running','waiting','running']:
+                        workers=[rows[0]['worker'],rows[2]['worker']]
+                        require(all(w.strip() for w in workers) and workers[0]!=workers[1],'parallel_workers')
+                        result['parallel_workers']=workers
+                    print(json.dumps(dict(format='v4-od14-trace-transition/1',index=len(result['timeline']),step=actual)),flush=True)
+
+                async def inspect_trace(source,task):
+                    name='#trace-'+source+'-'+task
+                    result['last_action']=name
+                    before=await snapshot()
+                    opener=loc(name)
+                    await opener.focus()
+                    await expect(opener).to_be_focused()
+                    await page.keyboard.press('Enter')
+                    await expect(dialog).to_be_visible()
+                    await expect(dialog).to_have_attribute('data-task',task)
+                    row=before['ABC'.index(task)][0]
+                    for attr in ('next','host','group','checkpoint'):
+                        await expect(dialog).to_have_attribute('data-'+attr,row[attr])
+                    labels=['设备供应方','设备','Host','容量','工具','模型供应商','席位','登录位置','最近核验','额度组']
+                    values=list(CONTRACT['identities'][task])
+                    mode=result['timeline'][-1]['mode']
+                    values[2]+=' · '+('离线' if mode=='offline' and task=='A' else '在线')
+                    values[9]+=' · '+('耗尽' if mode=='quota' and task in 'AC' else '基准可用')
+                    require(await loc('#identity dt').all_inner_texts()==labels,'identity_keys')
+                    require(await loc('#identity dd').all_inner_texts()==values,'identity_values')
+                    for token in ('设备供应方','设备','Host','容量','工具','模型供应商','席位','登录位置','最近核验','额度组',row['host'],row['group']):
+                        await expect(loc('#identity')).to_contain_text(token,use_inner_text=True)
+                    for token in ('PMO','Worker','Reviewer','Advisor','Owner','不接单'):
+                        await expect(loc('#duties')).to_contain_text(token,use_inner_text=True)
+                    if not (row['held']=='true' and row['state']=='running'):
+                        await expect(loc('#assess')).to_be_hidden()
+                    await fit('trace-'+str(len(result['trace_views'])))
+                    result['trace_views'].append([source,task])
+                    return opener,before
+
+                async def close_trace(origin,escape=False):
+                    opener,before=origin
+                    if escape:
+                        await page.keyboard.press('Escape')
+                    else:
+                        await click('trace-close')
+                    await expect(dialog).to_be_hidden()
+                    await expect(opener).to_be_focused()
+                    require(await snapshot()==before,'view_or_assessment_changed_assignment')
+
+                async def jump(origin,target):
+                    opener,before=origin
+                    await click('jump-'+target)
+                    await expect(dialog).to_be_hidden()
+                    await expect(loc('#trace-'+target+'-A')).to_be_focused()
+                    require(await snapshot()==before and page.url==PAGE.as_uri(),'jump_changed_state')
+                    result.setdefault('jumps',[]).append(target)
+
+                async def verdict(tag,eligible):
+                    await expect(loc('#verdict')).to_have_attribute('data-eligible',str(eligible).lower())
+                    if eligible:
+                        await expect(loc('#verdict')).to_contain_text('原绑定未改变')
+                    else:
+                        await expect(loc('#verdict')).to_contain_text('条件未核清')
+                    flags=[await loc('#check-'+name).is_checked() for name in checks]
+                    require(eligible==all(flags),'verdict_inconsistent')
+                    result['takeover_checks'].append([tag,flags,eligible])
+
+                dialog=loc('#trace')
+                checks=['independent','qualified','authorized','fenced','reconciled']
+                stage('same_resources_three_views')
+                await load()
+                await text_contains('组织模式 · 离线模拟')
+                await text_contains('不产生真实执行权')
+                await fit('goal')
+                await cdp.send('DOM.enable')
+                await cdp.send('CSS.enable')
+                root=(await cdp.send('DOM.getDocument'))['root']['nodeId']
+                node=(await cdp.send('DOM.querySelector',dict(nodeId=root,selector='main h1')))['nodeId']
+                result['title_fonts']=(await cdp.send('CSS.getPlatformFontsForNode',dict(nodeId=node)))['fonts']
+                require(sum(entry['glyphCount'] for entry in result['title_fonts'])>=4,'Chinese_title_glyph_count')
+                for action in ('map','try','slot','reserve'):
+                    await click(action)
+                await advance('approve')
+                await see('#board')
+                await see('#gantt')
+                origin=await inspect_trace('board','A')
+                await capture('desktop-identity')
+                await jump(origin,'gantt')
+                origin=await inspect_trace('gantt','A')
+                await jump(origin,'role')
+                origin=await inspect_trace('role','A')
+                await jump(origin,'board')
+                origin=await inspect_trace('gantt','B')
+                await close_trace(origin,escape=True)
+                origin=await inspect_trace('role','C')
+                await close_trace(origin)
+                done()
+
+                stage('dispatch_and_claim_constraints')
+                await advance('sim-quota')
+                await barred('dispatch')
+                await advance('sim-offline')
+                await advance('dispatch')
+                await expect(loc('#claim-C')).to_be_enabled()
+                await barred('claim-A','dispatch')
+                await align('#impact')
+                await capture('desktop-offline')
+                await advance('sim-normal')
+                await advance('dispatch')
+                await advance('sim-quota')
+                await barred('claim-A','claim-C')
+                await advance('sim-normal')
+                await advance('claim-A')
+                await advance('claim-C')
+                done()
+
+                stage('running_worker_constraints')
+                await advance('sim-offline')
+                await expect(loc('#submit-C')).to_be_enabled()
+                await barred('submit-A')
+                origin=await inspect_trace('gantt','A')
+                await see('#assess')
+                await close_trace(origin,escape=True)
+                await advance('sim-quota')
+                await barred('submit-A','submit-C')
+                await align('#impact')
+                await capture('desktop-quota')
+                await resize(320,760)
+                await align('#card-A')
+                await capture('narrow-board')
+                origin=await inspect_trace('role','C')
+                await see('#assess')
+                await capture('narrow-trace')
+                await close_trace(origin)
+                await resize(1440,960)
+                done()
+
+                stage('eligibility_without_reassignment')
+                origin=await inspect_trace('role','A')
+                await see('#assess')
+                await verdict('initial',False)
+                for name in checks:
+                    await loc('#check-'+name).check()
+                await verdict('complete',True)
+                await align('#assess')
+                await capture('desktop-guard')
+                for name in checks:
+                    node=loc('#check-'+name)
+                    await node.uncheck()
+                    await verdict('minus-'+name,False)
+                    await node.check()
+                await close_trace(origin,escape=True)
+                await resize(390,844)
+                origin=await inspect_trace('board','A')
+                await verdict('reopened',False)
+                await align('#assess')
+                await capture('mobile-guard')
+                await close_trace(origin)
+                await resize(1440,960)
+                await barred('submit-A','submit-C')
+                await advance('sim-normal')
+                done()
+
+                stage('review_and_return_during_disruption')
+                await advance('submit-A')
+                await expect(loc('#pass-A')).to_be_disabled()
+                await advance('sim-offline')
+                origin=await inspect_trace('board','A')
+                await expect(dialog).to_have_attribute('data-next','Reviewer')
+                for token in ('A-1','H1','Q1'):
+                    await expect(loc('#trace-records')).to_contain_text(token,use_inner_text=True)
+                original_binding=await loc('#trace-records .past-binding small').inner_text()
+                await close_trace(origin)
+                await advance('reject-A')
+                await barred('revise-A')
+                await advance('sim-quota')
+                await barred('revise-A','submit-C')
+                await advance('sim-normal')
+                done()
+
+                stage('retained_checkpoint_and_new_review')
+                await advance('revise-A')
+                await barred('accept-A','pass-A')
+                await advance('sim-offline')
+                origin=await inspect_trace('gantt','A')
+                for token in ('A-1','H1','Q1'):
+                    await expect(loc('#trace-records')).to_contain_text(token,use_inner_text=True)
+                await expect(loc('#trace-records')).not_to_contain_text('A-2')
+                require(await loc('#trace-records .past-binding small').inner_text()==original_binding,'v1_resource_changed')
+                await expect(loc('#trace-records .past-binding')).to_contain_text('Reviewer 退回')
+                result['prior_submission']=(await loc('#trace-records').inner_text())[:1500]
+                await align('#trace-records')
+                await capture('desktop-binding')
+                await close_trace(origin)
+                await advance('sim-normal')
+                await advance('submit-A')
+                await expect(loc('#pass-A')).to_be_enabled()
+                await barred('accept-A')
+                await advance('pass-A')
+                await advance('sim-quota')
+                origin=await inspect_trace('role','A')
+                await expect(dialog).to_have_attribute('data-next','Owner')
+                for token in ('A-1','A-2','H1','Q1'):
+                    await expect(loc('#trace-records')).to_contain_text(token,use_inner_text=True)
+                require(await loc('#trace-records .past-binding small').all_inner_texts()==[original_binding]*2,'submission_resource_changed')
+                await expect(loc('#trace-records .past-binding').nth(0)).to_contain_text('Reviewer 退回')
+                await expect(loc('#trace-records .past-binding').nth(1)).to_contain_text('Reviewer · v2 固定场景通过')
+                result['reviewed_submissions']=(await loc('#trace-records').inner_text())[:2000]
+                await close_trace(origin)
+                await expect(loc('#accept-A')).to_be_enabled()
+                await barred('submit-C')
+                await advance('sim-normal')
+                done()
+
+                stage('release_without_auto_assignment')
+                await advance('accept-A')
+                await expect(loc('#card-B')).to_have_attribute('data-worker','未分派')
+                await barred('claim-B','submit-B')
+                await expect(loc('#dispatch')).to_be_enabled()
+                await align('#impact')
+                await capture('desktop-released')
+                for text in ('v1','v2','退回','验收'):
+                    await expect(loc('#history')).to_contain_text(text,use_inner_text=True)
+                result['history_excerpt']=(await loc('#history').inner_text())[:2000]
+                require(page.url==PAGE.as_uri(),'unexpected_navigation')
+                require(await page.evaluate("()=>!localStorage.length&&!sessionStorage.length"),'simulation_persisted')
+                require(not await context.cookies(),'unexpected_cookies')
+                await cdp.detach()
+                done()
+
+            except BaseException:
+                # Preserve synthetic visible context, without collecting DOM, storage or other files.
+                try:
+                    result['failure_context'] = await asyncio.wait_for(page.evaluate('''() => ({
+                      active:document.activeElement?.id?.slice(0,100),
+                      visible:document.body.innerText.slice(0,1800),
+                      buttons:[...document.querySelectorAll('button[id]')].slice(0,30).map(el=>[el.id.slice(0,60),el.disabled]),
+                      viewport:[innerWidth,innerHeight]})'''),timeout=2)
+                except Exception:
+                    result['failure_context']='unavailable'
+                raise
+            finally:
+                await context.close()
+        finally:
+            await browser.close()
+            result['browser_closed']=True
+
+
+def main():
+    require(len(sys.argv)==2 and re.fullmatch('[0-9a-f]{64}',sys.argv[1]), 'fixed_manifest_pin')
+    pin = sys.argv[1]
+    require(os.getpid()==1 and os.getuid()==65534 and sys.platform=='linux', 'admitted_container_entry')
+    frozen(pin)
+    result = dict(format='v4-od14-trace-result/1', expected=CASES, passed=[], geometry={}, screenshots={},
+        page_sha256=sha(PAGE.read_bytes()), browser_closed=False, success=False, cleanup_confirmed=False,
+        input_hashes_unchanged=False, remaining_children_gone=False, provider_live=False, engineering_accepted=False,
+        original_host_volume_accessed=False, host_service_started=False, chromium_inner_sandbox_enabled=False,
+        unexpected_requests=[], storage_writes=[], timeline=[], rows=[],
+        trace_views=[],takeover_checks=[],takeover_executed=False, owner_approved=False, page_errors=[], download_count=0, popup_count=0)
+    try:
+        asyncio.run(journey(result))
+        require(result['passed']==CASES and set(result['screenshots'])==set(IMAGES), 'incomplete_browser_cases')
+    except BaseException as error:
+        result.update(error_type=type(error).__name__,failure_stage=STAGE,
+                      bounded_error_message=str(error)[:4096],
+                      trace_frames=[dict(file=Path(f.filename).name,line=f.lineno,function=f.name)
+                                    for f in traceback.extract_tb(error.__traceback__)[-16:]])
+    finally:
+        deadline=time.monotonic()+3
+        while time.monotonic()<deadline:
+            try:
+                while os.waitpid(-1,os.WNOHANG)[0]:
+                    pass
+            except ChildProcessError:
+                pass
+            children=sorted(x.name for x in Path('/proc').iterdir() if x.name.isdecimal() and x.name!='1')
+            if not children:
+                break
+            time.sleep(.05)
+        result['remaining_children_gone']=not children
+        result['cleanup_confirmed']=result['browser_closed'] and not children
+        frozen(pin)
+        result['input_hashes_unchanged']=True
+        result['success']=(result['passed']==CASES and result['cleanup_confirmed']
+                           and not result['storage_writes'] and not result['unexpected_requests'] and not result['page_errors']
+                           and result['download_count']==result['popup_count']==0 and 'error_type' not in result)
+    raw=json.dumps(result,ensure_ascii=False,sort_keys=True,separators=(',',':'))
+    require(len(raw.encode())<=3*1024*1024, 'bounded_result')
+    print(raw,flush=True)
+    if not result['success']:
+        raise SystemExit(2)
+
+
+if __name__=='__main__':
+    main()

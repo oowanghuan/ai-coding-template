@@ -284,3 +284,36 @@ S10、S11 属于 Team Beta，S15 单独跟踪项目续做。四个缺口仅覆�
 窄屏模拟入口位于实际决策前，需继续向下滚动。桌面标题的「协作」跨行。未验证实体设备或辅助技术。
 原 attention16 全部 NOT_RUN，旧 Store 导入、清空和阻塞数组四态仍缺证，未授予操作权限，
 未实际执行供应商任务、签认、派单或回写。Owner 设计认可、独立工程 Gate、Lite、S15 及 Team 仍待核实。
+
+## 从角色和任务反查执行资源
+
+[当前演练](../../prototype/team.html) · [走查方法及历史版本](../../prototype/TEAM.md) · [建议与源码关联](trace-sources.json) · [独立结论](trace-review.json)
+
+针对 [7650994371](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7650994371)，
+沿原门店自提演练比较 A、C 两个工作包。实现 `e0a7492344cc2670f99185ec6a18a417b23cf1f9`。
+真实项目工作台、运行记录和 Lite 条件均未改动。原演练的 [7650984756 限定结论](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7650984756)
+仍只对应 [5f0307a 原文件](https://github.com/oowanghuan/ai-coding-template/blob/5f0307a7184ef8fddde9bcc9c22ab83ccb6da660/docs/v4/prototype/team.html)。
+
+| 观察点 | 这条模拟路径的结果 |
+|---|---|
+| [角色与资源](trace-desktop-identity.jpg) | A 在自有终端 H1，C 在托管实例 H2，席位不同、同属 Q1。B 使用 H3 / Q2，最近核验未知 |
+| [单机离线](trace-desktop-offline.jpg) | 仅 C 收到分派。A 未分派，B 等 A。并行认领后再切到 H1 离线，A 暂停模拟提交，C 仍可提交 |
+| [共享额度耗尽](trace-desktop-quota.jpg) | 两台机器仍在线。A、C 无法接新单、认领或提交。B 因依赖 A 需要重估，未因此新增与 C 的依赖 |
+| [窄屏看板](trace-narrow-board.jpg) · [角色反查](trace-narrow-trace.jpg) | 同一个任务在看板、甘特和角色列表中给出同一状态、负责人、版本、最近检查点、Host、额度组、下一角色、受限和交期未知标志 |
+| [接管条件](trace-desktop-guard.jpg) · [手机](trace-mobile-guard.jpg) | 独立资源、资格、授权、旧执行权隔离、未知结果核清。检查初始、全选、逐一缺失和重新打开共 8 种情况。仅全选显示条件齐全，始终未转移绑定 |
+| [历史版本](trace-desktop-binding.jpg) | A v1 被退回。v2 认领后保留 A-1，提交后增加 A-2。两次提交的原绑定和 Reviewer 结论分别保留 |
+| [解除 B 的依赖](trace-desktop-released.jpg) | Owner 模拟验收 A v2 后，B 仅可安排，未分派或继承执行权。C 仍在模拟执行中 |
+
+[源码复核](trace-source-review.json) · [输入清单](trace-input-manifest.json) · [检查约定](trace-contract.json) · [走查逻辑文本](trace-harness.py.txt) · [双轮观测](trace-checks.json)
+
+每轮在独立禁网、无凭证和主机挂载的只读容器内运行 Chromium 156.0.8078.4，浏览器内层沙盒关闭。
+作者与非作者各通过 39 项预检、7 组浏览器检查。每轮 26 个状态点比对三处视图的九项信息，
+打开 12 次详情，跨视图定位 3 次，完成 22 处布局观察。原始浏览器输出和 9 对图逐字节一致。
+两轮退出 0，均观察到停止并确认清理。公开文件只列走查逻辑、输入和结果，私有执行器与原始日志保留在原目录。
+
+[轮询与收件记录](trace-pulse.json)显示 2026-12-12 新加坡时间 19:55 受冷却保护，20:10 自然轮询读取 334 条评论，
+原队列有其他项优先，20:10:43 实际确认收件。不据此推断调度器能单独启动会话，未计作 #15 两项独立依赖交付。
+
+本次只核对固定样例。假设中的容量、核验与接管勾选不能替代独立凭证或真实操作结果。未登录、耗尽真实额度、
+接管或验证恢复。原 attention16 全部 NOT_RUN。无 Owner 设计签认、独立工程交付、Lite 或 S15 验收。
+窄屏弹窗需要纵向滚动，受限原因和下一步有一句重复，未使用实际辅助设备走查。

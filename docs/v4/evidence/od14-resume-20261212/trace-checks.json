@@ -1,0 +1,4487 @@
+{
+  "runs": {
+    "author": {
+      "role": "author",
+      "started_at": "2026-12-12T12:18:00.183097+00:00",
+      "finished_at": "2026-12-12T12:18:08.195407+00:00",
+      "controller_sha256": "1d70dd5afee659ac1c51edd4ca9653f96fba1f423bd748091a21c81db208a8c1",
+      "manifest_sha256": "384a573204db5ced26ad6d748b12a99ffbc463a73ee3d06ea538f840ae28bf9e",
+      "preexecution_review_sha256": "140794e795866eb9d5f3123920cefcb5f26214c660635d58ccf6c0144843491b",
+      "source_commit": "e0a7492344cc2670f99185ec6a18a417b23cf1f9",
+      "state": "tests_observed",
+      "tests_passed": true,
+      "container_attach_exit_code": 0,
+      "cleanup_confirmed": true,
+      "stopped_observed": true,
+      "candidate_host_imported": false,
+      "journal_sha256": "e78a165517429889bbeefbfce4b67840e489398f2c1bad4482daa6aa855d46e7",
+      "stdout_sha256": "49597eed3110c72dc0ef660e7b5c784a491aee6c4219ef3694bdd8bab175084b",
+      "preflight": 39,
+      "screenshots": {
+        "desktop-binding": {
+          "bytes": 106794,
+          "sha256": "8e6a1645540798dc6df30bc18073dd8a88093b41637f5b3003b03bb85c2851f9",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "desktop-guard": {
+          "bytes": 100340,
+          "sha256": "1395793b992bd50a1240efb3a43f42ce74103f9bf704515c9f548dea70eb2f64",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "desktop-identity": {
+          "bytes": 94890,
+          "sha256": "2ca076a3014e23f5114c824394580d422cfeff23fb1c3f37aa307762bf0437f8",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "desktop-offline": {
+          "bytes": 104380,
+          "sha256": "561c80ec33d51ef454a43b57160f4f3d2bd0b1b556d91b05e5bd57c298bb9f7e",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "desktop-quota": {
+          "bytes": 113231,
+          "sha256": "701aff081b263cd540cf7e624942f17a2753d03086f83d69d97da297de5d735b",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "desktop-released": {
+          "bytes": 94345,
+          "sha256": "169bb88d347cd76e3d063bf860b8a38a42707b224620117c353b041ff014a04b",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "mobile-guard": {
+          "bytes": 48507,
+          "sha256": "23a7d0682628ba40b20ec88e51459ae6a3a2f32312dc52d53611ba589fea5626",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "narrow-board": {
+          "bytes": 36959,
+          "sha256": "2067c1fd5857ade45800c96bf0f103d0d0e2686eb17c0db96c074e8641672ebc",
+          "viewport": [
+            320,
+            760
+          ]
+        },
+        "narrow-trace": {
+          "bytes": 31722,
+          "sha256": "7b1b725fd8d1880bddb0658587920a125ff7d7f3690cbb8c3488dfd83e363744",
+          "viewport": [
+            320,
+            760
+          ]
+        }
+      }
+    },
+    "independent": {
+      "role": "independent",
+      "started_at": "2026-12-12T12:18:15.815797+00:00",
+      "finished_at": "2026-12-12T12:18:21.238674+00:00",
+      "controller_sha256": "1d70dd5afee659ac1c51edd4ca9653f96fba1f423bd748091a21c81db208a8c1",
+      "manifest_sha256": "384a573204db5ced26ad6d748b12a99ffbc463a73ee3d06ea538f840ae28bf9e",
+      "preexecution_review_sha256": "140794e795866eb9d5f3123920cefcb5f26214c660635d58ccf6c0144843491b",
+      "source_commit": "e0a7492344cc2670f99185ec6a18a417b23cf1f9",
+      "state": "tests_observed",
+      "tests_passed": true,
+      "container_attach_exit_code": 0,
+      "cleanup_confirmed": true,
+      "stopped_observed": true,
+      "candidate_host_imported": false,
+      "journal_sha256": "372a1e9b38a2399c4a44dedafb7dacebf2df20f5f96eb60b11995c56a0667a4d",
+      "stdout_sha256": "49597eed3110c72dc0ef660e7b5c784a491aee6c4219ef3694bdd8bab175084b",
+      "preflight": 39,
+      "screenshots": {
+        "desktop-binding": {
+          "bytes": 106794,
+          "sha256": "8e6a1645540798dc6df30bc18073dd8a88093b41637f5b3003b03bb85c2851f9",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "desktop-guard": {
+          "bytes": 100340,
+          "sha256": "1395793b992bd50a1240efb3a43f42ce74103f9bf704515c9f548dea70eb2f64",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "desktop-identity": {
+          "bytes": 94890,
+          "sha256": "2ca076a3014e23f5114c824394580d422cfeff23fb1c3f37aa307762bf0437f8",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "desktop-offline": {
+          "bytes": 104380,
+          "sha256": "561c80ec33d51ef454a43b57160f4f3d2bd0b1b556d91b05e5bd57c298bb9f7e",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "desktop-quota": {
+          "bytes": 113231,
+          "sha256": "701aff081b263cd540cf7e624942f17a2753d03086f83d69d97da297de5d735b",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "desktop-released": {
+          "bytes": 94345,
+          "sha256": "169bb88d347cd76e3d063bf860b8a38a42707b224620117c353b041ff014a04b",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "mobile-guard": {
+          "bytes": 48507,
+          "sha256": "23a7d0682628ba40b20ec88e51459ae6a3a2f32312dc52d53611ba589fea5626",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "narrow-board": {
+          "bytes": 36959,
+          "sha256": "2067c1fd5857ade45800c96bf0f103d0d0e2686eb17c0db96c074e8641672ebc",
+          "viewport": [
+            320,
+            760
+          ]
+        },
+        "narrow-trace": {
+          "bytes": 31722,
+          "sha256": "7b1b725fd8d1880bddb0658587920a125ff7d7f3690cbb8c3488dfd83e363744",
+          "viewport": [
+            320,
+            760
+          ]
+        }
+      }
+    }
+  },
+  "shared_observations_except_images": {
+    "browser_closed": true,
+    "browser_version": "156.0.8078.4",
+    "chromium_inner_sandbox_enabled": false,
+    "cleanup_confirmed": true,
+    "download_count": 0,
+    "engineering_accepted": false,
+    "expected": [
+      "same_resources_three_views",
+      "dispatch_and_claim_constraints",
+      "running_worker_constraints",
+      "eligibility_without_reassignment",
+      "review_and_return_during_disruption",
+      "retained_checkpoint_and_new_review",
+      "release_without_auto_assignment"
+    ],
+    "format": "v4-od14-trace-result/1",
+    "geometry": {
+      "desktop-binding": {
+        "body": 1440,
+        "dialogs": [
+          {
+            "client": 740,
+            "left": 350,
+            "right": 1090,
+            "scroll": 740
+          }
+        ],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 3054,
+        "width": 1440
+      },
+      "desktop-guard": {
+        "body": 1440,
+        "dialogs": [
+          {
+            "client": 740,
+            "left": 350,
+            "right": 1090,
+            "scroll": 740
+          }
+        ],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 2775,
+        "width": 1440
+      },
+      "desktop-identity": {
+        "body": 1440,
+        "dialogs": [
+          {
+            "client": 740,
+            "left": 350,
+            "right": 1090,
+            "scroll": 740
+          }
+        ],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 2380,
+        "width": 1440
+      },
+      "desktop-offline": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 2052,
+        "width": 1440
+      },
+      "desktop-quota": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 2202,
+        "width": 1440
+      },
+      "desktop-released": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 2661,
+        "width": 1440
+      },
+      "goal": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 422,
+        "width": 1440
+      },
+      "mobile-guard": {
+        "body": 390,
+        "dialogs": [
+          {
+            "client": 359,
+            "left": 15.59375,
+            "right": 374.390625,
+            "scroll": 359
+          }
+        ],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 2746,
+        "width": 390
+      },
+      "narrow-board": {
+        "body": 320,
+        "dialogs": [],
+        "height": 760,
+        "scroll": 320,
+        "visibleText": 2191,
+        "width": 320
+      },
+      "narrow-trace": {
+        "body": 320,
+        "dialogs": [
+          {
+            "client": 294,
+            "left": 12.796875,
+            "right": 307.1875,
+            "scroll": 294
+          }
+        ],
+        "height": 760,
+        "scroll": 320,
+        "visibleText": 2748,
+        "width": 320
+      },
+      "trace-0": {
+        "body": 1440,
+        "dialogs": [
+          {
+            "client": 740,
+            "left": 350,
+            "right": 1090,
+            "scroll": 740
+          }
+        ],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 2380,
+        "width": 1440
+      },
+      "trace-1": {
+        "body": 1440,
+        "dialogs": [
+          {
+            "client": 740,
+            "left": 350,
+            "right": 1090,
+            "scroll": 740
+          }
+        ],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 2381,
+        "width": 1440
+      },
+      "trace-10": {
+        "body": 1440,
+        "dialogs": [
+          {
+            "client": 740,
+            "left": 350,
+            "right": 1090,
+            "scroll": 740
+          }
+        ],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 3054,
+        "width": 1440
+      },
+      "trace-11": {
+        "body": 1440,
+        "dialogs": [
+          {
+            "client": 740,
+            "left": 350,
+            "right": 1090,
+            "scroll": 740
+          }
+        ],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 3503,
+        "width": 1440
+      },
+      "trace-2": {
+        "body": 1440,
+        "dialogs": [
+          {
+            "client": 740,
+            "left": 350,
+            "right": 1090,
+            "scroll": 740
+          }
+        ],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 2380,
+        "width": 1440
+      },
+      "trace-3": {
+        "body": 1440,
+        "dialogs": [
+          {
+            "client": 740,
+            "left": 350,
+            "right": 1090,
+            "scroll": 740
+          }
+        ],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 2378,
+        "width": 1440
+      },
+      "trace-4": {
+        "body": 1440,
+        "dialogs": [
+          {
+            "client": 740,
+            "left": 350,
+            "right": 1090,
+            "scroll": 740
+          }
+        ],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 2382,
+        "width": 1440
+      },
+      "trace-5": {
+        "body": 1440,
+        "dialogs": [
+          {
+            "client": 740,
+            "left": 350,
+            "right": 1090,
+            "scroll": 740
+          }
+        ],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 2731,
+        "width": 1440
+      },
+      "trace-6": {
+        "body": 320,
+        "dialogs": [
+          {
+            "client": 294,
+            "left": 12.796875,
+            "right": 307.1875,
+            "scroll": 294
+          }
+        ],
+        "height": 760,
+        "scroll": 320,
+        "visibleText": 2748,
+        "width": 320
+      },
+      "trace-7": {
+        "body": 1440,
+        "dialogs": [
+          {
+            "client": 740,
+            "left": 350,
+            "right": 1090,
+            "scroll": 740
+          }
+        ],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 2757,
+        "width": 1440
+      },
+      "trace-8": {
+        "body": 390,
+        "dialogs": [
+          {
+            "client": 359,
+            "left": 15.59375,
+            "right": 374.390625,
+            "scroll": 359
+          }
+        ],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 2746,
+        "width": 390
+      },
+      "trace-9": {
+        "body": 1440,
+        "dialogs": [
+          {
+            "client": 740,
+            "left": 350,
+            "right": 1090,
+            "scroll": 740
+          }
+        ],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 3002,
+        "width": 1440
+      }
+    },
+    "history_excerpt": "协作记录\n模拟事件 · 最近的排在前面\nP16\n本地 PMO · 条件计划 D4，按已认领的修订重排。\nP15\n本地 PMO · A v2 已验收。B 可安排，未继承 A 的执行权。\nP14\nOwner · A v2 验收通过，模拟回写 A-2。\nP13\n独立 Reviewer · A v2 通过固定场景，转 Owner 验收。\nP12\nWorker 青禾 · A v2 提交 slots.view，检查点 A-2。\nP11\n本地 PMO · 条件计划 D4，按已认领的修订重排。\nP10\nWorker 青禾 重新认领 A v2。旧结论仅属于原版，新增 1 个模拟工作日。\nP09\n本地 PMO · 有退回或资源限制，整体交期未知。\nP08\nReviewer 退回 A · 满额仍可选，需禁用。 受影响版本 v1。B 继续等待，C 无此依赖。\nP07\nWorker 青禾 · A v1 提交 slots.view，检查点 A-1。\nP06\nWorker 白露 · C v1 已认领 · H2 / Q1。\nP05\nWorker 青禾 · A v1 已认领 · H1 / Q1。\nP04\n本地 PMO · 提议 青禾 负责 A，尚待认领。\nP03\n本地 PMO · 提议 白露 负责 C，尚待认领。\nP02\n本地 PMO · 按规范 v1 拆分 A、B、C。A 与 C 无功能依赖，共用 Q1。B 等 A 的当前版本验收。\nP01\nOwner · 通过 G1 的顾客端体验，预约样例 14:00 – 15:00。尚无工程签认。",
+    "host_service_started": false,
+    "input_hashes_unchanged": true,
+    "jumps": [
+      "gantt",
+      "role",
+      "board"
+    ],
+    "last_action": "accept-A",
+    "original_host_volume_accessed": false,
+    "owner_approved": false,
+    "page_errors": [],
+    "page_sha256": "2ce45662168b142f0739650dee905b006ba81d3ce807a73389c460c8c3e61fa7",
+    "parallel_workers": [
+      "青禾",
+      "白露"
+    ],
+    "passed": [
+      "same_resources_three_views",
+      "dispatch_and_claim_constraints",
+      "running_worker_constraints",
+      "eligibility_without_reassignment",
+      "review_and_return_during_disruption",
+      "retained_checkpoint_and_new_review",
+      "release_without_auto_assignment"
+    ],
+    "popup_count": 0,
+    "prior_submission": "历史版本 · 提交时的绑定\nv1 · A-1 · 青禾\n\nReviewer 退回 A · 满额仍可选，需禁用。 / 尚未送验\n\n自有设备 · 终端 01 · H1 · 1 个执行槽 · 工具甲 · 模型方甲 · 席位 01 · 登录 H1 · 核验 演练 D1 · 排期前 · Q1",
+    "provider_live": false,
+    "remaining_children_gone": true,
+    "reviewed_submissions": "历史版本 · 提交时的绑定\nv1 · A-1 · 青禾\n\nReviewer 退回 A · 满额仍可选，需禁用。 / 尚未送验\n\n自有设备 · 终端 01 · H1 · 1 个执行槽 · 工具甲 · 模型方甲 · 席位 01 · 登录 H1 · 核验 演练 D1 · 排期前 · Q1\nv2 · A-2 · 青禾\n\nReviewer · v2 固定场景通过 / 待决定\n\n自有设备 · 终端 01 · H1 · 1 个执行槽 · 工具甲 · 模型方甲 · 席位 01 · 登录 H1 · 核验 演练 D1 · 排期前 · Q1",
+    "rows": [
+      [
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H2",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H2",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H2",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "offered",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "offered",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "offered",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H2",
+            "next": "PMO",
+            "state": "offered",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H2",
+            "next": "PMO",
+            "state": "offered",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H2",
+            "next": "PMO",
+            "state": "offered",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "offered",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H2",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H2",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H2",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Reviewer",
+            "state": "review",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Reviewer",
+            "state": "review",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Reviewer",
+            "state": "review",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Reviewer",
+            "state": "review",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Reviewer",
+            "state": "review",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Reviewer",
+            "state": "review",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "returned",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "returned",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "returned",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "returned",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "returned",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "returned",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H2",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H2",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H2",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "returned",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "returned",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "returned",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "2",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "2",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "true",
+            "host": "H1",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "2",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-1",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "A-2",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Reviewer",
+            "state": "review",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-2",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Reviewer",
+            "state": "review",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-2",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Reviewer",
+            "state": "review",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "A-2",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Owner",
+            "state": "owner",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-2",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Owner",
+            "state": "owner",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-2",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Owner",
+            "state": "owner",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "A-2",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Owner",
+            "state": "owner",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-2",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Owner",
+            "state": "owner",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-2",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Owner",
+            "state": "owner",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H2",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H2",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "true",
+            "host": "H2",
+            "next": "PMO",
+            "state": "running",
+            "uncertain": "true",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "A-2",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Owner",
+            "state": "owner",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-2",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Owner",
+            "state": "owner",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-2",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "Owner",
+            "state": "owner",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "waiting",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "checkpoint": "A-2",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "PMO",
+            "state": "done",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-2",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "PMO",
+            "state": "done",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          },
+          {
+            "checkpoint": "A-2",
+            "group": "Q1",
+            "held": "false",
+            "host": "H1",
+            "next": "PMO",
+            "state": "done",
+            "uncertain": "false",
+            "version": "2",
+            "worker": "青禾"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q2",
+            "held": "false",
+            "host": "H3",
+            "next": "PMO",
+            "state": "ready",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "未分派"
+          }
+        ],
+        [
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          },
+          {
+            "checkpoint": "未提交",
+            "group": "Q1",
+            "held": "false",
+            "host": "H2",
+            "next": "Worker",
+            "state": "running",
+            "uncertain": "false",
+            "version": "1",
+            "worker": "白露"
+          }
+        ]
+      ]
+    ],
+    "storage_writes": [],
+    "success": true,
+    "takeover_checks": [
+      [
+        "initial",
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        false
+      ],
+      [
+        "complete",
+        [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        true
+      ],
+      [
+        "minus-independent",
+        [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        false
+      ],
+      [
+        "minus-qualified",
+        [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        false
+      ],
+      [
+        "minus-authorized",
+        [
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        false
+      ],
+      [
+        "minus-fenced",
+        [
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        false
+      ],
+      [
+        "minus-reconciled",
+        [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        false
+      ],
+      [
+        "reopened",
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        false
+      ]
+    ],
+    "takeover_executed": false,
+    "timeline": [
+      {
+        "action": "approve",
+        "checkpoints": [
+          "未提交",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          false
+        ],
+        "mode": "normal",
+        "next": [
+          "PMO",
+          "PMO",
+          "PMO"
+        ],
+        "states": [
+          "ready",
+          "waiting",
+          "ready"
+        ],
+        "uncertain": [
+          false,
+          false,
+          false
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "未分派",
+          "未分派",
+          "未分派"
+        ]
+      },
+      {
+        "action": "sim-quota",
+        "checkpoints": [
+          "未提交",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          true,
+          false,
+          true
+        ],
+        "mode": "quota",
+        "next": [
+          "PMO",
+          "PMO",
+          "PMO"
+        ],
+        "states": [
+          "ready",
+          "waiting",
+          "ready"
+        ],
+        "uncertain": [
+          true,
+          true,
+          true
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "未分派",
+          "未分派",
+          "未分派"
+        ]
+      },
+      {
+        "action": "sim-offline",
+        "checkpoints": [
+          "未提交",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          true,
+          false,
+          false
+        ],
+        "mode": "offline",
+        "next": [
+          "PMO",
+          "PMO",
+          "PMO"
+        ],
+        "states": [
+          "ready",
+          "waiting",
+          "ready"
+        ],
+        "uncertain": [
+          true,
+          true,
+          false
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "未分派",
+          "未分派",
+          "未分派"
+        ]
+      },
+      {
+        "action": "dispatch",
+        "checkpoints": [
+          "未提交",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          true,
+          false,
+          false
+        ],
+        "mode": "offline",
+        "next": [
+          "PMO",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "ready",
+          "waiting",
+          "offered"
+        ],
+        "uncertain": [
+          true,
+          true,
+          false
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "未分派",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "sim-normal",
+        "checkpoints": [
+          "未提交",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          false
+        ],
+        "mode": "normal",
+        "next": [
+          "PMO",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "ready",
+          "waiting",
+          "offered"
+        ],
+        "uncertain": [
+          false,
+          false,
+          false
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "未分派",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "dispatch",
+        "checkpoints": [
+          "未提交",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          false
+        ],
+        "mode": "normal",
+        "next": [
+          "Worker",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "offered",
+          "waiting",
+          "offered"
+        ],
+        "uncertain": [
+          false,
+          false,
+          false
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "sim-quota",
+        "checkpoints": [
+          "未提交",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          true,
+          false,
+          true
+        ],
+        "mode": "quota",
+        "next": [
+          "PMO",
+          "PMO",
+          "PMO"
+        ],
+        "states": [
+          "offered",
+          "waiting",
+          "offered"
+        ],
+        "uncertain": [
+          true,
+          true,
+          true
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "sim-normal",
+        "checkpoints": [
+          "未提交",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          false
+        ],
+        "mode": "normal",
+        "next": [
+          "Worker",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "offered",
+          "waiting",
+          "offered"
+        ],
+        "uncertain": [
+          false,
+          false,
+          false
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "claim-A",
+        "checkpoints": [
+          "未提交",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          false
+        ],
+        "mode": "normal",
+        "next": [
+          "Worker",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "running",
+          "waiting",
+          "offered"
+        ],
+        "uncertain": [
+          false,
+          false,
+          false
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "claim-C",
+        "checkpoints": [
+          "未提交",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          false
+        ],
+        "mode": "normal",
+        "next": [
+          "Worker",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "running",
+          "waiting",
+          "running"
+        ],
+        "uncertain": [
+          false,
+          false,
+          false
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "sim-offline",
+        "checkpoints": [
+          "未提交",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          true,
+          false,
+          false
+        ],
+        "mode": "offline",
+        "next": [
+          "PMO",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "running",
+          "waiting",
+          "running"
+        ],
+        "uncertain": [
+          true,
+          true,
+          false
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "sim-quota",
+        "checkpoints": [
+          "未提交",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          true,
+          false,
+          true
+        ],
+        "mode": "quota",
+        "next": [
+          "PMO",
+          "PMO",
+          "PMO"
+        ],
+        "states": [
+          "running",
+          "waiting",
+          "running"
+        ],
+        "uncertain": [
+          true,
+          true,
+          true
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "sim-normal",
+        "checkpoints": [
+          "未提交",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          false
+        ],
+        "mode": "normal",
+        "next": [
+          "Worker",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "running",
+          "waiting",
+          "running"
+        ],
+        "uncertain": [
+          false,
+          false,
+          false
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "submit-A",
+        "checkpoints": [
+          "A-1",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          false
+        ],
+        "mode": "normal",
+        "next": [
+          "Reviewer",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "review",
+          "waiting",
+          "running"
+        ],
+        "uncertain": [
+          false,
+          false,
+          false
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "sim-offline",
+        "checkpoints": [
+          "A-1",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          false
+        ],
+        "mode": "offline",
+        "next": [
+          "Reviewer",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "review",
+          "waiting",
+          "running"
+        ],
+        "uncertain": [
+          false,
+          false,
+          false
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "reject-A",
+        "checkpoints": [
+          "A-1",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          true,
+          false,
+          false
+        ],
+        "mode": "offline",
+        "next": [
+          "PMO",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "returned",
+          "waiting",
+          "running"
+        ],
+        "uncertain": [
+          true,
+          true,
+          false
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "sim-quota",
+        "checkpoints": [
+          "A-1",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          true,
+          false,
+          true
+        ],
+        "mode": "quota",
+        "next": [
+          "PMO",
+          "PMO",
+          "PMO"
+        ],
+        "states": [
+          "returned",
+          "waiting",
+          "running"
+        ],
+        "uncertain": [
+          true,
+          true,
+          true
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "sim-normal",
+        "checkpoints": [
+          "A-1",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          false
+        ],
+        "mode": "normal",
+        "next": [
+          "Worker",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "returned",
+          "waiting",
+          "running"
+        ],
+        "uncertain": [
+          true,
+          true,
+          false
+        ],
+        "versions": [
+          "1",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "revise-A",
+        "checkpoints": [
+          "A-1",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          false
+        ],
+        "mode": "normal",
+        "next": [
+          "Worker",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "running",
+          "waiting",
+          "running"
+        ],
+        "uncertain": [
+          false,
+          false,
+          false
+        ],
+        "versions": [
+          "2",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "sim-offline",
+        "checkpoints": [
+          "A-1",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          true,
+          false,
+          false
+        ],
+        "mode": "offline",
+        "next": [
+          "PMO",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "running",
+          "waiting",
+          "running"
+        ],
+        "uncertain": [
+          true,
+          true,
+          false
+        ],
+        "versions": [
+          "2",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "sim-normal",
+        "checkpoints": [
+          "A-1",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          false
+        ],
+        "mode": "normal",
+        "next": [
+          "Worker",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "running",
+          "waiting",
+          "running"
+        ],
+        "uncertain": [
+          false,
+          false,
+          false
+        ],
+        "versions": [
+          "2",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "submit-A",
+        "checkpoints": [
+          "A-2",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          false
+        ],
+        "mode": "normal",
+        "next": [
+          "Reviewer",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "review",
+          "waiting",
+          "running"
+        ],
+        "uncertain": [
+          false,
+          false,
+          false
+        ],
+        "versions": [
+          "2",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "pass-A",
+        "checkpoints": [
+          "A-2",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          false
+        ],
+        "mode": "normal",
+        "next": [
+          "Owner",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "owner",
+          "waiting",
+          "running"
+        ],
+        "uncertain": [
+          false,
+          false,
+          false
+        ],
+        "versions": [
+          "2",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "sim-quota",
+        "checkpoints": [
+          "A-2",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          true
+        ],
+        "mode": "quota",
+        "next": [
+          "Owner",
+          "PMO",
+          "PMO"
+        ],
+        "states": [
+          "owner",
+          "waiting",
+          "running"
+        ],
+        "uncertain": [
+          false,
+          false,
+          true
+        ],
+        "versions": [
+          "2",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "sim-normal",
+        "checkpoints": [
+          "A-2",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          false
+        ],
+        "mode": "normal",
+        "next": [
+          "Owner",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "owner",
+          "waiting",
+          "running"
+        ],
+        "uncertain": [
+          false,
+          false,
+          false
+        ],
+        "versions": [
+          "2",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      },
+      {
+        "action": "accept-A",
+        "checkpoints": [
+          "A-2",
+          "未提交",
+          "未提交"
+        ],
+        "held": [
+          false,
+          false,
+          false
+        ],
+        "mode": "normal",
+        "next": [
+          "PMO",
+          "PMO",
+          "Worker"
+        ],
+        "states": [
+          "done",
+          "ready",
+          "running"
+        ],
+        "uncertain": [
+          false,
+          false,
+          false
+        ],
+        "versions": [
+          "2",
+          "1",
+          "1"
+        ],
+        "workers": [
+          "青禾",
+          "未分派",
+          "白露"
+        ]
+      }
+    ],
+    "title_fonts": [
+      {
+        "familyName": "WenQuanYi Zen Hei",
+        "glyphCount": 9,
+        "isCustomFont": false,
+        "postScriptName": "WenQuanYiZenHei"
+      }
+    ],
+    "trace_views": [
+      [
+        "board",
+        "A"
+      ],
+      [
+        "gantt",
+        "A"
+      ],
+      [
+        "role",
+        "A"
+      ],
+      [
+        "gantt",
+        "B"
+      ],
+      [
+        "role",
+        "C"
+      ],
+      [
+        "gantt",
+        "A"
+      ],
+      [
+        "role",
+        "C"
+      ],
+      [
+        "role",
+        "A"
+      ],
+      [
+        "board",
+        "A"
+      ],
+      [
+        "board",
+        "A"
+      ],
+      [
+        "gantt",
+        "A"
+      ],
+      [
+        "role",
+        "A"
+      ]
+    ],
+    "unexpected_requests": []
+  },
+  "nonidentical_images": []
+}
