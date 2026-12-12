@@ -4,7 +4,20 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
-### 当前交付总览（2026-12-08，优先阅读；依据 §16.115–121）
+### 当前交付总览（2026-12-12，新加坡时间，§16.128）
+
+**Lite Alpha 尚未交付。Owner 已解除重启暂停，当前优先交付 OD-14 完整前端设计与可走查原型。**
+原建议登记、Lead 责任确认、有限检查回执和管理页托管均已交付，原站已退出，授权窗口已过。
+原五条验收仍被阻塞。下表将历史成果与新设计的验收目标分开。
+
+| 用户要做的事 | 可复用成果 | 本轮设计与验收责任 |
+|---|---|---|
+| 定目标和规范 | 单一账本、来源、版本、既有准则 | Lead 串联计划、范围和不可改变项 |
+| 拆包与分派 | 提案、版本对照、责任回执、Store 认领 | Lead 区分建议、人确认与实际 Worker 认领 |
+| 跟踪和解阻 | 资源、额度、检查点、原操作 | Lead 显示受影响工作、责任和安全下一步 |
+| 检查与推进 | 原证据和独立检查 | Reviewer 按版本逐项检查，退回、再提交、回写后才推进依赖 |
+
+### 12 月 8 日历史总览（以下状态由新增量更新）
 
 **产品尚未达到 Lite Alpha。真实 V4 管理总览、提案与对账已交付；首条经独立评审的原任务目标/职责建议已实际登记到原账本和 Issue #3，并核对完整回执。网页尚未接入该回执，责任确认、分派和交付检查闭环仍未完成。**
 新静态入口为 [management.html](../../apps/resource-console/management.html)，随包加载真实原账本，
@@ -4253,6 +4266,48 @@ Owner随后明确表示整体前端功能与UI设计很糟，要求完整前端�
 不注册立即执行后继。新[交接入口](PROJECT_LEAD_HANDOFF_20261209.md)已挂到原handoff顶部。
 完整V4/Lite/#15、Ubuntu网络/原未知效果及失败范围仍不通过；不新建PMO或重置历史。
 
+## 16.128 2026-12-12：Owner 正式恢复工作，承接 OD-14 和合并评审
+
+本次 Owner 直接指令解除重启临时暂停，沿 OD-09/10/11 恢复原轮询及任务驱动工作。
+原线程 notLoaded、最后轮次完成，新线程 active 且路径匹配。两份检出均干净，当前目录
+从 515d2a7 快进 183 次提交至 ec7b582，另一份未动。原锁内登记，原 276 份记录指纹一致。
+原通知与续做分别 97 和 41 份 ACK；旧 7/8 已过期，有效 0，OD-10 原目标授权另计。
+原服务实例已加载，开关恢复及自然观察另记。前台读 #3 全 317 条，前 316 条与收尾副本一致，
+#15 全 1 条含 7425162845。当前 27 done、4 blocked、1 ready/in_progress，目标未完成。
+
+[Advisor 7644578633](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7644578633)
+按原请求、受审 SHA 与实际证据逐项核对。前两项归 WP-302/303 原生路径，其余归 WP-303。
+Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重复执行，未写通知 ACK。
+
+| 原请求 | 受审提交 | 结论及证据 | Lead 处置 |
+|---|---|---|---|
+| [7507839920](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7507839920) | `72964620b9052804e6b870488f94e2925eef06ca` | [限定 GO](https://github.com/oowanghuan/ai-coding-template/blob/72964620b9052804e6b870488f94e2925eef06ca/docs/v4/evidence/native-guardian-validation-20261208/runtime/result-review.json) | 保留110项合成结果。现场停止仍需三景实证 |
+| [7509542992](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7509542992) | `b7e14397894e4a9974d19c5781ee533d7c9c5ea9` | [限定 GO](https://github.com/oowanghuan/ai-coding-template/blob/b7e14397894e4a9974d19c5781ee533d7c9c5ea9/docs/v4/evidence/native-guardian-canary-20261208/independent/review.json) | 保留源码审查。原效果核清前不发 canary |
+| [7512460405](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7512460405) | `dee2f2060db79582aed7ad234d493db7b7f0343d` | [限定 GO](https://github.com/oowanghuan/ai-coding-template/blob/dee2f2060db79582aed7ad234d493db7b7f0343d/docs/v4/evidence/management-console-20261208/independent-result-review.json) | 复用目标追溯和来源标记 |
+| [7512956269](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7512956269) | `a195d31c38643442f8e2b401e41068d8be291f49` | [限定 GO](https://github.com/oowanghuan/ai-coding-template/blob/a195d31c38643442f8e2b401e41068d8be291f49/docs/v4/evidence/management-proposal-20261208/independent-result-review.json) | 保留建议预览与导出，明确建议非派单 |
+| [7513545427](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7513545427) | `c6c6027cdd5b7c275514e980f184ae68fa3e50f8` | [限定 GO](https://github.com/oowanghuan/ai-coding-template/blob/c6c6027cdd5b7c275514e980f184ae68fa3e50f8/docs/v4/evidence/management-reconciliation-20261208/independent-result-review.json) | 沿用变更对照，拒绝在冲突时提交 |
+| [7515958233](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7515958233) | `d5d043fdc72feeaffcf3f0a6620c344b0de1ee93` | [限定 GO](https://github.com/oowanghuan/ai-coding-template/blob/d5d043fdc72feeaffcf3f0a6620c344b0de1ee93/docs/v4/evidence/management-amendment-20261208/independent-result-review.json) | 仅准备选中项，宿主写入另核 |
+| [7522338789](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7522338789) | `2c4cad666280fbcf1402e6c9a03642726a38c9b3` | [限定 GO](https://github.com/oowanghuan/ai-coding-template/blob/2c4cad666280fbcf1402e6c9a03642726a38c9b3/docs/v4/evidence/management-registration-20261208/independent-result-review.json) | 沿用同源检查和原登记观察 |
+| [7523652774](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7523652774) | `d9671fa120d2f684cd6bff3a8d6d548f4dd58568` | [限定 GO](https://github.com/oowanghuan/ai-coding-template/blob/d9671fa120d2f684cd6bff3a8d6d548f4dd58568/docs/v4/evidence/management-actual-registration-20261208/FINAL-REVIEW.json) | 保留 d627 与 7523210748 回执，不重发 |
+| [7524739421](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7524739421) | `742fbfa6a060fb4fc335bd5e37bd94908ea8f33e` | [限定 GO](https://github.com/oowanghuan/ai-coding-template/blob/63a54e8e86049194872e76e762186e07f6eef3bc/docs/v4/evidence/management-receipt-ui-20261208/FINAL-REVIEW.json) | 在详情展示历史回执和版本 |
+| [7526089081](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7526089081) | `c9350e6df3a63cb358470933381a626f950cb4a4` | [限定 GO](https://github.com/oowanghuan/ai-coding-template/blob/b1e5fb377bc527fc3410d98057847fe4b97e31b5/docs/v4/evidence/management-confirmation-20261209/FINAL-REVIEW.json) | 区分责任确认和执行认领 |
+| [7526874216](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7526874216) | `ae31ae696950c6d5b5f3ab00339a0f80c576915e` | [限定 GO](https://github.com/oowanghuan/ai-coding-template/blob/ec7b58230f99a8b1f12a764fb1db3b6d8ab460f6/docs/v4/evidence/management-hosting-20261209/INDEPENDENT-HOSTING-READBACK-REVIEW.json) | 保留转发修正和17资产记录，原站不续期 |
+| [7527434146](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7527434146) | `6aa1242390647e38234489030a286eac87f91c53` | [整项 BLOCK](https://github.com/oowanghuan/ai-coding-template/blob/ec7b58230f99a8b1f12a764fb1db3b6d8ab460f6/docs/v4/evidence/console-acceptance-reconciliation-20261209/INDEPENDENT-REVIEW.json) | 保留五条验收，按新交互映射未执行16项，独立补证后再验 |
+| [7528042864](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7528042864) | `ec7b58230f99a8b1f12a764fb1db3b6d8ab460f6` | [限定 GO](https://github.com/oowanghuan/ai-coding-template/blob/ec7b58230f99a8b1f12a764fb1db3b6d8ab460f6/docs/v4/evidence/attention-validation-preparation-20261209/HANDOFF-REVIEW.json) | 保留原11输入与暂停历史，改走 OD-14 设计评审 |
+
+**未解除条件与复查安排**（新加坡时间，均由 Lead 跟进）
+
+| 工作 | 影响与证据 | 最小动作与复查时点 |
+|---|---|---|
+| #15 自然交付 | §16.114 有有限执行，尚缺连续无人干预和真实额度恢复 | 恢复后首自然周期核任务和去重，每 15 分钟观察。无真实额度事件时不估完成日 |
+| 全写者停止 | §16.52、109 原隔离失败且约 510ms 仍有写入 | 在新独立准入的执行域验证三景，网络与原效果确认后重估 |
+| 原生首单 | §16.114 仅 24 项隔离验证。17:21 本机路由网关变更，远端状态未知 | 网络与原节点身份核清后只读核原写者、安装、Store、过期 8d9e，再排首 CLI、Gate、受控提交与第二供应商 |
+| Linux 质量 | §16.92 原时间戳解析失败，原 record 结果未知 | 先只读核记录、种子和镜像，再审兼容修正。禁止重发原操作，原件核实后估时 |
+
+按 #15 补充要求重新查找可执行路径，原 console-attention 已解除重启阻塞。先交互设计，后独立走查。
+现安装固定三文件只计算任务快照，不保证在零 ready 时自动核查全部目标。目标对账候选仍未提升。
+旧 18743 容器已退出 255，退出原因未知，不重新启动。未运行历史 attention16。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4260,7 +4315,7 @@ Owner随后明确表示整体前端功能与UI设计很糟，要求完整前端�
   "batch_id": "m5-issue15-lite",
   "scope_ref": "OD-09+OD-10",
   "authorization_ref": "owner-20261203-issue15-lite",
-  "control": "paused",
+  "control": "running",
   "expires_at": null,
   "activation_budget": null,
   "items": [
@@ -4501,13 +4556,13 @@ Owner随后明确表示整体前端功能与UI设计很糟，要求完整前端�
     {
       "id": "wp303-console-attention",
       "wp_id": "WP-303",
-      "status": "blocked",
-      "state": "paused",
+      "status": "ready",
+      "state": "in_progress",
       "owner_role": "Project Lead",
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "On Owner resume/continue, first read PROJECT_LEAD_HANDOFF_20261209.md and OD14, reconcile actual session identity, Git/Issue3/private pause and original unknowns. Prioritize a complete frontend functional/interaction/UI design around planning, task decomposition, responsibility/assignment, delivery checks and plan progress; current frontend is rejected as final design. Prepare reviewable journeys, information architecture, wireframes/prototype, visual system and scoped acceptance before implementation. Reuse existing backend/ledger/evidence, no second PMO. Historical attention16 exact11input package is SOURCE-prepared/NOT_RUN; decide its relevance under redesign, do not auto-execute it or restart/renew original website. Retain original service deadline2026-12-09T08:09:33Z and old2/failed1/corrective1 starts, grants/roles/budgets/5originalcriteria, M5/B1 failures and native network/unknowns. Restore only existing automation switches under original lock after valid resume identity and Owner continuation; no new scheduler/session/permissions/fees/provider/main merge/release.",
+      "next_action": "OD-14: deliver a complete offline interactive design from goal through review, revision, writeback and next work. Independent product/UI review and exact isolated Chromium walkthrough before implementation. Preserve original criteria and attention16 NOT_RUN. Do not renew the old service, replay unknowns or use live providers.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4515,11 +4570,10 @@ Owner随后明确表示整体前端功能与UI设计很糟，要求完整前端�
         "Accurately sourced V4 goal-to-task/responsibility/acceptance/evidence/next-action view; no synthetic Store or task-count percentage presented as project completion",
         "Explicit missing/stale/conflict handling and original authority preserved; readonly view does not imply management write-loop or Alpha acceptance"
       ],
-      "updated_at": "2026-12-08T19:05:51.321629+00:00",
-      "blocked_reason": "Owner OD-14 requested current work wrap-up and session restart/resume, with complete frontend functional/interaction/UI redesign as next priority. Automation paused; historical16 package prepared NOT_RUN, not scheduled. Resume real identity/ledger/unknown reconciliation and Owner continue instruction before further work.",
+      "updated_at": "2026-12-12T09:22:55.935664+00:00",
       "progress": {
-        "checkpoint": "663dabfffb5590bed9b8512835408dc03230a608",
-        "milestone": "Exact11input historical attention16 package SOURCE-reviewed, allNOT_RUN; Owner OD14 rejects current frontend design and requests complete redesign plus session-restart handoff. Original automation paused and handoff preserved.",
+        "checkpoint": "ec7b58230f99a8b1f12a764fb1db3b6d8ab460f6",
+        "milestone": "Owner resumed OD-14. Previous writer unloaded, 13 decisions reconciled, original evidence and five criteria retained. Interaction design in progress.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -5257,7 +5311,7 @@ Owner随后明确表示整体前端功能与UI设计很糟，要求完整前端�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "36acc63d682badad1e19bbe2f47ae7f57225fb9892b8996ed43e77c75f088c1f",
+    "task_basis_sha256": "2ca319930fa0a1e14b0b63e1629a94b56eb114609495e53ea79a5d7290000a41",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5507,10 +5561,10 @@ Owner随后明确表示整体前端功能与UI设计很糟，要求完整前端�
           "docs/v4/PROJECT_LEAD_HANDOFF_20261209.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Owner OD14 requires session wrap-up and complete frontend redesign. Resume identity/ledger/unknown reconciliation and Owner continue instruction, then design full management journey and reviewable UI. Historicalattention16 package is prepared but not run; choose its regression role after redesign scope, no automatic execution.",
+        "minimum_unblock": "Deliver OD-14 prototype, review interactions and map uncovered attention16 cases to the new design. Retain original acceptance gaps.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Owner resume/continue and valid single-writer identity; concrete complete frontend design/prototype and acceptance scope, not automatic old16 execution or site renewal.",
+          "condition": "Exact prototype and non-author source review, then isolated browser observations and independent results.",
           "not_before": null
         },
         "task_ids": [
