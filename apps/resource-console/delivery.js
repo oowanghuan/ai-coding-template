@@ -222,7 +222,7 @@
       byId('list').querySelector('[aria-current=true]').focus();
     }).id = 'work-reveal';
 
-    progress?.show({work,task,add,currentSource});
+    progress?.show({work,task,add,button,currentSource,criteria,handoffs});
     discardDraft = V4DeliveryPreview.mount({
       work, task, title:title(task), metadata, ledgerText, requirements,
       add, button, currentSource, later, model, taskTitle:title, namedGap
@@ -284,10 +284,10 @@
     add(proof,'code',typeof sha==='string' && /^[0-9a-f]{40}$/.test(sha) ? sha : '未知').className = 'checkpoint';
     add(proof,'p','未决操作记录数未知。先只读核对原检查点、日志及回执，未核清前不重试。');
     add(proof,'h3','验收标准 · '+task.acceptance.length+' 项');
-    const criteria = add(proof,'ol');
-    criteria.className = 'acceptance';
-    criteria.lang = 'en';
-    task.acceptance.forEach(line => add(criteria,'li',line));
+    const standards = add(proof,'ol');
+    standards.className = 'acceptance';
+    standards.lang = 'en';
+    task.acceptance.forEach(line => add(standards,'li',line));
     if (task.id==='wp303-console-attention') add(proof,'a','核对前端逐项结论与退回说明 ↓').href = '#inspection';
     evidenceList(proof,task);
     const ledger = add(work,'a','查看原账本 · '+metadata.revision);

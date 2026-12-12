@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
   const repo = 'https://github.com/oowanghuan/ai-coding-template';
-  const digest = 'dc24914f173cf063da0f61ea435553def99c8a0db9ba6650f6392ea85904ead3';
+  const digest = '088b88915ceb97db964004c83fbcaca2a66b9faaebee697d7352905524efaf70';
   const front = 'wp303-console-attention';
   const native = 'wp303-native-first-delivery';
   const supported = id => id===front || id===native;
@@ -45,7 +45,7 @@
       return true;
     }
 
-    function show({work,task,add,currentSource}) {
+    function show({work,task,add,button,currentSource,criteria,handoffs}) {
       if (!supported(task.id)) return;
       const panel = add(work,'div');
       panel.id = 'progress';
@@ -81,10 +81,10 @@
       const outcome = add(panel,'div');
       outcome.id = 'progress-outcome';
       const result = add(outcome,'div');
-      add(result,'b','已核实的进展 · 历史记录');
+      add(result,'b','进展选摘 · 截至 '+history.subject.revision.slice(0,7));
       if (isFront) {
         add(result,'h3','分派前核对已通过只读走查');
-        add(result,'div','修订缺口误报后，前端已能区分建议角色与真实认领。最近两轮各检查 7 组交互、32 处布局。');
+        add(result,'div','已走查 A/B 拆解与建议顺序。分派前核对的两轮各检查 7 组交互、32 处布局。真实 A 验收与 B 启动均无证据。');
         file(outcome,'非作者结论',steps.latest.report);
       } else {
         add(result,'h3','24 项本地检查通过，首单仍受阻');
@@ -107,7 +107,10 @@
         '先只读核对原 Ubuntu 身份、旧写者、安装、Store 和回执。结果未明不得重放。');
       add(panel,'p','实际执行人、资源绑定、成本、交期及 Owner 签认未知。临时建议与团队模拟不计入进展。').id = 'progress-limits';
 
-      const log = disclosure('progress-log',isFront ? '追溯源码退回、修订与独立验证' : '核对本地验证范围与未解除的阻塞');
+      if (global.V4DeliveryInspection) {
+        V4DeliveryInspection.mount({panel,task,criteria,handoffs,history,add,button,file,link,active});
+      }
+      const log = disclosure('progress-log',isFront ? '追溯源码退回、修订、A/B 拆解与独立验证' : '核对本地验证范围与未解除的阻塞');
       function step(key,title,description) {
         const entry = steps[key];
         const block = add(log,'div');
@@ -135,6 +138,10 @@
           '作者与非作者各通过 7 组、14 处布局。限原建议、两版影响核对和返回。');
         file(verified,'独立结论',steps.verification.report);
         file(verified,'双轮记录',steps.verification.checks);
+        const breakdown = step('breakdown','A/B 拆解 · 建议顺序已走查',
+          '两项产出可建议并行或 B 等待 A。未登记依赖，未证明真实 A 已验收，不能据此启动 B。');
+        file(breakdown,'拆解独立结论',steps.breakdown.report);
+        file(breakdown,'拆解双轮记录',steps.breakdown.checks);
         const latest = step('latest','后续交付 · 分派前核对',
           '两项真实任务上的示例均保留未知认领与资源。独立结论只覆盖只读交互，未发生派工。');
         file(latest,'独立结论',steps.latest.report);
