@@ -108,6 +108,82 @@
     }
   ];
   if (original?.acceptance.length !== criteria.length) return;
+  // Ordered like the independent report's coverage_finding.attention_cases.
+  // These describe the proposed checks, never their execution status.
+  const choices = {retain:'保留', replace:'替换', inapplicable:'本页不适用'};
+  const projection = [
+    ['retain','字段缺失','暂停、预算、一致性、阻塞和未决操作缺失时应显示未知，不能推断为零或已解除。'],
+    ['retain','类型异常','类型错误和缺失一样不能证明安全。暂停、一致性和未决操作不做真假值转换。'],
+    ['retain','对象型阻塞','只呈现可核实的数量和未知提示。不得展开私有字段、凭据引用或原始诊断。'],
+    ['retain','资源记录矛盾','可用标记不能抵消认证、授权或额度冲突。并列展示事实，不据此派单。'],
+    ['replace','长列表与总数','旧样例的 80 条记录、两类各限 20 条和关注列表限 50 条属于旧视图。新列表需分别标明总数、展示数与截断，空记录也不证明已解除。'],
+    ['retain','检查点未决操作','只展示可靠的数量。隐藏操作意图和对账内容，不能据此重试。']
+  ];
+  const interaction = [
+    ['replace','导入后显示问题','改查固定来源加载后的项目与任务摘要。预算、暂停和一致性必须有来源，仅露出安全的阻塞原因。'],
+    ['replace','任务与检查点直达','改由工作包展开定位关联详情，核对版本和标识。未提供的检查点应标未知，不能跳到其他记录。'],
+    ['inapplicable','导入失败','本页无文件导入。以后开放导入时，失败应提示原因并保留上一次已核实快照。'],
+    ['replace','更换版本','本页不在原位换包。改查打开缺失或被替换的快照时拒绝显示，不能沿用旧详情或授权。'],
+    ['retain','阻塞字段缺失','摘要和详情都应标为未知，不能显示零项。'],
+    ['retain','阻塞字段类型错误','对象不能当成空列表。摘要和详情都应保留未知。'],
+    ['retain','阻塞列表为空','两处均应显示无记录，并说明没有记录不能证明无阻塞。'],
+    ['retain','存在阻塞记录','摘要数量应与详情一致。详情只展示允许显示的原因，便于核对修订。'],
+    ['inapplicable','清空工作区','固定快照没有清空入口。以后支持清空时，需同时移除旧摘要与详情，空态不得授予执行权。'],
+    ['replace','演示与真实来源','旧演示的 3 项关注和 1 个可用资源仅适用于原样例。改查模拟标识可见，模拟计数不进入真实工作包。']
+  ];
+  const handoffs = [
+    {
+      gap:'资源接口的测试不能证明关注事项能安全处理未知值。',
+      correction:'补齐关注事项的字段判定与展示限制。区分未知和零，隐藏私有内容，保留冲突事实。',
+      required:'修订提交、六个场景的输入摘要与实际输出对照、非作者对隐私和边界的检查记录。',
+      cases:projection, start:1, label:'数据场景'
+    },
+    {
+      gap:'历史 Store 测试没有覆盖关注事项的切换、直达与完整阻塞详情。',
+      correction:'按送审版本关联摘要与详情。标明来源切换失败，确保旧详情不残留，并区分四种阻塞记录。',
+      required:'修订提交、可复现的交互步骤、各状态的浏览器记录和未覆盖路径说明。导入与清空仍需单独验收。',
+      cases:interaction, start:7, label:'交互场景'
+    },
+    {
+      gap:'原选择器没有运行这 16 项。缺少独立边界验证和原布局记录。',
+      correction:'把前两项的场景逐一关联到修订版检查，列明替换依据与未覆盖项。由非作者核对版本和测试选择。',
+      required:'准确提交、实际选中清单、隔离运行回执、桌面与窄屏观察、逐项非作者结论。未运行项保留未验证。'
+    }
+  ];
+  function showHandoff(parent,item,plan) {
+    const panel = add(parent,'aside');
+    panel.className = 'handoff';
+    panel.setAttribute('aria-label',item.title+'的只读退回说明');
+    add(panel,'h3','只读退回说明');
+    add(panel,'span','未发送 · 未派单');
+    const fields = add(panel,'dl');
+    for (const [key,label,value] of [
+      ['gap','缺证原因',plan.gap],
+      ['version','受影响版本',item.subject],
+      ['owner','协调责任',original.owner || '未知'],
+      ['correction','最小修订',plan.correction],
+      ['required','复核材料',plan.required],
+      ['unknown','尚未确认','实际修订人、修订版本和完成时间均未知。']
+    ]) {
+      add(fields,'dt',label);
+      add(fields,'dd',value).className = key;
+    }
+    if (!plan.cases) return;
+    const mapping = add(panel,'details');
+    mapping.className = 'mapping';
+    add(mapping,'summary',plan.cases.length+' 个'+plan.label+'如何处理');
+    add(mapping,'em','按原用例顺序列出设计判断。原项均未运行。');
+    const list = add(mapping,'ol');
+    list.start = plan.start;
+    plan.cases.forEach(([choice,name,reason],i) => {
+      const line = add(list,'li');
+      line.dataset.case = String(plan.start+i);
+      line.dataset.choice = choice;
+      add(line,'b',choices[choice]);
+      add(line,'span',name);
+      add(line,'div',reason);
+    });
+  }
   function link(parent,kind,label,href) {
     const a = add(parent,'a',label);
     a.className = kind;
@@ -130,6 +206,7 @@
     if (item.subject === submission) add(body,'code','原型版本 '+demo);
     link(body,'artifact',item.label,item.artifact);
     link(body,'verdict',item.review ? '原型独立报告' : '原五项独立报告',item.review || historicalReview);
+    if (handoffs[index]) showHandoff(details,item,handoffs[index]);
     return details;
   });
   function filterInspection() {

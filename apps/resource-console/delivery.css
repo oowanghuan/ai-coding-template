@@ -46,14 +46,32 @@ ul { padding-left:20px }
 #criteria summary small { float:right; padding:2px 10px; background:#edf0ff; border-radius:6px; font-weight:500; color:#3644a1 }
 #criteria details:nth-child(-n+3) small { color:#87400c; background:#fff1de }
 #criteria details[open] summary { color:#3644bf }
-#criteria details div,.next { padding:16px 18px; border-radius:10px; background:#f6f8fd; font-size:14px }
+#criteria details > div,.next { padding:16px 18px; border-radius:10px; background:#f6f8fd; font-size:14px }
 #criteria details p { margin:3px 0 12px }
 #criteria code { display:block; color:#53627c; font-size:13px }
 #criteria a { padding:9px 0 3px }
 #inspection-count { font-size:13px }
 .next span { display:inline-block; color:#53627c }
+.handoff { margin:12px 0; padding:16px 18px; border:1px solid #eadac4; border-radius:10px; background:#fffaf3; font-size:14px }
+.handoff h3 { display:inline; font-size:16px; margin:0 12px 0 0 }
+.handoff > span { display:inline-block; color:#834207 }
+.handoff dl { display:grid; grid-template-columns:6em minmax(0,1fr); gap:9px 12px; margin:16px 0 4px }
+.handoff dt,.mapping em { color:#65574a; font-style:normal }
+.handoff dd { margin:0 }
+.handoff .version { font:13px/1.7 ui-monospace,monospace }
+.handoff .correction { font-weight:600 }
+#criteria .mapping { margin-top:14px; border-color:#eadac4; padding:0 }
+.mapping ol { padding-left:26px; margin-bottom:0 }
+.mapping li { padding:5px 0 }
+.mapping b { display:inline-block; font-size:13px; padding:1px 8px; border-radius:5px; margin-right:8px; color:#3644a1; background:#edf0ff }
+.mapping [data-choice=replace] b { background:#fae7cc; color:#783e0c }
+.mapping [data-choice=inapplicable] b { background:#edefef; color:#475366 }
+.mapping span { font-weight:600 }
+.mapping li div { color:#44516a; margin-top:4px }
 @media(max-width:600px) {
   #criteria summary small { float:none; width:fit-content; margin:6px 0 0 16px }
-  #criteria details div,.next { padding:12px }
+  #criteria details > div,.next,.handoff { padding:12px }
+  .handoff dl { display:block }
+  .handoff dt { margin-top:12px; font-size:13px }
   #source time { width:100% }
 }
