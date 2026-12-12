@@ -1,0 +1,333 @@
+{
+  "scope": "WP-303 · 同一工作包与 PR 内按需求和提交核对历史证据。仅收录下列公开记录，不控制任务状态、权限或验收。空值表示无对应证据。",
+  "captured": {
+    "source_head": "7e79700d99e7b44e29630edfa4ed83806477fe8f",
+    "issue": 3,
+    "pages": [
+      100,
+      100,
+      100,
+      38
+    ],
+    "prior_unchanged": 335,
+    "scheduled": {
+      "started_at": "2026-12-12T12:40:04.553345+00:00",
+      "comments": 336,
+      "queued": 7651733927,
+      "model_received_at": "2026-12-12T12:40:31.177272+00:00",
+      "continuation": {
+        "state": "deferred",
+        "reason": "Advisor/Owner events first"
+      }
+    },
+    "foreground_only": [
+      7651742020,
+      7651751650
+    ]
+  },
+  "lead_responsibility": {
+    "comment": 7525468467,
+    "body_sha256": "26ff46272a5018cb68e59b49063967eefeb3dd7691e9cb883514179f973b6e8e",
+    "url": "https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7525468467",
+    "updated_at": "2026-12-08T17:36:00Z"
+  },
+  "execution_attribution": "Project Lead 负责组织与请审，独立检查按原署名。作者走查记录仅证明对应测试。真实实现 Worker 缺少绑定，演练中的姓名和设备不能用于补全。",
+  "request": {
+    "comment": 7651751650,
+    "body_sha256": "a34be51b9f756a90c4a8d56feee8a58e8f367e0ecc6ac5090b0d8bcd8a772137",
+    "url": "https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7651751650",
+    "updated_at": "2026-12-12T12:40:56Z"
+  },
+  "resource_trace": {
+    "feedback": {
+      "comment": 7650994371,
+      "body_sha256": "1c764d32ecc59b51f5ac3438b44d185f5fc6b13751a927e9271425d89543deaf",
+      "url": "https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7650994371",
+      "updated_at": "2026-12-12T11:46:26Z"
+    },
+    "lead_adoption": {
+      "comment": 7651077327,
+      "body_sha256": "f338a65088e462feb30c8260efa70f5e11af894fa3c218898d7725bb20a41604",
+      "url": "https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7651077327",
+      "updated_at": "2026-12-12T11:52:29Z"
+    },
+    "classification": "OD-14 内可独立核验的新增需求。沿用原团队目标，不改变原验收标准。",
+    "users": [
+      "Owner",
+      "Project Lead"
+    ],
+    "goal": "从任务和角色追到影响后续交付的资源约束，并能回到原任务。",
+    "acceptance": [
+      "同一任务在角色、看板、甘特上可反查同一版成果和下一步。",
+      "比较单机离线与共享额度耗尽，B 仍须等 A。",
+      "旧成果保留原绑定，假设条件不改变认领。"
+    ],
+    "prior_context": {
+      "feedback": {
+        "comment": 7650072478,
+        "body_sha256": "7c32776dedf8f70dd413d44f9a76756e33291d7cd8b77be59e27ae84ff594ef5",
+        "url": "https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7650072478",
+        "updated_at": "2026-12-12T10:37:54Z"
+      },
+      "evidence": {
+        "task_id": "wp303-console-attention",
+        "pr": 13,
+        "implementation": "5f0307a7184ef8fddde9bcc9c22ab83ccb6da660",
+        "subject": "4effb8737f43719d4ac7e34975230fc6c5f65d21",
+        "files": {
+          "docs/v4/prototype/team.html": "1d75a1f54fd6b05708d025b672294cfd4a52e21d377410c01e0b3d96e2f11b5e"
+        },
+        "implementation_worker": null,
+        "owner_acceptance": null,
+        "source_review": {
+          "revision": "4effb8737f43719d4ac7e34975230fc6c5f65d21",
+          "file": "docs/v4/evidence/od14-resume-20261212/team-source-review.json",
+          "sha256": "8e16e1cd557ddec05b342e53ea9acb7df511d41543924cd91a3d91d2b9cba14c"
+        },
+        "runs": [
+          {
+            "role": "author",
+            "action": "隔离 Chromium 走查",
+            "from_utc": "2026-12-12T10:48:59.003636+00:00",
+            "to_utc": "2026-12-12T10:49:04.638790+00:00",
+            "preflight": 39,
+            "groups": 7,
+            "layouts": 19,
+            "result": "passed"
+          },
+          {
+            "role": "independent",
+            "action": "隔离 Chromium 走查",
+            "from_utc": "2026-12-12T10:49:12.394140+00:00",
+            "to_utc": "2026-12-12T10:49:16.929667+00:00",
+            "preflight": 39,
+            "groups": 7,
+            "layouts": 19,
+            "result": "passed"
+          }
+        ],
+        "checks": {
+          "revision": "4effb8737f43719d4ac7e34975230fc6c5f65d21",
+          "file": "docs/v4/evidence/od14-resume-20261212/team-checks.json",
+          "sha256": "ded0c4777c262d3174da541b606850c3aa1ffed70b7a9988cd454cef79ee5165"
+        },
+        "independent": {
+          "reviewer": "Non-author product, UI and Chromium reviewer browser_review",
+          "decision": "GO_EXACT_OD14_SYNTHETIC_TEAM_WALKTHROUGH",
+          "evidence": {
+            "revision": "4effb8737f43719d4ac7e34975230fc6c5f65d21",
+            "file": "docs/v4/evidence/od14-resume-20261212/team-review.json",
+            "sha256": "e2b61b81a3807587c6924c5c0a326d3af26510e2efec1e8508b03914473477b1"
+          }
+        },
+        "request": {
+          "comment": 7650255773,
+          "body_sha256": "4002cc1dc4a67604c43ed1ebe805bc91af85e964c9199bd1776fb7d86e56758b",
+          "url": "https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7650255773",
+          "updated_at": "2026-12-12T10:52:00Z"
+        },
+        "advisor": {
+          "review": {
+            "comment": 7650984756,
+            "body_sha256": "23efc4db23676f89b4225e81ad75da34761d64bb0db3018f28353ed13afc7b9c",
+            "url": "https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7650984756",
+            "updated_at": "2026-12-12T11:45:47Z"
+          },
+          "decision": "scoped_GO",
+          "scope": "门店自提固定样例的跨角色演练。",
+          "method": "公开源码和证据静态核对"
+        },
+        "action": "走查团队从目标到模拟签认的固定流程。",
+        "observed": "两次退回后 A v3 模拟签认，B 可安排。",
+        "limits": "未核验共用额度约束。此版的角色演练结论只随原件展示。"
+      },
+      "applicability": "旧版基线。资源反查要求提出前的走查，不能证明新要求。"
+    },
+    "delivery": {
+      "task_id": "wp303-console-attention",
+      "pr": 13,
+      "implementation": "e0a7492344cc2670f99185ec6a18a417b23cf1f9",
+      "subject": "7e79700d99e7b44e29630edfa4ed83806477fe8f",
+      "files": {
+        "docs/v4/prototype/team.html": "2ce45662168b142f0739650dee905b006ba81d3ce807a73389c460c8c3e61fa7"
+      },
+      "implementation_worker": null,
+      "owner_acceptance": null,
+      "source_review": {
+        "revision": "7e79700d99e7b44e29630edfa4ed83806477fe8f",
+        "file": "docs/v4/evidence/od14-resume-20261212/trace-source-review.json",
+        "sha256": "67884fee8d0ac1219aa2f421ad1f45ffa0630508b5330d2dcfc2cb25977f49cc"
+      },
+      "runs": [
+        {
+          "role": "author",
+          "action": "隔离 Chromium 走查",
+          "from_utc": "2026-12-12T12:18:00.183097+00:00",
+          "to_utc": "2026-12-12T12:18:08.195407+00:00",
+          "preflight": 39,
+          "groups": 7,
+          "layouts": 22,
+          "result": "passed"
+        },
+        {
+          "role": "independent",
+          "action": "隔离 Chromium 走查",
+          "from_utc": "2026-12-12T12:18:15.815797+00:00",
+          "to_utc": "2026-12-12T12:18:21.238674+00:00",
+          "preflight": 39,
+          "groups": 7,
+          "layouts": 22,
+          "result": "passed"
+        }
+      ],
+      "checks": {
+        "revision": "7e79700d99e7b44e29630edfa4ed83806477fe8f",
+        "file": "docs/v4/evidence/od14-resume-20261212/trace-checks.json",
+        "sha256": "e5a84fa709f1f2dcd164f482595f3faefccd21afc628504e6afd77eb75e01bc1"
+      },
+      "independent": {
+        "reviewer": "Non-author product, interaction and execution reviewer browser_review",
+        "decision": "GO_EXACT_OD14_SIMULATED_RESOURCE_TRACE",
+        "evidence": {
+          "revision": "7e79700d99e7b44e29630edfa4ed83806477fe8f",
+          "file": "docs/v4/evidence/od14-resume-20261212/trace-review.json",
+          "sha256": "af881fa667dbf60251b2a9499e6d6e6529d514dd9408a2a4b220354d2bbc5567"
+        }
+      },
+      "request": {
+        "comment": 7651476020,
+        "body_sha256": "aeb58c1b40faa7999d4965913943a89e92d42b0292e54bf4f8cbc52e144e382d",
+        "url": "https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7651476020",
+        "updated_at": "2026-12-12T12:21:12Z"
+      },
+      "advisor": {
+        "review": {
+          "comment": 7651742020,
+          "body_sha256": "b47a0852fdb64de25b76fce14626d11435de826a337209e26f2abe84647c2581",
+          "url": "https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7651742020",
+          "updated_at": "2026-12-12T12:40:12Z"
+        },
+        "decision": "scoped_GO",
+        "scope": "门店自提演练中角色、看板、甘特和资源约束联动。",
+        "method": "公开源码和证据静态核对"
+      },
+      "lead_receipt": {
+        "revision": "7e79700d99e7b44e29630edfa4ed83806477fe8f",
+        "file": "docs/v4/evidence/od14-resume-20261212/trace-pulse.json",
+        "sha256": "00bd1852f3a28d1ce780a353cf03892c389f228241c0971d98abce7c4cdbba5f"
+      },
+      "action": "将角色、看板、甘特与设备和共享额度组相连。",
+      "observed": "H1 离线只限制 A，Q1 耗尽限制 A、C。B 只依赖 A。A v2 模拟验收时 B 仍未分派、C 仍在模拟执行。",
+      "limits": "接管条件齐全也只给出假设判断。没有登录、真实耗尽或执行权迁移。未重走旧版全程。"
+    }
+  },
+  "distinct_goal_plan": {
+    "origin": {
+      "comment": 7650856114,
+      "body_sha256": "f60242a0ec5e6adf9d9b02f805d25dd2f41da4133b7f781a637a0f7295e0090c",
+      "url": "https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7650856114",
+      "updated_at": "2026-12-12T11:36:28Z"
+    },
+    "source": "该评论末段的真实项目计划后继，另见原账本 §16.137。",
+    "delivery": {
+      "task_id": "wp303-console-attention",
+      "pr": 13,
+      "implementation": "ad8bac8d2c7e7a8d7e6c0de4d0a7429db7b86578",
+      "subject": "471ed859d99486eb7dbac0fce1f080f98bf5b161",
+      "files": {
+        "apps/resource-console/delivery-facts.js": "d326e554414278a8716c8ec6bb103a2ba6332aa78056706eadcb9765e4266764",
+        "apps/resource-console/delivery-snapshot.js": "6b8ff53b36dbdd4ba9fc9ff2cfe3a0987a1b965d4349950245b14afe22c66425",
+        "apps/resource-console/delivery.css": "92fecb08546faf427f4d9d53ffeb42d2cb62e4ed0b63d8368ff932d91b670e79",
+        "apps/resource-console/delivery.html": "5621008fe7e60995e712f9f36986fd508e96f644ded40f4d9e5c8d8affdf397e",
+        "apps/resource-console/delivery.js": "6692b8004424e254403a89116da21da74d3beeb9f59e00deee1eef206ef4a9b3",
+        "apps/resource-console/management-model.js": "8331e3d2bf60613b9b2ec9ef0f219c016c4b26d982d4650af77e148d3096f20a"
+      },
+      "implementation_worker": null,
+      "owner_acceptance": null,
+      "source_review": {
+        "revision": "471ed859d99486eb7dbac0fce1f080f98bf5b161",
+        "file": "docs/v4/evidence/od14-resume-20261212/goal-source-review.json",
+        "sha256": "bb9e96524f0ba81997fcde71822ed206a50667bdfc010ae9b08a9767709b034f"
+      },
+      "runs": [
+        {
+          "role": "author",
+          "action": "隔离 Chromium 走查",
+          "from_utc": "2026-12-12T11:47:25.671575+00:00",
+          "to_utc": "2026-12-12T11:47:33.303998+00:00",
+          "preflight": 39,
+          "groups": 7,
+          "layouts": 15,
+          "result": "passed"
+        },
+        {
+          "role": "independent",
+          "action": "隔离 Chromium 走查",
+          "from_utc": "2026-12-12T11:47:40.997247+00:00",
+          "to_utc": "2026-12-12T11:47:46.125779+00:00",
+          "preflight": 39,
+          "groups": 7,
+          "layouts": 15,
+          "result": "passed"
+        }
+      ],
+      "checks": {
+        "revision": "471ed859d99486eb7dbac0fce1f080f98bf5b161",
+        "file": "docs/v4/evidence/od14-resume-20261212/goal-checks.json",
+        "sha256": "48192a9b87cd2342fc13acf5d99d8c4fa7b8edea40269683e43b7fde0941538e"
+      },
+      "independent": {
+        "reviewer": "Non-author product, interaction and execution reviewer browser_review",
+        "decision": "GO_EXACT_OD14_READONLY_GOAL_PLAN",
+        "evidence": {
+          "revision": "471ed859d99486eb7dbac0fce1f080f98bf5b161",
+          "file": "docs/v4/evidence/od14-resume-20261212/goal-plan-review.json",
+          "sha256": "c3ae9619d8f526b4e2f1e10a998f1b0d39d02c0a912d500445f3d2dd9876ff5b"
+        }
+      },
+      "request": {
+        "comment": 7651077327,
+        "body_sha256": "f338a65088e462feb30c8260efa70f5e11af894fa3c218898d7725bb20a41604",
+        "url": "https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7651077327",
+        "updated_at": "2026-12-12T11:52:29Z"
+      },
+      "advisor": {
+        "review": {
+          "comment": 7651733927,
+          "body_sha256": "0078344de50102dd7497e812558b4290a11cf4f9b50b37034f356d1b814cbba1",
+          "url": "https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7651733927",
+          "updated_at": "2026-12-12T12:39:42Z"
+        },
+        "decision": "scoped_GO",
+        "scope": "从固定项目目标、阶段和缺口查看工作包证据并返回。",
+        "method": "公开源码和证据静态核对"
+      },
+      "lead_receipt": {
+        "revision": "471ed859d99486eb7dbac0fce1f080f98bf5b161",
+        "file": "docs/v4/evidence/od14-resume-20261212/goal-pulse.json",
+        "sha256": "80f85b0a1bfcfee287458ae328bce86b41983f39721736fae0a90188c9a5e20e"
+      },
+      "source_ledger": "8cd58591987d217234f10259c587cddee2c01561",
+      "source_evidence": {
+        "revision": "471ed859d99486eb7dbac0fce1f080f98bf5b161",
+        "file": "docs/v4/evidence/od14-resume-20261212/goal-sources.json",
+        "sha256": "c402dab99cf0206aefd177fd074ce503bdd90ac0453d64c3c54bb7cf182bba4e"
+      },
+      "earlier_source": {
+        "implementation": "0c0796ee3f5c816939bd182360dd82baf0a22fa9",
+        "source_review": {
+          "revision": "471ed859d99486eb7dbac0fce1f080f98bf5b161",
+          "file": "docs/v4/evidence/od14-resume-20261212/goal-initial-review.json",
+          "sha256": "d550791ae92ebfb1ed64cde92aef130d831dcce33271818194a30c9dab4060c1"
+        },
+        "decision": "GO_EXACT_OD14_GOAL_SOURCE",
+        "execution": "NOT_RUN",
+        "change": "The task link preserves the filter. Its label now says task details instead of all tasks."
+      },
+      "action": "从项目目标定位受影响的交付和工作包，按原筛选返回。",
+      "observed": "32 行工作、26 条直接依赖。四个缺口关联五项不同的未完成工作。",
+      "limits": "固定快照。未验证实时执行、人员分派、费用或签认。"
+    }
+  },
+  "follow_up": "按原意见与成果版本查看差异后再展开计划。保留独立检查、Advisor 意见和 Owner 决定三列。此份索引尚无交互验证。"
+}
