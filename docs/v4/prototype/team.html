@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>门店自提 · 团队交付工作台</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182f37;--muted:#516973;--sea:#08685e;--line:#d7e1e2;--soft:#f0f5f4;--bad:#99391e;--a:#176557;--b:#4453ab;--c:#905521}
+body{margin:0;color:var(--ink);background:#f4f6f6;font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+h1{font-size:clamp(24px,2.4vw,36px);line-height:1.34;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:20px;line-height:1.4} h3{font-size:16px}
+p,small,.quiet,dt,footer{color:var(--muted)}
+small,.tag,dt,footer{font-size:13px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button{background:#fff;border:1px solid #bdcbce;border-radius:9px;padding:9px 15px;min-height:42px;font-weight:620;line-height:1.4}
+button:hover{background:#edf3f3}
+button.primary{background:var(--sea);border-color:var(--sea);color:white}
+button.primary:hover{background:#075049}
+button.danger{color:var(--bad);border-color:#e5b69d;background:#fff6ef}
+button:disabled{cursor:not-allowed;color:#637478;background:#e5eceb;border-color:transparent}
+:focus-visible{outline:3px solid #4386e0;outline-offset:3px}
+input,textarea{display:block;margin-top:6px;background:#fbfcfc;padding:11px 13px;border:1px solid #b8c9cd;width:100%;border-radius:9px;font-weight:400}
+textarea{resize:vertical;min-height:82px}
+label{display:block;font-weight:600;min-width:0}
+.wrap{width:min(1230px,93%);margin:auto}
+header{background:#102f35;color:#fff}
+.line,.actions,.brand,.menu,.tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.line{justify-content:space-between}
+header .wrap{padding:15px 0}
+.brand{font-size:18px;font-weight:650}
+.mark{display:grid;grid-template-columns:repeat(2,11px);gap:3px;transform:rotate(-12deg)}
+.mark i{height:11px;background:#c2eda3;border-radius:2px}
+.mark i:last-child{border-radius:50%;background:#81c6bf}
+header small{color:#c6e2de}
+header button{background:transparent;color:white;border-color:#567176;min-height:36px;padding:6px 12px;font-size:14px}
+header button:hover{background:#28515a}
+main{padding-top:24px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;gap:8px;padding:0;margin-bottom:26px}
+.steps li{padding:0 0 10px;border-bottom:3px solid #d5dfe0;color:var(--muted);font-size:14px}
+.steps b{font-variant-numeric:tabular-nums;margin-right:8px}
+.steps .current,.steps .past{color:var(--sea);border-color:var(--sea)}
+.steps .current{font-weight:700}
+.steps .past{border-color:#90beb4}
+.stage{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:24px}
+.panel,.card,.phone{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
+.spaced>*+*{margin-top:15px}
+.kicker{font-weight:650;color:var(--sea);font-size:13px;letter-spacing:.06em}
+.light{background:#e3f2ed;color:#155f54}
+.tag{display:inline-block;line-height:1.55;padding:4px 10px;border-radius:7px;font-weight:600;background:#e9eff0;color:#38555f}
+.tag.ok,[data-state=done] .tag,[data-state=running] .tag{background:#deefe7;color:#106047}
+.tag.bad,[data-state=returned] .tag{background:#ffeadf;color:var(--bad)}
+[data-state=owner] .tag,[data-state=review] .tag{background:#e9eafd;color:#444d98}
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.poster{background:#123e41;color:#fff;border-color:#123e41;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:30px}
+.poster p,.poster small{color:#cce6dd}
+.poster h2{font-size:26px;max-width:15em}
+.poster svg{width:100%;max-height:250px;display:block}
+.poster .kicker{color:#d2ef93}
+.tip{padding:13px 16px;border-radius:10px;background:var(--soft);font-size:14px}
+#notice{color:var(--bad);font-weight:600}
+#notice:empty{display:none}
+.goalLine{display:grid;gap:6px;margin-bottom:18px}
+.goalLine h1{font-size:clamp(21px,2vw,29px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.grid>*{min-width:0}
+.letter{display:inline-grid;place-items:center;width:30px;height:30px;background:var(--tone);color:#fff;border-radius:9px;margin-right:8px;font-size:16px;vertical-align:middle}
+.A{--tone:var(--a)}.B{--tone:var(--b)}.C{--tone:var(--c)}
+.feature{border-top:4px solid var(--tone);margin:5px 0 14px}
+.feature p{min-height:3em}
+.phone{width:min(100%,370px);border:6px solid #18383c;border-radius:28px;padding:22px;box-shadow:0 16px 36px #19353e12;margin:auto}
+.phone h2{margin-bottom:6px}
+.phone button{width:100%;margin-bottom:7px}
+.phone [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--sea);background:#edfaf4;color:var(--sea)}
+.ticket{padding:16px;border:1px dashed #679f93;border-radius:12px;background:#f2fbf7}
+.ticket strong{display:block;font-size:29px;letter-spacing:.04em}
+#impact{border-radius:13px;border:1px solid #c2deda;border-left:5px solid var(--sea);padding:14px 18px;background:#e8f5ef;scroll-margin-top:12px}
+#impact.warn{border-color:#efd1b6;border-left-color:#b04a26;background:#fff3e8}
+#impact p{color:#354953;margin-top:3px}
+#impact h2{font-size:17px}
+.headline{margin:17px 0 12px}
+.card{padding:16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.card h3{font-size:17px}
+#board [data-state=returned]>.card{border-color:#db916c;box-shadow:inset 0 3px #db916c}
+.card .item{background:var(--soft);border-radius:9px;padding:10px 12px;font-size:13px}
+.card .item p{font-size:13px}
+.role{font-size:13px;font-weight:650;color:var(--sea)}
+.card .why{font-size:14px;min-height:2.8em;margin-bottom:auto}
+.card .who{font-size:14px}
+.card .actions button{font-size:14px;padding:8px 11px}
+.card .actions:empty{display:none}
+#gantt{padding:16px 20px;margin-top:14px}
+.timeline{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2.3fr) minmax(0,1.5fr);align-items:center;gap:16px;padding:10px 0;font-size:14px}
+.timeline+.timeline{border-top:1px solid var(--line)}
+.lane{display:grid;grid-template-columns:repeat(var(--days),minmax(0,1fr));background:repeating-linear-gradient(to right,#f0f4f5 0,#f0f4f5 calc(100% / var(--days) - 2px),white calc(100% / var(--days) - 2px),white calc(100% / var(--days)));border-radius:6px;gap:2px;align-items:center}
+.block{border-radius:6px;grid-column:var(--from) / span var(--span);height:23px;background:var(--tone)}
+[data-state=waiting] .block{background:#cbd2f7;border:1px dashed var(--b)}
+.unknown{background:#fff7ef;border:1px dashed #b56b3f;color:#883813;padding:4px 10px;border-radius:6px}
+.tick{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);text-align:center}
+.tick span{flex:1}
+#details{margin-top:20px}
+.detail{padding:18px;font-size:14px}
+.detail .item{margin-top:10px;padding:11px 13px;border-radius:8px;background:#f1f5f5}
+.delta{color:#175e4d}
+.detail dt{font-weight:600;margin-top:10px}
+.detail ol{padding-left:20px}
+#history{margin-top:16px}
+#history ol{list-style:none;padding:0;margin-top:12px;max-height:350px;overflow:auto}
+#history li{display:grid;grid-template-columns:3.5em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+#history b{color:var(--sea)}
+summary{font-weight:600;color:var(--sea);padding:5px 0}
+footer{padding:24px 0 36px}
+@media(max-width:880px){
+ .grid,.stage{grid-template-columns:minmax(0,1fr)}
+ .feature p,.card .why{min-height:auto}
+ .poster{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .poster svg{grid-row:span 2}
+ .timeline{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:7px 12px}
+ .timeline>small{grid-column:1/-1}
+ .timeline .blank{display:none}
+}
+@media(max-width:560px){
+ body{font-size:14px}
+ header .wrap{padding:12px 0}
+ .brand{font-size:16px}
+ main{padding-top:16px}
+ .steps{gap:5px;margin-bottom:16px}
+ .steps li{font-size:12px}
+ .steps b{display:block}
+ .panel,.phone,.card,#gantt{padding:15px}
+ .poster,.split{display:block}
+ .poster>*+*,.split>*+*{margin-top:12px}
+ .poster svg{max-height:180px}
+ .timeline{grid-template-columns:minmax(0,1fr)}
+ .timeline .blank,.axis b{display:none}
+ .headline button{width:100%}
+ .card .actions button{flex:1}
+ .line,.actions{gap:8px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap line"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>团队交付工作台</div><div class="menu"><small>组织模式 · 离线模拟</small><button id="reset">重新体验</button></div></div></header>
+<main class="wrap" id="app"></main>
+<footer class="wrap">虚构门店与团队 · 数据只在本页内存中保留。所有认领、工程检查和 Owner 决定均为模拟，不产生真实执行权。Lite 流程不受影响。</footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const app = $('app');
+const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const specs = [
+  {id:'A', name:'选择时段',worker:'青禾',pool:'前端',scope:'选择有余量的时段，满额时不能预约。',cost:260,days:2,depends:null,file:'slots.view'},
+  {id:'B', name:'取货凭证',worker:'云帆',pool:'订单',scope:'仅凭有效预约生成带门店和时段的取货码。',cost:190,days:1,depends:'A',file:'ticket.view'},
+  {id:'C', name:'到店指引',worker:'白露',pool:'内容',scope:'展示营业时间与取货位置，不依赖预约接口。',cost:150,days:2,depends:null,file:'pickup.md'}
+];
+const estimate = specs.reduce((s,t)=>s+t.cost,0);
+let plan, tasks, log, page, slot, reserved;
+const stateName = {ready:'可安排',waiting:'等待 A',offered:'待认领',running:'执行中',review:'待独立检查',returned:'已退回',owner:'待 Owner 验收',done:'已验收'};
+const stamp = i => 'P'+String(i).padStart(2,'0');
+function record(text){ log.push(text); }
+function steps(n){
+  return '<ol class="steps" aria-label="阶段">'+['商业目标','功能与规范','试用原型','实施与验收'].map((s,i)=>
+    '<li class="'+(i<n?'past':i===n?'current':'')+'"'+(i===n?' aria-current="step"':'')+'><b>0'+(i+1)+'</b>'+s+'</li>').join('')+'</ol>';
+}
+const letter = t => '<span class="letter">'+t.id+'</span>';
+const site = () => escapeText(plan.scope);
+function objective(){
+  return `<div class="goalLine"><div class="kicker">门店自提　/　目标 G1　·　规范 v1</div>
+    <h1 id="objective">${escapeText(plan.goal)}</h1>
+    <p>${site()}　·　验收要求：${escapeText(plan.criteria)}</p>
+    <small id="budget">成本上限 ¥${plan.cap}　·　首版计划 ¥${estimate}　·　真实工期与费用未知</small></div>`;
+}
+function intro(){
+  page=0;plan=null;tasks=[];log=[];slot='';reserved=false;
+  app.innerHTML=steps(0)+`
+  <div class="stage">
+    <section class="panel spaced">
+      <div class="kicker">Owner　/　新目标</div><h1>让顾客到店就能取货</h1>
+      <p>从一个门店试点开始。先看顾客体验，再决定团队如何并行交付。</p>
+      <label>商业目标<input id="goal" maxlength="90" value="让顾客在到店前选好时段，减少柜台排队"></label>
+      <div class="split"><label>试点范围<input id="scope" maxlength="48" value="南岸店 · 自提柜台"></label>
+      <label>成本上限（模拟元）<input type="number" id="cap" min="1" max="999999" step="1" value="900"></label></div>
+      <label>验收条件与不可改变项<textarea id="criteria" maxlength="180">满额不能选。取货码标明门店和时段。保留现有到店取货流程。</textarea></label>
+      <div class="tip">本次为门店自提固定情景。文字会带到各视图，演示规则不会自动判定自填条件。</div>
+      <div role="alert" id="notice"></div>
+      <button class="primary" id="map">查看功能地图 →</button>
+    </section>
+    <aside class="panel poster">
+      <div class="spaced"><span class="kicker">G1　/　从业务到交付</span><h2>一次退回，哪些人还能继续？</h2><p>两支小组先并行。时段组件被退回后，观察取货凭证和到店指引的不同走向。</p></div>
+      <svg viewBox="0 0 420 230" aria-hidden="true" fill="none">
+        <path d="M12 184 178 95l222 64-166 64z" fill="#1d5251"/>
+        <path d="M98 57h205v126H98z" fill="#ffeac0"/>
+        <path d="m303 57 34 20v102l-34 4z" fill="#d6ba92"/>
+        <path d="M127 100h78v53h-78zm106 1h47v82h-47z" fill="#16454a"/>
+        <path d="M166 99v54m88-52v83" stroke="#ffeac0" stroke-width="4"/>
+        <path d="M90 36h218l13 44H77z" fill="#9edbc0"/>
+        <path d="M120 36h30l-5 44h-32zm61 0h32v44h-34zm63 0h31l6 44h-33z" fill="#fdf3d9"/>
+        <path d="M80 80h240" stroke="#143d3e" stroke-width="6"/>
+        <path d="M57 173h60v25H57z" fill="#9bce77"/><circle cx="83" cy="151" r="25" fill="#c3e997"/>
+        <path d="M83 139v39m-10-25 10 8" stroke="#356b58" stroke-width="4"/>
+        <path d="M282 157h54v39h-54z" fill="#ff9d6e"/><path d="M309 158v38" stroke="#ffeac0" stroke-width="6"/>
+        <circle cx="345" cy="58" r="38" fill="#c2eda3"/><path d="M345 36v22l17 9" stroke="#173e42" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <small>在线 Advisor 给出建议，PMO 负责排期。Worker 认领、独立 Reviewer 检查、Owner 签认分开记录。</small>
+    </aside>
+  </div>`;
+}
+function define(){
+  const value=id=>$(id).value.trim();
+  const cap=Number(value('cap'));
+  if(!value('goal')||!value('scope')||!value('criteria')){
+    $('notice').textContent='请填全目标、试点范围与验收条件。';return;
+  }
+  if(!Number.isSafeInteger(cap)||cap<estimate||cap>999999){
+    $('notice').textContent='成本上限须为整数且能覆盖首版计划 ¥'+estimate+'，演示上限为 999999。请先核对预算。';return;
+  }
+  plan={goal:value('goal'),scope:value('scope'),criteria:value('criteria'),cap};
+  page=1;
+  app.innerHTML=steps(1)+objective()+`
+    <div class="line headline"><h2>功能地图</h2><span class="tag">PMO · 草案，尚未派单</span></div>
+    <div class="grid">${specs.map(t=>`<article class="panel feature spaced ${t.id}">
+      <h2>${letter(t)}${t.name}</h2><p>${t.scope}</p>
+      <div class="tip">${t.depends?'依赖 A 的有效预约，A 通过后才能安排':'可独立开始，与 '+(t.id==='A'?'C':'A')+' 并行'}</div>
+      <small>计划投入 ¥${t.cost}　·　${t.days} 个模拟工作日</small>
+    </article>`).join('')}</div>
+    <section class="panel spaced"><div class="kicker">进入实施前 · 体验检查</div>
+      <h2>先用顾客的视角完成一次预约</h2>
+      <p>范围仅限上述门店。核对满额时段、凭证与到店指引。体验合适后，才会根据本版规范展开实施计划。</p>
+      <div class="actions"><button id="try" class="primary">试用顾客端原型 →</button><button id="edit">修改目标</button></div>
+    </section>`;
+  window.scrollTo(0,0);
+}
+function trial(){
+  page=2;
+  app.innerHTML=steps(2)+objective()+`
+    <div class="stage"><section class="panel spaced">
+      <div class="kicker">体验阶段 · Owner</div><h2>按一次真实到店顺序走查</h2>
+      <ol class="spaced">
+        <li>确认满额时段不能选择。选择可用时间。</li>
+        <li>预约后检查取货码上的门店、时段。</li>
+        <li>确认能看到到店位置和营业时间。</li>
+      </ol>
+      <div class="tip">${reserved?'预约样例已生成。请亲自对照目标与验收条件。':'完成模拟预约后才能确认原型。'}</div>
+      <div class="actions"><button class="primary" id="approve" ${reserved?'':'disabled'}>原型通过，展开实施计划</button><button id="back">返回功能地图</button></div>
+      <small>这里确认的是体验方向。后面的每份工程交付物仍要独立检查。</small></section>
+      <section class="phone spaced" aria-label="顾客端试用">
+        <div class="line"><span class="kicker">顾客端　/　试用</span><span class="tag">模拟门店</span></div>
+        <h2>${site()}</h2>
+        ${reserved?`<div class="ticket" tabindex="-1" id="ticket"><small>取货凭证 · 样例</small><strong>Q 028</strong>${site()}<br>今天 ${slot}</div>
+        <button id="change">重新选择</button>`:`
+        <div><p>今天的自提时段</p><button id="full" disabled>10:00 – 11:00　已满</button>
+        <button id="slot" aria-pressed="${slot==='14:00 – 15:00'}">14:00 – 15:00　可预约</button>
+        <button id="late" aria-pressed="${slot==='16:00 – 17:00'}">16:00 – 17:00　可预约</button></div>
+        <button id="reserve" class="primary" ${slot?'':'disabled'}>确认模拟预约</button>`}
+        <div class="tip"><b>到店指引</b><br>一层入口右侧，出示取货码。<br>营业时间 09:00 – 19:00</div>
+        ${reserved?'<button id="compare">回到 Owner 核对条件 ↑</button>':''}
+      </section>
+    </div>`;
+}
+function start(){
+  page=3;
+  tasks=specs.map(s=>({...s,state:s.depends?'waiting':'ready',version:1,records:[],check:'',reason:'',rounds:0}));
+  record('Owner · 通过 G1 的顾客端体验，预约样例 '+slot+'。尚无工程签认。');
+  record('本地 PMO · 按规范 v1 拆分 A、B、C。A 与 C 独立，B 等 A 的当前版本验收。');
+  draw();window.scrollTo(0,0);
+}
+function schedule(){
+  const [a,b,c]=tasks;
+  const endA=a.days+a.version-1;
+  const endC=c.days+c.version-1;
+  const spans=[endA,b.days+b.version-1,endC];
+  const starts=[1,endA+1,1];
+  const rows=tasks.map((t,i)=>{
+    const uncertain=t.state==='returned'||(t.depends && a.state==='returned');
+    const worker=['ready','waiting'].includes(t.state)?'未分派':t.worker;
+    const state=stateName[t.state];
+    const reason={
+      ready:t.depends?'A 已验收。PMO 可另行分派 B。':'无前置依赖。等待 PMO 分派。',
+      waiting:'依赖 A v'+a.version+' 的有效预约，验收前不能认领。',
+      offered:'PMO 已发出安排，等待 '+t.worker+' 独立认领。',
+      running:(t.version>1?'修订 v'+t.version+' · ':'已认领 · ')+t.scope,
+      review:'已提交 '+t.file+'。待非作者查验当前版本。',
+      returned:t.reason,
+      owner:'独立检查已通过，等待 Owner 核对本版。',
+      done:'Owner 已验收 v'+t.version+'，已模拟回写。'
+    }[t.state];
+    return {t,worker,state,reason,uncertain,start:starts[i],span:spans[i],end:starts[i]+spans[i]-1};
+  });
+  const unknown=rows.some(r=>r.uncertain);
+  const days=Math.max(3,...rows.filter(r=>!r.uncertain).map(r=>r.end));
+  return {rows,days,unknown,done:tasks.every(t=>t.state==='done')};
+}
+function impact(s){
+  const [a,b,c]=tasks;
+  const title=s.done?'全部模拟验收完成':s.unknown?'退回后，整体交期未知':s.days>3?'修订后重排至第 '+s.days+' 个工作日':'基准计划 · 3 个工作日';
+  let why;
+  if(a.state==='returned')why='A 由青禾负责，工期未知。B 依赖 A 的签认，继续等待。C '+stateName[c.state]+'，不受 A 影响。';
+  else if(s.done)why='A、B、C 已模拟回写。PMO 汇总本轮交付记录，没有发布或生产操作。';
+  else if(b.state==='returned'||c.state==='returned')why='需修订 '+tasks.filter(t=>t.state==='returned').map(t=>t.id).join('、')+'，其余工作包按各自条件推进。';
+  else why=(a.state==='done'?'A 已验收，B '+stateName[b.state]+'。':'A 验收前 B 等待。')+'C '+stateName[c.state]+'，不依赖 A。每次认领修订增加 1 个模拟工作日。';
+  return `<section id="impact" class="${s.unknown?'warn':''}" aria-live="polite"><div class="line">
+    <h2>${title}</h2><b>PMO · ${s.unknown?'待重估':'较基准 +'+(s.days-3)+' 天'}</b></div><p>${why}</p></section>`;
+}
+function attrs({t,worker}){
+  return `class="${t.id}" data-state="${t.state}" data-version="${t.version}" data-worker="${worker}"`;
+}
+function stageActions(t){
+  const button=(id,text,style='primary',off=false)=>`<button class="${style}" id="${id}-${t.id}" ${off?'disabled':''}>${text}</button>`;
+  switch(t.state){
+    case 'offered':return button('claim',t.worker+' 认领');
+    case 'running':return button('submit','提交 v'+t.version+' 检查');
+    case 'review':{
+      const flawed=defect(t);
+      return (flawed?button('reject','Reviewer 退回','danger'):'')+button('pass','独立检查通过','primary',flawed);
+    }
+    case 'owner':return button('accept','Owner 验收')+button('return','退回修订','danger');
+    case 'returned':return hasRevision(t)?button('revise','认领修订 · 预计 +1 天'):'<small>本样例无后续版本，保持退回，等待新方案。</small>';
+    default:return '';
+  }
+}
+function card(r){
+  const {t,state,worker,reason}=r;
+  return `<article id="card-${t.id}" ${attrs(r)}><div class="card">
+    <div class="line"><h3>${letter(t)}${t.name}</h3><span class="tag">${state}</span></div>
+    <div class="who">${worker} · ${t.pool}　/　v${t.version}</div>
+    <p class="why">${escapeText(reason)}</p>
+    <small>${t.depends?'前置 A':'独立工作包'}　·　检查点 ${t.check||'未提交'}</small>
+    ${['owner','review'].includes(t.state)?'<div class="role">'+(t.state==='owner'?'切至 Owner · 核对差异与投入':'切至 Reviewer · 对照固定条件')+'</div>'+versionInfo(t):''}
+    ${t.state==='owner'?'<small>若退回：'+ownerReason(t)+(hasRevision(t)?'':' 此分支将停在待修订。')+'</small>':''}
+    <div class="actions">${stageActions(t)}</div></div></article>`;
+}
+function gantt(s){
+  const days=Array.from({length:s.days},(_,i)=>'<span>D'+(i+1)+'</span>').join('');
+  return `<section id="gantt" class="panel"><div class="line"><h2>甘特图</h2><small>模拟工作日 · 等待中的虚线是条件计划，未承诺交期</small></div>
+  <div class="timeline axis"><b>负责人 / 状态</b><div class="tick">${days}</div><small class="blank">依赖与影响</small></div>
+  ${s.rows.map(r=>{
+    const {t,state,worker,reason}=r;
+    const range='D'+r.start+(r.end===r.start?'':'–D'+r.end);
+    return `<div id="bar-${t.id}" data-state="${t.state}" data-worker="${worker}" data-version="${t.version}" class="timeline ${t.id}">
+      <b>${t.id} v${t.version} · ${worker} · ${state}</b>
+      ${r.uncertain?'<div class="unknown">工期未知 · 待重新估算</div>':
+      `<div class="lane" aria-label="${range}" style="--days:${s.days}"><div class="block" style="--from:${r.start};--span:${r.span}"></div></div>`}
+      <small>${r.uncertain?'':range+'　'}${escapeText(reason)}</small></div>`;
+  }).join('')}</section>`;
+}
+const defect=t=>t.id==='A'&&t.version===1;
+const hasRevision=t=>t.version<(t.id==='A'?4:2);
+function artifact(t){
+  const v=t.version;
+  if(t.id==='A'){
+    if(v===1)return '10:00 已满 [仍可选] · '+slot+' 可预约';
+    if(v===2)return '10:00 已满 [禁用] · '+slot+' 可预约';
+    return plan.scope+' · 10:00 已满 [禁用] · '+slot+' 可预约'+(v>3?' · 确认时段 '+slot+' / v'+v:'');
+  }
+  if(t.id==='B')return '取货码 Q 028 · '+plan.scope+' · '+slot+(v>1?' · 凭码到店 / v'+v:'');
+  return '一层入口右侧 · 出示取货码 · 09:00 – 19:00'+(v>1?' · '+plan.scope+' / v'+v:'');
+}
+function ownerReason(t){
+  if(!hasRevision(t))return 'Owner 需要额外门店验证，尚无新方案。';
+  if(t.id==='A')return t.version===2?'Owner 要求选择时段时也显示门店。':'Owner 要求补充当前预约时段的确认提示。';
+  return t.id==='B'?'Owner 要求明确凭码到店。':'Owner 要求标明试点门店。';
+}
+function versionInfo(t){
+  const row=t.records.at(-1);
+  if(!row||row.version!==t.version)return '';
+  const last=t.records.at(-2);
+  return `<div class="item">
+    <b>${t.file} · v${row.version} · ${t.check}</b>
+    <p>上一版　${last?escapeText(last.content):'无'}</p>
+    <div class="delta">本版　${escapeText(row.content)}</div>
+    <p>独立检查　${row.review}</p>
+    <p>Owner　${row.owner}</p>
+    <small>模拟投入 ${t.rounds} 轮 · 首版计划 ¥${t.cost} · 实际费用未知</small></div>`;
+}
+function detail(t){
+  return `<article class="panel detail ${t.id}" id="details-${t.id}">
+    <h3>${letter(t)}${t.name} · v${t.version}</h3>
+    <dl><dt>验收依据 · 规范 v1</dt><dd>${t.scope}</dd>
+    <dt>检查点</dt><dd>${t.check||'当前版本尚未提交'}</dd></dl>
+    ${versionInfo(t)||'<p class="item">待提交 '+t.file+'。当前版尚无独立结论。</p>'}
+    ${t.records.length?`<details><summary>版本记录（${t.records.length}）</summary><ol>${t.records.map(x=>`<li><b>v${x.version} · ${x.check}</b> ${escapeText(x.content)}<p>${x.review} / ${x.owner}</p></li>`).join('')}</ol></details>`:''}
+  </article>`;
+}
+function draw(){
+  const s=schedule();
+  const ready=tasks.filter(t=>t.state==='ready').map(t=>t.id);
+  const phases=s.done?'模拟交付摘要 · 未发布':tasks.some(t=>t.state==='review'||t.state==='owner')?'测试与验收':'设计与实施';
+  app.innerHTML=steps(3)+objective()+impact(s)+`
+    <div class="line headline"><div class="actions"><h2>团队看板</h2><span class="tag">${phases}</span></div>
+      ${ready.length?`<button class="primary" id="dispatch">PMO 分派 ${ready.join(' 和 ')}</button>`:'<small>'+(s.done?'模拟收尾 · 未发布':'按工作包逐项操作')+'</small>'}</div>
+    <section class="grid" id="board" aria-label="工作包看板">${s.rows.map(card).join('')}</section>
+    ${gantt(s)}
+    <section id="details"><div class="line headline"><h2>交付物与版本</h2><small>内存样例 · 非真实文件或签名</small></div>
+      <div class="grid">${tasks.map(detail).join('')}</div>
+    </section>
+    <section id="history" class="panel"><div class="line"><h2>协作记录</h2><small>模拟事件 · 最近的排在前面</small></div>
+      <ol tabindex="0" aria-label="模拟事件历史">${log.map((msg,i)=>`<li><b>${stamp(i+1)}</b>${escapeText(msg)}</li>`).reverse().join('')}</ol>
+    </section>
+    <div class="tip">线上 Advisor 的意见只供参考。PMO 排期，Worker 自行认领，Reviewer 独立检查，Owner 决定是否接受。此处用固定样例切换角色，未连接真实账号。首版计划是资源分配依据，修订增量费用未知，不能据此批准真实投入。</div>`;
+}
+function replan(){
+  const [a,b]=tasks;
+  if(a.state==='done'&&b.state==='waiting'){
+    b.state='ready';
+    record('本地 PMO · A v'+a.version+' 已验收。B 可安排，未继承 A 的执行权。');
+  }
+  const s=schedule();
+  record('本地 PMO · '+(s.done?'模拟回写完成，无后继派单。':s.unknown?'仍有退回，整体交期未知。':'条件计划 D'+s.days+'，按已认领的修订重排。'));
+}
+function act(verb,t){
+  const v=t.version;
+  const who=t.worker+' · '+t.id+' v'+v;
+  const submitted=t.records.at(-1);
+  if(verb==='claim'&&t.state==='offered'){
+    t.state='running';t.rounds++;record('Worker '+who+' 已认领。');
+  }else if(verb==='submit'&&t.state==='running'){
+    t.check=t.id+'-'+v;
+    t.records.push({version:v,check:t.check,content:artifact(t),review:'等待独立检查',owner:'尚未送验'});
+    t.state='review';record('Worker '+who+' 提交 '+t.file+'，检查点 '+t.check+'。');
+  }else if(verb==='reject'&&t.state==='review'&&defect(t)){
+    t.reason='Reviewer 退回 A · 满额仍可选，需禁用。';
+    t.state='returned';submitted.review=t.reason;
+    record(t.reason+' 受影响版本 v'+v+'。B 继续等待，C 无此依赖。');replan();
+  }else if(verb==='revise'&&t.state==='returned'&&hasRevision(t)){
+    t.version++;t.rounds++;t.state='running';t.check='';t.reason='';
+    record('Worker '+t.worker+' 重新认领 '+t.id+' v'+t.version+'。旧结论仅属于原版，新增 1 个模拟工作日。');replan();
+  }else if(verb==='pass'&&t.state==='review'&&!defect(t)&&submitted.version===v){
+    submitted.review='Reviewer · v'+v+' 固定场景通过';submitted.owner='待决定';
+    t.state='owner';record('独立 Reviewer · '+t.id+' v'+v+' 通过固定场景，转 Owner 验收。');
+  }else if(t.state==='owner'&&submitted.version===v&&verb==='return'){
+    t.reason=ownerReason(t);submitted.owner='退回 · '+t.reason;t.state='returned';
+    record('Owner · '+t.id+' v'+v+' 退回。'+t.reason);replan();
+  }else if(t.state==='owner'&&submitted.version===v&&verb==='accept'){
+    submitted.owner='已验收';t.state='done';record('Owner · '+t.id+' v'+v+' 验收通过，模拟回写 '+t.check+'。');replan();
+  }else return;
+  draw();
+  const active=$('card-'+t.id);
+  const focus=active.querySelector('button:enabled')||$('dispatch')||$('impact');
+  focus.tabIndex=0;focus.focus({preventScroll:true});
+  if(active.getBoundingClientRect().bottom>innerHeight||active.getBoundingClientRect().top<0)active.scrollIntoView({block:'nearest'});
+}
+document.addEventListener('click',e=>{
+  const target=e.target.closest('button');
+  if(!target||target.disabled)return;
+  const id=target.id;
+  if(id==='reset'){intro();window.scrollTo(0,0);return;}
+  if(page===0&&id==='map'){define();return;}
+  if(page===1&&id==='edit'){
+    const last=plan;intro();
+    for(const k of ['goal','scope','criteria','cap'])$(k).value=last[k];
+    return;
+  }
+  if(page===1&&id==='try'){trial();window.scrollTo(0,0);return;}
+  if(page===2){
+    if(id==='slot'||id==='late'){
+      slot=id==='slot'?'14:00 – 15:00':'16:00 – 17:00';
+      for(const option of ['slot','late'])$(option).setAttribute('aria-pressed',String(id===option));
+      $('reserve').disabled=false;
+    }else if(id==='reserve'&&slot){reserved=true;trial();$('ticket').focus();}
+    else if(id==='compare'&&reserved)$('approve').focus();
+    else if(id==='change'){slot='';reserved=false;trial();}
+    else if(id==='approve'&&reserved)start();
+    else if(id==='back'){
+      const last=plan;intro();
+      for(const k of ['goal','scope','criteria','cap'])$(k).value=last[k];
+      define();
+    }
+    return;
+  }
+  if(page!==3)return;
+  if(id==='dispatch'){
+    tasks.filter(t=>t.state==='ready'&&(!t.depends||tasks[0].state==='done')).forEach(t=>{
+      t.state='offered';record('本地 PMO · 提议 '+t.worker+' 负责 '+t.id+'，尚待认领。');
+    });
+    draw();return;
+  }
+  const [verb,key]=id.split('-');
+  const t=tasks.find(item=>item.id===key);
+  if(t)act(verb,t);
+});
+intro();
+</script>
+</body>
+</html>
