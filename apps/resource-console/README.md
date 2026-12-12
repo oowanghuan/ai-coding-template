@@ -1,8 +1,9 @@
 # V4 本地资源池页面
 
-2026-12-12 的 [OD-14 只读交付页](delivery.html)使用同一检出的十一份已核验文件。
+2026-12-12 的 [OD-14 只读交付页](delivery.html)使用同一检出的十二份已核验文件。
 保留 `delivery.html`、`delivery.css`、`delivery.js`、`delivery-preview.js`、`delivery-facts.js`、
-`delivery-snapshot.js`、`delivery-current.js`、`delivery-impact.js`、`management-model.js`、
+`delivery-snapshot.js`、`delivery-current.js`、`delivery-impact.js`、`delivery-breakdown.js`、
+`management-model.js`、
 `management-proposal.js` 和 `management-reconcile.js` 的原路径。
 使用隔离浏览器及已核验的文件包，旧托管服务已过期。数据摘要只检查固定内容，无法认证任意替换的脚本。
 原工作包与[分版证据](../../docs/v4/evidence/od14-resume-20261212/requirement-events.json)
@@ -21,10 +22,19 @@
    「真实 Worker 首单」的记录没有变化。两个相关缺口中只有「交付工作台行为」有更新。
    在「局部完成」下找「准备质量检查样例的准入材料」，可看到明确的前置和下游。
    [本版核对记录](../../docs/v4/evidence/od14-resume-20261212/impact-review.json)只适用于固定版本。
-4. 生成时按原采集时间核对 24 小时期限，截止 2026-12-13 20:57:33.183（新加坡时间）。
+4. 在「前端交付与验收」的影响页选「试排两项交付」。先看业务目标和预期结果，填写受影响的用户，再点「继续拆解」。
+   可以试填下面这组建议。两项都要列出交付物、角色、通过条件和复核证据。
+   - A 由产品负责人整理版本差异清单。逐项对照两版账本，列明新增证据和保留的标准。交验两份原件与差异表。
+   - B 由独立检查人整理复核摘要。按清单逐条打开原件，核对版本号与结论。保留逐项检查记录与截图。
+
+   若 B 需要 A 的清单，选「B 等待 A 独立检查通过」。选「预览工作拆解」查看两项的共同依据。
+   试用「修改拆解」看另一种安排，只有能分别交验并核实资源不冲突才适合并行。
+   「撤销编辑」恢复上次预览。「取消拆解」清空两项并保留原建议和影响对照。
+   返回原建议或改变上游输入会清空拆解。示例没有派单，实际人员、费用、交期及资源均未知。
+5. 生成建议和继续拆解时按原采集时间核对 24 小时期限，截止 2026-12-13 20:57:33.183（新加坡时间）。
    过期后仍可查历史与[原提案实测](../../docs/v4/evidence/od14-resume-20261212/preview-review.json)，无法再生成建议。
    已打开的对照不会在到期瞬间自动关闭。刷新页面不会延长期限。
-5. 「返回交付计划」恢复入口。切到「双供应商原生交付」，核对「真实 Worker 首单」、两个验收缺口及 52 条原账本证据引用。
+6. 「返回交付计划」恢复入口。切到「双供应商原生交付」，核对「真实 Worker 首单」、两个验收缺口及 52 条原账本证据引用。
    共用缺口不增加工作依赖。「工作包明细」保留自己的列表筛选，可以通过中文标题或 ID 找到前置任务。
 
 见[目标与计划走查](../../docs/v4/evidence/od14-resume-20261212/goal-plan-review.json)、[原任务导航](../../docs/v4/evidence/od14-resume-20261212/navigation-review.json)和[数据核对](../../docs/v4/evidence/od14-resume-20261212/facts-review.json)。

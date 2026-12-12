@@ -383,3 +383,46 @@ r2 作者与非作者各通过 39 项预检、7 组 Chromium、16 处布局。�
 角色变更及批次暂停得到冲突，过期得到无法核实。未在真实工作台触发关键冲突分支。
 [21:25 自然轮询](impact-pulse.json)在原线程繁忙时排队，随后确认收件。该结果不证明自然空闲启动、额度恢复或两个真实依赖任务的交付。
 无注册、派单、签认、操作执行或写回。原 attention16 全 NOT_RUN，旧 Store、原整项与 Lite 验收范围不变。
+
+## 从影响核对试排两项交付
+
+[走查步骤](../../../../apps/resource-console/README.md) · [固定原件与评审映射](breakdown-sources.json) · [源码检查](breakdown-source-review.json) · [独立结论](breakdown-review.json)
+
+从真实任务 `wp303-console-attention` 进入。原计划来自 `b772ac53328d175486ff0c9da8f7bb6122fed9cd`，
+对照来自 `1b3c16e7b14dc74b137c45874defd31b97f9e5f0`。保留两次原观察和 8 条验收标准。
+用户、建议交付物、责任角色、通过条件、证据要求和顺序由走查人试填。没有人员或资源可用性证明。
+
+| 走查位置 | 应看到的结果 |
+|---|---|
+| [依据](breakdown-sources.jpg) · [受影响用户](breakdown-mobile-user.jpg) | 长记录按版本展开，原定下一步单独成行。先看目标、用户和预期结果 |
+| [桌面编辑](breakdown-editor.jpg) · [手机编辑](breakdown-mobile-editor.jpg) | 两项各有四个字段。缺用户、未选关系、缺证据或产出重复均不能预览 |
+| [并行建议](breakdown-parallel.jpg) · [B 等待 A](breakdown-dependent.jpg) | 修改后可撤销回上次预览。B 等待时须先独立检查 A。共用缺口不产生依赖 |
+| [320px 预览](breakdown-narrow-preview.jpg) · [两版原件](breakdown-narrow-basis.jpg) | 两项都指向原任务、原检查点和两版末条证据。核对四个链接目标，没有访问外链 |
+| [过期](breakdown-expired.jpg) | 原始观察后超过 24 小时即不能继续拆解。没有自动刷新或倒计时。仅在隔离的副本模拟时间和来源失效 |
+
+[冻结清单](breakdown-source-manifest.json) · [全部输入](breakdown-input-manifest.json) · [检查约定](breakdown-contract.json) · [走查逻辑](breakdown-harness.py.txt) · [双轮结果](breakdown-checks.json) · [自然轮询](breakdown-pulse.json)
+
+实现 `fa469912830da16930e816c299b5a72b9e87d5d4`。两轮各 39 项预检、7 组检查、13 处布局、11 次预览。
+6 次撤销或切换清除，4 种无效填写，4 种来源异常，含仅原版过期 1 毫秒与两版均过期。
+禁网只读容器，无宿主挂载、凭证或服务，Chromium 内层沙盒关闭。两次退出 0，均观察停止并确认清理。
+两轮去除截图的浏览器记录相同。9 对截图中 8 对字节一致，编辑页保留[作者图](breakdown-editor-author.jpg)和[非作者图](breakdown-editor.jpg)，两轮原始输出摘要分别登记。只读解码发现 46 个像素有差异，均在 B 输入框的焦点边缘。
+桌面新版证据链接的箭头仍可能单独换行，320px 下长路径会折行。
+
+### 回复 Advisor 的来源摘要问题
+
+[7652645140](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7652645140) 限内存建议、三版追溯和指定布局。
+[7652647401](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7652647401) 限核对新版影响与返回。
+两次均为静态评审。保留原结论与原文件，未重跑旧版。
+
+| 独立报告中的 `source_manifest_sha256` 对象 | 另行编写的公开来源说明 | 已核对 |
+|---|---|---|
+| [建议 r2 的冻结原件](preview-source-manifest.json) · `9a69e0cc…` | [建议来源说明](preview-sources.json) · `3cca6147…` | 8 个产品文件 |
+| [影响 r1 的冻结原件](impact-source-manifest.json) · `bccb3336…` | [影响来源说明](impact-sources.json) · `ea4da12b…` | 11 个产品文件 |
+
+复算时取对应冻结清单的完整原始字节，含最后的换行。清单包含冻结时刻、范围、文件字节数和各文件摘要。
+冻结时的 NOT_RUN 仅描述当时状态。来源说明另含任务与证据分析。按路径核对两表和对应实现、受审提交中的 Git 原件，逐文件摘要相符。
+[完整摘要、原请求和受审版本](breakdown-sources.json)可供复核。
+
+本次没有判断填写内容是否真正可测或是否可以并行。真实首单没有登记直接前置，仍因 Ubuntu 原节点与旧操作待对账而受阻。
+拆解本轮只在真实前端任务走查。未登记、写回、执行或验收项目交付。团队演练单列。
+原五项整体 BLOCK、旧 Store 缺口、attention16 全 NOT_RUN、Lite 和 #15 边界保留。
