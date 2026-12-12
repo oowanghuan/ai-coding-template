@@ -4338,6 +4338,15 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
 恢复该原字段，32 项结构对齐，不改实际任务状态、进展指纹、目标依据和任何历史证据。
 083f091 的评审对象不变。新只读视图使用此修正后的准确版本。
 
+## 16.131 2026-12-12：评审时效修订与后继去重
+
+[Advisor 7649316516](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7649316516) 对
+083f091 的 OD-14 模拟走查和 WP-004 离线候选分别给出限定 GO，未覆盖本轮真实账本接入。
+已更正 goal-task-loop 的原 31 项结果、原生首单进展的旧站状态。原文保留在 df11570。
+原 24 项只覆盖隔离合约，旧站实际退出 255，时限已过。没有重开旧槽或解除 unknown。
+新加坡 17:40 自然周期对账 320 条、待处理 0、任务仍选出前端，活跃线程未重复入队。
+该周期在本条意见出现前，不作为首次无人干预启动。意见经前台读入，未补写通知 ACK。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4445,11 +4454,11 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
         "No synthetic evidence promoted to native acceptance",
         "OD-14 real path: bind the same dependency scenario to actual authorized execution, observed changes, independent Gate evidence, receipt writeback and recovery. Keep dual real CLI, installation and rollback, Lite and S15 evidence separate."
       ],
-      "updated_at": "2026-12-12T09:36:46.080368+00:00",
+      "updated_at": "2026-12-12T09:42:09.250042+00:00",
       "blocked_reason": "Project Lead: original registered guardian/sender24-method isolated validation is complete in author/independent runs. Next real guardian/installation phase requires current reachability of original Ubuntu and actual readonly reconciliation of original writers/Store/expired8d9e effects. Preserved SSH255/zero stdout and different-LAN report are not current remote evidence; no new SSH observation was attempted. No remaining necessary executable local step in this finite registered slice; do not infer every V4 local development task is exhausted or create mock work to obtain more pulses.",
       "progress": {
         "checkpoint": "a05b71f8fd3ed4aea01f6d2dad49fb9e66fe9925",
-        "milestone": "Original24 NOT_RUN contracts now executed: 14canary+10sender, author/independent24/24;39actual preflight per run,16API+10audit counters zero, exact input/owned cleanup verified, real guardian/SSH/site effects0. Natural08:25 existing scheduled run with unchanged300comments/pending0 selected same task; actual modelACK and finite validation delivery observed, not S15 completion. Same original readonly site remains running; full native delivery blocked on current original Ubuntu network/remote-effect evidence.",
+        "milestone": "Dec 8 observation: 14 guardian canary and 10 sender methods passed in both isolated runs. No actual guardian or SSH effects in those tests. Dec 12 observation: original website exited 255 before its deadline and that window has expired. Do not restart. Ubuntu reachability and previous remote effects remain unknown.",
         "evidence_refs": [
           "docs/v4/evidence/ubuntu-worker-setup-20261207/DEVELOPMENT_BASELINE.md",
           "framework/lite/console_fixture_app.py",
@@ -5470,7 +5479,7 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
           "docs/v4/evidence/od14-resume-20261212/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Actual no-new-comment finite task selection, native new turn/ACK and delivery recorded on Dec6. Keep broker explicit start-acceptance absence distinct. Remaining candidate promotion/rollback, quota/recovery and complete S15 need actual exact-boundary review/execution evidence; original31 candidate tests remain NOT_RUN.",
+        "minimum_unblock": "Dec 12: original 31 goal checks, nine additional and 155 related methods passed in each offline run at b106d39. Candidate not installed. Require exact local promotion and rollback review, natural idle delivery, quota recovery and full S15 evidence.",
         "owner_decision_required": false,
         "next_check": {
           "condition": "Next natural poll after receipt: reconcile selection and unchanged review. Check actual idle start and dependent results when observed; no manufactured trigger.",
