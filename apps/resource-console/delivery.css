@@ -75,3 +75,31 @@ ul { padding-left:20px }
   .handoff dt { margin-top:12px; font-size:13px }
   #source time { width:100% }
 }
+
+/* Work-package impact and observed facts share the original read-only page. */
+#conditions,.columns { margin-bottom:22px }
+#tasks { scroll-margin:12px }
+.paths { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px }
+.result h2 { color:#233363 }
+.facts-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:16px 0 }
+.facts-grid div { padding:13px 16px; border-radius:10px; background:#f4f6fb }
+.facts-grid div:first-child { background:#fff5e9; color:#814011 }
+.facts-grid dt { font-size:14px }
+.facts-grid dd { margin:3px 0 0; font-size:22px; font-weight:650 }
+.facts-grid small { display:block; font-size:13px; font-weight:400; color:#53627c }
+#facts details { padding-bottom:0 }
+#facts summary { color:#3644bf }
+#facts ul { display:flex; flex-wrap:wrap; list-style:none; padding:0; gap:6px }
+#facts li { padding:4px 9px; border:1px solid #dde2ef; border-radius:6px }
+.impact { display:block; margin:4px 0 0 16px; font-size:14px; font-weight:400; color:#344260 }
+.next-owner { padding:13px 16px; background:#eef1ff; color:#263789; border-radius:8px }
+#list code,#blocked code { display:block; margin-top:4px; font-size:13px }
+#criteria .mapping summary { margin-bottom:6px }
+@media(max-width:960px) {
+  .facts-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+}
+@media(max-width:480px) {
+  .facts-grid div { padding:9px }
+  .facts-grid dd { font-size:18px }
+  .facts-grid dt,.facts-grid small { font-size:13px }
+}

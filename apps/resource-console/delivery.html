@@ -7,6 +7,7 @@
   <title>V4 · 项目交付</title>
   <link rel="stylesheet" href="delivery.css">
   <script defer src="management-model.js"></script>
+  <script defer src="delivery-facts.js"></script>
   <script defer src="delivery-snapshot.js"></script>
   <script defer src="delivery.js"></script>
 </head>
@@ -19,34 +20,26 @@
     <div id="source"></div>
     <section id="focus">
       <div>
-        <strong>WP-303　/　交付检查</strong>
-        <h1>三项验收还需补证</h1>
-        <p>展开前三项，查看需要修订的版本、责任人和复核所需材料。每份说明仅供核对，未发送给执行者。</p>
-        <a class="primary" href="#inspection">查看退回说明 ↓</a>
+        <strong>WP-303　/　多供应商工程资源池</strong>
+        <h1>原型已走查，真实首单仍受阻</h1>
+        <p>该版账本中，前端可独立推进。原节点状态和操作结果尚未核清，无法确认真实执行条件。</p>
+        <div class="paths"><a class="primary" href="#tasks">查看责任与下一步 ↓</a>
+          <a href="#inspection">核对验收与退回说明</a></div>
       </div>
       <div class="result">
-        <h2>整项验收仍受阻</h2>
-        <p>Owner 尚未签认新设计。实际派单和写回待验，单项用量和费用未知。</p>
-        <a href="../../docs/v4/prototype/index.html">打开离线模拟原型</a>
-        <a href="../../docs/v4/prototype/README.md">走查步骤</a>
+        <h2>试走团队协作流程</h2>
+        <p>另页演练预约、并行分工和退回重排。演练数据与真实工作包分开，Owner 尚未签认新设计。</p>
+        <a href="../../docs/v4/prototype/team.html">打开团队模拟原型 ↗</a>
+        <a href="../../docs/v4/prototype/TEAM.md">团队走查步骤</a>
       </div>
     </section>
-    <section id="inspection" tabindex="-1" aria-labelledby="inspection-title">
-      <div class="line">
-        <h2 id="inspection-title">交付物与验收标准</h2>
-        <label><input type="checkbox" id="gaps-only"> 仅看原验收缺证项</label>
-      </div>
-      <p>展开核对送审版本、标准原文和非作者结论。原 attention16 全部 NOT_RUN。原件链接依赖同版文件，打开失败时证据不可用。</p>
-      <div id="criteria"></div>
-      <p id="inspection-count" role="status"></p>
-      <div class="next"><b>下一步 · Project Lead</b>
-        <p>先核对第一项的 6 个数据场景和第二项的 10 个交互场景。第三项说明独立检查需要哪些证据。保留和替换均为设计判断，旧测试不会自动启动。</p>
-        <a href="../../docs/v4/evidence/od14-resume-20261212/project-review.json">上一版只读页独立走查</a>
-        <span>仅覆盖 53bc38a5 的固定快照</span>
-      </div>
+    <section id="conditions" aria-labelledby="conditions-title">
+      <h2 id="conditions-title">交付前还要核对什么？</h2>
+      <p>这是固定版本的工作包账本。未提供运行现场的数据保留为未知，不能据此判断当前可用性。</p>
+      <div id="facts"></div>
     </section>
     <div class="columns">
-      <section id="tasks">
+      <section id="tasks" tabindex="-1">
         <div class="line"><h2>工作包明细</h2><label>显示
           <select id="filter">
             <option value="open">未完成</option><option value="blocked">有阻塞</option>
@@ -55,8 +48,23 @@
         </div>
         <p id="count" aria-live="polite"></p><div id="list"></div>
       </section>
-      <section id="blocked"><h2>哪些条件还没满足？</h2><p>以下为快照中的阻塞。展开查看原始记录和解除条件。</p></section>
+      <section id="blocked"><h2>哪些交付受到影响？</h2><p>按原账本列出受阻工作，不随明细筛选变化。展开核对责任和复查条件。</p></section>
     </div>
+    <section id="inspection" tabindex="-1" aria-labelledby="inspection-title">
+      <div class="line">
+        <h2 id="inspection-title">交付物与验收标准</h2>
+        <label><input type="checkbox" id="gaps-only"> 仅看原验收缺证项</label>
+      </div>
+      <p>展开核对送审版本、标准原文和非作者结论。原 attention16 全部 NOT_RUN。原件链接依赖同版文件，打开失败时证据不可用。</p>
+      <div id="criteria"></div>
+      <p id="inspection-count" role="status"></p>
+      <div class="next"><b>验收依据 · 独立记录</b>
+        <p>前三项仍缺证。数据检查、模拟交互和真实工程交付分别验收。单项用量和费用未知。</p>
+        <a href="../../docs/v4/prototype/index.html">打开离线模拟原型</a>
+        <a href="../../docs/v4/prototype/README.md">单包走查步骤</a>
+        <a href="../../docs/v4/evidence/od14-resume-20261212/project-review.json">53bc38a5 只读快照走查</a>
+      </div>
+    </section>
     <footer>最终目标是多供应商工程资源池。Lite Alpha 尚未验收。此页不能授予权限、启动任务或写回项目。</footer>
   </div>
 </main>

@@ -3,15 +3,17 @@
   'use strict';
   const byId = id => document.getElementById(id);
   const snapshot = globalThis.V4_DELIVERY_SNAPSHOT;
-  if (!snapshot || !globalThis.V4Management || !globalThis.crypto?.subtle) return;
+  if (!snapshot || !globalThis.V4Management || !globalThis.V4DeliveryFacts || !globalThis.crypto?.subtle) return;
   // Capture immutable JSON bytes before the asynchronous check.
   const encoded = JSON.stringify(snapshot);
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(encoded));
   const actual = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
-  if (actual !== 'f63070f1ae705e6385953a78e709ae7e6d706694eb630f1cab09eb2e6eca9079') return;
+  if (actual !== 'eb3b7ae190f7419f72601a1b96d97b5b184d16974d29bea622e536fbe98596eb') return;
   const {ledgerText, metadata} = JSON.parse(encoded);
   const model = V4Management.parseLedger(ledgerText, {...metadata, now:new Date().toISOString()});
   if (!model.valid || !model.readOnly || model.executionAuthorized || model.goal.assessment !== 'incomplete') return;
+  const facts = V4DeliveryFacts.fromLedger(model);
+  V4DeliveryFacts.render(byId('facts'),facts);
 
   const summaries = {
     'wp303-console-attention':['前端交付与验收','核对本版原型，分开真实项目与模拟操作。'],
@@ -21,6 +23,24 @@
     'wp303-linux-quality-prepare-case-runtime':['Linux 质量检查','核对原失败和纳秒时间戳，不能重试旧操作。']
   };
   const labels = {ready:'当时可推进',blocked:'受阻',done:'局部完成',unknown:'当前状态待核'};
+  // Plain-language impact and follow-up for the pinned ledger slice above.
+  const followup = {
+    'wp303-console-attention':[
+      '只读页面可继续修订。原三条缺证，不能据此验收真实交付。',
+      '核对六类数据判断，按修订版检查缺失和冲突提示，再独立复核。'],
+    'issue15-natural-delivery':[
+      '同一任务的增量无法证明两项真实依赖任务能连续交付。',
+      '核对自然轮询、独立验收和后继记录。真实额度恢复需另取证，不主动耗尽额度。'],
+    'wp302-stopped-observer':[
+      '未确认原写者全部停止，不能安全切换执行方。',
+      '先核对原写者与未知操作。待隔离边界通过独立检查，再验证停止条件。'],
+    'wp303-native-first-delivery':[
+      '原节点安装和旧操作结果待核，首个原生任务与双供应商执行无法放行。',
+      '先确认原节点身份，再只读核对原写者、安装与操作回执。未知操作不重试，过期站点不重启。'],
+    'wp303-linux-quality-prepare-case-runtime':[
+      '时间戳解析失败，检查器尚未启动。当前缺少可采信的独立质量结论。',
+      '核对原失败记录与清理证据，另审时间戳兼容修订。原操作不重试。']
+  };
   const add = (parent,tag,text) => {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -30,9 +50,18 @@
   function row(parent,task,compact) {
     const [title,description] = summaries[task.id] || [task.id,task.progress.milestone];
     const details = add(parent,'details');
+    details.dataset.task = task.id;
     const summary = add(details,'summary',title);
     add(summary,'small',[task.wpId, task.owner, labels[task.status]].join(' · '));
+    const next = followup[task.id];
+    if (next) {
+      add(summary,'span',next[0]).className = 'impact';
+      add(details,'p',(task.owner || '责任角色未知')+'　·　'+next[1]).className = 'next-owner';
+    }
     add(details,'p',description);
+    add(details,'b','原检查点 · 未决操作数量未知');
+    add(details,'code',task.progress.checkpoint);
+    add(details,'p','先只读核对原记录和回执，结果未知时不重试。');
     if (task.blockedReason) {
       add(details,'b','阻塞记录');
       add(details,'p',task.blockedReason);
@@ -45,13 +74,21 @@
     task.acceptance.forEach(line => add(criteria,'li',line));
     add(details,'b','该版本的进展记录');
     add(details,'p',task.progress.milestone);
-    add(details,'code',task.progress.checkpoint);
     if (task.dependencies.length) add(details,'p','依赖　'+task.dependencies.map(d => d.id).join('、'));
+    const links = task.evidence.slice(-4);
+    const clipped = links.length < task.evidence.length;
+    add(details,'b','证据引用 · 显示 '+links.length+' / '+task.evidence.length+
+      (clipped?'（仅列末尾四条，已截断）':''));
     const refs = add(details,'ul');
-    for (const ref of task.evidence) {
+    for (const ref of links) {
       const link = add(add(refs,'li'),'a',ref.label);
       link.href = ref.href;
       link.rel = 'noreferrer';
+    }
+    if (clipped) {
+      const all = add(details,'a','到原账本核对全部引用 ↗');
+      all.href = model.provenance.sourceUrl;
+      all.rel = 'noreferrer';
     }
   }
   // This ordered mapping only applies to the exact ledger bytes checked above.
@@ -105,6 +142,12 @@
       artifact:'../../docs/v4/prototype/index.html', label:'送审的离线原型', review:demoReview,
       verdict:'非作者在 Chromium 完成六组检查。退回时 B 等待，核对修订版并模拟回写后 B 可安排，未自动分派。',
       gap:'固定情景无法判定任意自定义标准。真实资源、交付检查和回写仍待验证。'
+    },
+    {
+      title:'同一目标下的并行交付与重排', status:'限团队模拟', subject:'5f0307a7184ef8fddde9bcc9c22ab83ccb6da660',
+      artifact:'../../docs/v4/prototype/team.html', label:'团队走查原型', review:evidence+'od14-resume-20261212/team-review.json',
+      verdict:'非作者走查门店自提样例。看板和甘特在 22 个状态点一致。A 两次退回期间，B 等待，C 可独立验收。',
+      gap:'仅演练固定路径。真实角色身份、交期、成本、签认和工程交付仍待核实。'
     }
   ];
   if (original?.acceptance.length !== criteria.length) return;
@@ -212,7 +255,7 @@
   function filterInspection() {
     const gaps = byId('gaps-only').checked;
     entries.forEach((entry,index) => { entry.hidden = gaps && index >= 3; });
-    byId('inspection-count').textContent = gaps ? '显示原验收缺证的 3 项。其他项目仍有范围限制。' : '显示原验收 5 项与 OD-14 新增 2 项。';
+    byId('inspection-count').textContent = gaps ? '显示原验收缺证的 3 项。其他项目仍有范围限制。' : '显示原验收 5 项与 OD-14 新增 3 项。';
   }
   byId('gaps-only').addEventListener('change',filterInspection);
   filterInspection();
