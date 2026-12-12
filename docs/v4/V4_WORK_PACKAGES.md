@@ -4,7 +4,18 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
-### 当前交付总览（2026-12-12，新加坡时间，§16.128）
+### 本版可走查的交付（2026-12-12 17:36 新加坡时间）
+
+从 1634d35 的恢复记录到本版，新增可操作的**离线模拟原型**。
+[打开交互文件](prototype/index.html) · [走查步骤](prototype/README.md) · [桌面截图](evidence/od14-resume-20261212/desktop-home.jpg) · [移动截图](evidence/od14-resume-20261212/mobile-home.jpg) · [独立评审](evidence/od14-resume-20261212/ui-review.json)。
+GitHub 文件页显示源码，走查用 [60da56b 单文件原件](https://github.com/oowanghuan/ai-coding-template/blob/60da56b649c42d81d098e3c821ffb9ffc491a8b5/docs/v4/prototype/index.html) 与隔离浏览器。旧 18743 入口已过期。
+
+**最短验收**　新建目标 → 预览 A 和依赖它的 B → 指定本地执行者 → 送检 → 退回 A（B 仍等待）→ 修订后核对并模拟验收 → B 可安排。
+[检查第一版](evidence/od14-resume-20261212/desktop-review.jpg)和[两次退回后的回执](evidence/od14-resume-20261212/desktop-result.jpg)均可直接核对。原型仅有合成数据，不读写真实项目。
+非作者 Chromium 六组走查通过。真实分派、质量检查、写回和 Lite 仍未验收。两项工作共享资源，单项用量、费用未知。
+下一项由 Lead 接入有明确版本的真实只读项目视图，先隔离示例与真实来源并简化窄屏导航。以已核对的原投影为基础，预计 12 月 12 日 18:15 新加坡时间提供源码检查点；实测时间取决于新输入独立审查。
+
+### 恢复时总览（2026-12-12，新加坡时间，§16.128）
 
 **Lite Alpha 尚未交付。Owner 已解除重启暂停，当前优先交付 OD-14 完整前端设计与可走查原型。**
 原建议登记、Lead 责任确认、有限检查回执和管理页托管均已交付，原站已退出，授权窗口已过。
@@ -4308,6 +4319,18 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
 现安装固定三文件只计算任务快照，不保证在零 ready 时自动核查全部目标。目标对账候选仍未提升。
 旧 18743 容器已退出 255，退出原因未知，不重新启动。未运行历史 attention16。
 
+## 16.129 2026-12-12：恢复后首个自然通知与 OD-14 可走查交付
+
+[原始观察摘要和逐轮结果](evidence/od14-resume-20261212/README.md)。
+17:24 手动补查 318 条，17:25 原调度自然读取 319 条，投递
+[Advisor 7649107442](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7649107442)，
+实际模型 ACK 与前台处理分别记录。已将可见交付、A/B 依赖和实际执行路径的要求追加到原任务，保留原标准。
+新增 [OD-14 原型](prototype/index.html)及走查。非作者首轮要求修正重复退回版本，已修正；
+首次页面执行失败、后续作者控制器失败保留，最终独立运行六组通过。320px 换行和重复入口待优化。
+#15 两份真实账本引用超过旧候选上限，已修正并离线各 195 项通过。未提升至本机凭证服务。
+继续推进真实只读接线。旧 attention16 按投影 6 项和交互 10 项分别规划，原 16 项未运行。
+不以 ACK、局部测试、合成回写或快照替代完整产品验收。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4356,20 +4379,21 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
       "depends_on": [
         "issue15-exact-candidate"
       ],
-      "next_action": "Retain two dependent state-selected code deliveries and independent acceptance; verify fully unattended idle continuation and remaining S15 on genuine authorized work, never manufacture triggers or completion.",
+      "next_action": "Review exact goal-audit candidate and fixed-copy admission separately. Preserve active three files and rollback set. Observe original natural scheduler and successor deduplication without artificial quota loss.",
       "acceptance": [
         "Two dependent real tasks advance without new comments or manual wake",
         "Independent acceptance",
         "All-done stops activation"
       ],
-      "updated_at": "2026-12-06T16:38:42.393464+00:00",
-      "blocked_reason": "Project Lead: 16:25 natural run with unchanged204comments selected finite approval, actual new native turn/ACK and independently tested delivery now observed. Explicit broker queue/start acceptance still absent; full goal delivery, quota/recovery and S15 acceptance remain incomplete.",
+      "updated_at": "2026-12-12T09:36:46.080368+00:00",
+      "blocked_reason": "Original scheduler delivered 7649107442 to the active Lead. No idle-start proof here. Goal audit validated offline only. Require actual no-comment goal reconciliation, two unattended dependent deliveries and natural quota recovery before closure.",
       "progress": {
         "checkpoint": "fa97be611f81ac6d9752ddc402f5936ddc40ad0f",
         "milestone": "Quality-handoff then CLI independently delivered after separate scheduled pending0 selections; second all160comment bodies unchanged; not full unattended/idle acceptance",
         "evidence_refs": [
           "docs/v4/evidence/lite-quality-handoff-20261204/README.md",
-          "docs/v4/evidence/lite-quality-cli-20261204/README.md"
+          "docs/v4/evidence/lite-quality-cli-20261204/README.md",
+          "docs/v4/evidence/od14-resume-20261212/README.md"
         ]
       }
     },
@@ -4407,13 +4431,14 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "BLOCKED on current reachable original Ubuntu network and exact readonly reconciliation, not new general Owner business approval. Preserve original 226909500ms failure, 9f0026 installation, expired8d9e apply, original observation slot and all unknown identities/bytes; no replay/renewal/replacement IDs. After a reachable path is supplied, prepare/use the exact independently reviewed continuation observation over original effects/writers/Store/runtime/capture and prospective roots before any installation or real guardian canary. Completed guardian14+sender10 mock contracts: both runs24/24; no actual guardian/SSH/provider. Do not repeat this suite merely to continue pulses. Existing historical readonly website remains on original generation through2026-12-09T08:09:33Z with two consumed starts; no restart/recreate/renewal. Keep complete native frontend task -> actual CLI -> independent evidence/Gate -> controlled submit and recovery as the original uncompleted goal. No new model session/permissions/fees/main merge/release/Store acceptance inference. Preserve A01 and existing scheduler.",
+      "next_action": "Confirm original network and identity, independently review read-only reconciliation of the original writers, installation, Store and expired 8d9e before guardian or live work. No replay. OD-14 real path: bind the same dependency scenario to actual authorized execution, observed changes, independent Gate evidence, receipt writeback and recovery. Keep dual real CLI, installation and rollback, Lite and S15 evidence separate. Original site expired; do not renew.",
       "acceptance": [
         "Real authorized task through execution and independent Gate",
         "S12 user path",
-        "No synthetic evidence promoted to native acceptance"
+        "No synthetic evidence promoted to native acceptance",
+        "OD-14 real path: bind the same dependency scenario to actual authorized execution, observed changes, independent Gate evidence, receipt writeback and recovery. Keep dual real CLI, installation and rollback, Lite and S15 evidence separate."
       ],
-      "updated_at": "2026-12-08T08:39:04.182815+00:00",
+      "updated_at": "2026-12-12T09:36:46.080368+00:00",
       "blocked_reason": "Project Lead: original registered guardian/sender24-method isolated validation is complete in author/independent runs. Next real guardian/installation phase requires current reachability of original Ubuntu and actual readonly reconciliation of original writers/Store/expired8d9e effects. Preserved SSH255/zero stdout and different-LAN report are not current remote evidence; no new SSH observation was attempted. No remaining necessary executable local step in this finite registered slice; do not infer every V4 local development task is exhausted or create mock work to obtain more pulses.",
       "progress": {
         "checkpoint": "a05b71f8fd3ed4aea01f6d2dad49fb9e66fe9925",
@@ -4562,18 +4587,20 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "OD-14: deliver a complete offline interactive design from goal through review, revision, writeback and next work. Independent product/UI review and exact isolated Chromium walkthrough before implementation. Preserve original criteria and attention16 NOT_RUN. Do not renew the old service, replay unknowns or use live providers.",
+      "next_action": "Implement the first real read-only OD-14 project journey using the existing management snapshot projection, clear source/version and artifact links, separated from simulation. Consolidate duplicate entry and narrow navigation. Require independent review and exact offline browser tests before any execution. Keep attention16 NOT_RUN, expired site and unknown operations untouched.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
         "Non-author exact-source review and independent edge-case verification; browser layout explicitly unverified",
         "Accurately sourced V4 goal-to-task/responsibility/acceptance/evidence/next-action view; no synthetic Store or task-count percentage presented as project completion",
-        "Explicit missing/stale/conflict handling and original authority preserved; readonly view does not imply management write-loop or Alpha acceptance"
+        "Explicit missing/stale/conflict handling and original authority preserved; readonly view does not imply management write-loop or Alpha acceptance",
+        "OD-14: from the original overview, identify the new usable result, exact artifact, minimal steps, expected observations, independent conclusion, unknown cost and next responsible checkpoint.",
+        "OD-14 prototype: inspect goal, criteria, A and dependent B, assignment and delivery. Returning A must keep B waiting. Verify the revised version before writeback. Show B as eligible for planning without inheriting authority. Label simulations and snapshot operations and retain non-author browser results."
       ],
-      "updated_at": "2026-12-12T09:22:55.935664+00:00",
+      "updated_at": "2026-12-12T09:36:46.080368+00:00",
       "progress": {
-        "checkpoint": "ec7b58230f99a8b1f12a764fb1db3b6d8ab460f6",
-        "milestone": "Owner resumed OD-14. Previous writer unloaded, 13 decisions reconciled, original evidence and five criteria retained. Interaction design in progress.",
+        "checkpoint": "60da56b649c42d81d098e3c821ffb9ffc491a8b5",
+        "milestone": "OD-14 offline interaction delivered. Independent six-group Chromium review passed. R2 render failure and R3 outer exit 2 retained. No live acceptance.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -4592,7 +4619,9 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
           "docs/v4/evidence/management-hosting-20261209/README.md",
           "docs/v4/evidence/console-acceptance-reconciliation-20261209/README.md",
           "docs/v4/evidence/attention-validation-preparation-20261209/README.md",
-          "docs/v4/PROJECT_LEAD_HANDOFF_20261209.md"
+          "docs/v4/PROJECT_LEAD_HANDOFF_20261209.md",
+          "docs/v4/prototype/README.md",
+          "docs/v4/evidence/od14-resume-20261212/README.md"
         ]
       }
     },
@@ -5311,7 +5340,7 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "2ca319930fa0a1e14b0b63e1629a94b56eb114609495e53ea79a5d7290000a41",
+    "task_basis_sha256": "2c3cfdd7f4a63b8a5cb627474a4a6a8a5bebfc7473f9d75a867c1b4b34277c65",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5402,7 +5431,8 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
       "docs/v4/evidence/management-hosting-20261209/README.md",
       "docs/v4/evidence/console-acceptance-reconciliation-20261209/README.md",
       "docs/v4/evidence/attention-validation-preparation-20261209/README.md",
-      "docs/v4/PROJECT_LEAD_HANDOFF_20261209.md"
+      "docs/v4/PROJECT_LEAD_HANDOFF_20261209.md",
+      "docs/v4/evidence/od14-resume-20261212/README.md"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -5428,13 +5458,14 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
           "docs/v4/evidence/linux-docker-absence-20261207/pulse/README.md",
           "docs/v4/evidence/linux-docker-absence-20261207/runtime/pulse/README.md",
           "docs/v4/evidence/linux-docker-absence-20261207/bootstrap-runtime/README.md",
-          "docs/v4/evidence/linux-prepare-case-admission-20261207/pulse/README.md"
+          "docs/v4/evidence/linux-prepare-case-admission-20261207/pulse/README.md",
+          "docs/v4/evidence/od14-resume-20261212/README.md"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Actual no-new-comment finite task selection, native new turn/ACK and delivery recorded on Dec6. Keep broker explicit start-acceptance absence distinct. Remaining candidate promotion/rollback, quota/recovery and complete S15 need actual exact-boundary review/execution evidence; original31 candidate tests remain NOT_RUN.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Natural pulse with unchanged253comments reached model and received actual ACK, queued thread busy/no start; preparation delivered. Not explicit idle-start,autonomous quota-recovery or complete S15.",
+          "condition": "Next natural poll after receipt: reconcile selection and unchanged review. Check actual idle start and dependent results when observed; no manufactured trigger.",
           "not_before": null
         },
         "task_ids": [
@@ -5558,13 +5589,14 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
           "docs/v4/evidence/management-hosting-20261209/README.md",
           "docs/v4/evidence/console-acceptance-reconciliation-20261209/README.md",
           "docs/v4/evidence/attention-validation-preparation-20261209/README.md",
-          "docs/v4/PROJECT_LEAD_HANDOFF_20261209.md"
+          "docs/v4/PROJECT_LEAD_HANDOFF_20261209.md",
+          "docs/v4/evidence/od14-resume-20261212/README.md"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Deliver OD-14 prototype, review interactions and map uncovered attention16 cases to the new design. Retain original acceptance gaps.",
+        "minimum_unblock": "Separate the existing versioned management projection from the simulated journey. Require actual independent browser and edge verification.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Exact prototype and non-author source review, then isolated browser observations and independent results.",
+          "condition": "First read-only integration source and exact independent review. Existing attention16 remains NOT_RUN.",
           "not_before": null
         },
         "task_ids": [

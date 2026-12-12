@@ -1,0 +1,61 @@
+{
+  "format": "v4-od14-prototype-result-review/1",
+  "decision": "GO_EXACT_OD14_SYNTHETIC_PROTOTYPE_WALKTHROUGH",
+  "reviewer": "Non-author product, UI and Chromium reviewer browser_review",
+  "reviewed_at": "2026-12-12T09:35:16.275296+00:00",
+  "source_commit": "60da56b649c42d81d098e3c821ffb9ffc491a8b5",
+  "page_sha256": "b7f7d4b906c2101d62f2319633c8bb4eda1bfbe58cc5bc14e9fe6edb252b292a",
+  "controller_sha256": "8e6b472df5f4f050a1d6d243399629332cabc7aaf258c0246b055c5e061754c1",
+  "input_manifest_sha256": "4f39304d24382f1042b4bb3a107d5bc80530d224c2efd4ed01db3e3e08f356be",
+  "source_review_sha256": "27a2de0668afe4dabf696ae2e12d323a3f2ddd6ae660d626b2b88c90c24d68e2",
+  "preexecution_review_sha256": "52b6db09a63e5dfd9d51991e3884213329118fe826ecfbfd98744c79e2e53d17",
+  "previous_findings": [
+    "R1 source review found a stale overview after repeated returns. The revised page consistently showed version 3 after two returns.",
+    "R2 author Chromium failed to render with a missing parenthesis. No groups completed. Independent slot unused. The one-character correction is in the reviewed source.",
+    "R3 author Chromium exited 0 after all six groups. The outer controller failed with exit 2 because an archive digest overwrote the expected case list. Its failed journal is preserved. I reviewed the original raw records and extracted images. R4 fixes the controller variable and changes the operation name and path. Same five inputs. No author rerun."
+  ],
+  "author_r3": {
+    "controller_exit": 2,
+    "browser_attach_exit": 0,
+    "journal_sha256": "910ed8541efb7db158a9bad1b1d91265966b1cc5d6fb7610f0e6b3a7784dd81a",
+    "stdout_sha256": "6f985c9b43dfa4f0b45245521cd3cee7be526845cfee5a4086752a9148968d19"
+  },
+  "independent_r4": {
+    "controller_exit": 0,
+    "browser_attach_exit": 0,
+    "journal_sha256": "7472593c7ab8ebebd1ef5b67c49df086b813f028895d7d9841055f47ab54300b",
+    "stdout_sha256": "6f985c9b43dfa4f0b45245521cd3cee7be526845cfee5a4086752a9148968d19"
+  },
+  "observations": [
+    "Verified distinct original run identities and all raw command hashes. Both attached outputs and all six image hashes match. Observed stopped objects and successful removal commands. No separate absence probe.",
+    "Chromium 156.0.8078.4, 39 preflight controls per run. Six distinct groups. No page errors, downloads, popups or unexpected requests. One Tab and Enter reached the three-input form.",
+    "Unknown quota prevented assignment. A occupied the shared slot. B waited through two returns and a refusal of unchanged text. Version 3 required explicit verification before simulated writeback. B then became eligible but unassigned. C remained separately blocked.",
+    "Inspected six screenshots per run. Desktop separates changes, dependencies and review history. Focus, refusal text and current revision are visible. Chinese titles render. The mobile overview preserves the objective and primary action. All 22 geometry records per run fit at the measured widths."
+  ],
+  "followup": [
+    "Shorten narrow navigation labels and compact the step indicator. At 320 px labels split across lines and step 6 wraps alone.",
+    "Use a single clear entry for the editable work goal. The overview currently has two differently labeled actions to the same form.",
+    "The rejection is scripted even when a custom criterion omits the expected result. Production review must identify its actual rule and evidence, preserve drafts and check reviewer identity."
+  ],
+  "browser_cases": [
+    "landing_and_keyboard_entry",
+    "three_fields_plan_and_assignment",
+    "simulated_execution_review_and_return",
+    "revision_verified_writeback_and_successor",
+    "project_navigation_and_blockers",
+    "mobile_navigation_and_narrow_plan"
+  ],
+  "screenshots": {
+    "desktop-home": "92f9e3354e96ee6c66c90b6e6ef65e5f4ce06ecf0a2bf5c69a8d66c6ace180c8",
+    "desktop-plan": "2c6a95e36ec12952e83d42e9a5a1f6e0e210fb55393302ce3b25e08287b77bf7",
+    "desktop-result": "ac37e2495c7939feceff822ee945395d5bc368962cc703cbbc4c7efef285aefe",
+    "desktop-review": "6893692e7393918459f4d2ebc9fa907087c791821b1240d27c449269e6bc552c",
+    "mobile-home": "619aa80a48ed8c43444d1abb9758ebc0e69000b910c0942fb55ce1a0eecb57cf",
+    "narrow-assignment": "de77facba7750cac635beacd2b2d42b4923f1f66172de80356562a7f7ed007ed"
+  },
+  "blocking_findings": [],
+  "limitations": [
+    "Single offline synthetic project, in-memory state and simulated roles. No live assignment, independent product Gate, receipt, production service, provider or recovery effects.",
+    "Sampled widths and keyboard entry only. No general accessibility sign-off, formal Owner design approval, historical attention16, complete OD14, WP303, Lite or S15 acceptance."
+  ]
+}
