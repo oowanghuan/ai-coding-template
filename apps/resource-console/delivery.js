@@ -8,7 +8,7 @@
   const encoded = JSON.stringify(snapshot);
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(encoded));
   const actual = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
-  if (actual !== 'd23e64959163ae8c2559294334bb1f2a1bc7c1bb0c53f1102cdb32c21ee4681d') return;
+  if (actual !== 'e80b857af5a1de7a490cf2d719fcda21c105cf12b595b3c05e565366e60d7c81') return;
   const {ledgerText, metadata} = JSON.parse(encoded);
   const model = V4Management.parseLedger(ledgerText, {...metadata, now:new Date().toISOString()});
   if (!model.valid || !model.readOnly || model.executionAuthorized || model.goal.assessment !== 'incomplete') return;
@@ -16,6 +16,33 @@
   V4DeliveryFacts.render(byId('facts'),facts);
 
   const titles = new Map([
+    ['issue15-exact-candidate','核验自动续做程序的安装与回退'],
+    ['wp303-document-export','导出交付文档'],
+    ['wp303-quality-handoff','移交独立检查所需的成果'],
+    ['wp303-quality-cli','通过命令行提交质量检查'],
+    ['wp303-console-bridge-source','连接工作台与本地任务接口'],
+    ['wp004-goal-reconciliation-source','对照目标找出未完成的工作'],
+    ['wp303-bridge-deadline-source','为本地接口设置等待上限'],
+    ['wp303-bridge16-node-validation','检查本地接口的超时处理'],
+    ['wp303-browser-registration-runtime','验证浏览器登记任务的流程'],
+    ['wp303-browser-finite-approval','验证限时批准及到期拒绝'],
+    ['wp303-worker-setup-preflight-source','定义执行节点接入前的检查'],
+    ['wp303-worker-setup-preflight-validation','验证执行节点的接入检查'],
+    ['wp303-linux-synthetic-execution-source','准备 Linux 模拟任务执行路径'],
+    ['wp303-assembled-console-browser','走查组装后的交付工作台'],
+    ['wp303-live-resources-validation','检查工作台中的资源状态展示'],
+    ['wp303-linux-quality-capsule-source','封装 Linux 质量检查输入'],
+    ['wp303-linux-quality-capsule-validation','验证 Linux 质量检查输入'],
+    ['wp303-linux-quality-receipt-source','定义 Linux 质量检查回执'],
+    ['wp303-linux-quality-receipt-validation','核验 Linux 质量检查回执'],
+    ['wp303-linux-quality-recorder-source','设计质量检查记录流程'],
+    ['wp303-linux-quality-recorder-validation','验证质量检查记录流程'],
+    ['wp303-linux-quality-recorder-domain-preparation','准备隔离的检查记录环境'],
+    ['wp303-linux-quality-domain-contract-validation','核对记录环境的输入和输出'],
+    ['wp303-linux-quality-bootstrap-runtime','验证质量检查环境的初始化'],
+    ['wp303-linux-docker-absence-source','修正容器环境缺失时的判断'],
+    ['wp303-linux-docker-absence-validation','验证容器环境缺失时的反馈'],
+    ['wp303-linux-quality-prepare-case-admission-preparation','准备质量检查样例的准入材料'],
     ['wp303-console-attention','前端交付与验收'],
     ['issue15-natural-delivery','无人干预的连续交付'],
     ['wp302-stopped-observer','停止旧写者'],
@@ -27,7 +54,7 @@
   const followup = {
     'wp303-console-attention':[
       '只读页面可继续修订。原三条缺证，不能据此验收真实交付。',
-      '六类脱敏样本已核对。沿受阻工作包检查依赖、版本和证据，再独立复核。'],
+      '任务导航已走查。核对原目标与阶段要求，验证各项工作能否继续，并独立检查计划与前置任务。'],
     'issue15-natural-delivery':[
       '同一任务的增量无法证明两项真实依赖任务能连续交付。',
       '核对自然轮询、独立验收和后继记录。真实额度恢复需另取证，不主动耗尽额度。'],
@@ -95,13 +122,15 @@
     const open = button(item,undefined,() => {
       if (!currentSource()) return;
       clearWork();
-      origin = {parent,id:task.id,filter:filter.value};
+      origin = {parent,id:task.id,filter:filter.value,gap:selectedGap};
       showTask(task);
     });
     open.className = 'open-work';
     open.setAttribute('aria-controls','work');
+    if (parent===decisions) return open;
     add(open,'small',[task.wpId,task.owner,labels[task.status]].join(' · '));
     add(open,'b',title(task));
+    add(open,'code',task.id).className = 'row-id';
     if (followup[task.id]) add(open,'span',followup[task.id][0]).className = 'impact';
   }
   function focusWork() {
@@ -130,6 +159,7 @@
     const start = origin;
     clearWork();
     filter.value = start.filter;
+    renderPlan(start.gap);
     render();
     const row = Array.from(start.parent.children).find(el => el.dataset.task === start.id);
     (row?.querySelector('button') || start.parent.closest('section')).focus();
@@ -166,7 +196,7 @@
         showTask(parent.task);
       }).id = 'work-back';
     }
-    button(nav,origin.parent.id==='blocked'?'返回受阻交付':'返回工作包列表',closeWork).id = 'work-close';
+    button(nav,origin.parent===decisions?'返回交付计划':'返回工作包列表',closeWork).id = 'work-close';
     add(work,'strong','工程资源池 / Lite Alpha · '+task.wpId+' · '+labels[task.status]);
     const heading = add(work,'h2',title(task));
     heading.id = 'work-title';
@@ -433,8 +463,100 @@
     syncSelection();
   }
   filter.addEventListener('change',render);
+  // Scope and display copy belong to the single, integrity-checked public revision.
+  const directions = new Map([
+    ['wp303-console-attention',['产品与前端','沿项目目标核对交付计划，独立走查任务与证据。']],
+    ['issue15-natural-delivery',['项目协调','核对自然唤醒、两项依赖交付和真实额度恢复记录。']],
+    ['wp302-stopped-observer',['执行恢复','确认所有原写者停止，核对结果未知的操作。']],
+    ['wp303-native-first-delivery',['资源与执行','只读核对原节点、安装和回执，保留双 CLI 验收缺口。']],
+    ['wp303-linux-quality-prepare-case-runtime',['质量检查','核对时间戳失败与清理证据，再审兼容修订。']]
+  ]);
+  const stageNotes = new Map([
+    ['goal-task-loop','连续工作需要独立交付与实际恢复证据，收到通知只能证明收件。'],
+    ['sealed-recovery','执行方切换前须查清旧写者和未知操作。Team Beta 的扩展条件另验。'],
+    ['native-lite-delivery','原生样例有局部结果，双供应商首单、独立检查和 Lite 低风险路径仍待验证。'],
+    ['console-behavior','前端可核对计划和证据。首单和 Linux 质量检查各有自己的阻塞，共同缺口不要求串行执行。']
+  ]);
+  const goalLink = (node,ref) => {
+    node.href = ref.href;
+    node.rel = 'noreferrer';
+  };
+  byId('goal-name').textContent = model.goal.title;
+  goalLink(byId('charter'),model.references.charter);
+  goalLink(byId('stage-proof'),model.goal.acceptanceRef);
+  goalLink(byId('goal-ledger'),model.references.ledger);
+  const pending = rows.filter(t => t.declaredStatus!=='done');
+  const affectedBy = task => rows.filter(other => other.dependencies.some(dep => dep.id===task.id));
+  const blocked = pending.filter(t => t.declaredStatus==='blocked');
+  const waitingOnBlocked = rows.filter(t => t.dependencies.some(dep => blocked.some(b => b.id===dep.id)));
+  const picker = byId('gap-pick');
+  const decisions = byId('decisions');
+  let selectedGap = 'all';
+
+  function decision(task) {
+    const open = row(decisions,task);
+    const [direction,check] = directions.get(task.id);
+    const label = add(open,'span',direction);
+    label.className = 'workstream';
+    const status = add(label,'span',labels[task.status]);
+    status.className = 'state '+task.status;
+    add(open,'b',title(task));
+    add(open,'span',followup[task.id][0]).className = 'impact';
+    const next = add(open,'span');
+    next.className = 'plan-next';
+    add(next,'strong',task.owner || '责任角色未知').className = 'checker';
+    add(next,'span',check);
+    const links = add(open,'span');
+    links.className = 'relations';
+    const deps = task.dependencies.map(d => title(tasks.get(d.id))+'（'+labels[d.status]+'）');
+    const downstream = affectedBy(task).map(title);
+    add(links,'span',deps.length ? '前置 · '+deps.join('、') : '未登记直接前置').className = 'prereqs';
+    add(links,'span',downstream.length ? '直接下游 · '+downstream.join('、') : '未登记直接下游').className = 'affected';
+  }
+
+  function renderPlan(choice) {
+    selectedGap = choice;
+    const gap = model.gaps.find(g => g.id===choice);
+    const visible = gap ? pending.filter(t => gap.taskIds.includes(t.id)) : pending;
+    for (const button of picker.children) {
+      button.setAttribute('aria-pressed',String(button.dataset.gap===choice));
+    }
+    byId('decision-count').textContent = (gap ? namedGap.get(gap.id) : '全部交付')+' · '+visible.length+' 项未完成';
+    byId('impact-note').textContent = gap ? stageNotes.get(gap.id) :
+      (waitingOnBlocked.length ? '已有任务直接依赖受阻项。' : '本版未登记直接依赖这 '+blocked.length+' 项受阻交付的下游任务。')+
+      '阻塞仍影响验收。共用缺口不代表前后依赖。';
+    const scope = byId('gap-info');
+    scope.replaceChildren();
+    if (gap) {
+      add(scope,'span',gap.criterion).className = 'criterion';
+      add(scope,'b','复查 · '+gap.owner).className = 'gap-owner';
+      const record = add(scope,'details');
+      add(record,'summary','查看复查条件与证据依据');
+      add(record,'p',gap.nextCheck.condition).className = 'gap-condition';
+      const last = gap.evidence[gap.evidence.length-1];
+      if (last) {
+        const link = add(record,'a','原账本末条引用 · '+last.label);
+        link.className = 'gap-evidence';
+        goalLink(link,last);
+        add(record,'p','这里只列 1 / '+gap.evidence.length+' 条缺口引用。验收范围以原文为准。');
+      } else add(record,'p','未登记证据引用。');
+    }
+    decisions.replaceChildren();
+    visible.forEach(decision);
+    syncSelection();
+  }
+  for (const gap of [null,...model.gaps]) {
+    const key = gap ? gap.id : 'all';
+    const choose = button(picker,gap ? namedGap.get(key) : '全部交付',() => {
+      if (currentSource()) renderPlan(key);
+    });
+    choose.dataset.gap = key;
+    choose.setAttribute('aria-controls','gap-info decisions');
+    const count = gap ? pending.filter(t => gap.taskIds.includes(t.id)).length : pending.length;
+    add(choose,'span',String(count));
+  }
+  renderPlan('all');
   render();
-  rows.filter(t => t.status === 'blocked').forEach(t => row(byId('blocked'),t));
   window.addEventListener('pageshow',currentSource);
   if (!currentSource()) return;
   byId('error').hidden = true;
