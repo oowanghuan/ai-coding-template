@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>北辰文档 · V4 交付工作台</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17203c;--muted:#586681;--blue:#404edb;--line:#dfe4ef;--ice:#eef1ff;--teal:#08705e}
+body{margin:0;background:#f6f7fb;color:var(--ink);font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button{background:white;font-size:14px;font-weight:550;border:1px solid #d5dbea;border-radius:9px;min-height:42px;padding:9px 16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:background .14s}
+button:hover{background:#f2f4ff;border-color:#9ca7de}
+button:disabled{cursor:not-allowed;background:#e6e9f1;color:#616d86;border-color:transparent}
+button:focus-visible,summary:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid #778afa;outline-offset:3px}
+main:focus{outline:none}
+.primary{background:var(--blue);border-color:transparent;color:white;box-shadow:0 3px 6px #373bb51c}
+.primary:enabled:hover{background:#303dbe}
+.link{color:var(--blue);border:0;padding:6px 3px;background:none}
+svg{flex:none;vertical-align:middle}
+aside{position:fixed;inset:0 auto 0 0;width:224px;display:flex;flex-direction:column;background:#151d38;color:white;padding:30px 16px 22px;overflow:auto}
+.logo{display:flex;gap:12px;align-items:center;font-size:19px;font-weight:650;letter-spacing:.4px;margin:0 8px 40px}
+nav{display:grid;gap:6px}
+nav button{justify-content:flex-start;padding:13px 15px;gap:13px;border:0;background:transparent;color:#c4cce2;font-size:15px}
+nav button:hover{background:#273150}
+nav [aria-current=page]{background:#36426b;color:white}
+nav [aria-current=page] svg{color:#b8c5ff}
+aside small{padding:0 15px 14px;color:#9daac9;font-size:12px;letter-spacing:2px}
+.foot{margin-top:auto;border-top:1px solid #ffffff29;padding:18px 10px 0;color:#bac6e3;font-size:13px}
+.foot b{display:block;color:white;margin-bottom:5px}
+.shell{margin-left:224px}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 4%;background:white;border-bottom:1px solid var(--line);gap:10px;font-size:14px}
+header button{font-size:13px}
+main{max-width:1310px;margin:auto;padding:32px 4% 64px}
+.row,.bar,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{justify-content:space-between}
+.actions{margin-top:24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:28px;letter-spacing:-.6px;line-height:1.35}
+h2{font-size:18px;line-height:1.5}
+h3{font-size:16px}
+p{margin-top:6px}
+small,.muted,p{color:var(--muted)}
+small,.sm{font-size:13px}
+.heading{margin-bottom:24px}
+.card{border:1px solid var(--line);border-radius:15px;padding:24px;background:white;box-shadow:0 2px 4px #192e5703;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(285px,1fr);gap:20px;align-items:start}
+.stack{display:grid;gap:20px;min-width:0}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#edf1ff,#e7edff 60%,#dce4ff);border-color:#d4dcff;padding:30px;margin-bottom:22px}
+.hero>div:first-child{width:67%}
+.hero h2{font-size:25px;margin:10px 0 6px}
+.hero p{color:#48577a;max-width:590px}
+.hero .art{position:absolute;right:1%;height:100%;width:34%;top:0;z-index:-1}
+.kicker{font-size:12px;font-weight:700;letter-spacing:1.4px;color:#414dbb}
+.tag{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:7px;font-size:12px;font-weight:600;background:var(--ice);color:#3848bd}
+.tag:before{content:"";width:6px;height:6px;border-radius:100%;background:currentColor}
+.good{background:#e2f7f1;color:var(--teal)}
+.warn{background:#fff2de;color:#97520b}
+.gray{background:#eff1f6;color:#54617c}
+.item{display:flex;align-items:center;gap:14px;border-bottom:1px solid #e9ecf4;padding:19px 0;min-width:0}
+.item:last-child{padding-bottom:0;border:0}
+.item .copy{flex:1;min-width:0}
+.copy small{display:block;margin-top:4px}
+.symbol{width:40px;height:40px;background:var(--ice);color:#4757c7;border-radius:11px;display:grid;place-items:center;flex:none;font-weight:650}
+.symbol.mint{background:#dff6ee;color:var(--teal)}
+.symbol.amber{background:#fff0dd;color:#9e5d18}
+.rule{border-top:1px solid var(--line);margin:20px 0}
+.notice{padding:15px 18px;border-radius:10px;background:#f1f4fa;margin-top:16px;font-size:14px}
+.alert{background:#fff5e7;color:#874708}
+label{display:block;font-size:14px;font-weight:600;margin:19px 0 6px}
+input,textarea,select{font-size:15px;font-weight:400;padding:11px 13px;background:white;width:100%;min-width:0;border:1px solid #bbc5d9;border-radius:9px}
+textarea{resize:vertical}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--blue);flex:none}
+.track{display:flex;flex-wrap:wrap;margin-bottom:22px;gap:7px 16px;color:var(--muted);font-size:13px}
+.track span{padding-bottom:5px;border-bottom:2px solid transparent}
+.track .on{border-color:var(--blue);color:var(--blue);font-weight:700}
+.track .past{color:var(--teal)}
+.timeline{padding-left:7px;list-style:none;margin:20px 0 0}
+.timeline li{border-left:1px solid #ccd5f7;position:relative;padding:0 0 20px 20px}
+.timeline li:last-child{border-color:transparent;padding-bottom:0}
+.timeline li:before{content:"";position:absolute;left:-5px;top:8px;border-radius:10px;width:9px;height:9px;background:#5864e9;box-shadow:0 0 0 4px #ecedff}
+.timeline small{display:block;margin-top:4px}
+.diff{background:#ecf9f3;color:#175843;border-left:3px solid #32a67f;padding:12px;margin:9px 0;white-space:pre-wrap}
+details{margin-top:18px}
+summary{color:#3643b8;font-weight:550;font-size:14px}
+@media(max-width:1080px){.grid{grid-template-columns:minmax(0,1fr)}aside{width:185px}.shell{margin-left:185px}.logo{font-size:16px;margin-left:0}.item{flex-wrap:wrap}}
+@media(max-width:780px){.shell{margin-left:0}aside{position:static;width:auto;padding:8px 6px;overflow:visible}aside small,.foot,.logo{display:none}nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}nav button{flex-direction:column;gap:4px;font-size:12px;line-height:1.4;padding:6px 0;min-width:0}header{font-size:12px;padding:8px 4%}header .crumb{display:none}main{padding:22px 4% 48px}.hero>div:first-child{width:100%}.hero .art{width:108px;right:0;top:0;height:72px}.hero .kicker{display:block;max-width:60%}.hero h2{margin-top:23px;font-size:21px}.card{padding:18px}.heading{margin-bottom:16px}h1{font-size:23px}.item{gap:10px}.item .copy{min-width:55%}.item .tag{margin-left:auto}.track{gap:6px 10px}.actions{gap:8px}h2{font-size:17px}button{padding:8px 12px}.grid,.stack{gap:14px}}
+</style>
+</head>
+<body>
+<aside>
+<div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#6474ff"/><path d="M6 9h6l5 10 5-10h6L17 28Z" fill="white"/><path d="M14 8h6l-3 6Z" fill="#87f1ce"/></svg>交付工作台</div>
+<small>项目空间</small><nav aria-label="项目导航"></nav>
+<div class="foot"><b>V4　/　Lite</b>离线交互原型<br>仅在本页模拟变更</div>
+</aside>
+<div class="shell"><header><div class="row"><b>北辰文档</b><span class="crumb muted"> /　首次使用体验</span><span class="tag gray">模拟项目</span></div><button id="reset" class="link">重置演示</button></header>
+<main tabindex="-1"></main></div>
+<script>
+'use strict';
+const paths={
+ home:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ work:'M9 6h12M9 12h12M9 18h12M3 5l1 1 2-2M3 11l1 1 2-2M3 17l1 1 2-2',
+ review:'M8 4H5v17h14V4h-3 M9 3h6v4H9z M8 13l3 3 5-5',
+ resources:'M4 4h16v6H4z M4 14h16v6H4z M7 7h1 M7 17h1',
+ issues:'M12 3 2 20h20Z M12 9v4M12 16v.3',
+ arrow:'M4 12h16M14 6l6 6-6 6',plus:'M12 4v16M4 12h16',
+ file:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4',
+ check:'M4 12l5 5L20 6',clock:'M12 3a9 9 0 1 0 .01 0M12 7v5l3 2'
+};
+const icon=k=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
+const names={home:'项目总览',work:'计划与工作包',review:'交付检查',resources:'人员与资源',issues:'阻塞与恢复'};
+const $=s=>document.querySelector(s);
+const main=$('main');
+const clean=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const tag=(s,c='')=>`<span class="tag ${c}">${s}</span>`;
+const btn=(id,s,c='primary',extra='')=>`<button id="${id}" class="${c}" ${extra}>${s}</button>`;
+const link=(v,s)=>`<button data-view="${v}" class="link">${s} ${icon('arrow')}</button>`;
+const item=(k,title,desc,action='',c='')=>`<div class="item"><span class="symbol ${c}">${paths[k]?icon(k):k}</span><div class="copy"><b>${title}</b><small>${desc}</small></div>${action}</div>`;
+const card=(title,body)=>`<section class="card"><h2>${title}</h2>${body}</section>`;
+const heading=(title,right='',desc='')=>`<div class="bar heading"><div><h1>${title}</h1>${desc?'<p>'+desc+'</p>':''}</div>${right}</div>`;
+const timeline=rows=>'<ol class="timeline">'+rows.map(([a,b])=>`<li><b>${a}</b><small>${b}</small></li>`).join('')+'</ol>';
+const art=`<svg class="art" aria-hidden="true" viewBox="0 0 360 230" fill="none">
+<defs><linearGradient id="blue" x2=".8" y2="1"><stop stop-color="#9caaff"/><stop offset="1" stop-color="#404eda"/></linearGradient>
+<pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#8f9ae0"/></pattern></defs>
+<rect width="360" height="230" fill="url(#dots)" opacity=".36"/>
+<path d="M14 161 169 76 333 164 179 243Z" fill="#acbbff" opacity=".24"/>
+<g stroke="#8293ec" stroke-dasharray="4 4"><path d="M3 70 278 219M55 218 333 70M23 131 188 42 338 124"/></g>
+<path d="m68 139 112-59 109 58v13l-111 59-110-59Z" fill="#4d5adf"/><path d="m68 139 112-59 109 58-111 59Z" fill="url(#blue)"/>
+<path d="m83 115 97-51 95 51v9l-97 51-95-51Z" fill="#b2befa"/><path d="m83 115 97-51 95 51-97 51Z" fill="#f8faff" stroke="#8797ee"/>
+<path d="M100 92 182 49 257 90 176 134Z" fill="url(#blue)"/>
+<path d="m132 89 53-27m-42 34 53-27m-42 34 28-14" stroke="white" stroke-width="5" stroke-linecap="round"/>
+<path d="M256 101V73M83 117V76" stroke="#616fde" stroke-width="2"/>
+<circle cx="256" cy="55" r="26" fill="#138572"/><path d="m245 55 8 8 15-17" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="83" cy="69" r="8" fill="#fff" stroke="#6877e5" stroke-width="4"/><circle cx="305" cy="146" r="6" fill="#6371dc"/></svg>`;
+</script>
+<script>
+const initial=()=>({stage:0,goal:'让新用户完成首次安装',scope:'docs/quickstart.md',criteria:'说明首次运行步骤和预期结果，保留原许可说明。',lead:'林悦',worker:'文档助手',reason:'请补充首次运行后的预期结果，便于读者核对。',changes:'完成后，终端显示「初始化完成」，项目目录中出现配置文件。',history:[]});
+let d=initial(),view='home';
+const version=()=>d.version>2?'第 '+d.version+' 版':'第二版';
+const status=['待规划','待分派','执行中','待检查','已退回','待复核','已验收'];
+const routes=['entry','plan','execute','review','revision','review','result'];
+const statusTag=()=>tag(status[d.stage],d.stage===6?'good':d.stage===4?'warn':'');
+const a=()=>item('A',clean(d.goal),d.stage<2?'主工作包 · 尚未认领':clean(d.lead)+' · '+d.worker,statusTag());
+const b=()=>item('B','更新发布说明',d.stage===6?'依赖已满足 · 等待分派':'依赖 A 验收 · 尚未分派',tag(d.stage===6?'可安排':'等待 A',d.stage===6?'good':'gray'),'mint');
+const rules=()=>`<div class="notice"><b>允许修改</b><br>${clean(d.scope)}<div class="rule"></div><b>验收标准</b><br>${clean(d.criteria)}</div><details><summary>项目规范 · 文档 v2</summary><p>使用中文短句。只修改已授权的 Markdown 文件，保留许可说明。涉及执行脚本或配置权限变化时，暂停并重新评估风险。</p></details>`;
+const trail=()=>card('动态记录',timeline([...d.history].reverse().concat([['项目已接入','只读示例 · 北辰文档'],['文档规范 v2 已确认','适用于本轮所有文档工作包']])));
+const actions=body=>'<div class="actions">'+body+'</div>';
+const home=()=>`<div id="home">${heading('项目总览',d.stage?btn('resume','继续查看 A '+icon('arrow')):btn('new',icon('plus')+'新建目标'))}
+<section class="hero card"><div><span class="kicker">本期目标　/　文档体验</span>
+<h2>让新用户独立完成首次安装</h2>
+<p>${['从安装引导开始，验收后再更新发布说明。先定义交付物和不能改动的内容。','计划已拆成两个工作包。先为 A 指定责任人和执行资源。','A 已认领并生成模拟改动，检查后可送审。','A 已交付第一版。请核对实际改动和验收标准。','A 需要修订。独立检查提出了意见，B 仍在等待。','A 已重新送检。请对照上次意见检查第二版。','A 的验收结果已写回演示计划。现在可以安排发布说明。'][d.stage]}</p>
+${actions(btn('focusTask',['拟定工作包','安排责任与资源','查看执行','检查交付','处理退回','复核修订','查看验收回执'][d.stage]+' '+icon('arrow')))}</div>${art}</section>
+<div class="grid"><div class="stack">
+<section class="card"><div class="bar"><h2>${d.stage?'本期工作包':'建议拆解'}</h2>${link('work','查看计划')}</div>${a()}${b()}</section>
+${card('需要关注',item('issues','外部节点无法确认','仅影响接口示例校验，文档工作可使用本地资源。',link('issues','查看详情'),'amber'))}
+</div><div class="stack">
+${card('交付检查',item('review',['尚无交付物','等待 A 认领','等待 A 送检','安装引导 · 第一版','修改意见已发回','安装引导 · '+version(),'验收回执 · '+version()][d.stage],d.stage>=3?'独立检查 · 周宁':'标准随工作包送检',link('review','查看')))}
+${trail()}</div></div></div>`;
+const flow=(title,content,side=card('工作包依赖',a()+b()))=>`${heading(title,tag('仅模拟 · 未连接执行器','gray'))}
+<div class="track">${['目标','拆解','分派','执行','检查','回写'].map((x,i)=>{
+ const step=({entry:0,plan:1,assignment:2,execute:3,revision:3,review:4,result:5,successor:5})[view];
+ return `<span class="${i===step?'on':i<step?'past':''}">${i+1}　${x}</span>`;
+}).join('')}</div>
+<div class="grid"><div class="stack">${content}</div><div class="stack">${side}${trail()}</div></div>`;
+function entry(){
+ return flow('拟定工作目标',card('交付要求',`<p>以安装引导为例，修改下列三项即可预览拆解。</p>
+<form id="draft">
+<label for="goal">想达到什么结果？</label><input required id="goal" maxlength="80" value="${clean(d.goal)}">
+<label for="scope">允许改动的文件</label><input required id="scope" maxlength="140" value="${clean(d.scope)}">
+<small>本演示只支持 docs 目录中的单个 Markdown 文件。</small>
+<label for="criteria">如何验收？哪些内容必须保留？</label><textarea required rows="4" maxlength="400" id="criteria">${clean(d.criteria)}</textarea>
+<div role="alert" id="validation"></div>
+${actions(btn('plan','预览拆解 '+icon('arrow'))+btn('cancel','取消','','type="button"'))}</form>`),card('当前计划',item('file','首次使用体验','阶段目标 · 降低安装门槛')+item('check','文档规范 v2','修改前后必须保留许可条款','','mint')+'<p>示例按低风险文档设计。真实风险和检查命令需由受信工具从项目中确认。</p>'));
+}
+const screens={
+ home,entry,
+ work:()=>heading('计划与工作包',link('home','返回总览'))+`<div class="grid"><div class="stack">${card(d.stage?'本期计划':'拆解建议 · 尚未登记',a()+b()+actions(btn('resume',d.stage?'查看 A':'拟定工作包')+(d.stage===6?btn('next','安排 B',''):'')))}
+ ${card('并行计划',item('C','校验接口示例','外部节点状态未知 · 与 A、B 无依赖',link('issues','核对'),'amber'))}</div>${card('计划依据',rules())}</div>`,
+ plan:()=>flow('确认工作包与依赖',card('A　'+clean(d.goal),rules()+actions(btn('assign','分派 A '+icon('arrow'))+btn('edit','修改目标','')))+card('B　更新发布说明','<p>在 A 验收后，引用已确认的引导版本，列出可复现的安装结果。只修改发布说明，保留旧版记录。</p>')),
+ assignment:()=>flow('安排人员和资源',card('A　'+clean(d.goal),`
+ <label for="lead">交付责任人</label><select id="lead"><option>林悦</option><option>陈哲</option></select>
+ <label for="worker">执行 Agent 与计算资源</label><select id="worker">
+ <option value="文档助手">文档助手 · 本地 01 · 可用</option><option value="校对助手">校对助手 · 本地 02 · 可用</option><option value="unknown">远程助手 · 外部节点 · 额度未知</option></select>
+ <div id="capacity" class="notice" role="status">共享额度组 · 本地文档　可用 1 个槽位</div>
+ ${item('review','周宁 · 独立检查者','与实现者分离，只能检查送审版本')}
+ ${rules()}<p class="sm">拟检查单文件差异、许可说明和首次运行步骤。仅模拟一次授权与认领，无实际命令或费用。实际用量未知。</p>
+ ${actions(btn('start','模拟授权并分派')+btn('backPlan','上一步',''))}`)),
+ execute:()=>flow('跟踪执行',card('A　'+clean(d.goal),item('check',d.worker+' 已认领',clean(d.lead)+' 负责交付 · 本地槽位已占用','','mint')+item('clock','已保留第一版检查点','差异检查已生成 · 仅模拟')
+ +diff(false)+actions(btn('submit','提交独立检查 '+icon('arrow'))))),
+ review:()=> {
+  if(d.stage===6)return screens.result();
+  if(![3,5].includes(d.stage))return heading('交付检查')+card(d.stage===4?'等待 A 修订':'没有待检查的交付物',a()+b()+actions(btn('resume',d.stage===4?'查看退回意见':'查看工作包')));
+  const revised=d.stage===5;
+  return flow(revised?'复核'+version():'检查第一版',card('A　'+clean(d.goal),`<p>模拟独立检查 · 周宁　/　交付责任人 · ${clean(d.lead)}</p>${rules()}
+  ${revised?'<div class="notice alert">上次退回 · '+clean(d.reason)+'</div>':''}${diff(revised)}
+  ${revised?`<details><summary>对照第一版</summary>${diff(false)}</details>
+  <label class="row"><input type="checkbox" id="verified">已逐条核对${version()}、原标准和退回意见</label>`:'<div class="notice alert">缺少首次运行的预期结果。请退回 A，B 将继续等待。</div>'}
+  <label for="reason">退回意见</label><textarea id="reason" maxlength="300" rows="2">${clean(d.reason)}</textarea>
+  ${actions(btn('reject','退回修订',revised?'':'primary')+btn('accept','模拟验收并回写',revised?'primary':'','disabled'))}`));
+ },
+ revision:()=>flow('修订工作包 A',card('独立检查意见',`<div class="notice alert">${clean(d.reason)}</div>
+ ${diff(d.version>=2)}
+ <label for="changes">修订后的补充内容</label><textarea id="changes" rows="4" maxlength="400">${clean(d.changes)}</textarea>
+ ${actions(btn('resubmit','重新提交检查 '+icon('arrow'))}`)),
+ result:()=>flow('验收结果已回写',card('A　'+clean(d.goal),item('check','模拟验收通过 · '+version(),'周宁已核对修订 · 本地槽位已释放',tag('已写回','good'),'mint')+diff(true)+`<p>仅更新当前演示计划。实际用量和成本未知，没有合入或发布。</p>`+actions(btn('next','查看后继 B '+icon('arrow'))))),
+ successor:()=>flow('推进下一步',card('B　更新发布说明',`<p>前置工作包 A 已验收。下一步由 Lead 指定责任人，核对发布说明的文件范围和执行额度。</p>${item('file','验收要求','引用 A 的${version()}，保留旧版内容，列出安装结果。')}${item('clock','尚未分派','未继承 A 的执行授权')}${actions(link('work','返回计划')+link('resources','查看资源'))}`)),
+ resources:()=>heading('人员与资源')+`<div class="grid"><div class="stack">${card('本地文档组　·　共享额度',`<p>两个 Agent 共用 1 个槽位，剩余 ${d.stage>=2&&d.stage<6?0:1} 个。实际用量未知。</p>`+['文档助手','校对助手'].map((name,i)=>item('resources',name,'本地 0'+(i+1),d.stage>=2&&d.stage<6?(name===d.worker?tag('已占用'):tag('等待额度','gray')):tag('可用','good'))).join(''))}
+ ${card('外部节点',item('issues','远程助手','上次状态已过期 · 额度未知',link('issues','检查阻塞'),'amber')+'<details><summary>接入新 Worker 的条件</summary><p>盘点机器 → 确认安装范围 → 官方登录 → 登记能力 → 独立验证首单。原操作未知时先对账，不重装。</p></details>')}</div>
+ ${card('本期分工',item('A',d.stage>=2?clean(d.lead):'待指定','交付责任人')+item('review','周宁','独立检查者')+actions(link('work','查看分派')))}</div>`,
+ issues:()=>heading('阻塞与恢复')+`<div class="grid">${card('C　校验接口示例',item('issues','外部节点 · 观察已过期','原操作结果未知，禁止重试或重新派单',tag('阻塞','warn'),'amber')+
+ timeline([['保留原始记录','上次检查点存在，外部写入结果未知。'],['Lead 核对原操作','恢复连接后只读检查执行者、操作结果和最后改动。'],['重新判断准入','确认旧写者停止和授权有效后再安排。完成时间未知。']])+actions(link('work','推进无关工作')))}
+ ${card('受影响范围','<p>仅 C 依赖该节点。A 使用本地资源。B 依赖 A 的验收结果。</p>'+b())}</div>`
+};
+function diff(revised){
+ return `<div class="rule"></div><b>变更预览 · ${clean(d.scope)}</b><div class="diff">+ 第一次运行时，选择项目目录，按提示完成初始化。${revised?'\n+ '+clean(d.changes):''}</div><small>模拟差异 · 仅此文件 · 原许可说明未改</small>`;
+}
+function show(next){
+ view=next;
+ const active=names[view]?view:view==='result'?'review':'work';
+ $('nav').innerHTML=Object.entries(names).map(([v,n])=>`<button data-view="${v}" ${v===active?'aria-current="page"':''}>${icon(v)}${n}</button>`).join('');
+ main.innerHTML=screens[view]();
+ main.focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+function advance(stage,event,detail){
+ d.stage=stage;
+ d.history.push([event,clean(detail)]);
+ show(routes[stage]);
+}
+function required(selector){
+ const el=$(selector);
+ el.setCustomValidity(el.value.trim()?'':'请填写具体内容');
+ return el.reportValidity();
+}
+main.addEventListener('input',e=>{
+ e.target.setCustomValidity('');
+ if(e.target.id==='verified')$('#accept').disabled=!e.target.checked;
+});
+main.addEventListener('change',e=>{
+ if(e.target.id!=='worker')return;
+ const blocked=e.target.value==='unknown';
+ $('#start').disabled=blocked;
+ $('#capacity').textContent=blocked?'外部节点观察已过期，额度未知。请改用本地资源。':'共享额度组 · 本地文档　可用 1 个槽位';
+});
+main.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(d.stage!==0||!['#goal','#scope','#criteria'].every(required))return;
+ if(!/^docs\/[\w-]+(?:\/[\w-]+)*\.md$/.test($('#scope').value.trim())){
+  $('#validation').textContent='范围超出演示支持的单个文档路径。请使用 docs/quickstart.md 等路径。';
+  $('#scope').focus();return;
+ }
+ for(const k of ['goal','scope','criteria'])d[k]=$('#'+k).value.trim();
+ advance(1,'拆解已预览','B 等待 A 验收');
+});
+document.addEventListener('click',e=>{
+ const node=e.target.closest('button');
+ if(!node||node.disabled)return;
+ if(node.dataset.view){show(node.dataset.view);return}
+ switch(node.id){
+ case 'reset':d=initial();show('home');break;
+ case 'cancel':show('home');break;
+ case 'new':case 'resume':case 'focusTask':show(routes[d.stage]);break;
+ case 'edit':d.stage=0;d.history=[];show('entry');break;
+ case 'assign':show('assignment');break;
+ case 'backPlan':show('plan');break;
+ case 'start':
+  if(d.stage!==1||$('#worker').value==='unknown')return;
+  d.lead=$('#lead').value;d.worker=$('#worker').value;d.version=1;
+  advance(2,'A 已认领',d.lead+' · '+d.worker);break;
+ case 'submit':advance(3,'A 第一版送检','本地资源保留至验收');break;
+ case 'reject':
+  if(!required('#reason'))return;
+  d.reason=$('#reason').value.trim();
+  advance(4,'A 已退回',d.reason);break;
+ case 'resubmit':
+  if(!required('#changes'))return;
+  if(d.version>=2&&d.changes===$('#changes').value.trim()){
+   $('#changes').setCustomValidity('请修改补充内容后再提交');$('#changes').reportValidity();return;
+  }
+  d.changes=$('#changes').value.trim();d.version++;
+  advance(5,'A '+version()+'送检',d.changes);break;
+ case 'accept':
+  if(d.stage===5&&$('#verified').checked)advance(6,'A 已验收',version()+' · B 可以安排');break;
+ case 'next':if(d.stage===6)show('successor');break;
+ }
+});
+show('home');
+</script>
+</body>
+</html>
