@@ -7,8 +7,10 @@
   <title>V4 · 项目交付</title>
   <link rel="stylesheet" href="delivery.css">
   <script defer src="management-model.js"></script>
+  <script defer src="management-proposal.js"></script>
   <script defer src="delivery-facts.js"></script>
   <script defer src="delivery-snapshot.js"></script>
+  <script defer src="delivery-preview.js"></script>
   <script defer src="delivery.js"></script>
 </head>
 <body>
@@ -21,7 +23,7 @@
     <section id="focus">
       <div>
         <strong>项目目标　/　多供应商、模型无关的工程资源池</strong>
-        <h1>让不同供应商的编程 Agent 协作，持续交付工程成果</h1>
+        <h1>让不同供应商的编程 <span>Agent 协作，</span><br>持续交付工程成果</h1>
         <p id="goal-name" lang="en"></p>
         <div class="paths">
           <a class="primary" href="#plan">查看交付计划 ↓</a>
@@ -46,12 +48,6 @@
           <h3>按验收缺口查看</h3>
           <div id="gap-pick" role="group" aria-label="选择验收缺口"></div>
           <p>只列这份账本关联的缺口。S10、S11 属于 Team Beta 的条件。S15 单独跟踪项目续做。</p>
-          <div class="example">
-            <b>团队协作演练 · 模拟</b>
-            <p>另页体验并行认领、退回与重排。模拟投入和交期不计入项目。</p>
-            <a href="../../docs/v4/prototype/team.html">打开团队模拟原型 ↗</a>
-            <a href="../../docs/v4/prototype/TEAM.md">团队走查步骤</a>
-          </div>
         </div>
         <div>
           <div id="blocked" tabindex="-1">
@@ -60,6 +56,16 @@
           </div>
           <div id="gap-info"></div>
           <div id="decisions"></div>
+        </div>
+      </div>
+      <div class="example">
+        <div>
+          <b>团队协作演练 · 模拟</b>
+          <p>另页比较单机离线与共享额度受限。模拟身份、投入和交期不计入项目。</p>
+        </div>
+        <div>
+          <a href="../../docs/v4/prototype/team.html">打开当前团队模拟原型 ↗</a>
+          <a href="../../docs/v4/prototype/TEAM.md">团队走查步骤</a>
         </div>
       </div>
     </section>

@@ -3,13 +3,14 @@
   'use strict';
   const byId = id => document.getElementById(id);
   const snapshot = globalThis.V4_DELIVERY_SNAPSHOT;
-  if (!snapshot || !globalThis.V4Management || !globalThis.V4DeliveryFacts || !globalThis.crypto?.subtle) return;
+  if (!snapshot || !globalThis.V4Management || !globalThis.V4DeliveryFacts ||
+      !globalThis.V4ManagementProposal || !globalThis.V4DeliveryPreview || !globalThis.crypto?.subtle) return;
   // Capture immutable JSON bytes before the asynchronous check.
   const encoded = JSON.stringify(snapshot);
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(encoded));
   const actual = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
-  if (actual !== 'e80b857af5a1de7a490cf2d719fcda21c105cf12b595b3c05e565366e60d7c81') return;
-  const {ledgerText, metadata} = JSON.parse(encoded);
+  if (actual !== 'ddfa21124a2434b30683a4fcbb269a68cbf6f94a3062ffd11c4fb29e8000fea6') return;
+  const {ledgerText, metadata, requirements} = JSON.parse(encoded);
   const model = V4Management.parseLedger(ledgerText, {...metadata, now:new Date().toISOString()});
   if (!model.valid || !model.readOnly || model.executionAuthorized || model.goal.assessment !== 'incomplete') return;
   const facts = V4DeliveryFacts.fromLedger(model);
@@ -54,7 +55,7 @@
   const followup = {
     'wp303-console-attention':[
       '只读页面可继续修订。原三条缺证，不能据此验收真实交付。',
-      '任务导航已走查。核对原目标与阶段要求，验证各项工作能否继续，并独立检查计划与前置任务。'],
+      '计划页和资源模拟各有独立结论。核对计划建议、需求版本和原有验收缺口。'],
     'issue15-natural-delivery':[
       '同一任务的增量无法证明两项真实依赖任务能连续交付。',
       '核对自然轮询、独立验收和后继记录。真实额度恢复需另取证，不主动耗尽额度。'],
@@ -94,7 +95,10 @@
   const filter = byId('filter');
   const trail = [];
   let origin = null;
+  let discardDraft;
   function clearWork() {
+    discardDraft?.();
+    discardDraft = undefined;
     work.hidden = true;
     work.replaceChildren();
     delete work.dataset.task;
@@ -182,6 +186,7 @@
     });
   }
   function showTask(task) {
+    discardDraft?.();
     work.replaceChildren();
     work.dataset.task = task.id;
     const nav = add(work,'div');
@@ -209,6 +214,11 @@
       render();
       byId('list').querySelector('[aria-current=true]').focus();
     }).id = 'work-reveal';
+
+    discardDraft = V4DeliveryPreview.mount({
+      work, task, title:title(task), metadata, ledgerText, requirements,
+      add, button, currentSource
+    });
 
     const columns = add(work,'div');
     columns.className = 'work-columns';
@@ -333,7 +343,9 @@
     },
     {
       title:'同一目标下的并行交付与重排', status:'限团队模拟', subject:'5f0307a7184ef8fddde9bcc9c22ab83ccb6da660',
-      artifact:'../../docs/v4/prototype/team.html', label:'团队走查原型', review:evidence+'od14-resume-20261212/team-review.json',
+      artifact:'https://github.com/oowanghuan/ai-coding-template/blob/5f0307a7184ef8fddde9bcc9c22ab83ccb6da660/docs/v4/prototype/team.html',
+      label:'原版团队演练源码 · 5f0307a ↗',
+      review:'https://github.com/oowanghuan/ai-coding-template/blob/4effb8737f43719d4ac7e34975230fc6c5f65d21/docs/v4/evidence/od14-resume-20261212/team-review.json',
       verdict:'非作者走查门店自提样例。看板和甘特在 22 个状态点一致。A 两次退回期间，B 等待，C 可独立验收。',
       gap:'仅演练固定路径。真实角色身份、交期、成本、签认和工程交付仍待核实。'
     }
@@ -419,6 +431,7 @@
     const a = add(parent,'a',label);
     a.className = kind;
     a.href = href;
+    a.rel = 'noreferrer';
   }
   const entries = criteria.map((item,index) => {
     const details = add(byId('criteria'),'details');
@@ -465,7 +478,7 @@
   filter.addEventListener('change',render);
   // Scope and display copy belong to the single, integrity-checked public revision.
   const directions = new Map([
-    ['wp303-console-attention',['产品与前端','沿项目目标核对交付计划，独立走查任务与证据。']],
+    ['wp303-console-attention',['产品与前端','对照两版资源演练，预览计划建议，核对验收差异。']],
     ['issue15-natural-delivery',['项目协调','核对自然唤醒、两项依赖交付和真实额度恢复记录。']],
     ['wp302-stopped-observer',['执行恢复','确认所有原写者停止，核对结果未知的操作。']],
     ['wp303-native-first-delivery',['资源与执行','只读核对原节点、安装和回执，保留双 CLI 验收缺口。']],
@@ -557,6 +570,7 @@
   }
   renderPlan('all');
   render();
+  window.addEventListener('pagehide',() => discardDraft?.());
   window.addEventListener('pageshow',currentSource);
   if (!currentSource()) return;
   byId('error').hidden = true;

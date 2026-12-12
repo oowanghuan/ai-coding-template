@@ -137,6 +137,7 @@ button:hover { border-color:#7985ed; background:#f4f6ff }
 /* Project goal, stage and the original acceptance gaps. */
 #focus strong { color:#9fe3d5; font-size:14px; font-weight:550 }
 #focus h1 { max-width:21em; line-height:1.38; text-wrap:balance }
+#focus h1 span { white-space:nowrap }
 #focus p { color:#d3dbf5 }
 #focus a { color:#e0ebff; font-size:14px }
 #focus .primary { color:#152351; background:#b5f0df; font-weight:650 }
@@ -154,7 +155,9 @@ button:hover { border-color:#7985ed; background:#f4f6ff }
 #gap-pick span { font-variant-numeric:tabular-nums; font-size:13px }
 #gap-pick [aria-pressed=true] { background:#3345bd; color:white }
 #plan .plan-side p { font-size:13px; margin-bottom:10px }
-.example { padding:14px 0; margin-top:16px; border-top:1px solid #dde2ef; font-size:14px }
+.example { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 20px;
+  padding:18px 0 0; margin-top:20px; border-top:1px solid #dde2ef; font-size:14px }
+.example p { margin:4px 0 0 }
 #gap-info:not(:empty) { padding:10px 16px; margin-bottom:14px; border-radius:10px;
   background:#eff3ff; font-size:14px; color:#273b81 }
 .gap-owner { display:inline-block; margin-left:12px }
@@ -194,4 +197,47 @@ button:hover { border-color:#7985ed; background:#f4f6ff }
   #gap-pick button { font-size:13px; padding:7px 8px; min-height:44px }
   #gap-pick button:first-child { grid-column:1/-1 }
   #plan .line a { font-size:14px }
+}
+
+/* A temporary comparison and a separate history of the selected package. */
+.revision { margin:16px 0 }
+.revision-bar,.revision-kind,.version-switch { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px }
+.revision-bar span,.revision-kind span { color:#53627c; font-size:14px }
+#revision-open,#revision-preview,.version-switch [aria-pressed=true] { color:white; background:#3345bd; border-color:#3345bd }
+#revision-open:hover,#revision-preview:hover { background:#263789 }
+#revision-panel,#requirement { padding:16px 20px; border:1px solid #d9def1; border-radius:12px; font-size:14px }
+#revision-panel { margin-top:10px; background:#f6f8ff }
+#work #revision-panel h3,#work #requirement h3 { margin:0 0 10px }
+#revision-panel label,#revision-panel small { display:block; font-weight:600 }
+#revision-panel small { color:#53627c; margin-top:10px; font-size:13px }
+#revision-panel textarea { display:block; margin-top:6px; padding:10px; width:100%; font:inherit; font-weight:400;
+  border:1px solid #a8b6d7; border-radius:8px; resize:vertical; color:inherit; min-height:84px }
+#revision-panel textarea::placeholder { color:#586782 }
+#revision-error { color:#9b3316 }
+#revision-error:empty { margin:0 }
+#revision-result { margin-top:16px; padding-top:16px; border-top:1px solid #d9def1; scroll-margin:14px }
+.preview-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:16px 0; gap:12px }
+.preview-grid > div { border-radius:8px; background:#f5f7fc; padding:12px 16px }
+.preview-grid p { margin:4px 0 }
+#revision-result .preview-grid > div { background:white; border:1px solid #dde2ef }
+#revision-result strong { display:block; white-space:pre-wrap }
+#revision-result p:last-child { margin-bottom:0 }
+#execution,#revision-result details { padding:10px 0 0 }
+#execution summary,#revision-result summary { color:#3345bd }
+#execution a { padding:4px 0; max-width:100% }
+#execution code,#revision-result code { display:block; margin:8px 0; font-size:13px; color:#3b4b67 }
+.version-switch button { font-variant-numeric:tabular-nums }
+.version-intro { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin:18px 0 12px }
+.version-intro p { margin:4px 0 6px }
+.version-intro ul { margin-bottom:0 }
+.observed { padding:14px 18px; border-radius:8px; background:#e8f6f2; color:#145246 }
+.observed p { color:#153d38; font-size:15px }
+[data-version=prior] .observed { background:#fff3e4; color:#784117 }
+[data-version=goal] .observed { background:#edf0ff; color:#263789 }
+@media(max-width:800px) {
+  .version-intro,.preview-grid { grid-template-columns:minmax(0,1fr); gap:10px }
+  #revision-panel,#requirement { padding:14px }
+  .version-switch { gap:6px }
+  .version-switch button { width:100% }
+  .preview-grid > div,.observed { padding:10px 12px }
 }
