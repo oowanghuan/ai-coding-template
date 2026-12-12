@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>V4 · 项目交付</title>
+  <link rel="stylesheet" href="delivery.css">
+  <script defer src="management-model.js"></script>
+  <script defer src="delivery-snapshot.js"></script>
+  <script defer src="delivery.js"></script>
+</head>
+<body>
+<header><div><b>V4　交付工作台</b><span>原项目 · 只读快照</span></div></header>
+<main>
+  <noscript>需要启用 JavaScript 才能核对随包快照。</noscript>
+  <p id="error" role="alert">无法核实工作包快照。请检查同一版本的交付文件。</p>
+  <div id="content" hidden>
+    <div id="source"></div>
+    <section id="focus">
+      <div>
+        <strong>本轮交付　/　WP-303</strong>
+        <h1>从一项需求走到交付验收</h1>
+        <p>先查看安装引导的交付物。退回 A，确认 B 还在等待。修订通过后，检查 B 是否可安排。</p>
+        <a class="primary" href="../../docs/v4/prototype/index.html">打开离线模拟原型 →</a>
+      </div>
+      <div class="result">
+        <h2>独立走查已通过</h2>
+        <p>仅覆盖模拟流程。实际派单、质量检查和写回仍待验证。单项用量和费用未知。</p>
+        <a href="../../docs/v4/evidence/od14-resume-20261212/ui-review.json">独立检查原件</a>
+        <a href="../../docs/v4/evidence/od14-resume-20261212/desktop-result.jpg">验收截图</a>
+        <a href="../../docs/v4/prototype/README.md">复现步骤</a>
+      </div>
+    </section>
+    <div class="columns">
+      <section id="tasks">
+        <div class="line"><h2>工作包明细</h2><label>显示
+          <select id="filter">
+            <option value="open">未完成</option><option value="blocked">有阻塞</option>
+            <option value="done">局部完成</option><option value="all">全部</option>
+          </select></label>
+        </div>
+        <p id="count" aria-live="polite"></p><div id="list"></div>
+      </section>
+      <section id="blocked"><h2>哪些条件还没满足？</h2><p>以下为快照中的阻塞。展开查看原始记录和解除条件。</p></section>
+    </div>
+    <footer>最终目标是多供应商工程资源池。Lite Alpha 尚未验收。此页不能授予权限、启动任务或写回项目。</footer>
+  </div>
+</main>
+</body>
+</html>

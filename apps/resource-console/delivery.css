@@ -1,0 +1,36 @@
+* { box-sizing: border-box }
+body { margin:0; color:#17203c; background:#f6f7fb; font:15px/1.65 system-ui,"PingFang SC",sans-serif; overflow-wrap:anywhere }
+header { background:#151d38; color:white }
+header div,main { width:min(94%,1180px); margin:auto }
+header div,.line { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between }
+header div { padding:17px 0 }
+header span { color:#d4dbfc; font-size:14px }
+h1,h2,p { margin:0 }
+h1 { margin-top:10px; font-size:clamp(22px,3vw,30px) }
+h2 { font-size:18px }
+p,footer,#source { margin:8px 0 15px; color:#53627c }
+footer,#source { padding:14px 0; font-size:13px }
+#source code { display:block }
+a,strong { color:#3644bf }
+a { margin-right:10px; text-underline-offset:4px; display:inline-block }
+.primary { color:white; margin:8px 0 0; padding:11px 18px; border-radius:9px; background:#404edb; text-decoration:none }
+section { min-width:0; background:white; border:1px solid #dde2ef; border-radius:16px; padding:24px }
+#focus,.columns { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:20px; align-items:start }
+#focus { padding:32px; background:linear-gradient(115deg,#f1f3ff,#dee6ff); align-items:center; margin-bottom:22px }
+.result { border-left:1px solid #c6cfed; padding-left:24px; font-size:14px }
+.result h2 { color:#08705e }
+select { font:inherit; background:white; padding:7px; border:1px solid #c4cce3; color:inherit; border-radius:8px }
+details { border-top:1px solid #e4e8f1; padding:12px 0 }
+summary { padding:6px 0; font-weight:600; cursor:pointer }
+summary small { font-weight:400; display:block; color:#546481; padding-left:16px }
+#blocked summary { color:#894805 }
+details p,li { font-size:14px }
+li { margin-bottom:6px }
+ul { padding-left:20px }
+:focus-visible { outline:3px solid #7888fe; outline-offset:3px }
+@media(max-width:780px) {
+  #focus,.columns { grid-template-columns:minmax(0,1fr); gap:14px }
+  section,#focus { padding:18px }
+  .result { border:0; border-top:1px solid #c6cfed; padding:14px 0 0 }
+  header b,header span { font-size:13px }
+}
