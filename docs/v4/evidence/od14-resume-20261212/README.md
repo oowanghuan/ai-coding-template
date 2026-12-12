@@ -200,3 +200,36 @@ Owner 尚未确认设计，未授权真实派单或写回。共享用量无法�
 本次为原第 1、3 条补充新页面的限定证据。未接入真实运行输入，未解决任何未知操作，单项成本未知。
 原 Store.inspect、导入、更换、清空、旧版全套行为和原验收缺口保留。原 attention16 全部 NOT_RUN。
 无真实退回、写回、派单、Owner 签认、Lite、S15 或 #15 验收。
+
+## 从受阻交付核对工作包与前置任务
+
+[真实工作台](../../../../apps/resource-console/delivery.html#blocked) · [桌面入口](navigation-desktop.jpg) · [任务来源](navigation-sources.json) · [独立结论](navigation-review.json)
+
+实现 `bbdaf39d1874f8e7014a89ebe846fd99667dc66d`。固定来源
+`6fc6f2302c1bc487bcccdde04d3c29f0e9d13b37`，使用这一版的任务 ID 选择记录。
+32 条任务中 28 条属于 WP-303，检查点共 26 个提交，其中 5 个被多项任务引用。
+178 条证据引用共 172 个不同引用，均在同版 Git 树找到文件。此检查不判定证据内容能否满足标准。
+
+| 从「哪些交付受到影响？」开始 | 对照重点 |
+|---|---|
+| [真实 Worker 首单](navigation-native.jpg) · [手机](navigation-mobile-native.jpg) | 核对两个缺口、4 项标准。展开较早的 48 条引用，连同末尾 4 条共 52 条。无登记直接依赖仍需查原回执 |
+| [无人干预的连续交付](navigation-audit.jpg) | 查看已局部完成的前置任务。在「未完成」中仍保留所选详情，可在全部任务中定位。用详情顶部按钮返回，核对任务、筛选和焦点 |
+| [前置任务](navigation-dependency.jpg) · [320 像素](navigation-narrow-dependency.jpg) | 可从 Linux 质量检查再选两层前置任务，逐层退回。停止旧写者的详情则没有登记直接依赖 |
+| [运行中缺失或替换](navigation-lost-snapshot.jpg) · [加载时无法核实](navigation-refused.jpg) | 只有隔离副本模拟异常。已打开详情时更改快照绑定，再切换筛选，旧详情连同原节点内容清空，焦点回到错误。另两份副本加载时缺失或被替换均拒显 |
+
+[非作者源码复核](navigation-source-review.json) · [输入清单](navigation-input-manifest.json) · [走查约定](navigation-contract.json) · [检查逻辑文本](navigation-harness.py.txt) · [原始输出摘要和观测](navigation-checks.json)
+
+两个独立执行目录各运行一次，在无主机挂载、无网络和凭证的只读容器内使用 Chromium 156.0.8078.4，
+浏览器内层沙盒关闭。每轮 39 项预检、7 组走查、10 个不同任务、26 次详情核对、8 次恢复原入口及筛选。
+每轮 14 处布局观察未见横向溢出。未观察到意外请求、写入尝试、下载或弹窗。退出 0，均核实已停止及清理。
+两轮非图像字段一致。8 对截图中 7 对字节一致。[作者图](navigation-audit-author.jpg)与[独立图](navigation-audit.jpg)
+的 JPEG 长度相差 2 字节，目视未见实质差异。原始日志与受控执行器仍在原私有目录。
+
+[第 7 至 16 项逐条核对](navigation-mapping.json)仅更新替代路径 7、8、10、16 的证据。原 attention16 全部 NOT_RUN。
+旧 Store 的导入失败、清空及四种阻塞数组状态仍缺原交互验证。32 条记录均有检查点，单个检查点缺失时的提示仅经源码复核。
+快照复查发生在受保护的页面操作或重新显示时，无实时监听。证据链接核对地址，未逐一访问目标。
+部分已完成任务仍重复英文标识，窄屏需要纵向滚动。当前仅有浏览器视口观察，未做实体设备或辅助技术验收。
+单项成本未知，无真实分派、执行、回写、Owner 签认、Lite 或 S15 验收。
+
+[自然轮询与收件](navigation-pulse.json)均为新加坡时间 2026-12-12。19:10 受冷却保护，19:25 读取 328 条评论并计算可推进任务，
+入队时已有队列项优先，19:25:40 模型收到后确认。此次继续同一项工作，未用作 #15 两项依赖任务交付证明。

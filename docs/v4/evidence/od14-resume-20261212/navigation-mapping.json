@@ -1,0 +1,89 @@
+{
+  "source": "bbdaf39d1874f8e7014a89ebe846fd99667dc66d",
+  "ledger": "6fc6f2302c1bc487bcccdde04d3c29f0e9d13b37",
+  "mapping_sha256": "6bcefe00cc594bd7afb36337577658953ef383ba520057dc6c4a30a1a5ca6e37",
+  "prior_input": "6aa1242390647e38234489030a286eac87f91c53",
+  "scope": "Design relevance and bounded new observations only. No original case was executed. Original acceptance gaps remain.",
+  "rows": [
+    {
+      "number": 7,
+      "requirement": "导入后显示问题",
+      "decision": "replace",
+      "original_execution": "NOT_RUN",
+      "new_scope": "fixed_snapshot_only",
+      "boundary": "核对固定来源、4 条受阻任务和明细筛选。原 Store 导入、预算与暂停的真实输入仍缺证。"
+    },
+    {
+      "number": 8,
+      "requirement": "任务与检查点直达",
+      "decision": "replace",
+      "original_execution": "NOT_RUN",
+      "new_scope": "pinned_navigation",
+      "boundary": "四项受阻交付直达任务，按任务 ID 和版本对照原检查点、责任、依赖、标准、引用和缺口。未使用真实检查点接口。"
+    },
+    {
+      "number": 9,
+      "requirement": "导入失败",
+      "decision": "inapplicable",
+      "original_execution": "NOT_RUN",
+      "new_scope": "no_import",
+      "boundary": "当前固定快照无导入失败入口。以后支持导入时需验证保留上次有效数据。"
+    },
+    {
+      "number": 10,
+      "requirement": "更换版本",
+      "decision": "replace",
+      "original_execution": "NOT_RUN",
+      "new_scope": "refusal_only",
+      "boundary": "加载时缺失或替换，以及已选任务后在隔离副本改变绑定再筛选，均要求隐藏旧详情。未开放任意数据更换。"
+    },
+    {
+      "number": 11,
+      "requirement": "阻塞字段缺失",
+      "decision": "retain",
+      "original_execution": "NOT_RUN",
+      "new_scope": "open",
+      "boundary": "原阻塞字段缺失时，摘要和详情应同为未知。固定账本的受阻任务列表不能验证此输入。"
+    },
+    {
+      "number": 12,
+      "requirement": "阻塞字段类型错误",
+      "decision": "retain",
+      "original_execution": "NOT_RUN",
+      "new_scope": "open",
+      "boundary": "原阻塞字段类型错误时不得显示为零。当前任务使用原文原因，缺少对应的数组异常交互证据。"
+    },
+    {
+      "number": 13,
+      "requirement": "阻塞列表为空",
+      "decision": "retain",
+      "original_execution": "NOT_RUN",
+      "new_scope": "open",
+      "boundary": "明确空列表与无阻塞结论有别。本版有四项受阻，没有空列表的原交互证据。"
+    },
+    {
+      "number": 14,
+      "requirement": "存在阻塞记录",
+      "decision": "retain",
+      "original_execution": "NOT_RUN",
+      "new_scope": "partial",
+      "boundary": "当前四项受阻可核实影响与责任。未覆盖旧阻塞数组的摘要与详情一致性。"
+    },
+    {
+      "number": 15,
+      "requirement": "清空工作区",
+      "decision": "inapplicable",
+      "original_execution": "NOT_RUN",
+      "new_scope": "no_clear",
+      "boundary": "无清空工作区入口。关闭任务详情只移除当前选择，不能等同清空项目。"
+    },
+    {
+      "number": 16,
+      "requirement": "演示与真实来源",
+      "decision": "replace",
+      "original_execution": "NOT_RUN",
+      "new_scope": "separate_entry",
+      "boundary": "真实账本固定来源，团队模拟保留单独入口。未重跑团队模拟或旧演示导入。"
+    }
+  ]
+}

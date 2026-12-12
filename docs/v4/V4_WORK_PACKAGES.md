@@ -4,7 +4,19 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
-### 当前交付（2026-12-12 19:05 新加坡时间）
+### 当前交付（2026-12-12 19:35 新加坡时间）
+
+[从受阻交付开始](../../apps/resource-console/delivery.html#blocked) · [首单与验收缺口](evidence/od14-resume-20261212/navigation-native.jpg) · [前置任务](evidence/od14-resume-20261212/navigation-dependency.jpg) · [窄屏](evidence/od14-resume-20261212/navigation-narrow-dependency.jpg) · [独立结论](evidence/od14-resume-20261212/navigation-review.json)
+
+选「真实 Worker 首单」，核对责任、原检查点和两处验收缺口，展开全部 52 条证据引用。
+再选「Linux 质量检查」，沿前置任务查看两层依赖。切换筛选仍保留详情，逐层返回可恢复原入口和筛选。
+部分已完成项沿用技术标识，窄屏需纵向滚动。真实执行、单项成本和交期未知。[团队模拟](prototype/TEAM.md)保持独立。
+
+下一步由 Project Lead 把真实目标、阶段和可推进计划关联到工作包，分清实际依赖与共用验收缺口。
+基于现有目标对账和已走查的任务导航，预计下次有效续做启动后 30 分钟内提交源码检查点
+（新加坡时间，取决于额度与会话可用性）。独立执行另行记录。
+
+### 上版交付影响（2026-12-12 19:05 新加坡时间）
 
 [查看真实工作包](../../apps/resource-console/delivery.html#conditions) · [展开数据说明](evidence/od14-resume-20261212/facts-expanded.jpg) · [首单复查](evidence/od14-resume-20261212/facts-followup.jpg) · [手机](evidence/od14-resume-20261212/facts-followup-narrow.jpg) · [独立结论](evidence/od14-resume-20261212/facts-review.json)
 
@@ -4467,6 +4479,21 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
 仅补充新页面第 1、3 项的部分证据。未验证真实运行输入或原 Store 导入、清空等交互。旧 attention16 全部 NOT_RUN。
 未给旧版解锁，未启动站点或真实任务。WP-303 继续推进，四项既有阻塞不变。同一工作包多次增量不能证明 #15 连续依赖交付。
 
+## 16.137 2026-12-12：WP-303 从受阻交付追溯同版工作包
+
+[自然轮询](evidence/od14-resume-20261212/navigation-pulse.json)于新加坡时间 19:10 因冷却顺延，
+19:25 读到 328 条评论，无新待处理意见。19:25:40 实际收件并确认。来源 `6fc6f2302c1bc487bcccdde04d3c29f0e9d13b37`，
+源码 `bbdaf39d1874f8e7014a89ebe846fd99667dc66d`。同一工作包号或检查点可能重复，用同版任务 ID 定位。
+[32 条任务来源](evidence/od14-resume-20261212/navigation-sources.json)含 26 个不同检查点和 178 条引用。
+
+[源码检查](evidence/od14-resume-20261212/navigation-source-review.json) · [执行观测](evidence/od14-resume-20261212/navigation-checks.json) · [独立结论](evidence/od14-resume-20261212/navigation-review.json)
+覆盖四项受阻工作、同版引用、依赖返回与失效拒显。两轮各通过 39 项预检、7 组隔离 Chromium 走查、
+26 次详情核对与 8 次原入口恢复。7 对图完全相同，另一对长度相差 2 字节，未见实质视觉差异。
+
+[原交互逐项取舍](evidence/od14-resume-20261212/navigation-mapping.json)保留原 9、15 和 11 至 14 项缺口。
+仅为 7、8、10、16 的新路径提供限定证据。单项检查点缺失未经浏览器实测，旧 attention16 全 NOT_RUN。
+无真实操作或授权变化。四项受阻仍在，本项可继续。同项增量不计入 #15 连续依赖交付。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4723,7 +4750,7 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "OD-14 WP-303 next: connect the real delivery blockers to the end-to-end management journey. From the impacted delivery, go directly to the matching work package, its dependencies, exact checkpoint, acceptance evidence, gap and next responsible action. Keep the task identity and selection consistent across filters and return navigation. Avoid stale details for missing or replaced data and keep unknown checkpoints explicit. Review the mapped interaction cases against the new path and independently verify the exact source and isolated Chromium walk. Keep team simulation separate, Lite and unmet original gaps unchanged. No historical attention16, import service, provider, dispatch, storage, website or writes.",
+      "next_action": "OD-14 WP-303 next: let the Owner start at the actual project goal and see the delivery plan across teams. Use the original goal review and stage evidence to show what can continue, what depends on a blocked delivery and who checks next. Connect those decisions to the exact tasks and return to the original context. Distinguish explicit dependencies from shared acceptance gaps. Give completed prerequisites clear business titles while retaining their IDs. Keep dates, effort, costs and assignment unknown where absent. Independently review exact sources and walk the real path in isolated Chromium. Keep the reviewed team simulation and Lite separate. No historical attention16, runtime service, provider, dispatch, storage, website or writes. Original acceptance gaps remain.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4734,10 +4761,10 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
         "OD-14 prototype: inspect goal, criteria, A and dependent B, assignment and delivery. Returning A must keep B waiting. Verify the revised version before writeback. Show B as eligible for planning without inheriting authority. Label simulations and snapshot operations and retain non-author browser results.",
         "OD-14 organization walkthrough: one goal, scope, cap and criteria through feature map and customer trial to a shared board and Gantt. Independent return of A blocks B while C progresses. Owner compares version, work and evidence, returns or accepts. Replan with unknowns and no inherited authority. Keep Lite unchanged."
       ],
-      "updated_at": "2026-12-12T11:05:55.000383+00:00",
+      "updated_at": "2026-12-12T11:35:29.215521+00:00",
       "progress": {
-        "checkpoint": "22843b0bcab7b670dd4036a7afcc4b1709c58748",
-        "milestone": "Pinned public work packages show delivery impact and safe follow-up for five unfinished items. Six data requirements checked separately with 17 sanitized samples. Exact non-author review and isolated Chromium passed within scope. Runtime facts unavailable. No historical attention16 run or full acceptance.",
+        "checkpoint": "bbdaf39d1874f8e7014a89ebe846fd99667dc66d",
+        "milestone": "Four blocked deliveries open pinned task details with dependencies, evidence, gaps and next owner. Two isolated Chromium walks each checked 26 detail states and restored entry focus and filters eight times. Source and independent result reviews scoped to navigation. Original attention16 NOT_RUN. No live state or full acceptance.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -4763,7 +4790,8 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
           "docs/v4/evidence/od14-resume-20261212/inspection-review.json",
           "docs/v4/evidence/od14-resume-20261212/return-review.json",
           "docs/v4/evidence/od14-resume-20261212/team-review.json",
-          "docs/v4/evidence/od14-resume-20261212/facts-review.json"
+          "docs/v4/evidence/od14-resume-20261212/facts-review.json",
+          "docs/v4/evidence/od14-resume-20261212/navigation-review.json"
         ]
       },
       "blocked_reason": ""
@@ -5483,7 +5511,7 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "c35097ce37e8cc515d89203424e4b60f0c3a6626b3209cfef5558f861b99291a",
+    "task_basis_sha256": "61d863f840a3707ff3e69c6533926a847ca623f71a8e857b423154e34137b35f",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5580,7 +5608,8 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
       "docs/v4/evidence/od14-resume-20261212/inspection-review.json",
       "docs/v4/evidence/od14-resume-20261212/return-review.json",
       "docs/v4/evidence/od14-resume-20261212/team-review.json",
-      "docs/v4/evidence/od14-resume-20261212/facts-review.json"
+      "docs/v4/evidence/od14-resume-20261212/facts-review.json",
+      "docs/v4/evidence/od14-resume-20261212/navigation-review.json"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -5743,13 +5772,14 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
           "docs/v4/evidence/od14-resume-20261212/inspection-review.json",
           "docs/v4/evidence/od14-resume-20261212/return-review.json",
           "docs/v4/evidence/od14-resume-20261212/team-review.json",
-          "docs/v4/evidence/od14-resume-20261212/facts-review.json"
+          "docs/v4/evidence/od14-resume-20261212/facts-review.json",
+          "docs/v4/evidence/od14-resume-20261212/navigation-review.json"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Connect the affected work to the exact task, dependency, evidence, version and next owner across filters. Retain unknown states. Keep the original Store and import/clear acceptance gaps explicit.",
+        "minimum_unblock": "Show the real goal, delivery plan, next owner and dependency impact using original task links. Keep shared gaps distinct from dependencies. Preserve unmet original Store and array-state checks.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Compare independent source and isolated browser results for the same task and version through navigation, including unavailable data, against the mapped interaction cases.",
+          "condition": "An independently reviewed pinned walk shows where a goal can progress, follows an affected task to its evidence and returns without inventing dates, resources, acceptance or authority.",
           "not_before": null
         },
         "task_ids": [

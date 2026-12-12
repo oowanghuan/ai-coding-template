@@ -3,10 +3,12 @@
 2026-12-12 新增 [OD-14 只读交付页](delivery.html)。在隔离浏览器中使用同一检出的六份已核验文件
 `delivery.html`、`delivery.css`、`delivery.js`、`delivery-facts.js`、`delivery-snapshot.js` 和 `management-model.js`。
 保留仓库的相对路径，才能从此页访问配套的本地原型和检查原件。旧托管服务已过期。
-快照来自 `4effb8737f43719d4ac7e34975230fc6c5f65d21` 的原工作包账本。页面只接受固定数据，
+快照来自 `6fc6f2302c1bc487bcccdde04d3c29f0e9d13b37` 的原工作包账本。页面只接受固定数据，
 完整性比对不能认证任意替换的脚本。只使用已核验的包，禁止导入其他脚本或把历史状态用于派单。
-在「交付前还要核对什么？」中查看未知项，展开「真实 Worker 首单」核对影响、责任和下一步。
-见[独立走查结果](../../docs/v4/evidence/od14-resume-20261212/facts-review.json)。
+选择「从受阻交付开始」，再选「真实 Worker 首单」，核对下一步、检查点、两处验收缺口及 52 条证据引用。
+选「Linux 质量检查」可沿前置任务查看两层依赖。用详情顶部的按钮逐层返回，或回到入口并恢复最初的筛选。
+筛选只影响任务列表。当前选择被筛掉时，可用「在全部任务中显示」找回。关闭详情不改动项目数据。
+见[独立导航走查](../../docs/v4/evidence/od14-resume-20261212/navigation-review.json)和[上一版数据核对](../../docs/v4/evidence/od14-resume-20261212/facts-review.json)。
 [团队协作走查](../../docs/v4/prototype/TEAM.md)和[早期原型](../../docs/v4/prototype/README.md)使用模拟数据，均不写本页数据。
 
 2026-12-08 新增[项目交付总览](management.html)：自动加载随包冻结的真实 V4 公开台账，
