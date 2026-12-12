@@ -4331,6 +4331,13 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
 继续推进真实只读接线。旧 attention16 按投影 6 项和交互 10 项分别规划，原 16 项未运行。
 不以 ACK、局部测试、合成回写或快照替代完整产品验收。
 
+## 16.130 2026-12-12：恢复就绪任务的空阻塞字段
+
+接入管理投影时发现 §16.128 将原型项转为 ready 后省略了 blocked_reason。
+已安装续做解析器允许省略，严格的 management-model.js 要求保留空字符串。
+恢复该原字段，32 项结构对齐，不改实际任务状态、进展指纹、目标依据和任何历史证据。
+083f091 的评审对象不变。新只读视图使用此修正后的准确版本。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4623,7 +4630,8 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
           "docs/v4/prototype/README.md",
           "docs/v4/evidence/od14-resume-20261212/README.md"
         ]
-      }
+      },
+      "blocked_reason": ""
     },
     {
       "id": "wp303-console-bridge-source",
