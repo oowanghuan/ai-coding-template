@@ -19,17 +19,30 @@
     <div id="source"></div>
     <section id="focus">
       <div>
-        <strong>本轮交付　/　WP-303</strong>
-        <h1>从一项需求走到交付验收</h1>
-        <p>先查看安装引导的交付物。退回 A，确认 B 还在等待。修订通过后，检查 B 是否可安排。</p>
-        <a class="primary" href="../../docs/v4/prototype/index.html">打开离线模拟原型 →</a>
+        <strong>WP-303　/　交付检查</strong>
+        <h1>前端工作台还有哪些标准没验完？</h1>
+        <p>原验收前三项缺少执行证据。后两项只覆盖管理视图。新增的两项记录了离线原型能完成的操作。</p>
+        <a class="primary" href="#inspection">逐条检查交付物 ↓</a>
       </div>
       <div class="result">
-        <h2>独立走查已通过</h2>
-        <p>仅覆盖模拟流程。实际派单、质量检查和写回仍待验证。单项用量和费用未知。</p>
-        <a href="../../docs/v4/evidence/od14-resume-20261212/ui-review.json">独立检查原件</a>
-        <a href="../../docs/v4/evidence/od14-resume-20261212/desktop-result.jpg">验收截图</a>
-        <a href="../../docs/v4/prototype/README.md">复现步骤</a>
+        <h2>整项验收仍受阻</h2>
+        <p>Owner 尚未签认新设计。实际派单和写回待验，单项用量和费用未知。</p>
+        <a href="../../docs/v4/prototype/index.html">打开离线模拟原型</a>
+        <a href="../../docs/v4/prototype/README.md">走查步骤</a>
+      </div>
+    </section>
+    <section id="inspection" tabindex="-1" aria-labelledby="inspection-title">
+      <div class="line">
+        <h2 id="inspection-title">交付物与验收标准</h2>
+        <label><input type="checkbox" id="gaps-only"> 仅看原验收缺证项</label>
+      </div>
+      <p>展开核对送审版本、标准原文和非作者结论。原 attention16 全部 NOT_RUN。原件链接依赖同版文件，打开失败时证据不可用。</p>
+      <div id="criteria"></div>
+      <p id="inspection-count" role="status"></p>
+      <div class="next"><b>下一步 · Project Lead</b>
+        <p>先核对新设计如何处理缺失字段、导入替换与详情切换，再确定需要补测的场景。旧测试不会自动启动。</p>
+        <a href="../../docs/v4/evidence/od14-resume-20261212/project-review.json">上一版只读页独立走查</a>
+        <span>仅覆盖 53bc38a5 的固定快照</span>
       </div>
     </section>
     <div class="columns">
