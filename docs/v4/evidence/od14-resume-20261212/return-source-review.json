@@ -1,0 +1,54 @@
+{
+  "format": "v4-od14-return-source-review/1",
+  "reviewer": "Non-author product, interaction and execution reviewer browser_review",
+  "decision": "GO_EXACT_OD14_RETURN_SOURCE",
+  "reviewed_at": "2026-12-12T10:29:31.358475+00:00",
+  "source_commit": "5e0c622ef9b7ad16afe5d52b98f9f7fef3a044f4",
+  "source_manifest_sha256": "d258c5f07a53587f3a19320a19cd0cfad68522bbb67e01efac1f13111cd689ee",
+  "ledger_revision": "ef2536c9a8bc88744208e1cbdaae5bcfa54b73ab",
+  "ledger_sha256": "f44a81ed346936c6fe7b7f43ca8d3bbae7b3f24bb31c854b47a6a16e6b57fd85",
+  "snapshot_object_sha256": "f63070f1ae705e6385953a78e709ae7e6d706694eb630f1cab09eb2e6eca9079",
+  "task_basis_sha256": "2c3cfdd7f4a63b8a5cb627474a4a6a8a5bebfc7473f9d75a867c1b4b34277c65",
+  "historical_subject": "6aa1242390647e38234489030a286eac87f91c53",
+  "reconciliation_commit": "663dabfffb5590bed9b8512835408dc03230a608",
+  "reconciliation_sha256": "58c07d79d2dad9211bce8d754ef7d2b1786c6677f33654bbb22698c63ece8a1a",
+  "historical_cases_source": "tests/console/attention_checks.js",
+  "historical_cases_source_sha256": "2e7965788e8b33b3feaf83044d5e67884a8f2c8bfdea7b80c5228f1105756cea",
+  "historical_contract_sha256": "4ae52dd917cd69f2157b47dd1feeaf50d6ed91707d24572809ce367852ef7740",
+  "historical_execution": "NOT_RUN",
+  "decisions_by_original_index": {
+    "retain": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      11,
+      12,
+      13,
+      14
+    ],
+    "replace": [
+      5,
+      7,
+      8,
+      10,
+      16
+    ],
+    "inapplicable": [
+      9,
+      15
+    ]
+  },
+  "observations": [
+    "Matched five staged files to Git and unchanged model and snapshot bytes to the inspection page. Recomputed ledger and task basis digests. All seven criteria and their subjects still match. Rechecked the 18 evidence references of the original reconciliation.",
+    "Read original assertions as text. Enumerated the 12 direct and four parameterized cases in order against the historical contract and independent report. Matched all 16 titles, design choices and reasons to the new page. Cases 1 to 6 describe projection, 7 to 16 interaction. Criterion 3 asks for independent evidence across both sets.",
+    "Retained privacy, unknown, contradiction and four blocker states. Changed paths include list limits, initial summary, navigation, version replacement and simulation provenance. Future import failure and clear behavior remain unresolved where the fixed page has no such actions. No gap was silently accepted.",
+    "Only the first three rows include unsent notes. Each explicitly names the original reviewed version, gap, correction and recheck evidence. Project Lead comes from the ledger as coordinator only. Revision author, revised commit and completion time remain unknown."
+  ],
+  "limitations": [
+    "This is a proposed regression selection for the new design. Neither the historical assertions nor replacement behaviors have been established by reviewing the proposed wording. No actual return, assignment or write.",
+    "This fixed snapshot does not authenticate arbitrary scripts. File links depend on the matching checkout. No Owner signoff, WP-303, real engineering or Lite acceptance. Runtime still pending."
+  ],
+  "blocking_findings": []
+}

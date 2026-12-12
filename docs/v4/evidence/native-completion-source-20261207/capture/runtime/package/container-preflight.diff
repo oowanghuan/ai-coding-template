@@ -1,0 +1,55 @@
+--- original/inputs/container-preflight.py
++++ capture/inputs/container-preflight.py
+@@ -1,8 +1,8 @@
+-"""Fixed native cgroup/checker validation container preflight; never import this on the host.
++"""Fixed capture validation container preflight; never import this on the host.
+ 
+ The outside reviewed controller pins the manifest and effective Docker boundary.
+ Passing this check does not assert Chromium's inner sandbox, native CLI admission
+-or nested-namespace support. Only fixed native-domain/checker mocks plus reviewed owned Python/Git regressions run AFTER this check; no native CLI, cgroup, bwrap, app, browser or server starts.
++or nested-namespace support. Only fixed capture/flow/bootstrap cases with owned Python/Git and mocked native observations run AFTER this check; no native CLI, cgroup, bwrap, app, browser or server starts.
+ """
+ import ctypes
+ import errno
+@@ -17,7 +17,7 @@
+ import sys
+ 
+ ROOT = Path('/input')
+-REQUIRED = frozenset(['cgroup-validation-harness.py', 'container-preflight.py', 'dependency-contract.json', 'readonly-sentinel.txt', 'source/examples/protocol/in-progress.json', 'source/framework/adapters/__init__.py', 'source/framework/adapters/entries.py', 'source/framework/adapters/invocation.py', 'source/framework/adapters/native_cgroup.py', 'source/framework/adapters/preservation.py', 'source/framework/adapters/registry.py', 'source/framework/adapters/results.py', 'source/framework/adapters/runspec.py', 'source/framework/adapters/store_binding.py', 'source/framework/core/protocol.py', 'source/framework/lite/__init__.py', 'source/framework/lite/console_bootstrap.py', 'source/framework/lite/console_execution.py', 'source/framework/lite/console_flow.py', 'source/framework/lite/console_native.py', 'source/framework/lite/console_native_app.py', 'source/framework/lite/console_quality.py', 'source/framework/lite/console_resources.py', 'source/framework/lite/console_transport.py', 'source/framework/lite/delivery.py', 'source/framework/lite/native_task.py', 'source/framework/local/bootstrap.py', 'source/framework/local/handoff.py', 'source/framework/local/intake.py', 'source/framework/local/launch_driver.py', 'source/framework/local/lifecycle.py', 'source/framework/local/linux_fixture_runner.py', 'source/framework/local/runner.py', 'source/framework/local/storage.py', 'source/framework/local/store.py', 'source/framework/local/task_authorization.py', 'source/framework/local/task_registration.py', 'source/framework/quality/collector.py', 'source/framework/quality/expense_checker.py', 'source/framework/quality/gate.py', 'source/framework/quality/linux_contract.py', 'source/framework/recovery/checkpoint.py', 'source/schemas/evidence.schema.json', 'source/schemas/install-plan.schema.json', 'source/schemas/local-state.schema.json', 'source/schemas/protocol.schema.json', 'source/scripts/install_claude_tools.py', 'source/templates/project/BOOTSTRAP.md', 'source/templates/project/planned.json', 'source/tests/adapters/test_invocation.py', 'source/tests/adapters/test_native_cgroup.py', 'source/tests/adapters/test_native_cgroup_stop.py', 'source/tests/adapters/test_runtime_control.py', 'source/tests/adapters/test_store_binding.py', 'source/tests/adapters/test_supervisor_initialization.py', 'source/tests/console/test_bootstrap.py', 'source/tests/console/test_native_cgroup_composition.py', 'source/tests/console/test_native_flow.py', 'source/tests/lifecycle/test_lifecycle.py', 'source/tests/quality/fixtures/expense-cases.json', 'source/tests/quality/test_expense_checker.py', 'source/tests/worker_demo/test_lite_intake.py', 'suite-contract.json'])
++REQUIRED = frozenset(['capture-validation-harness.py', 'container-preflight.py', 'dependency-contract.json', 'readonly-sentinel.txt', 'source/examples/protocol/in-progress.json', 'source/framework/adapters/__init__.py', 'source/framework/adapters/entries.py', 'source/framework/adapters/invocation.py', 'source/framework/adapters/native_cgroup.py', 'source/framework/adapters/preservation.py', 'source/framework/adapters/registry.py', 'source/framework/adapters/results.py', 'source/framework/adapters/runspec.py', 'source/framework/adapters/store_binding.py', 'source/framework/core/protocol.py', 'source/framework/lite/__init__.py', 'source/framework/lite/console_bootstrap.py', 'source/framework/lite/console_execution.py', 'source/framework/lite/console_flow.py', 'source/framework/lite/console_native.py', 'source/framework/lite/console_native_app.py', 'source/framework/lite/console_quality.py', 'source/framework/lite/console_resources.py', 'source/framework/lite/console_transport.py', 'source/framework/lite/delivery.py', 'source/framework/lite/native_capture.py', 'source/framework/lite/native_task.py', 'source/framework/local/bootstrap.py', 'source/framework/local/handoff.py', 'source/framework/local/intake.py', 'source/framework/local/launch_driver.py', 'source/framework/local/lifecycle.py', 'source/framework/local/linux_fixture_runner.py', 'source/framework/local/runner.py', 'source/framework/local/storage.py', 'source/framework/local/store.py', 'source/framework/local/task_authorization.py', 'source/framework/local/task_registration.py', 'source/framework/quality/collector.py', 'source/framework/quality/expense_checker.py', 'source/framework/quality/gate.py', 'source/framework/quality/linux_contract.py', 'source/framework/recovery/checkpoint.py', 'source/schemas/evidence.schema.json', 'source/schemas/install-plan.schema.json', 'source/schemas/local-state.schema.json', 'source/schemas/protocol.schema.json', 'source/scripts/install_claude_tools.py', 'source/templates/project/BOOTSTRAP.md', 'source/templates/project/planned.json', 'source/tests/adapters/test_native_cgroup.py', 'source/tests/adapters/test_store_binding.py', 'source/tests/console/test_bootstrap.py', 'source/tests/console/test_native_capture.py', 'source/tests/console/test_native_flow.py', 'source/tests/lifecycle/test_lifecycle.py', 'source/tests/quality/fixtures/expense-cases.json', 'source/tests/worker_demo/test_lite_intake.py', 'suite-contract.json'])
+ 
+ SENTINEL = b'v4 hosting validation read-only sentinel\n'
+ TUNNELS = {'erspan0', 'gre0', 'gretap0', 'ip6_vti0', 'ip6gre0', 'ip6tnl0', 'ip_vti0', 'sit0', 'tunl0'}
+@@ -71,7 +71,7 @@
+     check('manifest_pinned', digest(raw) == pin)
+     manifest = json.loads(raw, object_pairs_hook=unique_pairs)
+     check('manifest_shape', type(manifest) is dict and set(manifest) == {'format', 'sha256'}
+-          and manifest['format'] == 'v4-native-cgroup-validation-inputs/1' and type(manifest['sha256']) is dict)
++          and manifest['format'] == 'v4-native-capture-validation-inputs/1' and type(manifest['sha256']) is dict)
+     files = manifest['sha256']
+     check('manifest_fixed_required_files', set(files) == REQUIRED)
+     expected_dirs = {''}
+@@ -265,7 +265,7 @@
+     observations['preflight_visible_pids'] = pids
+     check('preflight_only_self_pid_one', os.getpid() == 1 and pids == ['1'])
+     fixed_env = dict(HOME='/tmp/home', TMPDIR='/tmp', LANG='C.UTF-8', LC_ALL='C.UTF-8',
+-        HOSTNAME='v4-native-cgroup-validation-r2', PLAYWRIGHT_BROWSERS_PATH='/ms-playwright',
++        HOSTNAME='v4-native-capture-validation', PLAYWRIGHT_BROWSERS_PATH='/ms-playwright',
+         PYTHONUNBUFFERED='1', PYTHONDONTWRITEBYTECODE='1', PYTHONNOUSERSITE='1')
+     observations['environment_names'] = sorted(os.environ)
+     check('explicit_clean_environment', set(os.environ) == set(fixed_env) | {'PATH'}
+@@ -306,7 +306,7 @@
+ 
+ 
+ def report(passed, failure=None):
+-    print(json.dumps(dict(format='v4-native-cgroup-validation-container-preflight/1', passed=passed,
++    print(json.dumps(dict(format='v4-native-capture-validation-container-preflight/1', passed=passed,
+         checks=checks, observations=observations, failure=failure, candidate_loaded=False,
+         chromium_inner_sandbox_verified=False, native_boundary_admitted=False,
+         nested_namespace_tested=False), sort_keys=True), flush=True)
+@@ -321,4 +321,4 @@
+     report(True)
+     # Exact reviewed harness loads only the fixed mock and owned-process regression classes.
+     # No candidate is loaded before successful preflight; no browser/provider.
+-    runpy.run_path('/input/cgroup-validation-harness.py', run_name='__main__')
++    runpy.run_path('/input/capture-validation-harness.py', run_name='__main__')

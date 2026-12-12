@@ -1,0 +1,74 @@
+{
+  "format": "v4-console-acceptance-lead-evidence-check/1",
+  "observed_at": "2026-12-08T18:43:04.527913+00:00",
+  "subject": "6aa1242390647e38234489030a286eac87f91c53",
+  "event": "v4-continue:ecd2991e19837b493b3966f573eed27c6c0d23be322e9834adf7da938a17151b",
+  "files": [
+    {
+      "path": "tests/console/attention_checks.js",
+      "current_sha256": "2e7965788e8b33b3feaf83044d5e67884a8f2c8bfdea7b80c5228f1105756cea",
+      "live_resource_source_sha256": "2e7965788e8b33b3feaf83044d5e67884a8f2c8bfdea7b80c5228f1105756cea",
+      "current_equals_live_resource_source": true
+    },
+    {
+      "path": "tests/console/console_checks.js",
+      "current_sha256": "83d5a1c42bd45d9af4c11885ae92d5bb873b31ef39ba9c3fc05bd4e859a70737",
+      "live_resource_source_sha256": "83d5a1c42bd45d9af4c11885ae92d5bb873b31ef39ba9c3fc05bd4e859a70737",
+      "current_equals_live_resource_source": true
+    },
+    {
+      "path": "tests/console/live_resource_checks.js",
+      "current_sha256": "f721556749f7c1b600968403526b441f39499e8b3f06b8f5723393b9cb98df50",
+      "live_resource_source_sha256": "f721556749f7c1b600968403526b441f39499e8b3f06b8f5723393b9cb98df50",
+      "current_equals_live_resource_source": true
+    },
+    {
+      "path": "apps/resource-console/model.js",
+      "current_sha256": "5282c50e44f5e9991798f27e555b1abf0b3285b3ad2a3784662bca92433675de",
+      "live_resource_source_sha256": "cfbe9e8e0963195dd84bca8909b1272efd58be8b8d97e983a64bf64e0a7c2d61",
+      "current_equals_live_resource_source": false
+    },
+    {
+      "path": "apps/resource-console/app.js",
+      "current_sha256": "456da53b08a78e2204498180a07282754e76365265aff4f761dfcde44d6b456d",
+      "live_resource_source_sha256": "7dab07ba0fcc4d7f1302e46c5fbfeea46e349adfb08e15d602677b4d9aee3080",
+      "current_equals_live_resource_source": false
+    },
+    {
+      "path": "apps/resource-console/index.html",
+      "current_sha256": "c4c26de80739ee32a91bf4ac8fd5beeb036d37fe3f16e8cac11044460989029a",
+      "live_resource_source_sha256": "090b873e30cf6b92a3370dc1c82ea176618d8259df40aa14200a27d025e6c4d7",
+      "current_equals_live_resource_source": false
+    }
+  ],
+  "source_findings": [
+    "attention_checks remains byte-identical to76a1445949bdf80f3871cc88d08449ef13ce5d20;16methods comprise original12plus4full-blocker-detail cases",
+    "Later actual live_resource_checks loads console_checks and its V4LiveResourceChecks hook; it does not load/set V4AttentionChecks",
+    "No ATTENTION PASS runtime record found in public evidence; matching entries are original SOURCE or blocked launch records. This is a coverage finding, not a new failed product run.",
+    "Current model/app include later native live-binding source changes; deployed historical synthetic assets are different bytes. Existing tests are scoped to their frozen source; this review does not upgrade native acceptance."
+  ],
+  "issue_read": {
+    "pages": 11,
+    "comments": 314,
+    "prior_rows_unchanged": true,
+    "pending_reviews": 0
+  },
+  "new_candidate_execution": false,
+  "new_tests_run": 0,
+  "service_modified": false,
+  "deployed_source": {
+    "input_manifest_sha256": "d2a53315dfd0cf4fe49b8ec8807eccced2d2f99583d684ff5cb5f3fc90804635",
+    "files": {
+      "model.js": "cfbe9e8e0963195dd84bca8909b1272efd58be8b8d97e983a64bf64e0a7c2d61",
+      "app.js": "7dab07ba0fcc4d7f1302e46c5fbfeea46e349adfb08e15d602677b4d9aee3080",
+      "demo.js": "a42ecf3384b86146afdbe7810a9df80718884dd2fce6124eaabb471f58884f13",
+      "index.html": "b6965da5fac24045360458cc3d0ee76b922b011273f99fc2d7dd997b607502ce"
+    }
+  },
+  "original_live_runtime_input_check": {
+    "attention_input_present": false,
+    "console_input_present": true,
+    "live_resource_input_present": true,
+    "source_sha": "156c44f5bbcb83dfec3e59cb84fc8c07b1b4ad49"
+  }
+}

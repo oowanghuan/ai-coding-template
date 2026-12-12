@@ -1,0 +1,36 @@
+{
+  "format": "v4-independent-original-operation-key-recovery-review/1",
+  "decision": "GO_EXACT_ORIGINAL_KEY_APPEND_AND_ONE_MANUAL_INSTALLED_POLL",
+  "reviewer": "guardian_independent_review",
+  "reviewed_at": "2026-12-08T16:29:43.541092+00:00",
+  "original_operation_sha256": "d522dafe3a3314ecda661d5df33229f10bac32c8641c6fbbad34b697676387e5",
+  "installed_poll_sha256": "0254ed1990984f5c2da5ae2e224056e1b7d8d54e2130338a0b6bd7811117e918",
+  "fixed_key": "management-original-task-20261208",
+  "natural_failures": [
+    {
+      "run": "20261208T161004158578Z",
+      "sha256": "d1c965d803a4ea0ed73813836945e35051955efa9a62444942c79a43e4be2440",
+      "trigger": "com.ai-coding-template.v4.project-lead",
+      "error": "'key'",
+      "last_successful_step": "remote_head_verified"
+    },
+    {
+      "run": "20261208T162505181452Z",
+      "sha256": "6e5ca33746d1a2559bbe5e8befc6da4f7d1f87a66fb343af3d4f93ad44765698",
+      "trigger": "com.ai-coding-template.v4.project-lead",
+      "error": "'key'",
+      "last_successful_step": "remote_head_verified"
+    }
+  ],
+  "observations": [
+    "Installed poll.reconcile unconditionally dereferences previous[key] before checking state. Exactly one operation journal currently lacks key.",
+    "Installed replies uses receipt_parts valid v4-pl event markers only; fixed management-original-task-20261208 cannot match an event receipt. Original completed operational state is outside posting/published/push_unknown branches, so adding this key makes reconcile return original record unchanged.",
+    "This is original operation schema compatibility, not replacement identity, replay, acknowledgement or new event."
+  ],
+  "conditions": [
+    "Under original poll.lock preserve complete original raw bytes/hash then append only fixed key to same journal. Original state/fields/ACK/unknown histories remain.",
+    "Use installed original poll.py once with actual manual trigger, original environment/config and original lock. Do not fabricate scheduled invocation or alter LaunchAgent, bindings, continuation budget, outbox or candidate source.",
+    "Record actual manual run output and any continuation/publication handling; no duplicate notification/old-unknown replay. Pending selector or foreground deferral alone is not autonomous-delivery acceptance.",
+    "Preserve natural16:10/16:25 failures and revise public claim that scheduler was unaffected. Later natural success must be observed separately."
+  ]
+}

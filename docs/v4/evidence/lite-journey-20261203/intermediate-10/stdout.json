@@ -1,0 +1,149 @@
+{
+  "format": "lite-task-draft/1",
+  "request": {
+    "goal": "Write a welcoming introduction",
+    "allowed_paths": [
+      "docs/welcome.md"
+    ],
+    "acceptance": {
+      "positive": [
+        "Describe the project in one paragraph"
+      ],
+      "negative": [
+        "Do not change any executable or configuration"
+      ]
+    }
+  },
+  "context": {
+    "project_id": "lite-fixture",
+    "authority_revision": 0,
+    "authority_sha256": "2948eab043c3d842cd3ab45384bada3987d7bd83b794e494046b162140524b11",
+    "baseline_sha": "2c24df1afb3c00b38b5f5e6ad246774926a5f582",
+    "guide": {
+      "path": ".ai-org/versions/0.2.1-preview/BOOTSTRAP.md",
+      "sha256": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+      "version": "0.2.1-preview"
+    },
+    "scope": [
+      {
+        "path": "docs/welcome.md",
+        "exists": true,
+        "sha256": "e3d7e69d78650dadebeb3696cf3fbb59fbcfa07510344123ae1279d6bad51d22",
+        "mode": 420
+      }
+    ]
+  },
+  "work_package": {
+    "id": "WP-DOC-c4ac9f2528c72464bbea",
+    "project_id": "lite-fixture",
+    "kind": "spec",
+    "title": "Write a welcoming introduction",
+    "objective": "Write a welcoming introduction",
+    "deliverables": [
+      "docs/welcome.md"
+    ],
+    "goal_refs": [
+      "GOAL-c4ac9f2528c72464bbea"
+    ],
+    "requirement_refs": [
+      "REQ-c4ac9f2528c72464bbea"
+    ],
+    "accountable_role": "role-owner",
+    "implementer": null,
+    "reviewer": null,
+    "acceptor": null,
+    "merger": null,
+    "dependencies": [],
+    "authorization_ref": null,
+    "baseline_sha": "2c24df1afb3c00b38b5f5e6ad246774926a5f582",
+    "spec_refs": [
+      {
+        "path": ".ai-org/versions/0.2.1-preview/BOOTSTRAP.md",
+        "sha256": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+        "version": "0.2.1-preview"
+      }
+    ],
+    "inputs": [],
+    "allowed_paths": [
+      "docs/welcome.md"
+    ],
+    "forbidden_paths": [
+      ".git/",
+      ".ai-org/"
+    ],
+    "external_effects": [],
+    "positive_criteria": [
+      "Describe the project in one paragraph"
+    ],
+    "negative_criteria": [
+      "Do not change any executable or configuration"
+    ],
+    "risk": "medium",
+    "rollback": "Preserve worktree; revert reviewed commit",
+    "test_strategy": "Proposed git diff --check plus review of explicit acceptance criteria; not run",
+    "state": "planned",
+    "revision": 0,
+    "blocking_conditions": [
+      "Risk classification and execution authorization have not been confirmed"
+    ],
+    "assignment_ref": null,
+    "checkpoint_ref": null,
+    "handoff_refs": [],
+    "submitted_sha": null,
+    "evidence_refs": [],
+    "review_refs": [],
+    "required_milestones": [
+      "review_passed",
+      "spec_ratified",
+      "archived"
+    ],
+    "milestones": {
+      "review_passed": {
+        "status": "pending",
+        "subject_sha": null,
+        "evidence_refs": [],
+        "signer": null,
+        "reason": null
+      },
+      "spec_ratified": {
+        "status": "pending",
+        "subject_sha": null,
+        "evidence_refs": [],
+        "signer": null,
+        "reason": null
+      },
+      "archived": {
+        "status": "pending",
+        "subject_sha": null,
+        "evidence_refs": [],
+        "signer": null,
+        "reason": null
+      }
+    },
+    "change_reason": null
+  },
+  "proposed_checks": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "basis": "existing Git baseline",
+      "status": "not_run",
+      "coverage": "tracked diff only; new file contents require separate acceptance review"
+    },
+    {
+      "kind": "acceptance-review",
+      "basis": "user criteria",
+      "status": "not_run"
+    }
+  ],
+  "test_results": null,
+  "risk_assessment": "unconfirmed",
+  "execution_authorized": false,
+  "registered": false,
+  "provider_live": false,
+  "authority_written": false,
+  "next_action": "Review draft classification; this entry does not implement task registration or execution"
+}

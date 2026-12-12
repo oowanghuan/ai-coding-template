@@ -1,0 +1,22 @@
+{
+  "reviewer": "independent reviewer",
+  "verdict": "REVISE_INITIAL_SOURCE_PENDING_EXECUTION",
+  "initial_controller_sha256": "183ff4f18ae1dbb07caf0aa40aa2b87b46b6355a0f96b7cb4c01ecfe664e6e07",
+  "initial_observer_sha256": "961230eb1b807f285465efa261477ceac7e9756a14090cdd8502ea063a457587",
+  "manifest_sha256": "185c748b50d8640df1874b64422fa7d48ee6d85f42afba7a228b5bc45600cdef",
+  "inputs_verified": 64,
+  "git_product_verified": 60,
+  "blocking_findings": [
+    "Observer cleanup skips owned child if stop failed after stop_attempted=True or supervision fails after delivered=True; failed-ready may leave upgrade process progressing. Must handle all exceptional paths, preserve unknown, and never confuse supervisor exit with actual container stop.",
+    "New original-volume guards and revised cleanup require bounded isolated fake-case execution before real original-volume effects."
+  ],
+  "observed_satisfactory_contracts": [
+    "Exact old process birth/command and original stop receipt",
+    "Original lock held through archive/new lifetime",
+    "Complete original tree bytes retained before new preparation",
+    "Only original volume; prior container stopped",
+    "Restore-only; exact immutable deadline, no expiry or operation renewal"
+  ],
+  "candidate_runs": 0,
+  "old_service_mutated": false
+}

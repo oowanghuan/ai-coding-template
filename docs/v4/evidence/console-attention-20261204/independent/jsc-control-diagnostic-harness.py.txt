@@ -1,0 +1,51 @@
+"""One bounded system-JSC control under unchanged A01; no product inputs/imports."""
+from pathlib import Path
+import datetime,hashlib,json,os,runpy,subprocess,tempfile
+BASE=Path(__file__).resolve().parent
+# Load only our own stdlib orchestration definitions; __main__ is not invoked.
+reviewed=runpy.run_path(str(BASE/'harness.py'))
+sha=lambda b:hashlib.sha256(b).hexdigest()
+JSC=Path('/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc')
+CONTROL_CANARIES=reviewed['WRAPPER'].split("(c/'home').mkdir()")[0]
+CONTROL_CANARIES=CONTROL_CANARIES.replace("checks['other_process_info_denied']=observed==0 and ctypes.get_errno()==1","print(json.dumps({'proc_info_canary_observed':observed,'proc_info_canary_errno':ctypes.get_errno(),'parent_pid':os.getppid()}),flush=True)\nchecks['other_process_info_denied']=observed==0 and ctypes.get_errno()==1")
+WRAPPER=CONTROL_CANARIES+r'''
+(c/'home').mkdir();(c/'tmp').mkdir()
+import subprocess,hashlib
+jsc='/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc'
+results=[]
+for name,argv in [('help',[jsc,'--useJIT=false','--help']),('control',[jsc,'--useJIT=false',str(t/'control.js')])]:
+    r=subprocess.run(argv,stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=30)
+    (c/(name+'.stdout.log')).write_text(r.stdout);(c/(name+'.stderr.log')).write_text(r.stderr)
+    results.append(dict(name=name,argv=argv,exit_code=r.returncode,stdout=r.stdout,stderr=r.stderr))
+    if r.returncode:break
+print(json.dumps({'jsc_controls':results}),flush=True)
+(c/'controls.json').write_text(json.dumps(results,indent=2)+'\n')
+passed=len(results)==2 and all(r['exit_code']==0 for r in results) and results[-1]['stdout'].strip()=='1'
+raise SystemExit(0 if passed else 4)
+'''
+def main():
+ root=Path(tempfile.mkdtemp(prefix='jsc-control-',dir=BASE));t=root/'T';c=root/'C';t.mkdir();c.mkdir()
+ files={};deps={};dep_root=reviewed['DEPS'];prior=json.loads((dep_root.parent/'result.json').read_text())['frozen_inputs']
+ for package in ('jsonschema','referencing','rpds','jsonschema_specifications','attrs','attr'):
+  for f in sorted((dep_root/package).rglob('*')):
+   if f.is_symlink():raise ValueError('linked dependency')
+   if f.is_file() and '__pycache__' not in f.parts:
+    name=str(f.relative_to(dep_root));deps[name]=reviewed['copied'](f,t/'deps'/name)
+ deps['typing_extensions.py']=reviewed['copied'](dep_root/'typing_extensions.py',t/'deps/typing_extensions.py')
+ assert len(deps)==112 and all(prior['deps/'+n]==h for n,h in deps.items())
+ files.update({'deps/'+n:h for n,h in deps.items()})
+ data={'wrapper.py':WRAPPER,'sandbox.sb':reviewed['profile'](t,c),'control.js':'print(1);\n','marker':'protected synthetic marker\n','source/framework/local/handoff.py':'# synthetic source-write canary; not product code\n'}
+ for n,s in data.items():
+  p=t/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s);p.chmod(0o400);files[n]=sha(p.read_bytes())
+ (root/'outside').write_text('synthetic outside marker\n')
+ (t/'harness.py.txt').write_bytes(Path(__file__).read_bytes());files['harness.py.txt']=sha((t/'harness.py.txt').read_bytes())
+ jschash=sha(JSC.read_bytes());argv=['/usr/bin/sandbox-exec','-f',str(t/'sandbox.sb'),'/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python','-I','-B','-S',str(t/'wrapper.py'),str(t),str(c)]
+ env=dict(HOME=str(c/'home'),TMPDIR=str(c/'tmp'),PATH='/usr/bin:/bin:/usr/sbin:/sbin',LC_ALL='C',LANG='C')
+ meta=dict(executor='/root/independent_issue15',started_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),purpose='System interpreter control only; no product input',jsc_path=str(JSC),jsc_resolved_path=str(JSC.resolve()),jsc_sha256=jschash,argv=argv,environment=env,frozen_inputs=files,canaries_expected=10,dependencies=112,profile_template_unchanged=True,product_imports=0,provider_calls=0,host_candidate_execution=0)
+ (t/'launch.json').write_text(json.dumps(meta,indent=2)+'\n');print('Evidence: '+str(root),flush=True)
+ r=subprocess.run(argv,cwd=t,env=env,stdin=subprocess.DEVNULL,capture_output=True,timeout=90)
+ (t/'stdout.log').write_bytes(r.stdout);(t/'stderr.log').write_bytes(r.stderr)
+ meta.update(exit_code=r.returncode,finished_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),frozen_unchanged=all(sha((t/n).read_bytes())==h for n,h in files.items()),jsc_unchanged=sha(JSC.read_bytes())==jschash)
+ (t/'result.json').write_text(json.dumps(meta,indent=2)+'\n');print(r.stdout.decode(),r.stderr.decode());print(json.dumps({k:meta[k] for k in ['exit_code','frozen_unchanged','jsc_unchanged','jsc_sha256']}))
+ return r.returncode
+if __name__=='__main__':raise SystemExit(main())

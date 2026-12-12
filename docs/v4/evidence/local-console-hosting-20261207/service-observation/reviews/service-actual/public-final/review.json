@@ -1,0 +1,384 @@
+{
+  "format": "v4-independent-hosting-actual-review/1",
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at": "2026-12-06T22:47:40.152323+00:00",
+  "verdict": "GO_SCOPED_OBSERVED_HOSTING",
+  "product_git": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
+  "promoted_pins": {
+    "hosting.py": "57019abaf674170331163931ec5e17299e23836299fec879bf21a257a99aaa31",
+    "loopback-proxy.py": "82758777a7a488175dc5da3356e08dbfae23b85352d53c57765e98fe5078bb11",
+    "hosting-observe.py": "98a30fd9f9cc41aa9cf00d876ff9afa10da14b71cf64fdb33016418be53da8dc"
+  },
+  "input_manifest_sha256": "e3eb950871a4006958f0b358b3df72dad990a82797fcf8fe4183c4dffb96f124",
+  "input_files": 63,
+  "git_bound_files": 59,
+  "observer_cases_passed": 7,
+  "independent_method": "read-only original evidence reconciliation, exact source and input hashes, fixed-endpoint Docker metadata inspection; no HTTP or capability access, no service mutation or repeated journey",
+  "service_current_at_observation": "running",
+  "historical_store_bytes": "not independently re-read; original observer recorded hashes cross-compared",
+  "actual_lost_response": "NOT_RUN",
+  "full_engineering_acceptance": false,
+  "provider_execution": false,
+  "new_live_resource_projection_deployed": false,
+  "record_hashes": [
+    {
+      "name": "hosting-observation.json",
+      "raw_sha256": "1635c034661ee30b101a5a9c943315fb14cf6d9cfb478189ebb3c0ff0829554b",
+      "public_sha256": "1635c034661ee30b101a5a9c943315fb14cf6d9cfb478189ebb3c0ff0829554b",
+      "sanitization": "none; exact bytes"
+    },
+    {
+      "name": "hosting-observe-intent.json",
+      "raw_sha256": "aa624e6f584534dd483952438cc90a38c2ca8f99d757940b396523ce19b83c83",
+      "public_sha256": "aa624e6f584534dd483952438cc90a38c2ca8f99d757940b396523ce19b83c83",
+      "sanitization": "none; exact bytes"
+    },
+    {
+      "name": "promotion-intent.json",
+      "raw_sha256": "f7684ec23ca1f9faa179edd1416ec2edd36af17baf845e242ae10f12dd1e0a47",
+      "public_sha256": "f7684ec23ca1f9faa179edd1416ec2edd36af17baf845e242ae10f12dd1e0a47",
+      "sanitization": "none; exact bytes"
+    },
+    {
+      "name": "observer-promotion-r3.json",
+      "raw_sha256": "f244950aab6962186cc945b3515f50eba1acb9b254681d899eb7f63854fa8678",
+      "public_sha256": "f244950aab6962186cc945b3515f50eba1acb9b254681d899eb7f63854fa8678",
+      "sanitization": "none; exact bytes"
+    },
+    {
+      "name": "observer-preflight-r1-failure.json",
+      "raw_sha256": "96a2f0cea1c39603ec3d18cff575254281e5f919295d6ba013f3c3e5c76b9e01",
+      "public_sha256": "96a2f0cea1c39603ec3d18cff575254281e5f919295d6ba013f3c3e5c76b9e01",
+      "sanitization": "none; exact bytes"
+    },
+    {
+      "name": "stop-request-completed-0001.json",
+      "raw_sha256": "a6a5b5eac379c421fc0594d4416b7991b94989a640c6e1c5c70bdbd2258ec252",
+      "public_sha256": "a6a5b5eac379c421fc0594d4416b7991b94989a640c6e1c5c70bdbd2258ec252",
+      "sanitization": "none; exact bytes"
+    },
+    {
+      "name": "journal.json",
+      "raw_sha256": "6ada89f79bb1f7849e28b197cc7f11e9eedbbcad515f0bf1dca4cdd7c675c185",
+      "public_sha256": "6ada89f79bb1f7849e28b197cc7f11e9eedbbcad515f0bf1dca4cdd7c675c185",
+      "sanitization": "none; exact bytes"
+    }
+  ],
+  "source_inputs": [
+    {
+      "path": "container-preflight.py",
+      "sha256": "2ec63e01304d5113d6f706f0f3849ba3d403b4322265cdc12ca0e5ee28cbe543",
+      "git_bound": false
+    },
+    {
+      "path": "loopback-client.py",
+      "sha256": "f64ea48e1bdf5ed3e21d6fc83d24bfe26d2cacc851d7834df1bce46c58b7e63c",
+      "git_bound": false
+    },
+    {
+      "path": "readonly-sentinel.txt",
+      "sha256": "3fe8840b84a57325ea568dc3a37724c3e8fc08c8cbf786b598a5a865a5e4d829",
+      "git_bound": false
+    },
+    {
+      "path": "serve-fixture.py",
+      "sha256": "ae316fa39ecfdefd9084258349f99dab31df7585d19589c981545f401b83ede7",
+      "git_bound": false
+    },
+    {
+      "path": "source/apps/resource-console/app.js",
+      "sha256": "687822e2dd2b48825d02ee833f865648e11cdcd648a306a7d962d32ba34c9b5f",
+      "git_bound": true
+    },
+    {
+      "path": "source/apps/resource-console/demo.js",
+      "sha256": "a42ecf3384b86146afdbe7810a9df80718884dd2fce6124eaabb471f58884f13",
+      "git_bound": true
+    },
+    {
+      "path": "source/apps/resource-console/index.html",
+      "sha256": "37997beda3b59b15db6946cadd0bd9a338077c43abee72df003fae609354035d",
+      "git_bound": true
+    },
+    {
+      "path": "source/apps/resource-console/local-bridge.js",
+      "sha256": "f6941fc41d5f37308b1075e5ee827699f29b360d130ded18a2b7940de55e96b2",
+      "git_bound": true
+    },
+    {
+      "path": "source/apps/resource-console/model.js",
+      "sha256": "23261ea44912be2936656812f8039778c02368f03ccedf9d143743602dc06ac2",
+      "git_bound": true
+    },
+    {
+      "path": "source/apps/resource-console/styles.css",
+      "sha256": "4a75beaaf808eec5eee2e7094c9161d0f637977a5a7071bbd344d4bd97eb8888",
+      "git_bound": true
+    },
+    {
+      "path": "source/apps/resource-console/task-flow.js",
+      "sha256": "2b0614320e9e6785e0b9b503b87afa0f5e54add645ee9775c3e1363ab5aa6001",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/adapters/__init__.py",
+      "sha256": "21092ba6faff3e8eec72838825c0e5c34e4937d284190429cec5ab9af592bc2a",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/adapters/cancelled_launch.py",
+      "sha256": "2561973db792628301ba27525e45ffa571d36c987ab41051cd2e3a572a524ae3",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/adapters/control.py",
+      "sha256": "03637aad3e9bf1214a011f8ec0ab09d27ed2f24a7134bbdad2891a95353d2f8f",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/adapters/entries.py",
+      "sha256": "3dd40fc0261568c798a0ce6f2fb65a03c84e5fdd99ea25e39e36a8409856e855",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/adapters/factory.py",
+      "sha256": "1b93dff2041fae1bddb761c713a5a5e7d38435d2e76c32551b80e4b3b9dea48e",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/adapters/invocation.py",
+      "sha256": "2365e80524e3d04e5c689e39d9d4fad28bfb84d9a75e1892668b436f44dac043",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/adapters/preservation.py",
+      "sha256": "ac10e640bd2979c85b93c0d107b39f3728932ee0adaedc51bc4dc61ee7c1ceca",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/adapters/reconciliation.py",
+      "sha256": "997e8b4173dca6b0f654a19eece169bc75b41147f9271138aade9f43d95022b9",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/adapters/registry.py",
+      "sha256": "75023687943b7b86fbf979ea6b4c08a230f96b193892728c74e1265af4382ce6",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/adapters/results.py",
+      "sha256": "8c9bf0774369c187a5d02ca53d7764760f9a067cb61599088293b7bc9805f534",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/adapters/runspec.py",
+      "sha256": "5e799b9601d12b4a57f038b9afaae71a9fc44ac51394e1417c13bdbe130c5a96",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/adapters/store_binding.py",
+      "sha256": "a8ecc044245119d6ed37ab40995f5dcec71f96dc2f2369ac11ae19f3f88bc7c2",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/core/protocol.py",
+      "sha256": "7d4a73ca454dd1791f7ad76b1fb005edb7755cd38b6f3f79bf3358f81e724626",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/governance/core.py",
+      "sha256": "615991140e0fa38d8309daba17dc307b035ff0eb6420202cb055d57d38862b32",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/governance/evaluate.py",
+      "sha256": "119fe4e2e36d8e1a4f994f72252ea8947f84d84e683ab7a778f386d8564ef25a",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/lite/__init__.py",
+      "sha256": "0fca230f3a13c7b68ac9649054bb94f905540f982d2764e0780793d12b821fdd",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/lite/console_bootstrap.py",
+      "sha256": "8850e01047f33553cb855376078ad6c2a85a71530b80c046bf1e0ccb0b228b9a",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/lite/console_execution.py",
+      "sha256": "8f98f864b8caebacbee90d07652975dbd5d64de30a4fa812bba4f9eb4ca0ee15",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/lite/console_fixture_app.py",
+      "sha256": "dc5451ac679cd7f6da78936b82a58d839ee897427d6195be2a80952016c44e2c",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/lite/console_fixture_launcher.py",
+      "sha256": "6e8fdb296a770df7c6fe1017d40109374683497ff1c8d509d17aa2f632ae7c98",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/lite/console_flow.py",
+      "sha256": "cd08369970772f6cae92976c5f87b5c187119f9e432b588f2a34ebf592139b05",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/lite/console_quality.py",
+      "sha256": "669b8767c078791a09bd8865ce3e3aa6fadbbe4b4343f347f42e9abd491cdd1a",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/lite/console_server.py",
+      "sha256": "1d127b4a3262ef8a6b1432a9ce14a402141ab3b4a2dbe0d3dc3b7a659b3579d5",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/lite/console_transport.py",
+      "sha256": "b6a290dd0a88247171ed1187144a59e24db005ea77ae92790dce6e79e97b6743",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/lite/delivery.py",
+      "sha256": "e3440bc77db3f15d097e88af8429581ea870b5a34afa40e6f7dee032d9b88b67",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/lite/quality_handoff.py",
+      "sha256": "1b6bdec9e8087b42b0c58b034d087ec97d4d99478ec8bf175d2c4d4608be63b2",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/local/bootstrap.py",
+      "sha256": "05d4810f9a748d9785a76598ea2bbd91a3b414d16cec43b71bff506b1c58afa8",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/local/external.py",
+      "sha256": "7d7cb874a054c8e86a0d81f640010d2b9bec6a1b0972ad9c4d21643c45675cd7",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/local/handoff.py",
+      "sha256": "c7e40599fbbf438a342d360adbfce5d9ae51b240a08fa4eca11b22ee30de666f",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/local/intake.py",
+      "sha256": "b2c724b3c7e91f19be39476ba0a85cc6dbd051ea5fb15ccd4ee80fc4f4729f17",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/local/launch_driver.py",
+      "sha256": "91fd5c807d0e760c354c54ddaec316ad5771c8a5ad9e1af84d8a8e017259d60d",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/local/lifecycle.py",
+      "sha256": "2cc98efc8ded021a827fb32e97f41929601e2b5f61241bf023e869adb7635ee1",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/local/linux_fixture_runner.py",
+      "sha256": "f0c018f8735ff13143ebb604b9f0ac8d2215b2a76a69586c7e8ebd0e16bd2c03",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/local/node_setup.py",
+      "sha256": "0bc34acbcdc868e8cd5927acf492f5e1a142f8289c01d853f49f03dc48fb2577",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/local/runner.py",
+      "sha256": "c6b06a0fd06f543f25d576cd583df9a22c06b070f501368d7eb9a522aefb74df",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/local/storage.py",
+      "sha256": "a10ff6d277ab12886adf673c69c5a23ce7b55788ae7d1682d4b379104ae55051",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/local/store.py",
+      "sha256": "4733dd8bde188e4d660d2db7bbb5b5834be98681ad1fe360f17387f3a21393cc",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/local/task_authorization.py",
+      "sha256": "6b5b86673d7f5645067d965c4c7b3d3e1ec90755fed733b1dc828d270301886b",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/local/task_registration.py",
+      "sha256": "ebbfedcbb6cbf7443fd59117a86c062c13fcc5ea469786b070869506cb9b6504",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/local/worker_process.py",
+      "sha256": "05188893d5f9d87f3bd9d7c44e3e82be8c7c53293d538c02742fd8204dfee97d",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/quality/collector.py",
+      "sha256": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/quality/gate.py",
+      "sha256": "1e445d0b8407a68bce5d01615e2705528894d700f6ebd3432e4dae59e21cc398",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/recovery/admission.py",
+      "sha256": "94724a7317d649550bfd5e0076c6ad2712bd0834411898e19b44206019a8dddb",
+      "git_bound": true
+    },
+    {
+      "path": "source/framework/recovery/checkpoint.py",
+      "sha256": "587d77708c6c3b237684f5390ba8f9b7ddbf9170d9a6fba6c3ce3f67d288b844",
+      "git_bound": true
+    },
+    {
+      "path": "source/schemas/evidence.schema.json",
+      "sha256": "5d042d52b3aba58d6b19565a13e176cdbee93191feb76c4b9a88c9dd686186f9",
+      "git_bound": true
+    },
+    {
+      "path": "source/schemas/governance.schema.json",
+      "sha256": "b90631154b8fa1f040c2fb3dc3c4d1272a952ae77da17dfad583f9ab3e25cbb7",
+      "git_bound": true
+    },
+    {
+      "path": "source/schemas/install-plan.schema.json",
+      "sha256": "b276d52b899267c431274a11e8d0880d72ffda43a399ba94cf1c2235d8f7ebdb",
+      "git_bound": true
+    },
+    {
+      "path": "source/schemas/local-state.schema.json",
+      "sha256": "aae186335a1817c572e381c28982ebcdb701184606668774c91b5c74cc4789c9",
+      "git_bound": true
+    },
+    {
+      "path": "source/schemas/protocol.schema.json",
+      "sha256": "b68e2410d419a49dc2c86eb671c076a88112b23a3fe8b9dd21754b8721782fcc",
+      "git_bound": true
+    },
+    {
+      "path": "source/scripts/install_claude_tools.py",
+      "sha256": "db33efd523d66e0bd74f334c262d874a4d347befc84ca2a0db8c4deac979b86d",
+      "git_bound": true
+    },
+    {
+      "path": "source/templates/project/BOOTSTRAP.md",
+      "sha256": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+      "git_bound": true
+    },
+    {
+      "path": "source/templates/project/planned.json",
+      "sha256": "5b8bc2c8156c564dcf9361411c28c5c9ca745add73e2510363d32b892659a3e9",
+      "git_bound": true
+    }
+  ]
+}

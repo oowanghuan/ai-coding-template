@@ -1,0 +1,48 @@
+{
+  "author": false,
+  "candidate_imports": 0,
+  "candidate_runs": 0,
+  "checked": [
+    "All input/package listed hashes and regular no-link files",
+    "Git show exact source 3928b02 for every source file",
+    "Five fixed Node suites, six new plus56 affected=62 unique",
+    "Cached exact image/layers/resources/no network/no host mount/port/nonroot readonly flags match prior bounded controllers",
+    "Empty private cli-home and exact config bytes 7b7d0a",
+    "Actual pinned Node process fixtures only; fake DOM/transport; no browser/server/provider"
+  ],
+  "daemon_effects": 0,
+  "decision": "REVISE_NO_EXECUTION",
+  "expected_unique_count": 62,
+  "findings": [
+    {
+      "detail": "Pinned preflight REQUIRED differs from its pinned input manifest. manifest_fixed_required_files will reject before loading candidate.",
+      "extra": [],
+      "file": "inputs/container-preflight.py",
+      "id": "PACKAGE-R1",
+      "missing": [],
+      "severity": "must_fix"
+    }
+  ],
+  "format": "independent-completion-validation-preexecution-review/1",
+  "git_files_verified": 8,
+  "input_payloads_verified": 14,
+  "pins": {
+    "PACKAGE-MANIFEST.json": "4a71a5037894d391c6773bb3309a44b603f77a77bfbca75d42117e5966f227c7",
+    "SOURCE-BINDING.json": "7357aa01a0571647d93e831a8471ab32080d99393d25ccaf3037133e531ad67b",
+    "inputs/container-preflight.py": "84656eded521a0891cc2e2a4e8d7a93cc1eb6fba2f010ddb448e80420057d6bb",
+    "inputs/dependency-contract.json": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+    "inputs/input-manifest.json": "fc74c835d9038d891dff0b81546743183baaec640c71a6222bc7e98c33f002b5",
+    "inputs/js-validation-harness.py": "88e4655a11bac9d763ee6095e0a68dd6ff3dc57875d5a314c9652bcf1a6c98bb",
+    "inputs/node-validation-adapter.cjs": "1944d8211435d80fdda9a0b3e8a2761296f2a6fc60da21f1292fe649ef2b9c58",
+    "inputs/suite-contract.json": "7dc529406c5a7b684b52b65c9bd773970f755123c564f1c4d50fa6d7a4b35285",
+    "run-tests.py": "9c35d9c8fb653828be5b21143baa4f80058c66a7ffb936a6dab3a4129731a847"
+  },
+  "reviewed_at": "2026-12-07T15:46:23.363752+00:00",
+  "reviewer_context": "/root/wp302_recovery",
+  "roles_unused": [
+    "author",
+    "independent"
+  ],
+  "source_revision_pending": true,
+  "source_sha": "e5b61a335f346a70d0c7d9fd9b57212f60aaabc6"
+}

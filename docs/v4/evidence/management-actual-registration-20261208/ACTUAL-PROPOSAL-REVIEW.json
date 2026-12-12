@@ -1,0 +1,54 @@
+{
+  "format": "v4-independent-actual-proposal-review/1",
+  "decision": "GO_EXACT_GOAL_AND_RESPONSIBILITY_ADVICE_ONLY",
+  "reviewer": "guardian_independent_review",
+  "reviewed_at": "2026-12-08T16:04:43.538061+00:00",
+  "proposal_raw_sha256": "d32d70c48ff0b1df80b663f87e9d356691a5525de0f10bac0922d94005ea362f",
+  "proposal_canonical_sha256": "bc5d2d89c85cd3c4be2689c83819752b2e9854e1d9ec8cb1e2fc1ed2da2686c8",
+  "selection_subject_sha256": "fe267ad45d66d4904999c5f1bed34fc53ba1d533314927a4162a7a77cbdb2082",
+  "selection_subject": {
+    "format": "v4-management-selection/1",
+    "task_id": "wp303-console-attention",
+    "current_revision": "f743a4830cdd851a382b9f56105da1c1a1f65fc1",
+    "current_ledger_sha256": "68b1ac8f0d8a3040d0ae544e2c228f4c55fce16892555922f09d71bf8198df89",
+    "proposal_sha256": "bc5d2d89c85cd3c4be2689c83819752b2e9854e1d9ec8cb1e2fc1ed2da2686c8",
+    "goal_contribution": true,
+    "responsibility_advice": true,
+    "acceptance_indices": []
+  },
+  "source_revision": "f743a4830cdd851a382b9f56105da1c1a1f65fc1",
+  "base_ledger_sha256": "68b1ac8f0d8a3040d0ae544e2c228f4c55fce16892555922f09d71bf8198df89",
+  "draft_source_review_sha256": "1aaf7fb333dd8494e315a0c3d9d9157ca74f9ea98c0c722db50c1642a75bb4a9",
+  "runs": {
+    "author": {
+      "journal_sha256": "14d7acd95d11df519db34b353783810a4c4cfd965c418debbc0cd4f6550e3266",
+      "stdout_sha256": "6a190c1b6a10cbeb56fc743a5d8d9aa828d3d3bfc11cd13a70940e4e4e64759b",
+      "passed": 3,
+      "draft_generated": true,
+      "cleanup": true,
+      "stopped": true,
+      "finished_at": "2026-12-08T16:03:09.542348+00:00"
+    },
+    "independent": {
+      "journal_sha256": "95d507bfc1058e608e718e01669c31ce37610e43385c0594e4ca0f883199376f",
+      "stdout_sha256": "6629fcd68d589a3fb25270ec258789ea530c1a75c169081c0cfdae31e1f87f6f",
+      "passed": 3,
+      "draft_generated": false,
+      "cleanup": true,
+      "stopped": true,
+      "finished_at": "2026-12-08T16:03:56.699901+00:00"
+    }
+  },
+  "observations": [
+    "Actual author draft bytes match original raw output and exact canonical proposal hash; independent role ran only3 affected contracts, no second draft.",
+    "Current original task role/status/state/authorization/acceptance and next action checked against frozen full ledger; advice exactly matches independently read root capture.",
+    "Goal advice directly connects charter goal/standards/decomposition/responsibility/evidence/next action and prevents partial results being presented as overall acceptance.",
+    "Responsibility text remains a suggestion of existing Lead and Reviewer functions, explicitly reserves actual people/Worker confirmation for original mechanism. No task assignment or execution grant.",
+    "Both selection flags true with empty acceptance indices and empty additions. No original criteria widened, no budget/expiry/authority changes."
+  ],
+  "scope": "Permit preparation of this exact pending goal/responsibility advice for original task registration, subject to subsequent exact prepared-byte and original publication-boundary review. Not permission to modify code, original role, task lifecycle, service, budgets, authority, or acceptance.",
+  "limitations": [
+    "Source remote push and current HEAD/CAS must be observed by original trusted Lead path before any review publication/actual registration.",
+    "No actual user amendment written yet; draft/test PASS alone is not registration or product acceptance."
+  ]
+}

@@ -1,0 +1,50 @@
+[
+    {
+        "Architecture": "arm64",
+        "Config": {
+            "Cmd": [
+                "/bin/bash"
+            ],
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "LC_ALL=C.UTF-8",
+                "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright"
+            ],
+            "Labels": {
+                "org.opencontainers.image.version": "24.04"
+            }
+        },
+        "Created": "2026-12-06T15:40:45.544223965Z",
+        "Descriptor": {
+            "digest": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "size": 1854
+        },
+        "Id": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+        "Metadata": {
+            "LastTagTime": "2026-12-06T15:40:45.95808484Z"
+        },
+        "Os": "linux",
+        "Parent": "sha256:cf43e49be994f6c626ec8318d47b956926c7f3a329e2c0f9fa2ee5af111cd55c",
+        "RepoDigests": [
+            "v4-browser-tests@sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+        ],
+        "RepoTags": [
+            "v4-browser-tests:20261206"
+        ],
+        "RootFS": {
+            "Layers": [
+                "sha256:9a354992483c962fa69075527e7a2690fd9103f53d2c10af083fb31f24335256",
+                "sha256:4aff305cca15d79431846eb83b1b8b9a5b33f4e84bd0be540fd5354d984562cd",
+                "sha256:b1a98b49c3c5e9cb6691107911ae403a9474ac804572abc91d3d20e5b6e961a9",
+                "sha256:faf6422597f2274f88b687bd7f735de7361d44be3f1b55e3151826f7ef4ca105",
+                "sha256:76fd4ec9d33d54dda2a1e0b76a7b01ea75c15344e734b17825e17bbbd27f43a7",
+                "sha256:86fd9cfb17fac5cc8f535b4559491e54cf5cc973894357164fb9155f58f9c41f",
+                "sha256:de78c07a7b96c4981a5bbc6034c012964bf0bfa6ce1ea45ec8dc53c1907c9f65"
+            ],
+            "Type": "layers"
+        },
+        "Size": 3761251225
+    }
+]

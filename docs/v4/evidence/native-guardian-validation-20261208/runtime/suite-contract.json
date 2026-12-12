@@ -1,0 +1,197 @@
+{
+  "expected_test_count": 110,
+  "format": "v4-guardian-validation-r1-suites/1",
+  "new_method_count": 30,
+  "regression_method_count": 80,
+  "source_sha": "f8724d58cf7c108e599fb1c1ba1ac9f2b63841c8",
+  "suites": [
+    {
+      "class": "GuardianRecordTests",
+      "methods": [
+        "test_complete_normal_receipt_bound_to_original",
+        "test_emergency_signal_never_becomes_completed_result",
+        "test_guardian_generation_and_namespace_mismatch_reject",
+        "test_hash_missing_extra_and_changed_original_reject",
+        "test_no_subject_done_message_can_disable_protection",
+        "test_unreaped_unknown_and_renewed_deadline_reject",
+        "test_v2_domain_cannot_be_consumed_as_v3",
+        "test_valid_hash_boolean_substitution_cannot_change_original_identity"
+      ],
+      "module": "test_expense_checker_guardian",
+      "path": "tests/quality/test_expense_checker_guardian.py"
+    },
+    {
+      "class": "GuardianChildTests",
+      "methods": [
+        "test_duplicate_or_unbounded_fd_table_rejects",
+        "test_failed_result_fsync_has_failure_exit_even_if_memory_says_zero",
+        "test_fd_allowlist_closes_standard_streams_gate_and_all_gaps",
+        "test_monotonic_deadline_signals_original_init",
+        "test_normal_init_exit_does_not_signal_and_returns_success",
+        "test_parent_death_during_ready_save_never_acknowledges",
+        "test_parent_death_signals_original_init_before_result_io",
+        "test_ready_persistence_failure_stops_init_without_waiting_for_result_io",
+        "test_wall_deadline_signals_original_init"
+      ],
+      "module": "test_expense_checker_guardian",
+      "path": "tests/quality/test_expense_checker_guardian.py"
+    },
+    {
+      "class": "GuardianStartTests",
+      "methods": [
+        "test_dead_guardian_never_returns_release_handle",
+        "test_fork_failure_does_not_make_second_guardian",
+        "test_original_intent_and_spawn_identity_precede_handshake",
+        "test_wrong_handshake_stops_original_init_and_preserves_identity"
+      ],
+      "module": "test_expense_checker_guardian",
+      "path": "tests/quality/test_expense_checker_guardian.py"
+    },
+    {
+      "class": "GuardianCaptureTests",
+      "methods": [
+        "test_complete_capture_requires_guardian_then_original_eof_reap_and_absence",
+        "test_complete_original_v2_still_valid_and_cannot_downgrade_v3",
+        "test_complete_v3_domain_and_rehashed_downgrade_or_emergency_reject",
+        "test_dead_guardian_with_live_init_forces_original_cleanup_and_unknown",
+        "test_missing_readiness_or_stop_before_release_never_sends_frame",
+        "test_stop_after_ready_never_sends_frame",
+        "test_unknown_guardian_result_cannot_promote_stopped_init_to_complete"
+      ],
+      "module": "test_expense_checker_guardian",
+      "path": "tests/quality/test_expense_checker_guardian.py"
+    },
+    {
+      "class": "GuardianFinishTests",
+      "methods": [
+        "test_complete_wait_binds_all_five_original_records",
+        "test_nonzero_actual_wait_rejects_zero_result_claim"
+      ],
+      "module": "test_expense_checker_guardian",
+      "path": "tests/quality/test_expense_checker_guardian.py"
+    },
+    {
+      "class": "SingleLevelCheckerTests",
+      "methods": [
+        "test_cleanup_failure_keeps_both_original_streams_and_unknown",
+        "test_domain_hash_cannot_transfer_to_a_different_case_or_original_operation",
+        "test_exact_original_case_gate_identity_and_stopped_raw",
+        "test_foreign_namespace_never_releases_or_claims_stop",
+        "test_inside_case_requires_exact_frame_and_eof_then_fixed_exec",
+        "test_inside_case_slow_input_hash_prevents_exec",
+        "test_known_live_init_cleanup_signals_original_pidfd_and_keeps_unknown",
+        "test_missing_status_exit_is_unverifiable_even_after_owned_wait",
+        "test_monotonic_expiry_after_durable_release_intent_does_not_release",
+        "test_original_case_intent_collision_never_spawns_again",
+        "test_single_level_view_excludes_all_authority_and_oracle_inputs",
+        "test_stop_after_durable_release_intent_does_not_release",
+        "test_stop_during_prelaunch_intent_persistence_never_spawns",
+        "test_stream_prefix_overflow_has_explicit_observed_size_and_unknown",
+        "test_v2_exact_extra_source_pin_and_v1_field_set_are_not_interchangeable",
+        "test_wall_expiry_after_durable_release_intent_does_not_release"
+      ],
+      "module": "test_expense_checker_single",
+      "path": "tests/quality/test_expense_checker_single.py"
+    },
+    {
+      "class": "SingleLevelResultTests",
+      "methods": [
+        "test_business_failure_with_all_six_stopped_is_observed_not_unknown",
+        "test_complete_history_read_does_not_renew_expired_window_or_launch",
+        "test_last_case_unknown_cannot_be_replaced_by_successful_controller_exit",
+        "test_original_capture_through_actual_v2_file_producer_reader_and_caller_stop_check",
+        "test_partial_original_result_remains_consumed_without_retry",
+        "test_repinned_domain_summary_cannot_hide_changed_raw_namespace_identity",
+        "test_summary_all_stopped_cannot_hide_missing_original_case_record",
+        "test_v1_outer_namespace_summary_is_not_v2_all_case_stop_evidence"
+      ],
+      "module": "test_single_level_check_result",
+      "path": "tests/console/test_single_level_check_result.py"
+    },
+    {
+      "class": "ExpenseCheckerLauncherTests",
+      "methods": [
+        "test_changed_or_extra_input_never_becomes_original_capture",
+        "test_cleanup_kill_wait_errors_preserve_original_raw_and_unknown",
+        "test_exact_original_eight_inputs_and_fixed_roots",
+        "test_expired_or_extended_window_refused",
+        "test_inside_exact_frame_and_eof_required_before_fixed_exec",
+        "test_inside_slow_manifest_read_does_not_renew_release_deadline",
+        "test_link_hardlink_and_fifo_rejected_without_reading_target",
+        "test_main_rejects_arbitrary_paths_or_subcommands",
+        "test_missing_outer_exit_status_cannot_be_process_observed",
+        "test_namespace_mismatch_never_releases_and_raw_kept",
+        "test_original_attempt_not_replayed_even_if_result_missing",
+        "test_original_capture_operation_checkpoint_and_inventory_must_agree",
+        "test_original_process_and_namespace_raw_preserved_without_business_pass_claim",
+        "test_outer_view_has_exact_inputs_and_only_output_writable",
+        "test_oversized_raw_retains_bounded_prefix_and_explicit_truncation",
+        "test_stop_or_deadline_during_release_intent_fsync_never_releases",
+        "test_wrong_pin_path_injection_or_extra_fields_refused_before_intent"
+      ],
+      "module": "test_expense_checker_launcher",
+      "path": "tests/quality/test_expense_checker_launcher.py"
+    },
+    {
+      "class": "NativeCheckResultTests",
+      "methods": [
+        "test_actual_capture_producer_consumer_preserves_original_state",
+        "test_case_original_command_input_and_output_binding",
+        "test_changed_original_eight_inputs_fail_capture_replay",
+        "test_drift_during_final_original_capture_recheck_rejected",
+        "test_duplicate_and_extra_result_fields_rejected",
+        "test_last_determinate_business_failure_remains_failed",
+        "test_last_unknown_is_not_six_case_completion",
+        "test_missing_extra_and_unknown_files_rejected",
+        "test_original_identity_and_capture_checkpoint_cannot_be_substituted",
+        "test_output_directory_replaced_after_construction_rejected",
+        "test_oversized_raw_rejected_before_business_interpretation",
+        "test_protected_root_overlap_rejected",
+        "test_read_only_repeat_and_stable_spec_binding",
+        "test_symlink_hardlink_and_fifo_fail_closed",
+        "test_truncated_stdout_and_status_are_not_accepted",
+        "test_unknown_process_tool_failure_and_bool_types_rejected",
+        "test_wrong_result_pin_and_invented_pass_summary_rejected"
+      ],
+      "module": "test_native_check_result",
+      "path": "tests/console/test_native_check_result.py"
+    },
+    {
+      "class": "NativeCheckDriverTests",
+      "methods": [
+        "test_business_failed_six_case_result_remains_failed_without_recovery",
+        "test_capture_response_loss_keeps_original_attempt_and_no_checker",
+        "test_changed_trusted_dependency_does_not_adopt_new_review",
+        "test_expired_original_grant_denies_first_intent_and_new_effects",
+        "test_first_collect_only_confirms_then_tick_captures_and_checks_without_relaunch",
+        "test_grant_expiring_after_confirmation_retains_unknown_without_capture",
+        "test_missing_dependency_and_provenance_downgrade_are_refused",
+        "test_original_service_expiry_clips_checker_registration",
+        "test_persistence_failure_blocks_rebinding_and_cannot_publish_memory_success",
+        "test_real_facade_tick_is_after_request_and_not_part_of_get",
+        "test_restart_completed_submission_replays_without_new_grant_or_effect",
+        "test_restart_original_pending_launch_never_resends",
+        "test_spawn_response_loss_is_sticky_and_tick_does_not_retry",
+        "test_status_and_repeated_confirmation_never_dispatch_again",
+        "test_ui_projection_cannot_claim_action_while_checking",
+        "test_unknown_checker_never_configs_completion_or_recovers"
+      ],
+      "module": "test_native_check_driver",
+      "path": "tests/console/test_native_check_driver.py"
+    },
+    {
+      "class": "ProtectedCheckerCallerTests",
+      "methods": [
+        "test_bounded_raw_overflow_is_explicit_and_preserved",
+        "test_cleanup_errors_keep_raw_without_eof_or_reap_claim",
+        "test_expiry_terminates_original_handle_and_never_observes_success",
+        "test_original_grant_and_deployment_window_cannot_be_extended",
+        "test_post_persistence_expiry_prevents_spawn_and_preserves_original_intent",
+        "test_reopen_without_original_returned_process_is_unknown_not_new_launch"
+      ],
+      "module": "test_native_check_driver",
+      "path": "tests/console/test_native_check_driver.py"
+    }
+  ],
+  "candidate_source_manifest_sha256": "cabfb00c4682063638c56b13e231057cdb9fee5c9894b34d0c43d31f69cad89d"
+}

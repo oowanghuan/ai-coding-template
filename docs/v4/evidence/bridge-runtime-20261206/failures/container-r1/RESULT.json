@@ -1,0 +1,156 @@
+{
+  "format": "v4-bridge-runtime/1",
+  "role": "author",
+  "started_at": "2026-12-06T13:45:56.386028+00:00",
+  "finished_at": "2026-12-06T13:45:57.793911+00:00",
+  "controller_sha256": "0078306c0c0e327359e0e66f18b23630c9ef5a5450138eb7de43ab4b2b8631ee",
+  "image": "node@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694",
+  "docker_sha256": "d47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9",
+  "manifest_sha256": "fb15f3bad9aae84bf4af5e44822d6cd58438f776c10faf05dfadd8d0eee8f8b1",
+  "inputs": {
+    "format": "v4-bridge-inputs/1",
+    "sha256": {
+      "bridge_checks.js": "e741cf06851d7816285b5ee7eb73f8a317a52d3e5d69227b4ab64d72b43acf5e",
+      "container-preflight.cjs": "9a4ef622558b28e01cfa8bab63f2edb262e9639df571a645da166f43d84a160b",
+      "local-bridge.js": "f6941fc41d5f37308b1075e5ee827699f29b360d130ded18a2b7940de55e96b2",
+      "node-bridge-adapter.cjs": "1a985d56082812f95102948fe9f058f711f9fff994716a5eb75eb8832962f8a7",
+      "readonly-sentinel.txt": "4022860b5231837516b85320a1bf51d261d3604a1f074e558f2a3abf186c5b15",
+      "task-flow.js": "2b0614320e9e6785e0b9b503b87afa0f5e54add645ee9775c3e1363ab5aa6001"
+    }
+  },
+  "state": "failed",
+  "cid": "8ab69d76222c4950b16cd32f696f813c82828ebce318c524941db01beb5605a6",
+  "cleanup_confirmed": true,
+  "tests_passed": false,
+  "boundary_inspect_passed": true,
+  "container_attach_exit_code": 2,
+  "exit_observation": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 2,
+    "Error": "",
+    "StartedAt": "2026-12-06T13:45:57.612456125Z",
+    "FinishedAt": "2026-12-06T13:45:57.700943875Z"
+  },
+  "error_type": "ValueError",
+  "error": "preflight or tests failed/incomplete",
+  "stopped_observed": true,
+  "original_journal_sha256": "c800ab840b45874ba0eff3f808e0d3aad92fa49366f0345f240387919071d290",
+  "operation_steps": [
+    {
+      "index": 0,
+      "action": [
+        "create",
+        "--name"
+      ],
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "3989ad4d106a4f2431b012e7997d320065d24580d6d1a83ba20b02f4bcf55c88",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "action": [
+        "inspect",
+        "8ab69d76222c4950b16cd32f696f813c82828ebce318c524941db01beb5605a6"
+      ],
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "9b24665b0c5de4353a5195436d17e55172bb046c4db764d7be425bbdfb5868ec",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "action": [
+        "start",
+        "--attach"
+      ],
+      "state": "returned",
+      "exit_code": 2,
+      "stdout_sha256": "ec7eda0a2651946ea3f5df3e3dff421a9014362c76f83bea867e73a6c0e1cc52",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "action": [
+        "inspect",
+        "8ab69d76222c4950b16cd32f696f813c82828ebce318c524941db01beb5605a6"
+      ],
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "fa6b0b6e57d134b0c27fef8591dc5eee22fa54af40ec76a4e26cf37c76231a63",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "action": [
+        "inspect",
+        "8ab69d76222c4950b16cd32f696f813c82828ebce318c524941db01beb5605a6"
+      ],
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "fa6b0b6e57d134b0c27fef8591dc5eee22fa54af40ec76a4e26cf37c76231a63",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "action": [
+        "rm",
+        "8ab69d76222c4950b16cd32f696f813c82828ebce318c524941db01beb5605a6"
+      ],
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "3989ad4d106a4f2431b012e7997d320065d24580d6d1a83ba20b02f4bcf55c88",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "observed_boundary": {
+    "image": "sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694",
+    "user": "65534:65534",
+    "entrypoint": [
+      "/usr/local/bin/node"
+    ],
+    "cmd": [
+      "--jitless",
+      "--no-expose-wasm",
+      "/input/container-preflight.cjs",
+      "fb15f3bad9aae84bf4af5e44822d6cd58438f776c10faf05dfadd8d0eee8f8b1"
+    ],
+    "environment": [
+      "HOSTNAME=v4-bridge16",
+      "HOME=/tmp",
+      "LANG=C",
+      "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "NODE_VERSION=22.23.5",
+      "YARN_VERSION=1.22.22"
+    ],
+    "network_mode": "none",
+    "readonly_rootfs": true,
+    "cap_drop": [
+      "ALL"
+    ],
+    "security_options": [
+      "no-new-privileges:true"
+    ],
+    "pid_mode": "",
+    "memory": 268435456,
+    "memory_swap": 268435456,
+    "pids_limit": 64,
+    "nano_cpus": 1000000000,
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=16m,mode=1777"
+    },
+    "mounts": [
+      {
+        "type": "bind",
+        "destination": "/input",
+        "read_write": false
+      }
+    ]
+  }
+}

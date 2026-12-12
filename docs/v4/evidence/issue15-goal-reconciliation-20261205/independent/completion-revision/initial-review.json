@@ -1,0 +1,34 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "time": "2026-12-05T05:44:10.072860+00:00",
+  "result": "REVISE_PENDING_CONTRACT_FIX",
+  "execution_count": 0,
+  "inputs": [
+    {
+      "path": "docs/v4/evidence/issue15-goal-reconciliation-20261205/candidate/continuation.py.txt",
+      "sha256": "a5fbbcc32c4af4ac3511f21c319347a2fbd9c60f2aec6ec1e08ba9e74af4692d",
+      "bytes": 46326,
+      "ast_parse": "passed_no_import",
+      "prepared_test_methods": 0
+    },
+    {
+      "path": "docs/v4/evidence/issue15-goal-reconciliation-20261205/candidate/test_goal_reconciliation.py.txt",
+      "sha256": "9039e1e8653fcb6a9a5962d0583e80c4f1b72d1e58c688ceb6ebb840b42b6188",
+      "bytes": 19258,
+      "ast_parse": "passed_no_import",
+      "prepared_test_methods": 28
+    },
+    {
+      "path": "docs/v4/evidence/issue15-goal-reconciliation-20261205/README.md",
+      "sha256": "a95e084f4473b78253e53980378180aea81d27d0127c293e28017dc2b0bd93dc",
+      "bytes": 8393
+    }
+  ],
+  "finding": {
+    "id": "COMPLETION-R1",
+    "condition": "Valid complete assessment/all done and plan.control=completed",
+    "trace": "remote allows completed; goal_snapshot yields awaiting_independent_acceptance; reconciliation_selection rejects control!=running; pulse returns blocked without first bounded acceptance reconciliation",
+    "prepared_test_gap": "new first-awaiting case retains default running control",
+    "proposal": "Only awaiting independent acceptance with existing valid OD10/WP004 may use completed control, if completed is a task declaration rather than Owner pause. Preserve paused/cancelled stop."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "format": "v4-hosting-validation-staging/1",
+  "manifest_sha256": "c3a45ac3dbb03c0c33806b6376bede3cd48f746319aa8069931cf80167e96bb4",
+  "controller_sha256": "5f2931c85468ef7c6058baf1672cf359a5d18d7b0bb114cb94e59bb0cf731317",
+  "expected_tests": [
+    "test_loopback_proxy.ProxyTests.test_arbitrary_routes_and_oversized_bodies_are_rejected",
+    "test_loopback_proxy.ProxyTests.test_exact_origin_capability_and_body_are_forwarded_without_new_route",
+    "test_loopback_proxy.ProxyTests.test_foreign_null_origin_wrong_capability_and_duplicate_headers_rejected",
+    "test_loopback_proxy.ProxyTests.test_forward_timeout_preserves_unknown_and_never_retries",
+    "test_loopback_proxy.ProxyTests.test_intent_precedes_forward_and_delivery_is_transport_only",
+    "test_loopback_proxy.ProxyTests.test_post_forward_browser_disconnect_preserves_unknown",
+    "test_loopback_proxy.ProxyTests.test_read_only_disconnect_does_not_claim_mutation_or_poison_next_request",
+    "test_loopback_proxy.ProxyTests.test_response_rejects_cookie_redirect_duplicate_and_body_mismatch",
+    "test_loopback_proxy.ProxyTests.test_unrelated_localhost_cookies_and_proxy_credentials_never_cross_boundary",
+    "test_hosting_contract.HostingContractTests.test_runpy_extra_arguments_are_rejected_before_reading_startup_input",
+    "test_hosting_contract.HostingContractTests.test_runpy_passes_exact_serve_argv_zero_before_reading_startup_input",
+    "test_hosting_contract.HostingContractTests.test_seed_identity_and_nonce_changes_never_become_new_originals",
+    "test_hosting_contract.HostingContractTests.test_seed_observation_retains_each_stage_and_same_original_identity",
+    "test_hosting_contract.HostingContractTests.test_seed_started_after_initial_observation_fails_before_or_after_commit"
+  ],
+  "executed": false,
+  "test_count": 14,
+  "source_scope": "stdlib proxy/entry/seed guards, no Docker calls or serving sockets inside candidate"
+}

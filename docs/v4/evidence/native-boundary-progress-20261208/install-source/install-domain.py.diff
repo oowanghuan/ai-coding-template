@@ -1,0 +1,159 @@
+--- actual-r1/install-domain.py
++++ proposed-explicit-abi-r2/install-domain.py
+@@ -23,7 +23,9 @@
+ from datetime import datetime,timezone
+ BASE=Path('/home/ubuntu/.local/state/v4-setup/native-first-delivery-20261207')
+ CONTROL=BASE/'control'
+-ROOT=BASE.parent/'native-first-delivery-20261207-install-runtime'
++ORIGINAL_ROOT=BASE.parent/'native-first-delivery-20261207-install-runtime'
++ROOT=BASE.parent/'native-first-delivery-20261207-install-runtime-abi-r2'
++ORIGINAL_ABI_FILES={'source-deployment-result.json': '03f2e3bb96b1dfaccc8820fd6e4e2179d0e5104255776f03a6a850db88cdb56a', 'install-domain.py': '260f35422772c6ff1b695abc03c16e31dd6a1215a57218bf5cfe8d47fab6a755', 'runtime-inventory.json': 'aca05f10c8b18bd3d3c903ea04f49cf68f69aa95309069d39762772af204cede', 'abi.json': 'e76402a18aaf275bc2e353afb8ab66f0bfa7ea1d3cbfd2947db19183ff95bd88', 'abi-review.json': 'd0462f4269d124fed37b26ace82388aa5e7099240897ebb22faffd33786c3401', 'abi-result.json': '3e38b8f982f45ae937f963d29defcc44c0786b1c4d1503d7504831ea2b55d019', 'abi/status': '2a2d4e5913c9a2d9042a698c060a5e461e04eaf71166198219eebfb0305bdacb', 'abi/stderr': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'abi/stdout': '055d6c46b3def18eed53f4982aa67b8cf789c90a1e2dee3f2aa6e5fedf636b5d'}
+ LAUNCHER=ROOT/'install-domain.py'
+ PYTHON=Path('/usr/bin/python3.14')
+ BWRAP=Path('/usr/bin/bwrap')
+@@ -42,6 +44,8 @@
+ LIMIT=1048576
+ RELEASE=b'V4-FIXED-INSTALL-PHASE\n'
+ STOP=False
++DIAGNOSTIC_STAGE='entry'
++DIAGNOSTIC_STAGES=frozenset(('entry','gate','packet','gate_deadline','identity','environment','capabilities','pid_set','exclusions','routes','fixed_inputs','abi_imports','abi_origins','abi_schema','abi_extension','abi_post_inputs','product_exec'))
+ 
+ 
+ def require(value):
+@@ -195,7 +199,7 @@
+     fields={'format','phase','operation_id','launcher_sha256','input_sha256','git_sha256','review_sha256','created_at','expires_at'}
+     require(sha(raw)==pin and canonical(v)==raw and type(v) is dict and set(v)==fields
+         and v['format']=='native-install-runtime-phase/1' and v['phase']==phase
+-        and v['operation_id']=='native-first-delivery-20261207:install-runtime:'+phase
++        and phase=='abi' and v['operation_id']=='native-first-delivery-20261207:install-runtime:abi-r2'
+         and type(v['launcher_sha256']) is str and HASH.fullmatch(v['launcher_sha256'])
+         and type(v['review_sha256']) is str and HASH.fullmatch(v['review_sha256'])
+         and (v['input_sha256'] is None if phase=='abi' else type(v['input_sha256']) is str and HASH.fullmatch(v['input_sha256']))
+@@ -250,44 +254,64 @@
+     return a+['--chdir','/','--',str(PYTHON),'-I','-B','-S',str(LAUNCHER),'inside',phase,str(gate_fd),pin]
+ 
+ 
++def stage(name):
++    global DIAGNOSTIC_STAGE
++    require(name in DIAGNOSTIC_STAGES)
++    DIAGNOSTIC_STAGE=name
++
++
++def check_environment(value):
++    # bubblewrap v0.11.1 sets PWD after --chdir, even after --clearenv.
++    # Only the fixed literal '/' is accepted; no ambient value is logged.
++    require(value=={'PATH':'/usr/bin','HOME':'/tmp','LANG':'C.UTF-8','PWD':'/'})
++
++
+ def child_preflight():
++    stage('identity')
+     require(sys.platform=='linux' and sys.version_info[:2]==(3,14) and os.getpid()==1
+         and os.getuid()==os.geteuid()==1000 and sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode)
+-    require(dict(os.environ)=={'PATH':'/usr/bin','HOME':'/tmp','LANG':'C.UTF-8'})
+-    status=Path('/proc/self/status').read_text()
++    stage('environment');check_environment(dict(os.environ))
++    stage('capabilities');status=Path('/proc/self/status').read_text()
+     require(re.search(r'^CapEff:\s+0+$',status,re.M) is not None)
+-    require({p.name for p in Path('/proc').iterdir() if p.name.isdecimal()}=={'1'})
++    stage('pid_set');require({p.name for p in Path('/proc').iterdir() if p.name.isdecimal()}=={'1'})
++    stage('exclusions')
+     for p in ('/home/ubuntu/.codex','/home/ubuntu/.ssh','/run/user/1000/bus','/sys/fs/cgroup','/var/run/docker.sock'):
+         require(not os.path.lexists(p))
+     # No connect/DNS: private network namespace plus bounded route evidence.
++    stage('routes')
+     for p in ('/proc/net/route','/proc/net/ipv6_route'):
+         raw=Path(p).read_bytes();require(len(raw)<=65536)
+         rows=raw.decode('ascii').splitlines()
+         if p.endswith('/route'):rows=rows[1:]
+         for row in rows:
+             if row.strip():require((row.split()[0] if p.endswith('/route') else row.split()[-1])=='lo')
+-    fixed_inputs()
++    stage('fixed_inputs');fixed_inputs()
+     return dict(pid=1,uid=1000,python=sys.version,dependency_sha256=DEPS_SHA,source_sha256=SOURCE_SHA)
+ 
+ 
+ def abi():
++    stage('abi_imports')
+     deps=CONTROL/'python14';sys.path.insert(0,str(deps))
+     import attr,attrs,jsonschema,jsonschema_specifications,referencing,rpds,typing_extensions
+     import rpds.rpds
+     modules=(attr,attrs,jsonschema,jsonschema_specifications,referencing,rpds,rpds.rpds,typing_extensions)
++    stage('abi_origins')
+     origins={m.__name__:str(Path(m.__file__).relative_to(deps)) for m in modules}
+     require(origins['rpds.rpds']=='rpds/rpds.cpython-314-x86_64-linux-gnu.so')
++    stage('abi_schema')
+     validator=jsonschema.Draft202012Validator({'type':'object','properties':{'n':{'type':'integer'}},'required':['n'],'additionalProperties':False})
+     require(not list(validator.iter_errors({'n':3})) and len(list(validator.iter_errors({'n':'wrong'})))==1)
++    stage('abi_extension')
+     require(rpds.HashTrieMap({'fixed':7})['fixed']==7)
+     # The real C-extension and the projected schema dependencies loaded. This
+     # proves this small ABI path only, not the website/server/provider path.
+-    fixed_inputs()
++    stage('abi_post_inputs');fixed_inputs()
+     print(canonical(dict(format='native-python314-abi/1',state='observed',origins=origins,
+         extension_loaded=True,positive_schema=True,negative_schema=True,website_started=False)).decode())
+ 
+ 
+ def inside(phase,gate_fd,pin):
++    stage('gate')
+     end=time.monotonic()+5;raw=b''
+     try:
+         while time.monotonic()<end:
+@@ -297,10 +321,12 @@
+             raw+=part;require(len(raw)<=len(RELEASE) and RELEASE.startswith(raw))
+         else:raise TimeoutError('original install release absent')
+     finally:os.close(gate_fd)
+-    v,_=packet(phase,pin);guard(end,timestamp(v['expires_at']))
++    stage('packet');v,_=packet(phase,pin)
++    stage('gate_deadline');guard(end,timestamp(v['expires_at']))
+     facts=child_preflight();print(canonical(dict(format='native-install-domain-preflight/1',facts=facts)).decode(),flush=True)
+     require(time.time()<timestamp(v['expires_at']))
+     if phase=='abi':abi();return
++    stage('product_exec')
+     target=CONTROL/('materialize-startup.py' if phase=='materialize' else 'initialize-product.py')
+     expected=MATERIALIZER_SHA if phase=='materialize' else CALLER_SHA
+     require(sha(read(target))==expected and time.time()<timestamp(v['expires_at']))
+@@ -315,8 +341,27 @@
+     resource.setrlimit(resource.RLIMIT_NOFILE,(128,128))
+ 
+ 
++def prior_abi():
++    # Exact failed original, not absence-as-permission or a fresh unknown retry.
++    # Old result/config/raw bytes are never rewritten, and no old window reused.
++    observed={name:read(ORIGINAL_ROOT/name,8*LIMIT) for name in ORIGINAL_ABI_FILES}
++    require(all(sha(raw)==ORIGINAL_ABI_FILES[name] for name,raw in observed.items()))
++    original=parsed(observed['abi-result.json'])
++    child=original['child']
++    require(original['state']=='unknown' and original['process_exit_code']==2 and original['eof'] is True
++        and original['reaped'] is True and original['namespace_init_absent'] is True
++        and original['release_attempted'] is True and original['input_hashes_unchanged'] is True
++        and original['cleanup_errors']==[] and original['output_limit_exceeded'] is False
++        and child['pid']==16732 and child['start_ticks']==9409033 and original_absent(child))
++    return dict(original_result_sha256=ORIGINAL_ABI_FILES['abi-result.json'],
++        original_copy_result_sha256=ORIGINAL_ABI_FILES['source-deployment-result.json'],
++        original_namespace_init_absent=True,original_files_sha256=dict(ORIGINAL_ABI_FILES))
++
++
+ def run(phase,pin):
+     _platform()
++    require(phase=='abi')
++    original=prior_abi()
+     require(sys.version_info[:2]==(3,14) and sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode)
+     directory(ROOT,True);directory(BASE,True);directory(CONTROL,True)
+     config,config_raw=packet(phase,pin)
+@@ -347,7 +392,7 @@
+     try:os.fsync(fd)
+     finally:os.close(fd)
+     streams={k:bytearray() for k in ('stdout','stderr','status')}
+-    result=dict(format='native-install-runtime-observation/1',phase=phase,runtime=runtime,registration_sha256=pin,
++    result=dict(format='native-install-runtime-observation/1',phase=phase,runtime=runtime,original_failed_abi=original,registration_sha256=pin,
+         operation_id=config['operation_id'],state='unknown',process_exit_code=None,eof=False,reaped=False,
+         child=None,release_attempted=False,namespace_init_absent=False,input_hashes_unchanged=False,
+         installation_result_sha256=None,cleanup_errors=[],failure=None,engineering_accepted=False,
+@@ -486,5 +531,5 @@
+ if __name__=='__main__':
+     try:raise SystemExit(main())
+     except Exception as error:
+-        print(canonical(dict(format='native-install-runtime-observation/1',state='unknown',error_type=type(error).__name__,original_provenance_retained=True)).decode())
++        print(canonical(dict(format='native-install-runtime-observation/1',state='unknown',error_type=type(error).__name__,diagnostic_stage=DIAGNOSTIC_STAGE,original_provenance_retained=True)).decode())
+         raise SystemExit(2)

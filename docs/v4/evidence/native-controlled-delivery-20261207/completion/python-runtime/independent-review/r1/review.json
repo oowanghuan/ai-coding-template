@@ -1,0 +1,53 @@
+{
+  "author": false,
+  "candidate_imports": 0,
+  "candidate_runs": 0,
+  "checked": [
+    "All input/package listed hashes and regular no-link files",
+    "Git show exact source 3928b02 for every source file",
+    "Explicit six classes/direct methods 95 unique; no imported class discovery",
+    "Cached exact image/layers/resources/no network/no host mount/port/nonroot readonly flags match prior bounded controllers",
+    "Empty private cli-home and exact config bytes 7b7d0a",
+    "Expected actual owned Git/Store/fixed Python and fork effects; checker/strong observer synthetic"
+  ],
+  "daemon_effects": 0,
+  "decision": "REVISE_NO_EXECUTION",
+  "expected_unique_count": 95,
+  "findings": [
+    {
+      "detail": "Pinned preflight REQUIRED differs from its pinned input manifest. manifest_fixed_required_files will reject before loading candidate.",
+      "extra": [],
+      "file": "inputs/container-preflight.py",
+      "id": "PACKAGE-R1",
+      "missing": [],
+      "severity": "must_fix"
+    },
+    {
+      "detail": "Selected NativeConsoleCompositionTests requires V4_NATIVE_CONSOLE_COMPOSITION=1; harness sets only the two older selectors. All 15 composition methods would skip and the run would fail. Set the fixed selector only after exact outer preflight, before importing selected tests.",
+      "file": "inputs/controlled-submit-validation-harness.py",
+      "id": "PACKAGE-R2",
+      "severity": "must_fix"
+    }
+  ],
+  "format": "independent-completion-validation-preexecution-review/1",
+  "git_files_verified": 67,
+  "input_payloads_verified": 72,
+  "pins": {
+    "PACKAGE-MANIFEST.json": "eb5cd7a4c4b861e22e011aaf8bc3b9085ed74169cfbb169963af865f1ac67c7a",
+    "SOURCE-BINDING.json": "fa7fb7471c273543e8270f0b0675bf904aae3e73fa78518bf22dccbadba1b3ed",
+    "inputs/container-preflight.py": "853a0559f8458853e517c8e63e0546bab0194a523e704fad8663722c3cdbe7f6",
+    "inputs/controlled-submit-validation-harness.py": "e6c2eaf3cbdca723022a0ebfe8b04cfd3c54b69578fb5a35705e1e8403ebb065",
+    "inputs/dependency-contract.json": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+    "inputs/input-manifest.json": "1b6d8718172bc063638f24a0f67be9e70f8f751188918e9a3b143464215c6156",
+    "inputs/suite-contract.json": "070d2b54942cc8b3144816b30839314bab975ab79150fffe84839668cecd9653",
+    "run-tests.py": "8cfd57bc52e20a83997745fa30c794864c0e721e98a1698d05f6cf85e07d341e"
+  },
+  "reviewed_at": "2026-12-07T15:46:23.360408+00:00",
+  "reviewer_context": "/root/wp302_recovery",
+  "roles_unused": [
+    "author",
+    "independent"
+  ],
+  "source_revision_pending": true,
+  "source_sha": "e5b61a335f346a70d0c7d9fd9b57212f60aaabc6"
+}

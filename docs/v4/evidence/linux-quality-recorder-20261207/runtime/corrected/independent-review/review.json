@@ -1,0 +1,40 @@
+{
+  "format": "independent-execution-boundary-review/1",
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at": "2026-12-07T02:20:55.167873+00:00",
+  "verdict": "GO",
+  "source_commit": "188189f7a3ba8a7374774b4dc9dd5b2a2b84995d",
+  "controller_sha256": "1c1a5f25d9e5256dee930fb1d1ca034f81a2d4ff454ebf14d1253cfe0001af44",
+  "manifest_sha256": "401b9c45b0d9ec1cbdd50f45311c4944600224fd6bca729442561bffe06d4fd5",
+  "changed_input_paths": [
+    "source/tests/quality/test_linux_document_recorder.py",
+    "suite-contract.json"
+  ],
+  "git_inputs_verified": 14,
+  "manifest_inputs_verified": 19,
+  "test_count": 65,
+  "case_set_unchanged": true,
+  "controls_unchanged": [
+    "container-preflight.py",
+    "recorder-validation-harness.py",
+    "dependency-contract.json"
+  ],
+  "controller_changes_only": [
+    "new runtime-r1 BASE",
+    "new original run/seed names",
+    "new input manifest pin"
+  ],
+  "original_failure_journal_sha256": "47ae546fc07b9b8ece2e64a181690b83e770c7e5c49b3d6412482c36dc0ec0a7",
+  "original_failure_preserved": true,
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "conditions": [
+    "Author once first; independent once only after author outcome and cleanup reconciliation.",
+    "Original unused independent slot remains untouched. No automatic unknown retry."
+  ],
+  "limits": [
+    "Actual recorder APIs use fake capture/daemon; real checker/recorder CLI/case containers not admitted.",
+    "Same cached image/no network/no host mounts/ports/credentials/nonroot/read-only caps/resource limits.",
+    "Actual outer Docker and owned Git are distinct from synthetic records."
+  ]
+}

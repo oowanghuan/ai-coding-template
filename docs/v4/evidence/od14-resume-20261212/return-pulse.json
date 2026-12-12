@@ -1,0 +1,50 @@
+{
+  "run_id": "20261212T102505236255Z",
+  "started_at": "2026-12-12T10:25:05.237091+00:00",
+  "finished_at": "2026-12-12T10:25:23.208472+00:00",
+  "trigger": "com.ai-coding-template.v4.project-lead",
+  "comments_read": 323,
+  "pending": 0,
+  "review_audit": {
+    "unhandled": [],
+    "unclassified_role_mentions": []
+  },
+  "last_successful_step": "complete",
+  "raw_result_sha256": "ff2dd7f97ed69c215da2effc0ff375d85a466bd16340b3be91ea1c2f06a27340",
+  "ledger_sha": "fc5dd1a64b9ac245360ecd5e083de2eb79b618c9",
+  "document_sha256": "3944ab865919a1cd55adb49219ef559936a11f6431a4f121aa3c293dc5a16b45",
+  "ready": [
+    "wp303-console-attention"
+  ],
+  "blocked": [
+    "issue15-natural-delivery",
+    "wp302-stopped-observer",
+    "wp303-native-first-delivery",
+    "wp303-linux-quality-prepare-case-runtime"
+  ],
+  "done_count": 27,
+  "all_done": false,
+  "activation_blockers": [],
+  "progress_sha256": "c208ad151e9d7e72bde8b043e83a5bb32b8c05da839a97e69f3c20aa0870fb02",
+  "queue_state": "queued",
+  "queue_reason": "other queue entries take precedence",
+  "created_at": "2026-12-12T10:25:15.607479+00:00",
+  "lifetime_activation_ordinal": 43,
+  "queue_record_sha256": "45f717933f84fe7dec26c9c8d2a1e842dce7687e1b8821e4a01c8cf586346e7d",
+  "model_received_at": "2026-12-12T10:25:41.287746+00:00",
+  "ack_sha256": "7b891255183ad3a0619553a2b94984e9eaa823ace10c91a77adae867041789fc",
+  "completed_at_ack": false,
+  "implementation_sha": "5e0c622ef9b7ad16afe5d52b98f9f7fef3a044f4",
+  "limitations": "No explicit queue start by broker. A new turn received the queued item. This alone does not prove two dependent deliveries, exhaustion recovery or full acceptance.",
+  "prior_poll": {
+    "started_at": "2026-12-12T10:10:04.499783+00:00",
+    "result": {
+      "state": "deferred",
+      "reason": "persistent activation cooldown"
+    },
+    "comments_read": 323,
+    "raw_result_sha256": "29e1574a63a86f74dfa32bdc0b98d8dcc83d88520e9b55a9b01e7c49ad6749a0"
+  },
+  "same_ready_item_as_previous_delivery": true,
+  "following_queue_read": "Bound thread active, zero pending entries after receipt. No replay or direct start."
+}

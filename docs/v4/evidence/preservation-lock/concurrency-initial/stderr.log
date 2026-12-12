@@ -1,0 +1,67 @@
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-HFOBSXnd' (errno=Operation not permitted)
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-tUNstyyW' (errno=Operation not permitted)
+test_concurrent_other_worker_update_is_retained (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+test_concurrent_same_operation_commits_one_receipt_and_retains_both_artifacts (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+test_contract_change_during_capture_keeps_artifact_without_stale_commit (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+test_late_workspace_change_after_capture_does_not_publish_stale_pin (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+test_real_revocation_remains_timely_during_capture (test_preservation_concurrency.PreservationConcurrencyTests) ... FAIL
+test_real_revocation_remains_timely_during_replay (test_preservation_concurrency.PreservationConcurrencyTests) ... FAIL
+test_replay_rechecks_owner_disable_after_file_verification (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+test_slow_capture_does_not_stop_already_running_independent_worker (test_preservation_concurrency.PreservationConcurrencyTests) ... FAIL
+test_slow_replay_does_not_stop_already_running_independent_worker (test_preservation_concurrency.PreservationConcurrencyTests) ... FAIL
+
+======================================================================
+FAIL: test_real_revocation_remains_timely_during_capture (test_preservation_concurrency.PreservationConcurrencyTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/ISOLATED_RUN/T/source/tests/adapters/test_preservation_concurrency.py", line 98, in test_real_revocation_remains_timely_during_capture
+    self.revoke_during_preservation(False)
+  File "/ISOLATED_RUN/T/source/tests/adapters/test_preservation_concurrency.py", line 84, in revoke_during_preservation
+    self.assertTrue(entered.wait(5));started=time.monotonic()
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_real_revocation_remains_timely_during_replay (test_preservation_concurrency.PreservationConcurrencyTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/ISOLATED_RUN/T/source/tests/adapters/test_preservation_concurrency.py", line 101, in test_real_revocation_remains_timely_during_replay
+    self.revoke_during_preservation(True)
+  File "/ISOLATED_RUN/T/source/tests/adapters/test_preservation_concurrency.py", line 87, in revoke_during_preservation
+    self.assertEqual(done['stop_reason'],'authority_revoked');self.assertLess(elapsed,5)
+AssertionError: 'authority_check_timeout' != 'authority_revoked'
+- authority_check_timeout
++ authority_revoked
+
+
+======================================================================
+FAIL: test_slow_capture_does_not_stop_already_running_independent_worker (test_preservation_concurrency.PreservationConcurrencyTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/ISOLATED_RUN/T/source/tests/adapters/test_preservation_concurrency.py", line 63, in test_slow_capture_does_not_stop_already_running_independent_worker
+    self.slow_preservation(False)
+  File "/ISOLATED_RUN/T/source/tests/adapters/test_preservation_concurrency.py", line 57, in slow_preservation
+    self.assertEqual(observed['state'],'running')
+AssertionError: 'stopped' != 'running'
+- stopped
++ running
+
+
+======================================================================
+FAIL: test_slow_replay_does_not_stop_already_running_independent_worker (test_preservation_concurrency.PreservationConcurrencyTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/ISOLATED_RUN/T/source/tests/adapters/test_preservation_concurrency.py", line 66, in test_slow_replay_does_not_stop_already_running_independent_worker
+    self.slow_preservation(True)
+  File "/ISOLATED_RUN/T/source/tests/adapters/test_preservation_concurrency.py", line 57, in slow_preservation
+    self.assertEqual(observed['state'],'running')
+AssertionError: 'stopped' != 'running'
+- stopped
++ running
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 382.706s
+
+FAILED (failures=4)

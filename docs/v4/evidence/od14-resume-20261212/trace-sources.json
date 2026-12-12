@@ -1,0 +1,48 @@
+{
+  "issue_comment": 7650994371,
+  "advice_sha256": "1c764d32ecc59b51f5ac3438b44d185f5fc6b13751a927e9271425d89543deaf",
+  "prior_response": 7651077327,
+  "prior_response_sha256": "f338a65088e462feb30c8260efa70f5e11af894fa3c218898d7725bb20a41604",
+  "scope": "Simulation only. Frontend controls compare hypothetical constraints, no resource discovery, login, actual exhaustion, effects, transfer or authority.",
+  "architecture": {
+    "revision": "471ed859d99486eb7dbac0fce1f080f98bf5b161",
+    "file": "docs/v4/V4_ARCHITECTURE.md",
+    "sha256": "47e4963ba59adf9fe52e84683647b6732bc361fc8cd41cbea2b5948d4ed1af20"
+  },
+  "lite": {
+    "revision": "471ed859d99486eb7dbac0fce1f080f98bf5b161",
+    "file": "docs/v4/V4_ACCEPTANCE_PLAN.md",
+    "sha256": "7f59475dc33743cfae48600c6a19e1bebe4e5f9d9209867c6418f122d9cf3753"
+  },
+  "prior_team": {
+    "implementation": "5f0307a7184ef8fddde9bcc9c22ab83ccb6da660",
+    "subject": "4effb8737f43719d4ac7e34975230fc6c5f65d21",
+    "sha256": "1d75a1f54fd6b05708d025b672294cfd4a52e21d377410c01e0b3d96e2f11b5e",
+    "review_sha256": "e2b61b81a3807587c6924c5c0a326d3af26510e2efec1e8508b03914473477b1",
+    "advisor": 7650984756
+  },
+  "input_revision": "471ed859d99486eb7dbac0fce1f080f98bf5b161",
+  "page": {
+    "revision": "e0a7492344cc2670f99185ec6a18a417b23cf1f9",
+    "file": "docs/v4/prototype/team.html",
+    "sha256": "2ce45662168b142f0739650dee905b006ba81d3ce807a73389c460c8c3e61fa7"
+  },
+  "decisions": [
+    {
+      "area": "Role and return",
+      "choice": "One task, same status, resource, next role, most recent submission, version and timing in three views. View and return without assignment changes."
+    },
+    {
+      "area": "Resource and dependency",
+      "choice": "Fictional A and C have different device providers and Hosts, with a shared quota group. B depends on A only. No live resource facts supplied by the project ledger."
+    },
+    {
+      "area": "Execution and prior submissions",
+      "choice": "Execution restrictions leave review and acceptance available for submitted versions. Each submitted version keeps its simulated Worker and immutable resource references."
+    },
+    {
+      "area": "Takeover",
+      "choice": "Explicit independent resource, capability, authorization, isolation of the original writer and reconciliation of prior effects are all required. Closing clears assumptions. No takeover action is implemented."
+    }
+  ]
+}

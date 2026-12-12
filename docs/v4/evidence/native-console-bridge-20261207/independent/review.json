@@ -1,0 +1,42 @@
+{
+  "format": "independent-native-console-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "SOURCE_GO_LIMITED_LAUNCH_STATUS",
+  "commit": "31e0140d3cf148158b65249c989ff88732c51a2d",
+  "source_manifest_sha256": "746ac1b7b951e4df32d8df9e0d02e38168982d2bae2cb07032dae48f90b4bf3d",
+  "input_count": 22,
+  "reviewed_at": "2026-12-07T08:01:55.366789+00:00",
+  "unresolved_blockers_in_reviewed_scope": [],
+  "resolved_findings": [
+    "Removed unproduced capture/check receipt consumption and unreachable submission; collect-native refuses before effects.",
+    "Fixed root artifact paths replace ambiguous sample-directory prompt for new profile only.",
+    "Original immutable registered definition remains bound to finite grant before launch.",
+    "Recovered started process/observed artifact cannot reset frontend execution permission or change identity.",
+    "Restored launch without concrete launcher, and interrupted claim/prepare, remain blocked/unknown rather than ready/not_started.",
+    "Native transport now rejects contradictory check counts, artifact hashes, stages and executable flags."
+  ],
+  "prepared_not_run": {
+    "python_native": 24,
+    "javascript_native": 20,
+    "javascript_native_resource": 8,
+    "proxy": 7,
+    "total_new": 59
+  },
+  "review_checks": {
+    "git_worktree_hash_match": 22,
+    "python_ast_only": 14,
+    "candidate_imports": 0,
+    "candidate_runs": 0,
+    "javascript_parser_runs": 0
+  },
+  "limitations": [
+    "Completion/independent check report producer, writer-fence handoff and Store delivery submission remain unimplemented SOURCE work; can_collect always false.",
+    "NativeConsoleApp.close releases controller resources; it is not process termination or all-writer-stop evidence.",
+    "Actual Ubuntu launcher pins/environment/deployment/provider boundary need separate exact runtime admission; constructor or capability flag is not admission.",
+    "ProcessExecutor main process exit and raw provider stdout do not establish finished workspace, trusted result classification, engineering acceptance or full first delivery.",
+    "Prospective submitted/collected frontend DTO fixtures are synthetic consumers, not evidence of backend production.",
+    "No browser, SSH, provider, website or existing service was run or changed during this source review.",
+    "Original native-first-delivery task remains in progress; original failed recorder operation remains blocked."
+  ],
+  "runtime_separate": "Pinned JS-only fake-client validation has a separate preexecution review; this source decision does not report any test as executed."
+}

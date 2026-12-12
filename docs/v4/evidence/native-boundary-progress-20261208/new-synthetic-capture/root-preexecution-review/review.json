@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-07T19:40:44.933728+00:00",
+  "controller_sha256": "e99fd196aba451e0d84b350aa4181f3fca4d69a7582bb07ed8da50f7ef963aca",
+  "decision": "GO_EXACT_FIVE_VIEWS_THEN_ONE_SYNTHETIC_CAPTURE",
+  "format": "single-level-canary-builder-preexecution-review/1",
+  "input_sha256": "ea2493f3639c9d9c9c334fcb8bf88f1a4a66663f09134025fcf1a6d91b9aa69c",
+  "not_admitted": [
+    "SSH",
+    "bwrap subject/canary",
+    "provider",
+    "native first delivery",
+    "Store acceptance"
+  ],
+  "package_sha256": "c25c30e4da4fbb70ec63de800536d770b0233f1dbefe2283bb6401659ba177d6",
+  "reviewed": [
+    "full build-and-test wrapper exact5 IDs, no Popen/system during views",
+    "74 original dependencies byte-identical to reviewed actual original builder",
+    "new subject written as data, never invoked",
+    "owned Git/Store/fixed Python capture original API only",
+    "actual controller/preflight changes retain cached47check118dep domain and180s limit",
+    "single author generation; independent original-byte evidence verification, no regeneration"
+  ],
+  "reviewer": "/root",
+  "source_review_sha256": "7cbe9a221fb37d8950f6e2a53871a5d183de4d83fb1d581fcbf46e8010e84b04"
+}

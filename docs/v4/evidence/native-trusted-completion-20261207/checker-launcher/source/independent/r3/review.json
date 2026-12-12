@@ -1,0 +1,49 @@
+{
+  "format": "independent-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "GO_LIMITED_SOURCE",
+  "source_manifest_sha256": "b1763d7360f6c0ae6d1721f67d3111bc168649c5a360aa0097a48d5051e4c0c9",
+  "files": [
+    {
+      "path": "framework/quality/expense_checker_launcher.py",
+      "sha256": "41e7f659e0b9c1796b065c05b9036f7468a29914b6b831fdab1cf7b603fae409",
+      "size": 21854
+    },
+    {
+      "path": "tests/quality/test_expense_checker_launcher.py",
+      "sha256": "cb3da0d0b31d41fce9438236efff9594816ae5681b7f78b04e5d917a75c6fd09",
+      "size": 17281
+    }
+  ],
+  "prepared_methods": 17,
+  "test_status": "NOT_RUN",
+  "candidate_imported": false,
+  "candidate_executed": false,
+  "ssh_or_bwrap_executed": false,
+  "findings": [],
+  "prior_revise_sha256": "2b552af106f118120cb4e2a62c9746d1308b6176f2587fe59d2c5ba48bf91238",
+  "closed": [
+    "Root truncation observability: retained prefix, observed read counts and explicit truncated flags.",
+    "CHK-LAUNCH-R2: STOP and original monotonic/wall limits rechecked after release-intent persistence; inside deadline rechecked after manifest read before exec."
+  ],
+  "uid_scope": "This fixed outside launcher requires existing Ubuntu uid/euid1000; checker product itself only rejects root. No65534 or new-account requirement.",
+  "time_scope": {
+    "checker_registration_max_seconds": 180,
+    "ordinary_max_seconds": 90,
+    "cleanup_max_seconds": 10,
+    "inside_gate_max_seconds": 5,
+    "renews_task_grant": false
+  },
+  "upstream_source": "https://raw.githubusercontent.com/containers/bubblewrap/v0.11.0/bubblewrap.c",
+  "upstream_observation": "Pinned source supports as-pid1 sync-FD retention and child json-status close; block-FD EOF is not an exact release gate. Installed0.11.1 actual behavior not tested.",
+  "runtime_admitted": false,
+  "source_writer_stop_verified": false,
+  "engineering_accepted": false,
+  "pending": [
+    "Exact external detached review/config/staging bytes without hash cycle",
+    "Actual outer and inner bwrap/PID1/FD/AppArmor and protected path canaries",
+    "Original pidfd/init absence/descendant cleanup observation",
+    "Protected output provenance and strict reader consumption",
+    "Full original native task/website acceptance"
+  ]
+}

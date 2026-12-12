@@ -1,0 +1,19 @@
+{
+  "format": "independent-preexecution-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "REVISE",
+  "source_sha256": "21ca556a441d24ed2645c08d4d8b35f1845f0a460aba63574366fbf0a58102f7",
+  "controller_sha256": "dc74cfec36c3f0b1d3abe772beb933d703ba2c636091534ef42df54718505d14",
+  "candidate_executed": false,
+  "ssh_executed": false,
+  "findings": [
+    {
+      "id": "DEP-READ-R1",
+      "location": "inspect-dependencies.py: info, regular_hash and main directory traversal",
+      "issue": "O_NOFOLLOW only protects final hashed file. Fixed root ancestors can be links and scandir/open are not bound to a stable original rpds directory FD; a replaced/linked parent can redirect the supposedly fixed read outside the target tree.",
+      "required": "Reject symlink ancestors; bind directory traversal/enumeration/openat reads to original nofollow directory FDs and compare original directory/file identities before and after. Preserve fixed paths/names and readonly behavior."
+    }
+  ],
+  "clarification": "Current limit is four rpds extensions PER root, hence at most sixteen across four roots; if intended total four enforce it, otherwise state the real bound.",
+  "sender_observation": "Fixed SSH flags, no config/forward/agent/localcommand, strict knownhost/no-update, TTY password only, exact source hash plus independent review and exclusive once intent, 45-second limit; no current additional blocking finding in this sender. No activation review was written at expected top-level path."
+}

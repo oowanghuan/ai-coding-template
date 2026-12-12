@@ -1,0 +1,48 @@
+{
+  "format": "v4-upgrade-guard-staging/1",
+  "controller_sha256": "5e374a1e39d2db6be866594d2e4024b512949dedd0b4aa7d556884f1170b716f",
+  "manifest_sha256": "aac36c904f38de7907c1bddf0ea7086402c9f58ab8e890e55cc454390494865f",
+  "inputs": [
+    {
+      "path": "hosting.py",
+      "source_path": "docs/v4/evidence/live-resource-projection-20261207/upgrade-candidate/hosting.py.txt",
+      "sha256": "183ff4f18ae1dbb07caf0aa40aa2b87b46b6355a0f96b7cb4c01ecfe664e6e07"
+    },
+    {
+      "path": "hosting-observe.py",
+      "source_path": "docs/v4/evidence/live-resource-projection-20261207/upgrade-candidate/hosting-observe.py.txt",
+      "sha256": "8e54b1dbe410a3667f57fd644b0529cf4848c74e9b7f48ef53368371777701bb"
+    },
+    {
+      "path": "test_upgrade_contract.py",
+      "source_path": "docs/v4/evidence/live-resource-projection-20261207/upgrade-candidate/test_upgrade_contract.py.txt",
+      "sha256": "c180c80e6aab73b0a428a4e831e8c84e700827463ff789c3ff395285dc3309b7"
+    }
+  ],
+  "expected_tests": [
+    "test_upgrade_contract.UpgradeContractTests.test_archive_links_traversal_duplicates_and_incomplete_history_refused",
+    "test_upgrade_contract.UpgradeContractTests.test_exact_original_process_pair_required",
+    "test_upgrade_contract.UpgradeContractTests.test_expired_original_deadline_cannot_start_or_renew",
+    "test_upgrade_contract.UpgradeContractTests.test_full_history_not_only_first_receipt_is_preserved",
+    "test_upgrade_contract.UpgradeContractTests.test_only_exact_stopped_predecessor_and_new_attachment_allowed",
+    "test_upgrade_contract.UpgradeContractTests.test_original_full_archive_saved_before_new_lifecycle",
+    "test_upgrade_contract.UpgradeContractTests.test_running_predecessor_never_passes_volume_guard",
+    "test_upgrade_contract.UpgradeContractTests.test_second_start_and_unknown_are_not_replayed",
+    "test_upgrade_contract.SupervisorCleanupTests.test_already_exited_supervisor_is_not_signalled_or_domain_stop_evidence",
+    "test_upgrade_contract.SupervisorCleanupTests.test_cleanup_errors_never_claim_container_stop_or_skip_remaining_wait",
+    "test_upgrade_contract.SupervisorCleanupTests.test_pending_child_cleanup_preserves_unknown_before_signal_and_wait"
+  ],
+  "test_count": 11,
+  "executed": false,
+  "actual_old_service_or_volume_touched": false,
+  "domain": "cached fixed image, nonroot readonly network-none, nohostmount/volume/ports, fake I/O only",
+  "limits": {
+    "cpu": 1,
+    "memory_mib": 512,
+    "pids": 64,
+    "tmp_mib": 128,
+    "shm_mib": 64,
+    "attach_seconds": 180
+  },
+  "original_hosting_deadline_unchanged": "2026-12-06T23:40:58Z"
+}

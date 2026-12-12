@@ -1,0 +1,376 @@
+{
+  "browser_cases": [
+    "direct_progress_and_revision_history",
+    "independent_filters_and_cue_focus",
+    "switch_without_reusing_other_history",
+    "mobile_scope_and_long_references",
+    "history_removed_or_substituted",
+    "lost_original_removes_work",
+    "expired_history_only"
+  ],
+  "chromium": "156.0.8078.4",
+  "current_observed": "2026-12-12T13:26:59.073+00:00",
+  "current_revision": "1b3c16e7b14dc74b137c45874defd31b97f9e5f0",
+  "current_sha256": "d61aea914cdcaba842e80876895c54dcfa25eab6550fb4a5e66d6515e3ecfb92",
+  "format": "v4-od14-progress-contract/1",
+  "groups": {
+    "all": [
+      "wp303-console-attention",
+      "issue15-natural-delivery",
+      "wp302-stopped-observer",
+      "wp303-native-first-delivery",
+      "wp303-linux-quality-prepare-case-runtime"
+    ],
+    "console-behavior": [
+      "wp303-console-attention",
+      "wp303-native-first-delivery",
+      "wp303-linux-quality-prepare-case-runtime"
+    ],
+    "goal-task-loop": [
+      "issue15-natural-delivery"
+    ],
+    "native-lite-delivery": [
+      "wp303-native-first-delivery"
+    ],
+    "sealed-recovery": [
+      "wp302-stopped-observer"
+    ]
+  },
+  "history": [
+    "wp303-console-attention",
+    "wp303-native-first-delivery",
+    "wp303-console-attention",
+    "wp303-native-first-delivery",
+    "wp303-console-attention",
+    "wp303-native-first-delivery"
+  ],
+  "keys": {
+    "completed": "wp303-linux-quality-prepare-case-admission-preparation",
+    "console": "wp303-console-attention",
+    "native": "wp303-native-first-delivery"
+  },
+  "ledger_revision": "b772ac53328d175486ff0c9da8f7bb6122fed9cd",
+  "observations": [
+    "2026-12-12T12:57:33.183+00:00",
+    "2026-12-12T13:26:59.073+00:00"
+  ],
+  "other_tasks": [
+    "issue15-natural-delivery",
+    "wp302-stopped-observer",
+    "wp303-linux-quality-prepare-case-runtime"
+  ],
+  "progress_sha256": "dc24914f173cf063da0f61ea435553def99c8a0db9ba6650f6392ea85904ead3",
+  "refusals": [
+    "absent",
+    "swapped",
+    "lost"
+  ],
+  "reports": {
+    "wp303-console-attention": {
+      "checkpoint": "fe819378ce555c90304668b984e1aa3025753ad6",
+      "cue": "源码退回、修订与独立核对",
+      "gap": [
+        "Store",
+        "旧 16 项未运行"
+      ],
+      "latest": "https://github.com/oowanghuan/ai-coding-template/blob/0cbaffee41657d11dc6c53795b618d6e1550e511/docs/v4/evidence/od14-resume-20261212/assignment-review.json",
+      "limits": [
+        "未知",
+        "模拟",
+        "Owner",
+        "成本",
+        "交期"
+      ],
+      "next": [
+        "Project Lead",
+        "非作者"
+      ],
+      "outcome": [
+        "分派前核对",
+        "已通过只读走查",
+        "7 组交互",
+        "32 处布局"
+      ],
+      "provenance": [
+        "wp303-console-attention",
+        "fe819378ce555c90304668b984e1aa3025753ad6",
+        "29、30、33",
+        "原 8 项验收标准"
+      ],
+      "state": "verified",
+      "steps": [
+        {
+          "links": [
+            "https://github.com/oowanghuan/ai-coding-template/commit/84d62a2c4622c6f4f178546b5a44e539028abbf1",
+            "https://github.com/oowanghuan/ai-coding-template/blob/bb7833bd789a7e18c9e8eec0eb686d3dd3438372/docs/v4/evidence/od14-resume-20261212/impact-initial-review.json"
+          ],
+          "step": "return",
+          "time": "2026-12-12T13:31:19.809294+00:00",
+          "tokens": [
+            "84d62a2c4622c6f4f178546b5a44e539028abbf1",
+            "REVISE",
+            "2026-12-12T13:31:19.809294+00:00",
+            "NOT_RUN",
+            "双供应商缺口",
+            "未进入浏览器执行"
+          ]
+        },
+        {
+          "links": [
+            "https://github.com/oowanghuan/ai-coding-template/commit/ed75cdfd9d88a891db671355f7d9f279ad53698f",
+            "https://github.com/oowanghuan/ai-coding-template/blob/bb7833bd789a7e18c9e8eec0eb686d3dd3438372/docs/v4/evidence/od14-resume-20261212/impact-source-review.json",
+            "https://github.com/oowanghuan/ai-coding-template/blob/ed75cdfd9d88a891db671355f7d9f279ad53698f/apps/resource-console/delivery-impact.js"
+          ],
+          "step": "correction",
+          "time": "2026-12-12T13:33:18.214462+00:00",
+          "tokens": [
+            "ed75cdfd9d88a891db671355f7d9f279ad53698f",
+            "GO_EXACT_OD14_IMPACT_SOURCE",
+            "2026-12-12T13:33:18.214462+00:00",
+            "按缺口 ID",
+            "双供应商缺口未变"
+          ]
+        },
+        {
+          "links": [
+            "https://github.com/oowanghuan/ai-coding-template/commit/ed75cdfd9d88a891db671355f7d9f279ad53698f",
+            "https://github.com/oowanghuan/ai-coding-template/blob/bb7833bd789a7e18c9e8eec0eb686d3dd3438372/docs/v4/evidence/od14-resume-20261212/impact-review.json",
+            "https://github.com/oowanghuan/ai-coding-template/blob/bb7833bd789a7e18c9e8eec0eb686d3dd3438372/docs/v4/evidence/od14-resume-20261212/impact-checks.json"
+          ],
+          "step": "verification",
+          "time": "2026-12-12T13:34:30.538760+00:00",
+          "tokens": [
+            "ed75cdfd9d88a891db671355f7d9f279ad53698f",
+            "GO_EXACT_OD14_PROPOSAL_IMPACT",
+            "2026-12-12T13:34:30.538760+00:00",
+            "7 组",
+            "14 处布局"
+          ]
+        },
+        {
+          "links": [
+            "https://github.com/oowanghuan/ai-coding-template/commit/fe819378ce555c90304668b984e1aa3025753ad6",
+            "https://github.com/oowanghuan/ai-coding-template/blob/0cbaffee41657d11dc6c53795b618d6e1550e511/docs/v4/evidence/od14-resume-20261212/assignment-review.json",
+            "https://github.com/oowanghuan/ai-coding-template/blob/0cbaffee41657d11dc6c53795b618d6e1550e511/docs/v4/evidence/od14-resume-20261212/assignment-checks.json"
+          ],
+          "step": "latest",
+          "time": "2026-12-12T14:16:56.073677+00:00",
+          "tokens": [
+            "fe819378ce555c90304668b984e1aa3025753ad6",
+            "GO_EXACT_OD14_PRE_ASSIGNMENT_REVIEW",
+            "2026-12-12T14:16:56.073677+00:00",
+            "只覆盖只读交互",
+            "未发生派工"
+          ]
+        }
+      ]
+    },
+    "wp303-native-first-delivery": {
+      "checkpoint": "a05b71f8fd3ed4aea01f6d2dad49fb9e66fe9925",
+      "cue": "24 项本地检查与首单阻塞",
+      "gap": [
+        "500ms",
+        "仍未通过",
+        "8d9e",
+        "双供应商交付待验"
+      ],
+      "latest": "https://github.com/oowanghuan/ai-coding-template/blob/7bd975bfcb3c6955c5a88e8369d8074d08a8f87c/docs/v4/evidence/guardian-canary-sender-validation-20261208/independent-result.json",
+      "limits": [
+        "未知",
+        "模拟",
+        "Owner",
+        "成本",
+        "交期"
+      ],
+      "next": [
+        "Project Lead",
+        "旧写者",
+        "Store",
+        "结果未明不得重放"
+      ],
+      "outcome": [
+        "24 项",
+        "首单仍受阻",
+        "未连接 Ubuntu"
+      ],
+      "provenance": [
+        "wp303-native-first-delivery",
+        "a05b71f8fd3ed4aea01f6d2dad49fb9e66fe9925",
+        "52、52、52",
+        "原 4 项验收标准"
+      ],
+      "state": "blocked",
+      "steps": [
+        {
+          "links": [
+            "https://github.com/oowanghuan/ai-coding-template/blob/7bd975bfcb3c6955c5a88e8369d8074d08a8f87c/docs/v4/evidence/guardian-canary-sender-validation-20261208/RESULT.json",
+            "https://github.com/oowanghuan/ai-coding-template/blob/7bd975bfcb3c6955c5a88e8369d8074d08a8f87c/docs/v4/evidence/guardian-canary-sender-validation-20261208/independent-result.json"
+          ],
+          "step": "local",
+          "tokens": [
+            "24",
+            "24 / 24",
+            "未运行真实守护进程或 SSH",
+            "7bd975bfcb3c6955c5a88e8369d8074d08a8f87c"
+          ]
+        },
+        {
+          "links": [
+            "https://github.com/oowanghuan/ai-coding-template/blob/7bd975bfcb3c6955c5a88e8369d8074d08a8f87c/docs/v4/evidence/guardian-canary-sender-validation-20261208/README.md",
+            "https://github.com/oowanghuan/ai-coding-template/blob/0cbaffee41657d11dc6c53795b618d6e1550e511/docs/v4/V4_WORK_PACKAGES.md"
+          ],
+          "step": "unresolved",
+          "tokens": [
+            "既往 SSH 失败不能确定当前是否在线",
+            "不能证明远端停止"
+          ]
+        }
+      ]
+    }
+  },
+  "returned": [
+    [
+      "wp303-console-attention",
+      "open",
+      "console-behavior"
+    ],
+    [
+      "wp303-console-attention",
+      "open",
+      "console-behavior"
+    ],
+    [
+      "wp303-native-first-delivery",
+      "blocked",
+      "native-lite-delivery"
+    ],
+    [
+      "wp303-console-attention",
+      "open",
+      "all"
+    ],
+    [
+      "wp303-console-attention",
+      "open",
+      "all"
+    ],
+    [
+      "wp303-native-first-delivery",
+      "open",
+      "all"
+    ]
+  ],
+  "screenshots": {
+    "front-history": [
+      1440,
+      960
+    ],
+    "front-summary": [
+      1440,
+      960
+    ],
+    "mobile-front": [
+      390,
+      844
+    ],
+    "mobile-history": [
+      390,
+      844
+    ],
+    "narrow-blockers": [
+      320,
+      760
+    ],
+    "narrow-native": [
+      320,
+      760
+    ],
+    "narrow-sources": [
+      320,
+      760
+    ],
+    "native-blocked": [
+      1440,
+      960
+    ],
+    "plan-cues": [
+      1440,
+      960
+    ]
+  },
+  "seen": [
+    [
+      "wp303-console-attention",
+      "verified"
+    ],
+    [
+      "wp303-console-attention",
+      "verified"
+    ],
+    [
+      "wp303-native-first-delivery",
+      "blocked"
+    ],
+    [
+      "wp303-console-attention",
+      "verified"
+    ],
+    [
+      "wp303-native-first-delivery",
+      "blocked"
+    ],
+    [
+      "wp303-console-attention",
+      "verified"
+    ],
+    [
+      "wp303-console-attention",
+      "verified"
+    ],
+    [
+      "wp303-native-first-delivery",
+      "blocked"
+    ],
+    [
+      "wp303-console-attention",
+      "verified"
+    ],
+    [
+      "wp303-native-first-delivery",
+      "blocked"
+    ],
+    [
+      "wp303-console-attention",
+      "verified"
+    ],
+    [
+      "wp303-console-attention",
+      "verified"
+    ],
+    [
+      "wp303-native-first-delivery",
+      "blocked"
+    ]
+  ],
+  "snapshot_sha256": "ddfa21124a2434b30683a4fcbb269a68cbf6f94a3062ffd11c4fb29e8000fea6",
+  "source_links": [
+    "https://github.com/oowanghuan/ai-coding-template/blob/b772ac53328d175486ff0c9da8f7bb6122fed9cd/docs/v4/V4_WORK_PACKAGES.md",
+    "https://github.com/oowanghuan/ai-coding-template/blob/1b3c16e7b14dc74b137c45874defd31b97f9e5f0/docs/v4/V4_WORK_PACKAGES.md",
+    "https://github.com/oowanghuan/ai-coding-template/blob/0cbaffee41657d11dc6c53795b618d6e1550e511/docs/v4/V4_WORK_PACKAGES.md"
+  ],
+  "source_tokens": [
+    "b772ac53328d175486ff0c9da8f7bb6122fed9cd",
+    "1b3c16e7b14dc74b137c45874defd31b97f9e5f0",
+    "2026-12-12T12:57:33.183+00:00",
+    "2026-12-12T13:26:59.073+00:00",
+    "0cbaffee41657d11dc6c53795b618d6e1550e511"
+  ],
+  "sources": [
+    "wp303-console-attention",
+    "wp303-native-first-delivery",
+    "wp303-console-attention",
+    "wp303-native-first-delivery",
+    "wp303-console-attention",
+    "wp303-native-first-delivery"
+  ]
+}

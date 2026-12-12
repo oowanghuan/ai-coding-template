@@ -1,0 +1,50 @@
+{
+  "format": "fixed-guardian-independent-source-review/1",
+  "reviewer": "/root/guardian_independent_review",
+  "decision": "REVISE_EXACT_SOURCE",
+  "reviewed_at": "2026-12-08T05:49:03.311818+00:00",
+  "source_manifest_sha256": "e1c788faad85a5f97a5d46d4bbc84d5f33e04be41003088a4940afc694bd19b8",
+  "source_files": {
+    "BASELINE.json": "6d65cb794f096be07bf71bee978427838322316020ebbbf01b8ef3696c914249",
+    "README.md": "c17e18ce650a1687e8805d0fb401a3544e2b0bc86e7eb23e15dc1c3e88858a31",
+    "SOURCE.json": "f616e770a8baf70345cc4e19a3c0dc10bad93333628d5092240a52ffb69ca5cb",
+    "TEST-METHODS.json": "adcc1398b062c8345c0c1e3b68026bd8ba908b7429ac758730d7603cdffefa81",
+    "diffs/expense_checker_launcher.py.diff": "e684b2135aea209f4722de126ef60eee632620a1d220948bb55656497e5a6ba3",
+    "diffs/expense_checker_single.py.diff": "841a8dc83ff836da37e0691dc8825d7439984b714e1f985f0a88252d4172a600",
+    "diffs/native_check_driver.py.diff": "a96145b52532537297b2339ba3b5f3ce6505efda3d6d7b28b78bed5211c9d4bb",
+    "diffs/native_check_result.py.diff": "875c5cdfc132467feedce214284d43a4d66b8a5aef5b81295ec2fbda8c02b9fb",
+    "framework/lite/native_check_driver.py": "e4ad957076d266a67d94eb800448de1e778ee4bb1d8226335446779c8a8732f3",
+    "framework/lite/native_check_result.py": "8d3e3a84538e9d4d98e1dd8b7488212d8ff86abd85a6676a988e13bb3f66dae6",
+    "framework/quality/expense_checker_launcher.py": "4a89f5dd4a8e1ad1a8139c35d583d031cc62d17777304488cea094e560b919ed",
+    "framework/quality/expense_checker_single.py": "66cad142de6feb05acc2b9db0d83c41564bd49a504c7f7aa9b5b754c8a82343e",
+    "tests/quality/test_expense_checker_guardian.py": "fd42e0f584f7ff1a0ccf316b43c9bca242592000055a55bfa33e4d0527a01108"
+  },
+  "prepared_methods": 29,
+  "candidate_imported": false,
+  "candidate_executed": false,
+  "ssh": false,
+  "runtime_admission": false,
+  "actual_parent_death_fixed": false,
+  "findings": [
+    {
+      "id": "GUARD-STRICT-01",
+      "severity": "medium",
+      "file": "framework/quality/expense_checker_single.py",
+      "function": "validate_guardian",
+      "issue": "Python object equality accepts bool/integer substitutions in nested original identity records. intent.child.namespace_pid=True compares equal to original namespace_pid=1 after consistent raw hash/reference updates. Equivalent nested fields in fork/ready/observed also use dict equality.",
+      "evidence": "Static source predicate intent[child]==child and fork/ready/observed==dict; no candidate call was executed.",
+      "required_change": "Compare canonical JSON or strictly validate complete nested record types before equality; prepare valid-hash nested bool substitution negative test. Preserve frozen r2 bytes and submit successor source."
+    }
+  ],
+  "positive_scope": [
+    "Fixed parent/init pidfds, exclusive pre-fork conditional stop intent, before-release readiness barrier.",
+    "Observed parent death signals original init before result-record I/O; old500ms criterion not weakened.",
+    "Candidate receives no guardian endpoints; guardian FD closure excludes gate/streams.",
+    "Failed/unknown guardian outcomes cannot be normal case completion; original v2 schemas remain explicit."
+  ],
+  "limitations": [
+    "SOURCE only;29 prepared methods NOT_RUN.",
+    "No actual guardian, fork, pidfd, namespace, SSH or checker effects observed.",
+    "Exact isolated harness/runtime review remains required even after source revision."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "format": "v4-independent-original-write-continuation-review/1",
+  "decision": "GO_EXACT_ORIGINAL_TARGET_FIRST_WRITE_AND_TEMP_CLEANUP",
+  "reviewer": "guardian_independent_review",
+  "reviewed_at": "2026-12-08T16:16:53.398385+00:00",
+  "original_operation": "operation-management-original-task-20261208.json",
+  "continuation_plan_sha256": "eb467ac8875981c7d5375b34e4c443d32d7a20e2015eff0ca3ac2f7fcd16041d",
+  "failure_reconciliation_sha256": "d4fbc10eb45a9d592f32cc99d53073710a9ae71c9661be252b804db944bcae5f",
+  "original_output_review_sha256": "7343139f18ebd42272972d471c8e863fddc1d4a0ae99f3b3086bced3d946c173",
+  "original_template_review_sha256": "e93e6789e15d006b05886989ea0774aabb74e940468e3774a598de574f3da5a4",
+  "exact_records": {
+    "docs/v4/V4_WORK_PACKAGES.md": {
+      "inode": 2405463,
+      "device": 16777232,
+      "mode": 420,
+      "nlink": 1,
+      "bytes": 456753,
+      "sha256": "68b1ac8f0d8a3040d0ae544e2c228f4c55fce16892555922f09d71bf8198df89"
+    },
+    "docs/v4/V4_WORK_PACKAGES.md.management-registration.tmp": {
+      "inode": 180730503,
+      "device": 16777232,
+      "mode": 384,
+      "nlink": 1,
+      "bytes": 459959,
+      "sha256": "11b7c168675ffa309f038c3a8dc9721460a7643eec37ff29fc31e9c51c2e2d8e"
+    }
+  },
+  "observations": [
+    "Independently observed original target still regular/nonlink/nlink1, inode2405463/dev16777232,mode0644,456753 bytes and original68b1 hash. Original temporary inode180730503/dev16777232,mode0600,459959 bytes and exact11b7 prepared hash.",
+    "Actual umask mismatch failure retained; no target replace/add/commit occurred according to original recorded phase, current target and HEAD remain original. No chmod, umask change, replacement temp or new identity proposed.",
+    "Continuation plan uses O_RDWR|O_NOFOLLOW on the existing original target and confirms descriptor identity before exact first target write. Original poll.lock and same-session/CAS/known-state checks remain required.",
+    "In-place write is not atomic replacement; its limited admission relies on original exclusive writer/lock and original before bytes/capture. A partial or unknown outcome must stop at original operation, with no automatic rollback or retry.",
+    "Only after fsync/readback confirms exact original inode/mode and approved after bytes may the exact preexisting temporary inode/hash be unlinked, with intent and absence observation. All other original publication constraints unchanged."
+  ],
+  "admitted_scope": "First original target content write plus known original temporary-file cleanup, then the already reviewed original Git/Issue once-only sequence. No second operation/publication identity, new path, permission change, authority/acceptance change or candidate host import.",
+  "required_before_effect": [
+    "Under original lock recheck target/temp exact identities/fullbytes and expected HEAD/remote/index; no other working change.",
+    "Persist first-target-write intent and validate fd dev/inode/mode/nlink and beforebytes before write; preserve same fd/mode through write/truncate/fsync and exact readback.",
+    "On any error retain original operation and evidence; no silent retry/rollback/replacement."
+  ]
+}

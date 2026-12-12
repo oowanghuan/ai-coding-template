@@ -1,0 +1,59 @@
+{
+  "format": "v4-od14-goal-audit-independent-result/1",
+  "reviewed_at": "2026-12-12T09:35:13.009036+00:00",
+  "reviewer": "browser_package, non-author of WP-004 source, tests and execution package",
+  "decision": "GO_EXACT_OD14_GOAL_AUDIT_OFFLINE_CONTRACTS",
+  "subject_sha": "b106d39b777e0a550a69e8cf02cca12f70501abc",
+  "controller_sha256": "f8ad1075390617fde58b29ccd8e4e4956ecfc527f3e390fd7628a5062a5013c8",
+  "candidate_sha256": "7e90ead577fe6a338b3f78911730f7110eaad9a3c41af967bc4ee052597ef1d7",
+  "input_manifest_sha256": "ececf589a54efb16afc01b47f97c29319562ee561720df5f3e1f8229d2efec80",
+  "package_manifest_sha256": "aa3f6a68e57ff1f276fcebac43e4ee4538c0a100cdadb6e2b65ba97a422b3c99",
+  "independent_preexecution_review_sha256": "cbbc84b4e8f6ada78dd013f0d7c4c6982e838cef9304552413d2960a2ff87726",
+  "runs": {
+    "author": {
+      "methods": 195,
+      "passed": 195,
+      "preflight_count": 38,
+      "journal_sha256": "8b50db1828db5fa3eb9b7f416c6c21e5cbc1bce9d387ebf92ce839b116b17d74",
+      "raw_stdout_sha256": "68e91870c1953601bce45121f3456d39a4d40940eebb33881ff426dda6046625",
+      "archive_sha256": "4b91d8843f482eccc7a1710a4146434881121a55d4e19d4569407eadafa8c8d7",
+      "raw_stderr_bytes": 0,
+      "started_at": "2026-12-12T09:34:24.548039+00:00",
+      "finished_at": "2026-12-12T09:34:26.370285+00:00",
+      "steps": 20,
+      "cleanup_confirmed": true
+    },
+    "independent": {
+      "methods": 195,
+      "passed": 195,
+      "preflight_count": 38,
+      "journal_sha256": "10b9d17e14c7810b5fa3078451f7f3531d9f175ef17b58036340fe2cb732321d",
+      "raw_stdout_sha256": "68e91870c1953601bce45121f3456d39a4d40940eebb33881ff426dda6046625",
+      "archive_sha256": "4b91d8843f482eccc7a1710a4146434881121a55d4e19d4569407eadafa8c8d7",
+      "raw_stderr_bytes": 0,
+      "started_at": "2026-12-12T09:34:43.413538+00:00",
+      "finished_at": "2026-12-12T09:34:45.233919+00:00",
+      "steps": 20,
+      "cleanup_confirmed": true
+    }
+  },
+  "unique_methods": 195,
+  "suite_classes": 18,
+  "coverage": {
+    "original_regression_including_two_revised_expectations": 155,
+    "goal_reconciliation": 31,
+    "goal_audit": 9
+  },
+  "checks": [
+    "Independently reconstructed the patch and the two ledger objects from pinned Git sources. Both complete ledger and fragment hashes and semantic task bases agree. The former 32-reference cap was too small for 89 goal references and 56 console references. The revised cap of 128 is separate from the 32-task cap.",
+    "Verified both one-shot runs against the precise contract, matching all 195 method identifiers and 38 preflight observations per role. There are no input subdirectories, so the per-child-directory check has no entries. All tests passed without failures, errors, skips or unexpected outcomes. Both attach exits were 0 and stderr was empty.",
+    "Compared the complete 33-file manifest, both archived inputs, per-command stdout and stderr hashes, parsed receipts and journals. The two runs have different operation nonces, derived images, seed IDs, test container IDs and timestamps. Matching test output hashes describe two deterministic runs of the same cases.",
+    "Observed network disabled, unprivileged UID/GID 65534, read-only root and input, no host mounts or ports, 1 CPU, 512 MiB and 64 PID limits. All 16 API guard and 10 audit counters were zero. No denied writes. The original owned containers were observed stopped and removal commands succeeded for both containers and each derived image. No separate post-removal absence check.",
+    "Verified fake-only paused, running, dependency, review, missing evidence, zero-ready, due-condition deduplication, quota, binding and acceptance controls. No live IPC or real GitHub actions were attempted by candidate code."
+  ],
+  "limits": [
+    "No live installation, deployment, rollback, production authority or additional execution slot is approved by this decision.",
+    "No natural idle wakeup, continuous unattended delivery, real quota exhaustion/recovery, provider run, Lite or S15 acceptance.",
+    "Ledger references remain declared evidence until independently matched to execution and deliverables."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "source_sha": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
+  "manifest_sha256": "06db1d266cea00b3b43e5652d3366a8b813c91d8fef4a01395f8ea403c5c3c18",
+  "preflight_format": "v4-linux-browser-container-preflight/1",
+  "final_format": "v4-linux-browser-journey/1",
+  "unit_test_count": 11,
+  "unit_passed": 11,
+  "unit_nonpassing_counts_must_be_zero": [
+    "failures",
+    "errors",
+    "skipped",
+    "expected_failures",
+    "unexpected_successes"
+  ],
+  "passed": 2,
+  "failed": 0,
+  "case_names": [
+    "product_native_document_delivery",
+    "product_clean_restart_preserves_original_delivery"
+  ],
+  "required_true": [
+    "cleanup_confirmed",
+    "input_hashes_unchanged",
+    "browser_execution",
+    "http_execution",
+    "fixture_actual_execution"
+  ],
+  "required_false": [
+    "provider_live",
+    "engineering_accepted",
+    "quality_verified",
+    "chromium_inner_sandbox_enabled"
+  ],
+  "screenshot": {
+    "container_path": "/tmp/product-exported.png",
+    "maximum_bytes": 2097152,
+    "hash": "must equal exact final report screenshot.sha256",
+    "copy_when": "exact owned container stopped, before removal; preserve failure if missing"
+  },
+  "stdout_line_bounds": {
+    "original_evidence": 1048576,
+    "final_report": 262144,
+    "maximum_expected_evidence_lines": 3
+  },
+  "runtime_performed_by_preparer": false,
+  "scope": "native synthetic product front section; not physical Ubuntu admission, provider execution, independent quality acceptance or full Lite delivery"
+}

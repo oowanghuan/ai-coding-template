@@ -1,0 +1,47 @@
+{
+  "format": "v4-od14-readonly-result-review/1",
+  "decision": "GO_EXACT_OD14_READONLY_DELIVERY_SNAPSHOT",
+  "reviewed_at": "2026-12-12T09:44:35.913186+00:00",
+  "reviewer": "Non-author product and Chromium reviewer browser_review",
+  "source_commit": "53bc38a5b7d76a4640fe489f3582dddc349ca9f2",
+  "ledger_revision": "ef2536c9a8bc88744208e1cbdaae5bcfa54b73ab",
+  "ledger_sha256": "f44a81ed346936c6fe7b7f43ca8d3bbae7b3f24bb31c854b47a6a16e6b57fd85",
+  "snapshot_sha256": "f63070f1ae705e6385953a78e709ae7e6d706694eb630f1cab09eb2e6eca9079",
+  "task_basis_sha256": "2c3cfdd7f4a63b8a5cb627474a4a6a8a5bebfc7473f9d75a867c1b4b34277c65",
+  "source_review_sha256": "2ed9ecbc4b366220915cef56c558e73afb80b6bd5f129c70f8805817213b5f73",
+  "preexecution_review_sha256": "2f12f2faa44818da5fa46930dc5554b3a1787160d776f8b516fbba6b3e3bf6cb",
+  "input_manifest_sha256": "4e781ee75d6249d59c44be87af6e26631920e42238cb82ecd41f86673e697f29",
+  "controller_sha256": "4bd4cb80c114a45ead461882f66f0f892c917b6915382e38ed248d533880da2e",
+  "role_journal_sha256": {
+    "author": "77905eee28ef5d16f78c12633f02ffc15ababf0a1fe2b38dcd8ca4f34c7aea0b",
+    "independent": "0418e481d7ea78cc6da90ab86b74fe08089fedb03adc557edb0d0e5239005ec1"
+  },
+  "both_stdout_sha256": "a9322f687956ad3c6b86e503f3fe0ccd0483bd99008331a5bc0150f703eb5bd4",
+  "screenshots": {
+    "desktop": "e69146a31e8f79bc71e20c092c60eb76f422dc85f5a4f7544633b32b2a00571b",
+    "mobile": "ef90e865ebe02e1ae544db5233483bd2ed12b39a74bf4f09a43a82f83ad62149",
+    "narrow": "1d11e7e9f7b02d709b2c56f92114067fa8d9458b6e77dd77422abbc685aa5944",
+    "refused": "9059d9baf0a07882d568f5a9efbda8f2621fef0ed71472332da3ec096a76b7e8"
+  },
+  "groups": [
+    "fixed_ledger_identity_and_local_links",
+    "keyboard_open_and_four_task_filters",
+    "narrow_projection_and_expanded_sections",
+    "absent_and_replaced_snapshot_refused"
+  ],
+  "observations": [
+    "All five input files match the source commit. The 92171-byte excerpt matches the original ledger. Confirmed both time-sensitive corrections from Advisor 7649316516 by direct inspection of the original ledger and by expanding each affected row in Chromium.",
+    "Author and independent controllers exited 0. Distinct run and derived image identities. Each passed 39 preflight controls and the same four Chromium 156.0.8078.4 groups. Verified all raw command digests. Identical attached outputs and four screenshots. Stopped objects and successful removal commands observed.",
+    "Eleven Tab presses reached the first blocker. Enter opened and closed its detail. Four filters returned 5 open, 4 blocked, 27 locally done and 32 total. Both missing and revision-substituted data fixtures hid project content. No unexpected requests, DOM storage changes, downloads, popups or page errors observed.",
+    "Inspected desktop, mobile, narrow and refusal captures. Read-only status, simulation label and limited acceptance are visible. No horizontal overflow across eight observations including expanded 320px rows."
+  ],
+  "followup": [
+    "Use a compact human-readable observation time above the full revision and avoid splitting the timestamp on narrow screens.",
+    "Prioritize the current real project action and show minimum unblock actions in the right column instead of repeating task names. Keep simulation and prior evidence clearly separate."
+  ],
+  "blocking_findings": [],
+  "limitations": [
+    "Trusted fixed file bundle only. Snapshot object hashing cannot authenticate arbitrary replacement scripts. Reads are historical, with freshness checked on page load. No live synchronization, write path, Worker or Gate execution.",
+    "Local link destinations checked in Git, not opened by these tests. No general accessibility assessment, attention16, full OD14, WP303, Lite or S15 acceptance. The superseded package was never run."
+  ]
+}

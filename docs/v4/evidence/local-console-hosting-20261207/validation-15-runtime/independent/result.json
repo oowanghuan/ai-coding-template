@@ -1,0 +1,110 @@
+{
+  "browser_execution": false,
+  "captured_stderr": "/input/hosting.py:120: SyntaxWarning: invalid escape sequence '\\-'\n  if (not re.fullmatch('[A-Za-z0-9_.\\-/]{1,512}', name)\n",
+  "captured_stdout": "",
+  "cleanup_confirmed": true,
+  "elapsed_seconds": 0.03,
+  "engineering_accepted": false,
+  "errors": 0,
+  "execution_admitted": false,
+  "expected_failures": 0,
+  "failed": 0,
+  "fixture_actual_execution": false,
+  "format": "v4-hosting-validation/1",
+  "generic_worker_admitted": false,
+  "http_execution": false,
+  "input_hashes_unchanged": true,
+  "installation_performed": false,
+  "passed": 15,
+  "provider_live": false,
+  "raw_failure_tracebacks": [],
+  "raw_failure_tracebacks_truncated": false,
+  "raw_output_limit_bytes_per_stream": 16384,
+  "remaining_children_gone": true,
+  "skipped": 0,
+  "source_scope": "fixed_hosting_proxy_and_guards",
+  "source_sha": "hosting-R4-reuseaddr-SOURCE",
+  "stderr_sha256": "ded708197dac0894ab387515f9330a37878e7e54721254c97e4f4ce10bba3b8c",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "temporary_fixture_cleanup": true,
+  "test_count": 15,
+  "unexpected_successes": 0,
+  "unit_cases": [
+    {
+      "name": "test_loopback_proxy.ProxyTests.test_arbitrary_routes_and_oversized_bodies_are_rejected",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_loopback_proxy.ProxyTests.test_exact_origin_capability_and_body_are_forwarded_without_new_route",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_loopback_proxy.ProxyTests.test_foreign_null_origin_wrong_capability_and_duplicate_headers_rejected",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_loopback_proxy.ProxyTests.test_forward_timeout_preserves_unknown_and_never_retries",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_loopback_proxy.ProxyTests.test_intent_precedes_forward_and_delivery_is_transport_only",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_loopback_proxy.ProxyTests.test_post_forward_browser_disconnect_preserves_unknown",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_loopback_proxy.ProxyTests.test_read_only_disconnect_does_not_claim_mutation_or_poison_next_request",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_loopback_proxy.ProxyTests.test_response_rejects_cookie_redirect_duplicate_and_body_mismatch",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_loopback_proxy.ProxyTests.test_time_wait_reuse_only_and_active_listener_conflict_closes_without_fallback",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_loopback_proxy.ProxyTests.test_unrelated_localhost_cookies_and_proxy_credentials_never_cross_boundary",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_hosting_contract.HostingContractTests.test_runpy_extra_arguments_are_rejected_before_reading_startup_input",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_hosting_contract.HostingContractTests.test_runpy_passes_exact_serve_argv_zero_before_reading_startup_input",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_hosting_contract.HostingContractTests.test_seed_identity_and_nonce_changes_never_become_new_originals",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_hosting_contract.HostingContractTests.test_seed_observation_retains_each_stage_and_same_original_identity",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_hosting_contract.HostingContractTests.test_seed_started_after_initial_observation_fails_before_or_after_commit",
+      "outcome": "passed",
+      "passed": true
+    }
+  ],
+  "worker_execution_scope": "none"
+}

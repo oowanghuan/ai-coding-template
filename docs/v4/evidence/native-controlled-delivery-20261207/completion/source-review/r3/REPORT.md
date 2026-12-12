@@ -1,0 +1,5 @@
+R3 exact SOURCE GO; prior R2 report and Git commit 3928b02 remain unchanged.
+
+The two-file delta requires the current original invocation to remain exited with an integer zero exit code and the captured invocation/binding/intent/stdout/stderr hashes before each new write. A new prepared negative changes the original invocation record to outcome_unknown and directly invokes collect; it must refuse with unchanged Store bytes. Existing completed historical receipt replay is not subject to a new execution grant.
+
+All ten final files match the recorded hashes. Twenty-three new Python methods, thirteen retained facade methods and six new JS cases remain NOT_RUN. No candidate import or execution occurred. CMP-R1 persistence/rebind protections and original Store/receipt/restore bindings remain intact. Trusted recovery observer and actual protected checker/domain admission remain external prerequisites; this SOURCE GO is not runtime approval, a writer-stop proof, engineering acceptance or website completion.

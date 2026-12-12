@@ -1,0 +1,109 @@
+{
+  "run_id": "20261204T042504553122Z",
+  "started_at": "2026-12-04T04:25:04.553950+00:00",
+  "trigger": "com.ai-coding-template.v4.project-lead",
+  "status": "waiting",
+  "mode": "read_notify_and_reviewed_reply",
+  "runner_sha256": "0254ed1990984f5c2da5ae2e224056e1b7d8d54e2130338a0b6bd7811117e918",
+  "notification_bridge_sha256": "f2e399049a093737d653d83c5807a56cb09a318f078b1abcc939557fd819fa7b",
+  "processed": 0,
+  "waiting": [
+    {
+      "continuation": {
+        "state": "queued",
+        "event": "v4-continue:25432ec04c82ba4ee3e3023e90c79abe066b920de432146ccd2406279a1ff913",
+        "reason": "thread busy after add; no start"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "step": "identity_verified",
+      "at": "2026-12-04T04:25:05.448768+00:00"
+    },
+    {
+      "step": "issue_read",
+      "at": "2026-12-04T04:25:06.005309+00:00"
+    },
+    {
+      "step": "pending_selected",
+      "at": "2026-12-04T04:25:07.527468+00:00"
+    },
+    {
+      "step": "remote_head_verified",
+      "at": "2026-12-04T04:25:08.064073+00:00"
+    },
+    {
+      "step": "journals_reconciled",
+      "at": "2026-12-04T04:25:08.126415+00:00"
+    },
+    {
+      "step": "task_state_checked",
+      "at": "2026-12-04T04:25:11.176639+00:00"
+    },
+    {
+      "step": "continuation_checked",
+      "at": "2026-12-04T04:25:17.032139+00:00"
+    },
+    {
+      "step": "complete",
+      "at": "2026-12-04T04:25:17.036597+00:00"
+    }
+  ],
+  "last_successful_step": "complete",
+  "comments_read": 153,
+  "pending": 0,
+  "review_audit": {
+    "unhandled": [],
+    "unclassified_role_mentions": []
+  },
+  "owner_decisions_seen": 2,
+  "remote_head": "1fbe382a2ffce858f15ba1769e3068054e589f96",
+  "work_state": {
+    "state": "observed",
+    "observed_at": "2026-12-04T04:25:08.129145+00:00",
+    "source_head": "d99e785764d64c8e788481dd9fbcfec3eeb2d962",
+    "document_sha256": "d17cc08f579a360e7f587bd009004d1becfcc977c27ba5ac595619a26fa98015",
+    "tasks": {
+      "ready": [
+        "wp303-quality-handoff"
+      ],
+      "blocked": [
+        {
+          "id": "issue15-natural-delivery",
+          "reason": "Project Lead: fixed runtime deployed; await genuine independent task delivery across natural idle pulses, not foreground status reports",
+          "owner": "Project Lead"
+        },
+        {
+          "id": "wp302-stopped-observer",
+          "reason": "Project Lead: actual post-spawn sealed execution domain is not admitted; B probe alone is not native admission",
+          "owner": "Project Lead"
+        },
+        {
+          "id": "wp303-native-first-delivery",
+          "reason": "Project Lead/Owner: real-provider launcher admission and independent resources required; ordinary frontend development remains authorized",
+          "owner": "Project Lead"
+        },
+        {
+          "id": "wp303-quality-cli",
+          "reason": "dependencies not done: wp303-quality-handoff",
+          "owner": "Project Lead"
+        }
+      ],
+      "done": [
+        "issue15-exact-candidate",
+        "wp302-pre-spawn-cancellation",
+        "wp303-document-export"
+      ],
+      "all_done": false
+    },
+    "activation_blockers": [],
+    "note": "Task inspection is not activation, model ACK, execution or acceptance"
+  },
+  "continuation": {
+    "state": "queued",
+    "event": "v4-continue:25432ec04c82ba4ee3e3023e90c79abe066b920de432146ccd2406279a1ff913",
+    "reason": "thread busy after add; no start"
+  },
+  "finished_at": "2026-12-04T04:25:17.042886+00:00"
+}

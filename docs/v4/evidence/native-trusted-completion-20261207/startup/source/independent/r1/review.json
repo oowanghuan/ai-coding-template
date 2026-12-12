@@ -1,0 +1,35 @@
+{
+  "format": "v4-independent-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "GO_SOURCE_ONLY",
+  "source_manifest_sha256": "ef53619d2c8f0096a573d6cccc430056a4bd0041bb68feaca648650b3f4ae884",
+  "base_commit": "77de25a32da7c4f906cc8620e3d4bf331c729a83",
+  "files": {
+    "framework/lite/native_startup.py": {
+      "sha256": "4272110faaa4408540908920994f925784a13c35971e3a2e77a93740035f0d4c",
+      "size": 12869
+    },
+    "tests/console/test_native_startup.py": {
+      "sha256": "7adf3c88fecfb7def9115c4f638e70bbb33950bc3a62a428db4d2896b5919112",
+      "size": 13429
+    }
+  },
+  "prepared_methods": 14,
+  "executed_methods": 0,
+  "candidate_imported": false,
+  "findings": [],
+  "scope": "Fixed native installed project uses original register-initial-budget/register-worker/enable-lifecycle Store requests under original installation lifecycle lock. No task grant/process/HTTP/provider startup.",
+  "observations": [
+    "Exact setup/installation Store ID, canonical request/observation bytes and three consecutive original CAS/operation IDs are bound.",
+    "Original initial state is required only for first startup; committed installation recovery does not overwrite live Store.",
+    "Requests/observation and each intent are durable before the corresponding Store.change. Unknown attempted operation without exact committed receipt is never resent.",
+    "Lost committed replies may adopt only original action/actor/intent/revision receipt, then send only remaining original requests with their unchanged CAS.",
+    "Completed history is exact and does not reset exhausted budget, heartbeat, authentication or current readiness; read path cannot initialize or repair partial history.",
+    "Partial folder, malformed/linked/FIFO original files, changed input and missing result under completed history fail closed."
+  ],
+  "limitations": [
+    "Pins/decision_ref/evidence_refs are correlation, not authentication or actual quota/login proof. Trusted runtime must supply original authorized resource observations and decision.",
+    "Returned worker/selection are metadata only; current_readiness is not_observed, execution_authorized and worker_started false, no task grants.",
+    "14 methods prepared NOT_RUN; future exact isolated owned Git/Store tests and actual deployment admission remain separate."
+  ]
+}

@@ -1,0 +1,1455 @@
+{
+  "format": "v4-worker-setup-runtime/1",
+  "role": "author",
+  "started_at": "2026-12-06T21:59:32.044818+00:00",
+  "controller_sha256": "8b41178d010174ca63a17506609d6fc68d8525a5a76fd464492168241dadb259",
+  "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "manifest_sha256": "6a1f6de2b92cf0affff61aa46b2b205b3936ff5dce6221b13a18c732652412d6",
+  "inputs": {
+    "format": "v4-worker-setup-inputs/1",
+    "sha256": {
+      "container-preflight.py": "c52fdc3394589b406c5c0a4ef864c48c5e37f39c6c1b6fc890bdbe7c57c6d370",
+      "readonly-sentinel.txt": "78f7a4b6af2dc41e033369bad01e342bb6fca8f1c12dbdd6351debecf5f50f90",
+      "source/framework/local/node_setup.py": "912db6c56a6112d9dd5825aade43aa9f1e87442e93fb4867939d5e59b8c889eb",
+      "source/scripts/v4_worker_setup.py": "08251ce41a14ec81ebaf619c10a903d6874398cb67c3ea4eeec1c9481126bde1",
+      "source/tests/onboarding/test_node_setup.py": "392465e171ae8668bf3cea36ab67f39e4f3f8a1d2b24787654111209bedb8725",
+      "worker-setup-harness.py": "c0e8e5b4054794e59fb3fa43831c761a9cb3cccb04b11dc4898736702a34fa1d"
+    }
+  },
+  "state": "tests_observed",
+  "steps": [
+    {
+      "index": 0,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "image",
+        "inspect",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:32.047277+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "create",
+        "--name",
+        "v4-worker-setup-ambiguity-20261207-author-input",
+        "--label",
+        "v4.operation=v4-worker-setup-ambiguity-20261207-author-input",
+        "--label",
+        "v4.setup.nonce=065e1d21556d46a2b86198d3d96066dc",
+        "--pull=never",
+        "--network=none",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:32.126331+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "dcce48623efb0780cbb74062c0fc240ff1e5266169a8859e801e6733381b93d1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "inspect",
+        "9ca425ab063a0b3d875a73d93d2e07c4ee6aa9b6814044ffe276e6ef664224fe"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:32.592015+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "844fd18d046737e80e733401c2d93ba3d871364847fe6e8a32f1c2c75bf08a74",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "cp",
+        "-",
+        "9ca425ab063a0b3d875a73d93d2e07c4ee6aa9b6814044ffe276e6ef664224fe:/"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:32.614200+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "inspect",
+        "9ca425ab063a0b3d875a73d93d2e07c4ee6aa9b6814044ffe276e6ef664224fe"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:32.640908+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "844fd18d046737e80e733401c2d93ba3d871364847fe6e8a32f1c2c75bf08a74",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "diff",
+        "9ca425ab063a0b3d875a73d93d2e07c4ee6aa9b6814044ffe276e6ef664224fe"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:32.659874+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "3c4d60f10a1e29ae952fcf216c8a1a645b016856e24f0e379bda366229443800",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 6,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "commit",
+        "9ca425ab063a0b3d875a73d93d2e07c4ee6aa9b6814044ffe276e6ef664224fe"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:33.032144+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "b7deb9f6ef08a583bc7ca338c73534e79a8b1342440543c28edc97f60d519c6a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 7,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "image",
+        "inspect",
+        "sha256:6ed5dbae7d09d5ec5513f9ba660293e863ca0eddc8c036cc7f625490745040d6"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:34.189129+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "2efa4ccb4fea25b61850b3b0e946f5b1353a18a47b69917d31bca66e23a1bbc8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 8,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "inspect",
+        "9ca425ab063a0b3d875a73d93d2e07c4ee6aa9b6814044ffe276e6ef664224fe"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:34.220229+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "844fd18d046737e80e733401c2d93ba3d871364847fe6e8a32f1c2c75bf08a74",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 9,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "create",
+        "--name",
+        "v4-worker-setup-ambiguity-20261207-author",
+        "--label",
+        "v4.operation=v4-worker-setup-ambiguity-20261207-author",
+        "--pull=never",
+        "--label",
+        "v4.setup.nonce=065e1d21556d46a2b86198d3d96066dc",
+        "--network=none",
+        "--read-only",
+        "--user",
+        "65534:65534",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=64",
+        "--memory=512m",
+        "--memory-swap=512m",
+        "--cpus=1",
+        "--shm-size=64m",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777",
+        "--hostname",
+        "v4-worker-setup",
+        "--workdir",
+        "/tmp",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "--env",
+        "PATH=/usr/bin:/bin",
+        "--env",
+        "HOME=/tmp/home",
+        "--env",
+        "TMPDIR=/tmp",
+        "--env",
+        "LANG=C.UTF-8",
+        "--env",
+        "LC_ALL=C.UTF-8",
+        "--env",
+        "HOSTNAME=v4-worker-setup",
+        "--env",
+        "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright",
+        "--env",
+        "PYTHONUNBUFFERED=1",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONNOUSERSITE=1",
+        "sha256:6ed5dbae7d09d5ec5513f9ba660293e863ca0eddc8c036cc7f625490745040d6",
+        "-I",
+        "-B",
+        "/input/container-preflight.py",
+        "6a1f6de2b92cf0affff61aa46b2b205b3936ff5dce6221b13a18c732652412d6"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:34.239892+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "d8118332fce546ce52cc1a432b75b34025c3712d2b075177f4d6df584cfb351b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 10,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "inspect",
+        "c1ecb524b368e047b83feffc7fbc0f8fc24d380c43e9680b7067c65e7e0ffdd0"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:34.278640+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "9b728ad47a78bfb6e5ed77c21203d45d250e842f2b8c49467141416d64fefe3f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 11,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "inspect",
+        "c1ecb524b368e047b83feffc7fbc0f8fc24d380c43e9680b7067c65e7e0ffdd0"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:34.300202+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "9b728ad47a78bfb6e5ed77c21203d45d250e842f2b8c49467141416d64fefe3f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 12,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "start",
+        "--attach",
+        "c1ecb524b368e047b83feffc7fbc0f8fc24d380c43e9680b7067c65e7e0ffdd0"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:34.319564+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "522629e91b2a624bc2a77ca735390eb7bb875d353aeb28c0a03d878ff182176b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 13,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "inspect",
+        "c1ecb524b368e047b83feffc7fbc0f8fc24d380c43e9680b7067c65e7e0ffdd0"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:34.595712+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "0de25056eef4a0797c2f76b9a5329644b53127615810c185f4546e6fd9f410de",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 14,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "inspect",
+        "c1ecb524b368e047b83feffc7fbc0f8fc24d380c43e9680b7067c65e7e0ffdd0"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:34.615644+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "0de25056eef4a0797c2f76b9a5329644b53127615810c185f4546e6fd9f410de",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 15,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "rm",
+        "c1ecb524b368e047b83feffc7fbc0f8fc24d380c43e9680b7067c65e7e0ffdd0"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:34.636765+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "d8118332fce546ce52cc1a432b75b34025c3712d2b075177f4d6df584cfb351b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 16,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "inspect",
+        "9ca425ab063a0b3d875a73d93d2e07c4ee6aa9b6814044ffe276e6ef664224fe"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:34.664621+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "844fd18d046737e80e733401c2d93ba3d871364847fe6e8a32f1c2c75bf08a74",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 17,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "rm",
+        "9ca425ab063a0b3d875a73d93d2e07c4ee6aa9b6814044ffe276e6ef664224fe"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:34.685707+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "dcce48623efb0780cbb74062c0fc240ff1e5266169a8859e801e6733381b93d1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 18,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "image",
+        "inspect",
+        "sha256:6ed5dbae7d09d5ec5513f9ba660293e863ca0eddc8c036cc7f625490745040d6"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:34.710288+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "2efa4ccb4fea25b61850b3b0e946f5b1353a18a47b69917d31bca66e23a1bbc8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 19,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<local-user-home>/.docker/run/docker.sock",
+        "--config",
+        "<private-evidence-root>/docker-config",
+        "image",
+        "rm",
+        "sha256:6ed5dbae7d09d5ec5513f9ba660293e863ca0eddc8c036cc7f625490745040d6"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T21:59:34.740678+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "44202d397ee55a7cdaecf6a990dcead0fd575fad76e88eaad96a31bfa4a9e2c8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cid": "c1ecb524b368e047b83feffc7fbc0f8fc24d380c43e9680b7067c65e7e0ffdd0",
+  "seed_cid": "9ca425ab063a0b3d875a73d93d2e07c4ee6aa9b6814044ffe276e6ef664224fe",
+  "derived_image": "sha256:6ed5dbae7d09d5ec5513f9ba660293e863ca0eddc8c036cc7f625490745040d6",
+  "ownership_nonce": "065e1d21556d46a2b86198d3d96066dc",
+  "tests_passed": true,
+  "cleanup_confirmed": true,
+  "stopped_observed": true,
+  "candidate_host_imported": false,
+  "archive_sha256": "96b2b428b03f1e0a3bc0b3a4d83fe4cd9d80dad38627b8971041c3a42bfa1617",
+  "seed_create_intent": true,
+  "seed_diff": [
+    "A /input",
+    "A /input/container-preflight.py",
+    "A /input/input-manifest.json",
+    "A /input/readonly-sentinel.txt",
+    "A /input/source",
+    "A /input/source/framework",
+    "A /input/source/framework/local",
+    "A /input/source/framework/local/node_setup.py",
+    "A /input/source/scripts",
+    "A /input/source/scripts/v4_worker_setup.py",
+    "A /input/source/tests",
+    "A /input/source/tests/onboarding",
+    "A /input/source/tests/onboarding/test_node_setup.py",
+    "A /input/worker-setup-harness.py"
+  ],
+  "seed_never_started_observed": true,
+  "test_create_intent": true,
+  "boundary_inspect_passed": true,
+  "container_attach_exit_code": 0,
+  "exit_observation": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-06T21:59:34.346889419Z",
+    "FinishedAt": "2026-12-06T21:59:34.573925835Z"
+  },
+  "receipt": {
+    "browser_execution": false,
+    "cleanup_confirmed": true,
+    "cli_cases": [
+      {
+        "child_stopped": true,
+        "errors": [],
+        "exit_code": 0,
+        "name": "collect_json",
+        "observation_sha256": "f99ae514543a800346e0e786dc86b1292383bdd50a3f70c385d1cd78dde86c05",
+        "passed": true,
+        "process_group_gone": true,
+        "result": {
+          "facts": {
+            "architecture": {
+              "reason": "observed",
+              "state": "present",
+              "value": "aarch64"
+            },
+            "distribution": {
+              "reason": "observed",
+              "state": "present",
+              "value": "ubuntu"
+            },
+            "logical_cpus": {
+              "reason": "observed",
+              "state": "present",
+              "value": 18
+            },
+            "memory_bytes": {
+              "reason": "observed",
+              "state": "present",
+              "value": 25165627392
+            },
+            "release": {
+              "reason": "observed",
+              "state": "present",
+              "value": "24.04"
+            },
+            "system": {
+              "reason": "observed",
+              "state": "present",
+              "value": "Linux"
+            }
+          },
+          "format": "worker-node-observation/1",
+          "observation_sha256": "f99ae514543a800346e0e786dc86b1292383bdd50a3f70c385d1cd78dde86c05",
+          "packages": {
+            "bubblewrap": {
+              "reason": "not_found",
+              "state": "missing",
+              "value": null
+            },
+            "git": {
+              "reason": "observed",
+              "state": "present",
+              "value": "1:2.43.0-1ubuntu7.4"
+            },
+            "python3": {
+              "reason": "observed",
+              "state": "present",
+              "value": "3.12.3-0ubuntu2.1"
+            }
+          },
+          "sources": {
+            "packages": "dpkg-status",
+            "release": "usr-lib-os-release",
+            "resources": "kernel-metadata",
+            "tools": "fixed-location-lstat"
+          },
+          "tools": {
+            "bubblewrap": {
+              "bubblewrap-system": {
+                "reason": "not_found",
+                "state": "missing",
+                "value": null
+              }
+            },
+            "codex": {
+              "codex-local": {
+                "reason": "not_found",
+                "state": "missing",
+                "value": null
+              },
+              "codex-system": {
+                "reason": "not_found",
+                "state": "missing",
+                "value": null
+              },
+              "codex-user-local": {
+                "reason": "not_found",
+                "state": "missing",
+                "value": null
+              }
+            },
+            "git": {
+              "git-system": {
+                "reason": "observed",
+                "state": "present_unverified",
+                "value": {
+                  "kind": "regular",
+                  "mode": 493,
+                  "size": 4003072
+                }
+              }
+            },
+            "python": {
+              "python-system": {
+                "reason": "observed",
+                "state": "present_unverified",
+                "value": {
+                  "kind": "symlink",
+                  "mode": 511,
+                  "size": 10
+                }
+              }
+            }
+          }
+        },
+        "stderr_bytes": 507,
+        "stderr_sha256": "bca6e1a17002687a777111024afadbff4bf65bf81883137971bb153b74536878",
+        "stdout_bytes": 2267,
+        "stdout_sha256": "eee27d772c4e551e0fdf1bb2ed55751b8b4dca8c2bb3de89b5a4ebeb7837dd2a"
+      },
+      {
+        "blockers": [
+          "architecture_unsupported_or_unobserved",
+          "bubblewrap_exact_dependency_source_required",
+          "python3_tool_metadata_requires_reconciliation"
+        ],
+        "child_stopped": true,
+        "errors": [],
+        "exit_code": 2,
+        "name": "plan_exact_json",
+        "passed": true,
+        "plan_sha256": "ce161ecec543290afde4b81ba7437660fe8ee89d452cf8d18821af7008d9be78",
+        "plan_status": "blocked",
+        "process_group_gone": true,
+        "result": {
+          "action": "propose_install",
+          "admin_actions": [],
+          "artifact": {
+            "architecture": "x86_64",
+            "binary_sha256": "3ad531ae35b6619a9a6545d8d337aefb6efe9a63c7595da813a2c1e837944c1f",
+            "bytes": 187892105,
+            "cli": "codex",
+            "installation_admitted": false,
+            "provenance": "Owner-authorized Ubuntu baseline 2026-12-07; observed official artifact, not current upstream verification",
+            "sha256": "c354d08714521549f1b7f68de00c1eceab1672ef621f421e803ba056a7a51013",
+            "system": "Linux",
+            "url": "https://releases.openai.com/codex/releases/0.174.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
+            "version": "0.174.0"
+          },
+          "before": "f99ae514543a800346e0e786dc86b1292383bdd50a3f70c385d1cd78dde86c05",
+          "blockers": [
+            "architecture_unsupported_or_unobserved",
+            "bubblewrap_exact_dependency_source_required",
+            "python3_tool_metadata_requires_reconciliation"
+          ],
+          "compatibility": "not_independently_verified",
+          "confirmation_required": true,
+          "dependencies": [
+            {
+              "action": "preserve_observed",
+              "execution_verified": false,
+              "observed_version": "1:2.43.0-1ubuntu7.4",
+              "package": "git"
+            },
+            {
+              "action": "blocked",
+              "execution_verified": false,
+              "observed_version": "3.12.3-0ubuntu2.1",
+              "package": "python3"
+            },
+            {
+              "action": "blocked",
+              "execution_verified": false,
+              "observed_version": null,
+              "package": "bubblewrap"
+            }
+          ],
+          "effects_implemented": false,
+          "format": "worker-setup-plan/1",
+          "installation_authorized": false,
+          "intent": {
+            "catalog_sha256": "73bb12f0334fc4eb4150184ab36b83ceb110675a7ec50936adbc46592a378db5",
+            "cli": "codex",
+            "observation_sha256": "f99ae514543a800346e0e786dc86b1292383bdd50a3f70c385d1cd78dde86c05",
+            "version": "0.174.0"
+          },
+          "observation": {
+            "facts": {
+              "architecture": {
+                "reason": "observed",
+                "state": "present",
+                "value": "aarch64"
+              },
+              "distribution": {
+                "reason": "observed",
+                "state": "present",
+                "value": "ubuntu"
+              },
+              "logical_cpus": {
+                "reason": "observed",
+                "state": "present",
+                "value": 18
+              },
+              "memory_bytes": {
+                "reason": "observed",
+                "state": "present",
+                "value": 25165627392
+              },
+              "release": {
+                "reason": "observed",
+                "state": "present",
+                "value": "24.04"
+              },
+              "system": {
+                "reason": "observed",
+                "state": "present",
+                "value": "Linux"
+              }
+            },
+            "format": "worker-node-observation/1",
+            "observation_sha256": "f99ae514543a800346e0e786dc86b1292383bdd50a3f70c385d1cd78dde86c05",
+            "packages": {
+              "bubblewrap": {
+                "reason": "not_found",
+                "state": "missing",
+                "value": null
+              },
+              "git": {
+                "reason": "observed",
+                "state": "present",
+                "value": "1:2.43.0-1ubuntu7.4"
+              },
+              "python3": {
+                "reason": "observed",
+                "state": "present",
+                "value": "3.12.3-0ubuntu2.1"
+              }
+            },
+            "sources": {
+              "packages": "dpkg-status",
+              "release": "usr-lib-os-release",
+              "resources": "kernel-metadata",
+              "tools": "fixed-location-lstat"
+            },
+            "tools": {
+              "bubblewrap": {
+                "bubblewrap-system": {
+                  "reason": "not_found",
+                  "state": "missing",
+                  "value": null
+                }
+              },
+              "codex": {
+                "codex-local": {
+                  "reason": "not_found",
+                  "state": "missing",
+                  "value": null
+                },
+                "codex-system": {
+                  "reason": "not_found",
+                  "state": "missing",
+                  "value": null
+                },
+                "codex-user-local": {
+                  "reason": "not_found",
+                  "state": "missing",
+                  "value": null
+                }
+              },
+              "git": {
+                "git-system": {
+                  "reason": "observed",
+                  "state": "present_unverified",
+                  "value": {
+                    "kind": "regular",
+                    "mode": 493,
+                    "size": 4003072
+                  }
+                }
+              },
+              "python": {
+                "python-system": {
+                  "reason": "observed",
+                  "state": "present_unverified",
+                  "value": {
+                    "kind": "symlink",
+                    "mode": 511,
+                    "size": 10
+                  }
+                }
+              }
+            }
+          },
+          "operation_id": "node-setup:d5cf730b35ca2ecc716ebedd",
+          "plan_sha256": "ce161ecec543290afde4b81ba7437660fe8ee89d452cf8d18821af7008d9be78",
+          "readiness": {
+            "authenticated": "unknown",
+            "execution_admitted": "not_checked",
+            "installed": "missing_in_checked_locations",
+            "linux_runner_supported": false,
+            "registered": "unknown",
+            "schedulable": false
+          },
+          "rollback": "not_applicable_no_effects",
+          "source_scope": "fixed_readonly_facts_and_plan_only",
+          "status": "blocked"
+        },
+        "stderr_bytes": 507,
+        "stderr_sha256": "bca6e1a17002687a777111024afadbff4bf65bf81883137971bb153b74536878",
+        "stdout_bytes": 4793,
+        "stdout_sha256": "938bb88dae84b87940800d492193e53a6022c9e37564c6eb0abeedae3d1fb148"
+      },
+      {
+        "blockers": [
+          "architecture_unsupported_or_unobserved",
+          "bubblewrap_exact_dependency_source_required",
+          "exact_cli_version_required",
+          "python3_tool_metadata_requires_reconciliation"
+        ],
+        "child_stopped": true,
+        "errors": [],
+        "exit_code": 2,
+        "name": "plan_missing_version_json",
+        "passed": true,
+        "plan_sha256": "38b4db1ab1852e3fd5031a9bcf579013b8c6de6e5a3706857575a2c66b802815",
+        "plan_status": "blocked",
+        "process_group_gone": true,
+        "result": {
+          "action": "blocked",
+          "admin_actions": [],
+          "artifact": null,
+          "before": "f99ae514543a800346e0e786dc86b1292383bdd50a3f70c385d1cd78dde86c05",
+          "blockers": [
+            "architecture_unsupported_or_unobserved",
+            "bubblewrap_exact_dependency_source_required",
+            "exact_cli_version_required",
+            "python3_tool_metadata_requires_reconciliation"
+          ],
+          "compatibility": "not_independently_verified",
+          "confirmation_required": true,
+          "dependencies": [
+            {
+              "action": "preserve_observed",
+              "execution_verified": false,
+              "observed_version": "1:2.43.0-1ubuntu7.4",
+              "package": "git"
+            },
+            {
+              "action": "blocked",
+              "execution_verified": false,
+              "observed_version": "3.12.3-0ubuntu2.1",
+              "package": "python3"
+            },
+            {
+              "action": "blocked",
+              "execution_verified": false,
+              "observed_version": null,
+              "package": "bubblewrap"
+            }
+          ],
+          "effects_implemented": false,
+          "format": "worker-setup-plan/1",
+          "installation_authorized": false,
+          "intent": {
+            "catalog_sha256": "73bb12f0334fc4eb4150184ab36b83ceb110675a7ec50936adbc46592a378db5",
+            "cli": "codex",
+            "observation_sha256": "f99ae514543a800346e0e786dc86b1292383bdd50a3f70c385d1cd78dde86c05",
+            "version": null
+          },
+          "observation": {
+            "facts": {
+              "architecture": {
+                "reason": "observed",
+                "state": "present",
+                "value": "aarch64"
+              },
+              "distribution": {
+                "reason": "observed",
+                "state": "present",
+                "value": "ubuntu"
+              },
+              "logical_cpus": {
+                "reason": "observed",
+                "state": "present",
+                "value": 18
+              },
+              "memory_bytes": {
+                "reason": "observed",
+                "state": "present",
+                "value": 25165627392
+              },
+              "release": {
+                "reason": "observed",
+                "state": "present",
+                "value": "24.04"
+              },
+              "system": {
+                "reason": "observed",
+                "state": "present",
+                "value": "Linux"
+              }
+            },
+            "format": "worker-node-observation/1",
+            "observation_sha256": "f99ae514543a800346e0e786dc86b1292383bdd50a3f70c385d1cd78dde86c05",
+            "packages": {
+              "bubblewrap": {
+                "reason": "not_found",
+                "state": "missing",
+                "value": null
+              },
+              "git": {
+                "reason": "observed",
+                "state": "present",
+                "value": "1:2.43.0-1ubuntu7.4"
+              },
+              "python3": {
+                "reason": "observed",
+                "state": "present",
+                "value": "3.12.3-0ubuntu2.1"
+              }
+            },
+            "sources": {
+              "packages": "dpkg-status",
+              "release": "usr-lib-os-release",
+              "resources": "kernel-metadata",
+              "tools": "fixed-location-lstat"
+            },
+            "tools": {
+              "bubblewrap": {
+                "bubblewrap-system": {
+                  "reason": "not_found",
+                  "state": "missing",
+                  "value": null
+                }
+              },
+              "codex": {
+                "codex-local": {
+                  "reason": "not_found",
+                  "state": "missing",
+                  "value": null
+                },
+                "codex-system": {
+                  "reason": "not_found",
+                  "state": "missing",
+                  "value": null
+                },
+                "codex-user-local": {
+                  "reason": "not_found",
+                  "state": "missing",
+                  "value": null
+                }
+              },
+              "git": {
+                "git-system": {
+                  "reason": "observed",
+                  "state": "present_unverified",
+                  "value": {
+                    "kind": "regular",
+                    "mode": 493,
+                    "size": 4003072
+                  }
+                }
+              },
+              "python": {
+                "python-system": {
+                  "reason": "observed",
+                  "state": "present_unverified",
+                  "value": {
+                    "kind": "symlink",
+                    "mode": 511,
+                    "size": 10
+                  }
+                }
+              }
+            }
+          },
+          "operation_id": "node-setup:8b94e6d2e59bd02effb4076f",
+          "plan_sha256": "38b4db1ab1852e3fd5031a9bcf579013b8c6de6e5a3706857575a2c66b802815",
+          "readiness": {
+            "authenticated": "unknown",
+            "execution_admitted": "not_checked",
+            "installed": "missing_in_checked_locations",
+            "linux_runner_supported": false,
+            "registered": "unknown",
+            "schedulable": false
+          },
+          "rollback": "not_applicable_no_effects",
+          "source_scope": "fixed_readonly_facts_and_plan_only",
+          "status": "blocked"
+        },
+        "stderr_bytes": 507,
+        "stderr_sha256": "bca6e1a17002687a777111024afadbff4bf65bf81883137971bb153b74536878",
+        "stdout_bytes": 4244,
+        "stdout_sha256": "6967a03bbf2ed8aa18795d8cc0f78138df0c509b18a8dacc9c5498c39b14ed65"
+      }
+    ],
+    "cli_smoke_count": 3,
+    "cli_smoke_passed": 3,
+    "elapsed_seconds": 0.14,
+    "errors": 0,
+    "execution_admitted": false,
+    "failed": 0,
+    "format": "v4-worker-setup-validation/1",
+    "input_hashes_after": {
+      "container-preflight.py": "c52fdc3394589b406c5c0a4ef864c48c5e37f39c6c1b6fc890bdbe7c57c6d370",
+      "input-manifest.json": "6a1f6de2b92cf0affff61aa46b2b205b3936ff5dce6221b13a18c732652412d6",
+      "readonly-sentinel.txt": "78f7a4b6af2dc41e033369bad01e342bb6fca8f1c12dbdd6351debecf5f50f90",
+      "source/framework/local/node_setup.py": "912db6c56a6112d9dd5825aade43aa9f1e87442e93fb4867939d5e59b8c889eb",
+      "source/scripts/v4_worker_setup.py": "08251ce41a14ec81ebaf619c10a903d6874398cb67c3ea4eeec1c9481126bde1",
+      "source/tests/onboarding/test_node_setup.py": "392465e171ae8668bf3cea36ab67f39e4f3f8a1d2b24787654111209bedb8725",
+      "worker-setup-harness.py": "c0e8e5b4054794e59fb3fa43831c761a9cb3cccb04b11dc4898736702a34fa1d"
+    },
+    "input_hashes_unchanged": true,
+    "installation_performed": false,
+    "passed": 21,
+    "provider_live": false,
+    "scope": "isolated_container_only_not_ubuntu_node",
+    "skipped": 0,
+    "test_count": 21,
+    "unit_cases": [
+      {
+        "name": "test_ambiguous_package_names_preserve_every_mentioned_target_as_unknown",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_changed_observation_retains_original_operation_when_reconciled",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_cli_collect_and_plan_need_no_input_file_or_json_edit",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_collect_uses_fixed_sources_and_drops_unselected_system_metadata",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_exact_release_plan_is_deterministic_data_and_not_installation",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_existing_binary_or_symlink_is_preserved_not_verified_installed",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_fixed_reader_changed_source_is_not_a_stable_observation",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_fixed_reader_rejects_file_size_before_read_and_never_executes",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_fixed_reader_rejects_links_nonregular_and_preserves_read_failure_kinds",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_malformed_quotes_and_missing_dpkg_status_remain_unknown",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_missing_dependency_cannot_request_unpinned_package_install",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_missing_package_database_is_not_evidence_of_package_absence",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_missing_unknown_version_and_latest_do_not_select_release",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_nonexecutable_wrong_kind_and_unresolved_symlink_dependency_block",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_original_unknown_or_committed_receipt_never_replans_or_asserts_effects",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_poisoned_extra_fields_or_fact_types_rejected_even_if_rehashed",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_unknown_location_is_not_absence",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_unsupported_or_unknown_system_and_other_cli_do_not_gain_admission",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_user_symlink_metadata_and_poisoned_program_are_never_executed",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_valid_database_without_target_retains_missing_semantics",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_wrong_receipt_or_rehashed_artifact_modification_rejected",
+        "outcome": "passed",
+        "passed": true
+      }
+    ],
+    "unit_failure_traces": [],
+    "unit_stderr": "/input/source/framework/local/node_setup.py:151: SyntaxWarning: invalid escape sequence '\\.'\n  ('release', 'VERSION_ID', '[0-9]+(?:\\.[0-9]+){0,3}')]:\n/input/source/framework/local/node_setup.py:246: SyntaxWarning: invalid escape sequence '\\.'\n  'distribution': '[a-z][a-z0-9_-]{0,31}', 'release': '[0-9]+(?:\\.[0-9]+){0,3}',\n/input/source/framework/local/node_setup.py:269: SyntaxWarning: invalid escape sequence '\\.'\n  (not isinstance(version, str) or not re.fullmatch('[0-9]+\\.[0-9]+\\.[0-9]+', version))):\n",
+    "unit_stderr_sha256": "bca6e1a17002687a777111024afadbff4bf65bf81883137971bb153b74536878",
+    "unit_stdout": "",
+    "unit_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "preflight": {
+    "candidate_loaded": false,
+    "checks": {
+      "assigned_addresses_only_loopback": true,
+      "bounded_directory_entries": true,
+      "bounded_total_input": true,
+      "bounded_writable_tmpfs_types": true,
+      "effective_caps_zero": true,
+      "exact_input_hashes": true,
+      "exact_recursive_input_set": true,
+      "explicit_clean_environment": true,
+      "fixed_directory_shape": true,
+      "fixed_entry_and_manifest_pin": true,
+      "fixed_nonroot_identity": true,
+      "fixed_readonly_sentinel": true,
+      "host_paths_and_sockets_absent": true,
+      "inputs_still_fixed": true,
+      "ipv4_route_header": true,
+      "ipv4_routes_only_lo": true,
+      "ipv6_route_shape": true,
+      "ipv6_routes_only_lo": true,
+      "linux_runtime": true,
+      "literal_connect_unreachable": true,
+      "manifest_fixed_required_files": true,
+      "manifest_fixed_scope": true,
+      "manifest_hash_shape": true,
+      "manifest_pinned": true,
+      "manifest_safe_paths": true,
+      "manifest_shape": true,
+      "no_credential_variables": true,
+      "no_host_home_mountpoints": true,
+      "no_linked_input_directories": true,
+      "no_new_privileges": true,
+      "no_unknown_input_files": true,
+      "preflight_only_self_pid_one": true,
+      "proc_dev_16_unsigned_counters": true,
+      "proc_dev_headers": true,
+      "proc_dev_row_shape": true,
+      "proc_dev_unique_names": true,
+      "proc_only_lo_or_observed_idle_tunnels": true,
+      "root_and_input_readonly": true,
+      "sentinel_denied_unchanged": true
+    },
+    "chromium_inner_sandbox_verified": false,
+    "failure": null,
+    "format": "v4-worker-setup-container-preflight/1",
+    "native_boundary_admitted": false,
+    "nested_namespace_tested": false,
+    "observations": {
+      "architecture": "aarch64",
+      "assigned_addresses": [
+        {
+          "address": "127.0.0.1",
+          "interface": "lo"
+        },
+        {
+          "address": "::1",
+          "interface": "lo"
+        }
+      ],
+      "environment_names": [
+        "HOME",
+        "HOSTNAME",
+        "LANG",
+        "LC_ALL",
+        "PATH",
+        "PLAYWRIGHT_BROWSERS_PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONNOUSERSITE",
+        "PYTHONUNBUFFERED",
+        "TMPDIR"
+      ],
+      "gid": 65534,
+      "ipv4_routes": [],
+      "ipv6_routes": [
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000001",
+          "80",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00000000",
+          "00000002",
+          "00000000",
+          "80200001",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ]
+      ],
+      "literal_connect_result": "ENETUNREACH",
+      "pid": 1,
+      "platform": "linux",
+      "preflight_visible_pids": [
+        "1"
+      ],
+      "proc_counters": {
+        "erspan0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gretap0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6tnl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "lo": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "sit0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "tunl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "python": "3.12.3",
+      "sentinel_write_error": "EACCES",
+      "uid": 65534,
+      "writable_mountpoints": [
+        "/tmp",
+        "/dev/shm"
+      ]
+    },
+    "passed": true
+  },
+  "inputs_unchanged": true,
+  "cleanup": {
+    "v4-worker-setup-ambiguity-20261207-author": {
+      "cid": "c1ecb524b368e047b83feffc7fbc0f8fc24d380c43e9680b7067c65e7e0ffdd0",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-worker-setup-ambiguity-20261207-author-input": {
+      "cid": "9ca425ab063a0b3d875a73d93d2e07c4ee6aa9b6814044ffe276e6ef664224fe",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:6ed5dbae7d09d5ec5513f9ba660293e863ca0eddc8c036cc7f625490745040d6",
+      "removed": true
+    }
+  },
+  "finished_at": "2026-12-06T21:59:34.859183+00:00"
+}

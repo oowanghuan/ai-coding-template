@@ -1,0 +1,18 @@
+{
+  "format": "v4-browser-diagnostic-revision/1",
+  "prepared_at": "2026-12-06T22:12:25.986769+00:00",
+  "product_source_sha": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
+  "original_manifest_sha256": "06db1d266cea00b3b43e5652d3366a8b813c91d8fef4a01395f8ea403c5c3c18",
+  "new_manifest_sha256": "6d13394832dcd2b60a2fa6759ff39bdfd296d4997e152b873cff4f42ec57f668",
+  "original_harness_sha256": "92c57439731c66c41e41883954fa7a158597b91b533996a653595c4a90753d72",
+  "new_harness_sha256": "b97af2b1fb5a48820f8b82f11097144477f3f19aa6dcc41a0ea95a1af2ae11c9",
+  "changes": "Passive bounded GET transport-return and browser request/response/failure/crash/close/download/frame events plus relative times; fixed cgroup memory/pids events before browser domain and after cleanup. Original request results, helpers, assertions, resources and domain constraints unchanged.",
+  "runtime_executions": 0,
+  "preserved_r1": {
+    "journal_sha256": "2b0cae7247df2901e076a8164699d47801e717289d301cc38deb02f10bcf0f75",
+    "stdout_sha256": "39be352ddbdc4cd9db458e3a6660383e581bbfa8c89ce0f1770307c8f0841f5b",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "controller_sha256": "8bbb81c63c9162f45f915ba30c64850f179ab79c7ba7bfa2e60a7f868744a4b3"
+  },
+  "limits": "Transport observation is not proof of wire delivery; absence of POST trace never proves no GET. OOMKilled false does not disprove pids exhaustion. No resource change from R1."
+}

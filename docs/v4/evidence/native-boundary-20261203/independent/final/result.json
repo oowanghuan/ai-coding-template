@@ -1,0 +1,39 @@
+{
+  "started_at": "2026-12-02T18:25:56.097248+00:00",
+  "finished_at": "2026-12-02T18:25:57.245891+00:00",
+  "outcome": "observed_exit",
+  "exit_code": 0,
+  "source_inputs": {
+    "docs/v4/evidence/native-boundary-20261203/host_preflight.py.txt": "38335333af5c200593e88bf3bfa04effd59bbf9d962c280ff14bdfb466d7d890",
+    "docs/v4/evidence/native-boundary-20261203/test_host_preflight.py.txt": "e77fca808758b1d9a691d359c1a6f757a2f1815d19d4a6983520936a1d0aefd6",
+    "docs/v4/evidence/native-boundary-20261203/probe.py.txt": "96cd8c89843c157c3456c4ada181da2561df996a6f9de281f4d34b4b4e583485"
+  },
+  "source_unchanged": true,
+  "frozen_unchanged": true,
+  "host_candidate_imports": 0,
+  "provider_calls": 0,
+  "scope": "Fixed host preflight controller, fake Docker only; fixed Python child timing/output probes inside A01",
+  "raw_logs_sha256": {
+    "stdout.log": "bc947c337c8236ffd7b94b33e17e342417f47973b84a8ec5298307d81572e4fc",
+    "stderr.log": "701d9b5b7ea9696cb25866fffaeec54254797616586cc4988d66f44222bcdd50"
+  },
+  "repository_head_at_run": "72d9565f1c9c281359508c1694b03b0849cc0ae1",
+  "unit_methods": {
+    "run": 18,
+    "passed": 18,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "independent_methods": {
+    "run": 8,
+    "passed": 8,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "docker_live_calls": 0,
+  "canaries_passed": 9,
+  "reviewer": "broker_independent non-author preflight review",
+  "implementation_sha": "pending Lead source commit binding"
+}

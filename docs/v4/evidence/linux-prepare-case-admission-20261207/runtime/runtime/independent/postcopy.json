@@ -1,0 +1,79 @@
+{
+  "format": "independent-five-copy-postcheck/1",
+  "decision": "PASS_COPY_ONLY",
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at": "2026-12-07T07:05:38.621684+00:00",
+  "copy_journal_sha256": "982a5127e78d5f2237ab570bd3c5f396640c23d8280af4acfc0657aea9aa6b3a",
+  "copy_admission_sha256": "14b1bd8805d23bb807782dd21994af0bb3d6d3296ccffdafdf39204044eefde0",
+  "destinations": [
+    {
+      "path": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/recorder.py",
+      "sha256": "49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54",
+      "mode": "0600",
+      "uid": 501,
+      "nlink": 1
+    },
+    {
+      "path": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/T/controller.py",
+      "sha256": "d7d270d5fce7c5c247a9d418294d616f90e5e714cb8eba91227775c08c7ff6d3",
+      "mode": "0600",
+      "uid": 501,
+      "nlink": 1
+    },
+    {
+      "path": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/T/recorder.py",
+      "sha256": "49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54",
+      "mode": "0600",
+      "uid": 501,
+      "nlink": 1
+    },
+    {
+      "path": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/T/collector.py",
+      "sha256": "969437438b674684904893fd81e459ba7a4f91c80d095c1366d4e0169cf6101c",
+      "mode": "0600",
+      "uid": 501,
+      "nlink": 1
+    },
+    {
+      "path": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/T/linux_contract.py",
+      "sha256": "8ae0783dc3d916c1db39876fc79b62b2da08e3b0d1f12c0618907eb04736bc13",
+      "mode": "0600",
+      "uid": 501,
+      "nlink": 1
+    }
+  ],
+  "T_file_count": 15,
+  "original_eleven_and_five_original_records_unchanged": true,
+  "pending_and_prepare_paths_absent": true,
+  "cached_image_observation_sha256": "a1a25915b5d8d3853629ddf740e64c30d0c219158309bef5662586f893adff89",
+  "cached_image_raw_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+  "image_id": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "image_config": {
+    "Cmd": [
+      "/bin/bash"
+    ],
+    "Env": [
+      "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "LANG=C.UTF-8",
+      "LC_ALL=C.UTF-8",
+      "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright"
+    ],
+    "Labels": {
+      "org.opencontainers.image.version": "24.04"
+    }
+  },
+  "image_layers": [
+    "sha256:9a354992483c962fa69075527e7a2690fd9103f53d2c10af083fb31f24335256",
+    "sha256:4aff305cca15d79431846eb83b1b8b9a5b33f4e84bd0be540fd5354d984562cd",
+    "sha256:b1a98b49c3c5e9cb6691107911ae403a9474ac804572abc91d3d20e5b6e961a9",
+    "sha256:faf6422597f2274f88b687bd7f735de7361d44be3f1b55e3151826f7ef4ca105",
+    "sha256:76fd4ec9d33d54dda2a1e0b76a7b01ea75c15344e734b17825e17bbbd27f43a7",
+    "sha256:86fd9cfb17fac5cc8f535b4559491e54cf5cc973894357164fb9155f58f9c41f",
+    "sha256:de78c07a7b96c4981a5bbc6034c012964bf0bfa6ce1ea45ec8dc53c1907c9f65"
+  ],
+  "daemon_observation_source": "Lead read-only exact original-endpoint image inspect; independent reconciliation of its raw record, not a second daemon query.",
+  "window_started": false,
+  "prepare_or_other_runtime_admission": false,
+  "candidate_imports_or_execution_by_reviewer": 0,
+  "docker_calls_by_reviewer": 0
+}

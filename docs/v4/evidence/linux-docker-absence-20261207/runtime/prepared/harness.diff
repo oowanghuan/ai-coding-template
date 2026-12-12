@@ -1,0 +1,70 @@
+--- prior65/harness
++++ absence89/harness
+@@ -19,7 +19,7 @@
+ 
+ ROOT = Path('/input')
+ SOURCE = ROOT / "source"
+-SUITES = (('test_linux_document_recorder', 'LinuxDocumentRecorderTests', 'tests/quality/test_linux_document_recorder.py'), ('test_linux_recorder_contract', 'LinuxRecorderContractTests', 'tests/quality/test_linux_recorder_contract.py'), ('test_linux_quality_receipt', 'LinuxQualityReceiptTests', 'tests/quality/test_linux_quality_receipt.py'))
++SUITES = (('test_linux_document_recorder', 'LinuxDocumentRecorderTests', 'tests/quality/test_linux_document_recorder.py'), ('test_linux_recorder_contract', 'LinuxRecorderContractTests', 'tests/quality/test_linux_recorder_contract.py'), ('test_linux_quality_receipt', 'LinuxQualityReceiptTests', 'tests/quality/test_linux_quality_receipt.py'), ('test_linux_absence_protocol', 'LinuxAbsenceProtocolTests', 'tests/quality/test_linux_absence_protocol.py'), ('test_absence', 'AbsenceTests', 'candidate/test_absence.py'))
+ 
+ LIMIT = 16384
+ TRACE_LIMIT = 24576
+@@ -131,13 +131,15 @@
+ 
+ 
+ def main():
+-    report = dict(format='v4-linux-quality-recorder/1', source_scope='synthetic_recorder_producer_v2_and_v1_receipts_and_gate',
++    report = dict(format='v4-linux-docker-absence/1', source_scope='exact_absence_bytes_and_synthetic_recorder_v1_v2_receipts_gate',
+         test_count=0, passed=0, failed=0, errors=0, skipped=0, expected_failures=0,
+         unexpected_successes=0, unit_cases=[], input_hashes_unchanged=False, cleanup_confirmed=False,
+         provider_live=False, browser_execution=False, http_execution=False, engineering_accepted=False,
+         installation_performed=False, execution_admitted=False, fixture_actual_execution=False,
+         worker_execution_scope='none', generic_worker_admitted=False,
+         real_checker_execution=False, collector_execution=False, gate_execution=False,
++        absence_product_case_count=8, absence_external_case_count=16, original_regression_case_count=65,
++        finalizer_scope='exact_finally_AST_with_fake_dependencies_not_complete_main',
+         synthetic_receipt_case_count=29, synthetic_v2_case_count=16, recorder_api_case_count=20,
+         recorder_api_exercised=False, synthetic_daemon_only=True, recorder_daemon_effects=False, recorder_execution=False, actual_case_container_execution=False,
+         aggregation_api_exercised=False, gate_api_exercised=False)
+@@ -146,18 +148,19 @@
+     try:
+         require(sys.platform == 'linux' and os.getpid() == 1 and sys.flags.isolated and sys.flags.dont_write_bytecode,
+                 'fixed_isolated_entry_required')
+-        require(len(sys.argv) == 2 and sys.argv[0] == '/input/recorder-validation-harness.py' and
++        require(len(sys.argv) == 2 and sys.argv[0] == '/input/absence-validation-harness.py' and
+                 re.fullmatch('[0-9a-f]{64}', sys.argv[1]), 'fixed_manifest_argument_required')
+         before = input_hashes(sys.argv[1])
+         tmp_before = set(os.listdir('/tmp'))
+         require(sorted(name for name in os.listdir('/proc') if name.isdigit()) == ['1'], 'unexpected_initial_process')
+         contract = json.loads((ROOT / 'suite-contract.json').read_bytes())
+-        require(contract['format'] == 'v4-linux-quality-recorder-suites/1' and
++        require(contract['format'] == 'v4-linux-docker-absence-suites/1' and
+                 [row['module'] for row in contract['suites']] == [row[0] for row in SUITES], 'fixed_suite_contract_required')
+         report['source_sha'] = contract['source_sha']
+         sys.path.insert(0, str(SOURCE))
+         sys.path.insert(0, str(SOURCE / 'tests/quality'))
+-        for selector in ('V4_TEST_LINUX_QUALITY_RECEIPT','V4_TEST_LINUX_RECORDER_CONTRACT','V4_TEST_LINUX_DOCUMENT_RECORDER'):
++        sys.path.insert(0, str(SOURCE / 'candidate'))
++        for selector in ('V4_TEST_LINUX_QUALITY_RECEIPT','V4_TEST_LINUX_RECORDER_CONTRACT','V4_TEST_LINUX_DOCUMENT_RECORDER','V4_TEST_LINUX_ABSENCE_PROTOCOL','V4_TEST_DOCKER_ABSENCE'):
+             os.environ[selector]='1'  # Test selectors only, after independently checked preflight.
+         phase = 'fixed_imports'
+         with contextlib.redirect_stdout(output), contextlib.redirect_stderr(error_output):
+@@ -169,6 +172,7 @@
+                 module = importlib.import_module(module_name)
+                 require(Path(module.__file__) == SOURCE / relative, 'test_import_origin_changed')
+                 cls = getattr(module, class_name)
++                require(cls.__module__ == module_name, 'imported_class_cannot_be_discovered')
+                 require(loader.getTestCaseNames(cls) == row['methods'], 'test_method_set_changed')
+                 expected.extend(module_name + '.' + class_name + '.' + name for name in row['methods'])
+                 suite.addTests(loader.loadTestsFromTestCase(cls))
+@@ -187,6 +191,10 @@
+                 require(digest(origin.read_bytes()) == dependencies['sha256'][str(origin.relative_to(site))], 'loaded_dependency_changed')
+                 origins[name] = str(origin)
+             report['dependency_origins'] = origins
++            for cls_module in (sys.modules['test_absence'].AbsenceTests.control, sys.modules['test_absence'].AbsenceTests.runner):
++                path = Path(cls_module.__file__)
++                key = 'source/' + path.relative_to(SOURCE).as_posix()
++                require(path.parent == SOURCE/'candidate' and key in before and digest(path.read_bytes()) == before[key], 'external_candidate_origin_changed')
+             source_origins={}
+             for name,loaded in list(sys.modules.items()):
+                 if not (name.startswith('framework.') or name.startswith('scripts.')) or getattr(loaded,'__file__',None) is None:

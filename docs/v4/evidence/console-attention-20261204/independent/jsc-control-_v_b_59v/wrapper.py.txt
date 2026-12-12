@@ -1,0 +1,39 @@
+import json,os,socket,sys,unittest
+from pathlib import Path
+t=Path(sys.argv[1]);c=Path(sys.argv[2]);checks={}
+def denied(name,action):
+    try:action()
+    except PermissionError:checks[name]=True
+    except OSError:checks[name]=False
+    else:checks[name]=False
+checks['empty_candidate_anchor']=not list(c.iterdir())
+denied('candidate_anchor_unlink',lambda:os.rmdir(c))
+denied('trusted_write',lambda:(t/'marker').write_text('forged'))
+denied('source_write',lambda:(t/'source/framework/local/handoff.py').write_text('forged'))
+denied('trusted_hardlink',lambda:os.link(t/'marker',c/'alias'))
+denied('outside_read',lambda:(t.parent/'outside').read_bytes())
+denied('outside_write',lambda:(t.parent/'outside').write_text('forged'))
+s=socket.socket()
+try:denied('network',lambda:s.connect(('127.0.0.1',9)))
+finally:s.close()
+import ctypes
+lib=ctypes.CDLL('/usr/lib/libproc.dylib',use_errno=True); buf=ctypes.create_string_buffer(1024)
+observed=lib.proc_pidinfo(os.getppid(),3,0,buf,len(buf))
+checks['other_process_info_denied']=observed==0 and ctypes.get_errno()==1
+checks['credentials_absent']=not any(k in os.environ for k in ['GH_TOKEN','GITHUB_TOKEN','OPENAI_API_KEY','ANTHROPIC_API_KEY','SSH_AUTH_SOCK','CODEX_HOME'])
+print(json.dumps({'sandbox_canaries':checks}),flush=True)
+if not all(checks.values()):raise SystemExit(3)
+
+(c/'home').mkdir();(c/'tmp').mkdir()
+import subprocess,hashlib
+jsc='/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc'
+results=[]
+for name,argv in [('help',[jsc,'--useJIT=false','--help']),('control',[jsc,'--useJIT=false',str(t/'control.js')])]:
+    r=subprocess.run(argv,stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=30)
+    (c/(name+'.stdout.log')).write_text(r.stdout);(c/(name+'.stderr.log')).write_text(r.stderr)
+    results.append(dict(name=name,argv=argv,exit_code=r.returncode,stdout=r.stdout,stderr=r.stderr))
+    if r.returncode:break
+print(json.dumps({'jsc_controls':results}),flush=True)
+(c/'controls.json').write_text(json.dumps(results,indent=2)+'\n')
+passed=len(results)==2 and all(r['exit_code']==0 for r in results) and results[-1]['stdout'].strip()=='1'
+raise SystemExit(0 if passed else 4)

@@ -1,0 +1,13 @@
+--- r1/inputs/validation-harness.py
++++ r2/inputs/validation-harness.py
+@@ -195,7 +195,9 @@
+                 result['screenshot']=dict(stage='actual_followup_confirmation_and_limited_check',mime='image/jpeg',page_only=True,viewport=dict(width=1280,height=1000),byte_count=len(screenshot),sha256=sha(screenshot),data_base64=base64.b64encode(screenshot).decode())
+                 await page.set_viewport_size(dict(width=320,height=800))
+                 require(await evaluate('document.documentElement.scrollWidth <= innerWidth+1'),'followup_page_overflow')
+-                require(await page.locator('#management-detail').evaluate('(n)=>n.getBoundingClientRect().width<=innerWidth && n.scrollWidth<=n.clientWidth+1'),'followup_dialog_overflow')
++                geometry=await page.locator('#management-detail').evaluate('(n)=>({width:n.getBoundingClientRect().width,clientWidth:n.clientWidth,scrollWidth:n.scrollWidth,viewport:innerWidth})')
++                result['mobile_dialog_geometry']=geometry
++                require(geometry['width']<=geometry['viewport'] and geometry['scrollWidth']<=geometry['clientWidth']+1,'followup_dialog_overflow')
+                 await page.set_viewport_size(dict(width=1280,height=1000));result['passed'].append(CASES[0])
+                 stage(CASES[1])
+                 for mode,wanted in [('missing','partial_receipt'),('inner_missing','conflicting_receipt'),('tampered','conflicting_receipt')]:

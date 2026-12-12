@@ -1,0 +1,21 @@
+test_claim_rechecks_elapsed_worker_heartbeat_after_file_work (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_concurrent_distinct_claims_cannot_both_commit (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_concurrent_same_claim_replays_one_committed_receipt (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_concurrent_same_target_restore_is_rejected_before_writes (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_real_revocation_during_claim_validation_is_timely (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_real_revocation_during_restore_is_timely (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_restore_failure_preserves_partial_target_and_refuses_automatic_retry (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_restore_preserves_unrelated_heartbeat_and_operations (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_restore_rechecks_elapsed_lease_before_prepared_commit (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_same_revision_mutation_cannot_bypass_claim_snapshot_check (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_slow_claim_keeps_independent_worker_running (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_slow_dispatch_keeps_independent_worker_running (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_slow_restore_keeps_independent_worker_running (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_source_metadata_changed_during_restore_cannot_be_accepted (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_target_revoked_during_restore_keeps_unknown_and_artifact (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_unrelated_commit_during_claim_conflicts_without_overwriting_it (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 126.394s
+
+OK

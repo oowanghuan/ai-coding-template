@@ -1,0 +1,72 @@
+{
+  "format": "v4-docker-absence-source/1",
+  "source_commit": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "files": [
+    {
+      "path": "docs/v4/evidence/linux-docker-absence-20261207/candidate/control.py",
+      "sha256": "d7d270d5fce7c5c247a9d418294d616f90e5e714cb8eba91227775c08c7ff6d3",
+      "bytes": 23408,
+      "prepared_test_methods": 0
+    },
+    {
+      "path": "docs/v4/evidence/linux-docker-absence-20261207/candidate/postprocess-runner.py",
+      "sha256": "ac3f33e0454d55785178f32bd4cecb7678cc6be0b8c5514152eb8ecdb1792d42",
+      "bytes": 27165,
+      "prepared_test_methods": 0
+    },
+    {
+      "path": "docs/v4/evidence/linux-docker-absence-20261207/candidate/test_absence.py",
+      "sha256": "b83354a4635341a09c72d887d534be2caf54efaa389858d4e51e2ed86b51901f",
+      "bytes": 11348,
+      "prepared_test_methods": 16
+    },
+    {
+      "path": "framework/quality/linux_document_recorder.py",
+      "sha256": "49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54",
+      "bytes": 40447,
+      "prepared_test_methods": 0
+    },
+    {
+      "path": "framework/quality/linux_contract.py",
+      "sha256": "8ae0783dc3d916c1db39876fc79b62b2da08e3b0d1f12c0618907eb04736bc13",
+      "bytes": 44320,
+      "prepared_test_methods": 0
+    },
+    {
+      "path": "tests/quality/test_linux_absence_protocol.py",
+      "sha256": "ec6138d00807fc6c06986982b6922abce3bf5812ffbcad485cb4176a8090506d",
+      "bytes": 8622,
+      "prepared_test_methods": 8
+    }
+  ],
+  "historical_originals": [
+    {
+      "path": "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/control.py",
+      "sha256": "cde731e6570f1a320df5e8e495928085eb1e505e04daccbe6f743e7b16fd3278"
+    },
+    {
+      "path": "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/postprocess-runner.py",
+      "sha256": "bb80f8769a115b10cf1d2a16e4f423c28ebeef8cbb05ad54ea334650cefc1d4c"
+    },
+    {
+      "path": "docs/v4/evidence/linux-quality-recorder-domain-20261207/bootstrap-admission/DAEMON-READONLY.json",
+      "sha256": "fbb05a5c7d450718034e07045dd6af3ee5e471443c2e728b40cdc7ceadb6772d"
+    },
+    {
+      "path": "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/stages/bootstrap/stage-manifest.json",
+      "sha256": "c0f0a3090c75e9eeb96825069ace3bceb675f9e06675f2b0baff77b4ae6c88f5"
+    }
+  ],
+  "candidate_imports": 0,
+  "candidate_runs": 0,
+  "new_prepared_methods": 24,
+  "historical_methods_unchanged": 65,
+  "real_bootstrap": "NOT_ADMITTED",
+  "dependency_pin_change": {
+    "new_control_recorder_sha256": "49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54",
+    "historical_recorder_sha256": "864aaa4731570d2f145e2fec7994af0a9ae4aa842a9e8099de87b84e9050d458",
+    "historical_22_input_manifest": "c0f0a3090c75e9eeb96825069ace3bceb675f9e06675f2b0baff77b4ae6c88f5",
+    "note": "Historical package remains immutable. Corrected runtime inputs and host copy require separate exact freeze/review; no existing active config is replaced."
+  }
+}

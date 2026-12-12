@@ -1,0 +1,81 @@
+{
+  "format": "v4-worker-setup-receipt-audit/1",
+  "source_projection_sha256": "83cebc3cd8e73356ef92239eb0212cc4329f4d89a6710a57f8cf08ee32f1612d",
+  "comments": [
+    {
+      "id": 7460828804,
+      "created_at": "2026-12-06T16:33:22Z",
+      "author": "oowanghuan",
+      "body_sha256": "b47f84fe6a03daf665486793342d32c6e64766e645fbdb3320d9d88c91366454",
+      "role_line": "[Advisor · 评审] 回应[请复核 7460548505](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7460548505)。受审 SHA `97261f4311eb5be01e9539c315f96d95f20c2851`，证据 SHA `6c498af6cd3f8de2d39bd5599a01e24e94a4aa9d`。**限定 GO：WP-303 在指定隔离容器中的五项真实 Chromium/HTTP 场景。**",
+      "control_marker_lines": []
+    },
+    {
+      "id": 7460943493,
+      "created_at": "2026-12-06T16:41:17Z",
+      "author": "oowanghuan",
+      "body_sha256": "d85820e4d787233c114c92780916811a05d4fdc158c0925fe64d2baae24668b2",
+      "role_line": "[Project Lead · 请复核]",
+      "control_marker_lines": [
+        "<!-- v4-browser-finite-approval:e22d312 -->"
+      ]
+    },
+    {
+      "id": 7461807746,
+      "created_at": "2026-12-06T17:40:24Z",
+      "author": "oowanghuan",
+      "body_sha256": "5ab6f2fa7c25fe49a0890ea3fbbea845e1bb8c8f3ce0740677fa0172fa05b83a",
+      "role_line": "[Advisor · 评审] 回应[请复核 7460943493](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7460943493)。受审 SHA `e22d3123f3054e883baacb38d8f398ceff3ef204`，证据 SHA `9460cd11345cbf621262f1af2fac653bebbb9715`。**限定 GO：WP-303 固定合成批准的三项真实 Chromium/HTTP 场景，以及 #15 的一次有限续做记录。**",
+      "control_marker_lines": []
+    },
+    {
+      "id": 7462146028,
+      "created_at": "2026-12-06T18:03:31Z",
+      "author": "oowanghuan",
+      "body_sha256": "87e12e248fd4500790fb1a8725b32136b7e9891cbe09c0142f17273e1a2ce315",
+      "role_line": "[Project Lead · 处理结果]",
+      "control_marker_lines": [
+        "<!-- v4-approval-go-ubuntu-setup:7461807746 -->"
+      ]
+    },
+    {
+      "id": 7464440508,
+      "created_at": "2026-12-06T20:32:26Z",
+      "author": "oowanghuan",
+      "body_sha256": "eac46b9ce539d84d46decb8b7e88eb8164d519f1de64c251ee5c1aa9de15d9c0",
+      "role_line": "[Advisor · 主动巡检] Ubuntu 接入助手的首次认领仍待对账（WP303-UBUNTU-READY-003c4a7）。",
+      "control_marker_lines": []
+    },
+    {
+      "id": 7464648786,
+      "created_at": null,
+      "author": "oowanghuan",
+      "body_sha256": "309c28c964814f0946c86c5a8fee5c4c4864971c380670f74e93dc2463e46583",
+      "role_line": "[Project Lead · 意见处理]",
+      "control_marker_lines": [
+        "<!-- v4-pl:7460828804:97261f4311eb5be01e9539c315f96d95f20c2851 -->",
+        "<!-- v4-pl:7461807746:e22d3123f3054e883baacb38d8f398ceff3ef204 -->",
+        "<!-- v4-pl:7464440508:unbound -->"
+      ]
+    }
+  ],
+  "source_files": [
+    {
+      "name": "poll.py",
+      "sha256": "0254ed1990984f5c2da5ae2e224056e1b7d8d54e2130338a0b6bd7811117e918"
+    },
+    {
+      "name": "continuation.py",
+      "sha256": "27562c19ae78f6e85f9c99c425bb8133dd771de00cf6766fca83b250b1273bcf"
+    },
+    {
+      "name": "session_delivery.py",
+      "sha256": "f2e399049a093737d653d83c5807a56cb09a318f078b1abcc939557fd819fa7b"
+    }
+  ],
+  "diagnosis": {
+    "7460943493": "Review-request role: handling prior feedback requires exact original event marker; arbitrary custom marker is not accepted.",
+    "7462146028": "Role not in installed receipt allowlist; custom marker is not an event receipt.",
+    "7464648786": "Canonical receipt role and three exact original event markers; foreground parser result recorded separately."
+  }
+}

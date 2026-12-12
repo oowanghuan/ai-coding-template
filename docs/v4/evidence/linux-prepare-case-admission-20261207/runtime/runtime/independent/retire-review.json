@@ -1,0 +1,48 @@
+{
+  "format": "independent-failed-record-retirement-review/1",
+  "decision": "GO_EXACT_RETIRE_COMPENSATION_ONCE",
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at": "2026-12-07T07:17:42.594928+00:00",
+  "prepare_manifest_sha256": "aa26eb87340b0b1f73ffcc9c3573f9208c6a57612350e858bc81c3b6c91cfcb4",
+  "original_control_sha256": "d7d270d5fce7c5c247a9d418294d616f90e5e714cb8eba91227775c08c7ff6d3",
+  "current_control_operation_sha256": "73309961b70781ab78e62c6c91533070c74e93f68055391bd17a248bffd2de30",
+  "record_operation_sha256": "2e82dcb4cd0e57f1978536404eb3016f89bf4bc2b8896c9c1d3e2832a59a52a2",
+  "original_case_cid": "2f86962e43b88dcddcddd8ee594fa0e165698c5993ff7047add262c97941b348",
+  "original_case_nonce": "0f1a0c6bc6f846b484e1806cbfadd2b2",
+  "case_started": false,
+  "case_cleanup_observed": {
+    "created_stopped_pid0": true,
+    "remove_rc0_exact_id": true,
+    "absence_rc1_exact_lowercase_original_id": true
+  },
+  "original_seed_cid": "fa98156229065eec6b394f3f71b3dd187a42dcbf53b7a11a519a7a9531357233",
+  "original_image_sha256": "b41e4d5cd8ad0252871ec89bdcfb1f8aed051a119627fb13b72eac1a7f3011e9",
+  "original_prepare_nonce": "bc915f3cfeae4e36bae4248d45398821",
+  "failure_diagnosis": {
+    "observed_host_python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+    "docker_created_raw": "2026-12-07T07:16:00.143087927Z",
+    "stdlib_fromisoformat_error": "ValueError",
+    "candidate_not_imported": true,
+    "strong_source_localization": "created state and owned checks passed including cleanup; no created.json/no start-case; original stamp Docker Created rejects9fractiondigits on Python3.9.6."
+  },
+  "all_original_control_children_observed_exited": true,
+  "exact_argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-S",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/control.py",
+    "retire",
+    "608101d8b894ec19639200bfee076bc0d5f6db55b676d32169d0aa12bdb45ddb",
+    "aa26eb87340b0b1f73ffcc9c3573f9208c6a57612350e858bc81c3b6c91cfcb4"
+  ],
+  "scope": "Original control.retire only: recheck exact original case CID absence, verify original never-started seed ownership before removal, verify retained original image fullConfig/RootFS before removal, preserve raw rm/absence. No new case or ordinary phase; do not clear unknown or reinterpret failure.",
+  "blocked_after_cleanup": [
+    "record retry",
+    "aggregate",
+    "gate",
+    "renewal/replacement operation"
+  ],
+  "reviewer_docker_calls": 0,
+  "reviewer_candidate_execution": 0
+}

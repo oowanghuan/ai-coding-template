@@ -1,0 +1,102 @@
+{
+  "format": "linux-document-prospective-domain/1",
+  "status": "PREPARED_NOT_RUN",
+  "execution_admitted": false,
+  "candidate_imports": 0,
+  "actual_docker_effects": 0,
+  "recorder_case_checker_runs": 0,
+  "run_id": "linux-document-retained-20261207",
+  "case_id": "document-acceptance",
+  "product_source": "0003bbb43519a8c466fe8e01c68bbf436e7aa3ed",
+  "test_correction": "188189f7a3ba8a7374774b4dc9dd5b2a2b84995d",
+  "cached_base_image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "cached_image_current_inspect": "NOT_RUN_IN_THIS_ITEM",
+  "docker_binary_sha256": "d47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9",
+  "prospective_recorder_sha256": "864aaa4731570d2f145e2fec7994af0a9ae4aa842a9e8099de87b84e9050d458",
+  "original_oracle_canonical_sha256": "2a6bef042067774407c93d4513d0dc93116bd135cb6d1864ead7bbfb679c07ed",
+  "actual_case_boundary": {
+    "uid_gid": "65534:65534",
+    "readonly_root": true,
+    "network": "none",
+    "host_mounts": [],
+    "host_ports": [],
+    "credentials": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "no_new_privileges": true,
+    "pids_limit": 32,
+    "memory_bytes": 268435456,
+    "memory_swap_bytes": 268435456,
+    "cpus": 1,
+    "shm_bytes": 16777216,
+    "scratch": "/C/document-acceptance",
+    "scratch_tmpfs": "16m,noexec,nosuid,nodev,uid=65534,gid=65534,mode=700",
+    "argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-S",
+      "/T/subject/check.py"
+    ],
+    "real_plan_in_checker_image": false,
+    "placeholder_bytes": "linux-quality-write-denial-placeholder/1\n",
+    "log_driver": "none"
+  },
+  "external_paths": {
+    "trusted": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/T",
+    "scratch": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/C",
+    "postprocess": "same exact absolute T/C, staged by never-started seed copy; no host mount; no plan/trust field rewriting"
+  },
+  "pending_observed_values": {
+    "linux_capsule": null,
+    "linux_python_sha256": null,
+    "linux_python_version": null,
+    "actual_derived_image": null,
+    "preparation_created_at": null,
+    "preparation_expires_at": null,
+    "final_plan_sha256": null,
+    "final_domain_sha256": null,
+    "trust_sha256": null,
+    "external_final_registration_sha256": null
+  },
+  "window": {
+    "starts": "after real isolated bootstrap output is externally reviewed, before recorder prepare",
+    "max_seconds": 900,
+    "extends_on_review_or_retry": false,
+    "expiry_remains_original": true
+  },
+  "canaries_prepared_not_run": [
+    "protected placeholder write refusal",
+    "scratch root unlink/rmdir refusal",
+    "artifact hardlink refusal",
+    "fixed documentation-address network refusal",
+    "artifact original bytes unchanged"
+  ],
+  "cleanup": "original case removed separately; retained never-started original seed and derived image retire with same-ID/nonce/raw absence observations; unknown preserved without replacement IDs",
+  "no_store_acceptance_or_signature": true,
+  "isolated_postprocess_boundary": {
+    "phases": [
+      "bootstrap",
+      "handoff",
+      "aggregate",
+      "gate"
+    ],
+    "readonly_root": true,
+    "uid_gid": "65534:65534",
+    "network": "none",
+    "host_mounts": [],
+    "host_ports": [],
+    "pids_limit": 64,
+    "memory_bytes": 536870912,
+    "memory_swap_bytes": 536870912,
+    "cpus": 1,
+    "shm_bytes": 67108864,
+    "scratch_tmpfs": "/tmp:128m,noexec,nosuid,nodev,mode1777",
+    "output_tmpfs": "/output:16m,noexec,nosuid,nodev,uid65534,gid65534,mode700",
+    "case_execution": false,
+    "git_effects": "bootstrap owned temporary Git only; no provider/checker execution",
+    "collector_writes": "only original aggregation-intent.json and evidence.json routed to output; original exclusive writer used",
+    "gate_processing_complete_is_quality_pass": false
+  }
+}

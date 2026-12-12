@@ -1,0 +1,30 @@
+{
+  "format": "v4-resource-load-chain-source-check/1",
+  "finding": "The proposed missing-load defect is not present. The new test entry already loads the original console test file; its async imports function invokes the new hook. Adding a second load would duplicate global lexical declarations.",
+  "scope": "static inspection only; no runtime conclusion",
+  "inputs_changed": false,
+  "candidate_execution": false,
+  "chain": [
+    {
+      "path": "node-resource-adapter.cjs",
+      "sha256": "d0b4a3174d2a311e66fd5c1733a40f56b38b19f254c6879542e75701aab36ee7",
+      "matching_lines": [
+        20
+      ]
+    },
+    {
+      "path": "source/tests/console/live_resource_checks.js",
+      "sha256": "f721556749f7c1b600968403526b441f39499e8b3f06b8f5723393b9cb98df50",
+      "matching_lines": [
+        102
+      ]
+    },
+    {
+      "path": "source/tests/console/console_checks.js",
+      "sha256": "83d5a1c42bd45d9af4c11885ae92d5bb873b31ef39ba9c3fc05bd4e859a70737",
+      "matching_lines": [
+        91
+      ]
+    }
+  ]
+}

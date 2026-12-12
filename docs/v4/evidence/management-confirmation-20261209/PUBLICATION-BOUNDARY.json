@@ -1,0 +1,38 @@
+{
+  "format": "v4-management-confirmation-publication-boundary/1",
+  "base_revision": "63a54e8e86049194872e76e762186e07f6eef3bc",
+  "record_identity": "64882c8149ecdfc8c7fa6491e9b2cfa60dc288c93fc3e948e54e7253c0b51f09",
+  "inputs": {
+    "before-ledger.md": "a0b524c128a70195b94be5f86a72f95ff1bed0dda091dcbb44c1e8311254a230",
+    "after-ledger.md": "003e959e777e7a21166b2f0c77cf270c458446f0d825f0df0f137d685d10f0b1",
+    "ledger-append.md": "063f90311c6423288df8dd8b75b6400b76e3ff6fb5e8a10757926b23adcf9f7e",
+    "comment-prepared.md": "d9d571e2a5f7ce700fecefe8a4f19aa9b0cb9428d628eabcc2eb8a941e542cb8",
+    "LEAD-RESPONSIBILITY.json": "9d050032a0439ac9a3ed4a6d5032bac82e5bdce134e39542862d19579736a3ce",
+    "INDEPENDENT-DELIVERY-CHECK.json": "0b5f14973061bd3a2ab177f99f84c489eb5ab13d7ecf6535eb2ecf5030bd132b",
+    "FOLLOWUP-RECORD.json": "a176f51f14a5754091d613e5001fd4404982c9b0ebb3211c4afcf0f4b61c1722"
+  },
+  "target": "docs/v4/V4_WORK_PACKAGES.md",
+  "added_files": [
+    "docs/v4/evidence/management-confirmation-20261209/LEAD-RESPONSIBILITY.json",
+    "docs/v4/evidence/management-confirmation-20261209/INDEPENDENT-DELIVERY-CHECK.json",
+    "docs/v4/evidence/management-confirmation-20261209/FOLLOWUP-RECORD.json"
+  ],
+  "branch": "v4/coordination-design",
+  "original_journal": "publication-management-confirmation-20261209.json",
+  "steps": [
+    "Full Issue3 read and compare all prior rows, native binding and prior publication effects reconciled.",
+    "Under existing poll.lock recheck currentHEAD/remoteHEAD/base ledger exact bytes and clean worktree. Preserve publication intent before first effect.",
+    "Write only exact after-ledger bytes to original regular target inode preserving current mode; non-atomic original target write, stop on any unknown without retry. Copy only three exact reviewed records into new fixed evidence directory.",
+    "git add only four exact paths; commit once with sole base parent; verify ledger/file bytes and original32task objects unchanged.",
+    "Push original coordination branch once fast-forward after remote CAS; verify exact remote ref. No main merge.",
+    "Replace sole __REGISTERED_COMMIT__ in reviewed body with observed actual40hex commit, no other substitution. Validate installed public_check/receipt_parts. Check complete Issue3 marker absent then record intent and POST once.",
+    "Read all Issue3 pages and preserve original310+ comments; compare exact returned comment/body and Git parent/tree/blob/files with independent reviewer. Unknown stops; no resend/rebase/replacement identity.",
+    "After actual readback only, prepare page bundled historical receipt. No host candidate import or service activation."
+  ],
+  "preserves": [
+    "owner_role,original32taskobjects,authorization,budget,expiry,acceptance",
+    "originalHTTP generation/volume/window",
+    "native network/unknowns and failed scopes"
+  ],
+  "status": "PREPARED_NOT_EXECUTED"
+}

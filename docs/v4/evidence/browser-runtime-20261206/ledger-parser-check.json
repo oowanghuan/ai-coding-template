@@ -1,0 +1,30 @@
+{
+  "installed_parser_sha256": "27562c19ae78f6e85f9c99c425bb8133dd771de00cf6766fca83b250b1273bcf",
+  "before_doc_sha256": "62ce49b8416657e9269d12ac3f3156df3dd9b76c66113315edb2141b073fe128",
+  "manual_readonly_parser_check": true,
+  "poll_called": false,
+  "before": {
+    "error": "ValueError",
+    "reason": "invalid canonical lifecycle"
+  },
+  "after": "accepted",
+  "changed": [
+    {
+      "id": "wp301-m5-boundary-remediation-source",
+      "previous_state": "done",
+      "previous_authorization_ref": "OD-09"
+    },
+    {
+      "id": "wp303-bridge-deadline-source",
+      "previous_state": "done",
+      "previous_authorization_ref": "OD-09"
+    },
+    {
+      "id": "wp303-bridge16-node-validation",
+      "previous_state": "done",
+      "previous_authorization_ref": "OD-12"
+    }
+  ],
+  "after_doc_sha256": "40a086da16e1b696cebd9a10309f477fab34623b0eb133d7df2171f012d7c1e3",
+  "items": 19
+}

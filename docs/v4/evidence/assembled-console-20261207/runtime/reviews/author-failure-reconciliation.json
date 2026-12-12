@@ -1,0 +1,52 @@
+{
+  "reviewer": "independent reviewer",
+  "time": "2026-12-06T22:10:20.739763+00:00",
+  "method": "read-only original journal and all 40 raw stream hash comparisons; static source inspection; no new execution",
+  "journal_sha256": "2b0cae7247df2901e076a8164699d47801e717289d301cc38deb02f10bcf0f75",
+  "attach_sha256": "39be352ddbdc4cd9db458e3a6660383e581bbfa8c89ce0f1770307c8f0841f5b",
+  "all_original_log_hashes_match": true,
+  "preflight_checks_passed": 39,
+  "unit_passed": 11,
+  "browser_cases_passed": 0,
+  "browser_version": "156.0.8078.4",
+  "exit_observation": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 1,
+    "Error": "",
+    "StartedAt": "2026-12-06T22:08:14.475551173Z",
+    "FinishedAt": "2026-12-06T22:08:16.861408591Z"
+  },
+  "outer_cleanup": {
+    "v4-linux-browser-20261207-author": {
+      "cid": "27bcdd5f2d8f127441893bb2bf39394d92a94c456e3f69e2f40e69d235425b3a",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-linux-browser-20261207-author-input": {
+      "cid": "ec297cfe051b0c9234e5a09e5c429560e94f977bb96278361e43b6d584bebbe7",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:bdaf5d8a6221ef7de48d33ef35486c860e9ff4448cbe8a58797cefdea87533eb",
+      "removed": true
+    }
+  },
+  "inner_cleanup_confirmed": false,
+  "inner_lifecycle": {
+    "apps_exited": 0,
+    "apps_opened": 1,
+    "browsers_closed": 1,
+    "browsers_started": 1,
+    "threads_joined": 1,
+    "threads_started": 1
+  },
+  "failure": "Initial native Page.goto raised ERR_ABORTED; no recorded POST; GET observations unavailable. Cause remains unproven. OOMKilled=false does not independently rule out individual renderer resource failure.",
+  "next_scope": "Bounded diagnostics only with original assertions/domain retained, separately exact-reviewed; independent slot remains unused."
+}

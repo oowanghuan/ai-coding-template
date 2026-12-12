@@ -1,0 +1,36 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "time": "2026-12-06T16:00:14.405776+00:00",
+  "sha": "37bc97028edc025db1e6f124448f9ac2d68227a7",
+  "verdict": "GO_EXACT_AUTHOR_R3_FIVE_CASE_RUN",
+  "controller_sha256": "faf646c6c90ae901a1a19a1bdb4f7f11cb051c5b43f18a031413009c1c069e5a",
+  "manifest_sha256": "b80d9789d63354cbc6ca16cbd8060189f5c17cdd7da07d8302cfdd3e6cc406f9",
+  "harness_sha256": "a871118fdda97c65c9d47e12d2900880aaef555b6a9cbe0b20abfbeddc4aa791",
+  "helper_sha256": "9ba1424dba6805fe38a5809d2911be178b318902bf3abedfbc5c4c6229ae5c65",
+  "preflight_sha256": "52f04b989b13c92388cb5ab9028eec71680b427e033f0b310a315e702d7e5edd",
+  "prior_failures": {
+    "author-run": {
+      "journal_sha256": "0ed2adebaa030a7740b1f719a812d3c3ac74a28a72045b9c112a0e0744bd7d9f",
+      "stdout_sha256": "5c20130140cc1dc1445a6cf6872e9634b032e87105ff362dcd6e06095da7c0e5"
+    },
+    "author-r2-run": {
+      "journal_sha256": "3e6fb520ebb46dffb75cbe21198e8fcaa419d8b4f8df6a2c76903b2330173e50",
+      "stdout_sha256": "8f2f503073619d52d4803525e9e53dd2249d07508110dd997565d3e3d046739a"
+    }
+  },
+  "scope": [
+    "Replace proven invalid no-referrer null-Origin generation with sandboxed srcdoc opaque origin; old helper and old failed runs retained.",
+    "Native request observation verifies exact null or foreign origin and no bearer.",
+    "CORP can hide responses: original transport delegate returns result unchanged, observations alone record actual403 and no controller call.",
+    "Each negative requires exactly one actual original transport403, so browser CSP/LNA errors or fetch rejection alone cannot pass.",
+    "Original product CSP and runtime isolation unchanged; frame-src about only on synthetic foreign blank fixture.",
+    "Same five finite cases, no authorization, worker or provider execution, clean restart only."
+  ],
+  "limitations": [
+    "Valid-capability plus null-origin is not exercised by new native opaque test; no-capability only.",
+    "No assertion that inner Chromium sandbox is active; outer reviewed container only.",
+    "Runtime outcomes remain pending until exact author-r3 execution."
+  ],
+  "reviewer_candidate_runs": 0,
+  "unresolved_source_blockers": []
+}

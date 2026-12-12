@@ -1,0 +1,223 @@
+[
+    {
+        "Id": "20e4793853c508030356d19def13e57affec85b5ced4a2c87d86e7799cc4d12b",
+        "Created": "2026-12-07T06:02:11.417441377Z",
+        "Path": "/usr/bin/python3",
+        "Args": [
+            "-I",
+            "-B",
+            "/input/postprocess-harness.py",
+            "bootstrap",
+            "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3"
+        ],
+        "State": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-07T06:02:11.494244502Z",
+            "FinishedAt": "2026-12-07T06:02:11.594120085Z"
+        },
+        "Image": "sha256:f17732ef20a1fbbaa37728d4b0cdc97083fc6e3f8d86802ab44eefe2467bf98d",
+        "ResolvConfPath": "/var/lib/docker/containers/20e4793853c508030356d19def13e57affec85b5ced4a2c87d86e7799cc4d12b/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/20e4793853c508030356d19def13e57affec85b5ced4a2c87d86e7799cc4d12b/hostname",
+        "HostsPath": "/var/lib/docker/containers/20e4793853c508030356d19def13e57affec85b5ced4a2c87d86e7799cc4d12b/hosts",
+        "LogPath": "",
+        "Name": "/v4-quality-postprocess-20261207-bootstrap",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "local",
+                "Config": {}
+            },
+            "NetworkMode": "none",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "Tmpfs": {
+                "/output": "rw,noexec,nosuid,nodev,size=16m,mode=700,uid=65534,gid=65534",
+                "/tmp": "rw,noexec,nosuid,nodev,size=128m,mode=1777"
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 536870912,
+            "NanoCpus": 1000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 536870912,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": 64,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "v4-quality-postprocess",
+            "Domainname": "",
+            "User": "65534:65534",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PYTHONNOUSERSITE=1",
+                "TMPDIR=/tmp",
+                "LANG=C.UTF-8",
+                "HOSTNAME=v4-quality-postprocess",
+                "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright",
+                "PYTHONUNBUFFERED=1",
+                "PATH=/usr/bin:/bin",
+                "HOME=/tmp/home",
+                "LC_ALL=C.UTF-8",
+                "PYTHONDONTWRITEBYTECODE=1"
+            ],
+            "Cmd": [
+                "-I",
+                "-B",
+                "/input/postprocess-harness.py",
+                "bootstrap",
+                "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3"
+            ],
+            "Image": "sha256:f17732ef20a1fbbaa37728d4b0cdc97083fc6e3f8d86802ab44eefe2467bf98d",
+            "Volumes": null,
+            "WorkingDir": "/tmp",
+            "Entrypoint": [
+                "/usr/bin/python3"
+            ],
+            "Labels": {
+                "org.opencontainers.image.version": "24.04",
+                "v4.operation": "v4-quality-postprocess-20261207-bootstrap",
+                "v4.setup.nonce": "1cc02c329ee74f659fd2adbf3e562a55"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "",
+            "SandboxKey": "",
+            "Ports": {},
+            "Networks": {
+                "none": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "f81914fd0b3b57cb03aa9e5912e8924181e342373bcfced9391cc8e7c9758fc2",
+                    "EndpointID": "",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "MacAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:f17732ef20a1fbbaa37728d4b0cdc97083fc6e3f8d86802ab44eefe2467bf98d",
+            "size": 2070,
+            "platform": {
+                "architecture": "arm64",
+                "os": "linux"
+            }
+        }
+    }
+]

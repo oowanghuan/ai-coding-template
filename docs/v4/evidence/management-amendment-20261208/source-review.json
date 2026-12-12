@@ -1,0 +1,68 @@
+{
+  "format": "v4-independent-management-amendment-source-review/1",
+  "decision": "GO_EXACT_MANAGEMENT_AMENDMENT_SOURCE",
+  "reviewer": "guardian_independent_review",
+  "reviewed_at": "2026-12-08T11:39:25.064843+00:00",
+  "source_manifest_sha256": "aab7b8a4d4cc922f7777a2c57a52f3b0ca35d7f3296dcbbc1c17f3cb264bd014",
+  "files": [
+    {
+      "path": "framework/local/management_amendment.py",
+      "bytes": 24444,
+      "sha256": "ea8103af945785251a37d862203b2e484c840cc5c4e279d8ff14289c0c03da23"
+    },
+    {
+      "path": "tests/console/test_management_amendment.py",
+      "bytes": 21872,
+      "sha256": "aa162e03fc453dea4df593c4339f4d2d0c97e92a759fc9b2990a450b8619b3f3"
+    },
+    {
+      "path": "tests/console/fixtures/management-amendment/ledger.md",
+      "bytes": 442332,
+      "sha256": "4e096dbd0aa9c23037f92d9fdcc116417509894100e192b22994f50a1fea029e"
+    },
+    {
+      "path": "tests/console/fixtures/management-amendment/proposal.json",
+      "bytes": 5551,
+      "sha256": "5b19d26b07f07686fcba46063a639ddc087aec73d2b3017300f7ea3f39e17b27"
+    },
+    {
+      "path": "tests/console/fixtures/management-amendment/README.md",
+      "bytes": 1243,
+      "sha256": "3f73bf8fd5894422c851ff4d49b0170f034b69b7e228c33420a7b860e6794489"
+    },
+    {
+      "path": "apps/resource-console/README.md",
+      "bytes": 23535,
+      "sha256": "3c899fe64a4f398b57465bb527c6521626c627f581a0eb2e13fd3ad0b8296929"
+    }
+  ],
+  "scope": [
+    "Pure stdlib API prepare_amendment with no filesystem/process/network imports or effects. Existing fixed wp303-console-attention only; no Store or second PMO.",
+    "STRICT SAME-SOURCE requires proposal sourceRevision and full-ledger bytehash equal supplied current revision/bytes, then reconstructs complete original proposal. Older c301 export cannot be silently rebased onto a newer ledger. Supplied source is not actual Git verification.",
+    "Bounded plain-data inputs, full32task schema/dependency/goal basis validation, exact external selection/canonical proposal binding; actual external review remains unverified.",
+    "Only explicit selected acceptance indices append to one exact JSON value span, preserving all other original bytes plus one escaped immutable suggestion note. All31other tasks and target state/owner/auth/expiry/deps/progress/time unchanged. Goal/role advice never assigns owner or grants execution.",
+    "Acceptance appending allowed only original ready/in_progress; rejects post-acceptance criteria extension. Complete amended plan revalidated, including256criterion cap, existing basis remains unchanged because criterion text is outside basis fields.",
+    "Original marker prevents same-proposal retry/replacement review identity. Caller must reconcile actual unknown operations via original writer/journals; pure API does not inspect or clear them.",
+    "Canonical proposal/selection hashes explicitly labelled separately from original downloaded raw fixture hash. before/after task/byte hashes and expected revision are preparation conditions, not atomic CAS.",
+    "Readback expectation contains staticbindings/nullactualfields; registered/assigned/accepted/authority/source/externalreview flags remain false, no real receipt or signature manufactured.",
+    "Existing journal/publication/readback seam documented without activating hostwriter or current website."
+  ],
+  "resolved_findings": [
+    "Selected additions now reject originally accepted/closed or otherwise non-open task, preserving accepted semantics.",
+    "Amended schema revalidation prevents append beyond256criteria.",
+    "Timezone offsets explicitly validate minute/hour bounds, no fromisoformat normalization loophole.",
+    "Historical fixture comes from exactc301fullGitbytes and actualP1independentbrowserdownload, not an implementation-generated expected proposal."
+  ],
+  "prepared_validation": {
+    "methods": 22,
+    "browser_tests": 0,
+    "node_tests": 0,
+    "candidate_execution": "NOT_RUN"
+  },
+  "limitations": [
+    "Source GO is not execution or deployment admission. External harness/controller authored by this reviewer require separate root exact review before runs.",
+    "Original sourcefixture is historical; fixedtime and synthetic selection.review_ref are not current approval or renewed authorization.",
+    "Current browser oldsnapshot proposals remain unable to apply to newerHEAD until genuine same-source proposal and independent Lead review exist. No complete management/write/assignment/acceptance flow claimed."
+  ],
+  "review_roles": "Product module/tests by guardian_source_recovery, integration/readback docs by root. This reviewer independently reviewed product; this reviewer authored external validation harness/controller, which root must independently review."
+}

@@ -1,0 +1,78 @@
+{
+  "reviewer": "independent reviewer",
+  "reviewed_at": "2026-12-06T22:42:49.149584+00:00",
+  "decision": "GO_SOURCE_ONLY_DIRECT_ORIGINAL_CONSOLE_SERVER",
+  "source_sha": "bdf8f55932ac6f3f83de19a9737a5ce6f1baa403",
+  "inputs": [
+    {
+      "path": "apps/resource-console/app.js",
+      "sha256": "7dab07ba0fcc4d7f1302e46c5fbfeea46e349adfb08e15d602677b4d9aee3080",
+      "git_blob": "1159e321416cf67573b38ffae7772e1f3581fae2"
+    },
+    {
+      "path": "apps/resource-console/index.html",
+      "sha256": "090b873e30cf6b92a3370dc1c82ea176618d8259df40aa14200a27d025e6c4d7",
+      "git_blob": "8a17256af93ec58941912772a038b3562be50b91"
+    },
+    {
+      "path": "apps/resource-console/local-bridge.js",
+      "sha256": "d2f51f102ddfbedf56567b98ad653e195f5221d761362a1f0327bceba911755a",
+      "git_blob": "c5e81f2a56206933eb9f039b6e0bf5e71d0381f4"
+    },
+    {
+      "path": "apps/resource-console/model.js",
+      "sha256": "cfbe9e8e0963195dd84bca8909b1272efd58be8b8d97e983a64bf64e0a7c2d61",
+      "git_blob": "493668003cedb015877a45e7bac4c8e633c25362"
+    },
+    {
+      "path": "framework/lite/console_bootstrap.py",
+      "sha256": "34d6712248c477750da035ca14c7ef7fc22de55c90ec68fa3b68f4fa9221e9e1",
+      "git_blob": "a1f579e978ea44c8362dd1d9956ccbc588ef6cdd"
+    },
+    {
+      "path": "framework/lite/console_resources.py",
+      "sha256": "1928f35caadb23b20cf3840a20127b7fda3b052bba339e7301108cad4949aa40",
+      "git_blob": "aedb6676f641df1dcf46001162ad087c74a37783"
+    },
+    {
+      "path": "framework/lite/console_transport.py",
+      "sha256": "0f46cbecd8c6a88d3fbc85bd43b6b71a52df6203d8c687b511a2163b6adda566",
+      "git_blob": "1cbe68ab4e32c9a96206cd120b1846517fe473d1"
+    },
+    {
+      "path": "tests/console/console_checks.js",
+      "sha256": "83d5a1c42bd45d9af4c11885ae92d5bb873b31ef39ba9c3fc05bd4e859a70737",
+      "git_blob": "6606139064dc77f291431ceaaeebb2598c5ef249"
+    },
+    {
+      "path": "tests/console/live_resource_checks.js",
+      "sha256": "f721556749f7c1b600968403526b441f39499e8b3f06b8f5723393b9cb98df50",
+      "git_blob": "75e878710988ba06717bf54ba0355b2ebe17150b"
+    },
+    {
+      "path": "tests/console/test_resources.py",
+      "sha256": "2dacfb5ffa202689ac7dbf7535202c16421f1be44ff106f839750f1c7bc9589e",
+      "git_blob": "d2fd8cdfb0dc3c7b7eaefad8623afad015126a12"
+    }
+  ],
+  "python_methods_prepared": 10,
+  "js_cases_prepared": 12,
+  "candidate_execution_count": 0,
+  "javascript_parser_execution_count": 0,
+  "host_candidate_import_count": 0,
+  "review_points": [
+    "Explicit recursive DTO field allowlist; no raw Store/operations/grants/credential refs/diagnostic text/checkpoint operation payload.",
+    "Static worker state does not infer live status; missing runtime/auth/quota/paused/diagnostics/unknown-operation records retain unknown.",
+    "Primary128row and nestedbounds; blockerdisplay20 retainsoriginalcount; malformedCPrecords produceunknown.",
+    "Bootstrap fixedproject/no browserarguments, originalauthority bytes before/after and parsedStore equal; observational cooperative read, not atomic OS seal.",
+    "resource-status is read-only in transport; failure returns fixed409 and does not create/clear mutation latch; read duringunknown retainsoriginalblocked.",
+    "Frontend exactproject/DTO validation, literaltext rendering and sourcegeneration/currentbinding checks prevent late live/file/demo/clear overwrite.",
+    "Display refresh failure cannot change task request result or retry mutation."
+  ],
+  "deployment_gap": "Existing pinned host loopback proxy does not accept resource-status. This source GO is for original direct ConsoleServer integration only; a future hosted upgrade requires explicit readonly proxy allowlist plus tests and exact service input/harness review. Current frozen hosting/browser bytes stay unchanged.",
+  "limits": [
+    "All10Python and12JS cases prepared NOT_RUN; prior25console cases not rerun.",
+    "No runtime acceptance, online-worker/dispatch/approval/Gate conclusion.",
+    "No running service altered by source commit."
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "expected_test_count": 62,
+  "format": "v4-native-install-console-validation-suites/1",
+  "source_sha": "7672f66a5eb5c65525184d97260e80ec565b559a",
+  "source_status": "exact_git_objects",
+  "suites": [
+    {
+      "class": "NativeInstallTests",
+      "methods": [
+        "test_actual_native_app_opens_and_restores_original_draft_without_authority",
+        "test_apply_intent_failure_never_calls_store_installer",
+        "test_apply_real_store_budget_unknown_no_worker_or_grant_and_exact_restore",
+        "test_changed_git_baseline_before_apply_preserves_original_plan_and_blocks",
+        "test_changed_store_before_completion_cannot_be_adopted_as_original_install",
+        "test_existing_project_or_provenance_is_not_an_empty_new_installation",
+        "test_first_open_failure_never_retries_fresh_or_rebuilds_provenance",
+        "test_git_timeout_preserves_partial_raw_and_never_restarts_prepare",
+        "test_interrupted_install_keeps_original_journal_and_blocks_reapply",
+        "test_lifecycle_lock_excludes_second_install_caller_and_is_not_deleted",
+        "test_linked_or_unknown_installation_records_are_not_accepted",
+        "test_lost_reply_after_commit_reconciles_original_receipt_without_apply",
+        "test_missing_base_is_not_auto_created_and_linked_base_refused",
+        "test_prepare_real_git_and_original_plan_without_store_or_runtime_effect",
+        "test_restored_store_identity_and_original_setup_cannot_change",
+        "test_saved_plan_without_prepared_receipt_cannot_generate_another_plan",
+        "test_wrong_external_setup_pin_or_extra_path_has_no_owned_effect",
+        "test_wrong_plan_pin_refused_before_apply_intent_or_store_write"
+      ],
+      "module": "test_native_install",
+      "path": "tests/console/test_native_install.py"
+    },
+    {
+      "class": "NativeConsoleCompositionTests",
+      "methods": [
+        "test_body_error_is_not_suppressed_by_boundary",
+        "test_capability_returned_only_once_and_never_in_assets",
+        "test_finite_poll_limit_and_invalid_budget",
+        "test_install_restore_failure_does_not_bind_or_retry",
+        "test_invalid_port_or_partial_launcher_refused_without_effects",
+        "test_lifetime_closes_listener_before_original_app_and_boundary",
+        "test_listener_failure_closes_original_app_without_retry",
+        "test_missing_boundary_refused_before_assets_or_installation",
+        "test_no_fixture_execution_or_installation_api_exposed",
+        "test_original_authorization_forwarded_without_manufacture",
+        "test_original_installation_inputs_default_execution_disabled",
+        "test_original_launcher_worker_forwarded_together",
+        "test_stop_only_stops_accepts"
+      ],
+      "module": "test_native_console",
+      "path": "tests/console/test_native_console.py"
+    },
+    {
+      "class": "ConsoleBootstrapTests",
+      "methods": [
+        "test_binding_mismatch_constructor_failure_releases_lock_without_rewriting_inputs",
+        "test_complete_attempt_without_receipt_remains_blocked_after_reopen",
+        "test_directory_or_lock_inode_replacement_blocks_live_controller",
+        "test_final_directory_fsync_failure_never_writes_store_and_reopened_attempt_stays_blocked",
+        "test_fork_cannot_use_controller_and_child_close_does_not_unlock_parent",
+        "test_lifecycle_lock_contends_and_close_preserves_lock_inode",
+        "test_missing_history_is_not_fresh_and_fresh_never_overwrites_history",
+        "test_noncanonical_or_duplicate_json_and_private_file_mode_are_refused",
+        "test_preserve_failure_retains_tail_and_never_reaches_store_change",
+        "test_prewrite_repreview_is_append_only_and_old_handle_is_invalid",
+        "test_real_store_journey_reopens_exact_requests_without_worker_or_new_authority_store",
+        "test_recovery_rejects_missing_sequence_bad_hash_and_uncommitted_tail",
+        "test_rolled_back_tip_cannot_hide_retained_later_version",
+        "test_successful_preservation_fsyncs_file_and_directory_before_true",
+        "test_symlink_hardlink_insecure_directory_and_project_artifacts_refused"
+      ],
+      "module": "test_bootstrap",
+      "path": "tests/console/test_bootstrap.py"
+    },
+    {
+      "class": "FixtureLauncherCompositionTests",
+      "methods": [
+        "test_asset_failure_and_controller_failure_release_entered_boundary",
+        "test_body_exception_closes_server_before_releasing_controller_and_boundary",
+        "test_boundary_cannot_suppress_original_unknown_exception",
+        "test_bounded_serving_and_stop_never_claim_worker_termination",
+        "test_capability_is_new_single_use_fragment_and_never_a_resource_or_provenance_field",
+        "test_closed_or_forked_session_rejects_reuse_before_accept",
+        "test_default_and_boolean_or_string_boundary_cannot_touch_resources_or_bind",
+        "test_explicit_authorization_forwards_original_request_without_rebuilding_it",
+        "test_failed_boundary_entry_never_reads_assets_or_constructs_controller",
+        "test_fixed_composition_defaults_to_restoration_and_no_execution",
+        "test_fixed_fixture_and_callback_do_not_auto_configure_or_claim_admission",
+        "test_invalid_fixed_fixture_port_or_callback_flag_cannot_open_service",
+        "test_missing_callback_and_changed_handle_cannot_enable_fixture",
+        "test_original_quality_bytes_requests_and_pins_forward_only_while_live",
+        "test_server_entry_failure_releases_controller_before_boundary",
+        "test_serving_failure_closes_owned_layers_without_retrying_request"
+      ],
+      "module": "test_fixture_launcher",
+      "path": "tests/console/test_fixture_launcher.py"
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "format": "worker-setup-validation-public-evidence/1",
+  "assembled_by": "/root/independent_issue15",
+  "assembled_at_utc": "2026-12-06T21:38:02.881588+00:00",
+  "files": {
+    "README.md": "96bbe53d48dd11fddec27f57ea76395bcce7030bd4c95755f838892fbaab1f39",
+    "candidate/input-manifest.json": "f1ca7e865dc102d56406c6204c4f20ef1db380c710d5eb6b86fb28907501afa4",
+    "candidate/run-tests.py.txt": "6fc578567f1467b8c59f0d8b50eca9ceb4a4e15e20cbe9ce1773e7655901ea9f",
+    "candidate/source-git-refs.json": "54b25551d981e251f468ea9b28a2024a9c5dca587b68fc3286a40a1180a00b34",
+    "candidate/container-preflight.py": "c52fdc3394589b406c5c0a4ef864c48c5e37f39c6c1b6fc890bdbe7c57c6d370",
+    "candidate/worker-setup-harness.py": "2c41eed213491a7ff697fdab5f32900c98a3d766548f24ee663aaa54f85ef868",
+    "candidate/readonly-sentinel.txt": "78f7a4b6af2dc41e033369bad01e342bb6fca8f1c12dbdd6351debecf5f50f90",
+    "author/attach.stdout.log": "05b70162d99173f6d4592b8c6df4c849a70cb1702daf5137b20dfe2e0c74c07c",
+    "author/RESULT.json": "02db0bba9262fd6d01b5533aaf11a2dd5d58842c4d638e13913de03408596025",
+    "author/journal.sanitized.json": "eb39f4a3181592b4d6477237c252bf3a3f6f5aa9477d3a80d5643d879a1e0e4d",
+    "author/raw-input-hashes.json": "ae3dbb3d8fc105b2b8f8c0398ebc4b8ed609328aeb11df83d218eeeb9c40e994",
+    "author/attach.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "author/boundary-observation.json": "2f3777ee01f21074a99015f8cf8408b4b92a2cebe3c43f2570e04660848a495b",
+    "author/preflight.json": "6737f41fdcc7e4005c9941543f6b0e8357fecf69cedb2e65ff845c44e1d3f805",
+    "author/receipt.json": "5ae951c114e9a3bb14c570de424893d0dc50b2d50a16cbb10bb3b53956077dff",
+    "independent/attach.stdout.log": "bef1d28db75d37df62afd028703d62a51f38b1e3cadbec71add347982262fc3d",
+    "independent/RESULT.json": "8a2809fee0b8e96d56ef41c002cc2b6201450359b7af3748b3cbae190637b703",
+    "independent/REPORT.md": "254bb3b1878dfcb5e2ba2ab0dd28be4aeff40d4d5f812ef4c9d99d56a58cd297",
+    "independent/raw-input-hashes.json": "e31774e5dbad7a60266343fe58de5292c030094ec731a884daa827ffdcdb9f29",
+    "independent/attach.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent/boundary-observation.json": "3c8e5d326f735102fe4fd5c3870401128f3db2aa892c63c9ab558238b890609b",
+    "independent/preflight.json": "6737f41fdcc7e4005c9941543f6b0e8357fecf69cedb2e65ff845c44e1d3f805",
+    "independent/source-inputs.json": "a966efa6f6001fb983187a079bcb161bc8d309ed4f351021f64c521dd4bcdd14",
+    "independent/ACTUAL_TOOL_OBSERVATION.json": "4243f71beffb796e1444f30a4cebbc9e95584a50a53f46fd3366a6ae8a333b22",
+    "independent/receipt.json": "5e69efe1774d10b670147b5b50f1990ae5bb97125dbe348d50f8b4a44b9bd278",
+    "failure-r1/derived-image-inspect.json": "9fc8ecba9cb8f5febe326f7f48ce63bcdaf2448410e3708353079712dadc6fa2",
+    "failure-r1/cleanup-remove.stdout.log": "85b8530e25f9fc317244de8e7c46285352ddc15fc5cfeaae5d70886c4e31441b",
+    "failure-r1/seed-never-started.sanitized.json": "7996ddbce94d13571dc5a5a00300918a69f99bc28f774b15544585c582e84d65",
+    "failure-r1/cleanup-reconciliation.json": "7194d629bf9c3a26f182de4cbcb80dc90891c07b49620256791b72b779593147",
+    "failure-r1/journal.sanitized.json": "092a40c348a2877a07689c4265b21025f4d9a30e0573745529ffcf4537a834f3",
+    "failure-r1/seed-remove.stdout.log": "a778c8d5f542031dfe7c11f655d704183ffbcb996cf3dc1f77b91de28e328f2c",
+    "failure-r1/cleanup-before-image.json": "9fc8ecba9cb8f5febe326f7f48ce63bcdaf2448410e3708353079712dadc6fa2",
+    "failure-r1/cleanup-absence.log": "03a609c167d261c58fe0aa0b51e5649c39157117ab68eba630338442cb968340",
+    "failure-r1/base-image-inspect.json": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+    "failure-r1/README.md": "9aedc3feea3b60da8770d82a149fd8375d8f1f2230012c75641f8b848c97c4e5",
+    "failure-r1/run-tests.py.txt": "4096b2e766086126b793c91f2ea78d9870dba8929a810c97d6f4a45edb726196",
+    "reviews/REPORT.md": "bae55466e1edfd4edac4247057912ab55f13f2477be5c682df5859f8febb2e04",
+    "reviews/AUTHOR_R2_PRE_EXECUTION_REVIEW.json": "402bd4f43a0ad8e31db134cb7085d1826d34a77dc3a0d69fd745ab3fed50c2a2",
+    "reviews/PRE_EXECUTION_REVIEW.json": "95caeacac8ed6119f31d017685afd91f8e9c3ec5044e6b66d049202cc40c2923",
+    "reviews/AUTHOR_R1_CLEANUP_REVIEW.json": "af73585803bdbc41191721a4b222fe57990cd3a49163b0afb70a4f672a2bd960",
+    "independent/FILE-MANIFEST.json": "8d82efa20db79df85a95946e09bf937e1d79529f369ddc2072115854cb758bce"
+  },
+  "provenance": [
+    {
+      "public_path": "independent/attach.stdout.log",
+      "private_source_relative": "independent-review/public-final/attach.stdout.log",
+      "raw_sha256": "bef1d28db75d37df62afd028703d62a51f38b1e3cadbec71add347982262fc3d",
+      "public_sha256": "bef1d28db75d37df62afd028703d62a51f38b1e3cadbec71add347982262fc3d",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "independent/RESULT.json",
+      "private_source_relative": "independent-review/public-final/RESULT.json",
+      "raw_sha256": "8a2809fee0b8e96d56ef41c002cc2b6201450359b7af3748b3cbae190637b703",
+      "public_sha256": "8a2809fee0b8e96d56ef41c002cc2b6201450359b7af3748b3cbae190637b703",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "independent/REPORT.md",
+      "private_source_relative": "independent-review/public-final/REPORT.md",
+      "raw_sha256": "254bb3b1878dfcb5e2ba2ab0dd28be4aeff40d4d5f812ef4c9d99d56a58cd297",
+      "public_sha256": "254bb3b1878dfcb5e2ba2ab0dd28be4aeff40d4d5f812ef4c9d99d56a58cd297",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "independent/raw-input-hashes.json",
+      "private_source_relative": "independent-review/public-final/raw-input-hashes.json",
+      "raw_sha256": "e31774e5dbad7a60266343fe58de5292c030094ec731a884daa827ffdcdb9f29",
+      "public_sha256": "e31774e5dbad7a60266343fe58de5292c030094ec731a884daa827ffdcdb9f29",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "independent/attach.stderr.log",
+      "private_source_relative": "independent-review/public-final/attach.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "independent/boundary-observation.json",
+      "private_source_relative": "independent-review/public-final/boundary-observation.json",
+      "raw_sha256": "3c8e5d326f735102fe4fd5c3870401128f3db2aa892c63c9ab558238b890609b",
+      "public_sha256": "3c8e5d326f735102fe4fd5c3870401128f3db2aa892c63c9ab558238b890609b",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "independent/preflight.json",
+      "private_source_relative": "independent-review/public-final/preflight.json",
+      "raw_sha256": "6737f41fdcc7e4005c9941543f6b0e8357fecf69cedb2e65ff845c44e1d3f805",
+      "public_sha256": "6737f41fdcc7e4005c9941543f6b0e8357fecf69cedb2e65ff845c44e1d3f805",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "independent/source-inputs.json",
+      "private_source_relative": "independent-review/public-final/source-inputs.json",
+      "raw_sha256": "a966efa6f6001fb983187a079bcb161bc8d309ed4f351021f64c521dd4bcdd14",
+      "public_sha256": "a966efa6f6001fb983187a079bcb161bc8d309ed4f351021f64c521dd4bcdd14",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "independent/FILE-MANIFEST.json",
+      "private_source_relative": "independent-review/public-final/FILE-MANIFEST.json",
+      "raw_sha256": "8d82efa20db79df85a95946e09bf937e1d79529f369ddc2072115854cb758bce",
+      "public_sha256": "8d82efa20db79df85a95946e09bf937e1d79529f369ddc2072115854cb758bce",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "independent/ACTUAL_TOOL_OBSERVATION.json",
+      "private_source_relative": "independent-review/public-final/ACTUAL_TOOL_OBSERVATION.json",
+      "raw_sha256": "4243f71beffb796e1444f30a4cebbc9e95584a50a53f46fd3366a6ae8a333b22",
+      "public_sha256": "4243f71beffb796e1444f30a4cebbc9e95584a50a53f46fd3366a6ae8a333b22",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "independent/receipt.json",
+      "private_source_relative": "independent-review/public-final/receipt.json",
+      "raw_sha256": "5e69efe1774d10b670147b5b50f1990ae5bb97125dbe348d50f8b4a44b9bd278",
+      "public_sha256": "5e69efe1774d10b670147b5b50f1990ae5bb97125dbe348d50f8b4a44b9bd278",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "reviews/PRE_EXECUTION_REVIEW.json",
+      "private_source_relative": "independent-review/PRE_EXECUTION_REVIEW.json",
+      "raw_sha256": "95caeacac8ed6119f31d017685afd91f8e9c3ec5044e6b66d049202cc40c2923",
+      "public_sha256": "95caeacac8ed6119f31d017685afd91f8e9c3ec5044e6b66d049202cc40c2923",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "reviews/AUTHOR_R1_CLEANUP_REVIEW.json",
+      "private_source_relative": "independent-review/AUTHOR_R1_CLEANUP_REVIEW.json",
+      "raw_sha256": "af73585803bdbc41191721a4b222fe57990cd3a49163b0afb70a4f672a2bd960",
+      "public_sha256": "af73585803bdbc41191721a4b222fe57990cd3a49163b0afb70a4f672a2bd960",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "reviews/AUTHOR_R2_PRE_EXECUTION_REVIEW.json",
+      "private_source_relative": "independent-review/AUTHOR_R2_PRE_EXECUTION_REVIEW.json",
+      "raw_sha256": "402bd4f43a0ad8e31db134cb7085d1826d34a77dc3a0d69fd745ab3fed50c2a2",
+      "public_sha256": "402bd4f43a0ad8e31db134cb7085d1826d34a77dc3a0d69fd745ab3fed50c2a2",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "reviews/REPORT.md",
+      "private_source_relative": "independent-review/REPORT.md",
+      "raw_sha256": "bae55466e1edfd4edac4247057912ab55f13f2477be5c682df5859f8febb2e04",
+      "public_sha256": "bae55466e1edfd4edac4247057912ab55f13f2477be5c682df5859f8febb2e04",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "candidate/run-tests.py.txt",
+      "private_source_relative": "run-tests.py",
+      "raw_sha256": "6fc578567f1467b8c59f0d8b50eca9ceb4a4e15e20cbe9ce1773e7655901ea9f",
+      "public_sha256": "6fc578567f1467b8c59f0d8b50eca9ceb4a4e15e20cbe9ce1773e7655901ea9f",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "candidate/container-preflight.py",
+      "private_source_relative": "inputs/container-preflight.py",
+      "raw_sha256": "c52fdc3394589b406c5c0a4ef864c48c5e37f39c6c1b6fc890bdbe7c57c6d370",
+      "public_sha256": "c52fdc3394589b406c5c0a4ef864c48c5e37f39c6c1b6fc890bdbe7c57c6d370",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "candidate/worker-setup-harness.py",
+      "private_source_relative": "inputs/worker-setup-harness.py",
+      "raw_sha256": "2c41eed213491a7ff697fdab5f32900c98a3d766548f24ee663aaa54f85ef868",
+      "public_sha256": "2c41eed213491a7ff697fdab5f32900c98a3d766548f24ee663aaa54f85ef868",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "candidate/readonly-sentinel.txt",
+      "private_source_relative": "inputs/readonly-sentinel.txt",
+      "raw_sha256": "78f7a4b6af2dc41e033369bad01e342bb6fca8f1c12dbdd6351debecf5f50f90",
+      "public_sha256": "78f7a4b6af2dc41e033369bad01e342bb6fca8f1c12dbdd6351debecf5f50f90",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "candidate/input-manifest.json",
+      "private_source_relative": "inputs/input-manifest.json",
+      "raw_sha256": "f1ca7e865dc102d56406c6204c4f20ef1db380c710d5eb6b86fb28907501afa4",
+      "public_sha256": "f1ca7e865dc102d56406c6204c4f20ef1db380c710d5eb6b86fb28907501afa4",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "candidate/source-git-refs.json",
+      "public_sha256": "54b25551d981e251f468ea9b28a2024a9c5dca587b68fc3286a40a1180a00b34",
+      "transformation": "explicit generated projection/report; raw inputs bound separately"
+    },
+    {
+      "public_path": "author/attach.stdout.log",
+      "private_source_relative": "author-r2-run/12.stdout.log",
+      "raw_sha256": "05b70162d99173f6d4592b8c6df4c849a70cb1702daf5137b20dfe2e0c74c07c",
+      "public_sha256": "05b70162d99173f6d4592b8c6df4c849a70cb1702daf5137b20dfe2e0c74c07c",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "author/attach.stderr.log",
+      "private_source_relative": "author-r2-run/12.stderr.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "author/journal.sanitized.json",
+      "private_source_relative": "author-r2-run/journal.json",
+      "raw_sha256": "0ece6ef68e220433a6ec665fc25720ed69e2c2d5bc31af0736b45ef218058494",
+      "public_sha256": "eb39f4a3181592b4d6477237c252bf3a3f6f5aa9477d3a80d5643d879a1e0e4d",
+      "transformation": "fixed private evidence/home path replacement"
+    },
+    {
+      "public_path": "author/receipt.json",
+      "public_sha256": "5ae951c114e9a3bb14c570de424893d0dc50b2d50a16cbb10bb3b53956077dff",
+      "transformation": "explicit generated projection/report; raw inputs bound separately"
+    },
+    {
+      "public_path": "author/preflight.json",
+      "public_sha256": "6737f41fdcc7e4005c9941543f6b0e8357fecf69cedb2e65ff845c44e1d3f805",
+      "transformation": "explicit generated projection/report; raw inputs bound separately"
+    },
+    {
+      "public_path": "author/boundary-observation.json",
+      "public_sha256": "2f3777ee01f21074a99015f8cf8408b4b92a2cebe3c43f2570e04660848a495b",
+      "transformation": "explicit generated projection/report; raw inputs bound separately"
+    },
+    {
+      "public_path": "author/RESULT.json",
+      "public_sha256": "02db0bba9262fd6d01b5533aaf11a2dd5d58842c4d638e13913de03408596025",
+      "transformation": "explicit generated projection/report; raw inputs bound separately"
+    },
+    {
+      "public_path": "author/raw-input-hashes.json",
+      "public_sha256": "ae3dbb3d8fc105b2b8f8c0398ebc4b8ed609328aeb11df83d218eeeb9c40e994",
+      "transformation": "explicit generated projection/report; raw inputs bound separately"
+    },
+    {
+      "public_path": "failure-r1/journal.sanitized.json",
+      "private_source_relative": "author-run/journal.json",
+      "raw_sha256": "7d130cf8d606e34a28c2962cb82e3f3eb198dc3e045c78af79d7d8703357583f",
+      "public_sha256": "092a40c348a2877a07689c4265b21025f4d9a30e0573745529ffcf4537a834f3",
+      "transformation": "fixed private evidence/home path replacement"
+    },
+    {
+      "public_path": "failure-r1/base-image-inspect.json",
+      "private_source_relative": "author-run/00.stdout.log",
+      "raw_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "public_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "failure-r1/derived-image-inspect.json",
+      "private_source_relative": "author-run/07.stdout.log",
+      "raw_sha256": "9fc8ecba9cb8f5febe326f7f48ce63bcdaf2448410e3708353079712dadc6fa2",
+      "public_sha256": "9fc8ecba9cb8f5febe326f7f48ce63bcdaf2448410e3708353079712dadc6fa2",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "failure-r1/seed-never-started.sanitized.json",
+      "private_source_relative": "author-run/08.stdout.log",
+      "raw_sha256": "7996ddbce94d13571dc5a5a00300918a69f99bc28f774b15544585c582e84d65",
+      "public_sha256": "7996ddbce94d13571dc5a5a00300918a69f99bc28f774b15544585c582e84d65",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "failure-r1/seed-remove.stdout.log",
+      "private_source_relative": "author-run/09.stdout.log",
+      "raw_sha256": "a778c8d5f542031dfe7c11f655d704183ffbcb996cf3dc1f77b91de28e328f2c",
+      "public_sha256": "a778c8d5f542031dfe7c11f655d704183ffbcb996cf3dc1f77b91de28e328f2c",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "failure-r1/run-tests.py.txt",
+      "private_source_relative": "run-tests.r1.py.txt",
+      "raw_sha256": "4096b2e766086126b793c91f2ea78d9870dba8929a810c97d6f4a45edb726196",
+      "public_sha256": "4096b2e766086126b793c91f2ea78d9870dba8929a810c97d6f4a45edb726196",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "failure-r1/cleanup-before-image.json",
+      "private_source_relative": "r1-cleanup-before.json",
+      "raw_sha256": "9fc8ecba9cb8f5febe326f7f48ce63bcdaf2448410e3708353079712dadc6fa2",
+      "public_sha256": "9fc8ecba9cb8f5febe326f7f48ce63bcdaf2448410e3708353079712dadc6fa2",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "failure-r1/cleanup-remove.stdout.log",
+      "private_source_relative": "r1-cleanup-remove.log",
+      "raw_sha256": "85b8530e25f9fc317244de8e7c46285352ddc15fc5cfeaae5d70886c4e31441b",
+      "public_sha256": "85b8530e25f9fc317244de8e7c46285352ddc15fc5cfeaae5d70886c4e31441b",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "failure-r1/cleanup-absence.log",
+      "private_source_relative": "r1-cleanup-after.log",
+      "raw_sha256": "03a609c167d261c58fe0aa0b51e5649c39157117ab68eba630338442cb968340",
+      "public_sha256": "03a609c167d261c58fe0aa0b51e5649c39157117ab68eba630338442cb968340",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "failure-r1/cleanup-reconciliation.json",
+      "private_source_relative": "author-r1-cleanup-reconciliation.json",
+      "raw_sha256": "7194d629bf9c3a26f182de4cbcb80dc90891c07b49620256791b72b779593147",
+      "public_sha256": "7194d629bf9c3a26f182de4cbcb80dc90891c07b49620256791b72b779593147",
+      "transformation": "byte-identical copy"
+    },
+    {
+      "public_path": "failure-r1/README.md",
+      "public_sha256": "9aedc3feea3b60da8770d82a149fd8375d8f1f2230012c75641f8b848c97c4e5",
+      "transformation": "explicit generated projection/report; raw inputs bound separately"
+    },
+    {
+      "public_path": "README.md",
+      "public_sha256": "96bbe53d48dd11fddec27f57ea76395bcce7030bd4c95755f838892fbaab1f39",
+      "transformation": "explicit generated projection/report; raw inputs bound separately"
+    }
+  ],
+  "protected_existing_files_unchanged": {
+    "readiness/observation.json": "05ef3bd901de5819214f00650e2a25918656fd745bfaaf0799cdb058c7a18f33",
+    "readiness/REPORT.md": "76da8d7ced9a01569126ea18ba373f06f6c0bf909a35de57d71195a5d6843ed3",
+    "readiness/derived-packaging-contract.json": "4317f427ae3a7004337c3c3d369caa6790848faa63c5f0b963a0c5f166dc33e9",
+    "readiness/FILE-MANIFEST.json": "2115117e00b97a3fcf079518c98fd9f8142f1a4a6b428b7019c4f404bb563013",
+    "pulse-observation/observation.json": "0dc32000631584bc2f7d321fb7aae75e3390b4f56a912552a2842f6a3e3aaeaf",
+    "pulse-observation/REPORT.md": "7bd9bc9c51d1390963347168003c8ca848b9d04968371eaae6d672c127fd5ff5",
+    "pulse-observation/FILE-MANIFEST.json": "193e06e0f7036a33ed7b063991b6cdab835a047f451272afe52db7f0b3bb3e1e"
+  },
+  "notes": [
+    "No product/ledger file changes, commit or runtime execution during evidence assembly",
+    "Private filesystem paths redacted by fixed replacement; raw bytes remain in original private evidence",
+    "readiness and pulse-observation directories intentionally not modified"
+  ]
+}

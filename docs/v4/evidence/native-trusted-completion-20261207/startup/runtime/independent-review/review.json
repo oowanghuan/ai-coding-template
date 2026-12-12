@@ -1,0 +1,31 @@
+{
+  "decision": "GO_EXACT_AUTHOR_ONCE_CONDITIONAL_INDEPENDENT_ONCE",
+  "reviewer": "/root/independent_issue15",
+  "source_sha": "5f90332541d34f29f42c4479ca3d745e7e02fb04",
+  "controller_sha256": "ecec212b141e607027727ce123ef8245d92b928c532fc343998d8187ef7b8f33",
+  "input_manifest_sha256": "fb8fdcc52ebb0270a41982c8bbfd87af5202e0d73e0be05ab5ae37d07177b466",
+  "harness_sha256": "f136b8acd86283fe58a402e58623b3d2fc6864fafdcbd7c0b6918bb4926c54f1",
+  "preflight_sha256": "5a7f3c4a7009d3716eaf0d12a965ddc4244cd8328720cdcb880213f11003eef5",
+  "test_count": 26,
+  "new_methods": 14,
+  "regression_methods": 12,
+  "input_count": 80,
+  "git_inputs": 75,
+  "execution_performed": false,
+  "author_once": true,
+  "independent_condition": "Only after original author success, complete original logs/input/ownership/cleanup reconciliation and root handoff.",
+  "scope": "Owned isolated Git and Store install/startup/budget contracts only; no worker Python fixture, native CLI, HTTP, SSH, service, cgroup, bwrap, checker or provider.",
+  "command": [
+    "/usr/bin/env",
+    "-i",
+    "HOME=<ACCOUNT_HOME>",
+    "PATH=/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG=C",
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-S",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-startup-validation/run-tests.py",
+    "author"
+  ]
+}

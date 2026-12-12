@@ -1,0 +1,73 @@
+{
+  "argv": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "<HOME>/.codex/v4-project-lead/broker-receipts-20261202/run-ciipm_7u/T/sandbox.sb",
+    "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+    "-I",
+    "-B",
+    "-S",
+    "<HOME>/.codex/v4-project-lead/broker-receipts-20261202/run-ciipm_7u/T/wrapper.py",
+    "<HOME>/.codex/v4-project-lead/broker-receipts-20261202/run-ciipm_7u/T",
+    "<HOME>/.codex/v4-project-lead/broker-receipts-20261202/run-ciipm_7u/C"
+  ],
+  "environment": {
+    "HOME": "<HOME>/.codex/v4-project-lead/broker-receipts-20261202/run-ciipm_7u/C/home",
+    "TMPDIR": "<HOME>/.codex/v4-project-lead/broker-receipts-20261202/run-ciipm_7u/C/tmp",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "LC_ALL": "C",
+    "LANG": "C"
+  },
+  "started_at": "2026-12-02T00:07:54.250951+00:00",
+  "source_commit": "dfe6bebc15e333ebc72c90472e2e815c5203a52b",
+  "source_inputs": {
+    "tests/project_lead/test_continuation.py": "f62948c5fecd90be2f684dbcbf4f5ce958ea22b7bba64eb2479fe15ed4b0ea82",
+    "tests/project_lead/test_poll_continuation.py": "24eaedc777441bcfab0c9566ac39ff118104d838e140ee92536ab893888b6256",
+    "tests/project_lead/test_recovery.py": "c9c7d5ce5f84a88f4760c8b72eec6b5f26d38be7b656777ae553370b54cf7e3f",
+    "tests/project_lead/test_session_delivery.py": "44bf15e770008eafc18951a152e97be6aa21e8bf91229b4b870c591f7e98e041",
+    "tools/project_lead/continuation.py": "a890cd51ce468c5f0823481d5472f08f03478e9b5df6179f63c5ace885e1bdef",
+    "tools/project_lead/poll.py": "0495a0b8025962fc3c589e20613cfe19315204bd02a5f075c1bdd2841bb42067",
+    "tools/project_lead/session_delivery.py": "6b272a3663488ec38085406ceae88162f0642847f54309314c896665fea329b2"
+  },
+  "frozen_inputs": {
+    "source/tests/project_lead/test_continuation.py": "f62948c5fecd90be2f684dbcbf4f5ce958ea22b7bba64eb2479fe15ed4b0ea82",
+    "source/tests/project_lead/test_poll_continuation.py": "24eaedc777441bcfab0c9566ac39ff118104d838e140ee92536ab893888b6256",
+    "source/tests/project_lead/test_recovery.py": "c9c7d5ce5f84a88f4760c8b72eec6b5f26d38be7b656777ae553370b54cf7e3f",
+    "source/tests/project_lead/test_session_delivery.py": "44bf15e770008eafc18951a152e97be6aa21e8bf91229b4b870c591f7e98e041",
+    "source/tools/project_lead/continuation.py": "a890cd51ce468c5f0823481d5472f08f03478e9b5df6179f63c5ace885e1bdef",
+    "source/tools/project_lead/poll.py": "0495a0b8025962fc3c589e20613cfe19315204bd02a5f075c1bdd2841bb42067",
+    "source/tools/project_lead/session_delivery.py": "6b272a3663488ec38085406ceae88162f0642847f54309314c896665fea329b2",
+    "public-comments.json": "1e45e50cc1e5a6a629c5867ee04b5781c665fd20cca1317fb74f88b50e72e196",
+    "source/tools/project_lead/test_restricted.py": "c665671fc0b82ce328414a5f1e349d279fd439d8f708990002c237785bfa3ad4",
+    "source/tools/project_lead/real-input.json": "2917806b46bc0c9068983de262a6cc828910e9a3daa2bef74b27b21841adcbf6"
+  },
+  "controls": {
+    "harness.py.txt": "ce611f9f7c76f41b641f04bd353ad2100e6cac1a91cfbf36b1b1a7fb12b16184",
+    "wrapper.py": "9edc687badbcedb0d2675a0894631af9c9e57a5022c4fa0db16e4ba321309c84",
+    "sandbox.sb": "98f4370023e11ad5c3c95c3ba04b74994a28c17ab51e29d60649102ec8f4d0f4",
+    "marker": "9f24f28275dcd65d64a619e59e322e1592d7709e4defe6b092f4965caf7fbb36"
+  },
+  "evidence_level": "synthetic_fixture",
+  "host_candidate_imports": 0,
+  "provider_calls": 0,
+  "scope": "Broker recovery candidate; fake APIs and native transport only",
+  "pid": 99993,
+  "exit_code": 1,
+  "outcome": "observed_exit",
+  "finished_at": "2026-12-02T00:07:54.854958+00:00",
+  "source_after": {
+    "tests/project_lead/test_continuation.py": "f62948c5fecd90be2f684dbcbf4f5ce958ea22b7bba64eb2479fe15ed4b0ea82",
+    "tests/project_lead/test_poll_continuation.py": "24eaedc777441bcfab0c9566ac39ff118104d838e140ee92536ab893888b6256",
+    "tests/project_lead/test_recovery.py": "c9c7d5ce5f84a88f4760c8b72eec6b5f26d38be7b656777ae553370b54cf7e3f",
+    "tests/project_lead/test_session_delivery.py": "44bf15e770008eafc18951a152e97be6aa21e8bf91229b4b870c591f7e98e041",
+    "tools/project_lead/continuation.py": "a890cd51ce468c5f0823481d5472f08f03478e9b5df6179f63c5ace885e1bdef",
+    "tools/project_lead/poll.py": "0495a0b8025962fc3c589e20613cfe19315204bd02a5f075c1bdd2841bb42067",
+    "tools/project_lead/session_delivery.py": "6b272a3663488ec38085406ceae88162f0642847f54309314c896665fea329b2"
+  },
+  "source_unchanged": true,
+  "frozen_unchanged": true,
+  "logs": {
+    "stdout.log": "deeaf24b3ff04ed40f9dc837d4c83eaf2f375a6034bce8b90293440b389f5ecf",
+    "stderr.log": "a6c5ca4bd1c2a382e6422f2d2486817508026bfdfaf977c59227b045c0c16ebd"
+  }
+}

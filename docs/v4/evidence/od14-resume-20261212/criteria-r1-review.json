@@ -1,0 +1,43 @@
+{
+  "format": "v4-od14-criteria-failed-attempt-review/1",
+  "reviewer": "Non-author product, interaction and execution reviewer browser_review",
+  "reviewed_at": "2026-12-12T15:06:12.435325+00:00",
+  "decision": "REVISE_VALIDATION_NO_ACCEPTANCE",
+  "source_commit": "686c22f157eb80785b2002285c2634a8570823ec",
+  "source_manifest_sha256": "7912be3b8375093753c9cd01851f7efeb93b254114c4b3e015c62388bcfa439c",
+  "input_manifest_sha256": "728569cf0ffeb4f453bd3ed4666bd40251977f299458a65d4072560b760ab3e0",
+  "controller_sha256": "f0df134df2fe9d0ef0b00019ff2eb7588fd28315370aade8b9b0e741f2f59121",
+  "package_manifest_sha256": "e6cdbcc3e5183ab2ebbb98abf62375deaafefc5e92e055087d5f0e6b1e8da11b",
+  "source_review_sha256": "3aba9abb81ece473597fefb464c7c2effecc34d1280f0e2f1e152f38367eb8d9",
+  "preexecution_review_sha256": "b15daa8be2d209cbfc23832169e140aa0201206c65a064acd641de2553514735",
+  "author": {
+    "journal_sha256": "67e585d2b31e03d60410810a8d093cfa19733ba7712bf2b60c920f44fccd4c85",
+    "raw_stdout_sha256": "b5d34cf934d5f06ba053531461943bccb35b442b2ad07d19acc7cc992b2c4890",
+    "started_at": "2026-12-12T15:03:57.079039+00:00",
+    "finished_at": "2026-12-12T15:04:01.976042+00:00",
+    "exit_code": 2,
+    "preflight_checks": 39,
+    "passed_groups": [
+      "original_progress_and_breakdown"
+    ],
+    "failure_stage": "three_front_criteria_and_focused_return",
+    "failure": "global_inspection_changed",
+    "focus": "inspect-panel",
+    "criteria_checked": 0,
+    "breakdown_capture_sha256": "d70d4399552f9fbd9d6f7d4ea0390f497af31c7bc0a3f7c57ffba3161325b5ec",
+    "stopped_and_removal_observed": true
+  },
+  "independent": "NOT_RUN",
+  "historical_execution": "NOT_RUN",
+  "observations": [
+    "Verified both stream hashes for each of 20 recorded steps. The seed stayed unstarted, the restricted browser container exited 2, the inputs were unchanged and the owned resources were removed. The r1 independent slot remains unused.",
+    "The only completed group checked the five historical entries. The one embedded capture shows the proposed A/B ordering and the later pre-assignment check separately. The next group reached the focused panel but failed in begin at line 284 calling global_check at line 229. No clause check completed.",
+    "The comparison combines checkbox state, shown criterion indices and a digest of the entire inspection innerHTML. Its last passing call was before the history disclosure, first screenshot and new panel open. The failure receipt records no component diff. The new view renders under a separate progress container and has no identified direct write to the global checklist."
+  ],
+  "diagnosis": "A screenshot-induced inline style change on the checkbox during default caret suppression is plausible. The original outputs cannot prove a specific mutation or exclude a product regression.",
+  "required": [
+    "Preserve the failed attempt. Do not replay either r1 slot. Re-admit a separately frozen test package and retain the exact product bytes.",
+    "Use caret initial during capture. Keep the original strict global comparison, check immediately before and after capture, and record component-level diagnostics on a difference. Do not normalize markup, change the baseline after capture or mask selection changes.",
+    "Only independently observed successful author and independent runs can qualify the new package. No historical, remote, service, Store or project acceptance follows."
+  ]
+}

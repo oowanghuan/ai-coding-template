@@ -1,0 +1,55 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "author": false,
+  "review_sha": "8160eb786f6b3a2092c9ffeee1fc039a99884578",
+  "verdict": "SOURCE_GO_FOR_EXACT_OWNER_APPROVAL",
+  "runtime_status": "BLOCKED_NOT_RUN",
+  "execution_authorized_by_this_report": false,
+  "environment_admitted": false,
+  "unresolved_source_blockers": [],
+  "findings": [
+    {
+      "id": "M5-ORACLE-R1",
+      "status": "closed_by_static_review",
+      "finding": "Old conditional hid marker contents on syscall error. Exact new canary scans initialized buffer regardless of rc and never emits its bytes."
+    },
+    {
+      "id": "M5-CLEANUP-R1",
+      "status": "closed_by_static_review",
+      "finding": "Initial poll outside try could prevent cleanup of the other owned process. Final stop_owned catches poll/termination/wait errors and returns cleanup_unknown."
+    },
+    {
+      "id": "M5-CLEANUP-R2",
+      "status": "closed_by_static_review",
+      "finding": "Interrupted probe cleanup could be repeated in finally. Final code caches and reuses first cleanup result without re-signalling."
+    },
+    {
+      "id": "M5-CAPTURE-C1",
+      "status": "closed_by_static_review",
+      "finding": "Final source restores original PIPE capture, avoiding a new inherited writable log descriptor as experimental variable; host persists available raw logs exclusively."
+    }
+  ],
+  "counts": {
+    "git_objects_and_worktree_equal": true,
+    "original_raw_hashes_equal": true,
+    "normalization_exact": true,
+    "single_policy_delta_exact": true,
+    "canary_derivation_and_oracle_change_exact": true,
+    "plan_driver_and_source_pins_equal": true,
+    "scope_hash_equal": true,
+    "python_ast_parsed": 2,
+    "candidate_imports": 0,
+    "candidate_executions": 0,
+    "probe_starts": 0,
+    "tests_run": 0,
+    "policy_changes": 0
+  },
+  "constraints": [
+    "Actual external Owner approval and independent review must be verified by trusted foreground before registering exact approval pointers.",
+    "One fixed operation directory consumes attempt even on failure or interrupted persistence; no retry or replacement ID.",
+    "Only one owned clean target, one pinned SYSTEM sandbox control, two host positives, and one expected-denied loopback 127.0.0.1:9 attempt; no external networking/DNS/provider/product.",
+    "Strict same-live-PID before/after positives plus exact rc=-1 errno=1 and marker false, all accompanying checks, inputs unchanged, zero exit/stderr and confirmed cleanup.",
+    "Read-only source review does not prove profile parsing, interpreter compatibility, complete credential isolation, all writers fenced, browser/runner admission or V4/S15 acceptance.",
+    "Hostile same-UID writer / power loss / uncatchable controller termination are not eliminated by source hashing or finally; interrupted journal remains unknown and cannot be replayed."
+  ]
+}

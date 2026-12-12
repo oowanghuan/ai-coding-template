@@ -1,0 +1,33 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at_utc": "2026-12-06T21:27:17.787873+00:00",
+  "conclusion": "GO one author-r2 attempt through exact controller; independent remains reserved after actual outcome reconciliation",
+  "controller_sha256": "6fc578567f1467b8c59f0d8b50eca9ceb4a4e15e20cbe9ce1773e7655901ea9f",
+  "manifest_sha256": "f1ca7e865dc102d56406c6204c4f20ef1db380c710d5eb6b86fb28907501afa4",
+  "prior_controller_sha256": "4096b2e766086126b793c91f2ea78d9870dba8929a810c97d6f4a45edb726196",
+  "exact_changes": [
+    "Fixed role author renamed author-r2; original author slot cannot be reused",
+    "Exact additional derived-image label desktop.docker.io/ports.scheme=v2; whole config comparison remains exact, no arbitrary label allowlist",
+    "Docstring records historical failed packaging attempt"
+  ],
+  "r1_reconciliation": {
+    "fresh_original_image_id_config_rootfs_match": true,
+    "removal_output_names_original_exact_image": true,
+    "subsequent_inspect_no_such_image": true,
+    "original_failed_journal_hash_unchanged": true,
+    "candidate_executions": 0
+  },
+  "preserved_conditions": "All initial scoped execution review conditions remain; exact19tests/3CLI, nohostmount/read-only nonroot network-none domain, no provider/Ubuntu-worker/general runtime acceptance",
+  "input_hashes": {
+    "run-tests.py": "6fc578567f1467b8c59f0d8b50eca9ceb4a4e15e20cbe9ce1773e7655901ea9f",
+    "run-tests.r1.py.txt": "4096b2e766086126b793c91f2ea78d9870dba8929a810c97d6f4a45edb726196",
+    "inputs/input-manifest.json": "f1ca7e865dc102d56406c6204c4f20ef1db380c710d5eb6b86fb28907501afa4",
+    "r1-cleanup-before.json": "9fc8ecba9cb8f5febe326f7f48ce63bcdaf2448410e3708353079712dadc6fa2",
+    "r1-cleanup-remove.log": "85b8530e25f9fc317244de8e7c46285352ddc15fc5cfeaae5d70886c4e31441b",
+    "r1-cleanup-after.log": "03a609c167d261c58fe0aa0b51e5649c39157117ab68eba630338442cb968340",
+    "author-r1-cleanup-reconciliation.json": "7194d629bf9c3a26f182de4cbcb80dc90891c07b49620256791b72b779593147",
+    "author-run/journal.json": "7d130cf8d606e34a28c2962cb82e3f3eb198dc3e045c78af79d7d8703357583f"
+  },
+  "reviewer_candidate_executions": 0,
+  "reviewer_docker_mutations": 0
+}

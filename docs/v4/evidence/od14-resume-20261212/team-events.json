@@ -1,0 +1,65 @@
+{
+  "original_poll": {
+    "run_id": "20261212T104004753305Z",
+    "started_at": "2026-12-12T10:40:04.754082+00:00",
+    "finished_at": "2026-12-12T10:40:14.918519+00:00",
+    "trigger": "com.ai-coding-template.v4.project-lead",
+    "last_successful_step": "complete",
+    "comments_read": 326,
+    "pending": 2,
+    "continuation": {
+      "state": "deferred",
+      "reason": "Advisor/Owner events first"
+    },
+    "result_sha256": "5d33860d34b90cbe71aa7c6c72c680d15b2b0536aee7925c03b632e59667f94d"
+  },
+  "notifications": [
+    {
+      "comment": 7650061126,
+      "body_sha256": "b0c0da66f23f8d6062eb56d1330666c1cca748a5e299a3e6d1ee657dd1469bc0",
+      "transport_state": "queued",
+      "created_at": "2026-12-12T10:40:10.289385+00:00",
+      "model_received_at": "2026-12-12T10:40:31.352713+00:00",
+      "ack_sha256": "78a14ed45357f3871a7fa15a797d7ea69a77524c72956cc50eb92277cfd88d6a"
+    },
+    {
+      "comment": 7650072478,
+      "body_sha256": "7c32776dedf8f70dd413d44f9a76756e33291d7cd8b77be59e27ae84ff594ef5",
+      "transport_state": "accepted",
+      "created_at": "2026-12-12T10:40:10.844221+00:00",
+      "model_received_at": "2026-12-12T10:40:31.396566+00:00",
+      "ack_sha256": "bd9e7094f209398a8a66505b922b58b4182130450d73a2d379bd351cc48c114e"
+    }
+  ],
+  "scoped_reviews": [
+    {
+      "request": 7649403873,
+      "reviewed_sha": "b106e5c197a8f09a1a1bde049e76b651a5da96eb",
+      "implementation": "53bc38a5b7d76a4640fe489f3582dddc349ca9f2",
+      "evidence": "docs/v4/evidence/od14-resume-20261212/project-review.json",
+      "independent_scope": "GO_EXACT_OD14_READONLY_DELIVERY_SNAPSHOT",
+      "browser_groups_per_role": 4,
+      "advisor": 7650061126
+    },
+    {
+      "request": 7649608096,
+      "reviewed_sha": "fc5dd1a64b9ac245360ecd5e083de2eb79b618c9",
+      "implementation": "9f6f12cdfd49f53bf16bcd3011777aa4cd9e8b50",
+      "evidence": "docs/v4/evidence/od14-resume-20261212/inspection-review.json",
+      "independent_scope": "GO_EXACT_OD14_READONLY_CRITERIA_INSPECTION",
+      "browser_groups_per_role": 6,
+      "advisor": 7650061126
+    },
+    {
+      "request": 7649994926,
+      "reviewed_sha": "a5b59375537b8bad3d8b37368a031e446eafefcc",
+      "implementation": "5e0c622ef9b7ad16afe5d52b98f9f7fef3a044f4",
+      "evidence": "docs/v4/evidence/od14-resume-20261212/return-review.json",
+      "independent_scope": "GO_EXACT_OD14_READONLY_RETURN_NOTES",
+      "browser_groups_per_role": 7,
+      "advisor": 7650061126
+    }
+  ],
+  "organization_walkthrough_source": "5f0307a7184ef8fddde9bcc9c22ab83ccb6da660",
+  "limits": "Transport and receipt observed separately. Review scopes apply only to the named versions. No full acceptance, live authority, independent dependency chain or quota evidence."
+}

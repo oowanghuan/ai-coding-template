@@ -1,0 +1,53 @@
+{
+  "run_sha256": "ca8d06ab92632bbed3f50537ed6750feeab54a3d8c282b9cb25396c82f17a413",
+  "run": {
+    "run_id": "20261212T151004545450Z",
+    "trigger": "com.ai-coding-template.v4.project-lead",
+    "started_at": "2026-12-12T15:10:04.546198+00:00",
+    "finished_at": "2026-12-12T15:10:17.932661+00:00",
+    "status": "waiting",
+    "pending": 3,
+    "comments_read": 349,
+    "processed": 0,
+    "continuation": {
+      "state": "deferred",
+      "reason": "Advisor/Owner events first"
+    }
+  },
+  "events": [
+    {
+      "key": "v4-pl:7653492385:78271b004dbf258143e50fc4dbb7e029cf1da203",
+      "reason": "Await Project Lead handling; candidate execution remains isolated",
+      "notification": {
+        "state": "received",
+        "received_at": "2026-12-12T14:55:44.575601+00:00"
+      }
+    },
+    {
+      "key": "v4-pl:7653494478:0cbaffee41657d11dc6c53795b618d6e1550e511",
+      "reason": "Await Project Lead handling; candidate execution remains isolated",
+      "notification": {
+        "state": "received",
+        "received_at": "2026-12-12T14:55:44.619248+00:00"
+      }
+    },
+    {
+      "key": "v4-pl:7653496494:b7aa1c7cc688c5d29dfbfd209452e8630af413f4",
+      "reason": "Await Project Lead handling; candidate execution remains isolated",
+      "notification": {
+        "state": "received",
+        "received_at": "2026-12-12T14:55:44.663441+00:00"
+      }
+    }
+  ],
+  "work_branch": "v4/coordination-design",
+  "source_head": "b7aa1c7cc688c5d29dfbfd209452e8630af413f4",
+  "ledger_sha256": "3fb571975f4da644b945114fa81c618a5853536546386f8cc727b70602210520",
+  "ready": [
+    "wp303-console-attention"
+  ],
+  "activation_blockers": [
+    "Owner ledger or grant source requires reconciliation"
+  ],
+  "limits": "Natural observation before the combined reply. Same three ACK times, no new activation. The separate poll remote_head field tracks v4/design. The continuation source_head tracks the actual task branch."
+}

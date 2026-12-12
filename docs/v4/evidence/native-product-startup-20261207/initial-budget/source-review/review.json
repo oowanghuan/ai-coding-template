@@ -1,0 +1,41 @@
+{
+  "author": false,
+  "candidate_imports": 0,
+  "decision": "GO_SOURCE_ONLY",
+  "findings": [],
+  "format": "independent-initial-budget-source-review/1",
+  "limitations": [
+    "Actor and decision reference require existing trusted Owner-controller ingress; strings are not authentication or external funding evidence.",
+    "Available is only initial project budget status, not a task/provider grant, renewal, numerical quota, financial confirmation or worker start.",
+    "Checks cover retained Store history, not a global historical ledger across independently reconstructed Stores.",
+    "Historical same-operation replay returns the original committed receipt and current revision without restoring current budget or clearing pause.",
+    "Twelve methods in the reviewed new file are prepared only; additional proposed regressions are outside this exact two-file review."
+  ],
+  "prepared_methods": [
+    "test_real_installed_unknown_budget_changes_only_status_and_original_receipt",
+    "test_initial_budget_does_not_replace_separate_native_task_authorization",
+    "test_non_owner_cannot_register_or_impersonate_actor_in_payload",
+    "test_exact_shape_and_field_types_are_required_without_authority_changes",
+    "test_original_store_and_project_identity_must_both_match",
+    "test_strict_revision_rejects_bool_float_negative_and_stale_values",
+    "test_before_commit_failure_preserves_original_unknown_and_allows_same_original_request",
+    "test_lost_response_replays_original_receipt_without_new_budget_or_decision",
+    "test_historical_replay_cannot_restore_later_exhaustion_or_erase_pause",
+    "test_exhausted_available_and_paused_states_never_initially_reset",
+    "test_previous_initial_receipt_prevents_reset_even_if_budget_is_unknown_again",
+    "test_existing_authorization_reserved_assignment_and_unknown_effects_are_retained"
+  ],
+  "prepared_test_count": 12,
+  "reviewed_at": "2026-12-07T15:09:15.798947+00:00",
+  "reviewer_context": "/root/wp302_recovery",
+  "runtime_admission": false,
+  "scope": [
+    "framework/local/store.py",
+    "tests/local/test_initial_budget.py"
+  ],
+  "source_sha256": {
+    "framework/local/store.py": "a61f344cab39bb7db61064314a51fd6a879ce4cbcafb7741049497eb404cb986",
+    "tests/local/test_initial_budget.py": "9b38b4b7892d07f02f5c5ed3dc13bcb73bb2da96d672ce6d2e0d9bfeeef2f894"
+  },
+  "tests_run": 0
+}

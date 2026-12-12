@@ -1,0 +1,37 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "time": "2026-12-06T22:20:11.041840+00:00",
+  "decision": "GO_SOURCE_ONLY_UNBOUND_R2",
+  "inputs": {
+    "container-preflight.py.txt": "2ec63e01304d5113d6f706f0f3849ba3d403b4322265cdc12ca0e5ee28cbe543",
+    "hosting.py.txt": "ad6fd8d455cfbb3c72880515be678085766ea2b172ee1ae5c59fcd16bf30b513",
+    "loopback-client.py.txt": "f64ea48e1bdf5ed3e21d6fc83d24bfe26d2cacc851d7834df1bce46c58b7e63c",
+    "loopback-proxy.py.txt": "d059e9902ffe4516f22bf72fa3b42767a9cc3d67ef5f650f234bd721af5010cc",
+    "serve-fixture.py.txt": "ae316fa39ecfdefd9084258349f99dab31df7585d19589c981545f401b83ede7",
+    "test_hosting_contract.py.txt": "659519159060702b49336d9e7960285d42b49be51bab110de7c4277e9b63e17f",
+    "test_loopback_proxy.py.txt": "4c2a4620f76d16029f7737ba55ee8823a09c625fe95b662e9ffd63d686274e71"
+  },
+  "input_manifest_bound": false,
+  "prepared_tests": 14,
+  "executed_tests": 0,
+  "host_candidate_imports": 0,
+  "corrections": {
+    "HOST-R1": "Exact /input/serve-fixture.py runpy argv0 now required; original preflight retains its own exact entry.",
+    "HOST-R2": "Same original seed CID/operation/nonce/created/Pid0/StartedAtzero checked and recorded at creation, before commit, after commit.",
+    "HOST-R3": "Each start clears prior preflight flags, requires local current observation and matching start sequence; duplicate preflight is rejected."
+  },
+  "scope": [
+    "Source-only trusted host adapter and fixed service input design; not imported or executed.",
+    "Exact immutable Docker image/endpoint/config, fixed host loopback proxy, original internal Host/Origin/Bearer, no port publishing or host directory/socket mount.",
+    "Named local volume is nonce-owned and restored only with original CID; no fresh replacement, grant renewal or unknown reset.",
+    "Mutating proxy forwarding preserves original action/bodyhash before dispatch; uncertain response/send persists unknown and closes listener/stops exact container.",
+    "Lifecycle lock and journal pending/unknown gates protect cooperative original writer; no claim of hostile same-UID fencing."
+  ],
+  "remaining_requirements": [
+    "Freeze actual input manifest and re-review changed controller bytes.",
+    "Validate 9 fake proxy and 5 contract cases in independently reviewed domain; mocks do not establish actual bridge behavior.",
+    "Validate actual named-volume copy ownership/write checks and host loopback forwarding/clean restart/unknown-stop.",
+    "Prior container no-volume browser GO does not approve hosting activation.",
+    "No real provider, real project authority or engineering acceptance granted."
+  ]
+}

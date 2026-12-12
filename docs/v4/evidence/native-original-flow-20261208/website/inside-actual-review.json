@@ -1,0 +1,152 @@
+{
+  "decision": "OBSERVATION_RECONCILED_OWNER_GUARD_INCOMPATIBILITY_CONFIRMED",
+  "reviewer": "/root/independent_issue15",
+  "source_manifest_sha256": "6b808f2a46e28a7cbb53e11bce813a8c7df6e2678854625aeccc6f47198e38d1",
+  "sender_intent_sha256": "8d5db7fc193de3db012348554d4884828606c3e5f4b37c4032c0a1958a53261c",
+  "sender_result_sha256": "43decad6c9b52989f40e0b4863cfba9a33d3f07509d2818547479e087a5a52ee",
+  "envelope_sha256": "9df43c32726ecea1fd732c07c0be7e022af8858979a2a1dd54f46b474a30f281",
+  "streams": {
+    "status": {
+      "sha256": "7943d03ae5e7145a3d354f5506530c10ae873a9c211053d2a2d6189523f684b8",
+      "size": 219
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "5b8aa3f1ef23d9595c8a3cf70c4ebde9d73e6f65ab52604627817fff4757f59e",
+      "size": 11964
+    }
+  },
+  "child": {
+    "namespace_pid": 1,
+    "pid": 17969,
+    "pid_namespace": {
+      "device": 5,
+      "inode": 4026532429
+    },
+    "start_ticks": 9679461,
+    "status_sha256": "9b9df37de574de30da33a3929a6553a875bf45c5aa2d9832a595ebcf56dae12f"
+  },
+  "diagnostic": {
+    "first_failure": {
+      "location": "file",
+      "path": "/usr/bin/python3.14",
+      "predicate": "allowed_owner"
+    },
+    "python": {
+      "label": "python",
+      "metadata": {
+        "device": 64512,
+        "gid": 65534,
+        "inode": 1573716,
+        "links": 1,
+        "mode": 33261,
+        "permissions": 493,
+        "size": 7481192,
+        "uid": 65534
+      },
+      "original_bounded_entry_first_failure": {
+        "location": "file",
+        "path": "/usr/bin/python3.14",
+        "predicate": "allowed_owner"
+      },
+      "parents": [
+        {
+          "metadata": {
+            "device": 62,
+            "gid": 1000,
+            "inode": 5,
+            "links": 2,
+            "mode": 16877,
+            "permissions": 493,
+            "size": 60,
+            "uid": 1000
+          },
+          "path": "/usr/bin",
+          "predicates": {
+            "allowed_owner": true,
+            "directory": true,
+            "not_group_or_world_writable": true
+          }
+        },
+        {
+          "metadata": {
+            "device": 62,
+            "gid": 1000,
+            "inode": 4,
+            "links": 4,
+            "mode": 16877,
+            "permissions": 493,
+            "size": 80,
+            "uid": 1000
+          },
+          "path": "/usr",
+          "predicates": {
+            "allowed_owner": true,
+            "directory": true,
+            "not_group_or_world_writable": true
+          }
+        },
+        {
+          "metadata": {
+            "device": 62,
+            "gid": 1000,
+            "inode": 2,
+            "links": 7,
+            "mode": 16877,
+            "permissions": 493,
+            "size": 180,
+            "uid": 1000
+          },
+          "path": "/",
+          "predicates": {
+            "allowed_owner": true,
+            "directory": true,
+            "not_group_or_world_writable": true
+          }
+        }
+      ],
+      "path": "/usr/bin/python3.14",
+      "predicates": {
+        "allowed_owner": false,
+        "bounded_size": true,
+        "expected_sha256": true,
+        "not_group_or_world_writable": true,
+        "regular": true,
+        "single_link": true
+      },
+      "sha256": "b8d8288faefdd300201f43fcf00f6f539a27218eeed3a3dff5ab10b9c4c99700"
+    },
+    "namespace_id_maps": {
+      "gid_map": {
+        "rows": [
+          [
+            1000,
+            0,
+            1
+          ]
+        ],
+        "sha256": "4c113e41f08ab5174cd79106c3815eff0d44e072a9ecce62766b7434716b3cdd"
+      },
+      "uid_map": {
+        "rows": [
+          [
+            1000,
+            0,
+            1
+          ]
+        ],
+        "sha256": "4c113e41f08ab5174cd79106c3815eff0d44e072a9ecce62766b7434716b3cdd"
+      }
+    }
+  },
+  "limits": [
+    "Exact namespace reproduction confirms the correctly pinned Python file is UID65534 and fails original allowed_owner predicate; no fabricated historical traceback.",
+    "Original failed prepare remains consumed/unknown; subsequent host read found no project/installation/console-inputs.",
+    "No product API, grant, worker, website or provider execution in this diagnostic; no new runtime admission."
+  ],
+  "candidate_imports_by_reviewer": 0,
+  "ssh_by_reviewer": 0
+}

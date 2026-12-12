@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>V4 · 项目交付</title>
+  <link rel="stylesheet" href="delivery.css">
+  <script defer src="management-model.js"></script>
+  <script defer src="management-proposal.js"></script>
+  <script defer src="management-reconcile.js"></script>
+  <script defer src="delivery-facts.js"></script>
+  <script defer src="delivery-snapshot.js"></script>
+  <script defer src="delivery-current.js"></script>
+  <script defer src="delivery-progress-records.js"></script>
+  <script defer src="delivery-inspection.js"></script>
+  <script defer src="delivery-progress.js"></script>
+  <script defer src="delivery-assignment.js"></script>
+  <script defer src="delivery-breakdown.js"></script>
+  <script defer src="delivery-impact.js"></script>
+  <script defer src="delivery-preview.js"></script>
+  <script defer src="delivery.js"></script>
+</head>
+<body>
+<header><div><b>V4　交付工作台</b><span>原项目 · 只读快照</span></div></header>
+<main>
+  <noscript>需要启用 JavaScript 才能核对随包快照。</noscript>
+  <p id="error" tabindex="-1" role="alert">无法核实工作包快照。请检查同一版本的交付文件。</p>
+  <div id="content" hidden>
+    <div id="source"></div>
+    <section id="focus">
+      <div>
+        <strong>项目目标　/　多供应商、模型无关的工程资源池</strong>
+        <h1>让不同供应商的编程 <span>Agent 协作，</span><br>持续交付工程成果</h1>
+        <p id="goal-name" lang="en"></p>
+        <div class="paths">
+          <a class="primary" href="#plan">查看交付计划 ↓</a>
+          <a id="charter">产品纲领 ↗</a>
+          <a id="goal-ledger">工作包原文 ↗</a>
+        </div>
+      </div>
+      <div class="result">
+        <h2>Lite Alpha　·　尚未验收</h2>
+        <p>需核实适用的本地场景、两家真实 CLI 和独立证据审查。首单受阻，前端工作仍可单独核对。</p>
+        <a id="stage-proof">阶段验收依据 ↗</a>
+      </div>
+    </section>
+    <section id="plan" aria-labelledby="plan-title" tabindex="-1">
+      <div class="line">
+        <h2 id="plan-title">交付计划</h2>
+        <div><a href="#tasks">工作包明细</a><a href="#conditions">运行信息</a><a href="#inspection">前端验收</a></div>
+      </div>
+      <p id="unknowns">选「前端交付与验收」或「真实 Worker 首单」，从进展选摘进入原验收条款，逐项核对还缺什么证据。实际分派、交期、投入和费用均未知。</p>
+      <div class="planning">
+        <div class="plan-side">
+          <h3>按验收缺口查看</h3>
+          <div id="gap-pick" role="group" aria-label="选择验收缺口"></div>
+          <p>只列这份账本关联的缺口。S10、S11 属于 Team Beta 的条件。S15 单独跟踪项目续做。</p>
+        </div>
+        <div>
+          <div id="blocked" tabindex="-1">
+            <h3 id="decision-count" role="status"></h3>
+            <p id="impact-note"></p>
+          </div>
+          <div id="gap-info"></div>
+          <div id="decisions"></div>
+        </div>
+      </div>
+      <div class="example">
+        <div>
+          <b>团队协作演练 · 模拟</b>
+          <p>另页比较单机离线与共享额度受限。模拟身份、投入和交期不计入项目。</p>
+        </div>
+        <div>
+          <a href="../../docs/v4/prototype/team.html">打开当前团队模拟原型 ↗</a>
+          <a href="../../docs/v4/prototype/TEAM.md">团队走查步骤</a>
+        </div>
+      </div>
+    </section>
+    <section id="work" hidden aria-labelledby="work-title"></section>
+    <section id="conditions" aria-labelledby="conditions-title">
+      <h2 id="conditions-title">交付前还要核对什么？</h2>
+      <p>这是固定版本的工作包账本。未提供运行现场的数据保留为未知，不能据此判断当前可用性。</p>
+      <div id="facts"></div>
+    </section>
+    <section id="tasks" tabindex="-1">
+      <div class="line"><h2>工作包明细</h2><label>显示
+        <select id="filter">
+          <option value="open">未完成</option>
+          <option value="blocked">有阻塞</option>
+          <option value="done">局部完成</option>
+          <option value="all">全部</option>
+        </select></label>
+      </div>
+      <p id="count" aria-live="polite"></p>
+      <div id="selection" aria-live="polite"></div>
+      <div id="list"></div>
+    </section>
+    <section id="inspection" tabindex="-1" aria-labelledby="inspection-title">
+      <div class="line">
+        <h2 id="inspection-title">前端交付与验收标准</h2>
+        <label><input type="checkbox" id="gaps-only"> 仅看原验收缺证项</label>
+      </div>
+      <p>仅对应 WP-303 前端交付与验收。原 attention16 全部 NOT_RUN。原件链接依赖同版文件，打开失败时证据不可用。</p>
+      <div id="criteria"></div>
+      <p id="inspection-count" role="status"></p>
+      <div class="next"><b>验收依据 · 独立记录</b>
+        <p>前三项仍缺证。数据检查、模拟交互和真实工程交付分别验收。单项用量和费用未知。</p>
+        <a href="../../docs/v4/prototype/index.html">打开离线模拟原型</a>
+        <a href="../../docs/v4/prototype/README.md">单包走查步骤</a>
+        <a href="../../docs/v4/evidence/od14-resume-20261212/project-review.json">53bc38a5 只读快照走查</a>
+      </div>
+    </section>
+    <footer>最终目标是多供应商工程资源池。Lite Alpha 尚未验收。此页不能授予权限、启动任务或写回项目。</footer>
+  </div>
+</main>
+</body>
+</html>

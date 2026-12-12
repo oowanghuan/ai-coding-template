@@ -1,0 +1,445 @@
+{
+  "browser_cases": [
+    "front_parallel_checks",
+    "edit_order_role_restore_and_cancel",
+    "blocked_native_assignment_checks",
+    "narrow_ledger_evidence_and_arrow_tails",
+    "discard_on_task_switch",
+    "replacement_and_lost_original_refused",
+    "original_and_both_expired_refused"
+  ],
+  "chromium": "156.0.8078.4",
+  "cleared": [
+    "cancel",
+    "task"
+  ],
+  "current_revision": "1b3c16e7b14dc74b137c45874defd31b97f9e5f0",
+  "current_sha256": "d61aea914cdcaba842e80876895c54dcfa25eab6550fb4a5e66d6515e3ecfb92",
+  "deliverables": {
+    "a": [
+      "版本差异清单",
+      "流程分析人",
+      "列出两份账本的变动与未变项",
+      "原件链接和对照表"
+    ],
+    "b": [
+      "复核意见摘要",
+      "交付文档维护人",
+      "保留 <VIP> 原文，标记签认缺口",
+      "逐项复核记录与截图"
+    ]
+  },
+  "format": "v4-od14-assignment-contract/1",
+  "keys": {
+    "completed": "wp303-linux-quality-prepare-case-admission-preparation",
+    "console": "wp303-console-attention",
+    "native": "wp303-native-first-delivery"
+  },
+  "ledger_revision": "b772ac53328d175486ff0c9da8f7bb6122fed9cd",
+  "panels": [
+    [
+      "wp303-console-attention",
+      "a",
+      "parallel",
+      "unconfirmed",
+      "流程分析人"
+    ],
+    [
+      "wp303-console-attention",
+      "b",
+      "parallel",
+      "unconfirmed",
+      "交付文档维护人"
+    ],
+    [
+      "wp303-console-attention",
+      "a",
+      "after",
+      "unconfirmed",
+      "流程分析人"
+    ],
+    [
+      "wp303-console-attention",
+      "b",
+      "after",
+      "unconfirmed",
+      "评审记录维护人"
+    ],
+    [
+      "wp303-console-attention",
+      "b",
+      "after",
+      "unconfirmed",
+      "评审记录维护人"
+    ],
+    [
+      "wp303-native-first-delivery",
+      "b",
+      "after",
+      "blocked",
+      "交付文档维护人"
+    ],
+    [
+      "wp303-native-first-delivery",
+      "a",
+      "after",
+      "blocked",
+      "流程分析人"
+    ],
+    [
+      "wp303-native-first-delivery",
+      "b",
+      "after",
+      "blocked",
+      "交付文档维护人"
+    ],
+    [
+      "wp303-console-attention",
+      "a",
+      "parallel",
+      "unconfirmed",
+      "流程分析人"
+    ],
+    [
+      "wp303-console-attention",
+      "b",
+      "after",
+      "unconfirmed",
+      "交付文档维护人"
+    ],
+    [
+      "wp303-console-attention",
+      "b",
+      "after",
+      "unconfirmed",
+      "交付文档维护人"
+    ],
+    [
+      "wp303-console-attention",
+      "b",
+      "after",
+      "unconfirmed",
+      "交付文档维护人"
+    ],
+    [
+      "wp303-console-attention",
+      "b",
+      "after",
+      "unconfirmed",
+      "交付文档维护人"
+    ]
+  ],
+  "records": {
+    "wp303-console-attention": {
+      "after": [],
+      "before": [],
+      "change": "task",
+      "gap_ids": [
+        "console-behavior"
+      ],
+      "gap_rows": [
+        {
+          "codes": [
+            "console-behavior",
+            "wp303-native-first-delivery",
+            "wp303-linux-quality-prepare-case-runtime"
+          ],
+          "id": "console-behavior",
+          "updated": true
+        }
+      ],
+      "kind": "new",
+      "shared": [
+        "console-behavior",
+        "wp303-native-first-delivery",
+        "wp303-linux-quality-prepare-case-runtime"
+      ],
+      "state": "unconfirmed",
+      "versions": [
+        {
+          "action": "OD-14 WP-303 next: from the real goal and a selected work package let an Owner preview a proposed plan revision in memory. Reuse the original proposal model where appropriate. Compare the recorded scope, responsibility and acceptance with a proposed goal contribution, responsibility suggestion and extra testable criterion. Include Advisor 7651751650 using §16.141 and requirement-events.json. Show source, goal, user, acceptance and observable differences before expanding implementation. Distinguish a defect, scope change and a new requirement. Trace 7650994371 across the original and updated team demonstrations. Keep the separate goal-plan review distinct. Link exact artifacts and actions to task, issue, PR and version. Separate independent checks, Advisor and Owner. Actual Worker unknown. Simulation never means takeover. Keep absent facts unknown. Bind the preview to the exact version and task. Invalidate on changes, cancel or task switch. Preserve the original plan and return path. Address the mobile ordering of simulation versus actual work and the desktop headline wrap. Point historical criterion 8 to the original 5f0307a submission while keeping the latest team demo separate. Require exact non-author review and isolated Chromium walk. No registration, downloads, storage, dispatch, runtime, provider, website, historical attention16 or writes. Keep team simulation separate, Lite and original acceptance gaps unchanged.",
+          "blocked": "",
+          "checkpoint": "e0a7492344cc2670f99185ec6a18a417b23cf1f9",
+          "criteria": [
+            "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
+            "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
+            "Non-author exact-source review and independent edge-case verification; browser layout explicitly unverified",
+            "Accurately sourced V4 goal-to-task/responsibility/acceptance/evidence/next-action view; no synthetic Store or task-count percentage presented as project completion",
+            "Explicit missing/stale/conflict handling and original authority preserved; readonly view does not imply management write-loop or Alpha acceptance",
+            "OD-14: from the original overview, identify the new usable result, exact artifact, minimal steps, expected observations, independent conclusion, unknown cost and next responsible checkpoint.",
+            "OD-14 prototype: inspect goal, criteria, A and dependent B, assignment and delivery. Returning A must keep B waiting. Verify the revised version before writeback. Show B as eligible for planning without inheriting authority. Label simulations and snapshot operations and retain non-author browser results.",
+            "OD-14 organization walkthrough: one goal, scope, cap and criteria through feature map and customer trial to a shared board and Gantt. Independent return of A blocks B while C progresses. Owner compares version, work and evidence, returns or accepts. Replan with unknowns and no inherited authority. Keep Lite unchanged."
+          ],
+          "href": "https://github.com/oowanghuan/ai-coding-template/blob/b772ac53328d175486ff0c9da8f7bb6122fed9cd/docs/v4/V4_WORK_PACKAGES.md",
+          "last": "https://github.com/oowanghuan/ai-coding-template/blob/b772ac53328d175486ff0c9da8f7bb6122fed9cd/docs/v4/evidence/od14-resume-20261212/trace-review.json",
+          "last_path": "docs/v4/evidence/od14-resume-20261212/trace-review.json",
+          "last_sha256": "af881fa667dbf60251b2a9499e6d6e6529d514dd9408a2a4b220354d2bbc5567",
+          "milestone": "Simulated team walkthrough connects roles, board, Gantt and version-bound resources. Single host outage and shared quota limits have distinct effects. Two isolated Chromium runs checked 26 states, 12 detail visits and 8 takeover decisions each. No takeover, real resource assumption, engineering signoff or Lite acceptance.",
+          "observed": "2026-12-12T12:57:33.183+00:00",
+          "owner": "Project Lead",
+          "refs": 29,
+          "revision": "b772ac53328d175486ff0c9da8f7bb6122fed9cd",
+          "updated": "2026-12-12T12:46:35.749485+00:00"
+        },
+        {
+          "action": "OD-14 WP-303 next: from the proposal show Project Lead what the proposed change would affect, using the actual selected work package. Compare it with a later verified ledger revision in memory, reusing the existing reconciliation model where appropriate. Show original, current and suggested values, distinguish changed task or authority from ledger advancement and shared acceptance gaps from real dependencies. State what needs independent checks and a decision before planning. Keep the business result visible before technical records, and let the Owner return without losing context. Preserve unknown assignment and history. Do not reset observation times, silently rebase a suggestion or use synthetic results as real. Require exact non-author source and isolated Chromium review. No registration, execution, download, storage, historical attention16, provider, site or writes. Keep simulation separate, Lite and original unmet gaps unchanged.",
+          "blocked": "",
+          "checkpoint": "d861bae5bd9860c874a18f8d6e90529b82c0ec8a",
+          "criteria": [
+            "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
+            "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
+            "Non-author exact-source review and independent edge-case verification; browser layout explicitly unverified",
+            "Accurately sourced V4 goal-to-task/responsibility/acceptance/evidence/next-action view; no synthetic Store or task-count percentage presented as project completion",
+            "Explicit missing/stale/conflict handling and original authority preserved; readonly view does not imply management write-loop or Alpha acceptance",
+            "OD-14: from the original overview, identify the new usable result, exact artifact, minimal steps, expected observations, independent conclusion, unknown cost and next responsible checkpoint.",
+            "OD-14 prototype: inspect goal, criteria, A and dependent B, assignment and delivery. Returning A must keep B waiting. Verify the revised version before writeback. Show B as eligible for planning without inheriting authority. Label simulations and snapshot operations and retain non-author browser results.",
+            "OD-14 organization walkthrough: one goal, scope, cap and criteria through feature map and customer trial to a shared board and Gantt. Independent return of A blocks B while C progresses. Owner compares version, work and evidence, returns or accepts. Replan with unknowns and no inherited authority. Keep Lite unchanged."
+          ],
+          "href": "https://github.com/oowanghuan/ai-coding-template/blob/1b3c16e7b14dc74b137c45874defd31b97f9e5f0/docs/v4/V4_WORK_PACKAGES.md",
+          "last": "https://github.com/oowanghuan/ai-coding-template/blob/1b3c16e7b14dc74b137c45874defd31b97f9e5f0/docs/v4/evidence/od14-resume-20261212/preview-review.json",
+          "last_path": "docs/v4/evidence/od14-resume-20261212/preview-review.json",
+          "last_sha256": "f4aeff9da9e578f34354fab66469f049b8e32ba118900d8353e75e4738c593aa",
+          "milestone": "An in-memory proposal compares a selected frozen task with suggested contribution, responsibility and one more criterion. Three histories keep their own sources, runs, requests and decisions. The reviewed browser walks leave the plan unchanged. No registration, assignment, acceptance or takeover.",
+          "observed": "2026-12-12T13:26:59.073+00:00",
+          "owner": "Project Lead",
+          "refs": 30,
+          "revision": "1b3c16e7b14dc74b137c45874defd31b97f9e5f0",
+          "updated": "2026-12-12T13:08:51.690865+00:00"
+        }
+      ]
+    },
+    "wp303-linux-quality-prepare-case-admission-preparation": {
+      "after": [
+        "wp303-linux-quality-prepare-case-runtime"
+      ],
+      "before": [
+        "wp303-linux-quality-bootstrap-runtime"
+      ],
+      "change": "ledger",
+      "gap_rows": [
+        {
+          "codes": [
+            "console-behavior",
+            "wp303-native-first-delivery",
+            "wp303-console-attention",
+            "wp303-linux-quality-prepare-case-runtime"
+          ],
+          "id": "console-behavior",
+          "updated": true
+        }
+      ],
+      "kind": "scope",
+      "shared": [
+        "console-behavior",
+        "wp303-native-first-delivery",
+        "wp303-console-attention",
+        "wp303-linux-quality-prepare-case-runtime"
+      ],
+      "versions": [
+        {
+          "action": "Prepare only the next exact Linux prepare/case admission package using the now-observed original bootstrap11outputs and Python c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960/3.12.3. Keep original cfg608101d8/review8602c735/bootstrap operation d7f04376, run/case/paths and all raw outputs immutable; no second bootstrap or new executor/PMO/wrapper. Reuse existing recorder preparation.prepare_review_sha256 and final-registration/review/domain/plan/trust slots. Freeze provenance/source/oracle/checker/runtime pins; prospective fixed recorder/T-controller copies, bounded prepare14-step effects and cleanup, single document-acceptance case readonly/nonroot/network-none/no-host-mount/no-port/256MiB32PID boundary and exact tmpfs/placeholder write-link-unlink/network canaries. Prepare invalid non-activatable review/registration templates with timestamps and image/plan/trust/final pins pending; do not create active T preparation/phase-review/domain/plan/trust or start900s. Resolve review/hash cycles explicitly: review binds contract and complete non-self-referential inputs; independent detached post-registration evidence later binds final actual hashes, no self-approval. Plan two-stage registration and deadline/unknown cleanup under the original once-only<=900s window; no renewal/replacement IDs. Obtain non-author exact preparation review; separately register real runtime slice only afterward. Existing bootstrap-only review is not subsequent-phase authority. No candidate import/execution, recorder promotion/prepare/record, Docker/case/checker/handoff/Gate, original service/volume, SSH/provider/new model session/install/pull/permissions/fees/main merge/release or Store acceptance.",
+          "blocked": "",
+          "checkpoint": "927b762f72ef9263b7d36d152b5fed407564654f",
+          "criteria": [
+            "Freeze actual original11bootstrap outputs and exact existing phase-review/source/domain inputs; no rewriting cfg/history or new executor",
+            "Concrete nonactivatable two-stage prepare/case package resolves hash-cycle and <=900s ordering, preserves pending actual image/plan/trust and original IDs/unknowns",
+            "Non-author exact preparation review only; no active registration, clock start or candidate/daemon effects; later exact runtime scope separately registered"
+          ],
+          "href": "https://github.com/oowanghuan/ai-coding-template/blob/b772ac53328d175486ff0c9da8f7bb6122fed9cd/docs/v4/V4_WORK_PACKAGES.md",
+          "last": "https://github.com/oowanghuan/ai-coding-template/blob/b772ac53328d175486ff0c9da8f7bb6122fed9cd/docs/v4/evidence/linux-prepare-case-admission-20261207/pulse/README.md",
+          "last_path": "docs/v4/evidence/linux-prepare-case-admission-20261207/pulse/README.md",
+          "last_sha256": "55b900fcaafb120bb8acb4d66749bc37a81eef632475be24bb311fdb5496882c",
+          "milestone": "Exact preparation-only package independently reviewed:40 frozen inputs,9 invalid templates,actual11 original outputs and immutable config/history; fixed14-step prepare and singlecase boundary,acyclic external registration and continuous foreground<=900s sequence. No candidate execution,active promotion or clock start.",
+          "observed": "2026-12-12T12:57:33.183+00:00",
+          "owner": "Project Lead",
+          "refs": 5,
+          "revision": "b772ac53328d175486ff0c9da8f7bb6122fed9cd",
+          "updated": "2026-12-07T06:41:47.542754+00:00"
+        },
+        {
+          "action": "Prepare only the next exact Linux prepare/case admission package using the now-observed original bootstrap11outputs and Python c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960/3.12.3. Keep original cfg608101d8/review8602c735/bootstrap operation d7f04376, run/case/paths and all raw outputs immutable; no second bootstrap or new executor/PMO/wrapper. Reuse existing recorder preparation.prepare_review_sha256 and final-registration/review/domain/plan/trust slots. Freeze provenance/source/oracle/checker/runtime pins; prospective fixed recorder/T-controller copies, bounded prepare14-step effects and cleanup, single document-acceptance case readonly/nonroot/network-none/no-host-mount/no-port/256MiB32PID boundary and exact tmpfs/placeholder write-link-unlink/network canaries. Prepare invalid non-activatable review/registration templates with timestamps and image/plan/trust/final pins pending; do not create active T preparation/phase-review/domain/plan/trust or start900s. Resolve review/hash cycles explicitly: review binds contract and complete non-self-referential inputs; independent detached post-registration evidence later binds final actual hashes, no self-approval. Plan two-stage registration and deadline/unknown cleanup under the original once-only<=900s window; no renewal/replacement IDs. Obtain non-author exact preparation review; separately register real runtime slice only afterward. Existing bootstrap-only review is not subsequent-phase authority. No candidate import/execution, recorder promotion/prepare/record, Docker/case/checker/handoff/Gate, original service/volume, SSH/provider/new model session/install/pull/permissions/fees/main merge/release or Store acceptance.",
+          "blocked": "",
+          "checkpoint": "927b762f72ef9263b7d36d152b5fed407564654f",
+          "criteria": [
+            "Freeze actual original11bootstrap outputs and exact existing phase-review/source/domain inputs; no rewriting cfg/history or new executor",
+            "Concrete nonactivatable two-stage prepare/case package resolves hash-cycle and <=900s ordering, preserves pending actual image/plan/trust and original IDs/unknowns",
+            "Non-author exact preparation review only; no active registration, clock start or candidate/daemon effects; later exact runtime scope separately registered"
+          ],
+          "href": "https://github.com/oowanghuan/ai-coding-template/blob/1b3c16e7b14dc74b137c45874defd31b97f9e5f0/docs/v4/V4_WORK_PACKAGES.md",
+          "last": "https://github.com/oowanghuan/ai-coding-template/blob/1b3c16e7b14dc74b137c45874defd31b97f9e5f0/docs/v4/evidence/linux-prepare-case-admission-20261207/pulse/README.md",
+          "last_path": "docs/v4/evidence/linux-prepare-case-admission-20261207/pulse/README.md",
+          "last_sha256": "55b900fcaafb120bb8acb4d66749bc37a81eef632475be24bb311fdb5496882c",
+          "milestone": "Exact preparation-only package independently reviewed:40 frozen inputs,9 invalid templates,actual11 original outputs and immutable config/history; fixed14-step prepare and singlecase boundary,acyclic external registration and continuous foreground<=900s sequence. No candidate execution,active promotion or clock start.",
+          "observed": "2026-12-12T13:26:59.073+00:00",
+          "owner": "Project Lead",
+          "refs": 5,
+          "revision": "1b3c16e7b14dc74b137c45874defd31b97f9e5f0",
+          "updated": "2026-12-07T06:41:47.542754+00:00"
+        }
+      ]
+    },
+    "wp303-native-first-delivery": {
+      "after": [],
+      "before": [],
+      "change": "ledger",
+      "gap_ids": [
+        "native-lite-delivery",
+        "console-behavior"
+      ],
+      "gap_rows": [
+        {
+          "codes": [
+            "native-lite-delivery"
+          ],
+          "id": "native-lite-delivery",
+          "updated": false
+        },
+        {
+          "codes": [
+            "console-behavior",
+            "wp303-console-attention",
+            "wp303-linux-quality-prepare-case-runtime"
+          ],
+          "id": "console-behavior",
+          "updated": true
+        }
+      ],
+      "kind": "defect",
+      "shared": [
+        "native-lite-delivery",
+        "console-behavior",
+        "wp303-console-attention",
+        "wp303-linux-quality-prepare-case-runtime"
+      ],
+      "state": "blocked",
+      "versions": [
+        {
+          "action": "Confirm original network and identity, independently review read-only reconciliation of the original writers, installation, Store and expired 8d9e before guardian or live work. No replay. OD-14 real path: bind the same dependency scenario to actual authorized execution, observed changes, independent Gate evidence, receipt writeback and recovery. Keep dual real CLI, installation and rollback, Lite and S15 evidence separate. Original site expired; do not renew.",
+          "blocked": "Project Lead: original registered guardian/sender24-method isolated validation is complete in author/independent runs. Next real guardian/installation phase requires current reachability of original Ubuntu and actual readonly reconciliation of original writers/Store/expired8d9e effects. Preserved SSH255/zero stdout and different-LAN report are not current remote evidence; no new SSH observation was attempted. No remaining necessary executable local step in this finite registered slice; do not infer every V4 local development task is exhausted or create mock work to obtain more pulses.",
+          "checkpoint": "a05b71f8fd3ed4aea01f6d2dad49fb9e66fe9925",
+          "criteria": [
+            "Real authorized task through execution and independent Gate",
+            "S12 user path",
+            "No synthetic evidence promoted to native acceptance",
+            "OD-14 real path: bind the same dependency scenario to actual authorized execution, observed changes, independent Gate evidence, receipt writeback and recovery. Keep dual real CLI, installation and rollback, Lite and S15 evidence separate."
+          ],
+          "href": "https://github.com/oowanghuan/ai-coding-template/blob/b772ac53328d175486ff0c9da8f7bb6122fed9cd/docs/v4/V4_WORK_PACKAGES.md",
+          "last": "https://github.com/oowanghuan/ai-coding-template/blob/b772ac53328d175486ff0c9da8f7bb6122fed9cd/docs/v4/evidence/guardian-canary-sender-validation-20261208/README.md",
+          "last_path": "docs/v4/evidence/guardian-canary-sender-validation-20261208/README.md",
+          "last_sha256": "1ed30c2845516e09df42e12262719055e7955432ef20bdd97b09dbbe30eb3d13",
+          "milestone": "Dec 8 observation: 14 guardian canary and 10 sender methods passed in both isolated runs. No actual guardian or SSH effects in those tests. Dec 12 observation: original website exited 255 before its deadline and that window has expired. Do not restart. Ubuntu reachability and previous remote effects remain unknown.",
+          "observed": "2026-12-12T12:57:33.183+00:00",
+          "owner": "Project Lead",
+          "refs": 52,
+          "revision": "b772ac53328d175486ff0c9da8f7bb6122fed9cd",
+          "updated": "2026-12-12T09:42:09.250042+00:00"
+        },
+        {
+          "action": "Confirm original network and identity, independently review read-only reconciliation of the original writers, installation, Store and expired 8d9e before guardian or live work. No replay. OD-14 real path: bind the same dependency scenario to actual authorized execution, observed changes, independent Gate evidence, receipt writeback and recovery. Keep dual real CLI, installation and rollback, Lite and S15 evidence separate. Original site expired; do not renew.",
+          "blocked": "Project Lead: original registered guardian/sender24-method isolated validation is complete in author/independent runs. Next real guardian/installation phase requires current reachability of original Ubuntu and actual readonly reconciliation of original writers/Store/expired8d9e effects. Preserved SSH255/zero stdout and different-LAN report are not current remote evidence; no new SSH observation was attempted. No remaining necessary executable local step in this finite registered slice; do not infer every V4 local development task is exhausted or create mock work to obtain more pulses.",
+          "checkpoint": "a05b71f8fd3ed4aea01f6d2dad49fb9e66fe9925",
+          "criteria": [
+            "Real authorized task through execution and independent Gate",
+            "S12 user path",
+            "No synthetic evidence promoted to native acceptance",
+            "OD-14 real path: bind the same dependency scenario to actual authorized execution, observed changes, independent Gate evidence, receipt writeback and recovery. Keep dual real CLI, installation and rollback, Lite and S15 evidence separate."
+          ],
+          "href": "https://github.com/oowanghuan/ai-coding-template/blob/1b3c16e7b14dc74b137c45874defd31b97f9e5f0/docs/v4/V4_WORK_PACKAGES.md",
+          "last": "https://github.com/oowanghuan/ai-coding-template/blob/1b3c16e7b14dc74b137c45874defd31b97f9e5f0/docs/v4/evidence/guardian-canary-sender-validation-20261208/README.md",
+          "last_path": "docs/v4/evidence/guardian-canary-sender-validation-20261208/README.md",
+          "last_sha256": "1ed30c2845516e09df42e12262719055e7955432ef20bdd97b09dbbe30eb3d13",
+          "milestone": "Dec 8 observation: 14 guardian canary and 10 sender methods passed in both isolated runs. No actual guardian or SSH effects in those tests. Dec 12 observation: original website exited 255 before its deadline and that window has expired. Do not restart. Ubuntu reachability and previous remote effects remain unknown.",
+          "observed": "2026-12-12T13:26:59.073+00:00",
+          "owner": "Project Lead",
+          "refs": 52,
+          "revision": "1b3c16e7b14dc74b137c45874defd31b97f9e5f0",
+          "updated": "2026-12-12T09:42:09.250042+00:00"
+        }
+      ]
+    }
+  },
+  "records_checked": [
+    [
+      "wp303-console-attention",
+      "assign-records",
+      1440
+    ],
+    [
+      "wp303-native-first-delivery",
+      "assign-records",
+      1440
+    ],
+    [
+      "wp303-native-first-delivery",
+      "impact-records",
+      320
+    ],
+    [
+      "wp303-native-first-delivery",
+      "split-basis",
+      320
+    ],
+    [
+      "wp303-native-first-delivery",
+      "assign-records",
+      320
+    ],
+    [
+      "wp303-console-attention",
+      "assign-records",
+      320
+    ]
+  ],
+  "refusals": [
+    "swapped",
+    "lost",
+    "stale",
+    "expired"
+  ],
+  "returned": [
+    "a",
+    "a",
+    "b",
+    "a",
+    "a"
+  ],
+  "screenshots": {
+    "blocked-b": [
+      1440,
+      960
+    ],
+    "blocked-evidence": [
+      1440,
+      960
+    ],
+    "front-a": [
+      1440,
+      960
+    ],
+    "front-revised": [
+      1440,
+      960
+    ],
+    "mobile-native": [
+      390,
+      844
+    ],
+    "narrow-basis": [
+      320,
+      760
+    ],
+    "narrow-impact": [
+      320,
+      760
+    ],
+    "narrow-needs": [
+      320,
+      760
+    ],
+    "narrow-records": [
+      320,
+      760
+    ]
+  },
+  "snapshot_sha256": "ddfa21124a2434b30683a4fcbb269a68cbf6f94a3062ffd11c4fb29e8000fea6"
+}

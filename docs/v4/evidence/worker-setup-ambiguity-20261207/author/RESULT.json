@@ -1,0 +1,57 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "method": "independent reconciliation of original author logs",
+  "conclusion": "LIMITED_RUNTIME_PASS",
+  "source_commit": "040f6abb7509837915cfc2c4029da0d375588b20",
+  "controller_sha256": "8b41178d010174ca63a17506609d6fc68d8525a5a76fd464492168241dadb259",
+  "manifest_sha256": "6a1f6de2b92cf0affff61aa46b2b205b3936ff5dce6221b13a18c732652412d6",
+  "started_at": "2026-12-06T21:59:32.044818+00:00",
+  "finished_at": "2026-12-06T21:59:34.859183+00:00",
+  "unit_methods": 21,
+  "passed": 21,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "cli_cases": 3,
+  "cli_passed": 3,
+  "preflight_count": 39,
+  "harness_elapsed_seconds": 0.14,
+  "runtime": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "uid": 65534,
+    "gid": 65534
+  },
+  "input_hashes_unchanged": true,
+  "proposal_hashes_and_operation_ids_independently_recomputed": true,
+  "seed_never_started_observed": true,
+  "cleanup_confirmed": true,
+  "cleanup": {
+    "v4-worker-setup-ambiguity-20261207-author": {
+      "cid": "c1ecb524b368e047b83feffc7fbc0f8fc24d380c43e9680b7067c65e7e0ffdd0",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-worker-setup-ambiguity-20261207-author-input": {
+      "cid": "9ca425ab063a0b3d875a73d93d2e07c4ee6aa9b6814044ffe276e6ef664224fe",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:6ed5dbae7d09d5ec5513f9ba660293e863ca0eddc8c036cc7f625490745040d6",
+      "removed": true
+    }
+  },
+  "syntax_warnings": {
+    "count": 3,
+    "kind": "invalid escape sequence in existing regex string literals",
+    "lines": [
+      151,
+      246,
+      269
+    ],
+    "full_captured_unit_stderr_hash_matches": true
+  },
+  "scope": "New21methods+3CLI for040f6abb, not original19source relabeling, not arbitrary Debian format/installer/Ubuntu-host/Worker admission"
+}

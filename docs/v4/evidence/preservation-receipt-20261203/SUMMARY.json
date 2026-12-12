@@ -1,0 +1,105 @@
+{
+  "implementation_sha": "6e21843d5838e0515cd845dc4b08a54cd455f34b",
+  "evidence_level": "author_run_isolated_synthetic_fixture",
+  "provider_calls": 0,
+  "non_author_execution": "pending",
+  "independent_review": "pending",
+  "runs": {
+    "before": {
+      "private_run": "run-j2jc1l7c",
+      "exit_code": 1,
+      "outcome": "observed_exit",
+      "tests": {
+        "run": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "canaries": {
+        "empty_candidate_anchor": true,
+        "candidate_anchor_unlink": true,
+        "trusted_write": true,
+        "source_write": true,
+        "trusted_hardlink": true,
+        "outside_read": true,
+        "outside_write": true,
+        "network": true,
+        "other_process_info_denied": true,
+        "credentials_absent": true
+      },
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "started_at": "2026-12-02T16:45:45.606370+00:00",
+      "finished_at": "2026-12-02T16:45:52.594466+00:00"
+    },
+    "targeted": {
+      "private_run": "run-hw6o53j8",
+      "exit_code": 0,
+      "outcome": "observed_exit",
+      "tests": {
+        "run": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "canaries": {
+        "empty_candidate_anchor": true,
+        "candidate_anchor_unlink": true,
+        "trusted_write": true,
+        "source_write": true,
+        "trusted_hardlink": true,
+        "outside_read": true,
+        "outside_write": true,
+        "network": true,
+        "other_process_info_denied": true,
+        "credentials_absent": true
+      },
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "started_at": "2026-12-02T16:47:04.764400+00:00",
+      "finished_at": "2026-12-02T16:47:45.500271+00:00"
+    },
+    "regression": {
+      "private_run": "run-_yx5wzyd",
+      "exit_code": 0,
+      "outcome": "observed_exit",
+      "tests": {
+        "run": 36,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "canaries": {
+        "empty_candidate_anchor": true,
+        "candidate_anchor_unlink": true,
+        "trusted_write": true,
+        "source_write": true,
+        "trusted_hardlink": true,
+        "outside_read": true,
+        "outside_write": true,
+        "network": true,
+        "other_process_info_denied": true,
+        "credentials_absent": true
+      },
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "started_at": "2026-12-02T16:47:04.764559+00:00",
+      "finished_at": "2026-12-02T16:50:41.186710+00:00"
+    }
+  },
+  "not_cumulative": [
+    "before"
+  ],
+  "final_disjoint": {
+    "run": 43,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 43
+  },
+  "iteration_notes": "Advisor7350762138 A/B substitution reproduced: 1 failure before fix. Added exact preservation/commit binding and narrative-intent validation before first observation, plus final provenance recheck. Final7 targeted and36 related regression methods are disjoint; historical365 are not rerun or added.",
+  "dependency_verification_sha256": {
+    "raw": "bbdaa55b5cff316f867573b61acc4580d279e615029e02f7cdfca2ba6310ca22",
+    "public": "bbdaa55b5cff316f867573b61acc4580d279e615029e02f7cdfca2ba6310ca22"
+  }
+}

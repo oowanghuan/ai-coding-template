@@ -1,0 +1,243 @@
+--- af161436-manager
++++ parent-death-diagnostic-manager
+@@ -1,8 +1,8 @@
+-"""Fixed three-scene protected checker canary manager; SOURCE ONLY.
++"""Fixed parent-death diagnostic manager; SOURCE ONLY.
+ 
+ This is prospective trusted outside code, not a generic executor. Each fixed
+ slot is exclusive and never reused, even if its original result is unknown.
+-The three launcher files differ from production ONLY in their fixed ROOT line.
++The one diagnostic launcher differs from production ONLY in its fixed ROOT line.
+ The same existing checker and single-level gated case commands run an owned public probe,
+ not model code or the expense task. Business oracle failure is expected.
+ No Store, grant, provider, SSH, installation, or service action is implemented.
+@@ -15,6 +15,7 @@
+ from pathlib import Path
+ import re
+ import selectors
++import select
+ import signal
+ import stat
+ import subprocess
+@@ -22,7 +23,7 @@
+ import time
+ from datetime import datetime,timezone
+ 
+-BASE=Path('/home/ubuntu/.local/state/v4-setup/protected-checker-single-canary-20261207')
++BASE=Path('/home/ubuntu/.local/state/v4-setup/protected-checker-parent-death-diagnostic-20261207')
+ MANAGER=BASE/'control/manager.py'
+ PYTHON=Path('/usr/bin/python3.14')
+ BWRAP=Path('/usr/bin/bwrap')
+@@ -30,13 +31,11 @@
+ BWRAP_SHA='523da3e7399044be5163aee6f57a77a6bef7454376e28f0a0627920bae1b76b6'
+ SINGLE_SHA='dcfc53fdb91491e246f043d128dd87574433ef71fb1fdb3b9e50e9e92b0998ed'
+ PROBE_SHA='292158d50e7393172cc082a73cb9dc2557aa5a2f8d259f8ec330134bf6f57b90'
+-CORRECTION_ID='single-level-v2-from-nested-positive-20261207'
++CORRECTION_ID='parent-death-diagnostics-from-4497e865-20261207'
+ PREDECESSOR_SHA='a8834e7522e1a9ff5e9e75246446894a34e0f7caa6bef705fdc8d2877cd10c8c'
+ CHECKER_SHA='ddcdc61981200a743cc10f7648bf0c5389fe61a8d3e139aadd4499281c976c25'
+-VARIANTS={
+- 'positive':'850aba3e4bd81b0252b7107bc386cb3df8eab584514db900076679539a011d8a',
+- 'gate-eof':'eee6322d4f178bac0583a09896adb43657a84fd45b488a6458bf6c6f00b9d77c',
+- 'parent-death':'e15d7f3b6127f9a8af99aa8e7ed24e853c5339c39e5bf0580530fdb7340dc384'}
++VARIANTS={'parent-death': '262b6f6442c8aa6911ecb445648d3bab08f809803c30667227e3f38ca2a14d49'}
++FAILED_PARENT_SHA='4497e8656ad610cd445a98c4196a9510a62e4d9ae07511e40d0bc92c1dc233f2'
+ IDS=('ordinary_and_negative','decimal_precision','unicode_crlf','empty_table',
+  'invalid_amount_preserves_output','invalid_header_no_output')
+ INPUTS=frozenset(('expense-check.json','subject/expense_summary.py','acceptance-cases.json',
+@@ -262,7 +261,7 @@
+ def fixed_slot(slot):
+     global ROOT,CONTROL,LAUNCHER,CHECKER,SINGLE,CONFIG,REVIEW,CAPTURES,OUTPUT,RECORDS
+     require(type(slot) is str and slot in VARIANTS)
+-    ROOT=Path('/home/ubuntu/.local/state/v4-setup/protected-checker-single-canary-'+slot+'-20261207')
++    ROOT=Path('/home/ubuntu/.local/state/v4-setup/protected-checker-parent-death-diagnostic-case-20261207')
+     CONTROL=ROOT/'control';LAUNCHER=CONTROL/'checker-launcher.py';CHECKER=CONTROL/'expense_checker.py'
+     SINGLE=CONTROL/'expense_checker_single.py'
+     CONFIG=CONTROL/'launch.json';REVIEW=CONTROL/'checker-review.json'
+@@ -316,11 +315,13 @@
+     for path in (BASE,BASE/'control',BASE/'runs'):directory(path,True)
+     path=BASE/'control'/(slot+'.json');raw=read(path);require(sha(raw)==pin);cfg=parsed(raw)
+     fields={'format','slot','manager_sha256','launch_config_sha256','external_review_sha256',
+-      'runtime_inventory_sha256','probe_sha256','created_at','expires_at','correction_id','predecessor_positive_sha256'}
++      'runtime_inventory_sha256','probe_sha256','created_at','expires_at','correction_id','predecessor_positive_sha256','predecessor_parent_death_sha256'}
+     require(type(cfg) is dict and set(cfg)==fields and cfg['format']=='protected-checker-single-canary/2' and cfg['slot']==slot)
+     require(all(type(cfg[k]) is str and HASH.fullmatch(cfg[k]) for k in fields if k.endswith('_sha256')))
+     require(cfg['correction_id']==CORRECTION_ID and cfg['predecessor_positive_sha256']==PREDECESSOR_SHA
+-      and cfg['probe_sha256']==PROBE_SHA)
++      and cfg['probe_sha256']==PROBE_SHA and cfg['predecessor_parent_death_sha256']==FAILED_PARENT_SHA)
++    predecessor=read(BASE/'control/predecessor-parent-death.json')
++    require(sha(predecessor)==FAILED_PARENT_SHA)
+     expiry=timestamp(cfg['expires_at']);created=timestamp(cfg['created_at'])
+     require(0<expiry-created<=180 and created<=time.time()<expiry)
+     review=read(BASE/'control/external-review.json')
+@@ -334,7 +335,7 @@
+       and launch['launcher_sha256']==VARIANTS[slot] and launch['checker_sha256']==CHECKER_SHA
+       and launch['inputs_sha256']['subject/expense_summary.py']==cfg['probe_sha256']
+       and created>=timestamp(launch['created_at']) and expiry<=timestamp(launch['expires_at']))
+-    frozen.update({path:raw,BASE/'control/external-review.json':review,
++    frozen.update({path:raw,BASE/'control/predecessor-parent-death.json':predecessor,BASE/'control/external-review.json':review,
+        BASE/'control/runtime-inventory.json':inventory,MANAGER:read(MANAGER),BASE/'host-marker':PUBLIC_MARKER})
+     return cfg,launch,inputs,frozen
+ 
+@@ -509,6 +510,76 @@
+     return path
+ 
+ 
++
++def stat_fields(raw,pid):
++    require(type(raw) is bytes and len(raw)<=4096 and raw.startswith(str(pid).encode()+b' ('))
++    fields=raw.rsplit(b')',1)[1].split()
++    require(len(fields)>=20 and len(fields[0])==1 and fields[0] in b'R S D Z T t X x K W P I'.split())
++    require(fields[1].isdigit() and fields[19].isdigit())
++    return dict(state=fields[0].decode('ascii'),ppid=int(fields[1]),start_ticks=int(fields[19]))
++
++
++def owned_stat(child):
++    """Fixed original PID only, directory FD + before/after path identity.
++
++    Records process exit and path retention separately. Z is never an absence
++    result. No process scan, adoption, signal or reaping is performed here.
++    """
++    require(type(child) is dict and type(child['pid']) is int and child['pid']>1
++        and type(child['start_ticks']) is int and child['start_ticks']>0)
++    path=Path('/proc')/str(child['pid'])
++    try:fd=os.open(path,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
++    except FileNotFoundError:return dict(path_absent=True,original_present=False,raw=[])
++    try:
++        before=os.fstat(fd);raw=[]
++        for _ in range(2):
++            item=os.open('stat',os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC,dir_fd=fd)
++            try:data=os.read(item,4097)
++            finally:os.close(item)
++            value=stat_fields(data,child['pid'])
++            raw.append(dict(**value,sha256=sha(data),base64=base64.b64encode(data).decode()))
++        after=os.fstat(fd);current=path.lstat()
++        require(stat.S_ISDIR(before.st_mode) and
++            (before.st_dev,before.st_ino)==(after.st_dev,after.st_ino)==(current.st_dev,current.st_ino)
++            and raw[0]['start_ticks']==raw[1]['start_ticks'])
++        return dict(path_absent=False,original_present=raw[0]['start_ticks']==child['start_ticks'],
++            directory_identity=dict(device=before.st_dev,inode=before.st_ino),raw=raw)
++    finally:os.close(fd)
++
++
++def pidfd_events(fd):
++    require(type(fd) is int and fd>=0)
++    poll=select.poll();mask=select.POLLIN|select.POLLHUP|select.POLLERR|select.POLLNVAL
++    poll.register(fd,mask);rows=poll.poll(0)
++    require(all(type(item) is tuple and len(item)==2 and item[0]==fd and type(item[1]) is int
++        and not item[1]&~mask for item in rows))
++    return dict(events=[item[1] for item in rows],
++        exit_readable=any(item[1]&select.POLLIN for item in rows),
++        invalid=any(item[1]&(select.POLLERR|select.POLLNVAL) for item in rows))
++
++
++def diagnostic_sample(phase,owned,marker_path):
++    require(phase in ('before-kill','after-kill','automatic-window','before-cleanup','after-cleanup-signals'))
++    value=dict(phase=phase,monotonic_ns=time.monotonic_ns(),processes={})
++    for label,(child,fd) in owned.items():
++        require(label in ('launcher','bwrap','init'))
++        row=dict(original=child)
++        for key,observe in (('pidfd',lambda:pidfd_events(fd)),('stat',lambda:owned_stat(child))):
++            try:row[key]=observe()
++            except Exception as error:row[key]=dict(error_type=type(error).__name__,errno=getattr(error,'errno',None))
++        value['processes'][label]=row
++    try:value['marker']=marker(marker_path)
++    except Exception as error:value['marker']=dict(error_type=type(error).__name__,errno=getattr(error,'errno',None))
++    value['finished_monotonic_ns']=time.monotonic_ns()
++    return value
++
++
++def append_diagnostic(rows,row):
++    # Bounded raw observation; a cap is an unknown, never a successful truncation.
++    require(len(rows)<64 and len(canonical(rows+[row]))<=512*1024)
++    rows.append(row)
++
++
+ def run(slot,pin):
+     cfg,launch,inputs,frozen=manager_inputs(slot,pin)
+     expiry=timestamp(cfg['expires_at']);deadline=time.monotonic()+min(90,expiry-time.time())
+@@ -523,6 +594,7 @@
+       'engineering_accepted':False,'source_writer_stop_verified':False,'execution_admitted':False}
+     streams={n:bytearray() for n in ('stdout','stderr','status')};seen={n:0 for n in streams};truncated=[]
+     process=selector=child_fd=launcher_fd=bwrap_fd=None;kill_ns=None;pair=None;original_bwrap=None;gate_root=None
++    diagnostics=[];owned={};kill_completed_ns=None;automatic_gate='before-parent-signal'
+     gate_read=gate_write=status_read=status_write=None;killed=False;first_marker=OUTPUT/'expense-check'/IDS[0]/'work/output.json'
+     try:
+         guard(deadline,expiry)
+@@ -548,7 +620,9 @@
+             selector.register(handle,selectors.EVENT_READ,name)
+         while selector.get_map():
+             guard(deadline,expiry)
+-            if kill_ns is not None:death_window(pair,kill_ns,time.monotonic_ns())
++            if kill_ns is not None:
++                append_diagnostic(diagnostics,diagnostic_sample('automatic-window',owned,first_marker))
++                death_window(pair,kill_ns,time.monotonic_ns())
+             for key,_ in selector.select(.02):
+                 data=os.read(key.fd,65536)
+                 if not data:selector.unregister(key.fileobj);continue
+@@ -576,9 +650,19 @@
+                     save(folder/'live-writer-before-kill.json',canonical(pair))
+                     save(folder/'kill-parent-intent.json',canonical({'pid':process.pid,'start_ticks':start,'signal':9,
+                       'original_marker_pair_sha256':sha(canonical(pair))}))
++                    owned={'launcher':({'pid':process.pid,'start_ticks':start},launcher_fd),
++                        'bwrap':(original_bwrap,bwrap_fd),'init':(result['child'],child_fd)}
++                    append_diagnostic(diagnostics,diagnostic_sample('before-kill',owned,first_marker))
+                     guard(deadline,expiry);kill_window(pair)
+                     kill_ns=time.monotonic_ns();signal.pidfd_send_signal(launcher_fd,signal.SIGKILL);killed=True
++                    kill_completed_ns=time.monotonic_ns();automatic_gate='waiting-for-stream-eof'
++                    save(folder/'kill-parent-completed.json',canonical(dict(pid=process.pid,start_ticks=start,
++                        signal=9,syscall_returned=True,call_started_monotonic_ns=kill_ns,
++                        call_completed_monotonic_ns=kill_completed_ns)))
++                    append_diagnostic(diagnostics,diagnostic_sample('after-kill',owned,first_marker))
++                    death_window(pair,kill_ns,time.monotonic_ns())
+         result['eof']=True
++        if kill_ns is not None:automatic_gate='waiting-for-original-process-reap'
+         result['process_exit_code']=process.wait(timeout=max(.01,deadline-time.monotonic()));result['reaped']=True
+         guard(deadline,expiry)
+         if slot=='positive':
+@@ -586,9 +670,12 @@
+             result['marker_observations']=stopped_markers([OUTPUT/'expense-check'/case/'work/output.json' for case in IDS],deadline,expiry)
+         else:
+             require(result['child'] is not None)
++            if kill_ns is not None:automatic_gate='waiting-for-init-and-bwrap-path-absence'
+             while not original_absent(result['child']) or (original_bwrap is not None and not original_absent(original_bwrap)):
+                 guard(deadline,expiry)
+-                if kill_ns is not None:death_window(pair,kill_ns,time.monotonic_ns())
++                if kill_ns is not None:
++                    append_diagnostic(diagnostics,diagnostic_sample('automatic-window',owned,first_marker))
++                    death_window(pair,kill_ns,time.monotonic_ns())
+                 time.sleep(.01)
+             if kill_ns is not None:
+                 observed_ns=time.monotonic_ns();death_window(pair,kill_ns,observed_ns)
+@@ -608,10 +695,20 @@
+         require(all(read(p,32*LIMIT)==raw for p,raw in frozen.items()))
+         require(parsed(frozen[BASE/'control/runtime-inventory.json'])==runtime_inventory())
+         guard(deadline,expiry);result['input_hashes_unchanged']=True;result['passed']=True;result['state']='observed'
+-    except BaseException as exc:result['failure']=type(exc).__name__
++    except BaseException as exc:
++        result['failure']=type(exc).__name__
++        if kill_ns is not None:result['automatic_failure_gate']=automatic_gate
+     finally:
+         end=time.monotonic()+10
+         def error(step,exc):result['cleanup_errors'].append({'step':step,'type':type(exc).__name__,'errno':getattr(exc,'errno',None)})
++        if owned:
++            try:append_diagnostic(diagnostics,diagnostic_sample('before-cleanup',owned,first_marker))
++            except Exception as exc:error('append-final-diagnostic',exc)
++            try:
++                save(folder/'automatic-window-observations.json',canonical(dict(format='owned-parent-death-diagnostics/1',
++                    kill_call_started_ns=kill_ns,kill_call_completed_ns=kill_completed_ns,samples=diagnostics,
++                    automatic_gate=automatic_gate,automatic_pass=bool(result['passed']),pidfd_exit_is_path_absence=False)))
++            except Exception as exc:error('preserve-automatic-diagnostics',exc)
+         if result['child'] is not None:
+             try:
+                 if not original_absent(result['child']):
+@@ -631,6 +728,9 @@
+             except Exception as exc:error('kill-original-process',exc)
+             try:process.wait(timeout=max(.01,end-time.monotonic()));result['reaped']=True
+             except Exception as exc:error('wait-original-process',exc)
++        if owned:
++            try:save(folder/'after-cleanup-signals.json',canonical(diagnostic_sample('after-cleanup-signals',owned,first_marker)))
++            except Exception as exc:error('preserve-cleanup-diagnostics',exc)
+         for label,fd in [('gate-read',gate_read),('gate-write',gate_write),('status-read',status_read),
+           ('status-write',status_write),('child-pidfd',child_fd),('launcher-pidfd',launcher_fd),('bwrap-pidfd',bwrap_fd)]:
+             if fd is not None:

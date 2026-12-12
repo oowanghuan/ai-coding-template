@@ -1,0 +1,40 @@
+{
+  "format": "v4-management-test-contract/1",
+  "node_cases": [
+    "real_snapshot_has_32_tasks_four_gaps_and_no_product_percentage",
+    "original_responsibility_acceptance_progress_and_gap_mapping_preserved",
+    "role_names_are_not_fabricated_person_or_worker_assignments",
+    "all_declared_tasks_done_never_implies_product_complete",
+    "missing_or_duplicate_current_fragment_is_not_silently_selected",
+    "archived_fragment_is_ignored_but_second_current_fragment_is_rejected",
+    "duplicate_json_keys_including_escaped_aliases_are_rejected",
+    "prototype_keys_and_nonfinite_json_never_enter_projection",
+    "wrong_task_count_and_duplicate_task_identity_reject_the_batch",
+    "unknown_status_or_canonical_state_never_becomes_ready",
+    "done_without_original_accepted_or_closed_is_unknown",
+    "missing_owner_authorization_acceptance_or_next_action_is_visible_unknown",
+    "missing_blocker_does_not_hide_blocked_task_uncertainty",
+    "unknown_self_duplicate_and_cyclic_dependencies_fail_closed",
+    "ready_task_with_unfinished_dependency_remains_blocked",
+    "missing_goal_review_and_invalid_gap_links_preserve_goal_unknown",
+    "conflicting_goal_completion_and_duplicate_gaps_are_explicit",
+    "stale_missing_check_time_and_future_observation_cannot_assert_ready",
+    "expired_original_authority_or_paused_control_does_not_renew",
+    "wrong_project_revision_url_and_metadata_type_are_rejected",
+    "unsafe_evidence_urls_and_traversal_are_not_linked",
+    "missing_evidence_is_reported_without_invented_pass_count",
+    "text_is_preserved_as_text_and_does_not_run_or_fetch",
+    "same_source_projection_is_deterministic_and_does_not_mutate_input"
+  ],
+  "node_count": 24,
+  "browser_cases": [
+    "initial_goal_and_finite_plan",
+    "task_filter_and_search",
+    "task_detail_responsibility_acceptance_next",
+    "source_and_observation_provenance",
+    "missing_stale_and_conflict",
+    "literal_text_and_safe_links",
+    "narrow_viewport_no_page_overflow",
+    "separate_management_and_resource_navigation"
+  ]
+}

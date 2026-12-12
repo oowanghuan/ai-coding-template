@@ -1,0 +1,2236 @@
+{
+  "format": "v4-live-resource-runtime/1",
+  "role": "independent-r2",
+  "started_at": "2026-12-06T23:07:40.156619+00:00",
+  "controller_sha256": "be287f04de3dd87584fb102e9e05ba9be468ce509ac454095eec33d5980a1ac8",
+  "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "manifest_sha256": "c60fcec3dea39e2572c72cedb0c024946399264caf12f1b01f0f15e5c23b86ed",
+  "inputs": {
+    "format": "v4-live-resource-inputs/1",
+    "sha256": {
+      "app-test-contract.json": "aef63f5aee0e33cad4b6bf6b3cd9c9ce44ed7300e94c1fa44665b6419ed6b171",
+      "browser-execution-harness.py": "28f382172a8c343d753ef0b17159d711bd5bb8dc40b1d1a3bfdbb7464d11a2ce",
+      "container-preflight.py": "e0d1e7d766d5e0710b8f1702e5f87a7ffc020404920cffc63123480c2bd3ff9e",
+      "hosting.py": "57019abaf674170331163931ec5e17299e23836299fec879bf21a257a99aaa31",
+      "loopback-proxy.py": "5d2fa5aa143540fa54470e0149937d61f6831247758be3f5b4e915f9018529bc",
+      "node-resource-adapter.cjs": "d0b4a3174d2a311e66fd5c1733a40f56b38b19f254c6879542e75701aab36ee7",
+      "readonly-sentinel.txt": "40cf8bedc5e35e17a10adee6f01b1e159cf034930d180e65eedeb77558fab90f",
+      "serve-fixture.py": "ae316fa39ecfdefd9084258349f99dab31df7585d19589c981545f401b83ede7",
+      "source/apps/resource-console/README.md": "f513cf0586bdc0523e0cc7bc235b5e7078bbfcd74f23ebcb7041ccba8b1bda12",
+      "source/apps/resource-console/app.js": "7dab07ba0fcc4d7f1302e46c5fbfeea46e349adfb08e15d602677b4d9aee3080",
+      "source/apps/resource-console/demo.js": "a42ecf3384b86146afdbe7810a9df80718884dd2fce6124eaabb471f58884f13",
+      "source/apps/resource-console/index.html": "090b873e30cf6b92a3370dc1c82ea176618d8259df40aa14200a27d025e6c4d7",
+      "source/apps/resource-console/local-bridge.js": "d2f51f102ddfbedf56567b98ad653e195f5221d761362a1f0327bceba911755a",
+      "source/apps/resource-console/model.js": "cfbe9e8e0963195dd84bca8909b1272efd58be8b8d97e983a64bf64e0a7c2d61",
+      "source/apps/resource-console/styles.css": "4a75beaaf808eec5eee2e7094c9161d0f637977a5a7071bbd344d4bd97eb8888",
+      "source/apps/resource-console/task-flow.js": "2b0614320e9e6785e0b9b503b87afa0f5e54add645ee9775c3e1363ab5aa6001",
+      "source/examples/protocol/in-progress.json": "7cf2fad959882203f00b74d8f15a79e4a6f1a8c524dfb7eaf5468a81e061013e",
+      "source/framework/adapters/__init__.py": "21092ba6faff3e8eec72838825c0e5c34e4937d284190429cec5ab9af592bc2a",
+      "source/framework/adapters/cancelled_launch.py": "2561973db792628301ba27525e45ffa571d36c987ab41051cd2e3a572a524ae3",
+      "source/framework/adapters/control.py": "03637aad3e9bf1214a011f8ec0ab09d27ed2f24a7134bbdad2891a95353d2f8f",
+      "source/framework/adapters/entries.py": "3dd40fc0261568c798a0ce6f2fb65a03c84e5fdd99ea25e39e36a8409856e855",
+      "source/framework/adapters/factory.py": "1b93dff2041fae1bddb761c713a5a5e7d38435d2e76c32551b80e4b3b9dea48e",
+      "source/framework/adapters/invocation.py": "2365e80524e3d04e5c689e39d9d4fad28bfb84d9a75e1892668b436f44dac043",
+      "source/framework/adapters/preservation.py": "ac10e640bd2979c85b93c0d107b39f3728932ee0adaedc51bc4dc61ee7c1ceca",
+      "source/framework/adapters/reconciliation.py": "997e8b4173dca6b0f654a19eece169bc75b41147f9271138aade9f43d95022b9",
+      "source/framework/adapters/registry.py": "75023687943b7b86fbf979ea6b4c08a230f96b193892728c74e1265af4382ce6",
+      "source/framework/adapters/results.py": "8c9bf0774369c187a5d02ca53d7764760f9a067cb61599088293b7bc9805f534",
+      "source/framework/adapters/runspec.py": "5e799b9601d12b4a57f038b9afaae71a9fc44ac51394e1417c13bdbe130c5a96",
+      "source/framework/adapters/store_binding.py": "a8ecc044245119d6ed37ab40995f5dcec71f96dc2f2369ac11ae19f3f88bc7c2",
+      "source/framework/core/protocol.py": "7d4a73ca454dd1791f7ad76b1fb005edb7755cd38b6f3f79bf3358f81e724626",
+      "source/framework/governance/core.py": "615991140e0fa38d8309daba17dc307b035ff0eb6420202cb055d57d38862b32",
+      "source/framework/governance/evaluate.py": "119fe4e2e36d8e1a4f994f72252ea8947f84d84e683ab7a778f386d8564ef25a",
+      "source/framework/lite/__init__.py": "0fca230f3a13c7b68ac9649054bb94f905540f982d2764e0780793d12b821fdd",
+      "source/framework/lite/console_bootstrap.py": "34d6712248c477750da035ca14c7ef7fc22de55c90ec68fa3b68f4fa9221e9e1",
+      "source/framework/lite/console_execution.py": "8f98f864b8caebacbee90d07652975dbd5d64de30a4fa812bba4f9eb4ca0ee15",
+      "source/framework/lite/console_fixture_app.py": "dc5451ac679cd7f6da78936b82a58d839ee897427d6195be2a80952016c44e2c",
+      "source/framework/lite/console_fixture_launcher.py": "6e8fdb296a770df7c6fe1017d40109374683497ff1c8d509d17aa2f632ae7c98",
+      "source/framework/lite/console_flow.py": "cd08369970772f6cae92976c5f87b5c187119f9e432b588f2a34ebf592139b05",
+      "source/framework/lite/console_quality.py": "669b8767c078791a09bd8865ce3e3aa6fadbbe4b4343f347f42e9abd491cdd1a",
+      "source/framework/lite/console_resources.py": "1928f35caadb23b20cf3840a20127b7fda3b052bba339e7301108cad4949aa40",
+      "source/framework/lite/console_server.py": "1d127b4a3262ef8a6b1432a9ce14a402141ab3b4a2dbe0d3dc3b7a659b3579d5",
+      "source/framework/lite/console_transport.py": "0f46cbecd8c6a88d3fbc85bd43b6b71a52df6203d8c687b511a2163b6adda566",
+      "source/framework/lite/delivery.py": "e3440bc77db3f15d097e88af8429581ea870b5a34afa40e6f7dee032d9b88b67",
+      "source/framework/lite/quality_handoff.py": "1b6bdec9e8087b42b0c58b034d087ec97d4d99478ec8bf175d2c4d4608be63b2",
+      "source/framework/local/bootstrap.py": "05d4810f9a748d9785a76598ea2bbd91a3b414d16cec43b71bff506b1c58afa8",
+      "source/framework/local/external.py": "7d7cb874a054c8e86a0d81f640010d2b9bec6a1b0972ad9c4d21643c45675cd7",
+      "source/framework/local/handoff.py": "c7e40599fbbf438a342d360adbfce5d9ae51b240a08fa4eca11b22ee30de666f",
+      "source/framework/local/intake.py": "b2c724b3c7e91f19be39476ba0a85cc6dbd051ea5fb15ccd4ee80fc4f4729f17",
+      "source/framework/local/launch_driver.py": "91fd5c807d0e760c354c54ddaec316ad5771c8a5ad9e1af84d8a8e017259d60d",
+      "source/framework/local/lifecycle.py": "2cc98efc8ded021a827fb32e97f41929601e2b5f61241bf023e869adb7635ee1",
+      "source/framework/local/linux_fixture_runner.py": "f0c018f8735ff13143ebb604b9f0ac8d2215b2a76a69586c7e8ebd0e16bd2c03",
+      "source/framework/local/node_setup.py": "912db6c56a6112d9dd5825aade43aa9f1e87442e93fb4867939d5e59b8c889eb",
+      "source/framework/local/runner.py": "c6b06a0fd06f543f25d576cd583df9a22c06b070f501368d7eb9a522aefb74df",
+      "source/framework/local/storage.py": "a10ff6d277ab12886adf673c69c5a23ce7b55788ae7d1682d4b379104ae55051",
+      "source/framework/local/store.py": "4733dd8bde188e4d660d2db7bbb5b5834be98681ad1fe360f17387f3a21393cc",
+      "source/framework/local/task_authorization.py": "6b5b86673d7f5645067d965c4c7b3d3e1ec90755fed733b1dc828d270301886b",
+      "source/framework/local/task_registration.py": "ebbfedcbb6cbf7443fd59117a86c062c13fcc5ea469786b070869506cb9b6504",
+      "source/framework/local/worker_process.py": "05188893d5f9d87f3bd9d7c44e3e82be8c7c53293d538c02742fd8204dfee97d",
+      "source/framework/quality/collector.py": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+      "source/framework/quality/gate.py": "1e445d0b8407a68bce5d01615e2705528894d700f6ebd3432e4dae59e21cc398",
+      "source/framework/recovery/admission.py": "94724a7317d649550bfd5e0076c6ad2712bd0834411898e19b44206019a8dddb",
+      "source/framework/recovery/checkpoint.py": "587d77708c6c3b237684f5390ba8f9b7ddbf9170d9a6fba6c3ce3f67d288b844",
+      "source/schemas/evidence.schema.json": "5d042d52b3aba58d6b19565a13e176cdbee93191feb76c4b9a88c9dd686186f9",
+      "source/schemas/governance.schema.json": "b90631154b8fa1f040c2fb3dc3c4d1272a952ae77da17dfad583f9ab3e25cbb7",
+      "source/schemas/install-plan.schema.json": "b276d52b899267c431274a11e8d0880d72ffda43a399ba94cf1c2235d8f7ebdb",
+      "source/schemas/local-state.schema.json": "aae186335a1817c572e381c28982ebcdb701184606668774c91b5c74cc4789c9",
+      "source/schemas/protocol.schema.json": "b68e2410d419a49dc2c86eb671c076a88112b23a3fe8b9dd21754b8721782fcc",
+      "source/scripts/install_claude_tools.py": "db33efd523d66e0bd74f334c262d874a4d347befc84ca2a0db8c4deac979b86d",
+      "source/templates/project/BOOTSTRAP.md": "89108c2da89e29d123190126b92ed6fd706b8ca5f3046b3a86225ecd3409a5df",
+      "source/templates/project/planned.json": "5b8bc2c8156c564dcf9361411c28c5c9ca745add73e2510363d32b892659a3e9",
+      "source/tests/console/browser_fixture_journey.py": "5eddcdef93b4df3ad225adf849bf7eac6c52ea6a4d8342561016da67c2bb20d5",
+      "source/tests/console/browser_handshake_cases.py": "9a910996c88204ab5b199e7577ad81025e19d2e26257011c83b0a34ac3f9d264",
+      "source/tests/console/console_checks.js": "83d5a1c42bd45d9af4c11885ae92d5bb873b31ef39ba9c3fc05bd4e859a70737",
+      "source/tests/console/live_resource_checks.js": "f721556749f7c1b600968403526b441f39499e8b3f06b8f5723393b9cb98df50",
+      "source/tests/console/test_bootstrap.py": "f59fdca05dd47dc39be1338c1e1fe2f67e9617aecb5cd3c5c0ff1885e4612875",
+      "source/tests/console/test_resources.py": "2dacfb5ffa202689ac7dbf7535202c16421f1be44ff106f839750f1c7bc9589e",
+      "source/tests/worker_demo/test_lite_intake.py": "fd70e40ee96f71881b06bdec83386b3ac77653d77861cb73189dee6a213d1ca5",
+      "test_hosting_contract.py": "659519159060702b49336d9e7960285d42b49be51bab110de7c4277e9b63e17f",
+      "test_loopback_proxy.py": "d5ad5d33f6237ae9c3efea7edf32f9c744cb39329fc1c23d77bcdab011059aa4"
+    }
+  },
+  "state": "tests_observed",
+  "steps": [
+    {
+      "index": 0,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "image",
+        "inspect",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:40.167833+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "create",
+        "--name",
+        "v4-live-resource-20261207-independent-r2-input",
+        "--label",
+        "v4.operation=v4-live-resource-20261207-independent-r2-input",
+        "--label",
+        "v4.setup.nonce=2b0431186cf3443dadbd2f060c4129cc",
+        "--pull=never",
+        "--network=none",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:40.196925+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "ba8f71c785cb4200bf01aa6ed5c0f3ebcc59395995cbc25c649a02798e5e15ac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "inspect",
+        "19482bd96a86d48e0b498e4fd9637deb317d929cb52c900a80762c28fb912df5"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:40.355344+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "06b2e1bf69e6e6c722bce7827276518c75ee1abf0f43d0b10f9c10e3ee37a703",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "cp",
+        "-",
+        "19482bd96a86d48e0b498e4fd9637deb317d929cb52c900a80762c28fb912df5:/"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:40.380214+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "inspect",
+        "19482bd96a86d48e0b498e4fd9637deb317d929cb52c900a80762c28fb912df5"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:40.415982+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "06b2e1bf69e6e6c722bce7827276518c75ee1abf0f43d0b10f9c10e3ee37a703",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "diff",
+        "19482bd96a86d48e0b498e4fd9637deb317d929cb52c900a80762c28fb912df5"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:40.434625+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "c252a6de690ff659817a096cff4daee1ebe03174edc67fbf0fff5146e016bb84",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 6,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "commit",
+        "19482bd96a86d48e0b498e4fd9637deb317d929cb52c900a80762c28fb912df5"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:40.839929+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "8a7607f1e73326e209f401abc2db1148e3765f0f739a6756bac15236a35542e3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 7,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "image",
+        "inspect",
+        "sha256:bec986a48d05d995791898ab62e682c3befda9752b411200ab9c948ed5b18293"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:42.057147+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "4ba3d464570f3ecb05e4f31b9a73cb5fc4eed6a979d516df32625297bb75ab57",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 8,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "inspect",
+        "19482bd96a86d48e0b498e4fd9637deb317d929cb52c900a80762c28fb912df5"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:42.085767+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "06b2e1bf69e6e6c722bce7827276518c75ee1abf0f43d0b10f9c10e3ee37a703",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 9,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "create",
+        "--name",
+        "v4-live-resource-20261207-independent-r2",
+        "--label",
+        "v4.operation=v4-live-resource-20261207-independent-r2",
+        "--pull=never",
+        "--label",
+        "v4.setup.nonce=2b0431186cf3443dadbd2f060c4129cc",
+        "--network=none",
+        "--read-only",
+        "--user",
+        "65534:65534",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=256",
+        "--memory=512m",
+        "--memory-swap=512m",
+        "--cpus=1",
+        "--shm-size=64m",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777",
+        "--hostname",
+        "v4-live-resource",
+        "--workdir",
+        "/tmp",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "--env",
+        "PATH=/usr/bin:/bin",
+        "--env",
+        "HOME=/tmp/home",
+        "--env",
+        "TMPDIR=/tmp",
+        "--env",
+        "LANG=C.UTF-8",
+        "--env",
+        "LC_ALL=C.UTF-8",
+        "--env",
+        "HOSTNAME=v4-live-resource",
+        "--env",
+        "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright",
+        "--env",
+        "PYTHONUNBUFFERED=1",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONNOUSERSITE=1",
+        "sha256:bec986a48d05d995791898ab62e682c3befda9752b411200ab9c948ed5b18293",
+        "-I",
+        "-B",
+        "/input/container-preflight.py",
+        "c60fcec3dea39e2572c72cedb0c024946399264caf12f1b01f0f15e5c23b86ed"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:42.105280+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "563b5d9b17996c742c47df4bb29e7544a56f4da36145720471ec3b131bc267d6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 10,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "inspect",
+        "6bd5a91d80659a06986c012cc53197e8d17f3ed1cf3161ee43b3e8b979f1aabb"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:42.146518+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "090ca124f7f281f0d7446c9f1fc59782cc7ddf21a7ceed0891728b84319db0e2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 11,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "inspect",
+        "6bd5a91d80659a06986c012cc53197e8d17f3ed1cf3161ee43b3e8b979f1aabb"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:42.171612+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "090ca124f7f281f0d7446c9f1fc59782cc7ddf21a7ceed0891728b84319db0e2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 12,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "start",
+        "--attach",
+        "6bd5a91d80659a06986c012cc53197e8d17f3ed1cf3161ee43b3e8b979f1aabb"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:42.191600+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "6b1599089faf5dfb6211f33a7e0fd124a1fe21b7f5128fed7c7664697e321fdb",
+      "stderr_sha256": "ded708197dac0894ab387515f9330a37878e7e54721254c97e4f4ce10bba3b8c"
+    },
+    {
+      "index": 13,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "inspect",
+        "6bd5a91d80659a06986c012cc53197e8d17f3ed1cf3161ee43b3e8b979f1aabb"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:47.517099+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "3e4b6d86c00c9f5ffb598c33a43b3272a8caffc2c61fb8c303d90ad1808c4e0d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 14,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "inspect",
+        "6bd5a91d80659a06986c012cc53197e8d17f3ed1cf3161ee43b3e8b979f1aabb"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:47.544378+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "3e4b6d86c00c9f5ffb598c33a43b3272a8caffc2c61fb8c303d90ad1808c4e0d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 15,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "rm",
+        "6bd5a91d80659a06986c012cc53197e8d17f3ed1cf3161ee43b3e8b979f1aabb"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:47.565882+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "563b5d9b17996c742c47df4bb29e7544a56f4da36145720471ec3b131bc267d6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 16,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "inspect",
+        "19482bd96a86d48e0b498e4fd9637deb317d929cb52c900a80762c28fb912df5"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:47.592137+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "06b2e1bf69e6e6c722bce7827276518c75ee1abf0f43d0b10f9c10e3ee37a703",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 17,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "rm",
+        "19482bd96a86d48e0b498e4fd9637deb317d929cb52c900a80762c28fb912df5"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:47.613459+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "ba8f71c785cb4200bf01aa6ed5c0f3ebcc59395995cbc25c649a02798e5e15ac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 18,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "image",
+        "inspect",
+        "sha256:bec986a48d05d995791898ab62e682c3befda9752b411200ab9c948ed5b18293"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:47.640538+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "4ba3d464570f3ecb05e4f31b9a73cb5fc4eed6a979d516df32625297bb75ab57",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 19,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<LOCAL_DOCKER_SOCKET>",
+        "--config",
+        "<PRIVATE_RESOURCE_EVIDENCE>/runtime/docker-config",
+        "image",
+        "rm",
+        "sha256:bec986a48d05d995791898ab62e682c3befda9752b411200ab9c948ed5b18293"
+      ],
+      "state": "returned",
+      "at": "2026-12-06T23:07:47.671355+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "c808eb74a0da84d028d93b63702f9371f87d0e3d1723305b551d0abffbd5722c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cid": "6bd5a91d80659a06986c012cc53197e8d17f3ed1cf3161ee43b3e8b979f1aabb",
+  "seed_cid": "19482bd96a86d48e0b498e4fd9637deb317d929cb52c900a80762c28fb912df5",
+  "derived_image": "sha256:bec986a48d05d995791898ab62e682c3befda9752b411200ab9c948ed5b18293",
+  "ownership_nonce": "2b0431186cf3443dadbd2f060c4129cc",
+  "tests_passed": true,
+  "cleanup_confirmed": true,
+  "stopped_observed": true,
+  "candidate_host_imported": false,
+  "archive_sha256": "8738b716ad06c8fdefb29259d01cba3cd1bf2d85f3f18ce8b550f7850b312f07",
+  "seed_create_intent": true,
+  "seed_diff": [
+    "A /input",
+    "A /input/browser-execution-harness.py",
+    "A /input/container-preflight.py",
+    "A /input/hosting.py",
+    "A /input/input-manifest.json",
+    "A /input/readonly-sentinel.txt",
+    "A /input/serve-fixture.py",
+    "A /input/app-test-contract.json",
+    "A /input/loopback-proxy.py",
+    "A /input/node-resource-adapter.cjs",
+    "A /input/source",
+    "A /input/source/apps",
+    "A /input/source/apps/resource-console",
+    "A /input/source/apps/resource-console/demo.js",
+    "A /input/source/apps/resource-console/index.html",
+    "A /input/source/apps/resource-console/local-bridge.js",
+    "A /input/source/apps/resource-console/model.js",
+    "A /input/source/apps/resource-console/styles.css",
+    "A /input/source/apps/resource-console/task-flow.js",
+    "A /input/source/apps/resource-console/README.md",
+    "A /input/source/apps/resource-console/app.js",
+    "A /input/source/examples",
+    "A /input/source/examples/protocol",
+    "A /input/source/examples/protocol/in-progress.json",
+    "A /input/source/framework",
+    "A /input/source/framework/recovery",
+    "A /input/source/framework/recovery/admission.py",
+    "A /input/source/framework/recovery/checkpoint.py",
+    "A /input/source/framework/adapters",
+    "A /input/source/framework/adapters/__init__.py",
+    "A /input/source/framework/adapters/cancelled_launch.py",
+    "A /input/source/framework/adapters/preservation.py",
+    "A /input/source/framework/adapters/reconciliation.py",
+    "A /input/source/framework/adapters/results.py",
+    "A /input/source/framework/adapters/runspec.py",
+    "A /input/source/framework/adapters/store_binding.py",
+    "A /input/source/framework/adapters/control.py",
+    "A /input/source/framework/adapters/entries.py",
+    "A /input/source/framework/adapters/factory.py",
+    "A /input/source/framework/adapters/invocation.py",
+    "A /input/source/framework/adapters/registry.py",
+    "A /input/source/framework/core",
+    "A /input/source/framework/core/protocol.py",
+    "A /input/source/framework/governance",
+    "A /input/source/framework/governance/core.py",
+    "A /input/source/framework/governance/evaluate.py",
+    "A /input/source/framework/lite",
+    "A /input/source/framework/lite/__init__.py",
+    "A /input/source/framework/lite/console_execution.py",
+    "A /input/source/framework/lite/console_fixture_app.py",
+    "A /input/source/framework/lite/console_fixture_launcher.py",
+    "A /input/source/framework/lite/console_flow.py",
+    "A /input/source/framework/lite/console_quality.py",
+    "A /input/source/framework/lite/console_resources.py",
+    "A /input/source/framework/lite/console_server.py",
+    "A /input/source/framework/lite/console_bootstrap.py",
+    "A /input/source/framework/lite/console_transport.py",
+    "A /input/source/framework/lite/delivery.py",
+    "A /input/source/framework/lite/quality_handoff.py",
+    "A /input/source/framework/local",
+    "A /input/source/framework/local/bootstrap.py",
+    "A /input/source/framework/local/handoff.py",
+    "A /input/source/framework/local/intake.py",
+    "A /input/source/framework/local/linux_fixture_runner.py",
+    "A /input/source/framework/local/runner.py",
+    "A /input/source/framework/local/store.py",
+    "A /input/source/framework/local/task_registration.py",
+    "A /input/source/framework/local/worker_process.py",
+    "A /input/source/framework/local/external.py",
+    "A /input/source/framework/local/launch_driver.py",
+    "A /input/source/framework/local/lifecycle.py",
+    "A /input/source/framework/local/node_setup.py",
+    "A /input/source/framework/local/storage.py",
+    "A /input/source/framework/local/task_authorization.py",
+    "A /input/source/framework/quality",
+    "A /input/source/framework/quality/gate.py",
+    "A /input/source/framework/quality/collector.py",
+    "A /input/source/schemas",
+    "A /input/source/schemas/local-state.schema.json",
+    "A /input/source/schemas/protocol.schema.json",
+    "A /input/source/schemas/evidence.schema.json",
+    "A /input/source/schemas/governance.schema.json",
+    "A /input/source/schemas/install-plan.schema.json",
+    "A /input/source/scripts",
+    "A /input/source/scripts/install_claude_tools.py",
+    "A /input/source/templates",
+    "A /input/source/templates/project",
+    "A /input/source/templates/project/planned.json",
+    "A /input/source/templates/project/BOOTSTRAP.md",
+    "A /input/source/tests",
+    "A /input/source/tests/worker_demo",
+    "A /input/source/tests/worker_demo/test_lite_intake.py",
+    "A /input/source/tests/console",
+    "A /input/source/tests/console/test_bootstrap.py",
+    "A /input/source/tests/console/test_resources.py",
+    "A /input/source/tests/console/browser_fixture_journey.py",
+    "A /input/source/tests/console/browser_handshake_cases.py",
+    "A /input/source/tests/console/console_checks.js",
+    "A /input/source/tests/console/live_resource_checks.js",
+    "A /input/test_hosting_contract.py",
+    "A /input/test_loopback_proxy.py"
+  ],
+  "seed_never_started_observed": true,
+  "test_create_intent": true,
+  "boundary_inspect_passed": true,
+  "container_attach_exit_code": 0,
+  "exit_observation": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-06T23:07:42.219748797Z",
+    "FinishedAt": "2026-12-06T23:07:47.492630549Z"
+  },
+  "screenshot_sha256": "b31309d374533e680f414c20cc85c37839818a7736752b9dd377d19a91995b53",
+  "receipt": {
+    "browser_execution": true,
+    "browser_version": "156.0.8078.4",
+    "cases": [
+      {
+        "case": "product_native_document_delivery",
+        "passed": true
+      },
+      {
+        "case": "product_clean_restart_preserves_original_delivery",
+        "passed": true
+      }
+    ],
+    "chromium_inner_sandbox_enabled": false,
+    "cleanup_confirmed": true,
+    "diagnostics": {
+      "browser_events": [
+        {
+          "elapsed_ms": 758.581,
+          "event": "navigation_attempt",
+          "port": 18853
+        },
+        {
+          "elapsed_ms": 830.793,
+          "event": "request",
+          "navigation": true,
+          "resource_type": "document",
+          "target": "/"
+        },
+        {
+          "elapsed_ms": 830.915,
+          "event": "response",
+          "status": 200,
+          "target": "/"
+        },
+        {
+          "elapsed_ms": 841.94,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "stylesheet",
+          "target": "/styles.css"
+        },
+        {
+          "elapsed_ms": 842.129,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "script",
+          "target": "/model.js"
+        },
+        {
+          "elapsed_ms": 842.261,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "script",
+          "target": "/demo.js"
+        },
+        {
+          "elapsed_ms": 842.312,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "script",
+          "target": "/app.js"
+        },
+        {
+          "elapsed_ms": 842.355,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "script",
+          "target": "/task-flow.js"
+        },
+        {
+          "elapsed_ms": 842.39,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "script",
+          "target": "/local-bridge.js"
+        },
+        {
+          "elapsed_ms": 852.185,
+          "event": "response",
+          "status": 200,
+          "target": "/styles.css"
+        },
+        {
+          "elapsed_ms": 923.986,
+          "event": "response",
+          "status": 200,
+          "target": "/model.js"
+        },
+        {
+          "elapsed_ms": 924.126,
+          "event": "response",
+          "status": 200,
+          "target": "/demo.js"
+        },
+        {
+          "elapsed_ms": 924.233,
+          "event": "response",
+          "status": 200,
+          "target": "/app.js"
+        },
+        {
+          "elapsed_ms": 927.455,
+          "event": "response",
+          "status": 200,
+          "target": "/task-flow.js"
+        },
+        {
+          "elapsed_ms": 941.592,
+          "event": "response",
+          "status": 200,
+          "target": "/local-bridge.js"
+        },
+        {
+          "elapsed_ms": 941.732,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 952.505,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 954.516,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 963.752,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1049.674,
+          "event": "navigation_and_binding_completed",
+          "port": 18853
+        },
+        {
+          "elapsed_ms": 1183.722,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1230.939,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1233.808,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1245.125,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1277.736,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1338.778,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1340.628,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1383.078,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1443.361,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1457.964,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1461.278,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1474.048,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1546.83,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1570.778,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1574.112,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1645.359,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1657.502,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1683.458,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1683.833,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1739.574,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 1777.556,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2148.365,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2149.368,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2185.824,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2222.906,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2238.423,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2239.164,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2274.16,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2328.033,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2401.056,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2424.718,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2525.983,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2594.976,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2661.097,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2728.557,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2782.491,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2843.687,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 2857.458,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 3260.412,
+          "event": "page_close"
+        },
+        {
+          "elapsed_ms": 3537.821,
+          "event": "navigation_attempt",
+          "port": 18854
+        },
+        {
+          "elapsed_ms": 3628.407,
+          "event": "request",
+          "navigation": true,
+          "resource_type": "document",
+          "target": "/"
+        },
+        {
+          "elapsed_ms": 3651.337,
+          "event": "response",
+          "status": 200,
+          "target": "/"
+        },
+        {
+          "elapsed_ms": 3663.722,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "stylesheet",
+          "target": "/styles.css"
+        },
+        {
+          "elapsed_ms": 3663.796,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "script",
+          "target": "/model.js"
+        },
+        {
+          "elapsed_ms": 3663.85,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "script",
+          "target": "/demo.js"
+        },
+        {
+          "elapsed_ms": 3663.896,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "script",
+          "target": "/app.js"
+        },
+        {
+          "elapsed_ms": 3663.942,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "script",
+          "target": "/task-flow.js"
+        },
+        {
+          "elapsed_ms": 3663.993,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "script",
+          "target": "/local-bridge.js"
+        },
+        {
+          "elapsed_ms": 3730.709,
+          "event": "response",
+          "status": 200,
+          "target": "/styles.css"
+        },
+        {
+          "elapsed_ms": 3764.015,
+          "event": "response",
+          "status": 200,
+          "target": "/model.js"
+        },
+        {
+          "elapsed_ms": 3789.819,
+          "event": "response",
+          "status": 200,
+          "target": "/demo.js"
+        },
+        {
+          "elapsed_ms": 3849.435,
+          "event": "response",
+          "status": 200,
+          "target": "/app.js"
+        },
+        {
+          "elapsed_ms": 3874.121,
+          "event": "response",
+          "status": 200,
+          "target": "/task-flow.js"
+        },
+        {
+          "elapsed_ms": 3899.221,
+          "event": "response",
+          "status": 200,
+          "target": "/local-bridge.js"
+        },
+        {
+          "elapsed_ms": 3901.507,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 3939.711,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 3941.059,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 3955.251,
+          "event": "navigation_and_binding_completed",
+          "port": 18854
+        },
+        {
+          "elapsed_ms": 3978.997,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 4350.085,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 4360.542,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 4365.019,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 4422.076,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 4438.282,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 4495.373,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 4496.649,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 4561.736,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 4575.267,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 4682.889,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 4683.906,
+          "event": "request",
+          "navigation": false,
+          "resource_type": "fetch",
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 4797.171,
+          "event": "response",
+          "status": 200,
+          "target": "/api/flow"
+        },
+        {
+          "elapsed_ms": 4840.852,
+          "event": "page_close"
+        }
+      ],
+      "cgroup_after": {
+        "memory.events": {
+          "counters": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "observed": true
+        },
+        "pids.events": {
+          "counters": {
+            "max": 0
+          },
+          "observed": true
+        }
+      },
+      "cgroup_before": {
+        "memory.events": {
+          "counters": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "observed": true
+        },
+        "pids.events": {
+          "counters": {
+            "max": 0
+          },
+          "observed": true
+        }
+      },
+      "dropped_browser_events": 0,
+      "dropped_transport_get": 0,
+      "transport_get": [
+        {
+          "body_bytes": 11415,
+          "elapsed_ms": 827.277,
+          "layer": "transport_return",
+          "mime": "text/html; charset=utf-8",
+          "reply_observed": true,
+          "status": 200,
+          "target": "/"
+        },
+        {
+          "body_bytes": 9785,
+          "elapsed_ms": 843.443,
+          "layer": "transport_return",
+          "mime": "text/css; charset=utf-8",
+          "reply_observed": true,
+          "status": 200,
+          "target": "/styles.css"
+        },
+        {
+          "body_bytes": 13310,
+          "elapsed_ms": 850.682,
+          "layer": "transport_return",
+          "mime": "text/javascript; charset=utf-8",
+          "reply_observed": true,
+          "status": 200,
+          "target": "/model.js"
+        },
+        {
+          "body_bytes": 3186,
+          "elapsed_ms": 857.816,
+          "layer": "transport_return",
+          "mime": "text/javascript; charset=utf-8",
+          "reply_observed": true,
+          "status": 200,
+          "target": "/demo.js"
+        },
+        {
+          "body_bytes": 15667,
+          "elapsed_ms": 918.792,
+          "layer": "transport_return",
+          "mime": "text/javascript; charset=utf-8",
+          "reply_observed": true,
+          "status": 200,
+          "target": "/app.js"
+        },
+        {
+          "body_bytes": 23614,
+          "elapsed_ms": 925.659,
+          "layer": "transport_return",
+          "mime": "text/javascript; charset=utf-8",
+          "reply_observed": true,
+          "status": 200,
+          "target": "/task-flow.js"
+        },
+        {
+          "body_bytes": 6691,
+          "elapsed_ms": 932.748,
+          "layer": "transport_return",
+          "mime": "text/javascript; charset=utf-8",
+          "reply_observed": true,
+          "status": 200,
+          "target": "/local-bridge.js"
+        },
+        {
+          "body_bytes": 11415,
+          "elapsed_ms": 3648.707,
+          "layer": "transport_return",
+          "mime": "text/html; charset=utf-8",
+          "reply_observed": true,
+          "status": 200,
+          "target": "/"
+        },
+        {
+          "body_bytes": 9785,
+          "elapsed_ms": 3729.522,
+          "layer": "transport_return",
+          "mime": "text/css; charset=utf-8",
+          "reply_observed": true,
+          "status": 200,
+          "target": "/styles.css"
+        },
+        {
+          "body_bytes": 13310,
+          "elapsed_ms": 3762.277,
+          "layer": "transport_return",
+          "mime": "text/javascript; charset=utf-8",
+          "reply_observed": true,
+          "status": 200,
+          "target": "/model.js"
+        },
+        {
+          "body_bytes": 3186,
+          "elapsed_ms": 3788.203,
+          "layer": "transport_return",
+          "mime": "text/javascript; charset=utf-8",
+          "reply_observed": true,
+          "status": 200,
+          "target": "/demo.js"
+        },
+        {
+          "body_bytes": 15667,
+          "elapsed_ms": 3847.592,
+          "layer": "transport_return",
+          "mime": "text/javascript; charset=utf-8",
+          "reply_observed": true,
+          "status": 200,
+          "target": "/app.js"
+        },
+        {
+          "body_bytes": 23614,
+          "elapsed_ms": 3872.532,
+          "layer": "transport_return",
+          "mime": "text/javascript; charset=utf-8",
+          "reply_observed": true,
+          "status": 200,
+          "target": "/task-flow.js"
+        },
+        {
+          "body_bytes": 6691,
+          "elapsed_ms": 3897.585,
+          "layer": "transport_return",
+          "mime": "text/javascript; charset=utf-8",
+          "reply_observed": true,
+          "status": 200,
+          "target": "/local-bridge.js"
+        }
+      ]
+    },
+    "engineering_accepted": false,
+    "failed": 0,
+    "fixture_actual_execution": true,
+    "format": "v4-live-resource-journey/1",
+    "http_execution": true,
+    "input_hashes_unchanged": true,
+    "javascript_tests": {
+      "exit_code": 0,
+      "new_count": 12,
+      "node_sha256": "c8c5721679d8d1a09e9987e345d5f9a64899bb85f7a384783ba8a93e6e62348a",
+      "old_count": 25,
+      "output_truncated": false,
+      "passed": true,
+      "runtime": {
+        "arch": "arm64",
+        "engine": "Node",
+        "format": "v4-resource-js-runtime/1",
+        "legacy_console_receipt_engine_label": "QuickJS literal retained from original test; actual execution is Node",
+        "platform": "linux",
+        "version": "v24.22.1"
+      },
+      "stderr": "",
+      "stdout": "{\"format\":\"v4-resource-js-runtime/1\",\"engine\":\"Node\",\"version\":\"v24.22.1\",\"platform\":\"linux\",\"arch\":\"arm64\",\"legacy_console_receipt_engine_label\":\"QuickJS literal retained from original test; actual execution is Node\"}\nPASS N providers and shared quota remain distinct\nPASS unknown runtime never becomes available\nPASS unknown reset time is preserved\nPASS raw Store does not invent observation time\nPASS invalid format missing lists and duplicate identity rejected\nPASS display does not mutate authoritative input\nPASS unfamiliar adapter selected by capabilities\nPASS credential identities never enter display projection\nPASS milestones remain separate from submission\nPASS unknown worker state and prototype-like keys fail closed\nPASS non-string lifecycle statuses consistently become unknown\nPASS initial page is empty rather than fabricated live data\nPASS demo renders resource and quota cards with explicit synthetic label\nPASS search and status filters change visible resources\nPASS details open and close through actual handlers\nPASS task and recovery navigation shows separate sections\nPASS first success read exposes visible cancel action\nPASS cancelled first success result cannot alter empty page\nPASS first error read exposes visible cancel action\nPASS cancelled first error result cannot alter empty page\nPASS malformed status agrees across row detail totals and filters\nPASS file import uses text sinks and unknown timestamp\nPASS bad JSON reports failure without replacing previous snapshot\nPASS oversized files rejected before reading\nPASS clear cancels in-flight file result and removes displayed data\nLIVE PASS live DTO is bound to project and cannot carry raw private fields\nLIVE PASS missing runtime never becomes available and task remains paused\nLIVE PASS malformed enums, counts, duplicate IDs and extra nested payload fail closed\nLIVE PASS binding preserves explicit user view and exposes refresh\nLIVE PASS explicit live view renders same project real task and unknown worker\nLIVE PASS task action refresh updates revision only for bound project\nLIVE PASS delayed live success cannot replace user demo\nLIVE PASS delayed live failure cannot overwrite cleared page\nLIVE PASS file selection invalidates in-flight resource response\nLIVE PASS explicit live refresh invalidates delayed imported file\nLIVE PASS latest live request wins and wrong project is stale failure not replacement\nLIVE PASS bridge binds resources from validated task binding and display failure never retries mutation\n{\"live_resource_checks\":12,\"passed\":12,\"failed\":0,\"dom\":\"deterministic_fixture\",\"browser_verified\":false,\"network_calls\":0}\n{\"console_checks\":25,\"passed\":25,\"failed\":0,\"engine\":\"QuickJS\",\"dom\":\"deterministic_fixture\",\"browser_layout_verified\":false,\"network_calls\":0}\n"
+    },
+    "lifecycle": {
+      "apps_exited": 2,
+      "apps_opened": 2,
+      "browsers_closed": 2,
+      "browsers_started": 2,
+      "threads_joined": 2,
+      "threads_started": 2
+    },
+    "native_http_trace": [
+      {
+        "action": "describe",
+        "payload_fields": [],
+        "status": 200
+      },
+      {
+        "action": "resource-status",
+        "payload_fields": [],
+        "status": 200
+      },
+      {
+        "action": "draft",
+        "payload_fields": [
+          "acceptance",
+          "allowed_paths",
+          "goal"
+        ],
+        "status": 200
+      },
+      {
+        "action": "resource-status",
+        "payload_fields": [],
+        "status": 200
+      },
+      {
+        "action": "register",
+        "payload_fields": [
+          "confirm",
+          "handle"
+        ],
+        "status": 200
+      },
+      {
+        "action": "resource-status",
+        "payload_fields": [],
+        "status": 200
+      },
+      {
+        "action": "status",
+        "payload_fields": [
+          "handle"
+        ],
+        "status": 200
+      },
+      {
+        "action": "resource-status",
+        "payload_fields": [],
+        "status": 200
+      },
+      {
+        "action": "authorize",
+        "payload_fields": [
+          "confirm",
+          "handle"
+        ],
+        "status": 200
+      },
+      {
+        "action": "resource-status",
+        "payload_fields": [],
+        "status": 200
+      },
+      {
+        "action": "execution-status",
+        "payload_fields": [
+          "handle"
+        ],
+        "status": 200
+      },
+      {
+        "action": "resource-status",
+        "payload_fields": [],
+        "status": 200
+      },
+      {
+        "action": "execute-fixture",
+        "payload_fields": [
+          "confirm",
+          "handle"
+        ],
+        "status": 200
+      },
+      {
+        "action": "resource-status",
+        "payload_fields": [],
+        "status": 200
+      },
+      {
+        "action": "status",
+        "payload_fields": [
+          "handle"
+        ],
+        "status": 200
+      },
+      {
+        "action": "resource-status",
+        "payload_fields": [],
+        "status": 200
+      },
+      {
+        "action": "quality-status",
+        "payload_fields": [
+          "handle"
+        ],
+        "status": 200
+      },
+      {
+        "action": "resource-status",
+        "payload_fields": [],
+        "status": 200
+      },
+      {
+        "action": "quality-status",
+        "payload_fields": [
+          "handle"
+        ],
+        "status": 200
+      },
+      {
+        "action": "quality-status",
+        "payload_fields": [
+          "handle"
+        ],
+        "status": 200
+      },
+      {
+        "action": "resource-status",
+        "payload_fields": [],
+        "status": 200
+      },
+      {
+        "action": "describe",
+        "payload_fields": [],
+        "status": 200
+      },
+      {
+        "action": "resource-status",
+        "payload_fields": [],
+        "status": 200
+      },
+      {
+        "action": "status",
+        "payload_fields": [
+          "handle"
+        ],
+        "status": 200
+      },
+      {
+        "action": "resource-status",
+        "payload_fields": [],
+        "status": 200
+      },
+      {
+        "action": "execution-status",
+        "payload_fields": [
+          "handle"
+        ],
+        "status": 200
+      },
+      {
+        "action": "resource-status",
+        "payload_fields": [],
+        "status": 200
+      },
+      {
+        "action": "quality-status",
+        "payload_fields": [
+          "handle"
+        ],
+        "status": 200
+      },
+      {
+        "action": "resource-status",
+        "payload_fields": [],
+        "status": 200
+      }
+    ],
+    "native_steps": [
+      {
+        "case": "first_native_fetch_binding",
+        "fragment_removed": true,
+        "origin_matches": true,
+        "status": 200
+      },
+      {
+        "case": "native_ui_draft_register",
+        "engineering_accepted": false,
+        "handle": "2955b49ece944ecdab357d3fdaef3a5e",
+        "registration_operation_id": "console:local-synthetic-console:register"
+      },
+      {
+        "authorization_operation_id": "synthetic-console:finite-document-grant",
+        "case": "native_ui_existing_finite_approval",
+        "engineering_accepted": false,
+        "handle": "2955b49ece944ecdab357d3fdaef3a5e"
+      },
+      {
+        "case": "native_ui_fixed_execution_export",
+        "engineering_accepted": false,
+        "export_sha256": "508933c08bd37516bbfaa1f936087160f346e046802652b57d1d4cbd9d44c90b",
+        "handle": "2955b49ece944ecdab357d3fdaef3a5e",
+        "quality_verified": false
+      },
+      {
+        "case": "native_manual_modes_preserved",
+        "demo_preserved": true,
+        "explicit_live_restored": true,
+        "import_preserved": true,
+        "timing_races_verified_by": "separate_deterministic_JS_only"
+      },
+      {
+        "case": "first_native_fetch_binding",
+        "fragment_removed": true,
+        "origin_matches": true,
+        "status": 200
+      }
+    ],
+    "passed": 2,
+    "provider_live": false,
+    "quality_verified": false,
+    "resource_observations": [
+      {
+        "available_count": 0,
+        "minimum_revision": 1,
+        "project": "local-synthetic-console",
+        "task": null,
+        "unknown_runtime": true
+      },
+      {
+        "available_count": 0,
+        "minimum_revision": 2,
+        "project": "local-synthetic-console",
+        "task": "WP-DOC-5ff3e5de8d9b1528b0f9",
+        "unknown_runtime": true
+      },
+      {
+        "available_count": 0,
+        "minimum_revision": 11,
+        "project": "local-synthetic-console",
+        "task": "WP-DOC-5ff3e5de8d9b1528b0f9",
+        "unknown_runtime": true
+      },
+      {
+        "available_count": 0,
+        "minimum_revision": 11,
+        "project": "local-synthetic-console",
+        "task": null,
+        "unknown_runtime": true
+      },
+      {
+        "available_count": 0,
+        "minimum_revision": 11,
+        "project": "local-synthetic-console",
+        "task": "WP-DOC-5ff3e5de8d9b1528b0f9",
+        "unknown_runtime": true
+      }
+    ],
+    "screenshot": {
+      "file": "product-exported.png",
+      "page_only": true,
+      "sha256": "b31309d374533e680f414c20cc85c37839818a7736752b9dd377d19a91995b53"
+    },
+    "source_sha": "156c44f5bbcb83dfec3e59cb84fc8c07b1b4ad49",
+    "unit_passed": 31,
+    "unit_test_count": 31,
+    "unit_tests": {
+      "actual_failure_tracebacks": "",
+      "captured_stderr": "",
+      "captured_stdout": "",
+      "cases": [
+        {
+          "group": "resource",
+          "name": "test_resources.ResourceProjectionTests.test_blocker_display_is_bounded_without_losing_total",
+          "passed": true
+        },
+        {
+          "group": "resource",
+          "name": "test_resources.ResourceProjectionTests.test_existing_runtime_is_observed_without_deriving_admission",
+          "passed": true
+        },
+        {
+          "group": "resource",
+          "name": "test_resources.ResourceProjectionTests.test_explicit_allowlist_counts_and_static_worker_unknown",
+          "passed": true
+        },
+        {
+          "group": "resource",
+          "name": "test_resources.ResourceProjectionTests.test_fixed_project_duplicate_and_primary_bounds_fail_closed",
+          "passed": true
+        },
+        {
+          "group": "resource",
+          "name": "test_resources.ResourceProjectionTests.test_missing_facts_are_not_zero_or_clear",
+          "passed": true
+        },
+        {
+          "group": "resource",
+          "name": "test_resources.ResourceProjectionTests.test_transport_schema_refuses_extra_private_and_false_authority",
+          "passed": true
+        },
+        {
+          "group": "resource",
+          "name": "test_resources.ResourceTransportTests.test_exact_read_action_works_during_transport_unknown_without_latch_change",
+          "passed": true
+        },
+        {
+          "group": "resource",
+          "name": "test_resources.ResourceTransportTests.test_failed_read_and_invalid_payload_never_create_mutation_unknown",
+          "passed": true
+        },
+        {
+          "group": "resource",
+          "name": "test_resources.ResourceStoreTests.test_authority_drift_between_reads_refuses_projection",
+          "passed": true
+        },
+        {
+          "group": "resource",
+          "name": "test_resources.ResourceStoreTests.test_real_registration_visible_without_changing_original_store_or_inputs",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_loopback_proxy.ProxyTests.test_arbitrary_routes_and_oversized_bodies_are_rejected",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_loopback_proxy.ProxyTests.test_exact_origin_capability_and_body_are_forwarded_without_new_route",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_loopback_proxy.ProxyTests.test_foreign_null_origin_wrong_capability_and_duplicate_headers_rejected",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_loopback_proxy.ProxyTests.test_forward_timeout_preserves_unknown_and_never_retries",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_loopback_proxy.ProxyTests.test_intent_precedes_forward_and_delivery_is_transport_only",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_loopback_proxy.ProxyTests.test_post_forward_browser_disconnect_preserves_unknown",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_loopback_proxy.ProxyTests.test_read_only_disconnect_does_not_claim_mutation_or_poison_next_request",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_loopback_proxy.ProxyTests.test_resource_status_cannot_unlock_original_mutation_unknown",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_loopback_proxy.ProxyTests.test_resource_status_empty_payload_is_forwarded_as_read_only",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_loopback_proxy.ProxyTests.test_resource_status_forward_failure_does_not_set_or_clear_mutation_unknown",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_loopback_proxy.ProxyTests.test_resource_status_keeps_origin_capability_and_framing_guards",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_loopback_proxy.ProxyTests.test_resource_status_rejects_nonempty_or_nondict_payload_before_forward",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_loopback_proxy.ProxyTests.test_resource_status_response_loss_does_not_set_or_clear_mutation_unknown",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_loopback_proxy.ProxyTests.test_response_rejects_cookie_redirect_duplicate_and_body_mismatch",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_loopback_proxy.ProxyTests.test_time_wait_reuse_only_and_active_listener_conflict_closes_without_fallback",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_loopback_proxy.ProxyTests.test_unrelated_localhost_cookies_and_proxy_credentials_never_cross_boundary",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_hosting_contract.HostingContractTests.test_runpy_extra_arguments_are_rejected_before_reading_startup_input",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_hosting_contract.HostingContractTests.test_runpy_passes_exact_serve_argv_zero_before_reading_startup_input",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_hosting_contract.HostingContractTests.test_seed_identity_and_nonce_changes_never_become_new_originals",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_hosting_contract.HostingContractTests.test_seed_observation_retains_each_stage_and_same_original_identity",
+          "passed": true
+        },
+        {
+          "group": "proxy",
+          "name": "test_hosting_contract.HostingContractTests.test_seed_started_after_initial_observation_fails_before_or_after_commit",
+          "passed": true
+        }
+      ],
+      "errors": 0,
+      "expected_failures": 0,
+      "failures": 0,
+      "groups": {
+        "proxy": {
+          "count": 21,
+          "passed": 21
+        },
+        "resource": {
+          "count": 10,
+          "passed": 10
+        }
+      },
+      "output_truncated": false,
+      "skipped": 0,
+      "temporary_fixture_cleanup": true,
+      "test_count": 31,
+      "tracebacks_truncated": false,
+      "unexpected_successes": 0
+    }
+  },
+  "preflight": {
+    "candidate_loaded": false,
+    "checks": {
+      "assigned_addresses_only_loopback": true,
+      "bounded_directory_entries": true,
+      "bounded_total_input": true,
+      "bounded_writable_tmpfs_types": true,
+      "effective_caps_zero": true,
+      "exact_input_hashes": true,
+      "exact_recursive_input_set": true,
+      "explicit_clean_environment": true,
+      "fixed_directory_shape": true,
+      "fixed_entry_and_manifest_pin": true,
+      "fixed_nonroot_identity": true,
+      "fixed_readonly_sentinel": true,
+      "host_paths_and_sockets_absent": true,
+      "inputs_still_fixed": true,
+      "ipv4_route_header": true,
+      "ipv4_routes_only_lo": true,
+      "ipv6_route_shape": true,
+      "ipv6_routes_only_lo": true,
+      "linux_runtime": true,
+      "literal_connect_unreachable": true,
+      "manifest_fixed_required_files": true,
+      "manifest_fixed_scope": true,
+      "manifest_hash_shape": true,
+      "manifest_pinned": true,
+      "manifest_safe_paths": true,
+      "manifest_shape": true,
+      "no_credential_variables": true,
+      "no_host_home_mountpoints": true,
+      "no_linked_input_directories": true,
+      "no_new_privileges": true,
+      "no_unknown_input_files": true,
+      "preflight_only_self_pid_one": true,
+      "proc_dev_16_unsigned_counters": true,
+      "proc_dev_headers": true,
+      "proc_dev_row_shape": true,
+      "proc_dev_unique_names": true,
+      "proc_only_lo_or_observed_idle_tunnels": true,
+      "root_and_input_readonly": true,
+      "sentinel_denied_unchanged": true
+    },
+    "chromium_inner_sandbox_verified": false,
+    "failure": null,
+    "format": "v4-live-resource-container-preflight/1",
+    "native_boundary_admitted": false,
+    "nested_namespace_tested": false,
+    "observations": {
+      "architecture": "aarch64",
+      "assigned_addresses": [
+        {
+          "address": "127.0.0.1",
+          "interface": "lo"
+        },
+        {
+          "address": "::1",
+          "interface": "lo"
+        }
+      ],
+      "environment_names": [
+        "HOME",
+        "HOSTNAME",
+        "LANG",
+        "LC_ALL",
+        "PATH",
+        "PLAYWRIGHT_BROWSERS_PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONNOUSERSITE",
+        "PYTHONUNBUFFERED",
+        "TMPDIR"
+      ],
+      "gid": 65534,
+      "ipv4_routes": [],
+      "ipv6_routes": [
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000001",
+          "80",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00000000",
+          "00000002",
+          "00000000",
+          "80200001",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ]
+      ],
+      "literal_connect_result": "ENETUNREACH",
+      "pid": 1,
+      "platform": "linux",
+      "preflight_visible_pids": [
+        "1"
+      ],
+      "proc_counters": {
+        "erspan0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gretap0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6tnl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "lo": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "sit0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "tunl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "python": "3.12.3",
+      "sentinel_write_error": "EACCES",
+      "uid": 65534,
+      "writable_mountpoints": [
+        "/tmp",
+        "/dev/shm"
+      ]
+    },
+    "passed": true
+  },
+  "inputs_unchanged": true,
+  "cleanup": {
+    "v4-live-resource-20261207-independent-r2": {
+      "cid": "6bd5a91d80659a06986c012cc53197e8d17f3ed1cf3161ee43b3e8b979f1aabb",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-live-resource-20261207-independent-r2-input": {
+      "cid": "19482bd96a86d48e0b498e4fd9637deb317d929cb52c900a80762c28fb912df5",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:bec986a48d05d995791898ab62e682c3befda9752b411200ab9c948ed5b18293",
+      "removed": true
+    }
+  },
+  "finished_at": "2026-12-06T23:07:47.699100+00:00"
+}

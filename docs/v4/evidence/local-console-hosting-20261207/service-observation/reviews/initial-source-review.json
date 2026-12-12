@@ -1,0 +1,43 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "time": "2026-12-06T22:14:12.470412+00:00",
+  "decision": "REVISE_SOURCE_ONLY",
+  "execution_count": 0,
+  "initial_inputs": {
+    "PLAN.md": "6f440d2717151c50d2774bc7bc7444f3f908dc736ddbf033256800792c84eafc",
+    "SOURCE_BINDING.json": "2ad0e768655b6ca9be42e7dbbae8e8432a568b73c624d01309c0f682ac7abdad",
+    "container-preflight.py.txt": "2ec63e01304d5113d6f706f0f3849ba3d403b4322265cdc12ca0e5ee28cbe543",
+    "hosting.py.txt": "1101760f2917dfb424abfc3cd173bf6e191ff7d32160c32e3dfe03e3becf3ecb",
+    "loopback-client.py.txt": "f64ea48e1bdf5ed3e21d6fc83d24bfe26d2cacc851d7834df1bce46c58b7e63c",
+    "loopback-proxy.py.txt": "d059e9902ffe4516f22bf72fa3b42767a9cc3d67ef5f650f234bd721af5010cc",
+    "serve-fixture.py.txt": "73aa8a1cf5939351beb57a2efc6f9eb00142799e060fcff2e182eb97473a2b69",
+    "test_loopback_proxy.py.txt": "4c2a4620f76d16029f7737ba55ee8823a09c625fe95b662e9ffd63d686274e71"
+  },
+  "findings": [
+    {
+      "id": "HOST-R1",
+      "severity": "blocking",
+      "fact": "runpy.run_path of serve-fixture changes sys.argv[0] to /input/serve-fixture.py; entry asserts /input/container-preflight.py and necessarily rejects.",
+      "requested": "Bind the exact actual runpy entry; retain strict argument/pin shape."
+    },
+    {
+      "id": "HOST-R2",
+      "severity": "evidence_boundary",
+      "fact": "Seed never-started observation occurs only after create, not after copy and around commit despite claimed whole preparation lifetime.",
+      "requested": "Re-observe exact original CID/nonce and created/Pid0/zeroStartedAt before and after commit, as prior reviewed controller."
+    },
+    {
+      "id": "HOST-R3",
+      "severity": "freshness",
+      "fact": "preflight_passed from previous run is not reset at next start; ready condition can read stale recorded success.",
+      "requested": "Reset and bind to current start; require current observed preflight before ready."
+    }
+  ],
+  "limits": [
+    "All candidate files unexecuted; no activation GO.",
+    "INPUT_PIN remains zero, intentionally refusing effects.",
+    "Nine fake socket checks do not establish real loopback bridge, volume ownership, persistence, cleanup or crash recovery.",
+    "Named volume and trusted host relay are a new domain not covered by former no-host-mount container runtime GO.",
+    "Owner-requested local synthetic app is not provider or engineering acceptance."
+  ]
+}

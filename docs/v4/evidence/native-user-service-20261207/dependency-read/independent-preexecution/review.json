@@ -1,0 +1,22 @@
+{
+  "format": "independent-preexecution-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "GO_FIXED_READONLY_SSH_ONCE",
+  "source_sha256": "54f856326381e235fe91df038c1f8ef1101f825c85cb5aff526312ad3b9d108b",
+  "controller_sha256": "88d2947f2fa3e9fffbe2a7f281055dd3ec14f9ecd71a26b178afdb49be16f654",
+  "original_revise_sha256": "3869336f269083897da6f88e1b30bd32dffb349aad412c4e8970a83bd2e90965",
+  "scope": "One original-node SSH stdin execution of this exact stdlib observer, no candidate/package imports, install, writes, service, namespace, provider or credential reads. Read only four fixed site directories/seven fixed dependency names, at most four native rpds extensions TOTAL, fixed Python binary hash and fixed BASE/installation metadata.",
+  "remaining_slots": 1,
+  "timeout_seconds": 45,
+  "stdout_observer_limit": 16384,
+  "regular_hash_limit_bytes": 33554432,
+  "maximum_native_extensions_total": 4,
+  "parent_protection": "Every ancestor opens relative to original directory FD with O_DIRECTORY|O_NOFOLLOW. rpds enumeration uses original fd, leaf hash openat binds its parent dev/inode and rechecks file and parent after read. Metadata absence remains absent_unverified.",
+  "authentication": "Original password authorization, SSH /dev/tty no echo, no argv/env/log credential, strict existing knownhost/no update; -F /dev/null, no forwarding/agent/X11/proxy/local command/control socket.",
+  "unknown_policy": "Original exclusive intent remains on failure; no retry or assumed remote cleanup. This readonly scope creates no remote persistent effect.",
+  "findings": [],
+  "candidate_imported": false,
+  "candidate_executed": false,
+  "ssh_executed_by_reviewer": false,
+  "runtime_or_dependency_compatibility_admitted": false
+}

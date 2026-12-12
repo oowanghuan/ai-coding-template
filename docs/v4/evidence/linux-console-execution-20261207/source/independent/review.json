@@ -1,0 +1,139 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at_utc": "2026-12-06T21:43:49.252306+00:00",
+  "conclusion": "SOURCE_GO",
+  "commit": "7b29053143dd470eb3aa09c785b3340a8d6e7ea2",
+  "scope": "Six fixed Linux synthetic runner/console integration files only; no general Linux worker/provider adapter or execution-domain admission",
+  "inputs": {
+    "framework/local/linux_fixture_runner.py": {
+      "git_object": "7b29053143dd470eb3aa09c785b3340a8d6e7ea2:framework/local/linux_fixture_runner.py",
+      "sha256": "f0c018f8735ff13143ebb604b9f0ac8d2215b2a76a69586c7e8ebd0e16bd2c03",
+      "bytes": 9312,
+      "stdlib_ast_parse": "passed",
+      "tests_prepared": 0,
+      "tests_run": 0
+    },
+    "tests/local/test_linux_fixture_runner.py": {
+      "git_object": "7b29053143dd470eb3aa09c785b3340a8d6e7ea2:tests/local/test_linux_fixture_runner.py",
+      "sha256": "a14d285eea96a78cd1b56c5e3a2c446fd45d05a2ab51070e2f3e2e3abbe183f0",
+      "bytes": 11889,
+      "stdlib_ast_parse": "passed",
+      "tests_prepared": 14,
+      "tests_run": 0
+    },
+    "framework/lite/console_execution.py": {
+      "git_object": "7b29053143dd470eb3aa09c785b3340a8d6e7ea2:framework/lite/console_execution.py",
+      "sha256": "8f98f864b8caebacbee90d07652975dbd5d64de30a4fa812bba4f9eb4ca0ee15",
+      "bytes": 27831,
+      "stdlib_ast_parse": "passed",
+      "tests_prepared": 0,
+      "tests_run": 0
+    },
+    "framework/lite/delivery.py": {
+      "git_object": "7b29053143dd470eb3aa09c785b3340a8d6e7ea2:framework/lite/delivery.py",
+      "sha256": "e3440bc77db3f15d097e88af8429581ea870b5a34afa40e6f7dee032d9b88b67",
+      "bytes": 11497,
+      "stdlib_ast_parse": "passed",
+      "tests_prepared": 0,
+      "tests_run": 0
+    },
+    "framework/lite/console_fixture_launcher.py": {
+      "git_object": "7b29053143dd470eb3aa09c785b3340a8d6e7ea2:framework/lite/console_fixture_launcher.py",
+      "sha256": "6e8fdb296a770df7c6fe1017d40109374683497ff1c8d509d17aa2f632ae7c98",
+      "bytes": 14651,
+      "stdlib_ast_parse": "passed",
+      "tests_prepared": 0,
+      "tests_run": 0
+    },
+    "tests/console/test_linux_execution_flow.py": {
+      "git_object": "7b29053143dd470eb3aa09c785b3340a8d6e7ea2:tests/console/test_linux_execution_flow.py",
+      "sha256": "ef5cacace3106967bd8037500a52c70282e9a2336977417b92e6defb9a87157a",
+      "bytes": 14863,
+      "stdlib_ast_parse": "passed",
+      "tests_prepared": 13,
+      "tests_run": 0
+    }
+  },
+  "reviewed_dependency_bindings": {
+    "framework/local/worker_process.py": {
+      "git_object": "7b29053143dd470eb3aa09c785b3340a8d6e7ea2:framework/local/worker_process.py",
+      "sha256": "05188893d5f9d87f3bd9d7c44e3e82be8c7c53293d538c02742fd8204dfee97d"
+    },
+    "framework/local/store.py": {
+      "git_object": "7b29053143dd470eb3aa09c785b3340a8d6e7ea2:framework/local/store.py",
+      "sha256": "4733dd8bde188e4d660d2db7bbb5b5834be98681ad1fe360f17387f3a21393cc"
+    },
+    "framework/local/storage.py": {
+      "git_object": "7b29053143dd470eb3aa09c785b3340a8d6e7ea2:framework/local/storage.py",
+      "sha256": "a10ff6d277ab12886adf673c69c5a23ce7b55788ae7d1682d4b379104ae55051"
+    },
+    "framework/local/runner.py": {
+      "git_object": "7b29053143dd470eb3aa09c785b3340a8d6e7ea2:framework/local/runner.py",
+      "sha256": "c6b06a0fd06f543f25d576cd583df9a22c06b070f501368d7eb9a522aefb74df"
+    }
+  },
+  "method": [
+    "Non-author manual source/diff inspection",
+    "Existing Store run-begin/CAS/credential/guard/workspace-phase and original Darwin prepare/run semantics cross-read",
+    "Stdlib AST/hash and exact Git-object/current-file byte comparison only"
+  ],
+  "reviewed_contracts": [
+    "Linux fixed entry is explicit trusted selection; original dispatcher remains Darwin; no OS-detected fallback, browser backend/command/actor selectors or default callable",
+    "New runner accepts only original synthetic path/content/delay/timeout inputs; exact pinned non-forking helper and fixed absolute Python -I -B -S, clean environment, no shell/provider invocation",
+    "Direct-local protected workspace namespace, non-Linux, helper drift, malformed/NaN/bool/unbounded numeric input rejected; original Store run-begin receipt precedes spawn",
+    "Original operation ID, CAS, payload and actor reused; finished replay requires exact backend/operation/content and cannot re-spawn unresolved/stopped original",
+    "Whole communicate deadline includes stdin; fresh guards around execution and completion; owned process group cleanup only for known fixed child",
+    "Unobserved/ambiguous spawn and failed stop observation preserve unknown and original operation; no automatic retry or fabricated all-writers proof",
+    "Console and delivery add only exact linux-fixed-synthetic-demo marker alongside original synthetic ones; original request receipts and independent post-effect reconciliation remain",
+    "Lost run/submit responses preserve original attempted operations; complete Store/export chain remains separate from engineering acceptance",
+    "Launcher change is trusted-contract documentation only; callback never establishes outer admission or becomes default"
+  ],
+  "prepared_methods": {
+    "tests/local/test_linux_fixture_runner.py": [
+      "test_real_fixed_child_receipt_and_replay_without_second_spawn",
+      "test_real_fixed_argv_clean_environment_and_large_stdin",
+      "test_original_darwin_gate_still_refuses_before_store_write",
+      "test_non_linux_and_worker_drift_refuse_before_run_intent",
+      "test_direct_local_namespace_refused_without_original_receipt_change",
+      "test_bounds_nan_bool_and_content_are_rejected_without_write",
+      "test_stale_revision_is_not_replanned",
+      "test_real_timeout_waits_owned_child_and_refuses_replay",
+      "test_real_process_started_fault_stops_before_unobserved_run",
+      "test_real_revocation_preserves_original_operation_and_stops",
+      "test_injected_popen_failure_retains_unknown_and_original_intent",
+      "test_injected_group_uncertainty_never_publishes_finished",
+      "test_injected_cleanup_error_returns_unknown_not_confirmed",
+      "test_linked_output_is_preserved_and_not_executed"
+    ],
+    "tests/console/test_linux_execution_flow.py": [
+      "test_default_and_configuration_have_no_execution_effect",
+      "test_real_linux_journey_preserves_original_requests_and_exports_without_acceptance",
+      "test_clean_reopen_observes_completed_delivery_without_reexecution",
+      "test_actual_run_lost_response_cannot_be_retried_after_reopen",
+      "test_actual_submit_lost_response_retains_delivery_without_automatic_release",
+      "test_linux_dispatch_failure_never_falls_back_to_darwin",
+      "test_original_dispatcher_keeps_its_darwin_route_on_linux",
+      "test_changed_content_fingerprint_is_rejected_before_fixed_run",
+      "test_browser_cannot_select_backend_or_supply_command_or_identity",
+      "test_real_run_with_changed_backend_cannot_submit",
+      "test_real_run_with_changed_operation_id_cannot_submit",
+      "test_export_rejects_other_backend_markers_after_real_completed_delivery",
+      "test_owner_pause_after_real_run_blocks_submit_and_does_not_clear_unknown"
+    ]
+  },
+  "tests_prepared": 27,
+  "tests_run": 0,
+  "candidate_imports": 0,
+  "candidate_execution": 0,
+  "SSH_calls": 0,
+  "provider_calls": 0,
+  "unresolved_source_findings": [],
+  "limitations": [
+    "Source inspection/AST success is not runtime proof or execution authorization",
+    "Future runtime must freeze exact source/helpers/dependencies/system Python and independently admit the entire controller/Store/Git/fixed-worker boundary before importing tests or running this runner",
+    "Pinned non-forking helper group absence is narrow owned-process cleanup, not whole-domain writer fencing for arbitrary CLI/provider processes",
+    "Existing Store filesystem and lock mechanisms remain single-host/cooperative; this change does not establish hostile-same-user, atomic snapshot or distributed authority protection",
+    "27 prepared methods mix intended real-process integration with explicitly injected fault observations; none have run in this increment",
+    "No installer, login, Worker/node registration, real provider/model CLI, full browser journey, Gate acceptance, V4 Lite delivery or Issue15 acceptance demonstrated"
+  ]
+}

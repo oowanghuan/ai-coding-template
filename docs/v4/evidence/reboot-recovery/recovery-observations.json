@@ -1,0 +1,55 @@
+{
+  "observed_at": "2026-11-29T15:26:28.347847+00:00",
+  "run_by": "author Project Lead; not independent acceptance",
+  "boot_at": "2026-11-29T08:43:00Z",
+  "manual_run_id": "20261129T151742911343Z",
+  "natural_run_id": "20261129T152519368753Z",
+  "natural_started_at": "2026-11-29T15:25:19.453095+00:00",
+  "natural_finished_at": "2026-11-29T15:25:54.955846+00:00",
+  "natural_trigger": "com.ai-coding-template.v4.project-lead",
+  "phases": [
+    {
+      "phase": "manual",
+      "event": "v4-recovery:20261129:manual",
+      "received_at": "2026-11-29T15:18:01.748132+00:00",
+      "ack_matches_journal": true,
+      "journal_sha256": "446ed5c8e124fc87828208512022e732da73eba457d3a8228a99e7fac0b73c29",
+      "ack_sha256": "0acc95027220ad5c8a5f1c17c63ae22cdb346bf6a1fff44e334018431687f563"
+    },
+    {
+      "phase": "natural",
+      "event": "v4-recovery:20261129:natural",
+      "received_at": "2026-11-29T15:26:04.008738+00:00",
+      "ack_matches_journal": true,
+      "journal_sha256": "7a4ab538f793a80c68d062406d2c0d1699bf1577446eec22d838cbdb23b7b5ea",
+      "ack_sha256": "5c6196cb1d2c78c6b8bc64e01c86bc1e070e16d2c3e7c06925c7216f2f2ccdc2"
+    }
+  ],
+  "cleanup": {
+    "at": "2026-11-29T15:26:28.346314+00:00",
+    "probe_enabled": false,
+    "production_restored_to_original_bytes": {
+      "poll.py": "1a864763d010c9452caab186d653e276ab1797e8d417f30140afac32b8a5e514",
+      "session_delivery.py": "6b272a3663488ec38085406ceae88162f0642847f54309314c896665fea329b2"
+    },
+    "continuation_config_and_code_unchanged": true,
+    "history_preserved": true
+  },
+  "issue_comments_before_receipt": 93,
+  "pending_advisor": 0,
+  "historical_advisor_notifications": 22,
+  "historical_continuation_events": 7,
+  "activation_used": 7,
+  "activation_max": 8,
+  "expires_at": "2026-11-29T08:00:00Z",
+  "effective_remaining": 0,
+  "provider_calls": 0,
+  "original_schedule_minutes": [
+    10,
+    25,
+    40,
+    55
+  ],
+  "duplicate_development_executions": 0,
+  "claim_scope": "Owner-assisted rebind and two real existing-session transport/ACK/handling chains; not automatic session creation, real provider takeover or quota recovery"
+}

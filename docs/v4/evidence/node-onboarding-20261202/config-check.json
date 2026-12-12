@@ -1,0 +1,44 @@
+{
+  "evidence_level": "author_local_config_resolution_only",
+  "cli_version": "0.172.0",
+  "commands": [
+    [
+      "codex",
+      "mcp",
+      "get",
+      "supabase",
+      "--json"
+    ]
+  ],
+  "before": {
+    "context": "V4 checkout",
+    "enabled": true,
+    "exit_code": 0
+  },
+  "after": {
+    "cli_observations": [
+      {
+        "context": "v4",
+        "exit_code": 0,
+        "name": "supabase",
+        "enabled": false
+      },
+      {
+        "context": "outside_project",
+        "exit_code": 0,
+        "name": "supabase",
+        "enabled": true
+      }
+    ],
+    "global_config_unchanged": true,
+    "server_connections": 0,
+    "live_session_reloaded": false
+  },
+  "candidate_code_executed": false,
+  "provider_calls": 0,
+  "database_tool_calls": 0,
+  "project_config_sha256": "c8da0d6f869635689624e4d4e9a4ac7d8dfecf655b5ff0d1f8fbed78eb97c09e",
+  "live_tool_catalog_still_exposes_supabase": true,
+  "live_session_effect": "pending_reload_and_observation",
+  "independent_review": "pending"
+}

@@ -1,0 +1,73 @@
+"""Author-run handoff contention: real Store, Git and fixed processes, no providers."""
+import json
+import subprocess
+import sys
+import time
+import unittest
+from unittest.mock import patch
+
+import test_preservation_concurrency as helpers
+from framework.local import handoff
+
+
+class HandoffFileWorkTests(unittest.TestCase):
+    for _name in ('setUp', 'initial', 'state', 'change', 'result', 'enable', 'event',
+                  'claim', 'stop_owned', 'bound', 'start', 'finish', 'running_independent'):
+        locals()[_name] = getattr(helpers.PreservationConcurrencyTests, _name)
+    del _name
+
+    def stopped_job(self):
+        job = self.bound()
+        self.result('run-begin', dict(job['authority'], path='src/a/result.txt', content_sha256='a' * 64),
+                    actor='principal-a')
+        process = subprocess.Popen([sys.executable, '-I', '-B', '-S', '-c',
+                                    "from pathlib import Path;Path('src/a').mkdir(exist_ok=True);"
+                                    "Path('src/a/result.txt').write_text('preserved result')"],
+                                   cwd=job['cwd'], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                   stderr=subprocess.DEVNULL, start_new_session=True)
+        self.addCleanup(lambda: process.poll() is None and process.kill())
+        self.store.workspace_phase(job['authority'], 'principal-a', 'launching', 'running',
+                                   run=dict(state='running', pid=process.pid, process_group=process.pid,
+                                            unknown_operations=[]))
+        self.assertEqual(process.wait(timeout=5), 0)
+        self.result('revoke', dict(assignment_id=job['authority']['assignment_id'], reason='handoff fixture'))
+        handoff.checkpoint(self.root, job['authority'], 'principal-a')
+        handoff.confirm_stopped(self.root, job['authority'], 'principal-a', process)
+        return job
+
+    def restore(self, new, op='prepare-takeover'):
+        return handoff.prepare_handoff(self.root, new, 'principal-b', self.state()['revision'], op)
+
+    def slow_path(self, mode):
+        self.stopped_job()
+        new = self.claim('b', wp='WP-A') if mode == 'restore' else None
+        other, active = self.running_independent()
+        name = 'restore_snapshot' if mode == 'restore' else 'checked_checkpoint'
+        original = getattr(handoff, name)
+        def slow(*args, **kwargs):
+            time.sleep(3.2)
+            return original(*args, **kwargs)
+        try:
+            with patch.object(handoff, name, side_effect=slow):
+                if mode == 'restore':
+                    self.restore(new)
+                elif mode == 'claim':
+                    self.claim('b', wp='WP-A')
+                else:
+                    self.result('dispatch-next', {'lease_seconds': 600})
+            observed = other['registry'].status('synthetic', active['invocation_id'])
+            print(json.dumps({'handoff_file_work': dict(path=mode, delay_seconds=3.2,
+                independent_state=observed['state'], stop_reason=observed.get('stop_reason'),
+                provider_calls=0)}), flush=True)
+            self.assertEqual(observed['state'], 'running')
+        finally:
+            other['registry'].stop('synthetic', active['invocation_id']); self.finish(other, active)
+
+    def test_slow_claim_keeps_independent_worker_running(self):
+        self.slow_path('claim')
+
+    def test_slow_dispatch_keeps_independent_worker_running(self):
+        self.slow_path('dispatch')
+
+    def test_slow_restore_keeps_independent_worker_running(self):
+        self.slow_path('restore')

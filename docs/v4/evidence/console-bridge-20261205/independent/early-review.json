@@ -1,0 +1,43 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "role": "non-author source reviewer",
+  "observed_at": "2026-12-04T21:47:53.457030+00:00",
+  "head": "05370993004ddbcbcce8d67b99c2d9a05eb2dcfd",
+  "stage": "unfrozen early source review",
+  "candidate_executions": 0,
+  "test_executions": 0,
+  "javascript_parser_executions": 0,
+  "notes": [
+    "R1: bound raw HTTP reads before stdlib parser and enforce absolute read deadline; author implementing",
+    "R1 followup: decrement remaining cumulative header budget before each line read; author notified",
+    "R2: distinguish actual controller mutation delivery from static/invalid requests before uncertainty latch; transport implemented",
+    "CSP: serving-only exact index transformation while original static preview stays connect-src none",
+    "Bootstrap limitations: cooperative fixed-directory flock; no hostile same-UID whole-history rollback guarantee"
+  ],
+  "inputs": [
+    {
+      "path": "framework/lite/console_bootstrap.py",
+      "sha256": "04059c40dcc568e32611005b417cda77245b358a6f02fb7118673307a3c61c8c"
+    },
+    {
+      "path": "framework/lite/console_transport.py",
+      "sha256": "2048c8e9a17ff332bcf584ecc06ee7aff375b67b6552af3d4b8cfca3f2aee922"
+    },
+    {
+      "path": "framework/lite/console_server.py",
+      "sha256": "5fae3b61d1ae446a4ce7688df5c3c32920c69719b130852fa0c7328725c94ab7"
+    },
+    {
+      "path": "apps/resource-console/local-bridge.js",
+      "sha256": "cab948cda19f37efaa58ce2d2d0a6531caed12d9949031d8b27b21c9c81243b4"
+    },
+    {
+      "path": "tests/console/test_bootstrap.py",
+      "sha256": "f59fdca05dd47dc39be1338c1e1fe2f67e9617aecb5cd3c5c0ff1885e4612875"
+    },
+    {
+      "path": "tests/console/test_transport.py",
+      "sha256": "b1d3e4b4ae367ffb52d491bc30970ae3b111c6705125bfa0f6a7b5ce6018c624"
+    }
+  ]
+}

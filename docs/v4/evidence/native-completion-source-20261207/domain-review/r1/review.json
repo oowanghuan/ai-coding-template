@@ -1,0 +1,56 @@
+{
+  "format": "independent-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "REVISE",
+  "files": [
+    {
+      "path": "framework/adapters/native_cgroup.py",
+      "sha256": "d34729f1f7f64e0d5906004335ca87207e04b9efc5d1f8aa7452f81b67f06b78",
+      "bytes": 42360
+    },
+    {
+      "path": "framework/adapters/invocation.py",
+      "sha256": "12bf28bf73b85d51cf4bf7b86e4d99649e481fcf339452fd3d98a21e1237f697",
+      "bytes": 24800
+    },
+    {
+      "path": "framework/lite/console_native.py",
+      "sha256": "7e1b196bde30d40416d6e529f0d1906f551f65173fb59c566a538cb69fc2b80f",
+      "bytes": 24673
+    },
+    {
+      "path": "tests/adapters/test_native_cgroup.py",
+      "sha256": "1c18b59e049e11f0316ce52e8633a99728d0e0a0e0cc14211b5ab40926b2e9b1",
+      "bytes": 12655
+    },
+    {
+      "path": "tests/adapters/test_native_cgroup_stop.py",
+      "sha256": "b4ec1b9ce2728d2e274edcdbee01b8015ab9d8bb945b1b6512e74115d4a56736",
+      "bytes": 14030
+    },
+    {
+      "path": "tests/console/test_native_cgroup_composition.py",
+      "sha256": "337b3e799bfe0158761c00b9dc9b884d3e002e16f77806046f3c4af01e997c0d",
+      "bytes": 5934
+    }
+  ],
+  "prepared_count": 51,
+  "tests_run": 0,
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "findings": [
+    {
+      "id": "CGROUP-R1",
+      "path": "framework/adapters/invocation.py",
+      "function": "ProcessExecutor._supervise",
+      "description": "If native stop raises after stdout/stderr collection, exception path preserves unknown record but discards collected buffers; normal path alone writes raw streams. Preserve each collected original stream independently without a second stop budget."
+    },
+    {
+      "id": "CGROUP-DOC1",
+      "path": "framework/adapters/native_cgroup.py",
+      "description": "Docstrings still say lifecycle methods/configuration are not wired to Console, although from_cgroup_deployment/bind/main now provide concrete source composition; distinguish source wiring from deployment/admission."
+    }
+  ],
+  "runtime_admission": false,
+  "writer_stop_proof": false
+}

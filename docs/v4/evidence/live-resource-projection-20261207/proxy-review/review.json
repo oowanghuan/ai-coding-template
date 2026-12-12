@@ -1,0 +1,38 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "at": "2026-12-06T22:57:34.694119+00:00",
+  "verdict": "GO_SOURCE_ONLY",
+  "inputs": [
+    {
+      "file": "hosting.py.txt",
+      "sha256": "57019abaf674170331163931ec5e17299e23836299fec879bf21a257a99aaa31",
+      "prepared_test_methods": 0
+    },
+    {
+      "file": "loopback-proxy.py.txt",
+      "sha256": "5d2fa5aa143540fa54470e0149937d61f6831247758be3f5b4e915f9018529bc",
+      "prepared_test_methods": 0
+    },
+    {
+      "file": "test_hosting_contract.py.txt",
+      "sha256": "659519159060702b49336d9e7960285d42b49be51bab110de7c4277e9b63e17f",
+      "prepared_test_methods": 5
+    },
+    {
+      "file": "test_loopback_proxy.py.txt",
+      "sha256": "d5ad5d33f6237ae9c3efea7edf32f9c744cb39329fc1c23d77bcdab011059aa4",
+      "prepared_test_methods": 16
+    }
+  ],
+  "source_binding_sha256": "096785980214e81972599a9cee74113a68173b0ae578831540b0a2f2a21296c6",
+  "candidate_imports": 0,
+  "tests_run": 0,
+  "runtime_admission": false,
+  "deployed": false,
+  "findings": [],
+  "limitations": [
+    "21 prepared fake-I/O / contract methods are not runtime evidence.",
+    "Original hosting fixture still pins old proxy and cannot deploy this change.",
+    "Existing running service untouched; exact execution inputs/controller/domain require separate review."
+  ]
+}

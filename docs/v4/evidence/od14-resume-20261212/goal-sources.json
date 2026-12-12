@@ -1,0 +1,705 @@
+{
+  "ledger": "8cd58591987d217234f10259c587cddee2c01561",
+  "ledger_sha256": "d303025a2b67623f29043ae70eef77aa7a316a1f983d5eb6808e7cee25637893",
+  "snapshot_sha256": "e80b857af5a1de7a490cf2d719fcda21c105cf12b595b3c05e565366e60d7c81",
+  "source": "ad8bac8d2c7e7a8d7e6c0de4d0a7429db7b86578",
+  "project": "oowanghuan/ai-coding-template",
+  "tasks": 32,
+  "distinct_checkpoints": 26,
+  "shared_checkpoint_groups": 5,
+  "wp303_rows": 28,
+  "evidence_references": 179,
+  "distinct_evidence_references": 173,
+  "records": [
+    {
+      "task": "issue15-exact-candidate",
+      "wp": "WP-004",
+      "checkpoint": "0e54bade5e82001127fcd5ff6f80fac43cc6f841",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [],
+      "criteria": 3,
+      "references": 2,
+      "display_title": "核验自动续做程序的安装与回退",
+      "downstream": [
+        "issue15-natural-delivery"
+      ]
+    },
+    {
+      "task": "issue15-natural-delivery",
+      "wp": "WP-004",
+      "checkpoint": "fa97be611f81ac6d9752ddc402f5936ddc40ad0f",
+      "declared": "blocked",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "issue15-exact-candidate"
+      ],
+      "linked_gaps": [
+        "goal-task-loop"
+      ],
+      "criteria": 3,
+      "references": 3,
+      "display_title": "无人干预的连续交付",
+      "downstream": []
+    },
+    {
+      "task": "wp302-stopped-observer",
+      "wp": "WP-302",
+      "checkpoint": "734be77eed7aabc3dc270a5f78392e9e91b341e4",
+      "declared": "blocked",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [
+        "sealed-recovery"
+      ],
+      "criteria": 3,
+      "references": 1,
+      "display_title": "停止旧写者",
+      "downstream": []
+    },
+    {
+      "task": "wp303-native-first-delivery",
+      "wp": "WP-303",
+      "checkpoint": "a05b71f8fd3ed4aea01f6d2dad49fb9e66fe9925",
+      "declared": "blocked",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [
+        "native-lite-delivery",
+        "console-behavior"
+      ],
+      "criteria": 4,
+      "references": 52,
+      "display_title": "真实 Worker 首单",
+      "downstream": []
+    },
+    {
+      "task": "wp303-document-export",
+      "wp": "WP-303",
+      "checkpoint": "9c10b0296610a7bb12e601c0139e5dbf4cb54756",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [],
+      "criteria": 2,
+      "references": 1,
+      "display_title": "导出交付文档",
+      "downstream": [
+        "wp303-quality-handoff"
+      ]
+    },
+    {
+      "task": "wp303-quality-handoff",
+      "wp": "WP-303",
+      "checkpoint": "dcc896f3240c89f35d5237e17831695deb750ef2",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-document-export"
+      ],
+      "linked_gaps": [],
+      "criteria": 4,
+      "references": 1,
+      "display_title": "移交独立检查所需的成果",
+      "downstream": [
+        "wp303-quality-cli"
+      ]
+    },
+    {
+      "task": "wp303-quality-cli",
+      "wp": "WP-303",
+      "checkpoint": "fa97be611f81ac6d9752ddc402f5936ddc40ad0f",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-quality-handoff"
+      ],
+      "linked_gaps": [],
+      "criteria": 3,
+      "references": 1,
+      "display_title": "通过命令行提交质量检查",
+      "downstream": [
+        "wp303-linux-quality-capsule-source"
+      ]
+    },
+    {
+      "task": "wp303-console-attention",
+      "wp": "WP-303",
+      "checkpoint": "bbdaf39d1874f8e7014a89ebe846fd99667dc66d",
+      "declared": "ready",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 8,
+      "references": 26,
+      "display_title": "前端交付与验收",
+      "downstream": []
+    },
+    {
+      "task": "wp303-console-bridge-source",
+      "wp": "WP-303",
+      "checkpoint": "b7493558cde020ac1ba5ff6f486f4c0d2e660faf",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [],
+      "criteria": 3,
+      "references": 1,
+      "display_title": "连接工作台与本地任务接口",
+      "downstream": []
+    },
+    {
+      "task": "wp004-goal-reconciliation-source",
+      "wp": "WP-004",
+      "checkpoint": "30ce558ea4dbd726566135933037ae78fa3948a5",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [
+        "goal-task-loop"
+      ],
+      "criteria": 3,
+      "references": 2,
+      "display_title": "对照目标找出未完成的工作",
+      "downstream": []
+    },
+    {
+      "task": "wp303-bridge-deadline-source",
+      "wp": "WP-303",
+      "checkpoint": "c9bd60ff6c4434661947240590db4d31d769af89",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 2,
+      "display_title": "为本地接口设置等待上限",
+      "downstream": [
+        "wp303-bridge16-node-validation"
+      ]
+    },
+    {
+      "task": "wp303-bridge16-node-validation",
+      "wp": "WP-303",
+      "checkpoint": "70845f5e875a9ac2ad52d6fbc968c6040d9e03e3",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-bridge-deadline-source"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 4,
+      "display_title": "检查本地接口的超时处理",
+      "downstream": [
+        "wp303-browser-registration-runtime"
+      ]
+    },
+    {
+      "task": "wp303-browser-registration-runtime",
+      "wp": "WP-303",
+      "checkpoint": "97261f4311eb5be01e9539c315f96d95f20c2851",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-bridge16-node-validation"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 3,
+      "display_title": "验证浏览器登记任务的流程",
+      "downstream": [
+        "wp303-browser-finite-approval"
+      ]
+    },
+    {
+      "task": "wp303-browser-finite-approval",
+      "wp": "WP-303",
+      "checkpoint": "e22d3123f3054e883baacb38d8f398ceff3ef204",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-browser-registration-runtime"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 4,
+      "display_title": "验证限时批准及到期拒绝",
+      "downstream": []
+    },
+    {
+      "task": "wp303-worker-setup-preflight-source",
+      "wp": "WP-303",
+      "checkpoint": "040f6abb7509837915cfc2c4029da0d375588b20",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [
+        "native-lite-delivery"
+      ],
+      "criteria": 3,
+      "references": 2,
+      "display_title": "定义执行节点接入前的检查",
+      "downstream": [
+        "wp303-worker-setup-preflight-validation"
+      ]
+    },
+    {
+      "task": "wp303-worker-setup-preflight-validation",
+      "wp": "WP-303",
+      "checkpoint": "47da35c9dfe0751b5789b435dbd2a78f25767e51",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-worker-setup-preflight-source"
+      ],
+      "linked_gaps": [
+        "native-lite-delivery"
+      ],
+      "criteria": 3,
+      "references": 3,
+      "display_title": "验证执行节点的接入检查",
+      "downstream": [
+        "wp303-linux-synthetic-execution-source"
+      ]
+    },
+    {
+      "task": "wp303-linux-synthetic-execution-source",
+      "wp": "WP-303",
+      "checkpoint": "7b29053143dd470eb3aa09c785b3340a8d6e7ea2",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-worker-setup-preflight-validation"
+      ],
+      "linked_gaps": [
+        "native-lite-delivery",
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 2,
+      "display_title": "准备 Linux 模拟任务执行路径",
+      "downstream": [
+        "wp303-assembled-console-browser",
+        "wp303-linux-quality-capsule-source"
+      ]
+    },
+    {
+      "task": "wp303-assembled-console-browser",
+      "wp": "WP-303",
+      "checkpoint": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-synthetic-execution-source"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 5,
+      "display_title": "走查组装后的交付工作台",
+      "downstream": [
+        "wp303-live-resources-validation"
+      ]
+    },
+    {
+      "task": "wp303-live-resources-validation",
+      "wp": "WP-303",
+      "checkpoint": "be60a6be982986b38617d9d30ed3c25ef80713e8",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-assembled-console-browser"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 4,
+      "display_title": "检查工作台中的资源状态展示",
+      "downstream": []
+    },
+    {
+      "task": "wp303-linux-quality-capsule-source",
+      "wp": "WP-303",
+      "checkpoint": "79cbaf447985f9fcedc9c97dcc7168e234c943de",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-quality-cli",
+        "wp303-linux-synthetic-execution-source"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 2,
+      "display_title": "封装 Linux 质量检查输入",
+      "downstream": [
+        "wp303-linux-quality-capsule-validation"
+      ]
+    },
+    {
+      "task": "wp303-linux-quality-capsule-validation",
+      "wp": "WP-303",
+      "checkpoint": "79cbaf447985f9fcedc9c97dcc7168e234c943de",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-capsule-source"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 3,
+      "display_title": "验证 Linux 质量检查输入",
+      "downstream": [
+        "wp303-linux-quality-receipt-source"
+      ]
+    },
+    {
+      "task": "wp303-linux-quality-receipt-source",
+      "wp": "WP-303",
+      "checkpoint": "ac8ec7b0e99f862ca88eb6d326d072cc22796fe5",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-capsule-validation"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 5,
+      "display_title": "定义 Linux 质量检查回执",
+      "downstream": [
+        "wp303-linux-quality-receipt-validation"
+      ]
+    },
+    {
+      "task": "wp303-linux-quality-receipt-validation",
+      "wp": "WP-303",
+      "checkpoint": "ac8ec7b0e99f862ca88eb6d326d072cc22796fe5",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-receipt-source"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 4,
+      "display_title": "核验 Linux 质量检查回执",
+      "downstream": [
+        "wp303-linux-quality-recorder-source"
+      ]
+    },
+    {
+      "task": "wp303-linux-quality-recorder-source",
+      "wp": "WP-303",
+      "checkpoint": "0003bbb43519a8c466fe8e01c68bbf436e7aa3ed",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-receipt-validation"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 5,
+      "display_title": "设计质量检查记录流程",
+      "downstream": [
+        "wp303-linux-quality-recorder-validation"
+      ]
+    },
+    {
+      "task": "wp303-linux-quality-recorder-validation",
+      "wp": "WP-303",
+      "checkpoint": "188189f7a3ba8a7374774b4dc9dd5b2a2b84995d",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-recorder-source"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 5,
+      "display_title": "验证质量检查记录流程",
+      "downstream": [
+        "wp303-linux-quality-recorder-domain-preparation"
+      ]
+    },
+    {
+      "task": "wp303-linux-quality-recorder-domain-preparation",
+      "wp": "WP-303",
+      "checkpoint": "9929efb1d264992f75299426b965f380d6430e14",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-recorder-validation"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 7,
+      "display_title": "准备隔离的检查记录环境",
+      "downstream": [
+        "wp303-linux-quality-domain-contract-validation"
+      ]
+    },
+    {
+      "task": "wp303-linux-quality-domain-contract-validation",
+      "wp": "WP-303",
+      "checkpoint": "9929efb1d264992f75299426b965f380d6430e14",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-recorder-domain-preparation"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 6,
+      "display_title": "核对记录环境的输入和输出",
+      "downstream": [
+        "wp303-linux-quality-bootstrap-runtime",
+        "wp303-linux-docker-absence-source"
+      ]
+    },
+    {
+      "task": "wp303-linux-quality-bootstrap-runtime",
+      "wp": "WP-303",
+      "checkpoint": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-domain-contract-validation",
+        "wp303-linux-docker-absence-source",
+        "wp303-linux-docker-absence-validation"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 5,
+      "display_title": "验证质量检查环境的初始化",
+      "downstream": [
+        "wp303-linux-quality-prepare-case-admission-preparation"
+      ]
+    },
+    {
+      "task": "wp303-linux-docker-absence-source",
+      "wp": "WP-303",
+      "checkpoint": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-domain-contract-validation"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 4,
+      "display_title": "修正容器环境缺失时的判断",
+      "downstream": [
+        "wp303-linux-quality-bootstrap-runtime",
+        "wp303-linux-docker-absence-validation"
+      ]
+    },
+    {
+      "task": "wp303-linux-docker-absence-validation",
+      "wp": "WP-303",
+      "checkpoint": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-docker-absence-source"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 5,
+      "display_title": "验证容器环境缺失时的反馈",
+      "downstream": [
+        "wp303-linux-quality-bootstrap-runtime"
+      ]
+    },
+    {
+      "task": "wp303-linux-quality-prepare-case-admission-preparation",
+      "wp": "WP-303",
+      "checkpoint": "927b762f72ef9263b7d36d152b5fed407564654f",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-bootstrap-runtime"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 5,
+      "display_title": "准备质量检查样例的准入材料",
+      "downstream": [
+        "wp303-linux-quality-prepare-case-runtime"
+      ]
+    },
+    {
+      "task": "wp303-linux-quality-prepare-case-runtime",
+      "wp": "WP-303",
+      "checkpoint": "47d4aa9d585a4f0030eb9efbd3eaa4bc7fb3daba",
+      "declared": "blocked",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-prepare-case-admission-preparation"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 4,
+      "display_title": "Linux 质量检查",
+      "downstream": []
+    }
+  ],
+  "scope": "Static source check. Each checkpoint resolved to a Git commit and each cited file to a blob at the ledger revision. No live state, content verdict, association beyond the ledger or independent execution implied.",
+  "goal_status": "incomplete",
+  "dependency_edges": 26,
+  "task_basis": "61d863f840a3707ff3e69c6533926a847ca623f71a8e857b423154e34137b35f",
+  "source_files": [
+    {
+      "revision": "8cd58591987d217234f10259c587cddee2c01561",
+      "file": "docs/v4/V4_CHARTER.md",
+      "sha256": "1b66e9cedca2ce862c48092fe1f50352f7617226d3882e409cc4ccd3807182e5"
+    },
+    {
+      "revision": "8cd58591987d217234f10259c587cddee2c01561",
+      "file": "docs/v4/V4_WORK_PACKAGES.md",
+      "sha256": "d303025a2b67623f29043ae70eef77aa7a316a1f983d5eb6808e7cee25637893"
+    },
+    {
+      "revision": "8cd58591987d217234f10259c587cddee2c01561",
+      "file": "docs/v4/V4_ACCEPTANCE_PLAN.md",
+      "sha256": "7f59475dc33743cfae48600c6a19e1bebe4e5f9d9209867c6418f122d9cf3753"
+    }
+  ],
+  "stage": "Lite Alpha",
+  "gaps": [
+    {
+      "id": "goal-task-loop",
+      "criterion": "S15",
+      "owner": "Project Lead",
+      "tasks": [
+        "issue15-natural-delivery",
+        "wp004-goal-reconciliation-source"
+      ],
+      "unfinished": [
+        "issue15-natural-delivery"
+      ],
+      "last_cited": {
+        "revision": "8cd58591987d217234f10259c587cddee2c01561",
+        "file": "docs/v4/evidence/od14-resume-20261212/README.md",
+        "sha256": "341486abf586b506b82d2afede84aaf40e65b49fe1433c3d971d29a4b78e0416"
+      }
+    },
+    {
+      "id": "sealed-recovery",
+      "criterion": "S06/S10/S11 real post-spawn recovery",
+      "owner": "Project Lead",
+      "tasks": [
+        "wp302-stopped-observer"
+      ],
+      "unfinished": [
+        "wp302-stopped-observer"
+      ],
+      "last_cited": {
+        "revision": "8cd58591987d217234f10259c587cddee2c01561",
+        "file": "docs/v4/evidence/pre-spawn-cancellation-20261204/README.md",
+        "sha256": "0c5ab7adc3108eddb4f598f146598f22fd58c9e56fa6ef83d4e552e05d3d8fac"
+      }
+    },
+    {
+      "id": "native-lite-delivery",
+      "criterion": "S04/S12-Alpha two real CLI first delivery",
+      "owner": "Project Lead",
+      "tasks": [
+        "wp303-native-first-delivery",
+        "wp303-worker-setup-preflight-source",
+        "wp303-worker-setup-preflight-validation",
+        "wp303-linux-synthetic-execution-source"
+      ],
+      "unfinished": [
+        "wp303-native-first-delivery"
+      ],
+      "last_cited": {
+        "revision": "8cd58591987d217234f10259c587cddee2c01561",
+        "file": "docs/v4/evidence/native-console-bridge-20261207/ubuntu-readonly/independent-result/REPORT.md",
+        "sha256": "668d72aa9e6ec2582187d3cadedfa6cb6f7171a4e08b73b35ce0a9fc63a1cdc0"
+      }
+    },
+    {
+      "id": "console-behavior",
+      "criterion": "S09/S12-Alpha frontend behavior",
+      "owner": "Project Lead",
+      "tasks": [
+        "wp303-console-attention",
+        "wp303-bridge-deadline-source",
+        "wp303-bridge16-node-validation",
+        "wp303-browser-registration-runtime",
+        "wp303-browser-finite-approval",
+        "wp303-linux-synthetic-execution-source",
+        "wp303-assembled-console-browser",
+        "wp303-live-resources-validation",
+        "wp303-linux-quality-capsule-source",
+        "wp303-linux-quality-capsule-validation",
+        "wp303-linux-quality-receipt-source",
+        "wp303-linux-quality-receipt-validation",
+        "wp303-linux-quality-recorder-source",
+        "wp303-linux-quality-recorder-validation",
+        "wp303-linux-quality-recorder-domain-preparation",
+        "wp303-linux-quality-domain-contract-validation",
+        "wp303-linux-quality-bootstrap-runtime",
+        "wp303-linux-docker-absence-source",
+        "wp303-linux-docker-absence-validation",
+        "wp303-linux-quality-prepare-case-admission-preparation",
+        "wp303-linux-quality-prepare-case-runtime",
+        "wp303-native-first-delivery"
+      ],
+      "unfinished": [
+        "wp303-console-attention",
+        "wp303-native-first-delivery",
+        "wp303-linux-quality-prepare-case-runtime"
+      ],
+      "last_cited": {
+        "revision": "8cd58591987d217234f10259c587cddee2c01561",
+        "file": "docs/v4/evidence/od14-resume-20261212/navigation-review.json",
+        "sha256": "45ded293b5590503b2a5c94411aa1a6554a15ef7a94b8745ecfe5c74d4dc0ba1"
+      }
+    }
+  ],
+  "interpretation": "Task groups follow the goal review. Work area and Chinese title are editorial summaries. Shared criteria, repeated checkpoints and package numbers do not establish dependencies, authorization or assignment.",
+  "initial_source": "0c0796ee3f5c816939bd182360dd82baf0a22fa9",
+  "initial_execution": "NOT_RUN",
+  "review_change": "The task link preserves the filter. Its label now says task details instead of all tasks.",
+  "first_source_review_sha256": "d550791ae92ebfb1ed64cde92aef130d831dcce33271818194a30c9dab4060c1"
+}

@@ -1,0 +1,85 @@
+{
+  "format": "independent-known-failure-reconciliation/1",
+  "reviewer": "/root/independent_issue15",
+  "observed_at": "2026-12-07T02:17:23.313465+00:00",
+  "source_sha": "0003bbb43519a8c466fe8e01c68bbf436e7aa3ed",
+  "journal_sha256": "47ae546fc07b9b8ece2e64a181690b83e770c7e5c49b3d6412482c36dc0ec0a7",
+  "result": "known fixture error; original batch FAIL retained",
+  "unit_count": 65,
+  "passed": 64,
+  "errors": 1,
+  "failed": 0,
+  "skipped": 0,
+  "preflight_passed": 47,
+  "inputs_unchanged": true,
+  "raw_failure_tracebacks": [
+    {
+      "test": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_wrong_fixed_checker_even_repinned_manifest_is_refused",
+      "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/input/source/tests/quality/test_linux_document_recorder.py\", line 280, in test_wrong_fixed_checker_even_repinned_manifest_is_refused\n    (self.m.T/'subject/check.py').write_bytes(bad)\n  File \"/usr/lib/python3.12/pathlib.py\", line 1038, in write_bytes\n    with self.open(mode='wb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/tmp/tmpz5chzxll/T/subject/check.py'\n"
+    }
+  ],
+  "all20steps_returned": true,
+  "cleanup": {
+    "v4-linux-quality-recorder-20261207-author": {
+      "cid": "0c6f722d7c863a7f4a608b9d2d3d286621d0bd95b1433cc2a26aea6088b04e80",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-linux-quality-recorder-20261207-author-input": {
+      "cid": "2ccb85274d4ef1ad602c54577c2175d9b37222d88662679ce67535a23dffa7da",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:d41bdd4766ddd79c4d62de1540dd5ac32ffacc38c8d91bfc518bd0c4a8103ff2",
+      "removed": true
+    }
+  },
+  "inner_cleanup": true,
+  "outer_cleanup": true,
+  "independent_slot_used": false,
+  "candidate_execution_by_reviewer": 0,
+  "next_scope": "Review exact test-only owned temporary checker unlink/recreate; no chmod, no product weakening; new frozen revision/package required.",
+  "raw_streams": {
+    "19.stdout.log": "0ab35e52874e41a9f76b78eec744e567ff59c4a571cdc6fb17c0128630da326a",
+    "01.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "05.stdout.log": "a5d8ff66ee4b50e9c95d1e02ccbeb67be6798db8215465b265633d6c898cf31f",
+    "14.stdout.log": "0e493ad88db07a52d60e85c47c27d425e4ddc2a57801216510d25d33f4bdf40c",
+    "10.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "08.stdout.log": "de75a3f1ed661581c4c8ed3e0a47b3be1359a710a84e24a60353adefb6a05d80",
+    "15.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "11.stdout.log": "a5e1ef07ac80aae23539a6f37e1de823427908c105e47d80083bbd42ee64a384",
+    "09.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "18.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "00.stdout.log": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+    "04.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "03.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "07.stdout.log": "e2b7597117d2e047acef3affb85c01e76813f8a3bbc8e111f4cb944c5a812ffc",
+    "16.stdout.log": "de75a3f1ed661581c4c8ed3e0a47b3be1359a710a84e24a60353adefb6a05d80",
+    "12.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "17.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "13.stdout.log": "0e493ad88db07a52d60e85c47c27d425e4ddc2a57801216510d25d33f4bdf40c",
+    "02.stdout.log": "de75a3f1ed661581c4c8ed3e0a47b3be1359a710a84e24a60353adefb6a05d80",
+    "06.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "10.stdout.log": "a5e1ef07ac80aae23539a6f37e1de823427908c105e47d80083bbd42ee64a384",
+    "14.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "08.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "19.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "05.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01.stdout.log": "6982dbb5ad6b215651f14ac2c3192b3968121db18bb33391778e43b779f92856",
+    "18.stdout.log": "e2b7597117d2e047acef3affb85c01e76813f8a3bbc8e111f4cb944c5a812ffc",
+    "04.stdout.log": "de75a3f1ed661581c4c8ed3e0a47b3be1359a710a84e24a60353adefb6a05d80",
+    "00.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "11.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "15.stdout.log": "ce008480253396d311395290e39bdd0707913cb36d29ff7a573d5aa90379ac7e",
+    "09.stdout.log": "ce008480253396d311395290e39bdd0707913cb36d29ff7a573d5aa90379ac7e",
+    "12.stdout.log": "b4279cbd1afc97b9eadb8a6a11dd834910fd11e6f7d3e1e6d4e6054d892a3b8f",
+    "16.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "07.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "03.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "06.stdout.log": "d7465fdc90f57cb1ed84cc398208fe3ff25ffe548e58558918d7934007795ba4",
+    "02.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "13.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "17.stdout.log": "6982dbb5ad6b215651f14ac2c3192b3968121db18bb33391778e43b779f92856"
+  }
+}

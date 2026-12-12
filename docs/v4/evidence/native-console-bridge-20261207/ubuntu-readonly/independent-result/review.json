@@ -1,0 +1,96 @@
+{
+  "format": "independent-ubuntu-capability-observation/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "READONLY_OBSERVATION_RECONCILED_NO_RUNTIME_ADMISSION",
+  "operation_sha256": "ddc62c4f97cb2ffbdccabba648b92af8fa6701689c6aa4625135c7837a41dca5",
+  "stdout_sha256": "a094e097bd4628208bd774656228e1e02241cb04e7296e0218c919dce0200d35",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "prior_failed_operation_sha256": "a0a236938ed8e0fd9374ec0a7365fc3f2363a3ceb7f9989a0d5ba56c0665678d",
+  "exit_code": 0,
+  "stdout_bytes": 4640,
+  "stderr_bytes": 0,
+  "started_at": "2026-12-07T08:19:13.445085+00:00",
+  "finished_at": "2026-12-07T08:19:22.176227+00:00",
+  "facts": {
+    "uid": 1000,
+    "kernel": "7.0.0-30-generic",
+    "own_cgroup": "0::/user.slice/user-1000.slice/session-87.scope",
+    "user_manager_delegate": "yes",
+    "user_manager_delegate_controllers": [
+      "cpu",
+      "memory",
+      "pids"
+    ],
+    "app_slice_delegate": "no",
+    "app_slice_subtree_control": [
+      "memory",
+      "pids"
+    ],
+    "app_slice_kill_freeze_procs_metadata_write_access": true,
+    "shared_user_manager_kill_freeze_write_access": false,
+    "shared_user_manager_procs_write_access": true,
+    "shared_cgroups_not_modified": true,
+    "current_app_child_cpu_controller_enabled_observed": false
+  },
+  "executables": {
+    "/usr/bin/bwrap": {
+      "gid": 0,
+      "kind": "regular",
+      "mode": "0o755",
+      "resolved": "/usr/bin/bwrap",
+      "sha256": "523da3e7399044be5163aee6f57a77a6bef7454376e28f0a0627920bae1b76b6",
+      "state": "present",
+      "uid": 0,
+      "write_access": false
+    },
+    "/usr/bin/python3": {
+      "gid": 0,
+      "kind": "symlink",
+      "mode": "0o777",
+      "resolved": "/usr/bin/python3.14",
+      "sha256": "b8d8288faefdd300201f43fcf00f6f539a27218eeed3a3dff5ab10b9c4c99700",
+      "state": "present",
+      "uid": 0,
+      "write_access": false
+    },
+    "/usr/bin/systemctl": {
+      "gid": 0,
+      "kind": "regular",
+      "mode": "0o755",
+      "resolved": "/usr/bin/systemctl",
+      "sha256": "6394f5e8df92878184de9d4dfb7ac242471cb09daf89d23be4e81ae17e9c03b2",
+      "state": "present",
+      "uid": 0,
+      "write_access": false
+    },
+    "/usr/bin/systemd-run": {
+      "gid": 0,
+      "kind": "regular",
+      "mode": "0o755",
+      "resolved": "/usr/bin/systemd-run",
+      "sha256": "03a68bafb0ebc0f5eff41cbdf3cbbdf126a3bb87e21140f9147bf78edce36d88",
+      "state": "present",
+      "uid": 0,
+      "write_access": false
+    }
+  },
+  "not_proven": [
+    "Actual child cgroup creation or membership authorization",
+    "CPU limit available in new child without shared-parent change",
+    "Whole Codex parent and tool-descendant confinement",
+    "Candidate inability to migrate through ancestor cgroup or DBus/systemd or inherited descriptors",
+    "Original-domain stable empty/stop fence",
+    "Current native task/provider execution admission"
+  ],
+  "future_review_constraints": [
+    "Never modify or kill populated shared user manager/app.slice. Only exclusive operation-owned child identity may be controlled.",
+    "Original durable intent and start barrier before any candidate execution; observe original membership before releasing fixed workload.",
+    "All writer-capable CLI/tool descendants must remain in original domain; main process exit/process group is insufficient.",
+    "Future exact sandbox/canaries must cover ancestor cgroup migration, DBus/systemd sockets, protected control/receipt paths and inherited descriptors.",
+    "Original subdomain populated=0 plus appropriate descendant observations and stable artifact capture are required before a stop/collection conclusion.",
+    "Unknown launch/cleanup retains original identity, no fresh IDs/retry."
+  ],
+  "reviewer_ssh_commands": 0,
+  "reviewer_candidate_execution": false,
+  "credentials_read": false
+}

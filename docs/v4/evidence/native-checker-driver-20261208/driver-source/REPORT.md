@@ -1,0 +1,9 @@
+# Native checker driver SOURCE review
+
+GO for the exact11 files in author-r1/SOURCE.json (b79aa9b5). All working bytes and retained author copies matched; Python AST and22 explicit prepared methods were checked without importing or executing candidates. Eight JS cases are also prepared, not run. The separately root-reviewed concrete recovery factory dependency is b9590cf9.
+
+The product now has a concrete caller: first explicit collect persists an original check request; the existing service tick captures the original result, creates one fixed protected-launch request and starts its pinned launcher. HTTP reads only project state. The same service's later ticks poll the owned process, re-read captured checker results and bind the concrete recovery factory; a second explicit collect enters the existing reconciliation/submission chain. Default absent dependencies do not enable this path. Browser payload remains handle+confirm.
+
+Static checks cover original Store/grant/operation bindings,90s clipped grant/service/deployment window, durable attempt before effects, no restart of partial launch, immutable completed-result replay, v3 monotonic history, in-memory persistence failure latch, explicit output truncation and original-handle cleanup. Business failed results do not become unknown or passed; six smoke passes never become engineering acceptance. Historical completed submission can be read without renewing a grant; new writes retain original guards.
+
+This is SOURCE only. Mock/owned-fixture tests remain NOT_RUN. Real protected checker namespace and parent-death behavior, immutable recording paths, and the actual native execution/tool boundary must be independently established before supplying the recovery factory's external boundary review. The current failed tool-entry observation cannot satisfy that review. No runtime, provider, SSH, website or engineering acceptance is granted here.

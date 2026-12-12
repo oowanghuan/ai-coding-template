@@ -1,0 +1,79 @@
+{
+  "format": "v4-ledger-recovery-readonly-review/1",
+  "reviewed_at": "2026-12-06T15:44:38.679764+00:00",
+  "reviewer": "native_readiness; non-author of ledger repair",
+  "fix_commit": "58f6b7b848b34c80c665d27f533e7529d15ae331",
+  "fixed_doc_sha256": "d0978525ce50307a1c99c86f1e83306a2c363fc378b8e08f608765369180f4fb",
+  "fixed_item_count": 20,
+  "installed_parser_sha256": "27562c19ae78f6e85f9c99c425bb8133dd771de00cf6766fca83b250b1273bcf",
+  "mapping": [
+    {
+      "id": "wp301-m5-boundary-remediation-source",
+      "wp_id": "WP-301",
+      "status": "done",
+      "state": "accepted",
+      "authorization_ref": "OD-09",
+      "next_action": "Source package delivered at8160eb786f6b3a2092c9ffeee1fc039a99884578 with exact non-author SOURCE GO. No runtime authorization/admission inferred. The specific one-shot M5 owned-marker diagnostic is now awaiting Owner reply; no stage/approval/operation created and no execution. Runtime continuation remains under original blocked items.",
+      "progress": {
+        "checkpoint": "8160eb786f6b3a2092c9ffeee1fc039a99884578",
+        "milestone": "Concrete minimal policy variant, strict owned-marker oracle and fixed one-attempt controller delivered; independent exact SOURCE GO, zero executions. Original M5/B1 failures remain.",
+        "evidence_refs": [
+          "docs/v4/evidence/m5-boundary-remediation-20261205/AUTHOR.md",
+          "docs/v4/evidence/m5-boundary-remediation-20261205/SOURCE_BINDING.json",
+          "docs/v4/evidence/m5-boundary-remediation-20261205/candidate/LAUNCH_PLAN.json",
+          "docs/v4/evidence/m5-boundary-remediation-20261205/independent/REPORT.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-bridge-deadline-source",
+      "wp_id": "WP-303",
+      "status": "done",
+      "state": "accepted",
+      "authorization_ref": "OD-09",
+      "next_action": "SOURCE delivered atc9bd60ff6c4434661947240590db4d31d769af89 with non-author SOURCE GO; fixed120s total wait and unknown preservation.16 prepared cases NOT_RUN. Independently execute them and actual native-browser/HTTP cases only after exact domain admission; this source item does not authorize a probe or release original runtime blockers.",
+      "progress": {
+        "checkpoint": "c9bd60ff6c4434661947240590db4d31d769af89",
+        "milestone": "Finite bridge wait implemented; independent wrapper-count finding9->16 corrected and exact three-file SOURCE GO. No candidate execution or test run.",
+        "evidence_refs": [
+          "docs/v4/evidence/console-bridge-deadline-20261206/README.md",
+          "docs/v4/evidence/console-bridge-deadline-20261206/independent/REPORT.md"
+        ]
+      }
+    },
+    {
+      "id": "wp303-bridge16-node-validation",
+      "wp_id": "WP-303",
+      "status": "done",
+      "state": "accepted",
+      "authorization_ref": "OD-09",
+      "next_action": "Specific Owner OD-12 test/environment approval remains recorded in Owner decisions and §16.67; OD-09 is the installed continuation parent scope. Completed original16 bridge cases in pinned Node22 Linux container: author and independent each16 passed/0 failed, inputs unchanged and all owned containers cleaned. Preserve failed M5 diagnostic and first container preflight. This does not run the original Python/QuickJS wrapper or native browser/HTTP, nor admit other suites, Darwin/provider or Lite/S15.",
+      "progress": {
+        "checkpoint": "70845f5e875a9ac2ad52d6fbc968c6040d9e03e3",
+        "milestone": "OD12 executed: Nodev22.23.5 linuxarm64; author16/16 and independent16/16, zero failures, same case set; sourcec9bd60f unchanged; cleanup confirmed",
+        "evidence_refs": [
+          "docs/v4/evidence/bridge-runtime-20261206/README.md",
+          "docs/v4/evidence/bridge-runtime-20261206/author/RESULT.json",
+          "docs/v4/evidence/bridge-runtime-20261206/independent/REPORT.md",
+          "docs/v4/evidence/bridge-runtime-20261206/input-manifest.json"
+        ]
+      }
+    }
+  ],
+  "lead_intermediate_parser_record": {
+    "path": "../ledger-parser-check.json",
+    "sha256": "99d574c74bc38757b9bcc113e6cb56148e57b7abeec1b9effdefcf73ab147278",
+    "recorded_items": 19,
+    "scope": "Earlier 19-item corrected fragment; not the exact 20-item final commit"
+  },
+  "validation": "Read Git objects and installed parser text; parse JSON only. No installed parser invocation in this review.",
+  "natural_recovery": "not yet observed in this review",
+  "side_effects": {
+    "poll": 0,
+    "notifications": 0,
+    "ack": 0,
+    "cache_writes": 0,
+    "broker_edits": 0,
+    "candidate_execution": 0
+  }
+}

@@ -1,0 +1,156 @@
+"""SOURCE ONLY. Frozen public documents, fake API and fake IPC in A01 only."""
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+from pathlib import Path
+import unittest
+
+import continuation as c
+import test_goal_continuation as fixture
+
+HERE = Path(__file__).parent
+PAUSED = 'ec7b58230f99a8b1f12a764fb1db3b6d8ab460f6'
+RUNNING = '1634d350f04d21c48887e2730054a1199c9f5b1d'
+CONSOLE = 'wp303-console-attention'
+NATIVE = 'wp303-native-first-delivery'
+NATURAL = 'issue15-natural-delivery'
+
+
+class GoalAuditTests(unittest.TestCase):
+    api = fixture.GoalTests.api
+    run_pulse = fixture.GoalTests.run_pulse
+    ack = fixture.GoalTests.ack
+    advance = fixture.GoalTests.advance
+
+    def setUp(self):
+        fixture.GoalTests.setUp(self)
+        self.time = datetime(2026, 12, 12, 9, 24, tzinfo=timezone.utc)
+        self.load_snapshot(RUNNING)
+
+    def load_snapshot(self, revision):
+        pin = json.loads((HERE / 'inputs.json').read_bytes())['ledger'][revision]
+        raw = (HERE / (revision + '.md')).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), pin['sha256'])
+        self.plan = c.plan_from(raw.decode(), self.time)
+        self.assertEqual(len(self.plan['items']), 32)
+        self.assertEqual(c.task_basis(self.plan), pin['basis'])
+        self.assertEqual(self.plan['goal_review']['task_basis_sha256'], pin['basis'])
+        self.grant['id'] = self.plan['authorization_ref']
+        c.atomic(self.base / 'continuation-config.json', self.cfg)
+        self.tasks = {item['id']: item for item in self.plan['items']}
+        self.gaps = {gap['id']: gap for gap in self.plan['goal_review']['gaps']}
+
+    def inspect(self):
+        before = c.canonical(self.plan)
+        result = c.inspect_work(self.base, self.api, self.time)
+        self.assertEqual(result['state'], 'observed', result.get('reason'))
+        self.assertEqual(before, c.canonical(self.plan))
+        return result
+
+    def review_wait(self):
+        self.tasks[CONSOLE].update(status='blocked', state='in_review',
+                                   blocked_reason='Fixture awaiting exact independent review')
+        self.plan['goal_review']['task_basis_sha256'] = c.task_basis(self.plan)
+
+    def test_paused_handoff_cannot_dispatch(self):
+        self.load_snapshot(PAUSED)
+        result = self.inspect()
+        self.assertEqual(result['tasks']['ready'], [])
+        self.assertIn('public control paused', result['activation_blockers'])
+        self.assertEqual(self.run_pulse()['state'], 'blocked')
+        self.assertFalse(self.client.calls)
+
+    def test_real_running_snapshot_is_not_waiting_or_accepted(self):
+        before = self.inspect()
+        self.assertEqual(before['tasks']['ready'], [CONSOLE])
+        self.assertEqual(len(before['tasks']['blocked']), 4)
+        self.assertEqual(len(before['tasks']['done']), 27)
+        self.assertEqual(before['goal_reconciliation']['state'], 'work_available')
+        self.assertFalse(before['goal_reconciliation']['completion_verified'])
+        audit = before['delivery_audit']
+        self.assertEqual(len(audit['tasks']), 5)
+        self.assertEqual(len(audit['gaps']), 4)
+        self.assertEqual(audit['gaps']['console-behavior']['evidence_count'], 56)
+        self.assertEqual(len(self.plan['goal_review']['evidence_refs']), 89)
+        self.assertIn(CONSOLE, audit['in_progress'])
+        self.assertEqual(audit['tasks'][CONSOLE]['execution_evidence'], 'declared_only')
+        self.assertIn('in_progress_but_ineligible', audit['tasks'][NATURAL]['alerts'])
+        self.assertIn('dependencies_done_recheck_other_blocks', audit['tasks'][NATURAL]['alerts'])
+        self.assertFalse(self.client.calls)
+        self.assertEqual(self.run_pulse()['selected_item'], CONSOLE)
+
+    def test_review_backlog_and_successor_with_another_task_ready(self):
+        self.tasks[NATIVE].update(state='submitted', depends_on=[CONSOLE])
+        result = self.inspect()
+        audit = result['delivery_audit']
+        self.assertEqual(audit['review_backlog'], [NATIVE])
+        self.assertEqual(audit['tasks'][CONSOLE]['successors'], [NATIVE])
+        self.assertEqual(audit['tasks'][NATIVE]['unresolved_dependencies'], [CONSOLE])
+        self.assertIn('no_declared_successor', audit['tasks'][NATIVE]['alerts'])
+        self.assertEqual(result['goal_reconciliation']['reason'], 'goal_review_basis_changed')
+        self.assertEqual(self.run_pulse()['selected_item'], CONSOLE)
+
+    def test_missing_running_evidence_is_visible_and_ack_never_supplies_it(self):
+        self.tasks[CONSOLE]['progress']['evidence_refs'] = []
+        self.ack(self.run_pulse())
+        audit = self.inspect()['delivery_audit']
+        self.assertIn('missing_task_evidence', audit['tasks'][CONSOLE]['alerts'])
+        self.assertEqual(audit['tasks'][CONSOLE]['execution_evidence'], 'missing')
+
+    def test_uncovered_blocker_visible_with_ready(self):
+        self.gaps['sealed-recovery']['task_ids'] = []
+        result = self.inspect()
+        self.assertIn('sealed-recovery', result['delivery_audit']['inactive_gaps'])
+        self.assertIn('missing_gap', result['delivery_audit']['tasks']['wp302-stopped-observer']['alerts'])
+        self.assertEqual(result['goal_reconciliation']['reason'], 'uncovered_goal_or_task_gap')
+        self.assertEqual(result['tasks']['ready'], [CONSOLE])
+
+    def test_inactive_goal_prevents_false_wait(self):
+        self.review_wait()
+        self.gaps['native-lite-delivery']['task_ids'] = []
+        # Native also belongs to console-behavior, so no open task is uncovered.
+        result = self.inspect()
+        self.assertEqual(result['goal_reconciliation']['reason'], 'goal_gap_without_open_task')
+        self.assertEqual(self.run_pulse()['purpose'], 'goal_reconciliation')
+
+    def test_blocked_task_without_evidence_prevents_false_wait(self):
+        self.tasks[NATIVE]['progress']['evidence_refs'] = []
+        self.review_wait()
+        self.assertEqual(self.inspect()['goal_reconciliation']['reason'], 'task_evidence_missing')
+        self.assertEqual(self.run_pulse()['purpose'], 'goal_reconciliation')
+
+    def test_zero_ready_review_wait_deadline_then_dedup_then_real_work(self):
+        self.review_wait()
+        self.gaps['console-behavior']['next_check']['not_before'] = (
+            self.time + timedelta(seconds=60)).isoformat()
+        self.assertEqual(self.inspect()['delivery_audit']['review_backlog'], [CONSOLE])
+        self.assertEqual(self.run_pulse()['state'], 'legitimate_wait')
+        self.assertFalse(self.client.calls)
+        self.advance()
+        first = self.run_pulse()
+        self.assertEqual(first['purpose'], 'goal_reconciliation')
+        self.ack(first)
+        self.advance()
+        self.assertEqual(self.run_pulse()['state'], 'stalled')
+        self.assertEqual(self.client.writes(), ['thread/queue/add', 'thread/queue/start'])
+        self.load_snapshot(RUNNING)
+        result = self.run_pulse()
+        self.assertEqual(result['purpose'], 'authorized_task')
+        self.assertEqual(result['selected_item'], CONSOLE)
+
+    def test_task_count_and_reference_bounds_independent(self):
+        refs = self.plan['goal_review']['evidence_refs']
+        refs.extend('fixture-%d' % i for i in range(128 - len(refs)))
+        self.assertEqual(self.inspect()['tasks']['ready'], [CONSOLE])
+        refs.append('overflow')
+        with self.assertRaises(ValueError):
+            self.run_pulse()
+        refs.pop()
+        refs[-1] = refs[0]
+        with self.assertRaises(ValueError):
+            self.run_pulse()
+        self.load_snapshot(RUNNING)
+        self.plan['items'].append(dict(self.tasks[CONSOLE], id='extra'))
+        with self.assertRaisesRegex(ValueError, 'finite task'):
+            self.run_pulse()
+        self.assertFalse(self.client.calls)

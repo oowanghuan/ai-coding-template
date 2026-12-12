@@ -1,0 +1,38 @@
+test_attempted_spawn_exception_has_no_cancellation_receipt (test_cancelled_launch.CancelledLaunchTests) ... ok
+test_cancelled_empty_domain_recovers_and_original_unknown_is_preserved (test_cancelled_launch.CancelledLaunchTests) ... ok
+test_cancelled_receipt_from_other_invocation_is_not_reusable (test_cancelled_launch.CancelledLaunchTests) ... ok
+test_changed_cancellation_identity_or_attempted_flag_is_rejected (test_cancelled_launch.CancelledLaunchTests) ... ok
+test_fresh_executor_reads_durable_receipt_without_process_handle (test_cancelled_launch.CancelledLaunchTests) ... ok
+test_legacy_reason_without_new_cancellation_receipt_remains_unknown (test_cancelled_launch.CancelledLaunchTests) ... ok
+test_lost_cancellation_write_does_not_guess_from_original_intent (test_cancelled_launch.CancelledLaunchTests) ... ok
+test_missing_or_conflicting_reservation_cannot_prove_empty_domain (test_cancelled_launch.CancelledLaunchTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.274s
+
+OK
+test_completed_recovery_rejects_new_operation_identity (<run_path>.IndependentCancellationTests) ... ok
+test_declared_external_effects_never_reach_observer (<run_path>.IndependentCancellationTests) ... ok
+test_durable_cancellation_lost_response_recovers_without_spawn (<run_path>.IndependentCancellationTests) ... ok
+test_higher_fence_restores_actual_bytes_and_delivers_once (<run_path>.IndependentCancellationTests) ... FAIL
+test_new_executor_and_journal_cannot_rearm_shared_reservation (<run_path>.IndependentCancellationTests) ... ok
+test_observation_changes_after_first_read_cannot_commit (<run_path>.IndependentCancellationTests) ... ok
+test_other_unknown_is_preserved_without_observation (<run_path>.IndependentCancellationTests) ... ok
+test_store_commit_failure_preserves_unknown_then_original_retry_recovers (<run_path>.IndependentCancellationTests) ... ok
+test_unrelated_reservation_does_not_hide_unique_cancelled_reservation (<run_path>.IndependentCancellationTests) ... ok
+
+======================================================================
+FAIL: test_higher_fence_restores_actual_bytes_and_delivers_once (<run_path>.IndependentCancellationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/m5-observer-independent-20261204/run-j2uczxdk/T/probes.py", line 130, in test_higher_fence_restores_actual_bytes_and_delivers_once
+    self.assertEqual((target/'src/base.txt').read_text(),'dirty tracked')
+AssertionError: 'fixture baseline' != 'dirty tracked'
+- fixture baseline
++ dirty tracked
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.197s
+
+FAILED (failures=1)

@@ -1,0 +1,269 @@
+"""Execute only inside the A01 frozen-source fixture. All Docker calls are fake."""
+import copy
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+
+import host_preflight as h
+
+
+def response(stdout='', stderr='', exit_code=0, reason=None):
+    return dict(stdout=stdout, stderr=stderr, exit_code=exit_code, reason=reason, elapsed_seconds=0.01)
+
+
+class FakeDocker:
+    def __init__(self, root, mode='normal'):
+        self.root = root; self.mode = mode; self.calls = []
+        self.created = False; self.running = False
+        self.cid = 'a' * 64; self.image_id = 'sha256:' + 'b' * 64
+
+    def container(self):
+        journal = json.loads((self.root / 'execution.json').read_text())
+        return dict(Id=self.cid, Image=self.image_id,
+            Config=dict(Labels={h.LABEL: journal['operation_id'], h.SCOPE: 'WP-301-preflight'},
+                        User='65532:65532', Entrypoint=['/usr/local/bin/python3'],
+                        Cmd=['-I', '-B', '-S', '/probe/probe.py']),
+            State=dict(Running=self.running, Restarting=False,
+                       ExitCode=42 if self.mode == 'container_exit_failure' else 0),
+            HostConfig=dict(NetworkMode='none', IpcMode='none', PidMode='', Privileged=False,
+                ReadonlyRootfs=True, Memory=268435456, MemorySwap=268435456, NanoCpus=1000000000,
+                PidsLimit=64, RestartPolicy={'Name': 'no'}, CapDrop=['ALL'], CapAdd=None,
+                SecurityOpt=['no-new-privileges=true'], Devices=[], DeviceRequests=None,
+                Tmpfs={'/tmp': 'rw,noexec,nosuid,size=64m,mode=1777'},
+                PortBindings={}, VolumesFrom=None, Links=None),
+            Mounts=[dict(Type='bind', Source=str(self.root / 'input'), Destination='/probe', RW=False)])
+
+    def __call__(self, argv, **bounds):
+        args = argv[5:]; self.calls.append(args)
+        journal = json.loads((self.root / 'execution.json').read_text())
+        assert journal['calls'][-1]['state'] == 'intent', 'external call before durable intent'
+        assert set(bounds['environment']) == {'HOME', 'PATH', 'LANG', 'LC_ALL'}
+        if args == ['info', '--format', '{{json .SecurityOptions}}']:
+            if self.mode == 'security_unknown': return response(reason='timeout', exit_code=-9)
+            options = {'security_custom': ['name=seccomp,profile=/custom.json'],
+                       'security_missing': [], 'security_unconfined': ['name=seccomp,profile=unconfined']}
+            return response(json.dumps(options.get(self.mode, ['name=seccomp,profile=builtin'])))
+        if args[:2] == ['container', 'inspect']:
+            assert args[2] == '--format'
+            assert args[3] in ('{{.Id}}', h.IDENTITY_FORMAT, h.BOUNDARY_FORMAT)
+            if self.mode == 'preexisting' and not self.created:
+                assert args[3] == '{{.Id}}'
+                return response('c' * 64 + '\n')
+            if not self.created:
+                return response(stderr='Error: No such container: ' + args[-1], exit_code=1)
+            value = self.container()
+            if self.mode == 'bad_boundary': value['HostConfig']['NetworkMode'] = 'host'
+            if self.mode == 'foreign_identity': value['Config']['Labels'][h.LABEL] = 'wrong-owner'
+            if args[3] == '{{.Id}}': return response(value['Id'] + '\n')
+            if args[3] == h.IDENTITY_FORMAT:
+                value = {'Id': value['Id'], 'Config': {'Labels': value['Config']['Labels']}}
+            return response(json.dumps(value))
+        if args[:2] == ['image', 'inspect']:
+            if self.mode == 'image_transport': return response(stderr='connection refused', exit_code=1)
+            digest = h.IMAGE if self.mode != 'bad_digest' else 'python@sha256:' + 'f' * 64
+            return response(json.dumps([dict(Id=self.image_id, RepoDigests=[digest], Os='linux',
+                                            Architecture='arm64', Config={'Volumes': None})]))
+        if args[0] == 'create':
+            self.created = True
+            if self.mode == 'create_unknown': return response(reason='timeout', exit_code=-9)
+            return response(self.cid + '\n')
+        if args[0] == 'start':
+            assert args == ['start', '--attach', self.cid]
+            assert bounds['seconds'] == 60 and bounds['limit'] == 1048576
+            self.running = True
+            if self.mode == 'start_exception': raise OSError('simulated lost start response')
+            if self.mode in ('start_timeout', 'output_limit', 'stop_unconfirmed'):
+                return response(reason='timeout' if self.mode == 'start_timeout' else 'output_limit', exit_code=-9)
+            self.running = False
+            return response(json.dumps(dict(evidence_level='credential_free_environment_preflight',
+                checks={k: True for k in h.CHECK_NAMES} if self.mode != 'partial_checks' else {'non_root': True}, nested_namespace_probe={'return_code': 0},
+                provider_calls=0, native_boundary_admitted=False)))
+        if args[0] in ('stop', 'kill'):
+            assert args[-1] == self.cid
+            if self.mode != 'stop_unconfirmed': self.running = False
+            return response()
+        if args[0] == 'rm':
+            assert args == ['rm', self.cid] and not self.running
+            assert journal['stopped_observation']['State']['Running'] is False
+            self.created = False
+            if self.mode == 'remove_unknown': return response(reason='timeout', exit_code=-9)
+            return response(self.cid + '\n')
+        raise AssertionError('unexpected Docker call: ' + str(args))
+
+
+class FlowTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name) / 'run'
+        self.source = Path(__file__).with_name('probe.py.txt')
+
+    def execute(self, mode):
+        fake = FakeDocker(self.root, mode)
+        controller = h.Preflight(self.root, self.source, 'unix:///synthetic-only.sock', runner=fake)
+        return controller, fake, controller.run()
+
+    def test_complete_once_intents_precede_calls_and_second_run_is_readonly(self):
+        controller, fake, code = self.execute('normal')
+        self.assertEqual(code, 0)
+        self.assertEqual(controller.record['state'], 'completed')
+        self.assertFalse(controller.record['native_boundary_admitted'])
+        before = len(fake.calls)
+        self.assertEqual(controller.run(), 75)
+        self.assertEqual([args[:2] for args in fake.calls[before:]], [['container', 'inspect']])
+        self.assertEqual(sum(args[0] == 'create' for args in fake.calls), 1)
+        self.assertEqual(sum(args[0] == 'start' for args in fake.calls), 1)
+
+    def test_unknown_create_reconciles_original_name_without_start_or_second_create(self):
+        controller, fake, code = self.execute('create_unknown')
+        self.assertEqual(code, 75)
+        self.assertEqual(controller.record['state'], 'create_unknown')
+        self.assertEqual(controller.record['recovery_observation']['Id'], fake.cid)
+        controller.run()
+        self.assertEqual(sum(args[0] == 'create' for args in fake.calls), 1)
+        self.assertFalse(any(args[0] in ('start', 'stop', 'kill', 'rm') for args in fake.calls))
+
+    def test_known_owned_start_timeout_and_output_overflow_stop_then_remove(self):
+        for mode in ('start_timeout', 'output_limit'):
+            with self.subTest(mode=mode):
+                self.root = Path(self.temp.name) / mode
+                controller, fake, code = self.execute(mode)
+                self.assertEqual(code, 2)
+                self.assertFalse(controller.record['environment_probe_passed'])
+                self.assertTrue(any(x[0] == 'stop' for x in fake.calls))
+                self.assertEqual(fake.calls[-1], ['rm', fake.cid])
+
+    def test_unknown_start_response_stops_owned_id_without_retrying_start(self):
+        controller, fake, code = self.execute('start_exception')
+        self.assertEqual(code, 75)
+        self.assertEqual(controller.record['state'], 'unknown_start_stopped_no_retry')
+        self.assertEqual(sum(args[0] == 'start' for args in fake.calls), 1)
+        self.assertFalse(fake.created)
+
+    def test_foreign_name_or_identity_never_stopped_removed_or_started(self):
+        for mode in ('preexisting', 'foreign_identity'):
+            with self.subTest(mode=mode):
+                self.root = Path(self.temp.name) / mode
+                controller, fake, code = self.execute(mode)
+                self.assertEqual(code, 75)
+                self.assertFalse(any(x[0] in ('start', 'stop', 'kill', 'rm') for x in fake.calls))
+
+    def test_unknown_container_queries_capture_only_id_and_two_task_labels(self):
+        controller, fake, code = self.execute('foreign_identity')
+        self.assertEqual(code, 75)
+        queries = [x for x in fake.calls if x[:2] == ['container', 'inspect']]
+        self.assertEqual(queries[0], ['container', 'inspect', '--format', '{{.Id}}', h.NAME])
+        self.assertEqual(queries[1][3], h.IDENTITY_FORMAT)
+        self.assertFalse(any(x[3] == h.BOUNDARY_FORMAT for x in queries))
+        self.assertNotIn('.Config.Env', h.BOUNDARY_FORMAT)
+        self.assertNotIn('{{json .Config}}', h.BOUNDARY_FORMAT)
+        before = len(fake.calls)
+        with self.assertRaises(ValueError): controller.run()
+        self.assertEqual(len(fake.calls), before + 1)
+        self.assertEqual(fake.calls[-1][3], h.IDENTITY_FORMAT)
+
+    def test_boundary_and_image_mismatch_fail_without_running(self):
+        for mode in ('bad_boundary', 'bad_digest', 'image_transport'):
+            with self.subTest(mode=mode):
+                self.root = Path(self.temp.name) / mode
+                controller, fake, code = self.execute(mode)
+                self.assertEqual(code, 75)
+                self.assertFalse(any(x[0] in ('pull', 'start', 'stop', 'kill', 'rm') for x in fake.calls))
+
+    def test_unknown_remove_not_repeated_after_reentry(self):
+        controller, fake, code = self.execute('remove_unknown')
+        self.assertEqual(code, 75)
+        controller.run()
+        self.assertEqual(sum(x[0] == 'rm' for x in fake.calls), 1)
+
+    def test_unconfirmed_stop_retains_original_id_without_remove(self):
+        controller, fake, code = self.execute('stop_unconfirmed')
+        self.assertEqual(code, 75)
+        self.assertEqual(controller.record['container_id'], fake.cid)
+        self.assertTrue(any(x[0] == 'stop' for x in fake.calls))
+        self.assertTrue(any(x[0] == 'kill' for x in fake.calls))
+        self.assertFalse(any(x[0] == 'rm' for x in fake.calls))
+
+    def test_partial_probe_claim_is_not_environment_pass(self):
+        controller, fake, code = self.execute('partial_checks')
+        self.assertEqual(code, 2)
+        self.assertFalse(controller.record['environment_probe_passed'])
+
+    def test_nonzero_container_exit_cannot_pass_with_successful_attach(self):
+        controller, fake, code = self.execute('container_exit_failure')
+        self.assertEqual(code, 2)
+        self.assertEqual(controller.record['stopped_observation']['State']['ExitCode'], 42)
+        self.assertFalse(controller.record['environment_probe_passed'])
+
+    def test_daemon_builtin_seccomp_required_before_image_or_container_mutation(self):
+        for mode in ('security_custom', 'security_missing', 'security_unconfined', 'security_unknown'):
+            with self.subTest(mode=mode):
+                self.root = Path(self.temp.name) / mode
+                controller, fake, code = self.execute(mode)
+                self.assertEqual(code, 75)
+                self.assertFalse(any(x[0] in ('pull', 'create', 'start', 'stop', 'kill', 'rm') for x in fake.calls))
+
+    def test_effective_seccomp_override_or_tmpfs_drift_rejected(self):
+        for field, value in [('SecurityOpt', ['no-new-privileges=true', 'seccomp=/different.json']),
+                             ('Tmpfs', {'/tmp': 'rw,size=4g'}), ('UsernsMode', 'host')]:
+            self.root = Path(self.temp.name) / field
+            fake = FakeDocker(self.root)
+            original = fake.container
+            def changed(field=field, value=value):
+                result = original(); result['HostConfig'][field] = value; return result
+            fake.container = changed
+            controller = h.Preflight(self.root, self.source, 'unix:///synthetic-only.sock', runner=fake)
+            self.assertEqual(controller.run(), 75)
+            self.assertFalse(any(x[0] == 'start' for x in fake.calls))
+
+    def test_frozen_probe_tamper_before_create_is_rejected(self):
+        wrong = Path(self.temp.name) / 'wrong.py'; wrong.write_text('not the probe')
+        fake = FakeDocker(self.root)
+        controller = h.Preflight(self.root, wrong, 'unix:///synthetic-only.sock', runner=fake)
+        with self.assertRaises(ValueError): controller.run()
+        self.assertEqual(fake.calls, [])
+
+    def test_evidence_symlink_rejected_without_external_calls(self):
+        target = Path(self.temp.name) / 'target'; target.mkdir()
+        self.root.symlink_to(target, target_is_directory=True)
+        fake = FakeDocker(self.root)
+        controller = h.Preflight(self.root, self.source, 'unix:///synthetic-only.sock', runner=fake)
+        with self.assertRaises(ValueError): controller.run()
+        self.assertEqual(fake.calls, [])
+
+
+class BoundedProcessTests(unittest.TestCase):
+    def invoke(self, program, seconds, limit):
+        return h.bounded([sys.executable, '-I', '-B', '-S', '-c', program],
+            environment={'PATH': '/usr/bin:/bin'}, cwd=Path.cwd(), seconds=seconds, limit=limit)
+
+    def test_actual_fixed_child_combined_output_is_bounded(self):
+        result = self.invoke('import os,time;os.write(1,b"x"*40000);os.write(2,b"y"*40000);time.sleep(5)', 2, 65536)
+        self.assertEqual(result['reason'], 'output_limit')
+        self.assertEqual(len(result['stdout']) + len(result['stderr']), 65536)
+        self.assertLess(result['elapsed_seconds'], 2)
+
+    def test_actual_fixed_child_timeout_is_bounded(self):
+        result = self.invoke('import time;time.sleep(5)', 0.15, 4096)
+        self.assertEqual(result['reason'], 'timeout')
+        self.assertLess(result['elapsed_seconds'], 2)
+
+    def test_selector_initialization_failure_kills_owned_child(self):
+        real = subprocess.Popen; created = []
+        def track(*args, **kwargs):
+            proc = real(*args, **kwargs); created.append(proc); return proc
+        with patch.object(h.subprocess, 'Popen', side_effect=track), \
+                patch.object(h.selectors, 'DefaultSelector', side_effect=OSError('fault')):
+            with self.assertRaises(OSError):
+                self.invoke('import time;time.sleep(5)', 1, 4096)
+        self.assertEqual(len(created), 1)
+        self.assertIsNotNone(created[0].poll())
+
+
+if __name__ == '__main__':
+    unittest.main()

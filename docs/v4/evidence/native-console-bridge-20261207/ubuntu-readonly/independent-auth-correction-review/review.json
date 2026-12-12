@@ -1,0 +1,49 @@
+{
+  "format": "independent-ubuntu-readonly-auth-correction/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "GO_ONE_FIXED_PASSWORD_AUTH_READONLY_QUERY_BY_ROOT",
+  "reviewed_at": "2026-12-07T08:18:15.305425+00:00",
+  "argv": [
+    "/usr/bin/ssh",
+    "-T",
+    "-oBatchMode=no",
+    "-oPreferredAuthentications=password",
+    "-oPubkeyAuthentication=no",
+    "-oNumberOfPasswordPrompts=1",
+    "-oConnectTimeout=10",
+    "ubuntu@<UBUNTU_NODE>",
+    "/usr/bin/python3 -I -B -S -"
+  ],
+  "script_sha256": "4b4c7694c3f0af54d3c2ae40cc7d4e862bff22c42ad7506e9bd6cbae95dc4e2d",
+  "local_tool_tty": true,
+  "remote_tty": false,
+  "outer_timeout_seconds": 30,
+  "prior_failed_operation_sha256": "a0a236938ed8e0fd9374ec0a7365fc3f2363a3ceb7f9989a0d5ba56c0665678d",
+  "prior_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "prior_stderr_sha256": "bee598d584dd2d654632f77eb6082856f23b34e1eb0b23bfc33b8187c9d75b91",
+  "prior_result": {
+    "exit_code": 255,
+    "authentication": "denied",
+    "remote_script_executed": false,
+    "unknown_effect": false
+  },
+  "historical_auth_record_sha256": "c4021abbeefc1bcc86313928240dc24906348417386e7c80a466d1101fbeec35",
+  "historical_facts": {
+    "key_auth": "denied",
+    "password_auth": "succeeded",
+    "password_stored": false
+  },
+  "authorization": "Existing Owner-supplied credential and authorized original Ubuntu connection; authentication-method correction within the same read-only task, not a new Owner grant. No repeated Owner approval required for this bounded correction.",
+  "conditions": [
+    "Parent only, one new auth-method-correction operation; preserve original failed operation and streams unchanged.",
+    "Exact original script is redirected to SSH stdin; password is read interactively through local /dev/tty with terminal echo disabled, never substituted into command, environment, script, files or public evidence.",
+    "Do not place password in captured stdout/stderr or review/report; stop if terminal echo or prompt handling would expose it.",
+    "One password prompt only; no automatic retry after failure/timeout. Overall 30-second bound includes connection/authentication/query.",
+    "Original host identity handling remains unchanged; no host-key bypass, authorized_keys edit, SSH configuration change or new key installation.",
+    "Remote -T remains set; local tty is solely for authentication.",
+    "All original script read-only scope and lack of containment admission remain in force."
+  ],
+  "reviewer_ssh_execution": false,
+  "credentials_read_by_reviewer": false,
+  "findings": []
+}

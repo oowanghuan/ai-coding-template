@@ -1,0 +1,21 @@
+{
+  "reviewer": "independent reviewer",
+  "time": "2026-12-06T22:20:39.310523+00:00",
+  "decision": "GO_ONE_AUTHOR_R4",
+  "controller_sha256": "9ad426d703812fff8f35d591f26d3e38d49a0f82de748e86692b92a7ff9f888e",
+  "manifest_sha256": "a89f3173fa13176b20929617710d69c8742e26eca46bc918253c1ff3877e1c95",
+  "harness_sha256": "4553b832169825d389c8ada0022ec1cd0050e96309386f92ff5db5e7cfa3c2d1",
+  "source_sha": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
+  "candidate_executions_this_review": 0,
+  "input_count": 67,
+  "only_changed_input": "browser-execution-harness.py",
+  "change": "Replace unavailable stopped tmpfs screenshot copy with bounded original stdout PNG record; fixed new slots/self path.",
+  "checked": [
+    "Original 11+2 assertions and all product inputs unchanged.",
+    "One screenshot row, exact five keys, fixed name, int byte count 8..2MiB, bounded base64 with validate=True, decoded length/magic/hash matched to original final receipt.",
+    "Host writes exclusively to fixed private filename; no candidate-supplied path or extraction.",
+    "PID256 and all R3 boundary/resource/input validation/cleanup retained; total attached-output hard cap remains4MiB.",
+    "R3 original failure retained as product11+2 passed/packaging failed; no revised PASS for old operation."
+  ],
+  "scope": "One author-r4 run. Independent-r4 requires subsequent original author-result reconciliation; no hosting activation."
+}

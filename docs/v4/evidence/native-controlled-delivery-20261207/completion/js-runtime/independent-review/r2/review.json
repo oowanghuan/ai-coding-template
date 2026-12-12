@@ -1,0 +1,49 @@
+{
+  "format": "v4-independent-preexecution-review/1",
+  "decision": "GO_EXACT_ISOLATED_EXECUTION",
+  "reviewer": "/root/wp302_recovery",
+  "reviewed_at": "2026-12-07T15:51:41.693525+00:00",
+  "source_sha": "e5b61a335f346a70d0c7d9fd9b57212f60aaabc6",
+  "package": "native-completion-js-validation",
+  "pins": {
+    "run-tests.py": "9c35d9c8fb653828be5b21143baa4f80058c66a7ffb936a6dab3a4129731a847",
+    "inputs/input-manifest.json": "fc74c835d9038d891dff0b81546743183baaec640c71a6222bc7e98c33f002b5",
+    "inputs/container-preflight.py": "84656eded521a0891cc2e2a4e8d7a93cc1eb6fba2f010ddb448e80420057d6bb",
+    "inputs/suite-contract.json": "7dc529406c5a7b684b52b65c9bd773970f755123c564f1c4d50fa6d7a4b35285",
+    "inputs/dependency-contract.json": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+    "SOURCE-BINDING.json": "7357aa01a0571647d93e831a8471ab32080d99393d25ccaf3037133e531ad67b",
+    "PACKAGE-MANIFEST.json": "4a71a5037894d391c6773bb3309a44b603f77a77bfbca75d42117e5966f227c7",
+    "inputs/js-validation-harness.py": "88e4655a11bac9d763ee6095e0a68dd6ff3dc57875d5a314c9652bcf1a6c98bb",
+    "inputs/node-validation-adapter.cjs": "1944d8211435d80fdda9a0b3e8a2761296f2a6fc60da21f1292fe649ef2b9c58"
+  },
+  "input_payload_count": 14,
+  "git_exact_file_count": 8,
+  "dependency_payload_count": 118,
+  "expected_unique_cases": 62,
+  "role_slots_observed_unused": [
+    "author",
+    "independent"
+  ],
+  "candidate_execution_during_review": false,
+  "candidate_import_during_review": false,
+  "docker_execution_during_review": false,
+  "unresolved_findings": [],
+  "r1_preserved": true,
+  "r1_findings_closed": [
+    "Exact preflight REQUIRED equals frozen payload set",
+    "Python composition selector set after preflight before imports (Python package)",
+    "Current-invocation guard source and exact 96 selectors (Python package)"
+  ],
+  "admitted_actions": [
+    "One exact author invocation of this frozen external controller",
+    "One exact independent invocation only after author result, original logs and known cleanup have been independently reconciled"
+  ],
+  "conditions": [
+    "Recheck all exact package/input/source pins before invocation; no edits to approved inputs",
+    "Controller must itself verify cached image, original binary/socket/config, actual boundary and all 47 preflight checks; no pull or installation fallback",
+    "Original roles are exclusive. Any unknown or unresolved cleanup blocks repetition; preserve original journals, IDs and raw failures",
+    "Fixed Linux nonroot read-only rootfs, network none, no host mount/port/credentials, cap drop all, no-new-privileges, 1 CPU, 512MiB, 64 PIDs, /tmp128MiB noexec and shm64MiB",
+    "This is isolated fixture validation only, not real native worker/provider/cgroup/checker domain/engineering acceptance"
+  ],
+  "scope": "Five fixed Node suites with fake DOM/transport; 62 unique cases, no real browser/HTTP/native/provider"
+}

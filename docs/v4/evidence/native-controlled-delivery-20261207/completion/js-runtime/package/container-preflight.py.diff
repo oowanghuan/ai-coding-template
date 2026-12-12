@@ -1,0 +1,38 @@
+--- <ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/js-validation/inputs/container-preflight.py
++++ container-preflight.py-prepared
+@@ -17,7 +17,7 @@
+ import sys
+ 
+ ROOT = Path('/input')
+-REQUIRED = frozenset(['container-preflight.py', 'dependency-contract.json', 'js-validation-harness.py', 'node-validation-adapter.cjs', 'readonly-sentinel.txt', 'source/apps/resource-console/app.js', 'source/apps/resource-console/demo.js', 'source/apps/resource-console/index.html', 'source/apps/resource-console/local-bridge.js', 'source/apps/resource-console/model.js', 'source/apps/resource-console/styles.css', 'source/apps/resource-console/task-flow.js', 'source/tests/console/bridge_checks.js', 'source/tests/console/console_checks.js', 'source/tests/console/execution_checks.js', 'source/tests/console/flow_checks.js', 'source/tests/console/live_resource_checks.js', 'source/tests/console/native_checks.js', 'source/tests/console/native_resource_checks.js', 'source/tests/console/quality_checks.js', 'suite-contract.json'])
++REQUIRED = {'suite-contract.json', 'js-validation-harness.py', 'node-validation-adapter.cjs', 'source/tests/console/native_checks.js', 'container-preflight.py', 'source/tests/console/quality_checks.js', 'source/apps/resource-console/index.html', 'source/apps/resource-console/local-bridge.js', 'readonly-sentinel.txt', 'dependency-contract.json', 'source/tests/console/flow_checks.js', 'source/tests/console/execution_checks.js', 'source/tests/console/native_completion_checks.js', 'source/apps/resource-console/task-flow.js'}
+ 
+ SENTINEL = b'v4 hosting validation read-only sentinel\n'
+ TUNNELS = {'erspan0', 'gre0', 'gretap0', 'ip6_vti0', 'ip6gre0', 'ip6tnl0', 'ip_vti0', 'sit0', 'tunl0'}
+@@ -71,7 +71,7 @@
+     check('manifest_pinned', digest(raw) == pin)
+     manifest = json.loads(raw, object_pairs_hook=unique_pairs)
+     check('manifest_shape', type(manifest) is dict and set(manifest) == {'format', 'sha256'}
+-          and manifest['format'] == 'v4-native-console-js-inputs/1' and type(manifest['sha256']) is dict)
++          and manifest['format'] == 'v4-native-completion-js-inputs/1' and type(manifest['sha256']) is dict)
+     files = manifest['sha256']
+     check('manifest_fixed_required_files', set(files) == REQUIRED)
+     expected_dirs = {''}
+@@ -265,7 +265,7 @@
+     observations['preflight_visible_pids'] = pids
+     check('preflight_only_self_pid_one', os.getpid() == 1 and pids == ['1'])
+     fixed_env = dict(HOME='/tmp/home', TMPDIR='/tmp', LANG='C.UTF-8', LC_ALL='C.UTF-8',
+-        HOSTNAME='v4-native-console-js', PLAYWRIGHT_BROWSERS_PATH='/ms-playwright',
++        HOSTNAME='v4-native-completion-js', PLAYWRIGHT_BROWSERS_PATH='/ms-playwright',
+         PYTHONUNBUFFERED='1', PYTHONDONTWRITEBYTECODE='1', PYTHONNOUSERSITE='1')
+     observations['environment_names'] = sorted(os.environ)
+     check('explicit_clean_environment', set(os.environ) == set(fixed_env) | {'PATH'}
+@@ -306,7 +306,7 @@
+ 
+ 
+ def report(passed, failure=None):
+-    print(json.dumps(dict(format='v4-native-console-js-container-preflight/1', passed=passed,
++    print(json.dumps(dict(format='v4-native-completion-js-container-preflight/1', passed=passed,
+         checks=checks, observations=observations, failure=failure, candidate_loaded=False,
+         chromium_inner_sandbox_verified=False, native_boundary_admitted=False,
+         nested_namespace_tested=False), sort_keys=True), flush=True)

@@ -1,0 +1,32 @@
+{
+  "format": "v4-environment-build-observation/1",
+  "observer": "Project Lead actual exec/write_stdin tool result",
+  "argv": [
+    "/usr/local/bin/docker",
+    "--host",
+    "unix:///Users/huan/.docker/run/docker.sock",
+    "--config",
+    "/Users/huan/.codex/v4-project-lead/wp303-evidence/browser-runtime-20261206/docker-config",
+    "build",
+    "--network=none",
+    "--pull=false",
+    "--tag",
+    "v4-browser-tests:20261206",
+    "--iidfile",
+    "/Users/huan/.codex/v4-project-lead/wp303-evidence/browser-runtime-20261206/built-image.id",
+    "/Users/huan/.codex/v4-project-lead/wp303-evidence/browser-runtime-20261206/build-context"
+  ],
+  "env": {
+    "HOME": "/Users/huan/.codex/v4-project-lead/wp303-evidence/browser-runtime-20261206/cli-home",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG": "C"
+  },
+  "tool_session_id": 95262,
+  "tool_exit_code": 0,
+  "candidate_code_in_build_context": false,
+  "stdout_sha256": "bb50c7acd23a76c9a3ab5427a466aa7f77447f086730f75ba0821f6651fbf975",
+  "stderr_sha256": "d86cb49dd44ce17a9da506b4e732433d5755f98bac9a709da0462523638defc5",
+  "image_id": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "cli_home_after_build_preserved_as": "build-cli-home-preserved",
+  "runtime_cli_home_new_empty": true
+}

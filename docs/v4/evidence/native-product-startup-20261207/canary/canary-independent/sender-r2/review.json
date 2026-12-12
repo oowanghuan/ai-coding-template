@@ -1,0 +1,20 @@
+{
+  "decision": "GO_SOURCE_ONLY_PENDING_EXACT_ADMISSION",
+  "reviewer": "/root/independent_issue15",
+  "controller_sha256": "64445469c9c9f820b5ee134f2b8672fc031396c859fab823cd2eca005cd044e2",
+  "source_sha256": "1f277b7ee019b457b6a2d59e0b489a067314605b53cfb66a3166a250aecb7e38",
+  "probe_sha256": "b9385d5faa9f48d480cfe8dc1c3adccb54295428612e225f8c6027febfe51cbd",
+  "prior_controller_sha256": "07569fed2233322187c19ce3f7e3f9cf39f88a6d5fe5b5c5aece272d4d9085c4",
+  "prior_findings": [
+    "Cleanup exceptions could skip captured raw persistence.",
+    "Post-intent launch did not recheck original admission remaining window."
+  ],
+  "resolved": true,
+  "runtime_admitted": false,
+  "candidate_execution": false,
+  "constraints": [
+    "Final exact admission hash and original metadata provenance require separate runtime review.",
+    "One original sender intent; unknown or partial results must not be retried.",
+    "Local SSH stop does not prove remote child/domain stop."
+  ]
+}

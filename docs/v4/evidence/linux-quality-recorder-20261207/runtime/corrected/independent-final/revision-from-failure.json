@@ -1,0 +1,26 @@
+{
+  "format": "linux-quality-recorder-known-failure-revision/1",
+  "previous_runtime": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime",
+  "previous_product_commit": "0003bbb43519a8c466fe8e01c68bbf436e7aa3ed",
+  "new_product_commit": "188189f7a3ba8a7374774b4dc9dd5b2a2b84995d",
+  "previous_input_manifest_sha256": "d3831c4210e2a585c181a4010bd0af1268af0e999361b2fd599572485e0f919a",
+  "new_input_manifest_sha256": "401b9c45b0d9ec1cbdd50f45311c4944600224fd6bca729442561bffe06d4fd5",
+  "original_author_journal_sha256": "47ae546fc07b9b8ece2e64a181690b83e770c7e5c49b3d6412482c36dc0ec0a7",
+  "original_author_tests_passed": false,
+  "original_author_cleanup_confirmed": true,
+  "original_author_stopped_observed": true,
+  "known_failure": "One negative fixture attempted write_bytes on its owned read-only checker before target assertion; 64/65 actual methods passed.",
+  "changed_git_files": [
+    "tests/quality/test_linux_document_recorder.py"
+  ],
+  "product_source_changed": false,
+  "permission_change": false,
+  "original_independent_slot_unused": true,
+  "original_failed_evidence_preserved": true,
+  "new_package_executed": false,
+  "unchanged_controls": {
+    "container-preflight.py": "2546cabe8d37ba8dcb57e296d979c2e58882234393cdf102190f2ab8b6166d58",
+    "recorder-validation-harness.py": "da181d5c6e9557e6fe5d98eb966bc21fbf382c8ad603b42bfcba7cdbf4e3fd2e",
+    "dependency-contract.json": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d"
+  }
+}

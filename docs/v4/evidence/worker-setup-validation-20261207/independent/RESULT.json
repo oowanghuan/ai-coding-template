@@ -1,0 +1,256 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at_utc": "2026-12-06T21:30:57.741619+00:00",
+  "conclusion": "LIMITED_RUNTIME_GO",
+  "product_git_commit": "47da35c9dfe0751b5789b435dbd2a78f25767e51",
+  "controller_sha256": "6fc578567f1467b8c59f0d8b50eca9ceb4a4e15e20cbe9ce1773e7655901ea9f",
+  "manifest_sha256": "f1ca7e865dc102d56406c6204c4f20ef1db380c710d5eb6b86fb28907501afa4",
+  "independent_attempts": 1,
+  "started_at": "2026-12-06T21:28:58.284282+00:00",
+  "finished_at": "2026-12-06T21:29:00.443658+00:00",
+  "tool_exit_code": 0,
+  "tool_chunk_id": "3bf855",
+  "tool_wall_seconds": 2.176835209,
+  "harness_elapsed_seconds": 0.138,
+  "runtime": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "docker_client": "29.10.1",
+    "docker_server": "29.10.1",
+    "uid": 65534,
+    "gid": 65534
+  },
+  "preflight_checks": {
+    "assigned_addresses_only_loopback": true,
+    "bounded_directory_entries": true,
+    "bounded_total_input": true,
+    "bounded_writable_tmpfs_types": true,
+    "effective_caps_zero": true,
+    "exact_input_hashes": true,
+    "exact_recursive_input_set": true,
+    "explicit_clean_environment": true,
+    "fixed_directory_shape": true,
+    "fixed_entry_and_manifest_pin": true,
+    "fixed_nonroot_identity": true,
+    "fixed_readonly_sentinel": true,
+    "host_paths_and_sockets_absent": true,
+    "inputs_still_fixed": true,
+    "ipv4_route_header": true,
+    "ipv4_routes_only_lo": true,
+    "ipv6_route_shape": true,
+    "ipv6_routes_only_lo": true,
+    "linux_runtime": true,
+    "literal_connect_unreachable": true,
+    "manifest_fixed_required_files": true,
+    "manifest_fixed_scope": true,
+    "manifest_hash_shape": true,
+    "manifest_pinned": true,
+    "manifest_safe_paths": true,
+    "manifest_shape": true,
+    "no_credential_variables": true,
+    "no_host_home_mountpoints": true,
+    "no_linked_input_directories": true,
+    "no_new_privileges": true,
+    "no_unknown_input_files": true,
+    "preflight_only_self_pid_one": true,
+    "proc_dev_16_unsigned_counters": true,
+    "proc_dev_headers": true,
+    "proc_dev_row_shape": true,
+    "proc_dev_unique_names": true,
+    "proc_only_lo_or_observed_idle_tunnels": true,
+    "root_and_input_readonly": true,
+    "sentinel_denied_unchanged": true
+  },
+  "preflight_count": 39,
+  "unit_cases": [
+    {
+      "name": "test_changed_observation_retains_original_operation_when_reconciled",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_cli_collect_and_plan_need_no_input_file_or_json_edit",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_collect_uses_fixed_sources_and_drops_unselected_system_metadata",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_exact_release_plan_is_deterministic_data_and_not_installation",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_existing_binary_or_symlink_is_preserved_not_verified_installed",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_fixed_reader_changed_source_is_not_a_stable_observation",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_fixed_reader_rejects_file_size_before_read_and_never_executes",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_fixed_reader_rejects_links_nonregular_and_preserves_read_failure_kinds",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_malformed_quotes_and_missing_dpkg_status_remain_unknown",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_missing_dependency_cannot_request_unpinned_package_install",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_missing_package_database_is_not_evidence_of_package_absence",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_missing_unknown_version_and_latest_do_not_select_release",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_nonexecutable_wrong_kind_and_unresolved_symlink_dependency_block",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_original_unknown_or_committed_receipt_never_replans_or_asserts_effects",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_poisoned_extra_fields_or_fact_types_rejected_even_if_rehashed",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_unknown_location_is_not_absence",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_unsupported_or_unknown_system_and_other_cli_do_not_gain_admission",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_user_symlink_metadata_and_poisoned_program_are_never_executed",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "name": "test_wrong_receipt_or_rehashed_artifact_modification_rejected",
+      "outcome": "passed",
+      "passed": true
+    }
+  ],
+  "unit_count": 19,
+  "unit_passed": 19,
+  "unit_failed": 0,
+  "unit_errors": 0,
+  "unit_skipped": 0,
+  "cli_cases": [
+    {
+      "child_stopped": true,
+      "errors": [],
+      "exit_code": 0,
+      "name": "collect_json",
+      "observation_sha256": "f99ae514543a800346e0e786dc86b1292383bdd50a3f70c385d1cd78dde86c05",
+      "passed": true,
+      "process_group_gone": true,
+      "stderr_bytes": 507,
+      "stderr_sha256": "6afa36779f6e985e2046536254c572157731dc765744e31d678d054ed3d19f35",
+      "stdout_bytes": 2267,
+      "stdout_sha256": "eee27d772c4e551e0fdf1bb2ed55751b8b4dca8c2bb3de89b5a4ebeb7837dd2a"
+    },
+    {
+      "blockers": [
+        "architecture_unsupported_or_unobserved",
+        "bubblewrap_exact_dependency_source_required",
+        "python3_tool_metadata_requires_reconciliation"
+      ],
+      "child_stopped": true,
+      "errors": [],
+      "exit_code": 2,
+      "name": "plan_exact_json",
+      "passed": true,
+      "plan_sha256": "ce161ecec543290afde4b81ba7437660fe8ee89d452cf8d18821af7008d9be78",
+      "plan_status": "blocked",
+      "process_group_gone": true,
+      "stderr_bytes": 507,
+      "stderr_sha256": "6afa36779f6e985e2046536254c572157731dc765744e31d678d054ed3d19f35",
+      "stdout_bytes": 4793,
+      "stdout_sha256": "938bb88dae84b87940800d492193e53a6022c9e37564c6eb0abeedae3d1fb148"
+    },
+    {
+      "blockers": [
+        "architecture_unsupported_or_unobserved",
+        "bubblewrap_exact_dependency_source_required",
+        "exact_cli_version_required",
+        "python3_tool_metadata_requires_reconciliation"
+      ],
+      "child_stopped": true,
+      "errors": [],
+      "exit_code": 2,
+      "name": "plan_missing_version_json",
+      "passed": true,
+      "plan_sha256": "38b4db1ab1852e3fd5031a9bcf579013b8c6de6e5a3706857575a2c66b802815",
+      "plan_status": "blocked",
+      "process_group_gone": true,
+      "stderr_bytes": 507,
+      "stderr_sha256": "6afa36779f6e985e2046536254c572157731dc765744e31d678d054ed3d19f35",
+      "stdout_bytes": 4244,
+      "stdout_sha256": "6967a03bbf2ed8aa18795d8cc0f78138df0c509b18a8dacc9c5498c39b14ed65"
+    }
+  ],
+  "cli_count": 3,
+  "cli_passed": 3,
+  "cli_plan_hashes_independently_recomputed": true,
+  "cli_operation_ids_and_original_observation_bindings_recomputed": true,
+  "inputs_unchanged": true,
+  "seed_never_started_observed": true,
+  "inner_cleanup_confirmed": true,
+  "outer_cleanup_confirmed": true,
+  "cleanup": {
+    "v4-worker-setup-20261207-independent": {
+      "cid": "a4c014c5dc482c9c3823e7b8c7fadd58d7d3fe001e65cce164bb2d800329239b",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-worker-setup-20261207-independent-input": {
+      "cid": "1e2d0c0e620b95330ed2db6eb4207bb6f8f9bb228e0b61b73c582f357a60d124",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "211b103a3ec6c9de3f5319b184624c6fc970705871b61edfe599d22e0d54a7e3",
+      "removed": true
+    }
+  },
+  "cleanup_identity_fields_are_sha256": true,
+  "scope_limitations": [
+    "19 original unit methods and3CLI cases, not22 independent tests or extra authored adversarial cases",
+    "Container observations describe linux/aarch64 image, not physical Ubuntu x86_64 node; bothplan CLI correctlyexit2/blocked",
+    "No installer/login/Store registration/worker/provider/browser/SSH/model execution or permission changes",
+    "Only one literal negative network connect observed ENETUNREACH; no zero-network-attempt claim",
+    "Readonly sentinel denial EACCES alone is not proof of ro mount; rootro and0hostmount corroborated by actual inspect/preflight",
+    "PriorR1 packaging failure ran0candidate tests and remains failed; separate image cleanup resolved original retained artifact",
+    "This is not Linuxframeworkrunner admission, fullWorker onboarding, end-to-endV4 orIssue15 acceptance"
+  ]
+}

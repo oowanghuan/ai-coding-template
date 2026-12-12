@@ -1,0 +1,41 @@
+{
+  "reviewer": "independent reviewer",
+  "method": "read-only exact frozen source; no JS parsing/import/execution",
+  "finding": "No missing loader: adapter loads live file; live tail loads console; console async imports invokes live hook then emits old summary. Do not load console twice.",
+  "source_changed": false,
+  "inputs": [
+    {
+      "path": "node-resource-adapter.cjs",
+      "sha256": "d0b4a3174d2a311e66fd5c1733a40f56b38b19f254c6879542e75701aab36ee7",
+      "tail": [
+        " resourceVm.runInThisContext(resourceFs.readFileSync(file,'utf8'),{filename:file,timeout:5000});",
+        "};",
+        "print(JSON.stringify({format:'v4-resource-js-runtime/1',engine:'Node',version:process.version,platform:process.platform,arch:process.arch,",
+        " legacy_console_receipt_engine_label:'QuickJS literal retained from original test; actual execution is Node'}));",
+        "load(CONSOLE_TEST_ROOT+'/live_resource_checks.js');"
+      ]
+    },
+    {
+      "path": "source/tests/console/live_resource_checks.js",
+      "sha256": "f721556749f7c1b600968403526b441f39499e8b3f06b8f5723393b9cb98df50",
+      "tail": [
+        "  });",
+        "  print(JSON.stringify({live_resource_checks:passed+failed,passed,failed,dom:'deterministic_fixture',browser_verified:false,network_calls:0}));",
+        "  if(failed)quit(1);",
+        "};",
+        "load(CONSOLE_TEST_ROOT+'/console_checks.js');"
+      ]
+    },
+    {
+      "path": "source/tests/console/console_checks.js",
+      "sha256": "83d5a1c42bd45d9af4c11885ae92d5bb873b31ef39ba9c3fc05bd4e859a70737",
+      "tail": [
+        "  if(globalThis.V4LiveResourceChecks)await globalThis.V4LiveResourceChecks({nodes,nav,copy,assert});",
+        "  print(JSON.stringify({console_checks:passed+failed,passed,failed,engine:'QuickJS',dom:'deterministic_fixture',browser_layout_verified:false,network_calls:0}));",
+        "  if(failed)quit(1);",
+        "}",
+        "imports().catch(error=>{print('FAIL '+error.stack);quit(1);});"
+      ]
+    }
+  ]
+}

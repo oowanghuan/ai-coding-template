@@ -1,0 +1,14 @@
+test_ordinary_checkpoint_cannot_replace_original_preservation_receipt (test_reconciliation_receipt.PreservationReceiptTests) ... FAIL
+
+======================================================================
+FAIL: test_ordinary_checkpoint_cannot_replace_original_preservation_receipt (test_reconciliation_receipt.PreservationReceiptTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/preservation-receipt-20261203/run-j2jc1l7c/T/source/tests/adapters/test_reconciliation_receipt.py", line 25, in test_ordinary_checkpoint_cannot_replace_original_preservation_receipt
+    with self.assertRaises(ValueError): self.recover(job, record, observe)
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 6.512s
+
+FAILED (failures=1)

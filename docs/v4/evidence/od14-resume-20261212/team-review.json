@@ -1,0 +1,79 @@
+{
+  "format": "v4-od14-team-result-review/1",
+  "decision": "GO_EXACT_OD14_SYNTHETIC_TEAM_WALKTHROUGH",
+  "reviewed_at": "2026-12-12T10:49:52.883848+00:00",
+  "reviewer": "Non-author product, UI and Chromium reviewer browser_review",
+  "source_commit": "5f0307a7184ef8fddde9bcc9c22ab83ccb6da660",
+  "page_sha256": "1d75a1f54fd6b05708d025b672294cfd4a52e21d377410c01e0b3d96e2f11b5e",
+  "advisor_comment": "7650072478",
+  "source_manifest_sha256": "c2dce7c7a57ca98557f13a87a3b81904f0a1f55ef5c2ff09987c794610110b3c",
+  "source_review_sha256": "8e16e1cd557ddec05b342e53ea9acb7df511d41543924cd91a3d91d2b9cba14c",
+  "preexecution_review_sha256": "2f1206423c7318d51d4c31670183999bc5f2fa34bedc14a6fc7624ba0f8a4714",
+  "input_manifest_sha256": "f8693d622b0dab630971f70fe670681552dae27397ac72def10e08b63ca973bf",
+  "controller_sha256": "16b6c4fa9400c35a6f28c38c284c95271378dd1be27cf25b978656e01adcce9f",
+  "browser_version": "156.0.8078.4",
+  "browser_cases": [
+    "business_goal_budget_and_map",
+    "keyboard_trial_and_plan",
+    "parallel_claims_first_return",
+    "independent_c_delivery",
+    "owner_return_and_replan",
+    "verified_release_and_b_delivery",
+    "history_and_reset"
+  ],
+  "transitions_per_role": 22,
+  "simulated_events_per_role": 32,
+  "author": {
+    "journal_sha256": "8fdd4f9095e920bb8bbe2f7808a3dbb0f7ea12e44c717cd036ab58106253c248",
+    "raw_stdout_sha256": "8eec0b0e93e0a37d7f5cbb3eec8ef5508b82de4b566f51cb9d4892a8c01b67d8",
+    "started_at": "2026-12-12T10:48:59.003636+00:00",
+    "finished_at": "2026-12-12T10:49:04.638790+00:00",
+    "preflight_checks": 39,
+    "geometry_states": 19,
+    "images": {
+      "complete": "29191194703d78c4cd46cf12489177269f4045bce38bc9058e31abe5255d8ccd",
+      "map": "d756d7d360ab2c30e7ff1c5061300862b9a1e102966c2c74f0f717ea0548152d",
+      "mobile-goal": "1482e3c029c9caed592b4114ab78131eefe99ad9184eb3674441e680a824a12e",
+      "mobile-plan": "52e5422f1bdecd85b5397bfdcabcb6afe1bf2fc73d0dd1e912aa75524cda9052",
+      "narrow-return": "49deb495a9ba77d3ac8e7e1c78e8bb4481aa0452d8abecc9bc885df2e029cc5a",
+      "owner": "bb0b3336d40aa0fb9735bc75985dee06f89f88ce98aadfa5f74118293e2a557c",
+      "planned": "5e912622ca1fae7221148f67373e219ec10a1e16764eca08be5f5abf82f8929e",
+      "returned": "1ce105957fd792d675c055b0aaf18f101d1feac870941e7ce96c5412c6400e73",
+      "trial": "c9bab76ce2880f412f6457db8f6578e2674cf2fe2f5c0846ac5c0f604763545b"
+    },
+    "stopped_and_removal_observed": true
+  },
+  "independent": {
+    "journal_sha256": "391e14d692427a3a927c170a6c30fb17d09ed9447d77cbdf43a2a25ace25dc09",
+    "raw_stdout_sha256": "8eec0b0e93e0a37d7f5cbb3eec8ef5508b82de4b566f51cb9d4892a8c01b67d8",
+    "started_at": "2026-12-12T10:49:12.394140+00:00",
+    "finished_at": "2026-12-12T10:49:16.929667+00:00",
+    "preflight_checks": 39,
+    "geometry_states": 19,
+    "images": {
+      "complete": "29191194703d78c4cd46cf12489177269f4045bce38bc9058e31abe5255d8ccd",
+      "map": "d756d7d360ab2c30e7ff1c5061300862b9a1e102966c2c74f0f717ea0548152d",
+      "mobile-goal": "1482e3c029c9caed592b4114ab78131eefe99ad9184eb3674441e680a824a12e",
+      "mobile-plan": "52e5422f1bdecd85b5397bfdcabcb6afe1bf2fc73d0dd1e912aa75524cda9052",
+      "narrow-return": "49deb495a9ba77d3ac8e7e1c78e8bb4481aa0452d8abecc9bc885df2e029cc5a",
+      "owner": "bb0b3336d40aa0fb9735bc75985dee06f89f88ce98aadfa5f74118293e2a557c",
+      "planned": "5e912622ca1fae7221148f67373e219ec10a1e16764eca08be5f5abf82f8929e",
+      "returned": "1ce105957fd792d675c055b0aaf18f101d1feac870941e7ce96c5412c6400e73",
+      "trial": "c9bab76ce2880f412f6457db8f6578e2674cf2fe2f5c0846ac5c0f604763545b"
+    },
+    "stopped_and_removal_observed": true
+  },
+  "observations": [
+    "Compared Git source to the isolated page and checked all 20 command results and both log streams in each journal. The roles ran sequentially with distinct nonces, containers and derived images. Same input archive, 39 preflight checks and seven passing groups per role, exit 0, stopped observations and successful removals. Attached output and all nine JPEGs are byte-identical across roles.",
+    "Edited the goal, scope, cap and criteria. Checked literal markup display and a blocked insufficient cap, then 900 against the simulated first-plan estimate of 600. Full slot disabled. Keyboard selection and reservation produced a matching store, time and pickup ticket before planning. The map, mock customer view and implementation plan carry the same edited goal.",
+    "Verified 22 transitions per run against the contract and paired board and Gantt observations for A, B and C. PMO offered work, then 青禾 and 白露 claimed separately. The reviewer returned A v1 for allowing a full slot. C was submitted, checked and accepted before A revision. B stayed waiting and unassigned.",
+    "After independent review of A v2 the simulated Owner returned it to add the store. The v3 submission required new evidence and fresh review. A acceptance made B ready only. A new dispatch and claim by 云帆 preceded B submission and signoff. B moved from D3 to unknown, D4, unknown and D5. C stayed at D1–D2. Version records and 32 simulated events retained both returns. Reset restored initial inputs.",
+    "Reviewed all nine distinct views at 1440, 390 and 320 px. The returned state highlights A and replaces affected bars with explicit unknowns. The Owner card presents both versions, investment, the reviewer conclusion and return condition beside the controls. No horizontal overflow in 19 measured states per role. No observed storage writes, unexpected requests, page errors, popups or downloads."
+  ],
+  "limitations": [
+    "Single offline fictional store. The same user exercises simulated role actions. The fixed example cannot grade arbitrary requirements, establish actor identity or validate real engineering work. Estimates use simulated days and initial costs. Incremental and real costs remain unknown.",
+    "The demonstration covers one sequence including A v1 through v3. Alternate branches and revision exhaustion were not exercised. Single Chromium version under outer container isolation with its inner sandbox disabled. Narrow screens require vertical scrolling between cards, timeline and detail. Focus on the slot was set before keyboard activation. Full keyboard accessibility was not tested.",
+    "No actual Owner approval, provider, worker, budget, scheduling, writeback or publishing action. No acceptance of Lite, S12, S15, WP-303, historical attention16 or Issue 15. Prior scoped conclusions and open gaps stand."
+  ],
+  "blocking_findings": []
+}

@@ -1,0 +1,25 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "source_sha": "e22d3123f3054e883baacb38d8f398ceff3ef204",
+  "reviewed_at": "2026-12-06T16:36:25.735910+00:00",
+  "verdict": "GO_exact_author_r2_once_then_reconcile_before_independent",
+  "controller_sha256": "7f4f40c1c0fc4559a56c360ba56e84d8467f7a9c8669a5de2c904279cac8559a",
+  "manifest_sha256": "1722c5ad2a7aa461281fa491659ed96d1521f537042fffc324bbb30f8b8762a8",
+  "harness_sha256": "f830469e343de199030dc02b9b7efd39602cc2e988c6d7691c7015fc92635b97",
+  "input_count": 66,
+  "changed_inputs": [
+    "browser-harness.py"
+  ],
+  "source_matches_exact_git": true,
+  "stage_readonly": true,
+  "controller_delta": "Only fixed role author to author-r2; unchanged endpoint/image/resource/cleanup.",
+  "runtime_limit": "Same five-case-tested outer domain, now only three finite synthetic approval cases; no native worker/provider.",
+  "oracle_delta": "Actual original transport result returned unchanged; exact single original authorize handle/confirm and409 plus original fixed public error bytes/hash. Native browser409, pageunknown, Store/provenance assertions retained. No DevTools response.json requirement on aborted409.",
+  "prior_failure_preserved": true,
+  "candidate_executions_by_reviewer": 0,
+  "scope_limits": [
+    "First run failed2pass1fail preserved",
+    "Chromium inner sandbox false",
+    "No cross-validation expiry race, unknown recovery, full Lite/S15 or general execution admission"
+  ]
+}

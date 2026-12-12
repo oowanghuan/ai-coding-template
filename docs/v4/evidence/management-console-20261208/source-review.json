@@ -1,0 +1,74 @@
+{
+  "format": "v4-independent-management-source-review/1",
+  "reviewer": "guardian_independent_review",
+  "decision": "GO_EXACT_MANAGEMENT_SOURCE",
+  "reviewed_at": "2026-12-08T09:19:24.876314+00:00",
+  "source_manifest_sha256": "90901af3ad2af91fd9edc4bad7286ecf50e8eae5110b9ac7e6ef7e02849872fe",
+  "files": [
+    {
+      "path": "apps/resource-console/management.html",
+      "bytes": 6409,
+      "sha256": "fe249b244f1a39e5389c8ae173afa061dd1bac850bc536424f771e9220e14585"
+    },
+    {
+      "path": "apps/resource-console/management.js",
+      "bytes": 9784,
+      "sha256": "a285602256b890323188678b035967f745fe718b037daf18acdff8d9cc740ddf"
+    },
+    {
+      "path": "apps/resource-console/management.css",
+      "bytes": 2735,
+      "sha256": "72a01ce53e8837d8d760028c0b22deeaac0495ffba2cee623637dcfbbc1b287b"
+    },
+    {
+      "path": "apps/resource-console/management-model.js",
+      "bytes": 20330,
+      "sha256": "8331e3d2bf60613b9b2ec9ef0f219c016c4b26d982d4650af77e148d3096f20a"
+    },
+    {
+      "path": "apps/resource-console/management-snapshot.js",
+      "bytes": 96145,
+      "sha256": "9928c419fbaf8243b8febd01889b95cca69ddadd4e12de02f395e9756e2318f1"
+    },
+    {
+      "path": "apps/resource-console/styles.css",
+      "bytes": 10017,
+      "sha256": "fc5e879f969a48e50ed9b0e3c31fd4942846c68ba95f6c18c507ac90939d9e47"
+    },
+    {
+      "path": "apps/resource-console/index.html",
+      "bytes": 12569,
+      "sha256": "5dad389343d35d0a9daee9b8bd29709d46b48f30a8eb9d93878eab1c29e4eab6"
+    },
+    {
+      "path": "tests/console/test_management_model.js",
+      "bytes": 11684,
+      "sha256": "480630f81095f171f3dffc70314a930f4d1856705bf2962599c8fc568d2b653e"
+    }
+  ],
+  "author_separation": "Root authored page/snapshot/CSS; guardian_source_recovery authored model/Node tests. Reviewer authored no product source. Reviewer authors new test controller/browser harness, which require separate root review before execution.",
+  "scope": [
+    "Readonly fixed public ledger projection, separate from resource Store and original live website.",
+    "Snapshot original ready excerpt independently byte-matched public commit c301581c9e6b91974a39ac11ef4f1ab5e020bbd8 and full ledger SHA4e096dbd0aa9c23037f92d9fdcc116417509894100e192b22994f50a1fea029e.",
+    "Bounded unique-key parser and exact32 current fragment preserve malformed/missing/stale/conflicting state; partial invalid tasks remain visible unknown while structural failures reject source.",
+    "No task-count product percentage; goal incomplete and unmet evidence remain separate from local done. Gap IDs are explicitly separate from missing upstream goal contribution.",
+    "TextContent DOM construction, fixed GitHub source links, no fetch/Store/storage/browser authorization, no provider or runtime activation.",
+    "Original index and stylesheet reused byte-identically; new page is standalone and does not add links to current restricted service.",
+    "Node cases preserve source/payload scope, no browser tests claimed run."
+  ],
+  "notes": [
+    "Source/provenance claims in UI remain explicitly unverified runtime metadata; independent review here verifies the frozen original snapshot only.",
+    "This is a readonly management view, not assignment/write/acceptance management loop or Alpha.",
+    "Prepared24Node+8browsercases NOT_RUN at source review. Actual presentation and layout remain unverified."
+  ],
+  "findings_resolved": [
+    "Strict metadata hash/batch string types reject JS regex coercion.",
+    "Local row errors no longer erase readable unknown rows; invalid whole-document boundaries still reject.",
+    "Gap next-check condition/deadline are rendered from object fields; gap association is not represented as an upstream goal ref."
+  ],
+  "preparation_successor": {
+    "previous_package_manifest_sha256": "957b2d5af759b927476bee05de484430dcf3733e3608a8b77ef2c2f61f2dbf4b",
+    "previous_source_review_sha256": "9eae78e72db196b640668840fdfc8b553fbc9f94f857cd05f8eeebac9c2b6c33",
+    "change": "One additional assertion within existing Node case2 checks absent gap association; model and all UI bytes unchanged. Previous prepared package never executed; preserved in validation-r1."
+  }
+}

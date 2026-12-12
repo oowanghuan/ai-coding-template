@@ -1,0 +1,32 @@
+{
+  "format": "v4-upgrade-guard-suites/1",
+  "source_sha": "exact-upgrade-guard-source-pins",
+  "suites": [
+    {
+      "module": "test_upgrade_contract",
+      "class": "UpgradeContractTests",
+      "path": "test_upgrade_contract.py",
+      "methods": [
+        "test_archive_links_traversal_duplicates_and_incomplete_history_refused",
+        "test_exact_original_process_pair_required",
+        "test_expired_original_deadline_cannot_start_or_renew",
+        "test_full_history_not_only_first_receipt_is_preserved",
+        "test_only_exact_stopped_predecessor_and_new_attachment_allowed",
+        "test_original_full_archive_saved_before_new_lifecycle",
+        "test_running_predecessor_never_passes_volume_guard",
+        "test_second_start_and_unknown_are_not_replayed"
+      ]
+    },
+    {
+      "module": "test_upgrade_contract",
+      "class": "SupervisorCleanupTests",
+      "path": "test_upgrade_contract.py",
+      "methods": [
+        "test_already_exited_supervisor_is_not_signalled_or_domain_stop_evidence",
+        "test_cleanup_errors_never_claim_container_stop_or_skip_remaining_wait",
+        "test_pending_child_cleanup_preserves_unknown_before_signal_and_wait"
+      ]
+    }
+  ],
+  "expected_test_count": 11
+}

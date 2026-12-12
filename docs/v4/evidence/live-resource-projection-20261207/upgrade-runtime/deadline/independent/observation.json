@@ -1,0 +1,63 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "at": "2026-12-06T23:45:42.343372+00:00",
+  "method": "fixed endpoint Docker inspect/ps and host ps/lsof read-only; no HTTP or exec/start/stop",
+  "containers": [
+    {
+      "id": "8fb7b8daba0a330c092782da6767d395db25a6d0150dbaa95766398da9da2a6b",
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-06T22:42:38.285650503Z",
+        "FinishedAt": "2026-12-06T23:22:58.232678054Z"
+      }
+    },
+    {
+      "id": "2e156e22871441cf863842bd634bc9a9db583e96873871e4297edd6ee31f28f9",
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-06T23:23:00.720823458Z",
+        "FinishedAt": "2026-12-06T23:40:58.044128387Z"
+      }
+    }
+  ],
+  "original_volume_identity": {
+    "Name": "v4-local-console-20261207-data",
+    "Labels": {
+      "v4.nonce": "42327b94ece7496d9a13bdfedb66ca41",
+      "v4.operation": "v4-local-console-20261207"
+    },
+    "CreatedAt": "2026-12-06T22:42:36Z",
+    "Driver": "local",
+    "Scope": "local",
+    "Options": null
+  },
+  "only_two_stopped_attachments": true,
+  "fixed_known_controller_pids_absent": [
+    4763,
+    5160,
+    98949
+  ],
+  "host_18743_no_listener": true,
+  "journal_stopped": true,
+  "no_pending": true,
+  "original_deadline_epoch": 1796600458,
+  "observer_exit_receipt_sha256": "cb950922b684b1a74cb2d19ea672270a8c68b54e75655a852dfe2dfa2ecfe3ff",
+  "lead_tool_exit_evidence": "Lead recorded session32039/chunkc97fa1/exit0; not independently invoked or polled by reviewer",
+  "restart_performed": false
+}

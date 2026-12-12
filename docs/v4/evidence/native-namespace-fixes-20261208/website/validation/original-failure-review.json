@@ -1,0 +1,33 @@
+{
+  "decision": "KNOWN_OUTER_SCOPE_LITERAL_FAILURE_INNER_TEN_PASSED",
+  "reviewer": "/root/independent_issue15",
+  "journal_sha256": "9f98c4dcd37070f88db32106fbee285f0be3b672c37a4838ecf83d2060b4b457",
+  "controller_sha256": "079a64932e76ef1c8d824a3a6afbc02dba24b68c111d60ebfcd215d56fc6ecee",
+  "outer_state": "failed",
+  "inner_tests": {
+    "unique": 10,
+    "passed": 10,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "preflight_checks": 47,
+  "dependency_bytes_checked": 118,
+  "steps_returned_zero": 20,
+  "raw_stream_count": 40,
+  "original_identities": {
+    "cid": "e780af242ab8cd79942009a8ef850b0fe20d4b8c1f11472e98d49d2dab8dab77",
+    "seed_cid": "d62b68c9dd2774777a28e3b42609ff2e543b7eb06e84a452ce314edeb2a05667",
+    "derived_image": "sha256:358e3427b9502dbb9a1401b3719ebc21dff75ced1df6db46fc5816d08ce3948c",
+    "ownership_nonce": "6d3536ed019646958ee26136e9a7fd1f"
+  },
+  "input_count": 18,
+  "inputs_unchanged": true,
+  "cleanup_confirmed": true,
+  "cleanup_scope": "Stopped original objects and successful exact rm returns; no post-delete absence inspect.",
+  "failure": "Controller expects fixed_install_mount_guard_and_exclusive_write while actual pinned harness reports fixed_python_namespace_owner_and_source_projection.",
+  "reviewer_missed_scope_assertion": true,
+  "old_independent_unused": true,
+  "no_retry_or_rewrite": true,
+  "new_execution_admitted": false
+}

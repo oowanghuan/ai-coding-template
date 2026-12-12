@@ -1,0 +1,473 @@
+{
+  "ledger": "6fc6f2302c1bc487bcccdde04d3c29f0e9d13b37",
+  "ledger_sha256": "5db02b363dee11d969abf1287494b369381094970bd7b1d08fb9c00cd1e68d1c",
+  "snapshot_sha256": "d23e64959163ae8c2559294334bb1f2a1bc7c1bb0c53f1102cdb32c21ee4681d",
+  "source": "bbdaf39d1874f8e7014a89ebe846fd99667dc66d",
+  "project": "oowanghuan/ai-coding-template",
+  "tasks": 32,
+  "distinct_checkpoints": 26,
+  "shared_checkpoint_groups": 5,
+  "wp303_rows": 28,
+  "evidence_references": 178,
+  "distinct_evidence_references": 172,
+  "records": [
+    {
+      "task": "issue15-exact-candidate",
+      "wp": "WP-004",
+      "checkpoint": "0e54bade5e82001127fcd5ff6f80fac43cc6f841",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [],
+      "criteria": 3,
+      "references": 2
+    },
+    {
+      "task": "issue15-natural-delivery",
+      "wp": "WP-004",
+      "checkpoint": "fa97be611f81ac6d9752ddc402f5936ddc40ad0f",
+      "declared": "blocked",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "issue15-exact-candidate"
+      ],
+      "linked_gaps": [
+        "goal-task-loop"
+      ],
+      "criteria": 3,
+      "references": 3
+    },
+    {
+      "task": "wp302-stopped-observer",
+      "wp": "WP-302",
+      "checkpoint": "734be77eed7aabc3dc270a5f78392e9e91b341e4",
+      "declared": "blocked",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [
+        "sealed-recovery"
+      ],
+      "criteria": 3,
+      "references": 1
+    },
+    {
+      "task": "wp303-native-first-delivery",
+      "wp": "WP-303",
+      "checkpoint": "a05b71f8fd3ed4aea01f6d2dad49fb9e66fe9925",
+      "declared": "blocked",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [
+        "native-lite-delivery",
+        "console-behavior"
+      ],
+      "criteria": 4,
+      "references": 52
+    },
+    {
+      "task": "wp303-document-export",
+      "wp": "WP-303",
+      "checkpoint": "9c10b0296610a7bb12e601c0139e5dbf4cb54756",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [],
+      "criteria": 2,
+      "references": 1
+    },
+    {
+      "task": "wp303-quality-handoff",
+      "wp": "WP-303",
+      "checkpoint": "dcc896f3240c89f35d5237e17831695deb750ef2",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-document-export"
+      ],
+      "linked_gaps": [],
+      "criteria": 4,
+      "references": 1
+    },
+    {
+      "task": "wp303-quality-cli",
+      "wp": "WP-303",
+      "checkpoint": "fa97be611f81ac6d9752ddc402f5936ddc40ad0f",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-quality-handoff"
+      ],
+      "linked_gaps": [],
+      "criteria": 3,
+      "references": 1
+    },
+    {
+      "task": "wp303-console-attention",
+      "wp": "WP-303",
+      "checkpoint": "22843b0bcab7b670dd4036a7afcc4b1709c58748",
+      "declared": "ready",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 8,
+      "references": 25
+    },
+    {
+      "task": "wp303-console-bridge-source",
+      "wp": "WP-303",
+      "checkpoint": "b7493558cde020ac1ba5ff6f486f4c0d2e660faf",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [],
+      "criteria": 3,
+      "references": 1
+    },
+    {
+      "task": "wp004-goal-reconciliation-source",
+      "wp": "WP-004",
+      "checkpoint": "30ce558ea4dbd726566135933037ae78fa3948a5",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [
+        "goal-task-loop"
+      ],
+      "criteria": 3,
+      "references": 2
+    },
+    {
+      "task": "wp303-bridge-deadline-source",
+      "wp": "WP-303",
+      "checkpoint": "c9bd60ff6c4434661947240590db4d31d769af89",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 2
+    },
+    {
+      "task": "wp303-bridge16-node-validation",
+      "wp": "WP-303",
+      "checkpoint": "70845f5e875a9ac2ad52d6fbc968c6040d9e03e3",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-bridge-deadline-source"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 4
+    },
+    {
+      "task": "wp303-browser-registration-runtime",
+      "wp": "WP-303",
+      "checkpoint": "97261f4311eb5be01e9539c315f96d95f20c2851",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-bridge16-node-validation"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 3
+    },
+    {
+      "task": "wp303-browser-finite-approval",
+      "wp": "WP-303",
+      "checkpoint": "e22d3123f3054e883baacb38d8f398ceff3ef204",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-browser-registration-runtime"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 4
+    },
+    {
+      "task": "wp303-worker-setup-preflight-source",
+      "wp": "WP-303",
+      "checkpoint": "040f6abb7509837915cfc2c4029da0d375588b20",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [],
+      "linked_gaps": [
+        "native-lite-delivery"
+      ],
+      "criteria": 3,
+      "references": 2
+    },
+    {
+      "task": "wp303-worker-setup-preflight-validation",
+      "wp": "WP-303",
+      "checkpoint": "47da35c9dfe0751b5789b435dbd2a78f25767e51",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-worker-setup-preflight-source"
+      ],
+      "linked_gaps": [
+        "native-lite-delivery"
+      ],
+      "criteria": 3,
+      "references": 3
+    },
+    {
+      "task": "wp303-linux-synthetic-execution-source",
+      "wp": "WP-303",
+      "checkpoint": "7b29053143dd470eb3aa09c785b3340a8d6e7ea2",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-worker-setup-preflight-validation"
+      ],
+      "linked_gaps": [
+        "native-lite-delivery",
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 2
+    },
+    {
+      "task": "wp303-assembled-console-browser",
+      "wp": "WP-303",
+      "checkpoint": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-synthetic-execution-source"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 5
+    },
+    {
+      "task": "wp303-live-resources-validation",
+      "wp": "WP-303",
+      "checkpoint": "be60a6be982986b38617d9d30ed3c25ef80713e8",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-assembled-console-browser"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 4
+    },
+    {
+      "task": "wp303-linux-quality-capsule-source",
+      "wp": "WP-303",
+      "checkpoint": "79cbaf447985f9fcedc9c97dcc7168e234c943de",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-quality-cli",
+        "wp303-linux-synthetic-execution-source"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 2
+    },
+    {
+      "task": "wp303-linux-quality-capsule-validation",
+      "wp": "WP-303",
+      "checkpoint": "79cbaf447985f9fcedc9c97dcc7168e234c943de",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-capsule-source"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 3
+    },
+    {
+      "task": "wp303-linux-quality-receipt-source",
+      "wp": "WP-303",
+      "checkpoint": "ac8ec7b0e99f862ca88eb6d326d072cc22796fe5",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-capsule-validation"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 5
+    },
+    {
+      "task": "wp303-linux-quality-receipt-validation",
+      "wp": "WP-303",
+      "checkpoint": "ac8ec7b0e99f862ca88eb6d326d072cc22796fe5",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-receipt-source"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 4
+    },
+    {
+      "task": "wp303-linux-quality-recorder-source",
+      "wp": "WP-303",
+      "checkpoint": "0003bbb43519a8c466fe8e01c68bbf436e7aa3ed",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-receipt-validation"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 5
+    },
+    {
+      "task": "wp303-linux-quality-recorder-validation",
+      "wp": "WP-303",
+      "checkpoint": "188189f7a3ba8a7374774b4dc9dd5b2a2b84995d",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-recorder-source"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 5
+    },
+    {
+      "task": "wp303-linux-quality-recorder-domain-preparation",
+      "wp": "WP-303",
+      "checkpoint": "9929efb1d264992f75299426b965f380d6430e14",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-recorder-validation"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 7
+    },
+    {
+      "task": "wp303-linux-quality-domain-contract-validation",
+      "wp": "WP-303",
+      "checkpoint": "9929efb1d264992f75299426b965f380d6430e14",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-recorder-domain-preparation"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 6
+    },
+    {
+      "task": "wp303-linux-quality-bootstrap-runtime",
+      "wp": "WP-303",
+      "checkpoint": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-domain-contract-validation",
+        "wp303-linux-docker-absence-source",
+        "wp303-linux-docker-absence-validation"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 5
+    },
+    {
+      "task": "wp303-linux-docker-absence-source",
+      "wp": "WP-303",
+      "checkpoint": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-domain-contract-validation"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 4
+    },
+    {
+      "task": "wp303-linux-docker-absence-validation",
+      "wp": "WP-303",
+      "checkpoint": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-docker-absence-source"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 5
+    },
+    {
+      "task": "wp303-linux-quality-prepare-case-admission-preparation",
+      "wp": "WP-303",
+      "checkpoint": "927b762f72ef9263b7d36d152b5fed407564654f",
+      "declared": "done",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-bootstrap-runtime"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 5
+    },
+    {
+      "task": "wp303-linux-quality-prepare-case-runtime",
+      "wp": "WP-303",
+      "checkpoint": "47d4aa9d585a4f0030eb9efbd3eaa4bc7fb3daba",
+      "declared": "blocked",
+      "owner": "Project Lead",
+      "direct_dependencies": [
+        "wp303-linux-quality-prepare-case-admission-preparation"
+      ],
+      "linked_gaps": [
+        "console-behavior"
+      ],
+      "criteria": 3,
+      "references": 4
+    }
+  ],
+  "scope": "Static source check. Each checkpoint resolved to a Git commit and each cited file to a blob at the ledger revision. No live state, content verdict, association beyond the ledger or independent execution implied."
+}

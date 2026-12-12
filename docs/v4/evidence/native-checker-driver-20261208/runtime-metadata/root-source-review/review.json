@@ -1,0 +1,24 @@
+{
+  "reviewer": "/root",
+  "decision": "GO_EXACT_METADATA_SOURCE_ONLY",
+  "source_sha256": "c68fc106fd9a84eb370281eb0046a4fc95401308a6548b7efb6a6d174410da78",
+  "scope": "two fixed library trees, two binary metadata paths and five prospective root stats; no regular file payload reads, execution, sockets or writes",
+  "bounds": {
+    "entries": 32768,
+    "seconds": 90,
+    "serialized_inventory_bytes": 8388608
+  },
+  "reviewed": [
+    "directory fd nofollow ancestor traversal",
+    "root-owned immutable file metadata checks",
+    "single-link file metadata, no regular-file open",
+    "two stat observations and directory set stability",
+    "prior hash is descriptive not new measurement",
+    "no runtime inventory/admission claimed"
+  ],
+  "candidate_execution": false,
+  "limitations": [
+    "Metadata does not establish payload identity or runtime admission.",
+    "Fixed sender separately reviewed before once-only SSH."
+  ]
+}

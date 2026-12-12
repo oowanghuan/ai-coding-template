@@ -1,0 +1,135 @@
+diff --git a/framework/lite/console_bootstrap.py b/framework/lite/console_bootstrap.py
+index fe178fe..e562091 100644
+--- a/framework/lite/console_bootstrap.py
++++ b/framework/lite/console_bootstrap.py
+@@ -580,6 +580,21 @@ class ConsoleBootstrap:
+                 expected_result_sha256=expected_result_sha256,recovery_review_sha256=recovery_review_sha256,
+                 worker_id=worker_id,session_id=session_id,actor=actor,lease_seconds=lease_seconds)
+ 
++    def configure_native_completion_observer(self, *, reader, observer, expected_result_sha256,
++                                            recovery_review_sha256, worker_id, session_id, actor, lease_seconds=600):
++        """Trusted fixed composition; never expose executor or observer via RPC."""
++        self._alive()
++        with self._mutex:
++            self._alive(); self._check_current()
++            if self._task_profile != PROFILE: raise ValueError('native profile required')
++            from framework.lite.native_check_result import NativeCheckResultReader
++            if type(reader) is not NativeCheckResultReader: raise ValueError('fixed native reader required')
++            if reader.output==self._directory or self._directory in reader.output.parents or reader.output in self._directory.parents:
++                raise ValueError('checker output cannot overlap bootstrap provenance')
++            return self._execution.configure_completion_observer(reader=reader,observer=observer,
++                expected_result_sha256=expected_result_sha256,recovery_review_sha256=recovery_review_sha256,
++                worker_id=worker_id,session_id=session_id,actor=actor,lease_seconds=lease_seconds)
++
+     def configure_fixture_execution(self, *, worker_id, session_id, actor, path, content, invoke,
+                                     lease_seconds=180, timeout=20):
+         """Trusted fixed fixture and admitted-launcher dependency, NEVER browser RPC.
+diff --git a/framework/lite/console_native.py b/framework/lite/console_native.py
+index e9997a2..a89accf 100644
+--- a/framework/lite/console_native.py
++++ b/framework/lite/console_native.py
+@@ -372,6 +372,47 @@ class ConsoleNativeExecution:
+         self.completion=NativeCompletion(self,**dependencies)
+         return self.status({'handle':self.inputs['handle']})
+ 
++    def configure_completion_observer(self, *, observer, reader, expected_result_sha256,
++                                      recovery_review_sha256, worker_id, session_id, actor, lease_seconds=600):
++        """Trusted composition using this controller's ALREADY bound executor.
++
++        No executor getter, new bind, invocation or observer call. A restored
++        controller must first recover its original executor through existing
++        status/capture reads. The supplied observer still needs independent
++        admission; its callable type and review pin establish no stop proof.
++        """
++        from framework.adapters.reconciliation import RecoveryController
++        from framework.lite.native_check_result import NativeCheckResultReader
++        require(not self._blocked and self.inputs is not None and self.executor is not None
++                and callable(observer) and type(reader) is NativeCheckResultReader
++                and self.capture_bridge is reader.bridge and reader.bridge.root==self.root)
++        self._shape()
++        original=self.inputs['observation'];flow=self._flow_inputs()
++        require(original is not None and original['attempt'] is not None and original['result'] is not None
++                and original['attempt']['flow_sha256']==fingerprint(flow)
++                and all(row['observed'] for row in (self.inputs.get('completion') or {}).get('steps',[])))
++        observed=self.store.inspect();state=observed['state'];project=state['snapshot']['project']
++        require(not observed['consistency_errors'] and state['store_id']==flow['binding']['store_id']
++                and not project['paused'] and project['budget']=='available')
++        wp=find(state['snapshot']['work_packages'],self.inputs['wp_id'])
++        grant=find(state['snapshot']['authorizations'],wp['authorization_ref'])
++        require(grant['state']=='granted' and timestamp(now())<timestamp(grant['expires_at']))
++        executor,record=self._record(state)  # Cached instance only: checked above.
++        request=original['attempt']
++        require(executor is self.executor and record['state']=='exited'
++                and type(record['exit_code']) is int and record['exit_code']==0
++                and record['invocation_id']==request['invocation_id']
++                and record['binding_sha256']==request['binding_sha256']
++                and record['intent_sha256']==request['invocation_intent_sha256']
++                and record['stdout_sha256']==request['stdout_sha256']
++                and record['stderr_sha256']==request['stderr_sha256'])
++        self.capture_bridge.replay(request=request,result=original['result'])
++        require(self.store.inspect()==observed)
++        return self.configure_completion(reader=reader,
++            recovery=RecoveryController(executor,observer=observer),expected_result_sha256=expected_result_sha256,
++            recovery_review_sha256=recovery_review_sha256,worker_id=worker_id,session_id=session_id,
++            actor=actor,lease_seconds=lease_seconds)
++
+     def configure_capture(self, bridge):
+         """Trusted dependency ingress only; no HTTP route or inferred admission."""
+         from framework.lite.native_capture import NativeCaptureBridge
+diff --git a/framework/lite/console_native_app.py b/framework/lite/console_native_app.py
+index 7b99128..198cd46 100644
+--- a/framework/lite/console_native_app.py
++++ b/framework/lite/console_native_app.py
+@@ -83,6 +83,13 @@ class NativeConsoleApp:
+     def close(self):
+         self._controller.close()
+ 
++    def configure_completion_observer(self, *, reader, observer, expected_result_sha256,
++                                      recovery_review_sha256, worker_id, session_id, actor, lease_seconds=600):
++        """Use the original internal executor; no new Worker or observer probe."""
++        return self._controller.configure_native_completion_observer(reader=reader,observer=observer,
++            expected_result_sha256=expected_result_sha256,recovery_review_sha256=recovery_review_sha256,
++            worker_id=worker_id,session_id=session_id,actor=actor,lease_seconds=lease_seconds)
++
+     def __enter__(self):
+         return self
+ 
+diff --git a/framework/lite/native_console.py b/framework/lite/native_console.py
+index 982f90a..e56c6ba 100644
+--- a/framework/lite/native_console.py
++++ b/framework/lite/native_console.py
+@@ -66,6 +66,16 @@ Stopping accepts does not prove that any Worker has stopped.
+     def serve_once(self, *, timeout_seconds=0.25):
+         return self.__session.serve_once(timeout_seconds=timeout_seconds)
+ 
++    def configure_completion_observer(self, *, reader, observer, expected_result_sha256,
++                                      recovery_review_sha256, worker_id, session_id, actor, lease_seconds=600):
++        """Trusted-only assembly under the same HTTP/controller lifetime lock."""
++        self.__session._alive()
++        with self.__session._mutex:
++            self.__session._alive()
++            return self.__session._controller.configure_completion_observer(reader=reader,observer=observer,
++                expected_result_sha256=expected_result_sha256,recovery_review_sha256=recovery_review_sha256,
++                worker_id=worker_id,session_id=session_id,actor=actor,lease_seconds=lease_seconds)
++
+     def serve(self, *, max_requests=64, deadline_seconds=60):
+         return self.__session.serve(max_requests=max_requests, deadline_seconds=deadline_seconds)
+ 
+diff --git a/framework/lite/native_user_service.py b/framework/lite/native_user_service.py
+index aec81b9..f1857d1 100644
+--- a/framework/lite/native_user_service.py
++++ b/framework/lite/native_user_service.py
+@@ -170,6 +170,13 @@ class UserServiceSession:
+         domain.require(type(timeout_seconds) in (int,float) and math.isfinite(timeout_seconds) and 0<timeout_seconds<=1)
+         left=domain.expiry(self._service['expires_at'])-time.time();domain.require(left>0)
+         return self._session.serve_once(timeout_seconds=min(timeout_seconds,left))
++
++    def configure_completion_observer(self, *, reader, observer, expected_result_sha256,
++                                      recovery_review_sha256, worker_id, session_id, actor, lease_seconds=600):
++        self._alive()
++        return self._session.configure_completion_observer(reader=reader,observer=observer,
++            expected_result_sha256=expected_result_sha256,recovery_review_sha256=recovery_review_sha256,
++            worker_id=worker_id,session_id=session_id,actor=actor,lease_seconds=lease_seconds)
+     def serve(self, *, max_requests=64, deadline_seconds=60):
+         self._alive()
+         domain.require(type(max_requests) is int and 1<=max_requests<=4096

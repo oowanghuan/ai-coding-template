@@ -1,0 +1,18 @@
+{
+  "format": "v4-management-registration-validation-lineage/1",
+  "prior_package_sha256": "b28e44f5f9d46bbbd5c54a55a33552f4da8b614ab475647d9ab35bc6a0ab37c1",
+  "prior_source_manifest_sha256": "17797fa9484c619b663b9a64b5ca333402d7718813fb2aef692f15c9a50e36cc",
+  "prior_author_journal_sha256": "67b1650899c27fa346ff2b775baa54ec5625cc295a797543fa89d6e8d88a48e3",
+  "prior_author_stdout_sha256": "7563913b519a07e01e02ba17ce62486593898a9d9cf8833fc24eb52806cdd759",
+  "prior_author_result": {
+    "unique_methods": 20,
+    "passed": 12,
+    "failed": 8,
+    "error": "comment_role_or_marker false refusal due to JSON field plus standalone marker counting",
+    "cleanup_confirmed": true,
+    "stopped_observed": true,
+    "independent_slot_used": false
+  },
+  "correction": "Count exactly one standalone marker at the fixed role/header position; JSON field value is data. Existing body negative method adds duplicate/fenced/quoted header cases. No suite expansion, no authority widening.",
+  "reviewer_omission": "Original static review did not identify the normal JSON-marker duplicate; preserved as a review miss, not erased."
+}

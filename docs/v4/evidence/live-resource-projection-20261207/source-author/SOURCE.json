@@ -1,0 +1,78 @@
+{
+  "format": "v4-live-resource-source-author/1",
+  "prepared_at": "2026-12-06T22:38:27.805654+00:00",
+  "status": "SOURCE_PREPARED_NOT_RUN",
+  "files": [
+    {
+      "path": "framework/lite/console_resources.py",
+      "sha256": "1928f35caadb23b20cf3840a20127b7fda3b052bba339e7301108cad4949aa40",
+      "bytes": 7917
+    },
+    {
+      "path": "framework/lite/console_bootstrap.py",
+      "sha256": "34d6712248c477750da035ca14c7ef7fc22de55c90ec68fa3b68f4fa9221e9e1",
+      "bytes": 28764
+    },
+    {
+      "path": "framework/lite/console_transport.py",
+      "sha256": "0f46cbecd8c6a88d3fbc85bd43b6b71a52df6203d8c687b511a2163b6adda566",
+      "bytes": 19860
+    },
+    {
+      "path": "apps/resource-console/app.js",
+      "sha256": "7dab07ba0fcc4d7f1302e46c5fbfeea46e349adfb08e15d602677b4d9aee3080",
+      "bytes": 15667
+    },
+    {
+      "path": "apps/resource-console/model.js",
+      "sha256": "cfbe9e8e0963195dd84bca8909b1272efd58be8b8d97e983a64bf64e0a7c2d61",
+      "bytes": 13310
+    },
+    {
+      "path": "apps/resource-console/local-bridge.js",
+      "sha256": "d2f51f102ddfbedf56567b98ad653e195f5221d761362a1f0327bceba911755a",
+      "bytes": 6691
+    },
+    {
+      "path": "apps/resource-console/index.html",
+      "sha256": "090b873e30cf6b92a3370dc1c82ea176618d8259df40aa14200a27d025e6c4d7",
+      "bytes": 11367
+    },
+    {
+      "path": "tests/console/test_resources.py",
+      "sha256": "2dacfb5ffa202689ac7dbf7535202c16421f1be44ff106f839750f1c7bc9589e",
+      "bytes": 9052
+    },
+    {
+      "path": "tests/console/live_resource_checks.js",
+      "sha256": "f721556749f7c1b600968403526b441f39499e8b3f06b8f5723393b9cb98df50",
+      "bytes": 8986
+    },
+    {
+      "path": "tests/console/console_checks.js",
+      "sha256": "83d5a1c42bd45d9af4c11885ae92d5bb873b31ef39ba9c3fc05bd4e859a70737",
+      "bytes": 11942
+    }
+  ],
+  "python_methods": [
+    "test_explicit_allowlist_counts_and_static_worker_unknown",
+    "test_existing_runtime_is_observed_without_deriving_admission",
+    "test_missing_facts_are_not_zero_or_clear",
+    "test_fixed_project_duplicate_and_primary_bounds_fail_closed",
+    "test_blocker_display_is_bounded_without_losing_total",
+    "test_transport_schema_refuses_extra_private_and_false_authority",
+    "test_exact_read_action_works_during_transport_unknown_without_latch_change",
+    "test_failed_read_and_invalid_payload_never_create_mutation_unknown",
+    "test_real_registration_visible_without_changing_original_store_or_inputs",
+    "test_authority_drift_between_reads_refuses_projection"
+  ],
+  "python_count": 10,
+  "javascript_cases": 12,
+  "previous_console_cases": 25,
+  "candidate_execution": false,
+  "candidate_import": false,
+  "validation": "host stdlib ast.parse only; JS source review, not syntax/runtime validation",
+  "scope": "fixed-project read-only resource-status + same-controller live display; no operation/grant/raw Store response; no change to original mutation request contracts",
+  "future_hosting_dependency": "next reviewed proxy revision READ allowlist needs resource-status; frozen hosting inputs unchanged",
+  "future_runtime": "separate exact non-author source/domain review, isolated Python/JS suites and actual native browser project/revision refresh assertions before enabling persisted website upgrade"
+}

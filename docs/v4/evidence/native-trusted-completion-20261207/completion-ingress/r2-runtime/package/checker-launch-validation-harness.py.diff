@@ -1,0 +1,56 @@
+--- <ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/protected-expense-checker-validation/inputs/checker-launch-validation-harness.py
++++ checker-launch-validation-harness.py-prepared
+@@ -1,4 +1,4 @@
+-"""58 fixed methods:17 protected-launch contracts,24 original checker and17 raw-result/capture regressions.
++"""56 fixed methods:12 trusted ingress,21 completion,15 native facade,8 user-service composition.
+ Actual owned Git/Store/checkpoints and fixed Python fixture. Checker.run produces
+ synthetic records with fake bwrap/tool observations; no real native/checker child.
+ """
+@@ -18,7 +18,7 @@
+ 
+ ROOT = Path('/input')
+ SOURCE = ROOT / "source"
+-SUITES = (('test_expense_checker_launcher', 'ExpenseCheckerLauncherTests', 'tests/quality/test_expense_checker_launcher.py'), ('test_expense_checker', 'ExpenseCheckerTests', 'tests/quality/test_expense_checker.py'), ('test_native_check_result', 'NativeCheckResultTests', 'tests/console/test_native_check_result.py'))
++SUITES = (('test_native_completion_ingress', 'NativeCompletionIngressTests', 'tests/console/test_native_completion_ingress.py'), ('test_native_completion', 'NativeCompletionTests', 'tests/console/test_native_completion.py'), ('test_native_console', 'NativeConsoleCompositionTests', 'tests/console/test_native_console.py'), ('test_native_user_service', 'NativeUserServiceCompositionTests', 'tests/console/test_native_user_service.py'))
+ 
+ LIMIT = 16384
+ TRACE_LIMIT = 24576
+@@ -130,11 +130,11 @@
+ 
+ 
+ def main():
+-    report = dict(format='v4-protected-expense-checker-validation/1', source_scope='fixed_protected_checker_launcher_and_original_capture_result',
++    report = dict(format='v4-native-completion-ingress-validation-r2/1', source_scope='trusted_original_executor_completion_ingress',
+         test_count=0, passed=0, failed=0, errors=0, skipped=0, expected_failures=0,
+         unexpected_successes=0, unit_cases=[], input_hashes_unchanged=False, cleanup_confirmed=False,
+         provider_live=False, browser_execution=False, http_execution=False, engineering_accepted=False,
+-        installation_performed=False, execution_admitted=False, linux_fixture_runner_execution=False, checker_transport="synthetic_launcher_kernel_and_checker_transport",
++        installation_performed=False, execution_admitted=False, linux_fixture_runner_execution=False, checker_transport="synthetic_service_kernel_checker_and_recovery_observer",
+         worker_execution_scope='fixed_capture_fixture_python', owned_process_regression_enabled=True, cgroup_effects=False, service_execution=False, dbus_execution=False, bwrap_execution=False, generic_worker_admitted=False,
+         real_checker_execution=False, collector_execution=False, gate_execution=False,
+         native_process_execution=False, proxy_socket_execution=False)
+@@ -143,13 +143,13 @@
+     try:
+         require(sys.platform == 'linux' and os.getpid() == 1 and sys.flags.isolated and sys.flags.dont_write_bytecode,
+                 'fixed_isolated_entry_required')
+-        require(len(sys.argv) == 2 and sys.argv[0] == '/input/checker-launch-validation-harness.py' and
++        require(len(sys.argv) == 2 and sys.argv[0] == '/input/completion-ingress-validation-harness.py' and
+                 re.fullmatch('[0-9a-f]{64}', sys.argv[1]), 'fixed_manifest_argument_required')
+         before = input_hashes(sys.argv[1])
+         tmp_before = set(os.listdir('/tmp'))
+         require(sorted(name for name in os.listdir('/proc') if name.isdigit()) == ['1'], 'unexpected_initial_process')
+         contract = json.loads((ROOT / 'suite-contract.json').read_bytes())
+-        require(contract['format'] == 'v4-protected-expense-checker-validation-suites/1' and
++        require(contract['format'] == 'v4-native-completion-ingress-validation-r2-suites/1' and
+                 [row['module'] for row in contract['suites']] == [row[0] for row in SUITES], 'fixed_suite_contract_required')
+         report['source_sha'] = contract['source_sha']
+         sys.path.insert(0, str(SOURCE))
+@@ -180,7 +180,7 @@
+             phase = 'fixed_suites'
+             result = Result(expected)
+             suite.run(result)
+-            require('framework.quality.expense_checker_launcher' in sys.modules and 'framework.lite.console_native_app' in sys.modules, 'fixed_module_loaded')
++            require('framework.lite.native_completion' in sys.modules and 'framework.lite.console_native_app' in sys.modules, 'fixed_module_loaded')
+             dependencies = json.loads((ROOT / 'dependency-contract.json').read_bytes())
+             site = Path(dependencies['site_root'])
+             origins = {}

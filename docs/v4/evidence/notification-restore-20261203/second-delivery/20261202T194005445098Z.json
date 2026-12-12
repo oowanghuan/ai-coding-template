@@ -1,0 +1,84 @@
+{
+  "run_id": "20261202T194005445098Z",
+  "started_at": "2026-12-02T19:40:05.445682+00:00",
+  "trigger": "com.ai-coding-template.v4.project-lead",
+  "status": "waiting",
+  "mode": "read_notify_and_reviewed_reply",
+  "runner_sha256": "1a864763d010c9452caab186d653e276ab1797e8d417f30140afac32b8a5e514",
+  "notification_bridge_sha256": "6b272a3663488ec38085406ceae88162f0642847f54309314c896665fea329b2",
+  "processed": 0,
+  "waiting": [
+    {
+      "key": "v4-pl:7356483811:8fc1a864f123085b609524486a54e1b47972ae44",
+      "reason": "Await Project Lead handling; candidate execution remains isolated",
+      "notification": {
+        "state": "queued",
+        "reason": "only this event may be queued; other entries take precedence"
+      }
+    },
+    {
+      "key": "v4-pl:7356498747:abe5705e8b6b045d3b0e21c2b8354885b840c315",
+      "reason": "Await Project Lead handling; candidate execution remains isolated",
+      "notification": {
+        "state": "awaiting_model_ack",
+        "delivery_state": "accepted",
+        "client_id": "6184c29f-4dfc-56b8-9db8-2c61a11971c2",
+        "reason": "native acceptance/history is not model acknowledgement"
+      }
+    },
+    {
+      "continuation": {
+        "state": "deferred",
+        "reason": "Advisor/Owner events first"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "step": "identity_verified",
+      "at": "2026-12-02T19:40:05.942716+00:00"
+    },
+    {
+      "step": "issue_read",
+      "at": "2026-12-02T19:40:06.552508+00:00"
+    },
+    {
+      "step": "pending_selected",
+      "at": "2026-12-02T19:40:08.160674+00:00"
+    },
+    {
+      "step": "remote_head_verified",
+      "at": "2026-12-02T19:40:09.101924+00:00"
+    },
+    {
+      "step": "journals_reconciled",
+      "at": "2026-12-02T19:40:09.113360+00:00"
+    },
+    {
+      "step": "session_notification_checked",
+      "at": "2026-12-02T19:40:09.260374+00:00"
+    },
+    {
+      "step": "session_notification_checked",
+      "at": "2026-12-02T19:40:09.269256+00:00"
+    },
+    {
+      "step": "continuation_checked",
+      "at": "2026-12-02T19:40:09.272037+00:00"
+    },
+    {
+      "step": "complete",
+      "at": "2026-12-02T19:40:09.273315+00:00"
+    }
+  ],
+  "last_successful_step": "complete",
+  "comments_read": 134,
+  "pending": 2,
+  "owner_decisions_seen": 2,
+  "remote_head": "1fbe382a2ffce858f15ba1769e3068054e589f96",
+  "continuation": {
+    "state": "deferred",
+    "reason": "Advisor/Owner events first"
+  },
+  "finished_at": "2026-12-02T19:40:09.274603+00:00"
+}

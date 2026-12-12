@@ -1,0 +1,57 @@
+{
+  "decision": "POSITIVE_FAILED_PRESERVED_NO_LATER_PHASE_ADMISSION",
+  "stdout_sha256": "a8834e7522e1a9ff5e9e75246446894a34e0f7caa6bef705fdc8d2877cd10c8c",
+  "packet_sha256": "273d69d51f1f208879d17f058592c422596292cbf941d19583b504ddb4ab49e6",
+  "sender_result_sha256": "3bc20876d5e90a49cf55de4abdc4389740217bbd27c0ee1a721b1839be9a62a1",
+  "original_records": 31,
+  "original_record_bytes": 41920,
+  "outer_launcher": {
+    "pid": 15469,
+    "namespace_init_pid": 15471,
+    "namespace_init_start_ticks": 9085060,
+    "process_exit": 0,
+    "eof": true,
+    "reaped": true,
+    "namespace_init_absent": true,
+    "input_hashes_unchanged": true
+  },
+  "inner_first_case": {
+    "case_id": "ordinary_and_negative",
+    "bwrap_exit": 1,
+    "stdout_bytes": 0,
+    "stderr_bytes": 210,
+    "stderr_sha256": "0cbac915c0ef2eecb93813c165d1a26c50c871d181752e5e55460df7989febef",
+    "bwrap_status_bytes": 0,
+    "status": "unverifiable",
+    "checker_report_status": "incomplete",
+    "reported_total": 6,
+    "observed_cases": 1,
+    "passed": 0
+  },
+  "manager": {
+    "state": "unknown",
+    "passed": false,
+    "failure": "ValueError",
+    "input_hashes_unchanged": false,
+    "reaped": true,
+    "eof": true,
+    "cleanup_errors": [],
+    "cleanup_intervention": false
+  },
+  "cause": {
+    "known": "Inner bwrap failed before child/status emission; upstream matching diagnostic is the unprivileged CLONE_NEWUSER EPERM branch. Actual installed distro build/source relationship and kernel denial provenance require separate evidence.",
+    "not_proven": [
+      "cap-drop ALL causation",
+      "active AppArmor profile and transition on this machine",
+      "sysctl prohibition",
+      "full native source writer fence"
+    ],
+    "static_hypothesis": "The official AppArmor bwrap profile stacks child executions into unpriv_bwrap and explicitly denies capabilities. This is a plausible nested-only denial, not an observation of the target host."
+  },
+  "forbidden_inference": "Outer namespace completion is not success of the nested checker or full native delivery.",
+  "old_slots_preserved": true,
+  "gate_eof_not_run": true,
+  "parent_death_not_run": true,
+  "runtime_admission": false,
+  "candidate_execution_by_reviewer": false
+}

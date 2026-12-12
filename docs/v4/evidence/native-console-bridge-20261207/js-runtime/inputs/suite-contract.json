@@ -1,0 +1,73 @@
+{
+  "format": "v4-native-console-js-suites/1",
+  "suites": [
+    {
+      "id": "flow",
+      "entry": "flow_checks.js",
+      "receipts": {
+        "flow_checks": 20
+      }
+    },
+    {
+      "id": "bridge",
+      "entry": "bridge_checks.js",
+      "receipts": {
+        "bridge_checks": 16
+      }
+    },
+    {
+      "id": "execution",
+      "entry": "execution_checks.js",
+      "receipts": {
+        "execution_checks": 8
+      }
+    },
+    {
+      "id": "quality",
+      "entry": "quality_checks.js",
+      "receipts": {
+        "quality_checks": 8
+      }
+    },
+    {
+      "id": "native",
+      "entry": "native_checks.js",
+      "receipts": {
+        "native_checks": 20
+      }
+    },
+    {
+      "id": "resources",
+      "entry": "live_resource_checks.js",
+      "receipts": {
+        "console_checks": 25,
+        "live_resource_checks": 12
+      }
+    },
+    {
+      "id": "native-resources",
+      "entry": "native_resource_checks.js",
+      "receipts": {
+        "console_checks": 25,
+        "native_resource_checks": 8
+      }
+    }
+  ],
+  "unique_receipts": {
+    "flow_checks": 20,
+    "bridge_checks": 16,
+    "execution_checks": 8,
+    "quality_checks": 8,
+    "native_checks": 20,
+    "console_checks": 25,
+    "live_resource_checks": 12,
+    "native_resource_checks": 8
+  },
+  "new_unique_count": 28,
+  "old_unique_count": 89,
+  "unique_total": 117,
+  "evaluation_total": 142,
+  "repeated_baseline": 25,
+  "source_parent": "45954816cc67f5a288667c2219acf5816c5a5c44",
+  "source_commit_binding_pending": true
+}

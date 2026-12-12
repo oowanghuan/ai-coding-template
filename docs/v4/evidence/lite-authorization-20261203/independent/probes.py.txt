@@ -1,0 +1,103 @@
+import copy
+from unittest.mock import patch
+import test_task_authorization as authorization_fixture
+import test_task_registration as registration_fixture
+from framework.local import task_authorization
+from framework.local.storage import atomic_json
+
+class IndependentAuthorizationTests(unittest.TestCase):
+    setUp = authorization_fixture.AuthorizationTests.setUp
+    state = authorization_fixture.AuthorizationTests.state
+    reset_before = authorization_fixture.AuthorizationTests.reset_before
+    request = authorization_fixture.AuthorizationTests.request
+    authorize = authorization_fixture.AuthorizationTests.authorize
+    unchanged = authorization_fixture.AuthorizationTests.unchanged
+
+    def test_replay_after_revocation_and_pause_preserves_restrictions(self):
+        request = self.request()
+        first = self.authorize(request)
+        state = self.state()
+        state['snapshot']['authorizations'][-1]['state'] = 'revoked'
+        state['snapshot']['project']['paused'] = True
+        atomic_json(self.state_path, state)
+        original = self.state_path.read_bytes()
+        with patch.object(task_authorization, 'authorize_document', side_effect=AssertionError('replay must not grant')):
+            replay = self.authorize(request, revision=0)
+        self.assertTrue(replay['replayed'])
+        self.assertEqual(replay['operation'], first['operation'])
+        self.assertEqual(original, self.state_path.read_bytes())
+        self.assertEqual(self.state()['snapshot']['authorizations'][-1]['state'], 'revoked')
+
+    def race(self, changed_intent):
+        request = self.request()
+        before = self.state()
+        rival = copy.deepcopy(request)
+        if changed_intent:
+            rival['decision_ref'] = 'fixture-owner-decision:different-intent'
+        original = task_authorization.check_sources
+        nested = []
+        entered = [False]
+        def check(*args, **kwargs):
+            original(*args, **kwargs)
+            if not entered[0]:
+                entered[0] = True
+                nested.append(self.authorize(rival))
+        with patch.object(task_authorization, 'check_sources', check):
+            if changed_intent:
+                with self.assertRaisesRegex(ValueError, 'different intent'):
+                    self.authorize(request)
+            else:
+                self.assertTrue(self.authorize(request)['replayed'])
+        after = self.state()
+        self.assertEqual(len(nested), 1)
+        self.assertEqual(after['revision'], before['revision'] + 1)
+        self.assertEqual(len(after['snapshot']['authorizations']), 1)
+        self.assertEqual(after['operations']['authorize'], nested[0]['operation'])
+        self.assertEqual(after['snapshot']['authorizations'][0]['decision_ref'], rival['decision_ref'])
+
+    def test_same_operation_real_reentry_commits_one_grant(self):
+        self.race(False)
+
+    def test_competing_intent_preserves_winning_grant(self):
+        self.race(True)
+
+    def test_late_hardlink_during_final_source_pass_is_rejected(self):
+        request = self.request()
+        original = task_authorization.check_sources
+        calls = [0]
+        def check(*args, **kwargs):
+            calls[0] += 1
+            if calls[0] == 2:
+                os.link(self.root / 'docs/welcome.md', self.root / 'docs/alias.md')
+            return original(*args, **kwargs)
+        with patch.object(task_authorization, 'check_sources', check), self.assertRaisesRegex(ValueError, 'scope changed'):
+            self.authorize(request)
+        self.unchanged()
+
+    def test_unknown_other_task_after_registration_blocks_overlap(self):
+        registration_fixture.RegistrationTests.seed_unknown(self)
+        self.host = 'host-fixture'
+        before = self.state_path.read_bytes()
+        with self.assertRaisesRegex(ValueError, 'unresolved scope'):
+            self.authorize()
+        self.assertEqual(before, self.state_path.read_bytes())
+
+    def test_unknown_other_scope_is_not_resolved_by_authorization(self):
+        registration_fixture.RegistrationTests.seed_unknown(self)
+        self.host = 'host-fixture'
+        state = self.state()
+        state['snapshot']['work_packages'][0]['allowed_paths'] = ['docs/old/']
+        state['snapshot']['assignments'][0]['allowed_paths'] = ['docs/old/']
+        atomic_json(self.state_path, state)
+        before = self.state()
+        self.authorize()
+        after = self.state()
+        self.assertEqual(before['workspaces'], after['workspaces'])
+        self.assertEqual(before['snapshot']['assignments'], after['snapshot']['assignments'])
+        self.assertEqual(before['snapshot']['work_packages'][0], after['snapshot']['work_packages'][0])
+        self.assertEqual(len(after['snapshot']['authorizations']), len(before['snapshot']['authorizations']) + 1)
+        self.assertEqual(after['snapshot']['authorizations'][0], before['snapshot']['authorizations'][0])
+
+independent = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(IndependentAuthorizationTests))
+print(json.dumps({'independent_run': independent.testsRun, 'failures': len(independent.failures), 'errors': len(independent.errors), 'skipped': len(independent.skipped)}), flush=True)
+raise SystemExit(0 if r.wasSuccessful() and independent.wasSuccessful() else 1)

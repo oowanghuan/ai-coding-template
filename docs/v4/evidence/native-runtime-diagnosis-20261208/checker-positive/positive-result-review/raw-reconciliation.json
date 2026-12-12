@@ -1,0 +1,213 @@
+{
+  "slot": "positive",
+  "sender_result_sha256": "3bc20876d5e90a49cf55de4abdc4389740217bbd27c0ee1a721b1839be9a62a1",
+  "stdout_sha256": "a8834e7522e1a9ff5e9e75246446894a34e0f7caa6bef705fdc8d2877cd10c8c",
+  "packet_sha256": "273d69d51f1f208879d17f058592c422596292cbf941d19583b504ddb4ab49e6",
+  "facts": {
+    "sender_state": "returned",
+    "sender_exit_code": 2,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "sender_output_truncated": false,
+    "sender_cleanup_errors": [],
+    "phase": {
+      "cleanup_errors": [],
+      "cleanup_intervention": false,
+      "engineering_accepted": false,
+      "error_type": "ValueError",
+      "export_errors": [],
+      "exported_bytes": 41920,
+      "exported_files": 31,
+      "finished_at": "2026-12-07T18:49:06.002171+00:00",
+      "format": "fixed-checker-phase-result/1",
+      "manager_exit_code": 2,
+      "manager_pid": 15468,
+      "manager_start_ticks": 9084979,
+      "output_truncated": false,
+      "packet_sha256": "273d69d51f1f208879d17f058592c422596292cbf941d19583b504ddb4ab49e6",
+      "passed": false,
+      "reaped": true,
+      "runtime_admission": false,
+      "slot": "positive",
+      "source_writer_stop_verified": false,
+      "state": "unknown",
+      "stderr_eof": true,
+      "stderr_observed_bytes": 0,
+      "stderr_retained_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_eof": true,
+      "stdout_observed_bytes": 165,
+      "stdout_retained_bytes": 165,
+      "stdout_sha256": "a2d19ef299b97c0a7eb50420c502f0bb4fd63362b9852f1d00017f57a48ae885"
+    },
+    "manager": {
+      "automatic_namespace_absent": false,
+      "child": null,
+      "cleanup_errors": [],
+      "cleanup_intervention": false,
+      "engineering_accepted": false,
+      "eof": true,
+      "execution_admitted": false,
+      "failure": "ValueError",
+      "format": "protected-checker-canary-result/1",
+      "input_hashes_unchanged": false,
+      "passed": false,
+      "process_exit_code": 0,
+      "production_root_activated": false,
+      "reaped": true,
+      "registration_sha256": "330378af65947d656eea0d40a2f4458568740c04c4ae9c0721f0209249cac47d",
+      "slot": "positive",
+      "source_writer_stop_verified": false,
+      "state": "unknown",
+      "streams": {
+        "status": {
+          "observed_size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0,
+          "truncated": false
+        },
+        "stderr": {
+          "observed_size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0,
+          "truncated": false
+        },
+        "stdout": {
+          "observed_size": 257,
+          "sha256": "a317d46960779ba544dfbbff226a43fd7acb47ef5fb618613ecbfc14d542eb80",
+          "size": 257,
+          "truncated": false
+        }
+      }
+    },
+    "original_hashes": {
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-20261207/control/external-review.json": {
+        "sha256": "17b31abbbd29ba0bc0421c20e4a945ba6dae4e8f04b33ffea47a8f8bf52437c9",
+        "size": 5968
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-20261207/control/positive.json": {
+        "sha256": "330378af65947d656eea0d40a2f4458568740c04c4ae9c0721f0209249cac47d",
+        "size": 571
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-20261207/phase-positive-intent.json": {
+        "sha256": "3f1515adf51dcdf0fcc78160d2c9b795900a0921ae59f09d9746534e7e0fb422",
+        "size": 11667
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-20261207/phase-positive-process.json": {
+        "sha256": "d732d1a8d57c7cdd6bf2cc28312c9c47345c77320354ef9be262ed370f6855e2",
+        "size": 249
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-20261207/phase-positive-stderr.log": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-20261207/phase-positive-stdout.log": {
+        "sha256": "a2d19ef299b97c0a7eb50420c502f0bb4fd63362b9852f1d00017f57a48ae885",
+        "size": 165
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-20261207/runs/positive/intent.json": {
+        "sha256": "3b3dccf9ae5c1c408655835931b1563c8e58e61fb891040690bac95a437db3e1",
+        "size": 760
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-20261207/runs/positive/process-intent.json": {
+        "sha256": "673ef84dd1a2cda7f9fdad05a9d7df45dc2d27e95a56ee11fcad7bc50ac737b1",
+        "size": 242
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-20261207/runs/positive/process-observed.json": {
+        "sha256": "9516bb2c048ea3d4f28b91b06f065f8798fadb9fc2353083c980d689342210c7",
+        "size": 35
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-20261207/runs/positive/result.json": {
+        "sha256": "a9885bfbdc621be3c32a1ca2fbebd71733b3564d1ea4b7af512273404ace9874",
+        "size": 922
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-20261207/runs/positive/status": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-20261207/runs/positive/stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-20261207/runs/positive/stdout": {
+        "sha256": "a317d46960779ba544dfbbff226a43fd7acb47ef5fb618613ecbfc14d542eb80",
+        "size": 257
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/control/checker-review.json": {
+        "sha256": "17b31abbbd29ba0bc0421c20e4a945ba6dae4e8f04b33ffea47a8f8bf52437c9",
+        "size": 5968
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/control/launch.json": {
+        "sha256": "de739eb6f1af9d1588f650796a84fa0b4c8b7fe8235b4225a427b3d802c1ce08",
+        "size": 1611
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/launch-intent.json": {
+        "sha256": "3f2b4b230c6493380b37a4ab8ad2f8ecc28581a6c37212e8e5d5d5d3cbfec1ec",
+        "size": 1775
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/launch-result.json": {
+        "sha256": "bf5f7dbc6dd8e4ad5006512f7d11b3c9ee04499a870535ed4b883de227dd810e",
+        "size": 1283
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/output/expense-check/intent.json": {
+        "sha256": "0a6d9a9cd617dc48842ccc3e9049a461b32a9d953989a4af17b0b5ed9d0f8fc6",
+        "size": 1744
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/output/expense-check/ordinary_and_negative/bwrap-status": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/output/expense-check/ordinary_and_negative/input.csv": {
+        "sha256": "294534dffd4b08240307c8d8414401a89c2fc3b9d2320dea1891ddefa2cb7a3d",
+        "size": 50
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/output/expense-check/ordinary_and_negative/intent.json": {
+        "sha256": "267302b2ba0ef72d4b7d00988fa27c6b9517eb365d960ba53d04e8d073c2dbc0",
+        "size": 1221
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/output/expense-check/ordinary_and_negative/stderr": {
+        "sha256": "0cbac915c0ef2eecb93813c165d1a26c50c871d181752e5e55460df7989febef",
+        "size": 210
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/output/expense-check/ordinary_and_negative/stdout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/output/expense-check/ordinary_and_negative/terminal.json": {
+        "sha256": "079a905dfd3bdf3266072a10eeac5e4d33779b758a41c16c4a4fb8ad155c0949",
+        "size": 689
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/output/expense-check/result.json": {
+        "sha256": "ecba5e626016a8f9f01ef9363729f9c168f7c71135ee1d2483efd26d9cd73588",
+        "size": 2422
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/records/namespace-observed.json": {
+        "sha256": "1b0d00e7b33428024ff8c750c86cdc44daf9307ce9c805321cbafb008aeb6d55",
+        "size": 184
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/records/process-intent.json": {
+        "sha256": "ea77de66e897702d6e3041bd1ae3630d5cc6441c2c55aefe4daf7ae047c175e1",
+        "size": 3315
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/records/release-intent.json": {
+        "sha256": "97227c5b5d8efffc313a04b2511f0e7810307ebdcb3f8dde363fac0bac8b7942",
+        "size": 276
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/records/status": {
+        "sha256": "b2fb2c947c645680b2542675d39c199735f120fd54616ab76c2da0eb3b9c58d8",
+        "size": 219
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/records/stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207/records/stdout": {
+        "sha256": "84e5d99118e9b2e658b1ff7c1aedcc1f945cf57b6e6739b543b509edf03601aa",
+        "size": 117
+      }
+    }
+  },
+  "source_writer_stop_verified": false,
+  "production_runtime_admission": false,
+  "candidate_imported": false
+}

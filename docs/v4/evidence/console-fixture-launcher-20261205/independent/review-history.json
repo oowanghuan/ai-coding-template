@@ -1,0 +1,23 @@
+{
+  "method": "Static source traces only; no reproduced behavioral failures",
+  "findings": [
+    {
+      "id": "LAUNCHER-BROWSER-R1",
+      "initial": "Two native browser refresh helpers expected describe/nested flow instead of actual bound-page status/flat authorization; response arrival can precede final DOM.",
+      "resolution": "Match status/flat authorization, wait frontend busy completion, reject visible errors and assert original operation/export/quality DOM.",
+      "status": "closed_in_exact_source"
+    },
+    {
+      "id": "LAUNCHER-TEST-R2",
+      "initial": "Fake original provenance omitted the handle/registration fields read by execution enabling.",
+      "resolution": "Fake now supplies the matching minimal original registration shape; product checks not weakened.",
+      "status": "closed_in_exact_source"
+    }
+  ],
+  "other_reviewed_refinements": [
+    "Truthy boundary exit cannot hide body exception",
+    "Trusted quality bytes/requests/pins forward through original signature only",
+    "Third browser stage accurately documented as requesting actual fixed runner under future admission"
+  ],
+  "early_unfrozen_notes_kept_private": true
+}

@@ -1,0 +1,36 @@
+{
+  "controller_sha256": "1259e9f5216de0071d5e8e065cca4e4678fbd174863506fc8df755e1ace90b33",
+  "decision": "GO_EXACT_ISOLATED_32_METHODS_ONLY",
+  "format": "v4-predicate-r2-preexecution-review/1",
+  "input_manifest_sha256": "c2849e869ed5d6b5d591120a4be12b377202295b24ed69bc3733140f99e80ed1",
+  "native_runtime_admitted": false,
+  "original_failure_retained": {
+    "change": "Import the original already-frozen policy module inside all11 active effect backstops, check exact path/hash; retain final loaded-module verification",
+    "executed": false,
+    "new_slots": "author and conditional independent under explicit R2 path",
+    "original_controller_sha256": "4b0060e0426c66f3f69e0f7767b0fce0d8fba14cfc4814196002a0dffed442f9",
+    "original_independent_unused": true,
+    "original_inner_cleanup": true,
+    "original_journal_sha256": "a2e90e25450c99526a20f7ccfba764411133e2952e918550823f48bbfe242a30",
+    "original_outcome": "32 methods passed, harness fixed_policy_module_loaded failed; overall not passed",
+    "original_outer_cleanup": true,
+    "original_package_manifest_sha256": "b6dc297b4f79d48f8f7a9ed2a0572b690460c31b6f971b0b5203c6ad2ca639d9",
+    "original_result_raw_sha256": "34dcddb817edda06e8992dc4dafa5c790aa866b721eb3506cb6b03c092fcd7c5",
+    "product_source_changed": false,
+    "selectors_changed": false
+  },
+  "package_manifest_sha256": "cd9f27f89921c3067bdb101e0f8c3667f087dc3cfee27818e3df52128cca158f",
+  "prior_review_sha256": "accbcf075af74ccdccce5a8d3b83c38bfc18f168df668646ffbed3e5cae4059a",
+  "reviewed": [
+    "explicit pinned policy import inside all11 effect backstops, origin/hash verified",
+    "all candidate source bytes identical to prior;32 selectors unchanged",
+    "actual3diff only import and fixed R2 transport labels/pins",
+    "same47check118dependency cached isolated domain;no native effects"
+  ],
+  "reviewed_at": "2026-12-07T19:36:27.471153+00:00",
+  "reviewer": "/root",
+  "roles": [
+    "author",
+    "independent"
+  ]
+}

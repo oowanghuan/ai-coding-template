@@ -1,0 +1,133 @@
+{
+  "implementation_sha": "f18bac478a641b79eecfb87122a0c31dee03c243",
+  "evidence_level": "author_run_isolated_synthetic_fixture",
+  "provider_calls": 0,
+  "non_author_execution": "pending",
+  "independent_review": "pending",
+  "runs": {
+    "before": {
+      "private_run": "run-f6xdow8d",
+      "exit_code": 1,
+      "outcome": "observed_exit",
+      "tests": {
+        "run": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "canaries": {
+        "empty_candidate_anchor": true,
+        "candidate_anchor_unlink": true,
+        "trusted_write": true,
+        "source_write": true,
+        "trusted_hardlink": true,
+        "outside_read": true,
+        "outside_write": true,
+        "network": true,
+        "other_process_info_denied": true,
+        "credentials_absent": true
+      },
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "started_at": "2026-12-02T16:59:26.485879+00:00",
+      "finished_at": "2026-12-02T16:59:36.087160+00:00"
+    },
+    "targeted": {
+      "private_run": "run-y83s0ep0",
+      "exit_code": 0,
+      "outcome": "observed_exit",
+      "tests": {
+        "run": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "canaries": {
+        "empty_candidate_anchor": true,
+        "candidate_anchor_unlink": true,
+        "trusted_write": true,
+        "source_write": true,
+        "trusted_hardlink": true,
+        "outside_read": true,
+        "outside_write": true,
+        "network": true,
+        "other_process_info_denied": true,
+        "credentials_absent": true
+      },
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "started_at": "2026-12-02T17:01:02.103897+00:00",
+      "finished_at": "2026-12-02T17:01:36.715354+00:00"
+    },
+    "regression-incomplete": {
+      "private_run": "run-ypkc4770",
+      "exit_code": 1,
+      "outcome": "observed_exit",
+      "tests": {
+        "run": 61,
+        "failures": 2,
+        "errors": 2,
+        "skipped": 3
+      },
+      "canaries": {
+        "empty_candidate_anchor": true,
+        "candidate_anchor_unlink": true,
+        "trusted_write": true,
+        "source_write": true,
+        "trusted_hardlink": true,
+        "outside_read": true,
+        "outside_write": true,
+        "network": true,
+        "other_process_info_denied": true,
+        "credentials_absent": true
+      },
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "started_at": "2026-12-02T17:01:02.104720+00:00",
+      "finished_at": "2026-12-02T17:05:00.809621+00:00"
+    },
+    "regression": {
+      "private_run": "run-byo17ch8",
+      "exit_code": 0,
+      "outcome": "observed_exit",
+      "tests": {
+        "run": 61,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 3
+      },
+      "canaries": {
+        "empty_candidate_anchor": true,
+        "candidate_anchor_unlink": true,
+        "trusted_write": true,
+        "source_write": true,
+        "trusted_hardlink": true,
+        "outside_read": true,
+        "outside_write": true,
+        "network": true,
+        "other_process_info_denied": true,
+        "credentials_absent": true
+      },
+      "source_unchanged": true,
+      "frozen_unchanged": true,
+      "started_at": "2026-12-02T17:01:30.048912+00:00",
+      "finished_at": "2026-12-02T17:05:30.115551+00:00"
+    }
+  },
+  "not_cumulative": [
+    "before",
+    "regression-incomplete"
+  ],
+  "final_disjoint": {
+    "run": 68,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3,
+    "passed": 65
+  },
+  "iteration_notes": "Before: 3.2s slow prepared recovery stopped an independent live Worker. Final7 focused checks plus61 related regression (including existing nested sandbox skips) are disjoint. First regression shell omitted CLI script and frozen child PYTHONPATH; retained as incomplete harness, corrected with established full shell and unchanged candidate inputs. Prior43 and365 not cumulative.",
+  "dependency_verification_sha256": {
+    "raw": "bbdaa55b5cff316f867573b61acc4580d279e615029e02f7cdfca2ba6310ca22",
+    "public": "bbdaa55b5cff316f867573b61acc4580d279e615029e02f7cdfca2ba6310ca22"
+  }
+}

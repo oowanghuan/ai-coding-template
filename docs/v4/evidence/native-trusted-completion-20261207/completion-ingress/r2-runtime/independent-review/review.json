@@ -1,0 +1,54 @@
+{
+  "format": "v4-independent-preexecution-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "GO_EXACT_AUTHOR_ONCE_CONDITIONAL_INDEPENDENT",
+  "created_at": "2026-12-07T16:52:35.152776+00:00",
+  "source_commit": "77de25a32da7c4f906cc8620e3d4bf331c729a83",
+  "pins": {
+    "run-tests.py": "6210e3a1fcde5281944920f61c51e21c395309411ec813ce6b26f914bbacf5a4",
+    "inputs/input-manifest.json": "d4e4ae22be8aea3c3494b18df954a6fc57658c25107ae48ed8d1984062f8cae2",
+    "inputs/completion-ingress-validation-harness.py": "1a10bad3a059f4ede40dc441249bd2bc1b9192e3c532210ecfe1b705694b87f9",
+    "inputs/container-preflight.py": "bcc363b0980570a4937a2a00d93158f5ba843f19ed678c5c0d28efa25c29643f",
+    "inputs/dependency-contract.json": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+    "inputs/suite-contract.json": "5f41d59ff99ec89942c1add81612a6ec313e35c051329cb41fc2563aa09de779",
+    "SOURCE-BINDING.json": "9844ce1ce693405c3eeb8f54bbccd4ca84fdc563693296e17ea95d2ec758a0e8",
+    "PACKAGE-MANIFEST.json": "ce263c711d557ec706859d866743cdcc4b427f3fe95b49cb3e4e7447c1c03373"
+  },
+  "case_count": 56,
+  "groups": {
+    "NativeCompletionIngressTests": 12,
+    "NativeCompletionTests": 21,
+    "NativeConsoleCompositionTests": 15,
+    "NativeUserServiceCompositionTests": 8
+  },
+  "payload_files": 80,
+  "git_files": 75,
+  "author_argv": [
+    "/usr/bin/env",
+    "-i",
+    "PATH=/usr/bin:/bin:/usr/sbin:/sbin",
+    "HOME=<ACCOUNT_HOME>",
+    "LANG=C",
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-S",
+    "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-completion-ingress-validation-r2/run-tests.py",
+    "author"
+  ],
+  "independent_condition": "Root author handoff and full original raw/pins/identities/outcomes/cleanup reconciliation before independent once. Drift, failure or unknown stops without retry.",
+  "candidate_imported": false,
+  "candidate_executed": false,
+  "daemon_called_by_reviewer": false,
+  "old_54_slots_unused": true,
+  "role_slots_unused": true,
+  "scope": "Only exact cached outer Docker controller; owned temporary Git/Store/fixed Python capture fixtures inside isolated nonroot read-only network-none container. All service/kernel/checker/strong observer/listener transport fake.",
+  "boundary_reference": "Exact unchanged protected-expense-checker-validation reviewed shell: 1CPU/512MiB/64PIDs/tmp128MiB/shm64MiB/180s attach, no host mount/port/credentials, no install/pull, preflight before imports.",
+  "limitations": [
+    "47 prior actual checks expected, must be actually observed in this new run;118cached dependency hashes.",
+    "No actual Ubuntu service/cgroup/checker/provider/browser or engineering acceptance.",
+    "Cleanup confirms original-identity stopped/removal returns, not post-delete absence.",
+    "Old54package retained NOT_RUN; new56 is not a retry of an unknown runtime."
+  ],
+  "findings": []
+}

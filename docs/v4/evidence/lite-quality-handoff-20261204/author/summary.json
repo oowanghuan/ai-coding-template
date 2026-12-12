@@ -1,0 +1,60 @@
+{
+  "source_commit": "dcc896f3240c89f35d5237e17831695deb750ef2",
+  "unit_tests": {
+    "run": 9,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "existing_gate_negative_fixture_tests": {
+    "run": 2,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "actual_gates": {
+    "negative": {
+      "status": "failed",
+      "reasons": [
+        "case:document-acceptance:observed-check-failed"
+      ],
+      "wp_id": "WP-DOC-0d498eb60a63bb5aedd1",
+      "wp_revision": 4,
+      "subject": {
+        "commit": "731e2f6fd74a5c0ee310aa5a328068ac74871b19",
+        "manifest_sha256": "d7adb08fe71592a640a3841dfc2e36d7f47c7006ae5295f7db9c0d9264729182",
+        "tree": "f1d0f52cab0daf2400a5cd9670355309997c1ba1"
+      }
+    },
+    "positive": {
+      "status": "passed",
+      "reasons": [],
+      "wp_id": "WP-DOC-c67cb64015e815918da5",
+      "wp_revision": 4,
+      "subject": {
+        "commit": "a02806f8ebc2cbb706d595ad0835f7ba67284075",
+        "manifest_sha256": "69c4ed85e8da32dbb3720600b064e590d65dec36870755e708e3f39620a6ddab",
+        "tree": "0c455aeaeabe984fc235c8f4e316c91111eb746a"
+      }
+    }
+  },
+  "candidate_stage_canaries": [
+    10,
+    10,
+    10
+  ],
+  "actual_collector_subject_canaries": [
+    5,
+    5
+  ],
+  "frozen_unchanged": true,
+  "provider_calls": 0,
+  "host_candidate_imports": 0,
+  "engineering_accepted": false,
+  "scope": "Author synthetic document handoff evidence; independent review and native execution remain separate",
+  "trust_semantics": "Oracle expected bytes were specified in trusted host controller before capture; reviewed hashes are controller pins and do not authenticate approvals. Host only parsed/copied data and ran exact independently reviewed collector f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f. Candidate helper and Gate ran inside A01.",
+  "sanitization": "Private machine paths replaced. Embedded cryptographic hashes retain raw private-byte identity; redacted files must not be replayed using raw pins. FILE-MANIFEST records both digests.",
+  "final_run": "run-772quebs",
+  "observed_head": "dcc896f3240c89f35d5237e17831695deb750ef2",
+  "phase_controls": "Separate prepare/gate configs retained and hashed in integration-result.json; no phase overwrites."
+}

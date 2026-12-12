@@ -1,0 +1,28 @@
+{
+  "reviewer": "independent reviewer",
+  "reviewed_at": "2026-12-06T22:16:07.008406+00:00",
+  "decision": "GO_ONE_AUTHOR_R2_DIAGNOSTIC",
+  "controller_sha256": "9f534753b7b9a74ef9b9e39259422e0958e071347badc08be94a3b990ad79a7f",
+  "manifest_sha256": "6d13394832dcd2b60a2fa6759ff39bdfd296d4997e152b873cff4f42ec57f668",
+  "harness_sha256": "b97af2b1fb5a48820f8b82f11097144477f3f19aa6dcc41a0ea95a1af2ae11c9",
+  "source_sha": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
+  "input_count": 67,
+  "only_input_changed": "browser-execution-harness.py",
+  "original_controller_preserved_sha256": "8bbb81c63c9162f45f915ba30c64850f179ab79c7ba7bfa2e60a7f868744a4b3",
+  "review_method": "stdlib AST/text/diff/hash only; no candidate import or execution",
+  "execution_count_during_review": 0,
+  "scope": "one author-r2 exact original controller invocation; no independent run yet",
+  "observations": [
+    "Original GET handler called exactly once and identical result returned. GET target/status/MIME/body length allowlisted; no headers/body/capability logged.",
+    "Native browser event observers retain original request/navigation/helper/assertions. Errors do not fabricate expected outcomes.",
+    "Fixed cgroup memory.events and pids.events are bounded and parse failures remain observed=false. No resource or permission expansion.",
+    "All 66 other input bytes, product and preflight unchanged; new slot preserves original failed run and records.",
+    "No new provider, host service, named volume, installation, port or mount scope.",
+    "Original failure is known: 11 unit pass, zero browser cases, OOMKilled=false, original cleanup confirmed; cause unproven."
+  ],
+  "limits": [
+    "Diagnostic GO is not browser runtime success or deployment approval.",
+    "An unchanged-resource failure must be retained and reconciled before another attempt.",
+    "Reserved independent-r2 slot requires separate original author-result reconciliation."
+  ]
+}

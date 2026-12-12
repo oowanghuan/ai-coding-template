@@ -1,0 +1,179 @@
+{
+  "browser_execution": true,
+  "browser_version": "156.0.8078.4",
+  "cases": [],
+  "chromium_inner_sandbox_enabled": false,
+  "cleanup_confirmed": false,
+  "diagnostics": {
+    "browser_events": [
+      {
+        "elapsed_ms": 1948.551,
+        "event": "navigation_attempt",
+        "port": 18853
+      },
+      {
+        "elapsed_ms": 2036.173,
+        "event": "request",
+        "navigation": true,
+        "resource_type": "document",
+        "target": "/"
+      },
+      {
+        "elapsed_ms": 2037.451,
+        "event": "response",
+        "status": 200,
+        "target": "/"
+      },
+      {
+        "category": "net::ERR_ABORTED",
+        "elapsed_ms": 2039.241,
+        "event": "requestfailed",
+        "navigation": true,
+        "target": "/"
+      },
+      {
+        "elapsed_ms": 2039.41,
+        "event": "navigation_failed",
+        "port": 18853
+      },
+      {
+        "elapsed_ms": 2049.753,
+        "event": "page_close"
+      }
+    ],
+    "cgroup_after": {
+      "memory.events": {
+        "counters": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0,
+          "sock_throttled": 0
+        },
+        "observed": true
+      },
+      "pids.events": {
+        "counters": {
+          "max": 12
+        },
+        "observed": true
+      }
+    },
+    "cgroup_before": {
+      "memory.events": {
+        "counters": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0,
+          "sock_throttled": 0
+        },
+        "observed": true
+      },
+      "pids.events": {
+        "counters": {
+          "max": 0
+        },
+        "observed": true
+      }
+    },
+    "dropped_browser_events": 0,
+    "dropped_transport_get": 0,
+    "transport_get": [
+      {
+        "body_bytes": 11330,
+        "elapsed_ms": 1951.255,
+        "layer": "transport_return",
+        "mime": "text/html; charset=utf-8",
+        "reply_observed": true,
+        "status": 200,
+        "target": "/"
+      }
+    ]
+  },
+  "engineering_accepted": false,
+  "failed": 1,
+  "failure_traceback": "Traceback (most recent call last):\n  File \"/input/browser-execution-harness.py\", line 402, in main\n    asyncio.run(journey(result,sys.argv[1]))\n  File \"/usr/lib/python3.12/asyncio/runners.py\", line 194, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/base_events.py\", line 687, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/input/browser-execution-harness.py\", line 338, in journey\n    await context.close()\n  File \"/usr/local/lib/python3.12/dist-packages/playwright/async_api/_generated.py\", line 2196, in close\n    await self._impl_obj.close(reason=reason)\n  File \"/usr/local/lib/python3.12/dist-packages/playwright/_impl/_browser_context.py\", line 574, in close\n    await self._channel.send(\"close\", None, {\"reason\": reason})\n  File \"/usr/local/lib/python3.12/dist-packages/playwright/_impl/_connection.py\", line 78, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/playwright/_impl/_connection.py\", line 636, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TargetClosedError: BrowserContext.close: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-uzYtpj --remote-debugging-pipe --no-startup-window\n<launched> pid=252\n[pid=252][err] [1206/221624.763313:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=252][err] [1206/221624.763350:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=252][err] [1206/221624.808366:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=252][err] [1206/221624.808395:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[pid=252][err] [1206/221624.810317:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=252][err] [1206/221624.810381:WARNING:device/bluetooth/dbus/bluez_dbus_manager.cc:209] Floss manager service not available, cannot set Floss enable/disable.\n[pid=252][err] [1206/221624.811991:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[pid=252][err] [1206/221624.841114:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[pid=252][err] [1206/221624.846582:ERROR:base/threading/platform_thread_posix.cc:162] pthread_create: Resource temporarily unavailable (11)\n[pid=252][err] [1206/221624.846937:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1655] drmGetDevices2() has not found any devices\n[pid=252][err] [1206/221624.847963:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.\n[pid=252][err] [1206/221624.848100:ERROR:base/threading/platform_thread_posix.cc:162] pthread_create: Resource temporarily unavailable (11)\n[pid=252][err] [1206/221624.849272:ERROR:content/browser/network_service_instance_impl.cc:652] Network service crashed or was terminated, restarting service.\n[pid=252][err] [1206/221624.850581:ERROR:content/browser/gpu/gpu_process_host.cc:1044] GPU process exited unexpectedly: exit_code=5\n[pid=252][err] [1206/221624.850587:WARNING:content/browser/gpu/gpu_process_host.cc:1503] The GPU process has crashed 1 time(s)\n[pid=252][err] Received signal 6\n[pid=252][err] #0 0xaaaabe98f910 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x4e3f90f)\n[pid=252][err] #1 0xffffb6ca07fc ([vdso]+0x7fb)\n[pid=252][err] #2 0xffffb5d674c0 (/usr/lib/aarch64-linux-gnu/libc.so.6+0x874bf)\n[pid=252][err] #3 0xffffb5d1cb38 (/usr/lib/aarch64-linux-gnu/libc.so.6+0x3cb37)\n[pid=252][err] #4 0xffffb5d07dfc (/usr/lib/aarch64-linux-gnu/libc.so.6+0x27dfb)\n[pid=252][err] #5 0xffffb34c7b08 <unknown>\n[pid=252][err] #6 0xffffb34c7730 <unknown>\n[pid=252][err] #7 0xffffb34c770c <unknown>\n[pid=252][err] #8 0xffffb34c6f50 <unknown>\n[pid=252][err] #9 0xffffb34c6ef8 <unknown>\n[pid=252][err] #10 0xffffb29fa17c <unknown>\n[pid=252][err] #11 0xffffb29f9ed0 <unknown>\n[pid=252][err] #12 0xffffb29f53d8 <unknown>\n[pid=252][err] #13 0xffffb29f5958 <unknown>\n[pid=252][err] #14 0xffffb29f3f48 <unknown>\n[pid=252][err] #15 0xffffb29e8034 <unknown>\n[pid=252][err] #16 0xffffb365c200 <unknown>\n[pid=252][err] #17 0xffffb365d16c <unknown>\n[pid=252][err] #18 0xffffb365c9e8 <unknown>\n[pid=252][err] #19 0xffffb3665640 <unknown>\n[pid=252][err] #20 0xaaaabcea3ec0 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x3353ebf)\n[pid=252][err] #21 0xaaaabcdfb4dc (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x32ab4db)\n[pid=252][err] #22 0xaaaabceb9264 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x3369263)\n[pid=252][err] #23 0xaaaac0eb3130 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x736312f)\n[pid=252][err] #24 0xaaaac0eb2f28 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x7362f27)\n[pid=252][err] #25 0xaaaac0eb2e1c (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x7362e1b)\n[pid=252][err] #26 0xaaaac1478034 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x7928033)\n[pid=252][err] #27 0xaaaac1477748 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x7927747)\n[pid=252][err] #28 0xaaaabcdd8e74 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x3288e73)\n[pid=252][err] #29 0xaaaac0f312f0 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x73e12ef)\n[pid=252][err] #30 0xaaaac0f310fc (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x73e10fb)\n[pid=252][err] #31 0xaaaac0f31050 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x73e104f)\n[pid=252][err] #32 0xaaaac0f30f48 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x73e0f47)\n[pid=252][err] #33 0xaaaac277550c (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x8c2550b)\n[pid=252][err] #34 0xaaaac28e9870 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x8d9986f)\n[pid=252][err] #35 0xaaaabe477700 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x49276ff)\n[pid=252][err] #36 0xaaaabe478be0 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x4928bdf)\n[pid=252][err] #37 0xaaaabe4765f4 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x49265f3)\n[pid=252][err] #38 0xaaaabba81a40 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x1f31a3f)\n[pid=252][err] #39 0xaaaabba81948 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x1f31947)\n[pid=252][err] #40 0xaaaabba82924 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x1f32923)\n[pid=252][err] #41 0xffffb5d084c0 (/usr/lib/aarch64-linux-gnu/libc.so.6+0x284bf)\n[pid=252][err] #42 0xffffb5d08594 (/usr/lib/aarch64-linux-gnu/libc.so.6+0x28593)\n[pid=252][err] #43 0xaaaabb790030 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x1c4002f)\n[pid=252][err] [end of stack trace]\n[pid=252][err] [1206/221624.855377:ERROR:content/browser/gpu/gpu_process_host.cc:1044] GPU process exited unexpectedly: exit_code=6\n[pid=252][err] [1206/221624.855387:WARNING:content/browser/gpu/gpu_process_host.cc:1503] The GPU process has crashed 2 time(s)\n[pid=252][err] [1206/221624.858056:ERROR:base/threading/platform_thread_posix.cc:162] pthread_create: Resource temporarily unavailable (11)\n[pid=252][err] [1206/221624.858376:ERROR:base/threading/platform_thread_posix.cc:162] pthread_create: Resource temporarily unavailable (11)\n[pid=252][err] [1206/221624.858478:ERROR:base/threading/platform_thread_posix.cc:162] pthread_create: Resource temporarily unavailable (11)\n[pid=252][err] [1206/221624.858578:ERROR:base/threading/platform_thread_posix.cc:162] pthread_create: Resource temporarily unavailable (11)\n[pid=252][err] Received signal 6\n[pid=252][err] #0 0xaaaabe98f910 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x4e3f90f)\n[pid=252][err] #1 0xffffb6ca07fc ([vdso]+0x7fb)\n[pid=252][err] #2 0xffffb5d674c0 (/usr/lib/aarch64-linux-gnu/libc.so.6+0x874bf)\n[pid=252][err] #3 0xffffb5d1cb38 (/usr/lib/aarch64-linux-gnu/libc.so.6+0x3cb37)\n[pid=252][err] #4 0xffffb5d07dfc (/usr/lib/aarch64-linux-gnu/libc.so.6+0x27dfb)\n[pid=252][err] #5 0xffffb34c7b08 <unknown>\n[pid=252][err] #6 0xffffb34c7730 <unknown>\n[pid=252][err] #7 0xffffb34c770c <unknown>\n[pid=252][err] #8 0xffffb34c6f50 <unknown>\n[pid=252][err] #9 0xffffb34c6ef8 <unknown>\n[pid=252][err] #10 0xffffb29fa17c <unknown>\n[pid=252][err] #11 0xffffb29f9ed0 <unknown>\n[pid=252][err] #12 0xffffb29f53d8 <unknown>\n[pid=252][err] #13 0xffffb29f5958 <unknown>\n[pid=252][err] #14 0xffffb29f3f48 <unknown>\n[pid=252][err] #15 0xffffb29e8034 <unknown>\n[pid=252][err] #16 0xffffb365c200 <unknown>\n[pid=252][err] #17 0xffffb365d16c <unknown>\n[pid=252][err] #18 0xffffb365c9e8 <unknown>\n[pid=252][err] #19 0xffffb3665640 <unknown>\n[pid=252][err] #20 0xaaaabcea3ec0 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x3353ebf)\n[pid=252][err] #21 0xaaaabcdfb4dc (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x32ab4db)\n[pid=252][err] #22 0xaaaabceb9264 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x3369263)\n[pid=252][err] #23 0xaaaac0eb3130 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x736312f)\n[pid=252][err] #24 0xaaaac0eb2f28 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x7362f27)\n[pid=252][err] #25 0xaaaac0eb2e1c (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x7362e1b)\n[pid=252][err] #26 0xaaaac1478034 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x7928033)\n[pid=252][err] #27 0xaaaac1477748 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x7927747)\n[pid=252][err] #28 0xaaaabcdd8e74 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x3288e73)\n[pid=252][err] #29 0xaaaac0f312f0 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x73e12ef)\n[pid=252][err] #30 0xaaaac0f310fc (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x73e10fb)\n[pid=252][err] #31 0xaaaac0f31050 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x73e104f)\n[pid=252][err] #32 0xaaaac0f30f48 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x73e0f47)\n[pid=252][err] #33 0xaaaac277550c (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x8c2550b)\n[pid=252][err] #34 0xaaaac28e9870 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x8d9986f)\n[pid=252][err] #35 0xaaaabe477700 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x49276ff)\n[pid=252][err] #36 0xaaaabe478be0 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x4928bdf)\n[pid=252][err] #37 0xaaaabe4765f4 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x49265f3)\n[pid=252][err] #38 0xaaaabba81a40 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x1f31a3f)\n[pid=252][err] #39 0xaaaabba81948 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x1f31947)\n[pid=252][err] #40 0xaaaabba82924 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x1f32923)\n[pid=252][err] #41 0xffffb5d084c0 (/usr/lib/aarch64-linux-gnu/libc.so.6+0x284bf)\n[pid=252][err] #42 0xffffb5d08594 (/usr/lib/aarch64-linux-gnu/libc.so.6+0x28593)\n[pid=252][err] #43 0xaaaabb790030 (/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell+0x1c4002f)\n[pid=252][err] [end of stack trace]\n[pid=252][err] [1206/221624.860366:ERROR:content/browser/gpu/gpu_process_host.cc:1044] GPU process exited unexpectedly: exit_code=6\n[pid=252][err] [1206/221624.860371:WARNING:content/browser/gpu/gpu_process_host.cc:1503] The GPU process has crashed 3 time(s)\n[pid=252][err] [1206/221624.861817:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1655] drmGetDevices2() has not found any devices\n[pid=252][err] [1206/221624.862289:ERROR:base/threading/platform_thread_posix.cc:162] pthread_create: Resource temporarily unavailable (11)\n[pid=252][err] [1206/221624.862849:ERROR:content/browser/gpu/gpu_process_host.cc:1044] GPU process exited unexpectedly: exit_code=5\n[pid=252][err] [1206/221624.862854:WARNING:content/browser/gpu/gpu_process_host.cc:1503] T",
+  "failure_type": "TargetClosedError",
+  "fixture_actual_execution": false,
+  "format": "v4-linux-browser-journey/1",
+  "http_execution": false,
+  "input_hashes_unchanged": true,
+  "lifecycle": {
+    "apps_exited": 0,
+    "apps_opened": 1,
+    "browsers_closed": 1,
+    "browsers_started": 1,
+    "threads_joined": 1,
+    "threads_started": 1
+  },
+  "native_http_trace": [],
+  "native_steps": [],
+  "passed": 0,
+  "provider_live": false,
+  "quality_verified": false,
+  "source_sha": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
+  "unit_passed": 11,
+  "unit_test_count": 11,
+  "unit_tests": {
+    "actual_failure_tracebacks": "",
+    "cases": [
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_already_expired_original_decision_is_not_renewed",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_boundary_entry_failure_precedes_all_fixture_writes",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_clean_initialization_recovery_preserves_original_expiry_and_bytes",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_clean_restart_reuses_grant_without_renewal_or_new_operation",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_injected_execution_unknown_survives_restart_without_callback_binding",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_injected_registration_unknown_does_not_generate_authorization",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_installed_original_plan_and_worker_receipt_without_grant_or_execution",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_missing_boundary_has_no_initialization_effect",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_missing_installation_input_refused_without_repair",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_sync_failure_is_sticky_without_repeating_preservation",
+        "passed": true
+      },
+      {
+        "name": "test_fixture_app.FixtureAppTests.test_sync_only_supplies_original_request_then_binds_without_execution",
+        "passed": true
+      }
+    ],
+    "errors": 0,
+    "expected_failures": 0,
+    "failures": 0,
+    "skipped": 0,
+    "temporary_fixture_cleanup": true,
+    "test_count": 11,
+    "tracebacks_truncated": false,
+    "unexpected_successes": 0
+  }
+}

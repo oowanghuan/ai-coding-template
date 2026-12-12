@@ -1,0 +1,88 @@
+"""Fixed PID1 app entry reached only after the exact container preflight.
+
+The outside controller establishes/inspects the reviewed Docker lifetime. This
+context does not turn a flag or class into admission proof. No provider is used.
+The single capability output is an attached private pipe with log-driver=none;
+it must not be collected into command logs, manifests or lifecycle journals.
+"""
+from contextlib import contextmanager
+import json
+import hashlib
+import os
+from pathlib import Path
+import re
+import select
+import signal
+import sys
+import time
+
+
+def main():
+    # runpy.run_path temporarily sets argv[0] to THIS exact path; the original
+    # externally pinned manifest remains argv[1]. No arbitrary entry is allowed.
+    if (len(sys.argv) != 2 or sys.argv[0] != '/input/serve-fixture.py'
+            or not re.fullmatch('[0-9a-f]{64}', sys.argv[1]) or os.getpid() != 1):
+        raise ValueError('fixed preflight entry required')
+    raw = bytearray(); deadline = time.monotonic() + 5
+    while b'\n' not in raw:
+        left = deadline - time.monotonic()
+        if left <= 0 or not select.select([0], [], [], left)[0]:
+            raise ValueError('fixed startup mode unavailable')
+        block = os.read(0, 129 - len(raw))
+        if not block:
+            raise ValueError('fixed startup mode missing')
+        raw.extend(block)
+        if len(raw) > 128:
+            raise ValueError('fixed startup mode too large')
+    if bytes(raw) not in (b'{"mode":"fresh"}\n', b'{"mode":"restore"}\n'):
+        raise ValueError('exact original lifecycle mode required')
+    fresh = bytes(raw) == b'{"mode":"fresh"}\n'
+    Path('/tmp/home').mkdir(mode=0o700, exist_ok=True)
+    sys.path.insert(0, '/input/source')
+    from framework.lite.console_fixture_app import open_synthetic_app
+    stop = [False]
+    def stopping(signum, frame):
+        stop[0] = True  # Never raise asynchronously across Popen ownership.
+    signal.signal(signal.SIGTERM, stopping)
+    signal.signal(signal.SIGINT, stopping)
+
+    @contextmanager
+    def reviewed_lifetime():
+        # Retain and verify the actual namespace identities during app lifetime.
+        # Outer Docker admission still belongs to the exact host controller/review;
+        # these open namespace descriptors are not an isolation attestation.
+        descriptors = [os.open('/proc/self/ns/' + name, os.O_RDONLY) for name in ('mnt', 'net', 'pid')]
+        identities = [os.fstat(fd).st_ino for fd in descriptors]
+        try:
+            if (os.getuid() != 65534 or os.getgid() != 65534
+                    or hashlib.sha256(Path('/input/input-manifest.json').read_bytes()).hexdigest() != sys.argv[1]):
+                raise ValueError('bound domain identity differs')
+            yield
+        finally:
+            try:
+                if identities != [os.stat('/proc/self/ns/' + name).st_ino for name in ('mnt', 'net', 'pid')]:
+                    raise ValueError('bound namespace lifetime changed')
+            finally:
+                for fd in descriptors: os.close(fd)
+
+    with open_synthetic_app(base='/data/fixture', asset_root='/input/source/apps/resource-console',
+            serving_boundary=reviewed_lifetime(), fresh=fresh, port=18743) as application:
+        entry = application.take_url()
+        print(json.dumps(dict(format='v4-local-console-ready/1', url=entry,
+            manifest_sha256=sys.argv[1], source='synthetic_fixture', provider_live=False,
+            engineering_accepted=False)), flush=True)
+        entry = None
+        deadline = time.monotonic() + 3600
+        while not stop[0] and time.monotonic() < deadline:
+            application.serve_once(timeout_seconds=0.25)
+        application.request_stop()
+    print('{"format":"v4-local-console-exit/1","closed":true}', flush=True)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except BaseException as error:
+        # Type only, never URL, request, capability, original data or paths.
+        print(json.dumps(dict(format='v4-local-console-error/1', error_type=type(error).__name__)), flush=True)
+        raise SystemExit(2)

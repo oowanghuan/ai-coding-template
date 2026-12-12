@@ -1,0 +1,36 @@
+{
+  "verifier": "/root/independent_issue15",
+  "audited_at": "2026-12-04T04:31:09.651278+00:00",
+  "raw_hashes": {
+    "run-result.json": "56d3a4965f73a4015c840bce899154ca182d94a00a8dbc359df219af921e6c27",
+    "continuation.json": "4df9f944ecb36a9c4ba29f465081438c7c8d48dad99e7d91540354fedd849fb2",
+    "ack.json": "22e659dbbe8432399a89bea7df4c13ddfa1523a26491a70ed992bf271bf60ad0"
+  },
+  "issue_input_sha256": "4342eda404e8edfba4ef01f0595a00fcec2312fa1a50f867c6ddb04d62bed7b1",
+  "issue_comments_count": 153,
+  "runner_sha256": "0254ed1990984f5c2da5ae2e224056e1b7d8d54e2130338a0b6bd7811117e918",
+  "notification_bridge_sha256": "f2e399049a093737d653d83c5807a56cb09a318f078b1abcc939557fd819fa7b",
+  "recorded_trigger": "com.ai-coding-template.v4.project-lead",
+  "read_at": "2026-12-04T04:25:11.176639+00:00",
+  "source_head": "d99e785764d64c8e788481dd9fbcfec3eeb2d962",
+  "document_sha256": "d17cc08f579a360e7f587bd009004d1becfcc977c27ba5ac595619a26fa98015",
+  "exact_git_document_hash_verified": true,
+  "ready_task": "wp303-quality-handoff",
+  "pending_comments": 0,
+  "queued_at": "2026-12-04T04:25:11.280013+00:00",
+  "queue_id": "<QUEUED_ID>",
+  "ack_at": "2026-12-04T04:28:14.593595+00:00",
+  "ack_binding_matches_queue_record": true,
+  "ack_completed": false,
+  "recorded_outcome": {
+    "state": "queued",
+    "event": "v4-continue:25432ec04c82ba4ee3e3023e90c79abe066b920de432146ccd2406279a1ff913",
+    "reason": "thread busy after add; no start"
+  },
+  "conclusion": "Observed recorded scheduled task-state read with zero selected comments, queued same-thread delivery, then matching trusted-helper model-ACK record. Explicit thread-busy/no-start outcome; no evidence here of broker idle start, completed task or accepted delivery.",
+  "limits": [
+    "No native IPC queried; no message delivery or ACK action performed by verifier.",
+    "ACK record is observed evidence from parent session; verifier did not receive this continuation in its own model input.",
+    "Zero pending comments does not by itself prove no comments changed; full issue comparison is a separate parent audit."
+  ]
+}

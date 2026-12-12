@@ -1,0 +1,48 @@
+{
+  "decision": "GO_FIXED_NO_MODEL_CANARY_ONCE",
+  "reviewer": "/root/independent_issue15",
+  "source_sha256": "1f277b7ee019b457b6a2d59e0b489a067314605b53cfb66a3166a250aecb7e38",
+  "probe_sha256": "b9385d5faa9f48d480cfe8dc1c3adccb54295428612e225f8c6027febfe51cbd",
+  "controller_sha256": "64445469c9c9f820b5ee134f2b8672fc031396c859fab823cd2eca005cd044e2",
+  "admission_sha256": "66358d4299a30e5b101b892afdca32c031b9a735ae6b1a5909e853367e2cd93d",
+  "reviewed_at": "2026-12-07T15:11:43.457597+00:00",
+  "operation_id": "native-domain-canary-20261207",
+  "original_created_at": "2026-12-07T15:10:15.957726Z",
+  "original_expires_at": "2026-12-07T15:20:15.957726Z",
+  "metadata_stdout_sha256": "67fedbc58b1f23bf003d55c3fd9c5170fa423f3065e828dd15d6bed5cfa0ff7d",
+  "metadata_result_sha256": "5676641e3a291e718f846109a681f6dfa18edd49c4f65ed4e2f8e604de7ee5e4",
+  "parent_identity": {
+    "device": 30,
+    "inode": 6197
+  },
+  "local_slots_absent": [
+    "canary-sender-intent.json",
+    "canary-sender-result.json",
+    "canary-sender-stdout.log",
+    "canary-sender-stderr.log"
+  ],
+  "scope": "One fixed SSH stdin no-model codex sandbox entry, owned child/peer cgroup, synthetic markers, fixed denial checks and original-identity cleanup.",
+  "runtime_seconds": 60,
+  "ordinary_seconds": 40,
+  "pids": 32,
+  "memory_bytes": 536870912,
+  "sender_timeout_seconds": 90,
+  "stdout_limit_bytes": 524288,
+  "stderr_limit_bytes": 16384,
+  "tests_prepared": 15,
+  "tests_run": 0,
+  "reviewer_candidate_imports": 0,
+  "reviewer_ssh_executions": 0,
+  "prohibited": [
+    "No codex exec/model/provider call, native task slot, Store authorization or website activation.",
+    "No retry, new identity or admission renewal after partial/unknown operation.",
+    "No parent/shared cgroup write, PID migration to peer, DBus message or real credential content read."
+  ],
+  "limitations": [
+    "Same-UID cgroup is not itself a confidentiality boundary; fixed sandbox denial checks are the experiment.",
+    "Metadata is point-in-time, not unused-history proof; source rechecks parent identity and exclusive paths.",
+    "This does not prove live exec/code_mode_host equivalence or general all-writer fencing.",
+    "Local SSH exit/kill is not remote cleanup proof; original child/inode/wait/removal must reconcile.",
+    "Synchronous IO may block; remote unknown remains if final evidence is absent."
+  ]
+}

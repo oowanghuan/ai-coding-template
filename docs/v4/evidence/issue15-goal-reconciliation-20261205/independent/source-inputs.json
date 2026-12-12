@@ -1,0 +1,157 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "observed_at": "2026-12-04T22:18:23.684375+00:00",
+  "reviewed_commit": "6c7054090c872bb86988bd4c1efe1cdf58a9aa9c",
+  "prior_R2_commit": "06cadf4f719b3f88776df5f9dd3e7d3a037df4d7",
+  "inputs": [
+    {
+      "path": "docs/v4/evidence/issue15-goal-reconciliation-20261205/README.md",
+      "sha256": "2eb9e4513871a49598a9afe02514b5eac31e0afb3371f8c66e8ca283b76107c5",
+      "git_blob": "97f1c83d963dd6c77d7330ba77926e79e3c86bc9",
+      "bytes": 5477,
+      "worktree_matches": true
+    },
+    {
+      "path": "docs/v4/evidence/issue15-goal-reconciliation-20261205/baseline.json",
+      "sha256": "c9681a001b9d02f225589244779656a13ba38680ad766a419f35f27417b90764",
+      "git_blob": "a6b85b3f87bfeba84a821a0972792e0bbe0a26cb",
+      "bytes": 994,
+      "worktree_matches": true,
+      "method": "stdlib JSON load only"
+    },
+    {
+      "path": "docs/v4/evidence/issue15-goal-reconciliation-20261205/candidate/continuation.py.txt",
+      "sha256": "b1d30b98aa6a53fbc34443f2bac9810a8177eaa806684e0ce0d3a717756dec99",
+      "git_blob": "adfb3862da6a60997eead687edf91740716fa50a",
+      "bytes": 41717,
+      "worktree_matches": true,
+      "method": "stdlib AST only; no import",
+      "prepared_test_methods": []
+    },
+    {
+      "path": "docs/v4/evidence/issue15-goal-reconciliation-20261205/candidate/poll.py.txt",
+      "sha256": "0254ed1990984f5c2da5ae2e224056e1b7d8d54e2130338a0b6bd7811117e918",
+      "git_blob": "ea33c064ed6229acf61750a6d99436e289322166",
+      "bytes": 22629,
+      "worktree_matches": true,
+      "method": "stdlib AST only; no import",
+      "prepared_test_methods": []
+    },
+    {
+      "path": "docs/v4/evidence/issue15-goal-reconciliation-20261205/candidate/session_delivery.py.txt",
+      "sha256": "f2e399049a093737d653d83c5807a56cb09a318f078b1abcc939557fd819fa7b",
+      "git_blob": "cfd7cc51e5f6687c1d2cd7f860798eb4cd1236f6",
+      "bytes": 16923,
+      "worktree_matches": true,
+      "method": "stdlib AST only; no import",
+      "prepared_test_methods": []
+    },
+    {
+      "path": "docs/v4/evidence/issue15-goal-reconciliation-20261205/candidate/test_goal_reconciliation.py.txt",
+      "sha256": "98859f694aca7dcf885027a6bbb37da8c35e0e6101e389d77e918b6e4f71fff5",
+      "git_blob": "7810b07fe278221a41d474c9a33285a6f3c2b897",
+      "bytes": 14935,
+      "worktree_matches": true,
+      "method": "stdlib AST only; no import",
+      "prepared_test_methods": [
+        "test_all_declared_done_without_goal_evidence_is_not_product_complete",
+        "test_no_new_comment_and_zero_ready_one_bounded_diagnostic_then_stalled",
+        "test_legitimate_wait_has_evidence_owner_minimum_release_and_no_model_call",
+        "test_missing_blocker_evidence_or_uncovered_pending_task_requires_reconciliation",
+        "test_decomposition_and_information_gaps_are_not_legitimate_wait",
+        "test_due_condition_crossing_does_not_repeat_with_clock_or_deadline_refresh",
+        "test_batch_head_timestamps_checkpoint_and_wording_do_not_recharge_observation",
+        "test_gap_narrative_changes_without_new_evidence_do_not_buy_another_pmo_slot",
+        "test_new_blocker_evidence_reconciles_once_but_persistent_cooldown_still_applies",
+        "test_evidence_order_and_task_order_do_not_change_basis_or_fingerprint",
+        "test_duplicate_existing_task_evidence_ref_is_not_a_new_fact_or_pmo_slot",
+        "test_goal_declared_complete_is_separate_from_verified_acceptance",
+        "test_completion_cannot_hide_unfinished_tasks_or_gaps",
+        "test_legacy_scope_cannot_mint_goal_reconciliation_or_replenish_expired_budget",
+        "test_existing_grant_must_explicitly_cover_wp004_control_work",
+        "test_public_ready_item_cannot_inject_control_purpose_to_bypass_wp004_scope",
+        "test_owner_pause_and_quota_failure_remain_global_stops",
+        "test_advisor_and_unknown_broker_operations_preempt_pmo_pulse",
+        "test_expired_task_is_not_reauthorized_by_control_plane_reconciliation",
+        "test_ready_task_execution_keeps_priority_and_cannot_replenish_its_no_progress_slots",
+        "test_unacknowledged_existing_task_is_reconciled_before_any_goal_notification",
+        "test_unknown_goal_add_or_start_never_resends_after_evidence_change",
+        "test_queued_goal_busy_race_resumes_exact_row_once_without_second_add",
+        "test_queued_goal_authority_change_preserves_unknown_and_does_not_start",
+        "test_disabled_inspection_reports_goal_gap_without_activating",
+        "test_malformed_review_or_reserved_control_id_never_becomes_ready"
+      ]
+    },
+    {
+      "path": "docs/v4/evidence/issue15-goal-reconciliation-20261205/source-check-r1.json",
+      "sha256": "18dddba4372e4b931a8f57244302ebf7789ae34a5d94abf7c217900ff5094dbc",
+      "git_blob": "3214a06e588b068cec9f8911b79f5cbadd45d291",
+      "bytes": 1305,
+      "worktree_matches": true,
+      "method": "stdlib JSON load only"
+    },
+    {
+      "path": "docs/v4/evidence/issue15-goal-reconciliation-20261205/source-check-r2.json",
+      "sha256": "6a41befbe66cd7ee696b6a1f61116c00b116b7a4dee45744851e666b4e3293bf",
+      "git_blob": "3742625d90b2a9cd0ec5daab8eb51d39a88b2914",
+      "bytes": 1784,
+      "worktree_matches": true,
+      "method": "stdlib JSON load only"
+    },
+    {
+      "path": "docs/v4/evidence/issue15-goal-reconciliation-20261205/source-check-r3.json",
+      "sha256": "55ef3924f138da70d6f0bcda105664c8b86c39ef6fb4c104b4e40a2c9a507882",
+      "git_blob": "563dbc6e9c67566e7a9baf4980f803e8bbea64a2",
+      "bytes": 1274,
+      "worktree_matches": true,
+      "method": "stdlib JSON load only"
+    },
+    {
+      "path": "docs/v4/evidence/issue15-goal-reconciliation-20261205/source-check.json",
+      "sha256": "82c6a283f5e5ad45afe7e42ebd6eed3dc1e15d3429d30bb0ac46ecfc23ced798",
+      "git_blob": "c0c43946e03eb00348c85d874f17c42e13b0bd12",
+      "bytes": 1871,
+      "worktree_matches": true,
+      "method": "stdlib JSON load only"
+    }
+  ],
+  "installed_readonly_observation": [
+    {
+      "name": "continuation.py",
+      "sha256": "27562c19ae78f6e85f9c99c425bb8133dd771de00cf6766fca83b250b1273bcf",
+      "method": "read-only hash; no installed file write/import"
+    },
+    {
+      "name": "poll.py",
+      "sha256": "0254ed1990984f5c2da5ae2e224056e1b7d8d54e2130338a0b6bd7811117e918",
+      "method": "read-only hash; no installed file write/import"
+    },
+    {
+      "name": "session_delivery.py",
+      "sha256": "f2e399049a093737d653d83c5807a56cb09a318f078b1abcc939557fd819fa7b",
+      "method": "read-only hash; no installed file write/import"
+    }
+  ],
+  "future_fixture_inputs": [
+    {
+      "path": "tests/project_lead/test_continuation.py",
+      "sha256": "da43585292302b801cae6575b4af0262f967b9806a808b4f263015fb81defa51",
+      "method": "future fixture source identity only; not executed"
+    },
+    {
+      "path": "tests/project_lead/test_goal_continuation.py",
+      "sha256": "50306221a3bb9cb1b7db605d3b12cdff3b104a3341a16f7f0e037d7747f7272a",
+      "method": "future fixture source identity only; not executed"
+    },
+    {
+      "path": "tests/project_lead/test_advice_notifications.py",
+      "sha256": "cbc8f5aa1da57805a1dcfa8facba42fffdfa964be65940193cffd9ec4d1155bb",
+      "method": "future fixture source identity only; not executed"
+    }
+  ],
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "tests_executed": 0,
+  "IPC_calls": 0,
+  "installed_writes": 0
+}

@@ -1,0 +1,63 @@
+{
+  "format": "linux-document-control-source/1",
+  "status": "SOURCE_PREPARED_NOT_RUN",
+  "files": {
+    "control.py": {
+      "sha256": "d7d270d5fce7c5c247a9d418294d616f90e5e714cb8eba91227775c08c7ff6d3",
+      "bytes": 23408
+    },
+    "test_control.py": {
+      "sha256": "1c2fa4d73f2e40e6f44fc647fa2722dba51ae51c391e65d2daac70362741f059",
+      "bytes": 13007
+    },
+    "CONTROL-CONTRACT.json": {
+      "sha256": "4cf7054a4f5cdc6d22bfc17b43d66646252ccb420c33585f96e97fa2b3f81cef",
+      "bytes": 7877
+    },
+    "CONTROL-INPUT-TEMPLATE.json": {
+      "sha256": "e7b32365a12844375be0f8adaeb70a1661cd8576e0c17fb5dda2470272259467",
+      "bytes": 629
+    },
+    "recorder.py": {
+      "sha256": "49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54",
+      "bytes": 40447
+    }
+  },
+  "accepted_recorder_source_commit": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+  "recorder_promoted": false,
+  "control_promoted": false,
+  "activation_input_created": false,
+  "source_ast_passed": true,
+  "helper_runner_sha256": "ac3f33e0454d55785178f32bd4cecb7678cc6be0b8c5514152eb8ecdb1792d42",
+  "helper_bootstrap_manifest_sha256": "f5dbc4d726a009ee80b411fe970be13ae090be2219f28dcead2b3f9b523f98c3",
+  "historical_inputs_provenance_sha256": "6f87d497cdbdbc7b7c773953918efd5ade38ebe29da6f6d231eca50c0d407c3c",
+  "methods": [
+    "test_exact_hex_pin_is_accepted_without_escaped_anchor_regression",
+    "test_bootstrap_fixed_output_publication_keeps_original_files",
+    "test_helper_unknown_cleanup_wrong_pin_and_extra_artifact_do_not_publish",
+    "test_all_artifact_hashes_prevalidated_before_any_publication",
+    "test_existing_original_artifact_never_overwritten",
+    "test_only_exact_two_collector_write_routes_are_accepted",
+    "test_original_preparation_expiry_cannot_be_renewed_by_record_registration",
+    "test_completed_snapshot_change_refuses_continuation",
+    "test_retire_removes_only_known_original_seed_and_image_and_keeps_receipt",
+    "test_retire_wrong_nonce_or_unknown_case_cid_never_deletes",
+    "test_unknown_original_phase_blocks_next_phase_without_subprocess",
+    "test_unknown_live_child_is_not_killed_or_reported_as_stopped"
+  ],
+  "test_count": 12,
+  "tests_run": 0,
+  "host_candidate_imports": 0,
+  "docker_calls": 0,
+  "system_python": {
+    "path": "/usr/bin/python3",
+    "sha256": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd",
+    "observed_owner_uid": 0,
+    "observed_nlink": 78,
+    "guard": "Only exact root-owned, not group/other writable system Python may have multiple links; every other input is single-link."
+  },
+  "review_verdict": "pending_source_preparation_review",
+  "execution_admitted": false,
+  "historical_recorder_source_commit": "0003bbb43519a8c466fe8e01c68bbf436e7aa3ed",
+  "successor_source_commit": "c5448078c19cfb6d09a6bccf04642a6ac3292d34"
+}

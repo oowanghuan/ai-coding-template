@@ -1,0 +1,41 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "time": "2026-12-04T13:31:15.847010+00:00",
+  "subject_sha": "d02054fa4d12e4046b87afdd0e922301f9c0dfa2",
+  "baseline_sha": "b787bd6687fa9352cc6cdd01be7be3ad4ffe135b",
+  "decision": "GO SOURCE-only for four-file acceptance key-order increment",
+  "unresolved_increment_source_findings": [],
+  "functional_acceptance": "BLOCKED",
+  "runtime_admission": false,
+  "source_inputs": 4,
+  "prepared_not_run": {
+    "client_checks_total": 20,
+    "new_key_order_positive_checks": 2,
+    "new_negative_groups": 2,
+    "variants_per_negative_group": 9
+  },
+  "reviewed_invariants": [
+    "Object field insertion order does not affect acceptance equivalence",
+    "positive and negative arrays each retain exact length, value and order",
+    "Preview and unchanged paths both use the same comparison",
+    "Existing field/array validation and unknown-result protections retained",
+    "Negative test inputs valid-shaped so intended comparison is exercised when later admitted"
+  ],
+  "actual_methods": [
+    "read exact Git objects/diff",
+    "stdlib hash",
+    "Python wrapper ast.parse only",
+    "model independent static source review"
+  ],
+  "actual_execution": {
+    "candidate_imports": 0,
+    "python_behavior": 0,
+    "javascript": 0,
+    "javascript_parser": 0,
+    "browser": 0,
+    "server": 0,
+    "container": 0,
+    "provider": 0
+  },
+  "report_sha256": "f55a5c73c63543d9850d3957d62c94c5003d52b2182b5dd1bfd7d64e15580748"
+}

@@ -1,0 +1,325 @@
+{
+  "actual_engine": "Node",
+  "browser_execution": false,
+  "cleanup_confirmed": true,
+  "engineering_accepted": false,
+  "evaluation_count": 142,
+  "execution_admitted": false,
+  "format": "v4-native-console-js/1",
+  "http_execution": false,
+  "input_hashes_unchanged": true,
+  "installation_performed": false,
+  "native_task_execution": false,
+  "new_unique_count": 28,
+  "node_sha256": "c8c5721679d8d1a09e9987e345d5f9a64899bb85f7a384783ba8a93e6e62348a",
+  "provider_live": false,
+  "regression_unique_count": 89,
+  "repeated_baseline_count": 25,
+  "ssh_execution": false,
+  "status": "passed",
+  "suite_count": 7,
+  "suites": [
+    {
+      "argv": [
+        "/usr/local/lib/python3.12/dist-packages/playwright/driver/node",
+        "--jitless",
+        "/input/node-validation-adapter.cjs",
+        "flow"
+      ],
+      "exit_code": 0,
+      "node_sha256": "c8c5721679d8d1a09e9987e345d5f9a64899bb85f7a384783ba8a93e6e62348a",
+      "passed": true,
+      "pid": 7,
+      "process_group_cleanup": true,
+      "receipts": {
+        "flow_checks": {
+          "browser_layout_verified": false,
+          "failed": 0,
+          "flow_checks": 20,
+          "passed": 20,
+          "real_store_transport": false
+        }
+      },
+      "runtime": {
+        "arch": "arm64",
+        "engine": "Node",
+        "format": "v4-native-console-js-engine/1",
+        "legacy_console_receipt_engine_label": "QuickJS literal retained from original test; actual execution is Node",
+        "platform": "linux",
+        "suite": "flow",
+        "version": "v24.22.1"
+      },
+      "state": "returned",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "{\"format\":\"v4-native-console-js-engine/1\",\"engine\":\"Node\",\"version\":\"v24.22.1\",\"platform\":\"linux\",\"arch\":\"arm64\",\"suite\":\"flow\",\"legacy_console_receipt_engine_label\":\"QuickJS literal retained from original test; actual execution is Node\"}\nFLOW PASS disconnected client rejects writes and sends nothing\nFLOW PASS browser request cannot add actor path command or authorization fields\nFLOW PASS edit invalidates registration until a replacement preview\nFLOW PASS normalization matches intake and rejects duplicate criteria before send\nFLOW PASS preview accepts reordered acceptance object keys without an unknown outcome\nFLOW PASS status accepts reordered acceptance object keys while preserving the original task\nFLOW PASS draft still rejects changed criterion content length order and polarity\nFLOW PASS status still rejects changed criterion content length order and polarity\nFLOW PASS double click and edit while a mutation is pending cannot send again\nFLOW PASS unknown registration remains read-only even after receipt observation\nFLOW PASS lost initial preview response recovers original handle using describe\nFLOW PASS lost replacement preview response recovers new handle without another draft\nFLOW PASS existing independently provided grant is confirmed without transporting its payload\nFLOW PASS restored attempted-without-receipt and consistency errors block writes\nFLOW PASS malformed capability response and changed project do not create usable binding\nFLOW PASS failed status disables stale write controls until a valid read\nFLOW PASS render callback failure prevents further writes and never escapes as no-send proof\nFLOW PASS same handle cannot silently change task definition or original grant\nFLOW PASS display projection does not retain unlisted private response data\nFLOW PASS actual form handlers use text sinks and one fixed binding\n{\"flow_checks\":20,\"passed\":20,\"failed\":0,\"real_store_transport\":false,\"browser_layout_verified\":false}\n",
+      "stdout_bytes": 1956,
+      "stdout_sha256": "9028176d67ec4a8c0b4a52193364c40289bbb94c23e23f6722e79d6c06358f07",
+      "suite": "flow",
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/usr/local/lib/python3.12/dist-packages/playwright/driver/node",
+        "--jitless",
+        "/input/node-validation-adapter.cjs",
+        "bridge"
+      ],
+      "exit_code": 0,
+      "node_sha256": "c8c5721679d8d1a09e9987e345d5f9a64899bb85f7a384783ba8a93e6e62348a",
+      "passed": true,
+      "pid": 16,
+      "process_group_cleanup": true,
+      "receipts": {
+        "bridge_checks": {
+          "bridge_checks": 16,
+          "browser_execution": false,
+          "failed": 0,
+          "http_execution": false,
+          "native_unicode_decoder_verified": false,
+          "passed": 16
+        }
+      },
+      "runtime": {
+        "arch": "arm64",
+        "engine": "Node",
+        "format": "v4-native-console-js-engine/1",
+        "legacy_console_receipt_engine_label": "QuickJS literal retained from original test; actual execution is Node",
+        "platform": "linux",
+        "suite": "bridge",
+        "version": "v24.22.1"
+      },
+      "state": "returned",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "{\"format\":\"v4-native-console-js-engine/1\",\"engine\":\"Node\",\"version\":\"v24.22.1\",\"platform\":\"linux\",\"arch\":\"arm64\",\"suite\":\"bridge\",\"legacy_console_receipt_engine_label\":\"QuickJS literal retained from original test; actual execution is Node\"}\nBRIDGE PASS fragment removed synchronously before binding and sending any request\nBRIDGE PASS missing malformed or untrusted location cannot bind a controller\nBRIDGE PASS history failure leaves all requests disabled\nBRIDGE PASS sender uses only fixed same-origin POST with no credentials redirects or retry\nBRIDGE PASS HTTP failure redirect and incorrect content type are rejected without replay\nBRIDGE PASS declared oversized response is rejected before reading\nBRIDGE PASS stream size is bounded even when declared size is absent or dishonest\nBRIDGE PASS malformed envelope JSON and decoding errors never become controller results\nBRIDGE PASS lost mutation response leaves original client readonly after status reconciliation\nBRIDGE PASS permanently pending fetch times out and late success never opens a body\nBRIDGE PASS late fetch rejection remains observed after deadline without retry\nBRIDGE PASS pending stream and pending cancel cannot keep sender waiting or renew deadline\nBRIDGE PASS body failure does not await cancellation that never settles\nBRIDGE PASS one total deadline spans fetch and every body chunk and clears on success\nBRIDGE PASS register fetch timeout releases busy but preserves original handle and unknown after refresh\nBRIDGE PASS execute stream timeout preserves unknown after late body and readonly status reads\n{\"bridge_checks\":16,\"passed\":16,\"failed\":0,\"browser_execution\":false,\"http_execution\":false,\"native_unicode_decoder_verified\":false}\n",
+      "stdout_bytes": 1714,
+      "stdout_sha256": "f772157b1a1bb38ccbd7e418093e1d8b2192ace246d9bd7be2bf97f9577a5c52",
+      "suite": "bridge",
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/usr/local/lib/python3.12/dist-packages/playwright/driver/node",
+        "--jitless",
+        "/input/node-validation-adapter.cjs",
+        "execution"
+      ],
+      "exit_code": 0,
+      "node_sha256": "c8c5721679d8d1a09e9987e345d5f9a64899bb85f7a384783ba8a93e6e62348a",
+      "passed": true,
+      "pid": 26,
+      "process_group_cleanup": true,
+      "receipts": {
+        "execution_checks": {
+          "browser_layout_verified": false,
+          "execution_checks": 8,
+          "failed": 0,
+          "passed": 8,
+          "real_runner_executed": false
+        }
+      },
+      "runtime": {
+        "arch": "arm64",
+        "engine": "Node",
+        "format": "v4-native-console-js-engine/1",
+        "legacy_console_receipt_engine_label": "QuickJS literal retained from original test; actual execution is Node",
+        "platform": "linux",
+        "suite": "execution",
+        "version": "v24.22.1"
+      },
+      "state": "returned",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "{\"format\":\"v4-native-console-js-engine/1\",\"engine\":\"Node\",\"version\":\"v24.22.1\",\"platform\":\"linux\",\"arch\":\"arm64\",\"suite\":\"execution\",\"legacy_console_receipt_engine_label\":\"QuickJS literal retained from original test; actual execution is Node\"}\n{\"execution_checks\":8,\"passed\":8,\"failed\":0,\"browser_layout_verified\":false,\"real_runner_executed\":false}\n",
+      "stdout_bytes": 350,
+      "stdout_sha256": "28aca2238d450b939a31c93b53eb4637484eaf5cc8cfc60bce21a54a735a4206",
+      "suite": "execution",
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/usr/local/lib/python3.12/dist-packages/playwright/driver/node",
+        "--jitless",
+        "/input/node-validation-adapter.cjs",
+        "quality"
+      ],
+      "exit_code": 0,
+      "node_sha256": "c8c5721679d8d1a09e9987e345d5f9a64899bb85f7a384783ba8a93e6e62348a",
+      "passed": true,
+      "pid": 35,
+      "process_group_cleanup": true,
+      "receipts": {
+        "quality_checks": {
+          "browser_layout_verified": false,
+          "failed": 0,
+          "passed": 8,
+          "quality_checks": 8,
+          "real_store_transport": false
+        }
+      },
+      "runtime": {
+        "arch": "arm64",
+        "engine": "Node",
+        "format": "v4-native-console-js-engine/1",
+        "legacy_console_receipt_engine_label": "QuickJS literal retained from original test; actual execution is Node",
+        "platform": "linux",
+        "suite": "quality",
+        "version": "v24.22.1"
+      },
+      "state": "returned",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "{\"format\":\"v4-native-console-js-engine/1\",\"engine\":\"Node\",\"version\":\"v24.22.1\",\"platform\":\"linux\",\"arch\":\"arm64\",\"suite\":\"quality\",\"legacy_console_receipt_engine_label\":\"QuickJS literal retained from original test; actual execution is Node\"}\n{\"quality_checks\":8,\"passed\":8,\"failed\":0,\"browser_layout_verified\":false,\"real_store_transport\":false}\n",
+      "stdout_bytes": 346,
+      "stdout_sha256": "ef5da7be845f7050825d3358bfe9fd323a827e19ad178e1aa143b8bc5116bf6a",
+      "suite": "quality",
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/usr/local/lib/python3.12/dist-packages/playwright/driver/node",
+        "--jitless",
+        "/input/node-validation-adapter.cjs",
+        "native"
+      ],
+      "exit_code": 0,
+      "node_sha256": "c8c5721679d8d1a09e9987e345d5f9a64899bb85f7a384783ba8a93e6e62348a",
+      "passed": true,
+      "pid": 44,
+      "process_group_cleanup": true,
+      "receipts": {
+        "native_checks": {
+          "engineering_accepted": false,
+          "failed": 0,
+          "native_checks": 20,
+          "passed": 20,
+          "real_browser_execution": false,
+          "real_native_execution": false
+        }
+      },
+      "runtime": {
+        "arch": "arm64",
+        "engine": "Node",
+        "format": "v4-native-console-js-engine/1",
+        "legacy_console_receipt_engine_label": "QuickJS literal retained from original test; actual execution is Node",
+        "platform": "linux",
+        "suite": "native",
+        "version": "v24.22.1"
+      },
+      "state": "returned",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "{\"format\":\"v4-native-console-js-engine/1\",\"engine\":\"Node\",\"version\":\"v24.22.1\",\"platform\":\"linux\",\"arch\":\"arm64\",\"suite\":\"native\",\"legacy_console_receipt_engine_label\":\"QuickJS literal retained from original test; actual execution is Node\"}\nNATIVE PASS native fixed draft is readonly and cannot inject a path or command\nNATIVE PASS native identity and task profile cannot be replaced by another source\nNATIVE PASS synthetic flow cannot read or execute native task\nNATIVE PASS native task cannot use synthetic execution or quality entry\nNATIVE PASS unconfigured native entry remains disabled\nNATIVE PASS execute preserves original handle with no automatic collection or replay\nNATIVE PASS collection is explicit and passed checks do not imply engineering acceptance\nNATIVE PASS lost execute response stays locked after reads\nNATIVE PASS lost collection response never auto collects or resets unknown\nNATIVE PASS read failure removes stale permission without leaking private diagnostics\nNATIVE PASS expired revoked or absent finite authorization cannot enable native execution\nNATIVE PASS concurrent native execution cannot send twice\nNATIVE PASS restart observes original execution and never dispatches automatically\nNATIVE PASS native DTO rejects identity substitution excess fields and fabricated acceptance\nNATIVE PASS unknown result cannot advertise run or collection permission\nNATIVE PASS same handle cannot switch original native operation\nNATIVE PASS recovered running or exited operation cannot regress to ready and execute\nNATIVE PASS observed artifact and original process exit cannot be replaced or forgotten\nNATIVE PASS bridge permits only explicit native actions without remote inputs or retries\nNATIVE PASS native DOM keeps fixed form and source distinction with no HTML interpretation\n{\"native_checks\":20,\"passed\":20,\"failed\":0,\"real_native_execution\":false,\"real_browser_execution\":false,\"engineering_accepted\":false}\n",
+      "stdout_bytes": 1934,
+      "stdout_sha256": "7358a5a929e193e0b563e10eb3607475d2be2da2f1723865a44e98c846306faa",
+      "suite": "native",
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/usr/local/lib/python3.12/dist-packages/playwright/driver/node",
+        "--jitless",
+        "/input/node-validation-adapter.cjs",
+        "resources"
+      ],
+      "exit_code": 0,
+      "node_sha256": "c8c5721679d8d1a09e9987e345d5f9a64899bb85f7a384783ba8a93e6e62348a",
+      "passed": true,
+      "pid": 54,
+      "process_group_cleanup": true,
+      "receipts": {
+        "console_checks": {
+          "browser_layout_verified": false,
+          "console_checks": 25,
+          "dom": "deterministic_fixture",
+          "engine": "QuickJS",
+          "failed": 0,
+          "network_calls": 0,
+          "passed": 25
+        },
+        "live_resource_checks": {
+          "browser_verified": false,
+          "dom": "deterministic_fixture",
+          "failed": 0,
+          "live_resource_checks": 12,
+          "network_calls": 0,
+          "passed": 12
+        }
+      },
+      "runtime": {
+        "arch": "arm64",
+        "engine": "Node",
+        "format": "v4-native-console-js-engine/1",
+        "legacy_console_receipt_engine_label": "QuickJS literal retained from original test; actual execution is Node",
+        "platform": "linux",
+        "suite": "resources",
+        "version": "v24.22.1"
+      },
+      "state": "returned",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "{\"format\":\"v4-native-console-js-engine/1\",\"engine\":\"Node\",\"version\":\"v24.22.1\",\"platform\":\"linux\",\"arch\":\"arm64\",\"suite\":\"resources\",\"legacy_console_receipt_engine_label\":\"QuickJS literal retained from original test; actual execution is Node\"}\nPASS N providers and shared quota remain distinct\nPASS unknown runtime never becomes available\nPASS unknown reset time is preserved\nPASS raw Store does not invent observation time\nPASS invalid format missing lists and duplicate identity rejected\nPASS display does not mutate authoritative input\nPASS unfamiliar adapter selected by capabilities\nPASS credential identities never enter display projection\nPASS milestones remain separate from submission\nPASS unknown worker state and prototype-like keys fail closed\nPASS non-string lifecycle statuses consistently become unknown\nPASS initial page is empty rather than fabricated live data\nPASS demo renders resource and quota cards with explicit synthetic label\nPASS search and status filters change visible resources\nPASS details open and close through actual handlers\nPASS task and recovery navigation shows separate sections\nPASS first success read exposes visible cancel action\nPASS cancelled first success result cannot alter empty page\nPASS first error read exposes visible cancel action\nPASS cancelled first error result cannot alter empty page\nPASS malformed status agrees across row detail totals and filters\nPASS file import uses text sinks and unknown timestamp\nPASS bad JSON reports failure without replacing previous snapshot\nPASS oversized files rejected before reading\nPASS clear cancels in-flight file result and removes displayed data\nLIVE PASS live DTO is bound to project and cannot carry raw private fields\nLIVE PASS missing runtime never becomes available and task remains paused\nLIVE PASS malformed enums, counts, duplicate IDs and extra nested payload fail closed\nLIVE PASS binding preserves explicit user view and exposes refresh\nLIVE PASS explicit live view renders same project real task and unknown worker\nLIVE PASS task action refresh updates revision only for bound project\nLIVE PASS delayed live success cannot replace user demo\nLIVE PASS delayed live failure cannot overwrite cleared page\nLIVE PASS file selection invalidates in-flight resource response\nLIVE PASS explicit live refresh invalidates delayed imported file\nLIVE PASS latest live request wins and wrong project is stale failure not replacement\nLIVE PASS bridge binds resources from validated task binding and display failure never retries mutation\n{\"live_resource_checks\":12,\"passed\":12,\"failed\":0,\"dom\":\"deterministic_fixture\",\"browser_verified\":false,\"network_calls\":0}\n{\"console_checks\":25,\"passed\":25,\"failed\":0,\"engine\":\"QuickJS\",\"dom\":\"deterministic_fixture\",\"browser_layout_verified\":false,\"network_calls\":0}\n",
+      "stdout_bytes": 2799,
+      "stdout_sha256": "4848a4617b720c73ac0dfa9bbaa1de3587a7ae8737eea95c9b01f9145edbd64a",
+      "suite": "resources",
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/usr/local/lib/python3.12/dist-packages/playwright/driver/node",
+        "--jitless",
+        "/input/node-validation-adapter.cjs",
+        "native-resources"
+      ],
+      "exit_code": 0,
+      "node_sha256": "c8c5721679d8d1a09e9987e345d5f9a64899bb85f7a384783ba8a93e6e62348a",
+      "passed": true,
+      "pid": 67,
+      "process_group_cleanup": true,
+      "receipts": {
+        "console_checks": {
+          "browser_layout_verified": false,
+          "console_checks": 25,
+          "dom": "deterministic_fixture",
+          "engine": "QuickJS",
+          "failed": 0,
+          "network_calls": 0,
+          "passed": 25
+        },
+        "native_resource_checks": {
+          "failed": 0,
+          "native_resource_checks": 8,
+          "passed": 8,
+          "real_browser_execution": false,
+          "real_native_execution": false
+        }
+      },
+      "runtime": {
+        "arch": "arm64",
+        "engine": "Node",
+        "format": "v4-native-console-js-engine/1",
+        "legacy_console_receipt_engine_label": "QuickJS literal retained from original test; actual execution is Node",
+        "platform": "linux",
+        "suite": "native-resources",
+        "version": "v24.22.1"
+      },
+      "state": "returned",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "{\"format\":\"v4-native-console-js-engine/1\",\"engine\":\"Node\",\"version\":\"v24.22.1\",\"platform\":\"linux\",\"arch\":\"arm64\",\"suite\":\"native-resources\",\"legacy_console_receipt_engine_label\":\"QuickJS literal retained from original test; actual execution is Node\"}\nPASS N providers and shared quota remain distinct\nPASS unknown runtime never becomes available\nPASS unknown reset time is preserved\nPASS raw Store does not invent observation time\nPASS invalid format missing lists and duplicate identity rejected\nPASS display does not mutate authoritative input\nPASS unfamiliar adapter selected by capabilities\nPASS credential identities never enter display projection\nPASS milestones remain separate from submission\nPASS unknown worker state and prototype-like keys fail closed\nPASS non-string lifecycle statuses consistently become unknown\nPASS initial page is empty rather than fabricated live data\nPASS demo renders resource and quota cards with explicit synthetic label\nPASS search and status filters change visible resources\nPASS details open and close through actual handlers\nPASS task and recovery navigation shows separate sections\nPASS first success read exposes visible cancel action\nPASS cancelled first success result cannot alter empty page\nPASS first error read exposes visible cancel action\nPASS cancelled first error result cannot alter empty page\nPASS malformed status agrees across row detail totals and filters\nPASS file import uses text sinks and unknown timestamp\nPASS bad JSON reports failure without replacing previous snapshot\nPASS oversized files rejected before reading\nPASS clear cancels in-flight file result and removes displayed data\nNATIVE RESOURCE PASS native source is explicit without inferring runtime availability or acceptance\nNATIVE RESOURCE PASS source must match original trusted binding and cannot introduce private fields\nNATIVE RESOURCE PASS same-project native resources render source and revision with unknown worker\nNATIVE RESOURCE PASS late native observation cannot replace manual demo\nNATIVE RESOURCE PASS clear fences native failure and does not mutate the task\nNATIVE RESOURCE PASS import and explicit native refresh fence each other by generation\nNATIVE RESOURCE PASS same-project wrong source fails without replacing prior native data\nNATIVE RESOURCE PASS bridge passes validated native source into resource binding exactly\n{\"native_resource_checks\":8,\"passed\":8,\"failed\":0,\"real_browser_execution\":false,\"real_native_execution\":false}\n{\"console_checks\":25,\"passed\":25,\"failed\":0,\"engine\":\"QuickJS\",\"dom\":\"deterministic_fixture\",\"browser_layout_verified\":false,\"network_calls\":0}\n",
+      "stdout_bytes": 2618,
+      "stdout_sha256": "f6d2631f887ffdcfa6b961deb06651c5323c9f21d0cd359d2b5bb8fe0f22a9ab",
+      "suite": "native-resources",
+      "truncated": false
+    }
+  ],
+  "unique_test_count": 117
+}

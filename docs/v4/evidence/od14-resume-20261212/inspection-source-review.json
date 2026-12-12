@@ -1,0 +1,78 @@
+{
+  "format": "v4-od14-inspection-source-review/1",
+  "reviewer": "Non-author product, interaction and execution reviewer browser_review",
+  "decision": "GO_EXACT_OD14_INSPECTION_SOURCE",
+  "reviewed_at": "2026-12-12T09:59:46.003672+00:00",
+  "source_commit": "9f6f12cdfd49f53bf16bcd3011777aa4cd9e8b50",
+  "source_manifest_sha256": "d45b75346331a0672117f7f2bdb4afd6ca00c28309ea3c053bd6e89801b0127d",
+  "ledger_revision": "ef2536c9a8bc88744208e1cbdaae5bcfa54b73ab",
+  "ledger_sha256": "f44a81ed346936c6fe7b7f43ca8d3bbae7b3f24bb31c854b47a6a16e6b57fd85",
+  "ledger_excerpt_sha256": "43971047adf09b659d3fd91d1811ab0e14296524a1665de105f2b939d1f611e0",
+  "snapshot_object_sha256": "f63070f1ae705e6385953a78e709ae7e6d706694eb630f1cab09eb2e6eca9079",
+  "task_basis_sha256": "2c3cfdd7f4a63b8a5cb627474a4a6a8a5bebfc7473f9d75a867c1b4b34277c65",
+  "criteria": [
+    {
+      "criterion": 1,
+      "subject": "6aa1242390647e38234489030a286eac87f91c53",
+      "artifact": "docs/v4/evidence/console-attention-20261204/README.md",
+      "artifact_sha256": "c89c9e70331ffe4f0d9246cec6d3c677ef6a86d37fc26e09e9e31bba1f7d5ae4"
+    },
+    {
+      "criterion": 2,
+      "subject": "6aa1242390647e38234489030a286eac87f91c53",
+      "artifact": "docs/v4/evidence/live-resource-projection-20261207/runtime/reviews/final/REPORT.md",
+      "artifact_sha256": "5b4386bdddf118f0da77c73785d959967de6814fc862f5687c17445cd49c264d"
+    },
+    {
+      "criterion": 3,
+      "subject": "6aa1242390647e38234489030a286eac87f91c53",
+      "artifact": "docs/v4/evidence/live-resource-projection-20261207/runtime/input-revisions/r1/node-resource-adapter.cjs.txt",
+      "artifact_sha256": "d0b4a3174d2a311e66fd5c1733a40f56b38b19f254c6879542e75701aab36ee7"
+    },
+    {
+      "criterion": 4,
+      "subject": "6aa1242390647e38234489030a286eac87f91c53",
+      "artifact": "docs/v4/evidence/management-console-20261208/RESULT.json",
+      "artifact_sha256": "10708ff1264e02a4a149078392bb206f14f96308ef7386e993f89a58ff5f6a5b"
+    },
+    {
+      "criterion": 5,
+      "subject": "6aa1242390647e38234489030a286eac87f91c53",
+      "artifact": "docs/v4/evidence/management-console-20261208/independent-result-review.json",
+      "artifact_sha256": "47da9b259adc636591e1589c345aafadcfd18091ae44af8206faf46e588fcfbd"
+    },
+    {
+      "criterion": 6,
+      "subject": "083f091be5d593c8fe3f6e0261b949bcae8d0fa7",
+      "artifact": "docs/v4/prototype/README.md",
+      "artifact_sha256": "5f5b33f9ce19c2f06d077db7900daacc060085c83c3c2502132c0606fd3208fc"
+    },
+    {
+      "criterion": 7,
+      "subject": "60da56b649c42d81d098e3c821ffb9ffc491a8b5",
+      "artifact": "docs/v4/prototype/index.html",
+      "artifact_sha256": "b7f7d4b906c2101d62f2319633c8bb4eda1bfbe58cc5bc14e9fe6edb252b292a"
+    }
+  ],
+  "report_sha256": {
+    "docs/v4/evidence/console-acceptance-reconciliation-20261209/INDEPENDENT-REVIEW.json": "58c07d79d2dad9211bce8d754ef7d2b1786c6677f33654bbb22698c63ece8a1a",
+    "docs/v4/evidence/od14-resume-20261212/ui-review.json": "f4ccf16472eb1bc21d42c201a32505c990aa9f47a3fa2fa7e00396a00678505b",
+    "docs/v4/evidence/od14-resume-20261212/project-review.json": "85f4e4e28ba40c75fb901b6dda7774674d81357201a98d5695a94f1aa3cb70b1"
+  },
+  "report_commits": {
+    "docs/v4/evidence/console-acceptance-reconciliation-20261209/INDEPENDENT-REVIEW.json": "663dabfffb5590bed9b8512835408dc03230a608",
+    "docs/v4/evidence/od14-resume-20261212/ui-review.json": "083f091be5d593c8fe3f6e0261b949bcae8d0fa7",
+    "docs/v4/evidence/od14-resume-20261212/project-review.json": "b106e5c197a8f09a1a1bde049e76b651a5da96eb"
+  },
+  "observations": [
+    "All five inputs match Git. Snapshot and management parser are unchanged from 53bc38a5b7d76a4640fe489f3582dddc349ca9f2. Recomputed the ledger and task basis digests. Checked the single 92171-byte excerpt, seven criteria, and existence of all 167 distinct task evidence references.",
+    "Checked historical reconciliation against its five original criteria and 18 original evidence digests. The reconciliation ledger hash belongs to its integration commit, separately identified from its subject. The seven displayed artifacts match their specific subjects and the page commit byte for byte.",
+    "Compared all seven summaries, judgments, limits, and gaps with the original reports, the offline prototype and Advisor comment 7649316516. Rows 1 to 3 remain unverified in the original attention scope, 4 and 5 have limited coverage, and 6 and 7 distinguish the offline submission and simulated product. The earlier read-only result is separately scoped.",
+    "The overview identifies the acceptance block, missing Owner signoff and unknown cost. Filtering targets only the three historical gaps. The local page cannot grant, dispatch, restart or write back. It leaves historical task observations intact."
+  ],
+  "limitations": [
+    "This is a dated five-file bundle with fixed interpretations of pinned criteria. Link availability depends on a matching checkout and is not verified by the page. Report bytes were checked separately. Runtime comparison of the snapshot object does not authenticate scripts.",
+    "The acceptance block is distinct from the historical task's readiness. No attention16 rerun or acceptance, no general backend or Lite evidence. Browser results remain pending."
+  ],
+  "blocking_findings": []
+}

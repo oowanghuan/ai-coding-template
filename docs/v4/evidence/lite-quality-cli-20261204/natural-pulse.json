@@ -1,0 +1,149 @@
+{
+  "format": "v4-natural-task-progress/1",
+  "item_id": "wp303-quality-cli",
+  "event": "v4-continue:ce2a3fb2ca9659d74dedd0dfad7511869f19eaeec9837644b425c13266b685cb",
+  "subject_sha": "c45c32d02055e12b9875589d7b0a3ba15d13b05b",
+  "natural_run": {
+    "run_id": "20261204T051005508965Z",
+    "started_at": "2026-12-04T05:10:05.509892+00:00",
+    "trigger": "com.ai-coding-template.v4.project-lead",
+    "status": "waiting",
+    "mode": "read_notify_and_reviewed_reply",
+    "runner_sha256": "0254ed1990984f5c2da5ae2e224056e1b7d8d54e2130338a0b6bd7811117e918",
+    "notification_bridge_sha256": "f2e399049a093737d653d83c5807a56cb09a318f078b1abcc939557fd819fa7b",
+    "processed": 0,
+    "waiting": [
+      {
+        "continuation": {
+          "state": "queued",
+          "event": "v4-continue:ce2a3fb2ca9659d74dedd0dfad7511869f19eaeec9837644b425c13266b685cb",
+          "reason": "other queue entries take precedence"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "step": "identity_verified",
+        "at": "2026-12-04T05:10:06.066184+00:00"
+      },
+      {
+        "step": "issue_read",
+        "at": "2026-12-04T05:10:07.274416+00:00"
+      },
+      {
+        "step": "pending_selected",
+        "at": "2026-12-04T05:10:09.397874+00:00"
+      },
+      {
+        "step": "remote_head_verified",
+        "at": "2026-12-04T05:10:10.323395+00:00"
+      },
+      {
+        "step": "journals_reconciled",
+        "at": "2026-12-04T05:10:10.400160+00:00"
+      },
+      {
+        "step": "task_state_checked",
+        "at": "2026-12-04T05:10:13.594647+00:00"
+      },
+      {
+        "step": "continuation_checked",
+        "at": "2026-12-04T05:10:19.928504+00:00"
+      },
+      {
+        "step": "complete",
+        "at": "2026-12-04T05:10:19.929874+00:00"
+      }
+    ],
+    "last_successful_step": "complete",
+    "comments_read": 160,
+    "pending": 0,
+    "review_audit": {
+      "unhandled": [],
+      "unclassified_role_mentions": []
+    },
+    "owner_decisions_seen": 2,
+    "remote_head": "1fbe382a2ffce858f15ba1769e3068054e589f96",
+    "work_state": {
+      "state": "observed",
+      "observed_at": "2026-12-04T05:10:10.403682+00:00",
+      "source_head": "c45c32d02055e12b9875589d7b0a3ba15d13b05b",
+      "document_sha256": "c71568d7ece3ad29775f65e602b8bf19fa95ba6946d0f307b6a3f5215a33c3e2",
+      "tasks": {
+        "ready": [
+          "wp303-quality-cli"
+        ],
+        "blocked": [
+          {
+            "id": "issue15-natural-delivery",
+            "reason": "Project Lead: first natural task-state delivery independently accepted; await dependent CLI natural delivery and separate idle-start/remaining S15 evidence",
+            "owner": "Project Lead"
+          },
+          {
+            "id": "wp302-stopped-observer",
+            "reason": "Project Lead: actual post-spawn sealed execution domain is not admitted; B probe alone is not native admission",
+            "owner": "Project Lead"
+          },
+          {
+            "id": "wp303-native-first-delivery",
+            "reason": "Project Lead/Owner: real-provider launcher admission and independent resources required; ordinary frontend development remains authorized",
+            "owner": "Project Lead"
+          }
+        ],
+        "done": [
+          "issue15-exact-candidate",
+          "wp302-pre-spawn-cancellation",
+          "wp303-document-export",
+          "wp303-quality-handoff"
+        ],
+        "all_done": false
+      },
+      "activation_blockers": [],
+      "note": "Task inspection is not activation, model ACK, execution or acceptance"
+    },
+    "continuation": {
+      "state": "queued",
+      "event": "v4-continue:ce2a3fb2ca9659d74dedd0dfad7511869f19eaeec9837644b425c13266b685cb",
+      "reason": "other queue entries take precedence"
+    },
+    "finished_at": "2026-12-04T05:10:19.930906+00:00"
+  },
+  "continuation": {
+    "event": "v4-continue:ce2a3fb2ca9659d74dedd0dfad7511869f19eaeec9837644b425c13266b685cb",
+    "client_id": "27891dfa-d868-5e99-98d1-97cd1b8b76e2",
+    "batch_id": "m5-issue15-lite",
+    "item_id": "wp303-quality-cli",
+    "wp_id": "WP-303",
+    "progress_sha256": "a08b6367d3e01f953e576c565bc0eb1545e28e7492fc892972d0c70eaf8e9049",
+    "slot": 0,
+    "head_sha": "c45c32d02055e12b9875589d7b0a3ba15d13b05b",
+    "document_sha256": "c71568d7ece3ad29775f65e602b8bf19fa95ba6946d0f307b6a3f5215a33c3e2",
+    "input_sha256": "2654970a9564dc4cb7251eeea288fcff481cf1a23d4c3a72fff93e0f53e3d7c1",
+    "created_at": "2026-12-04T05:10:13.661546+00:00",
+    "delivery_state": "queued",
+    "authorization_id": "owner-20261203-issue15-lite",
+    "lifetime_activation_ordinal": 9,
+    "queued_id": "01a23f75-e208-7e23-81a9-107c4463d93b"
+  },
+  "ack": {
+    "event": "v4-continue:ce2a3fb2ca9659d74dedd0dfad7511869f19eaeec9837644b425c13266b685cb",
+    "client_id": "27891dfa-d868-5e99-98d1-97cd1b8b76e2",
+    "input_sha256": "2654970a9564dc4cb7251eeea288fcff481cf1a23d4c3a72fff93e0f53e3d7c1",
+    "received_at": "2026-12-04T05:13:10.746889+00:00",
+    "completed": false
+  },
+  "same_thread_verified": true,
+  "all160_comment_ids_and_bodies_match_previous_read": true,
+  "original_sha256": {
+    "natural-run.json": "5308a9b7624d665e91b8f4f93ff84d811a27fca2477f21549aefdefa48900cc0",
+    "continuation.json": "fd71d10a80cddc4a0466fce71edb7cf8387b9384ef0d090413291ada5bcc2f32",
+    "continuation.ack.json": "37ddff0178dd13bf7e24461c9cc8567aa8c92d4eb73ad75c72d36c0030342b26"
+  },
+  "limits": [
+    "Run reports queued: other queue entries take precedence; no broker idle-start proof.",
+    "Owner used this conversation for dashboard/hardware/design questions between tasks. This is not an entirely unattended idle-session experiment.",
+    "No manual poll/kick by Project Lead; operator statement rather than independent OS event trace.",
+    "Scheduled selection and actual model ACK are separate from product implementation and acceptance.",
+    "ACK completed=false remains receipt-only; completion is in original work ledger."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "format": "v4-independent-management-hosted-integration-result/1",
+  "decision": "GO_EXACT_ISOLATED_MANAGEMENT_HTTP_INTEGRATION",
+  "reviewer": "guardian_independent_review",
+  "reviewed_at": "2026-12-08T18:12:48.423764+00:00",
+  "product_source_review_sha256": "eac181c7df497bb1473cf2a94c55f8a7490b69bfcbd7969ec52570ac5382b8b0",
+  "assembled_input_manifest_sha256": "fcca02d1a9e5d1972a59bcb3bb84b4d522df57dc05d60d65220c95c2344ada06",
+  "test_input_manifest_sha256": "c5d0c0ff788e660933adf419e0562c860c49e1dea2356b3dc21d85f0eb3b6f70",
+  "controller_sha256": "e11d99863431e6c6d6a147ed1f1283090c836edb6b4ea8c6ae8fc375029ac7d8",
+  "execution_review_sha256": "b82312c7ea5b266adaac36b2fc49c1e4290e23e0da8d885205b4aac5931b4136",
+  "unique_case_count": 4,
+  "runs": {
+    "author": {
+      "journal_sha256": "91b7b81400d389c0470fdf9e70ff08f7c3bc761f6ff6e4ad2a20c073dd5fadce",
+      "stdout_sha256": "78b85a2f1d40c675041a46a639a9121940b1a8c651875e2895137435a257a2a9",
+      "finished_at": "2026-12-08T18:11:23.387818+00:00",
+      "passed": [
+        "fixed_management_http_assets_and_rejections",
+        "resource_to_management_isolated_new_tab",
+        "actual_original_task_followup_receipt",
+        "return_original_resource_capability_and_readonly_bytes"
+      ],
+      "lifecycle": {
+        "joined": 1,
+        "started": 1
+      },
+      "preflight_checks": 39,
+      "raw_streams_verified": 40,
+      "original_fixture_tree_sha256": "3860e157c9a581412988adaff9d130295da7a647b88e08a6814e70120a207144",
+      "management_requests_observed": 11,
+      "cleanup_confirmed": true,
+      "stopped_observed": true,
+      "input_hashes_unchanged": true
+    },
+    "independent": {
+      "journal_sha256": "731505ec84e843b93e3f7a029f6438287e3a873b888e18d979b2d8b2cab4a9ed",
+      "stdout_sha256": "80e5f8a2e06a4506bb6ca0133834ec1bb4b6817af57ae696b2b18a41df9e93cd",
+      "finished_at": "2026-12-08T18:12:05.767443+00:00",
+      "passed": [
+        "fixed_management_http_assets_and_rejections",
+        "resource_to_management_isolated_new_tab",
+        "actual_original_task_followup_receipt",
+        "return_original_resource_capability_and_readonly_bytes"
+      ],
+      "lifecycle": {
+        "joined": 1,
+        "started": 1
+      },
+      "preflight_checks": 39,
+      "raw_streams_verified": 40,
+      "original_fixture_tree_sha256": "a649ff3b96293865ad999fb6312af08b244f1b3d9656880b835c10ec8e0dd42c",
+      "management_requests_observed": 11,
+      "cleanup_confirmed": true,
+      "stopped_observed": true,
+      "input_hashes_unchanged": true
+    }
+  },
+  "observations": [
+    "Exact10management assets are actuallyserved200 with MIME,CSP,no-store and unknownroutes404 withinreviewedofflinecontainer.",
+    "Newtab navigation retains originalresource capability in oldtab; management hasnullopener,nohash,noAPI/Authorizationleak,actual fivecriteria historicalfollowup rendered.",
+    "Closing managementtab and READ refreshing originalresource tab succeeds; originalfixture fulltree bytes unchanged,one serverthreadstarted/joined eachrole.",
+    "Both roles exact4groups completed,not8unique. All80raw streams and frozen inputs/cleanup checked."
+  ],
+  "limitations": [
+    "This is isolated syntheticHTTP integration; originalhost18743/realStorevolume not accessed. Separateexactlivecontroller/input/domain review required before promotion.",
+    "No worker/provider execution,Store acceptance,newtask authority or overallWP303 acceptance."
+  ],
+  "original_website_activated": false,
+  "original_volume_accessed": false,
+  "whole_task_accepted": false
+}

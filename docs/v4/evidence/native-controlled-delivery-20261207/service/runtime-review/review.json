@@ -1,0 +1,69 @@
+{
+  "format": "independent-canary-runtime-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "GO_FIXED_USER_SERVICE_CANARY_ONCE",
+  "manager_sha256": "c7cbc19074bb779643d789448af2fb6647863846c8990fd3355379429f8ce1aa",
+  "source_sha256": "d807cbd51e1867fd74d09fc44516a138ebf6e03885b1c1bf66914bbd1fde2e47",
+  "probe_sha256": "925993edc083d4877ad4a8e60a37226a9911300089ac359c1a8a26c0a3d41041",
+  "sender_sha256": "ff1862759c92b7a238ae1a8045b2615a463b8531ca2cc5c65511f068094fffe0",
+  "admission_sha256": "9fbcce6d9ebddcb3214f1c8068bf38d36d24d7d6b1c99a328d08736f7344a541",
+  "source_binding_sha256": "abec32b50c3a3cf4db10f92aa8a290b9e69df67c0d045725128cbe7abcdca113",
+  "operation_id": "native-domain-canary-service-correction-20261207",
+  "original_failed_operation": "native-domain-canary-20261207",
+  "original_failed_state": "unknown",
+  "original_failure_sha256": "53a1ff619dabcf51c56876dfe2b327bb745341ba443fcb0411f38e48d918c125",
+  "original_result_review_sha256": "595414afb17c524350335b897055fe7b3973f3a337bdd2a62fd38a801dd3543a",
+  "created_at": "2026-12-07T15:42:22.040182Z",
+  "expires_at": "2026-12-07T15:52:22.040182Z",
+  "parent_identity": {
+    "device": 30,
+    "inode": 6197
+  },
+  "parent_metadata_raw_sha256": "67fedbc58b1f23bf003d55c3fd9c5170fa423f3065e828dd15d6bed5cfa0ff7d",
+  "reviewed_at": "2026-12-07T15:44:28.414591+00:00",
+  "local_sender_slots_unused": true,
+  "remote_current_metadata_observed_during_review": false,
+  "execution_count": 1,
+  "model_calls": 0,
+  "prepared_tests_not_run": 30,
+  "domain": {
+    "fixed_user_service": "v4-native-canary-controller-20261207.service",
+    "delegated_controllers": [
+      "memory",
+      "pids"
+    ],
+    "runtime_seconds": 60,
+    "ordinary_seconds": 40,
+    "unit_runtime_max_seconds": 50,
+    "unit_stop_timeout_seconds": 5,
+    "unit_pids": 32,
+    "unit_memory_bytes": 536870912,
+    "kill_mode": "control-group",
+    "own_unit_subtree_only": true,
+    "shared_parent_control_writes": false,
+    "service_and_client_fsize_bytes": 1048576,
+    "fixed_systemctl_client_fsize_bytes": 65536,
+    "probe_fsize_bytes": 65536,
+    "raw_export_bytes": 3145728,
+    "ssh_stdout_bytes": 6291456,
+    "ssh_stderr_bytes": 65536,
+    "ssh_deadline_seconds": 90
+  },
+  "conditions": [
+    "Manager rechecks exact app.slice identity, old original raw failure pins, old owned-group absence and new fixed root/entry/group absence before effects. Unit not-found is required before start.",
+    "Exact binary pins and original configuration absence checked; no install/chmod/parent controls or credential contents.",
+    "Actual unit description, InvocationID, MainPID/startticks, ControlGroup/devino, Delegate/controllers and effective resource properties must bind before controller release.",
+    "Only same original bound unit can be stopped; unbound partial start is unknown and not adopted or retried.",
+    "Retain all raw output and original identities on failure. Actual child/unit empty/stopped/removed/absence facts must be independently reconciled after execution.",
+    "Original 600-second admission cannot be renewed; local timeout/SSH/client exit is not remote stop proof."
+  ],
+  "not_admitted": [
+    "Live codex exec/code_mode_host equivalence",
+    "Provider/model task",
+    "Native original task slot",
+    "Whole-writer seal/fence",
+    "Protected checker or Store engineering acceptance",
+    "Website completion"
+  ],
+  "authorization_basis": "Existing Owner task and finite non-model correction; external exact review record, not a new Owner grant."
+}

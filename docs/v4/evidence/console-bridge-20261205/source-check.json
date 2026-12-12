@@ -1,0 +1,84 @@
+{
+  "observed_at": "2026-12-04T21:53:18.979430+00:00",
+  "source_sha": "b7493558cde020ac1ba5ff6f486f4c0d2e660faf",
+  "baseline": "05370993004ddbcbcce8d67b99c2d9a05eb2dcfd",
+  "files": [
+    {
+      "path": "apps/resource-console/README.md",
+      "bytes": 9208,
+      "sha256": "826b5fd1133ff00d96b5f79ae5e97c4bdcb5f8fdf672fe72995fd18c9d7c029a"
+    },
+    {
+      "path": "apps/resource-console/local-bridge.js",
+      "bytes": 3750,
+      "sha256": "cab948cda19f37efaa58ce2d2d0a6531caed12d9949031d8b27b21c9c81243b4"
+    },
+    {
+      "path": "framework/lite/console_bootstrap.py",
+      "bytes": 16932,
+      "sha256": "04059c40dcc568e32611005b417cda77245b358a6f02fb7118673307a3c61c8c",
+      "stdlib_ast_parse": "passed",
+      "test_methods_prepared": 0
+    },
+    {
+      "path": "framework/lite/console_server.py",
+      "bytes": 11406,
+      "sha256": "1d127b4a3262ef8a6b1432a9ce14a402141ab3b4a2dbe0d3dc3b7a659b3579d5",
+      "stdlib_ast_parse": "passed",
+      "test_methods_prepared": 0
+    },
+    {
+      "path": "framework/lite/console_transport.py",
+      "bytes": 14285,
+      "sha256": "2048c8e9a17ff332bcf584ecc06ee7aff375b67b6552af3d4b8cfca3f2aee922",
+      "stdlib_ast_parse": "passed",
+      "test_methods_prepared": 0
+    },
+    {
+      "path": "tests/console/bridge_checks.js",
+      "bytes": 8293,
+      "sha256": "064634f8db9419b95163a91d6e1a096e731b9df4f5bc5f4ab4330b427ca74f81"
+    },
+    {
+      "path": "tests/console/test_bootstrap.py",
+      "bytes": 17038,
+      "sha256": "f59fdca05dd47dc39be1338c1e1fe2f67e9617aecb5cd3c5c0ff1885e4612875",
+      "stdlib_ast_parse": "passed",
+      "test_methods_prepared": 15
+    },
+    {
+      "path": "tests/console/test_console.py",
+      "bytes": 9136,
+      "sha256": "dd69a7dbb01a073f28a5242c6b9df757bb6890e130d526d8df41fd4654e0ee1b",
+      "stdlib_ast_parse": "passed",
+      "test_methods_prepared": 7
+    },
+    {
+      "path": "tests/console/test_server.py",
+      "bytes": 11067,
+      "sha256": "74584d9132d670ca2c9d01d9ff400a8723d401fe243ea2b9f4da0fcaecaec59a",
+      "stdlib_ast_parse": "passed",
+      "test_methods_prepared": 10
+    },
+    {
+      "path": "tests/console/test_transport.py",
+      "bytes": 17420,
+      "sha256": "b1d3e4b4ae367ffb52d491bc30970ae3b111c6705125bfa0f6a7b5ce6018c624",
+      "stdlib_ast_parse": "passed",
+      "test_methods_prepared": 16
+    }
+  ],
+  "actual_checks": "stdlib read/hash/AST and Git diff --check only",
+  "candidate_imports": 0,
+  "python_behavior_execution": 0,
+  "javascript_execution": 0,
+  "javascript_parser_execution": 0,
+  "browser_server_container_execution": 0,
+  "prepared_not_run": {
+    "bootstrap_methods": 15,
+    "transport_methods": 16,
+    "server_methods": 10,
+    "bridge_js_checks": 9
+  },
+  "scope": "source bridge; no admitted runtime, URL, launcher activation or full product acceptance"
+}

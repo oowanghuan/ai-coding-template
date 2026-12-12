@@ -1,0 +1,32 @@
+{
+  "format": "v4-linux-quality-capsule-suites/1",
+  "source_sha": "79cbaf447985f9fcedc9c97dcc7168e234c943de",
+  "suites": [
+    {
+      "module": "test_linux_quality_capsule",
+      "class": "LinuxDocumentCapsuleTests",
+      "path": "tests/quality/test_linux_quality_capsule.py",
+      "methods": [
+        "test_changed_checker_artifact_and_extra_files_fail_validation",
+        "test_existing_or_linked_roots_are_not_overwritten",
+        "test_linked_artifact_and_failed_git_leave_preserved_nonretryable_construction",
+        "test_linux_wrapper_is_rejected_by_original_darwin_plan_entry",
+        "test_mismatched_capture_refused_before_files_or_git",
+        "test_original_darwin_api_and_checker_are_unchanged",
+        "test_real_git_nested_capsule_preserves_original_bytes_and_explicit_profile",
+        "test_wrong_profile_unknown_fields_and_git_identity_refused"
+      ]
+    },
+    {
+      "module": "test_linux_quality_capsule",
+      "class": "LinuxDocumentCheckerUnitTests",
+      "path": "tests/quality/test_linux_quality_capsule.py",
+      "methods": [
+        "test_effect_specific_expected_errno_is_a_denial_observation_only",
+        "test_refused_connection_timeout_missing_path_and_wrong_errors_never_pass",
+        "test_wrong_platform_root_or_credential_presence_fail_before_any_effect"
+      ]
+    }
+  ],
+  "expected_test_count": 11
+}

@@ -1,0 +1,119 @@
+{
+  "format": "linux-docker-absence-independent-source/1",
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at": "2026-12-07T04:33:00.288629+00:00",
+  "source_sha": "c5448078c19cfb6d09a6bccf04642a6ac3292d34",
+  "verdict": "SOURCE_GO_ONLY",
+  "source_inputs": {
+    "docs/v4/evidence/linux-docker-absence-20261207/candidate/control.py": {
+      "sha256": "d7d270d5fce7c5c247a9d418294d616f90e5e714cb8eba91227775c08c7ff6d3",
+      "git_blob": "fad2cd5cb901cd2cb741423d02979404d829ac77",
+      "bytes": 23408
+    },
+    "docs/v4/evidence/linux-docker-absence-20261207/candidate/postprocess-runner.py": {
+      "sha256": "ac3f33e0454d55785178f32bd4cecb7678cc6be0b8c5514152eb8ecdb1792d42",
+      "git_blob": "eab35c7572c03f0fc34b2df66f1e14506596439b",
+      "bytes": 27165
+    },
+    "docs/v4/evidence/linux-docker-absence-20261207/candidate/test_absence.py": {
+      "sha256": "b83354a4635341a09c72d887d534be2caf54efaa389858d4e51e2ed86b51901f",
+      "git_blob": "15f28def3d7426c7dc959f16bb65f252d5d2f5ce",
+      "bytes": 11348
+    },
+    "framework/quality/linux_contract.py": {
+      "sha256": "8ae0783dc3d916c1db39876fc79b62b2da08e3b0d1f12c0618907eb04736bc13",
+      "git_blob": "c3946da46f7f8abd28a53a0e7a74803adcddb540",
+      "bytes": 44320
+    },
+    "framework/quality/linux_document_recorder.py": {
+      "sha256": "49f6d5700f7ee6983b8c642ba32bdc85e64543278fe2d35e62f990cb55179b54",
+      "git_blob": "47794b06b4e5c567ff10a55cb9fdd004dd4d8c93",
+      "bytes": 40447
+    },
+    "tests/quality/test_linux_absence_protocol.py": {
+      "sha256": "ec6138d00807fc6c06986982b6922abce3bf5812ffbcad485cb4176a8090506d",
+      "git_blob": "1d8d3c76c2b27fe36d7fb69c6b8e6768d2e8736a",
+      "bytes": 8622
+    }
+  },
+  "prepared_methods": {
+    "docs/v4/evidence/linux-docker-absence-20261207/candidate/test_absence.py": [
+      "AbsenceTests.test_current_and_legacy_container",
+      "AbsenceTests.test_current_and_legacy_image",
+      "AbsenceTests.test_exit_code_is_exact_integer_one",
+      "AbsenceTests.test_stdout_exact_bytes",
+      "AbsenceTests.test_stderr_no_normalization_or_substrings",
+      "AbsenceTests.test_original_identity_and_shape",
+      "AbsenceTests.test_unobserved_case_variant_rejected",
+      "AbsenceTests.test_retire_current_all_three_absence_calls",
+      "AbsenceTests.test_retire_legacy_preserved",
+      "AbsenceTests.test_retire_each_wrong_identity_refused",
+      "AbsenceTests.test_retire_each_boolean_exit_refused",
+      "AbsenceTests.test_cleanup_current_helper_seed_and_image",
+      "AbsenceTests.test_cleanup_legacy_preserved",
+      "AbsenceTests.test_cleanup_wrong_container_retains_image",
+      "AbsenceTests.test_cleanup_image_substring_decoy_rejected",
+      "AbsenceTests.test_cleanup_boolean_absence_is_unknown"
+    ],
+    "tests/quality/test_linux_absence_protocol.py": [
+      "LinuxAbsenceProtocolTests.test_both_helpers_accept_only_two_exact_container_dialects",
+      "LinuxAbsenceProtocolTests.test_typed_exit_stdout_id_and_full_error_line_reject_near_matches",
+      "LinuxAbsenceProtocolTests.test_producer_current_raw_receipt_and_v2_gate_keep_exact_bytes",
+      "LinuxAbsenceProtocolTests.test_producer_legacy_raw_receipt_and_v2_gate_remain_compatible",
+      "LinuxAbsenceProtocolTests.test_producer_near_match_preserves_unknown_and_original_error_without_terminal",
+      "LinuxAbsenceProtocolTests.test_v1_consumes_current_and_legacy_without_normalizing_cleanup",
+      "LinuxAbsenceProtocolTests.test_v1_and_v2_consumers_reject_unknown_exit_eof_wrong_id_and_error_aliases",
+      "LinuxAbsenceProtocolTests.test_valid_dialect_replacement_cannot_bypass_v2_original_raw_log_hash"
+    ]
+  },
+  "unchanged_old_tests": {
+    "tests/quality/test_linux_document_recorder.py": {
+      "sha256": "52b0bb36faee5fff5f240ac74a45fd64c44edd8d42c3cc4f32b61cd18fb36cf4",
+      "methods": 20
+    },
+    "tests/quality/test_linux_recorder_contract.py": {
+      "sha256": "7fa2d55ff6c17b7b5e28e26032b4c6ddef6ad9afda2c52d8dab6f70757a92c9c",
+      "methods": 16
+    },
+    "tests/quality/test_linux_quality_receipt.py": {
+      "sha256": "9189ad2cbcdbc4b8aabed5aa9920d61d5b2c9b510511bfaf785e29ea4ebfdef3",
+      "methods": 29
+    }
+  },
+  "execution": {
+    "candidate_imports": 0,
+    "candidate_tests": 0,
+    "Docker_calls": 0,
+    "bootstrap": 0,
+    "recorder": 0,
+    "checker": 0,
+    "Gate": 0,
+    "promotion": 0
+  },
+  "callsites": {
+    "control.retire": [
+      "case absence",
+      "seed absence",
+      "image absence"
+    ],
+    "postprocess_runner.main.finally": [
+      "helper/seed absence loop",
+      "derived image absence"
+    ],
+    "linux_document_recorder.record": [
+      "original case absence"
+    ],
+    "linux_contract.read_records": [
+      "v1/v2 cleanup original absence"
+    ]
+  },
+  "limitations": [
+    "24 new methods NOT_RUN; old65 not rerun",
+    "Five helper cases compile only exact main.finally AST suite against fake dependencies, not full controller execution",
+    "V1/V2 tests use synthetic authority/daemon; future isolated execution may create owned Git fixtures and call real producer/consumer/Gate APIs but no actual Docker/checker",
+    "No new bootstrap activation review/config; old bb80 remains NOT_ADMITTED",
+    "Matching a message alone is not ownership or stop proof; callsites preserve original identity, prior checks and raw receipts"
+  ],
+  "closed_integration_finding": "New control RECORDER_SHA explicitly bound to actual revised49f6d570 bytes; historical cde/bb80/864 and old22input package retained unchanged",
+  "unresolved_source_blockers": []
+}

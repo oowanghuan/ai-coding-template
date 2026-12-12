@@ -1,0 +1,25 @@
+{
+  "format": "ubuntu-native-stop-capability-operation/1",
+  "state": "returned",
+  "argv": [
+    "/usr/bin/ssh",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "ubuntu@<UBUNTU_NODE>",
+    "/usr/bin/python3 -I -B -S -"
+  ],
+  "script_sha256": "4b4c7694c3f0af54d3c2ae40cc7d4e862bff22c42ad7506e9bd6cbae95dc4e2d",
+  "review_sha256": "f588df19636c6d42dbf1537f43f2b6716240fa8307f6e4495336ffc0bb490410",
+  "started_at": "2026-12-07T08:13:51.616741+00:00",
+  "timeout_seconds": 30,
+  "readonly": true,
+  "exit_code": 255,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 0,
+  "stderr_sha256": "bee598d584dd2d654632f77eb6082856f23b34e1eb0b23bfc33b8187c9d75b91",
+  "stderr_bytes": 63,
+  "finished_at": "2026-12-07T08:13:51.818228+00:00"
+}

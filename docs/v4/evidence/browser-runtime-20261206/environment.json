@@ -1,0 +1,19 @@
+{
+  "base_image": "mcr.microsoft.com/playwright/python@sha256:330d401ae23c905896a0c26c66c36fc971b621519e7b11b435a8328d7bf6e031",
+  "runtime_image_id": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "architecture": "arm64",
+  "os": "linux",
+  "env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "LANG=C.UTF-8",
+    "LC_ALL=C.UTF-8",
+    "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright"
+  ],
+  "dependency_build_network": "none",
+  "build_context_candidate_code": false,
+  "official_source": "https://playwright.dev/python/docs/docker",
+  "controller_sha256": "ea0344e69992618ef69a6d03c878dda8e90c36ab7d5ba45d1e56688e7c1fc3a3",
+  "manifest_sha256": "39bcf2f1a0eb368e96a7a6bed3c6e1101bcf13feae17c56d233c545cf4b33bd4",
+  "inner_chromium_sandbox": false,
+  "boundary": "exact outer Docker isolation; no host ports/credentials/socket mounts"
+}

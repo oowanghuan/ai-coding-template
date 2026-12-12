@@ -1,0 +1,95 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "at": "2026-12-06T23:24:25.808072+00:00",
+  "method": "fixed endpoint Docker inspect/ps and host ps/lsof only; no cap/HTTP/exec/stop/start",
+  "new_container": {
+    "Id": "2e156e22871441cf863842bd634bc9a9db583e96873871e4297edd6ee31f28f9",
+    "Image": "sha256:aec4f417eacf3c6b685375786989dac2aad0f6d201389d3822b9d1feb763af05",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 10446,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-06T23:23:00.720823458Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "User": "65534:65534",
+    "Labels": {
+      "org.opencontainers.image.version": "24.04",
+      "v4.nonce": "83e27d89b3074804adc6fe35e0126863",
+      "v4.operation": "v4-local-console-resource-upgrade-20261207"
+    },
+    "HostConfig": {
+      "NetworkMode": "none",
+      "ReadonlyRootfs": true,
+      "Privileged": false,
+      "CapDrop": [
+        "ALL"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges:true"
+      ],
+      "PidsLimit": 64,
+      "Memory": 536870912,
+      "MemorySwap": 536870912,
+      "NanoCpus": 1000000000,
+      "ShmSize": 67108864,
+      "Tmpfs": {
+        "/tmp": "rw,noexec,nosuid,nodev,size=128m,mode=1777"
+      },
+      "Binds": null,
+      "PortBindings": {},
+      "LogConfig": {
+        "Type": "none",
+        "Config": {}
+      }
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Name": "v4-local-console-20261207-data",
+        "Destination": "/data",
+        "RW": true,
+        "Driver": "local"
+      }
+    ]
+  },
+  "old_container": {
+    "Id": "8fb7b8daba0a330c092782da6767d395db25a6d0150dbaa95766398da9da2a6b",
+    "State": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-06T22:42:38.285650503Z",
+      "FinishedAt": "2026-12-06T23:22:58.232678054Z"
+    }
+  },
+  "volume": {
+    "Name": "v4-local-console-20261207-data",
+    "Driver": "local",
+    "Scope": "local",
+    "Options": null,
+    "Labels": {
+      "v4.nonce": "42327b94ece7496d9a13bdfedb66ca41",
+      "v4.operation": "v4-local-console-20261207"
+    },
+    "CreatedAt": "2026-12-06T22:42:36Z"
+  },
+  "volume_attached_ids": [
+    "2e156e228714",
+    "8fb7b8daba0a"
+  ],
+  "old_processes_absent": true,
+  "original_lock_lsof": "p98949\nf4\nl \nn<PRIVATE_ORIGINAL_BASE>/hosting.lock\n"
+}

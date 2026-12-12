@@ -1,0 +1,13 @@
+import sys
+sys.path[:0]=['/ISOLATED_RUN/T/source/tests/adapters', '/ISOLATED_RUN/T/source', '/ISOLATED_RUN/T/deps', '/ISOLATED_RUN/T/source/tests/lifecycle']
+from framework.adapters.factory import bind_store_adapter
+from framework.adapters.registry import AdapterRegistry,synthetic_plan,synthetic_classify
+from framework.adapters.control import WorkerControl,main
+from framework.local import store,handoff
+from framework.adapters import store_binding
+store.now=handoff.now=store_binding.now=lambda:'2026-11-28T12:00:00Z'
+payload={'adapter': {'format': 'adapter-descriptor/1', 'adapter_id': 'synthetic', 'agent_tool': 'fixture-tool', 'model_provider': 'fixture-model', 'model': None, 'credential_ref': 'opaque-reference', 'quota_group': 'Q1', 'capabilities': {'auth': 'unknown', 'availability': 'unknown', 'start': 'supported', 'status': 'supported', 'stop': 'supported', 'result': 'supported', 'quota': 'unknown', 'recovery': 'unknown', 'checkpoint': 'unsupported', 'native_resume': 'unsupported', 'logs': 'unknown', 'evidence': 'unsupported'}, 'validation_level': 'synthetic_fixture'}, 'options': {'argv': ['/usr/bin/python3', '-I', '-B', '-S', '-c', "from pathlib import Path;import sys;Path('src/a').mkdir(exist_ok=True);p=Path('src/a/calls.txt');p.open('a').write('run\\n');sys.stdout.buffer.write(b'\\x1b[31mfixture')"], 'environment': {'PATH': '/usr/bin:/bin'}, 'pinned_files': {'/usr/bin/python3': 'bed335fb48472e4ee3c2c3a38517b208326f37865bd57792df88b42669ec9603'}, 'project_root': '/ISOLATED_RUN/C/tmp/tmpz_bjs56_', 'reservation_root': '/ISOLATED_RUN/C/tmp/tmpz_bjs56_/shared-launches', 'journal_root': '/ISOLATED_RUN/C/tmp/tmpz_bjs56_/journal-a', 'actor': 'principal-a', 'authority': {'assignment_id': 'assignment-89dc77cbc89a4b048fdd87cd0cccea58', 'workspace_id': 'workspace-75edb3960ac64e58ae0210160cdd2493', 'epoch': 1, 'token': 1}, 'cwd': '/ISOLATED_RUN/C/tmp/tmpz_bjs56_/.ai-org/workspaces/workspace-75edb3960ac64e58ae0210160cdd2493'}, 'request': {'work_package_id': 'WP-A', 'assignment_id': 'assignment-89dc77cbc89a4b048fdd87cd0cccea58', 'baseline_sha': '07a6ce21912a83affe75e626914f7e2f76862c89', 'prompt': 'fixed task', 'timeout_seconds': 3, 'max_output_bytes': 1024}}
+r=AdapterRegistry()
+bind_store_adapter(r,payload['adapter'],planner=synthetic_plan,classifier=synthetic_classify,boundary_check=lambda manifest:True,**payload['options'])
+control=WorkerControl({'task-a':dict(registry=r,adapter_id='synthetic',authority=payload['options']['authority'],request=payload['request'])})
+raise SystemExit(main(control=control))

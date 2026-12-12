@@ -1,0 +1,9 @@
+{
+  "format": "independent-source-erratum/1",
+  "reviewer": "/root/independent_issue15",
+  "original_report_sha256": "e3858c9bb079183c4fa5ff530722a982fa8b0a3332d8f322bd5ed573d857f3e3",
+  "original_review_sha256": "63c717c72199641f39547162d8a08dcd1fcd4319f957bb48c22b5c8cbdd18d61",
+  "correction": "expense_checker.run rejects root; it does not require UID 65534. UID 65534 was the historical Docker validation configuration, not a product prerequisite. The original report wording must not be read as requiring a new UID-conversion layer. A concretely admitted nonroot domain, including UID 1000, is possible; same UID alone does not prove protection. Exact fixed eight inputs, independent output and each-case minimal bwrap view plus Store/control/input exclusion evidence remain required.",
+  "source_bytes_unchanged": true,
+  "runtime_admission_granted": false
+}

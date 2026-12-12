@@ -1,0 +1,102 @@
+{
+  "at": "2026-12-06T22:44:12.697068+00:00",
+  "reviewer": "/root/independent_issue15",
+  "method": "fixed endpoint Docker inspect only; no exec/start/stop/HTTP/capability access",
+  "container": {
+    "Id": "8fb7b8daba0a330c092782da6767d395db25a6d0150dbaa95766398da9da2a6b",
+    "Image": "sha256:6be2ecf62d416821c2765b70c1f2c57613d16efb3f14166777365a397fca7779",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 82407,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-06T22:42:38.285650503Z",
+      "FinishedAt": "2026-12-06T22:42:37.728577712Z"
+    },
+    "User": "65534:65534",
+    "Labels": {
+      "org.opencontainers.image.version": "24.04",
+      "v4.nonce": "42327b94ece7496d9a13bdfedb66ca41",
+      "v4.operation": "v4-local-console-20261207"
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Name": "v4-local-console-20261207-data",
+        "Destination": "/data",
+        "Driver": "local",
+        "RW": true
+      }
+    ],
+    "HostConfig": {
+      "NetworkMode": "none",
+      "ReadonlyRootfs": true,
+      "Privileged": false,
+      "PidMode": "",
+      "IpcMode": "private",
+      "CapAdd": null,
+      "CapDrop": [
+        "ALL"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges:true"
+      ],
+      "PidsLimit": 64,
+      "Memory": 536870912,
+      "MemorySwap": 536870912,
+      "NanoCpus": 1000000000,
+      "ShmSize": 67108864,
+      "PortBindings": {},
+      "Binds": null,
+      "VolumesFrom": null,
+      "Tmpfs": {
+        "/tmp": "rw,noexec,nosuid,nodev,size=128m,mode=1777"
+      },
+      "LogConfig": {
+        "Type": "none",
+        "Config": {}
+      },
+      "RestartPolicy": {
+        "Name": "no",
+        "MaximumRetryCount": 0
+      }
+    }
+  },
+  "volume": {
+    "Name": "v4-local-console-20261207-data",
+    "Driver": "local",
+    "Scope": "local",
+    "Options": null,
+    "Labels": {
+      "v4.nonce": "42327b94ece7496d9a13bdfedb66ca41",
+      "v4.operation": "v4-local-console-20261207"
+    },
+    "CreatedAt": "2026-12-06T22:42:36Z"
+  },
+  "seed_state": {
+    "Status": "created",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "0001-01-01T00:00:00Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  },
+  "journal_observation": {
+    "state": "serving",
+    "starts": 2,
+    "preflight_start": 2,
+    "pending_effect": null,
+    "pending_relay": null,
+    "container_stopped_retained_from_previous_start": true
+  }
+}

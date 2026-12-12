@@ -1,0 +1,28 @@
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-QFu6mOaY' (errno=Operation not permitted)
+python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+python3: error: couldn't create cache file '/tmp/xcrun_db-abnA2S3R' (errno=Operation not permitted)
+test_commands_cannot_supply_execution_configuration (test_control.ControlTests) ... ok
+test_duplicate_json_keys_and_oversized_lines_fail_closed (test_control.ControlTests) ... ok
+test_inspect_and_dry_run_are_read_only_and_request_is_fixed (test_control.ControlTests) ... ok
+test_output_pipe_failure_still_stops_owned_worker (test_control.ControlTests) ... ok
+test_preflight_does_not_override_later_quota_fence (test_control.ControlTests) ... ok
+test_real_control_stream_roundtrip_and_preservation (test_control.ControlTests) ... ok
+test_real_entry_eof_stops_owned_worker (test_control.ControlTests) ... ok
+test_request_budget_stops_owned_worker_without_another_command (test_control.ControlTests) ... ok
+test_standalone_entry_has_no_automatic_executor (test_control.ControlTests) ... ok
+test_captured_output_tamper_not_downgraded_to_unknown_snapshot (test_preservation.PreservationTests) ... ok
+test_changed_contract_preserves_workspace_but_no_misbound_checkpoint (test_preservation.PreservationTests) ... ok
+test_changed_operation_narrative_rejected (test_preservation.PreservationTests) ... ok
+test_checkpoint_commit_lost_receipt_replays_original (test_preservation.PreservationTests) ... ok
+test_checkpoint_tampering_rejects_replay (test_preservation.PreservationTests) ... ok
+test_dirty_and_untracked_restore_as_artifact_but_no_handoff (test_preservation.PreservationTests) ... ok
+test_initialization_unknown_without_output_can_be_preserved_not_accepted (test_preservation.PreservationTests) ... ok
+test_late_bytes_require_new_preservation_without_overwriting_old (test_preservation.PreservationTests) ... ok
+test_original_checkpoint_path_still_binds_prepared_state (test_preservation.PreservationTests) ... ok
+test_replay_has_no_revision_or_snapshot_side_effect (test_preservation.PreservationTests) ... ok
+test_running_invocation_rejected_without_checkpoint (test_preservation.PreservationTests) ... ok
+test_concurrent_other_worker_update_is_retained (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+test_concurrent_same_operation_commits_one_receipt_and_retains_both_artifacts (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+test_contract_change_during_capture_keeps_artifact_without_stale_commit (test_preservation_concurrency.PreservationConcurrencyTests) ... ok
+test_late_workspace_change_after_capture_does_not_publish_stale_pin (test_preservation_concurrency.PreservationConcurrencyTests) ... 

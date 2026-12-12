@@ -1,0 +1,41 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "observed_at": "2026-12-04T21:57:41.098654+00:00",
+  "decision": "REVISE_TIME_BUDGET_CONTRACT",
+  "inputs": [
+    {
+      "path": "docs/v4/evidence/native-boundary-20261203/host_preflight.py.txt",
+      "sha256": "38335333af5c200593e88bf3bfa04effd59bbf9d962c280ff14bdfb466d7d890",
+      "bytes": 21743,
+      "method": "AST parse only; not imported"
+    },
+    {
+      "path": "docs/v4/evidence/native-boundary-20261203/network-diagnostic.py.txt",
+      "sha256": "c1e2b006c15592f5789145af4b5636a698f289f8156d216bddeaf6d445e27e6f",
+      "bytes": 1771,
+      "method": "AST parse only; not imported"
+    },
+    {
+      "path": "docs/v4/evidence/native-boundary-20261203/network-diagnostic-proposal.json",
+      "sha256": "7209e7fd327d831c10c711f5a1a6444d28acd49a1b50384b51b408bdd84634f0",
+      "bytes": 5318,
+      "method": "stdlib JSON load"
+    },
+    {
+      "path": "docs/v4/evidence/native-boundary-20261203/b2-diagnostic-launcher.py.txt",
+      "sha256": "d63cb3e4f987e7f93a1094123024ba08d1e65f68ce934fd64098140505200de9",
+      "bytes": 24823,
+      "method": "AST parse only; not imported"
+    },
+    {
+      "path": "docs/v4/evidence/native-boundary-20261203/b2-diagnostic-launcher-plan.json",
+      "sha256": "2a900c2d9250e05e7a9adfaa05591b7a7c9318bd60fddf4d1f174caacf066505",
+      "bytes": 10026,
+      "method": "stdlib JSON load"
+    }
+  ],
+  "candidate_executions": 0,
+  "docker_calls": 0,
+  "finding": "cleanup deadline initially start+240 and never capped to cleanup-entry+60, so journal cleanup_budget_seconds=60 is not a distinct duration bound; recommend min of both at first cleanup entry without renewal",
+  "scope": "Only eligibility to submit one exact diagnostic to Owner; not approval to execute or environment admission"
+}

@@ -1,0 +1,19 @@
+{
+  "format": "v4-product-app-test-contract/1",
+  "source_sha": "a0de05eaf0ae19e4a94257cc462ab6233098e56a",
+  "class": "FixtureAppTests",
+  "count": 11,
+  "methods": [
+    "test_already_expired_original_decision_is_not_renewed",
+    "test_boundary_entry_failure_precedes_all_fixture_writes",
+    "test_clean_initialization_recovery_preserves_original_expiry_and_bytes",
+    "test_clean_restart_reuses_grant_without_renewal_or_new_operation",
+    "test_injected_execution_unknown_survives_restart_without_callback_binding",
+    "test_injected_registration_unknown_does_not_generate_authorization",
+    "test_installed_original_plan_and_worker_receipt_without_grant_or_execution",
+    "test_missing_boundary_has_no_initialization_effect",
+    "test_missing_installation_input_refused_without_repair",
+    "test_sync_failure_is_sticky_without_repeating_preservation",
+    "test_sync_only_supplies_original_request_then_binds_without_execution"
+  ]
+}

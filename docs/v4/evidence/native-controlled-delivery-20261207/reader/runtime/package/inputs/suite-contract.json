@@ -1,0 +1,54 @@
+{
+  "expected_test_count": 33,
+  "format": "v4-native-check-result-validation-suites/1",
+  "source_sha": "47d76ecd0b1d887e04650f834d323ad96a127990",
+  "suites": [
+    {
+      "class": "NativeCheckResultTests",
+      "methods": [
+        "test_actual_capture_producer_consumer_preserves_original_state",
+        "test_case_original_command_input_and_output_binding",
+        "test_changed_original_eight_inputs_fail_capture_replay",
+        "test_drift_during_final_original_capture_recheck_rejected",
+        "test_duplicate_and_extra_result_fields_rejected",
+        "test_last_determinate_business_failure_remains_failed",
+        "test_last_unknown_is_not_six_case_completion",
+        "test_missing_extra_and_unknown_files_rejected",
+        "test_original_identity_and_capture_checkpoint_cannot_be_substituted",
+        "test_output_directory_replaced_after_construction_rejected",
+        "test_oversized_raw_rejected_before_business_interpretation",
+        "test_protected_root_overlap_rejected",
+        "test_read_only_repeat_and_stable_spec_binding",
+        "test_symlink_hardlink_and_fifo_fail_closed",
+        "test_truncated_stdout_and_status_are_not_accepted",
+        "test_unknown_process_tool_failure_and_bool_types_rejected",
+        "test_wrong_result_pin_and_invented_pass_summary_rejected"
+      ],
+      "module": "test_native_check_result",
+      "path": "tests/console/test_native_check_result.py"
+    },
+    {
+      "class": "NativeCaptureTests",
+      "methods": [
+        "test_actual_preservation_and_exact_eight_parser_inputs",
+        "test_actual_shape_restores_capture_and_rejects_changed_original_operations",
+        "test_artifact_symlink_is_not_followed",
+        "test_capture_itself_is_preservation_not_new_execution_after_expiry",
+        "test_changed_export_refuses_replay_without_store_write",
+        "test_complete_replay_after_expiry_has_no_store_or_preserve_effect",
+        "test_domain_or_original_reservation_drift_refused",
+        "test_empty_or_path_operation_ids_rejected",
+        "test_export_cannot_nest_original_invocation_control",
+        "test_fixed_artifact_limit_accepts_65536_rejects_65537",
+        "test_interrupted_export_not_adopted_and_original_checkpoint_retained",
+        "test_partial_and_missing_raw_records_never_become_complete",
+        "test_raw_hash_mismatch_refused_before_native_config",
+        "test_real_source_reader_original_files_and_domain_chain",
+        "test_second_sources_drift_refused_before_preserve",
+        "test_wrong_oracle_review_and_overlapping_roots_refused"
+      ],
+      "module": "test_native_capture",
+      "path": "tests/console/test_native_capture.py"
+    }
+  ]
+}

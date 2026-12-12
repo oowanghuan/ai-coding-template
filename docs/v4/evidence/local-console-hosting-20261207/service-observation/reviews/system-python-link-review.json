@@ -1,0 +1,22 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "at": "2026-12-06T22:42:06.419365+00:00",
+  "decision": "GO_EXACT_OBSERVER_REPLACEMENT_AFTER_PREFLIGHT_NO_EFFECT_FAILURE",
+  "observer_sha256": "98a30fd9f9cc41aa9cf00d876ff9afa10da14b71cf64fdb33016418be53da8dc",
+  "previous_observer_sha256": "ae3254f8b294e87d2b6b4e36fadb20cde7aea47211520dc90bf18431db3eed22",
+  "change": "Only literal system Python hardlink observation exception; no other source or domain changes.",
+  "actual_readonly_observation": {
+    "path": "/usr/bin/python3",
+    "regular": true,
+    "nlink": 78,
+    "uid": 0,
+    "mode": "0755",
+    "size": 200560,
+    "sha256": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd"
+  },
+  "requirements": "Literal path,nlink78,rootuid0,no group/other write,regular/no links in path,exact bytes pin. All other trusted files retain nlink1.",
+  "original_intent_journal_pending_unknown_all_absent": true,
+  "actual_candidate_execution_by_reviewer": 0,
+  "prior_failure_retained": true,
+  "scope": "Same previously reviewed once substantive finite service observer; no skip of unknown operation, no new resource/permission/provider scope. Exact promotion pins still required."
+}

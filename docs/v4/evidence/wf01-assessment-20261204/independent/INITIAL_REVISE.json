@@ -1,0 +1,9 @@
+{
+  "decision": "REVISE",
+  "reviewed_sha": "5939c86bfd5d6a9e24271e174f63490638ed3d72",
+  "finding_id": "WF01-R1",
+  "location": "V4_ARCHITECTURE.md section16.4",
+  "finding": "Unknown former-writer fencing or uncertain committed permits cannot safely be downgraded into manual single-writer scheduling. Manual mode alone does not prove exclusive authority.",
+  "required_change": "No new claims/permits or takeover while writer/outcome unknown; read-only/manual reconciliation and fencing only. Resume manual or automatic scheduling only after former writer loses authority and unknown writes are reconciled.",
+  "tests_executed": 0
+}

@@ -1,0 +1,509 @@
+{
+  "format": "v4-native-website-install-domain-validation-r2-runtime/1",
+  "role": "author",
+  "started_at": "2026-12-07T19:50:02.937550+00:00",
+  "controller_sha256": "5cf05bdbc160292cb0f94fceb742ea15ed7192b7d94d2ca6cd861ebd8dddf668",
+  "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "manifest_sha256": "f5ecb5de65f7f6d3748982393bc7a0dfd816e1401b60680eefe6b3abcafe1007",
+  "inputs": {
+    "format": "v4-native-website-install-domain-validation-r2-inputs/1",
+    "sha256": {
+      "container-preflight.py": "e39d755d4b98bd801108a16d0ff381f3535670b3a3f230ff9c20734fddebba44",
+      "dependency-contract.json": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+      "install-validation-harness.py": "28973e32cef14b7bb0c80d62cdf654dd1ba8137d86f8d4557aff419f97b8ef5d",
+      "readonly-sentinel.txt": "43281ba0767d1acc7ccbdaa7ed10a4a98664b56134ba1766b0a0fca8a48fba1e",
+      "source/SOURCE.json": "2223f19927def0da20dea20d5661844bc9463fb2071b9c02019a5f22a7dd3f00",
+      "source/install-domain.py": "3e72d2baf74552fc74810619ffc977be104a3b5ace0a5cbb29fb31848dc1a261",
+      "source/test_install_domain.py": "5401fadfc3e3140a68e0e134dbb37eca4329ec5fa221da3b277743e5e8541288",
+      "suite-contract.json": "5bd427cb542090ca3052f83d48c4140008d5387675934087b5ffd9c686ead3ba"
+    }
+  },
+  "state": "failed",
+  "steps": [
+    {
+      "index": 0,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "image",
+        "inspect",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:02.939644+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "create",
+        "--name",
+        "v4-native-website-install-domain-validation-r2-20261207-author-input",
+        "--label",
+        "v4.operation=v4-native-website-install-domain-validation-r2-20261207-author-input",
+        "--label",
+        "v4.setup.nonce=7b043aa10d404a3ebacb0950b50145e5",
+        "--pull=never",
+        "--network=none",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:02.968477+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "3ea306d7840732c7b606680755f78894c9b5ea79de560f01ea4d1432968ecdf0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "inspect",
+        "9d200b6b5d43b3fa8d44a1b227f793367c3c083501cb3ed64ffd9c2d7f19ab94"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:03.001429+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "3bd748d085803fa5f03423de4732780da87ecd0ff752b13b160266e72f717d7c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "cp",
+        "-",
+        "9d200b6b5d43b3fa8d44a1b227f793367c3c083501cb3ed64ffd9c2d7f19ab94:/"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:03.018092+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "inspect",
+        "9d200b6b5d43b3fa8d44a1b227f793367c3c083501cb3ed64ffd9c2d7f19ab94"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:03.038471+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "3bd748d085803fa5f03423de4732780da87ecd0ff752b13b160266e72f717d7c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "diff",
+        "9d200b6b5d43b3fa8d44a1b227f793367c3c083501cb3ed64ffd9c2d7f19ab94"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:03.053722+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "a94ea715c263d9dad6c03c7c645f04d18c8c87a301453d464db65e701daabede",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 6,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "commit",
+        "9d200b6b5d43b3fa8d44a1b227f793367c3c083501cb3ed64ffd9c2d7f19ab94"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:03.381263+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "3b63ad25d5420f151c47d4a34b1298ff7dbcf7e2eff7caaaf07dc8c5aee771e8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 7,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "image",
+        "inspect",
+        "sha256:e1d40a50a79b6281934b4e622d7d7a9381cff4b4eee8a5133a6cef4250e4eb41"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:04.235505+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "c4ccf39ecee75e8fafa7f166738144f37dc12d8a20e14e29932188d117220690",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 8,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "inspect",
+        "9d200b6b5d43b3fa8d44a1b227f793367c3c083501cb3ed64ffd9c2d7f19ab94"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:04.270550+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "3bd748d085803fa5f03423de4732780da87ecd0ff752b13b160266e72f717d7c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 9,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "create",
+        "--name",
+        "v4-native-website-install-domain-validation-r2-20261207-author",
+        "--label",
+        "v4.operation=v4-native-website-install-domain-validation-r2-20261207-author",
+        "--pull=never",
+        "--label",
+        "v4.setup.nonce=7b043aa10d404a3ebacb0950b50145e5",
+        "--network=none",
+        "--read-only",
+        "--user",
+        "65534:65534",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=64",
+        "--memory=512m",
+        "--memory-swap=512m",
+        "--cpus=1",
+        "--shm-size=64m",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777",
+        "--hostname",
+        "v4-native-website-install-domain-validation-r2",
+        "--workdir",
+        "/tmp",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "--env",
+        "PATH=/usr/bin:/bin",
+        "--env",
+        "HOME=/tmp/home",
+        "--env",
+        "TMPDIR=/tmp",
+        "--env",
+        "LANG=C.UTF-8",
+        "--env",
+        "LC_ALL=C.UTF-8",
+        "--env",
+        "HOSTNAME=v4-native-website-install-domain-validation-r2",
+        "--env",
+        "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright",
+        "--env",
+        "PYTHONUNBUFFERED=1",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONNOUSERSITE=1",
+        "sha256:e1d40a50a79b6281934b4e622d7d7a9381cff4b4eee8a5133a6cef4250e4eb41",
+        "-I",
+        "-B",
+        "/input/container-preflight.py",
+        "f5ecb5de65f7f6d3748982393bc7a0dfd816e1401b60680eefe6b3abcafe1007"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:04.292567+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "1afbb0762dfcdb0b81a1f3aa6e9b44a7521f444f810787d45f372e45c037283a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 10,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "inspect",
+        "fca85f8ff408542aaf437be30300b9a486b38f3bd9305436abde756c4c1eac47"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:04.326583+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "71d13ce91653530e34d668ebcb86a97819a04460b4cd00325399e460e1e06162",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 11,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "inspect",
+        "fca85f8ff408542aaf437be30300b9a486b38f3bd9305436abde756c4c1eac47"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:04.343531+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "71d13ce91653530e34d668ebcb86a97819a04460b4cd00325399e460e1e06162",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 12,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "start",
+        "--attach",
+        "fca85f8ff408542aaf437be30300b9a486b38f3bd9305436abde756c4c1eac47"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:04.360735+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "2a50a65ebe6cb22310a48be4600be673b56ee66776499d6ab28185ca73d8296d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 13,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "inspect",
+        "fca85f8ff408542aaf437be30300b9a486b38f3bd9305436abde756c4c1eac47"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:04.520406+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "ed1a9d4a27bec6ebf02968899dc456fd64a2c38d6c564a443d8d4e2a92e3f2d3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 14,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "inspect",
+        "fca85f8ff408542aaf437be30300b9a486b38f3bd9305436abde756c4c1eac47"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:04.542038+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "ed1a9d4a27bec6ebf02968899dc456fd64a2c38d6c564a443d8d4e2a92e3f2d3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 15,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "rm",
+        "fca85f8ff408542aaf437be30300b9a486b38f3bd9305436abde756c4c1eac47"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:04.558051+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "1afbb0762dfcdb0b81a1f3aa6e9b44a7521f444f810787d45f372e45c037283a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 16,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "inspect",
+        "9d200b6b5d43b3fa8d44a1b227f793367c3c083501cb3ed64ffd9c2d7f19ab94"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:04.579225+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "3bd748d085803fa5f03423de4732780da87ecd0ff752b13b160266e72f717d7c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 17,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "rm",
+        "9d200b6b5d43b3fa8d44a1b227f793367c3c083501cb3ed64ffd9c2d7f19ab94"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:04.595860+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "3ea306d7840732c7b606680755f78894c9b5ea79de560f01ea4d1432968ecdf0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 18,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "image",
+        "inspect",
+        "sha256:e1d40a50a79b6281934b4e622d7d7a9381cff4b4eee8a5133a6cef4250e4eb41"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:04.616669+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "c4ccf39ecee75e8fafa7f166738144f37dc12d8a20e14e29932188d117220690",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 19,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-website-install-domain-validation-r2/docker-config",
+        "image",
+        "rm",
+        "sha256:e1d40a50a79b6281934b4e622d7d7a9381cff4b4eee8a5133a6cef4250e4eb41"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T19:50:04.639152+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "8c332c69c036367f5aafb0f1d92787c385186c44a56e6284c068fa151f860d80",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cid": "fca85f8ff408542aaf437be30300b9a486b38f3bd9305436abde756c4c1eac47",
+  "seed_cid": "9d200b6b5d43b3fa8d44a1b227f793367c3c083501cb3ed64ffd9c2d7f19ab94",
+  "derived_image": "sha256:e1d40a50a79b6281934b4e622d7d7a9381cff4b4eee8a5133a6cef4250e4eb41",
+  "ownership_nonce": "7b043aa10d404a3ebacb0950b50145e5",
+  "tests_passed": false,
+  "cleanup_confirmed": true,
+  "stopped_observed": true,
+  "candidate_host_imported": false,
+  "archive_sha256": "aa798a0d3b308d146c74a4cbf1f170b98aaa90c04ef1d0ede0623b2ce6d5926d",
+  "seed_create_intent": true,
+  "seed_diff": [
+    "A /input",
+    "A /input/input-manifest.json",
+    "A /input/install-validation-harness.py",
+    "A /input/readonly-sentinel.txt",
+    "A /input/source",
+    "A /input/source/SOURCE.json",
+    "A /input/source/install-domain.py",
+    "A /input/source/test_install_domain.py",
+    "A /input/suite-contract.json",
+    "A /input/container-preflight.py",
+    "A /input/dependency-contract.json"
+  ],
+  "seed_never_started_observed": true,
+  "test_create_intent": true,
+  "boundary_inspect_passed": true,
+  "container_attach_exit_code": 0,
+  "exit_observation": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-07T19:50:04.383011174Z",
+    "FinishedAt": "2026-12-07T19:50:04.501778633Z"
+  },
+  "error_type": "ValueError",
+  "error": "fixed individual outcomes required",
+  "cleanup": {
+    "v4-native-website-install-domain-validation-r2-20261207-author": {
+      "cid": "fca85f8ff408542aaf437be30300b9a486b38f3bd9305436abde756c4c1eac47",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-native-website-install-domain-validation-r2-20261207-author-input": {
+      "cid": "9d200b6b5d43b3fa8d44a1b227f793367c3c083501cb3ed64ffd9c2d7f19ab94",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:e1d40a50a79b6281934b4e622d7d7a9381cff4b4eee8a5133a6cef4250e4eb41",
+      "removed": true
+    }
+  },
+  "finished_at": "2026-12-07T19:50:04.659418+00:00"
+}

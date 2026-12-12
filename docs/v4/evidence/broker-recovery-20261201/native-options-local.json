@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-01T04:25:38.099375+00:00",
+  "results": [
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Docker version 28.1.1, build 4eba377\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "version",
+        "--format",
+        "{{json .Server.Version}}"
+      ],
+      "exit_code": 1,
+      "stdout": "\n",
+      "stderr": "Cannot connect to the Docker daemon at unix://<HOME>/.docker/run/docker.sock. Is the docker daemon running?\n"
+    },
+    {
+      "argv": [
+        "codex",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "codex-cli 0.172.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "claude",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "2.1.333 (Claude Code)\n",
+      "stderr": ""
+    }
+  ],
+  "provider_calls": 0,
+  "configuration_changes": false,
+  "docker_started": false
+}

@@ -1,0 +1,60 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "reviewed_at_utc": "2026-12-06T21:59:06.859964+00:00",
+  "conclusion": "SCOPED_PRE_EXECUTION_GO",
+  "next_action": "One author attempt; independent once only after author result reconciliation",
+  "scope": "Exact21original/revisedmethods and3CLI checks for Advisor7465475546; no new runtime domain or provider scope",
+  "product_commit": "040f6abb7509837915cfc2c4029da0d375588b20",
+  "controller_sha256": "8b41178d010174ca63a17506609d6fc68d8525a5a76fd464492168241dadb259",
+  "manifest_sha256": "6a1f6de2b92cf0affff61aa46b2b205b3936ff5dce6221b13a18c732652412d6",
+  "input_hashes": {
+    "container-preflight.py": "c52fdc3394589b406c5c0a4ef864c48c5e37f39c6c1b6fc890bdbe7c57c6d370",
+    "readonly-sentinel.txt": "78f7a4b6af2dc41e033369bad01e342bb6fca8f1c12dbdd6351debecf5f50f90",
+    "source/framework/local/node_setup.py": "912db6c56a6112d9dd5825aade43aa9f1e87442e93fb4867939d5e59b8c889eb",
+    "source/scripts/v4_worker_setup.py": "08251ce41a14ec81ebaf619c10a903d6874398cb67c3ea4eeec1c9481126bde1",
+    "source/tests/onboarding/test_node_setup.py": "392465e171ae8668bf3cea36ab67f39e4f3f8a1d2b24787654111209bedb8725",
+    "worker-setup-harness.py": "c0e8e5b4054794e59fb3fa43831c761a9cb3cccb04b11dc4898736702a34fa1d"
+  },
+  "exact_cases": [
+    "test_ambiguous_package_names_preserve_every_mentioned_target_as_unknown",
+    "test_changed_observation_retains_original_operation_when_reconciled",
+    "test_cli_collect_and_plan_need_no_input_file_or_json_edit",
+    "test_collect_uses_fixed_sources_and_drops_unselected_system_metadata",
+    "test_exact_release_plan_is_deterministic_data_and_not_installation",
+    "test_existing_binary_or_symlink_is_preserved_not_verified_installed",
+    "test_fixed_reader_changed_source_is_not_a_stable_observation",
+    "test_fixed_reader_rejects_file_size_before_read_and_never_executes",
+    "test_fixed_reader_rejects_links_nonregular_and_preserves_read_failure_kinds",
+    "test_malformed_quotes_and_missing_dpkg_status_remain_unknown",
+    "test_missing_dependency_cannot_request_unpinned_package_install",
+    "test_missing_package_database_is_not_evidence_of_package_absence",
+    "test_missing_unknown_version_and_latest_do_not_select_release",
+    "test_nonexecutable_wrong_kind_and_unresolved_symlink_dependency_block",
+    "test_original_unknown_or_committed_receipt_never_replans_or_asserts_effects",
+    "test_poisoned_extra_fields_or_fact_types_rejected_even_if_rehashed",
+    "test_unknown_location_is_not_absence",
+    "test_unsupported_or_unknown_system_and_other_cli_do_not_gain_admission",
+    "test_user_symlink_metadata_and_poisoned_program_are_never_executed",
+    "test_valid_database_without_target_retains_missing_semantics",
+    "test_wrong_receipt_or_rehashed_artifact_modification_rejected"
+  ],
+  "checked": [
+    "All6input hashes and3product files exact040f6abb Gitobjects",
+    "Product21method names equal harness and controller expected names",
+    "Preflight and sentinel byte-identical to reviewedworker-setup predecessor",
+    "Incremental controller changes onlynewbase/names/roles/pin/counts; nonceownership, fixedcachedimage/endpoint, seedneverstarted and exactderivedimage, readonly/nonroot/nohostmount/networknone resources,60sattachment/cleanup unchanged",
+    "Harness changes only21names/counts andbounded testfailure/stdout/stderr excerpts; preserved hashes/counts andexisting failure gate",
+    "ActualDockerbinary hash/emptyHOME/configbytes matched andnewauthor/independent slots absent"
+  ],
+  "bounded_failure_evidence": "Up to8test failure/error trace strings capped4096characters each; stdout/stderr excerpts capped8192characters each with whole-buffer hashes. Do not describe these excerpts as complete raw streams; fixed inherited control failures retain phase/type/locations.",
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "docker_mutations_by_reviewer": 0,
+  "unresolved_source_findings": [],
+  "limitations": [
+    "Conditional package approval, not actual21+3 result",
+    "Original19-method GO remains attached47da35c; no retrospective relabeling",
+    "No arbitrary Debian parser completeness, installer/Worker/provider/Linuxgeneralruntime/V4/Issue15 acceptance",
+    "Browser frozena0de05e package excluded; no service/browser/model/SSH/imagepull/permissionchange"
+  ]
+}

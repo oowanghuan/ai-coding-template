@@ -1,0 +1,17 @@
+# Same-project live resources: validated and upgraded locally
+
+The exact resource source is `bdf8f55932ac6f3f83de19a9737a5ce6f1baa403` (10 files), unchanged in the frozen Git156c product inputs. The bounded original-volume local service upgrade **actually passed at 2026-12-06T23:23:01Z**. Its private entry was delivered to Owner and later stopped normally at the original **23:40:58Z** deadline. The original execution decision remains expired; the old URL is no longer running. See [actual upgrade observations](upgrade-runtime/README.md).
+
+The fixed `resource-status {}` action returns only display fields for the same project as the task panel. It excludes raw Store/operation/grant data, credentials and unknown-operation contents. Missing runtime remains unknown; static worker registration does not establish online availability. The page refreshes after task actions or explicit refresh. Demo/import/clear selections invalidate stale responses. Mutation protocols and uncertainty handling remain unchanged.
+
+Author and independent isolated runs each passed **10 resource Python + 21 proxy/guard Python, 12 new JavaScript + 25 original JavaScript, and two real Chromium journeys**. Five resource observations covered registration, fixed synthetic execution and normal restart, while retaining unknown worker runtime and explicit demo/import selections. The initial Node-flag failure is preserved; R2 only removed the unsupported flag. Actual engine was pinned Node v24.22.1. [Runtime records and independent report](runtime/README.md).
+
+The separately frozen [readonly proxy](proxy-candidate/README.md) accepts `resource-status` only with an empty payload. Six new read failure/rejection cases retain mutation uncertainty. Their fake-I/O checks and the container-native browser journeys were kept distinct from subsequent actual host relay observations.
+
+Before upgrade, another exact review found and corrected observer exception cleanup. Author and independent isolated runs then each passed **11 upgrade/cleanup guards**, preserving the original SyntaxWarning and all logs. The [precise review and tests](upgrade-validation/README.md) bound the [restore-only controller and service inputs](upgrade-candidate/PLAN.md); they did not themselves operate the old service.
+
+The actual upgrade stopped the original writers through their existing entry, confirmed the old observer exit, held the old lifecycle lock, and retained the original volume, old container/image/journals and all original state. Forty original files and 25 directories were archived privately and matched after actual localhost page/resource reads and Origin refusal. The hosted original Store remained revision 1; the separate test fixture's revision 11 is not presented as this volume's history. No fresh Store, renewal, provider call or engineering acceptance occurred.
+
+The independent [source report](independent/public-final/REPORT.md), [Git source bindings](independent/public-final/source-inputs.json) and [author prepared inventory](source-author/SOURCE.json) retain their original SOURCE/NOT_RUN scopes. Later execution evidence supplies the current result without rewriting old outcomes. FILE-MANIFEST.json binds the current public collection; nested manifests retain dated export references.
+
+This completes the bounded same-project resource-view slice, not a permanent website, real Ubuntu Codex integration, Linux independent quality/Gate, complete Alpha/S15 or Issue #15. The existing work-package ledger remains the task authority; this directory is evidence only.

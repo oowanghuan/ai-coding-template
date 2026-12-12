@@ -1,0 +1,17 @@
+{
+  "format": "v4-attention-root-static-crosscheck/1",
+  "reviewer": "Project Lead root, non-author of harness/controller",
+  "reviewed_at": "2026-12-08T19:03:37.831040+00:00",
+  "decision": "SOURCE_PREPARATION_CONFIRMED_NOT_RUNTIME_ADMISSION",
+  "controller_sha256": "6fa0d1c2938a6d7f5bdee20a53c37d5ef8ef434346b3527bc864c56f99c9e7a6",
+  "input_manifest_sha256": "11491f70cb53bf8f2e60c681569cc99a96be710f4c3d32819b9d1413810e1a2f",
+  "package_manifest_sha256": "85620506db42856e1542e2677f3efc86dd4d74de267d9669a173c829c8941df5",
+  "observations": [
+    "Read JS selector, full Python bounded child wrapper, exact controller/preflight delta from reviewed prior relay controller. Hash-checked all package entries and11inputs; static AST parse only.",
+    "Verified original6source hashes and three unique extraction spans; all16original assertions preserved, old25test invocations/importsbody excluded. An initial broad text search matched the original RegExp.test; exact invocation check corrected that static false alarm without changing candidate.",
+    "Actual deployed assets retained; current native assets not substituted. Inner VM is not the isolation boundary. Cached image read-only metadata available; actual runtime limits/Node remain unobserved for this package.",
+    "Owner requested complete frontend redesign and session-restart handoff during preparation. No actionable preexecution review or run slots created. All16 NOT_RUN, original site unmodified."
+  ],
+  "candidate_execution": false,
+  "public_copy_note": "Original FILE-MANIFEST is retained as original private package reference. Private LINEAGE source-path metadata is not exported; its original hash remains bound by SOURCE-REVIEW and package manifest. Public selected exact files are separately listed in PUBLIC-MANIFEST."
+}

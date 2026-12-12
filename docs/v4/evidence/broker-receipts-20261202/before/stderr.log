@@ -1,0 +1,183 @@
+test_ack_wrong_session_client_or_content_refused (test_continuation.PulseTests) ... ok
+test_acknowledged_prior_binding_is_retained_and_counts_against_total_budget (test_continuation.PulseTests) ... ok
+test_active_never_steers_or_queues (test_continuation.PulseTests) ... ok
+test_advisor_or_unknown_broker_operation_has_priority (test_continuation.PulseTests) ... ok
+test_branch_advance_before_delivery_refuses (test_continuation.PulseTests) ... ok
+test_done_all_no_ready_and_blocked_dependency (test_continuation.PulseTests) ... ok
+test_duplicate_public_authority_keys_never_dispatch (test_continuation.PulseTests) ... ok
+test_git_sha_alone_does_not_reset_stall (test_continuation.PulseTests) ... ok
+test_idle_ready_add_start_and_model_ack_is_not_done (test_continuation.PulseTests) ... ok
+test_idle_to_active_race_keeps_queue_without_start (test_continuation.PulseTests) ... ok
+test_known_queued_race_can_start_once_when_idle_without_second_add (test_continuation.PulseTests) ... ok
+test_new_batch_cannot_recharge_same_progress_or_local_total_budget (test_continuation.PulseTests) ... ok
+test_nonstandard_owner_comment_add_edit_delete_requires_foreground_read_cache (test_continuation.PulseTests) ... ok
+test_out_of_scope_or_unbounded_authority_rejected (test_continuation.PulseTests) ... ok
+test_owner_pause_public_pause_expiry_and_disabled_stop (test_continuation.PulseTests) ... ok
+test_persistent_cooldown_and_restart (test_continuation.PulseTests) ... ok
+test_public_progress_resets_slots_but_total_budget_caps (test_continuation.PulseTests) ... ok
+test_two_acknowledged_pulses_without_progress_then_stalled (test_continuation.PulseTests) ... ok
+test_unacked_acceptance_never_requeues (test_continuation.PulseTests) ... ok
+test_unacknowledged_prior_binding_blocks_without_rewriting_or_starting (test_continuation.PulseTests) ... ok
+test_unknown_add_and_start_never_repeat_even_new_progress (test_continuation.PulseTests) ... ok
+test_unloaded_never_creates_or_resumes (test_continuation.PulseTests) ... ok
+test_user_queue_takes_precedence (test_continuation.PulseTests) ... ok
+test_wrong_thread_cwd_rejected (test_continuation.PulseTests) ... ok
+test_fixed_read_paths_do_not_expand_writes (test_poll_continuation.PollTests) ... ok
+test_single_instance_busy_never_runs_api_or_continuation (test_poll_continuation.PollTests) ... ok
+test_zero_advisor_round_reaches_continuation_under_same_lock (test_poll_continuation.PollTests) ... ok
+test_expired_budget_is_reported_before_missing_socket (test_recovery.OperationalTests) ... ok
+test_failed_get_exhausts_three_attempts (test_recovery.OperationalTests) ... ok
+test_nontransient_read_and_failed_post_are_not_retried (test_recovery.OperationalTests) ... ok
+test_paginated_orphan_blocks_continuation_and_is_visible (test_recovery.OperationalTests) ... ok
+test_paused_budget_does_not_connect (test_recovery.OperationalTests) ... ok
+test_post_timeout_is_never_retried (test_recovery.OperationalTests) ... ok
+test_read_failure_is_not_reported_as_zero_pending_or_completion (test_recovery.OperationalTests) ... ok
+test_timeout_get_retries_but_malformed_json_does_not (test_recovery.OperationalTests) ... ok
+test_transient_get_retries_are_bounded (test_recovery.OperationalTests) ... ok
+test_ambiguous_linked_review_remains_one_unbound_investigation (test_recovery.SelectionTests) ... ok
+test_both_request_roles_keep_orphan_mentions_visible (test_recovery.SelectionTests) ... test_both_request_roles_keep_plain_prior_review_mentions_pending (test_recovery.SelectionTests) ... test_dedicated_legacy_receipt_roles_still_close_exact_review (test_recovery.SelectionTests) ... ok
+test_duplicate_ids_fail_closed_before_selection (test_recovery.SelectionTests) ... ok
+test_foreground_receipt_closes_orphan_audit_only_for_exact_object (test_recovery.SelectionTests) ... ok
+test_foreign_author_marker_cannot_create_request_or_receipt (test_recovery.SelectionTests) ... ok
+test_incidental_citation_and_wrong_id_do_not_match (test_recovery.SelectionTests) ... ok
+test_known_leading_marker_and_whitespace_preserve_exact_event (test_recovery.SelectionTests) ... ok
+test_marked_reply_closes_same_event_without_replay (test_recovery.SelectionTests) ... ok
+test_marker_hash_does_not_supply_or_override_review_target (test_recovery.SelectionTests) ... ok
+test_new_review_request_can_carry_exact_prior_event_receipt (test_recovery.SelectionTests) ... ok
+test_orphan_review_is_audited_not_automatically_authorized (test_recovery.SelectionTests) ... ok
+test_prior_receipt_cannot_close_a_future_event (test_recovery.SelectionTests) ... ok
+test_prose_with_role_is_only_audit_warning_not_a_pending_event (test_recovery.SelectionTests) ... ok
+test_request_receipts_require_exact_event_and_sha (test_recovery.SelectionTests) ... test_review_target_must_match_request_target_not_incidental_hash (test_recovery.SelectionTests) ... ok
+test_unknown_author_not_added_to_operational_audit (test_recovery.SelectionTests) ... ok
+test_unknown_marker_or_embedded_role_does_not_become_command (test_recovery.SelectionTests) ... ok
+test_ack_idempotency_and_real_ack_required (test_session_delivery.DeliveryTests) ... ok
+test_ack_rejects_other_session_client_and_existing_mismatch (test_session_delivery.DeliveryTests) ... ok
+test_active_acceptance_waits_for_ack_and_never_resteers (test_session_delivery.DeliveryTests) ... ok
+test_changed_body_requires_foreground_reconciliation (test_session_delivery.DeliveryTests) ... ok
+test_identity_and_cwd_mismatch_fail_without_write (test_session_delivery.DeliveryTests) ... ok
+test_idle_unique_queue_starts_only_specific_id (test_session_delivery.DeliveryTests) ... ok
+test_other_queue_entry_blocks_both_orderings (test_session_delivery.DeliveryTests) ... ok
+test_queue_add_unknown_reconciles_without_second_add (test_session_delivery.DeliveryTests) ... ok
+test_queue_add_unknown_without_visible_receipt_never_resends (test_session_delivery.DeliveryTests) ... ok
+test_queued_input_mismatch_refuses_start (test_session_delivery.DeliveryTests) ... ok
+test_steer_unknown_never_resends_and_history_can_confirm (test_session_delivery.DeliveryTests) ... ok
+test_unknown_start_absent_queue_never_retries (test_session_delivery.DeliveryTests) ... ok
+test_unknown_start_history_still_requires_model_ack (test_session_delivery.DeliveryTests) ... ok
+test_unknown_start_model_ack_resolves_without_write (test_session_delivery.DeliveryTests) ... ok
+test_unknown_start_visible_queue_never_retries (test_session_delivery.DeliveryTests) ... ok
+test_unloaded_session_and_changed_turn_do_not_start (test_session_delivery.DeliveryTests) ... ok
+
+======================================================================
+FAIL: test_both_request_roles_keep_orphan_mentions_visible (test_recovery.SelectionTests) (role='[Project Lead · 请复核]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-receipts-20261202/run-ciipm_7u/T/source/tests/project_lead/test_recovery.py", line 88, in test_both_request_roles_keep_orphan_mentions_visible
+    self.assertEqual([x['comment_id'] for x in poll.review_audit([orphan, mention])['unhandled']], [101])
+AssertionError: Lists differ: [] != [101]
+
+Second list contains 1 additional elements.
+First extra element 0:
+101
+
+- []
++ [101]
+
+======================================================================
+FAIL: test_both_request_roles_keep_plain_prior_review_mentions_pending (test_recovery.SelectionTests) (role='[Project Lead · 请复核]', target='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-receipts-20261202/run-ciipm_7u/T/source/tests/project_lead/test_recovery.py", line 80, in test_both_request_roles_keep_plain_prior_review_mentions_pending
+    self.assertEqual(poll.pending([self.request, self.advice, mention]), [(self.advice, SHA)])
+AssertionError: Lists differ: [] != [({'id': 101, 'body': '[Advisor · 评审] 对应10[130 chars]aa')]
+
+Second list contains 1 additional elements.
+First extra element 0:
+({'id': 101, 'body': '[Advisor · 评审] 对应100；受审 SHA `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` GO', 'user': {'login': 'oowanghuan'}}, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+
+- []
++ [({'body': '[Advisor · 评审] 对应100；受审 SHA '
++            '`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` GO',
++    'id': 101,
++    'user': {'login': 'oowanghuan'}},
++   'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')]
+
+======================================================================
+FAIL: test_both_request_roles_keep_plain_prior_review_mentions_pending (test_recovery.SelectionTests) (role='[Project Lead · 请复核]', target='bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-receipts-20261202/run-ciipm_7u/T/source/tests/project_lead/test_recovery.py", line 80, in test_both_request_roles_keep_plain_prior_review_mentions_pending
+    self.assertEqual(poll.pending([self.request, self.advice, mention]), [(self.advice, SHA)])
+AssertionError: Lists differ: [] != [({'id': 101, 'body': '[Advisor · 评审] 对应10[130 chars]aa')]
+
+Second list contains 1 additional elements.
+First extra element 0:
+({'id': 101, 'body': '[Advisor · 评审] 对应100；受审 SHA `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` GO', 'user': {'login': 'oowanghuan'}}, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+
+- []
++ [({'body': '[Advisor · 评审] 对应100；受审 SHA '
++            '`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` GO',
++    'id': 101,
++    'user': {'login': 'oowanghuan'}},
++   'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')]
+
+======================================================================
+FAIL: test_request_receipts_require_exact_event_and_sha (test_recovery.SelectionTests) (role='[Project Lead · 请复核]', event='v4-pl:1101:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-receipts-20261202/run-ciipm_7u/T/source/tests/project_lead/test_recovery.py", line 97, in test_request_receipts_require_exact_event_and_sha
+    self.assertEqual(poll.pending([self.request, self.advice, wrong]), [(self.advice, SHA)])
+AssertionError: Lists differ: [] != [({'id': 101, 'body': '[Advisor · 评审] 对应10[130 chars]aa')]
+
+Second list contains 1 additional elements.
+First extra element 0:
+({'id': 101, 'body': '[Advisor · 评审] 对应100；受审 SHA `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` GO', 'user': {'login': 'oowanghuan'}}, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+
+- []
++ [({'body': '[Advisor · 评审] 对应100；受审 SHA '
++            '`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` GO',
++    'id': 101,
++    'user': {'login': 'oowanghuan'}},
++   'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')]
+
+======================================================================
+FAIL: test_request_receipts_require_exact_event_and_sha (test_recovery.SelectionTests) (role='[Project Lead · 请复核]', event='v4-pl:101:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-receipts-20261202/run-ciipm_7u/T/source/tests/project_lead/test_recovery.py", line 97, in test_request_receipts_require_exact_event_and_sha
+    self.assertEqual(poll.pending([self.request, self.advice, wrong]), [(self.advice, SHA)])
+AssertionError: Lists differ: [] != [({'id': 101, 'body': '[Advisor · 评审] 对应10[130 chars]aa')]
+
+Second list contains 1 additional elements.
+First extra element 0:
+({'id': 101, 'body': '[Advisor · 评审] 对应100；受审 SHA `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` GO', 'user': {'login': 'oowanghuan'}}, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+
+- []
++ [({'body': '[Advisor · 评审] 对应100；受审 SHA '
++            '`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` GO',
++    'id': 101,
++    'user': {'login': 'oowanghuan'}},
++   'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')]
+
+======================================================================
+FAIL: test_request_receipts_require_exact_event_and_sha (test_recovery.SelectionTests) (role='[Project Lead · 请复核]', event='v4-pl:101:unbound')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/broker-receipts-20261202/run-ciipm_7u/T/source/tests/project_lead/test_recovery.py", line 97, in test_request_receipts_require_exact_event_and_sha
+    self.assertEqual(poll.pending([self.request, self.advice, wrong]), [(self.advice, SHA)])
+AssertionError: Lists differ: [] != [({'id': 101, 'body': '[Advisor · 评审] 对应10[130 chars]aa')]
+
+Second list contains 1 additional elements.
+First extra element 0:
+({'id': 101, 'body': '[Advisor · 评审] 对应100；受审 SHA `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` GO', 'user': {'login': 'oowanghuan'}}, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+
+- []
++ [({'body': '[Advisor · 评审] 对应100；受审 SHA '
++            '`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` GO',
++    'id': 101,
++    'user': {'login': 'oowanghuan'}},
++   'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')]
+
+----------------------------------------------------------------------
+Ran 71 tests in 0.221s
+
+FAILED (failures=6)

@@ -1,0 +1,1258 @@
+{
+  "format": "v4-linux-quality-recorder-runtime/1",
+  "role": "author",
+  "started_at": "2026-12-07T02:21:21.609703+00:00",
+  "controller_sha256": "1c1a5f25d9e5256dee930fb1d1ca034f81a2d4ff454ebf14d1253cfe0001af44",
+  "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+  "manifest_sha256": "401b9c45b0d9ec1cbdd50f45311c4944600224fd6bca729442561bffe06d4fd5",
+  "inputs": {
+    "format": "v4-linux-quality-recorder-inputs/1",
+    "sha256": {
+      "container-preflight.py": "2546cabe8d37ba8dcb57e296d979c2e58882234393cdf102190f2ab8b6166d58",
+      "dependency-contract.json": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+      "readonly-sentinel.txt": "43281ba0767d1acc7ccbdaa7ed10a4a98664b56134ba1766b0a0fca8a48fba1e",
+      "recorder-validation-harness.py": "da181d5c6e9557e6fe5d98eb966bc21fbf382c8ad603b42bfcba7cdbf4e3fd2e",
+      "source/framework/lite/__init__.py": "0fca230f3a13c7b68ac9649054bb94f905540f982d2764e0780793d12b821fdd",
+      "source/framework/lite/linux_quality_capsule.py": "71d9cd33c665bcd6d4c0616e5622414f351e489d17faacaa10a4cb81cf4b2ef9",
+      "source/framework/lite/linux_quality_handoff.py": "24d880a3fae8ca220e8d266feb2998b922a67c2caf9ee21038244b485555fa01",
+      "source/framework/lite/quality_handoff.py": "1b6bdec9e8087b42b0c58b034d087ec97d4d99478ec8bf175d2c4d4608be63b2",
+      "source/framework/quality/collector.py": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+      "source/framework/quality/gate.py": "58af8fbafcd110f0a99428f38fc8fd3ab7edbf4c390e905e88abc346efb6e5a5",
+      "source/framework/quality/linux_contract.py": "91c02e3d8900800b8ca871cf56b61eb1193b9cd48a4e8f923fef98e03278357d",
+      "source/framework/quality/linux_document_recorder.py": "864aaa4731570d2f145e2fec7994af0a9ae4aa842a9e8099de87b84e9050d458",
+      "source/framework/quality/linux_receipt_collector.py": "969437438b674684904893fd81e459ba7a4f91c80d095c1366d4e0169cf6101c",
+      "source/schemas/evidence.schema.json": "cbf12f8e4623f816b263eb86a10282634cfc6d951a5aabbe2734ede151bbd962",
+      "source/scripts/run_worker_demo.py": "e1dcf96a63994869c770ab6bb954294218d529dced2e33b095c6c114bebd63c1",
+      "source/tests/quality/test_linux_document_recorder.py": "52b0bb36faee5fff5f240ac74a45fd64c44edd8d42c3cc4f32b61cd18fb36cf4",
+      "source/tests/quality/test_linux_quality_receipt.py": "9189ad2cbcdbc4b8aabed5aa9920d61d5b2c9b510511bfaf785e29ea4ebfdef3",
+      "source/tests/quality/test_linux_recorder_contract.py": "7fa2d55ff6c17b7b5e28e26032b4c6ddef6ad9afda2c52d8dab6f70757a92c9c",
+      "suite-contract.json": "5ba32dd265b1c1519244cac4b71a0658e6f872e6663f089370c7d304b5c77412"
+    }
+  },
+  "state": "tests_observed",
+  "steps": [
+    {
+      "index": 0,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "image",
+        "inspect",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:21.614098+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "create",
+        "--name",
+        "v4-linux-quality-recorder-20261207-r1-author-input",
+        "--label",
+        "v4.operation=v4-linux-quality-recorder-20261207-r1-author-input",
+        "--label",
+        "v4.setup.nonce=b64d219ca0f647afa384e61bcaaf0d8c",
+        "--pull=never",
+        "--network=none",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:21.644416+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "b44b4b5c4f552fd8dccd943c8c9412c775eb856d257ed460aae3dd08842a8b78",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "inspect",
+        "9c2f100ae8d57d404facd3f6ffe1ae7231ef6ea80383bf2a73a26ccbfb206519"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:21.696615+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "309e6b9a257f93557c73370ed95c0d74388bf4da24a07c665ddb8ffec8bceacd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "cp",
+        "-",
+        "9c2f100ae8d57d404facd3f6ffe1ae7231ef6ea80383bf2a73a26ccbfb206519:/"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:21.717759+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "inspect",
+        "9c2f100ae8d57d404facd3f6ffe1ae7231ef6ea80383bf2a73a26ccbfb206519"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:21.755110+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "309e6b9a257f93557c73370ed95c0d74388bf4da24a07c665ddb8ffec8bceacd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "diff",
+        "9c2f100ae8d57d404facd3f6ffe1ae7231ef6ea80383bf2a73a26ccbfb206519"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:21.773849+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "31cf37280dc8e88f25e93044c69aa3213d51a300762fa082ad18b31efdb2e78e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 6,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "commit",
+        "9c2f100ae8d57d404facd3f6ffe1ae7231ef6ea80383bf2a73a26ccbfb206519"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:22.186048+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "240008a67e985cf208811480b403712287a8aff3d129ca4741b769e9f5a32957",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 7,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "image",
+        "inspect",
+        "sha256:adb69069c84d230e9431e6d78defa065da42319a4a56312a31bd03e5db4c6e15"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:23.425854+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "017beee5f3315bcbdb5854c494e7dfe067cfad635865a3dcf44792a418065aa7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 8,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "inspect",
+        "9c2f100ae8d57d404facd3f6ffe1ae7231ef6ea80383bf2a73a26ccbfb206519"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:23.462402+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "309e6b9a257f93557c73370ed95c0d74388bf4da24a07c665ddb8ffec8bceacd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 9,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "create",
+        "--name",
+        "v4-linux-quality-recorder-20261207-r1-author",
+        "--label",
+        "v4.operation=v4-linux-quality-recorder-20261207-r1-author",
+        "--pull=never",
+        "--label",
+        "v4.setup.nonce=b64d219ca0f647afa384e61bcaaf0d8c",
+        "--network=none",
+        "--read-only",
+        "--user",
+        "65534:65534",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=64",
+        "--memory=512m",
+        "--memory-swap=512m",
+        "--cpus=1",
+        "--shm-size=64m",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777",
+        "--hostname",
+        "v4-linux-quality-recorder",
+        "--workdir",
+        "/tmp",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "--env",
+        "PATH=/usr/bin:/bin",
+        "--env",
+        "HOME=/tmp/home",
+        "--env",
+        "TMPDIR=/tmp",
+        "--env",
+        "LANG=C.UTF-8",
+        "--env",
+        "LC_ALL=C.UTF-8",
+        "--env",
+        "HOSTNAME=v4-linux-quality-recorder",
+        "--env",
+        "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright",
+        "--env",
+        "PYTHONUNBUFFERED=1",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "PYTHONNOUSERSITE=1",
+        "sha256:adb69069c84d230e9431e6d78defa065da42319a4a56312a31bd03e5db4c6e15",
+        "-I",
+        "-B",
+        "/input/container-preflight.py",
+        "401b9c45b0d9ec1cbdd50f45311c4944600224fd6bca729442561bffe06d4fd5"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:23.486873+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "7f6df1c17c64f416b34f0c66f72e5b3c71c3a93a965ee31ef7d607b5ab518dbd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 10,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "inspect",
+        "f4fef0b1591f9369a7487ba2d49d0c3f946955bc198d1231b54f21ef23212315"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:23.537410+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "090a1404f94892830a32e3b57102e9f10e614d6b730aeb92d0a92c5fb63feeb7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 11,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "inspect",
+        "f4fef0b1591f9369a7487ba2d49d0c3f946955bc198d1231b54f21ef23212315"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:23.559559+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "090a1404f94892830a32e3b57102e9f10e614d6b730aeb92d0a92c5fb63feeb7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 12,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "start",
+        "--attach",
+        "f4fef0b1591f9369a7487ba2d49d0c3f946955bc198d1231b54f21ef23212315"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:23.580371+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "d8b46e78fcdad56c5c3e9868eb33e5674fe0990a4713c91ab4d9e3a2e5a6c729",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 13,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "inspect",
+        "f4fef0b1591f9369a7487ba2d49d0c3f946955bc198d1231b54f21ef23212315"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:30.135365+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "adf0ba81aaa0e713da08fc796ee17de65a36d80fce0bc6b5d9daafdca3637d15",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 14,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "inspect",
+        "f4fef0b1591f9369a7487ba2d49d0c3f946955bc198d1231b54f21ef23212315"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:30.157980+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "adf0ba81aaa0e713da08fc796ee17de65a36d80fce0bc6b5d9daafdca3637d15",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 15,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "rm",
+        "f4fef0b1591f9369a7487ba2d49d0c3f946955bc198d1231b54f21ef23212315"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:30.179048+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "7f6df1c17c64f416b34f0c66f72e5b3c71c3a93a965ee31ef7d607b5ab518dbd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 16,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "inspect",
+        "9c2f100ae8d57d404facd3f6ffe1ae7231ef6ea80383bf2a73a26ccbfb206519"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:30.204250+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "309e6b9a257f93557c73370ed95c0d74388bf4da24a07c665ddb8ffec8bceacd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 17,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "rm",
+        "9c2f100ae8d57d404facd3f6ffe1ae7231ef6ea80383bf2a73a26ccbfb206519"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:30.225952+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "b44b4b5c4f552fd8dccd943c8c9412c775eb856d257ed460aae3dd08842a8b78",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 18,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "image",
+        "inspect",
+        "sha256:adb69069c84d230e9431e6d78defa065da42319a4a56312a31bd03e5db4c6e15"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:30.253541+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "017beee5f3315bcbdb5854c494e7dfe067cfad635865a3dcf44792a418065aa7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 19,
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<account-home>/.docker/run/docker.sock",
+        "--config",
+        "<account-home>/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/runtime-r1/docker-config",
+        "image",
+        "rm",
+        "sha256:adb69069c84d230e9431e6d78defa065da42319a4a56312a31bd03e5db4c6e15"
+      ],
+      "state": "returned",
+      "at": "2026-12-07T02:21:30.284121+00:00",
+      "exit_code": 0,
+      "client_cleanup_errors": [],
+      "stdout_sha256": "cc45d476a469564c76984286d8492abd52be3c9f8f5a5b2c222fab5ffe756ffb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cid": "f4fef0b1591f9369a7487ba2d49d0c3f946955bc198d1231b54f21ef23212315",
+  "seed_cid": "9c2f100ae8d57d404facd3f6ffe1ae7231ef6ea80383bf2a73a26ccbfb206519",
+  "derived_image": "sha256:adb69069c84d230e9431e6d78defa065da42319a4a56312a31bd03e5db4c6e15",
+  "ownership_nonce": "b64d219ca0f647afa384e61bcaaf0d8c",
+  "tests_passed": true,
+  "cleanup_confirmed": true,
+  "stopped_observed": true,
+  "candidate_host_imported": false,
+  "archive_sha256": "9cf716b1bbd70c4dde41056cd2105939d45e4dbf9a24701d99c21bbcb74b151e",
+  "seed_create_intent": true,
+  "seed_diff": [
+    "A /input",
+    "A /input/container-preflight.py",
+    "A /input/dependency-contract.json",
+    "A /input/input-manifest.json",
+    "A /input/readonly-sentinel.txt",
+    "A /input/recorder-validation-harness.py",
+    "A /input/source",
+    "A /input/source/scripts",
+    "A /input/source/scripts/run_worker_demo.py",
+    "A /input/source/tests",
+    "A /input/source/tests/quality",
+    "A /input/source/tests/quality/test_linux_document_recorder.py",
+    "A /input/source/tests/quality/test_linux_quality_receipt.py",
+    "A /input/source/tests/quality/test_linux_recorder_contract.py",
+    "A /input/source/framework",
+    "A /input/source/framework/lite",
+    "A /input/source/framework/lite/linux_quality_handoff.py",
+    "A /input/source/framework/lite/quality_handoff.py",
+    "A /input/source/framework/lite/__init__.py",
+    "A /input/source/framework/lite/linux_quality_capsule.py",
+    "A /input/source/framework/quality",
+    "A /input/source/framework/quality/linux_contract.py",
+    "A /input/source/framework/quality/linux_document_recorder.py",
+    "A /input/source/framework/quality/linux_receipt_collector.py",
+    "A /input/source/framework/quality/collector.py",
+    "A /input/source/framework/quality/gate.py",
+    "A /input/source/schemas",
+    "A /input/source/schemas/evidence.schema.json",
+    "A /input/suite-contract.json"
+  ],
+  "seed_never_started_observed": true,
+  "test_create_intent": true,
+  "boundary_inspect_passed": true,
+  "container_attach_exit_code": 0,
+  "exit_observation": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-07T02:21:23.608469134Z",
+    "FinishedAt": "2026-12-07T02:21:30.116893596Z"
+  },
+  "receipt": {
+    "actual_case_container_execution": false,
+    "aggregation_api_exercised": true,
+    "browser_execution": false,
+    "captured_stderr": "",
+    "captured_stdout": "",
+    "cleanup_confirmed": true,
+    "collector_execution": true,
+    "dependency_origins": {
+      "attr": "/usr/local/lib/python3.12/dist-packages/attr/__init__.py",
+      "attrs": "/usr/local/lib/python3.12/dist-packages/attrs/__init__.py",
+      "jsonschema": "/usr/local/lib/python3.12/dist-packages/jsonschema/__init__.py",
+      "jsonschema_specifications": "/usr/local/lib/python3.12/dist-packages/jsonschema_specifications/__init__.py",
+      "referencing": "/usr/local/lib/python3.12/dist-packages/referencing/__init__.py",
+      "rpds": "/usr/local/lib/python3.12/dist-packages/rpds/__init__.py",
+      "typing_extensions": "/usr/local/lib/python3.12/dist-packages/typing_extensions.py"
+    },
+    "elapsed_seconds": 6.395,
+    "engineering_accepted": false,
+    "errors": 0,
+    "execution_admitted": false,
+    "expected_failures": 0,
+    "failed": 0,
+    "fixture_actual_execution": false,
+    "format": "v4-linux-quality-recorder/1",
+    "gate_api_exercised": true,
+    "gate_execution": true,
+    "generic_worker_admitted": false,
+    "http_execution": false,
+    "input_hashes_unchanged": true,
+    "installation_performed": false,
+    "passed": 65,
+    "provider_live": false,
+    "raw_failure_tracebacks": [],
+    "raw_failure_tracebacks_truncated": false,
+    "raw_output_limit_bytes_per_stream": 16384,
+    "real_checker_execution": false,
+    "recorder_api_case_count": 20,
+    "recorder_api_exercised": true,
+    "recorder_daemon_effects": false,
+    "recorder_execution": false,
+    "remaining_children_gone": true,
+    "skipped": 0,
+    "source_module_origins": {
+      "framework.lite": "source/framework/lite/__init__.py",
+      "framework.lite.linux_quality_capsule": "source/framework/lite/linux_quality_capsule.py",
+      "framework.lite.linux_quality_handoff": "source/framework/lite/linux_quality_handoff.py",
+      "framework.lite.quality_handoff": "source/framework/lite/quality_handoff.py",
+      "framework.quality.collector": "source/framework/quality/collector.py",
+      "framework.quality.gate": "source/framework/quality/gate.py",
+      "framework.quality.linux_contract": "source/framework/quality/linux_contract.py",
+      "framework.quality.linux_receipt_collector": "source/framework/quality/linux_receipt_collector.py",
+      "scripts.run_worker_demo": "source/scripts/run_worker_demo.py"
+    },
+    "source_scope": "synthetic_recorder_producer_v2_and_v1_receipts_and_gate",
+    "source_sha": "188189f7a3ba8a7374774b4dc9dd5b2a2b84995d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "synthetic_daemon_only": true,
+    "synthetic_receipt_case_count": 29,
+    "synthetic_v2_case_count": 16,
+    "temporary_fixture_cleanup": true,
+    "test_count": 65,
+    "unexpected_successes": 0,
+    "unit_cases": [
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_attach_completion_after_original_expiry_is_unknown",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_capture_eof_wait_uses_original_expiry_and_late_exit_stays_unknown",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_capture_truncation_cannot_produce_terminal_even_with_cleanup",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_cleanup_failure_keeps_unknown_and_no_terminal",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_final_registration_cannot_extend_original_window",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_image_contains_fixed_subject_and_placeholder_not_real_plan_or_receipts",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_nonzero_checker_exit_is_complete_observation_not_acceptance",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_original_expiry_refuses_before_prepare_without_new_intent",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_owner_stop_blocks_new_effect_but_cleanup_is_still_allowed",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_persistence_failure_prevents_next_daemon_effect",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_prepare_real_intent_and_fourteen_raw_steps",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_prepare_revalidation_rejects_empty_steps_even_after_explicit_repin",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_prepare_revalidation_requires_original_raw_files",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_record_is_single_use_no_new_identity_after_complete",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_record_real_producer_original_raw_snapshots_and_final_operation_hash",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_unknown_attach_preserved_despite_known_container_cleanup",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_unknown_case_create_only_reconciles_original_name_no_second_create",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_unknown_create_seed_preserves_original_identity_and_refuses_reprepare",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_wrong_external_pin_has_zero_daemon_effects",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_document_recorder.LinuxDocumentRecorderTests.test_wrong_fixed_checker_even_repinned_manifest_is_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_complete_wrong_output_still_fails_independent_oracle",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_created_and_stopped_must_keep_same_original_cid_creation_and_config",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_created_running_nonzero_pid_and_started_timestamp_are_not_preserved_created",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_created_then_real_shaped_stopped_passes_without_running_observation",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_derived_image_wrong_layer_or_configuration_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_explicit_v2_plan_single_case_and_v1_default_refuses_upgrade",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_external_final_registration_must_keep_original_window_and_trust",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_gate_rereads_preparation_raw_bytes_and_manifest",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_image_payload_role_hash_and_subject_binding_cannot_be_replaced",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_original_preparation_unknown_or_other_image_refused_after_repin",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_original_prepare_steps_unknown_missing_eof_and_duplicate_are_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_python_archive_over_four_mib_is_bounded_and_original_member_is_verified",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_record_operation_unknown_and_raw_capture_disagreement_refuse_aggregation",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_unknown_case_preserves_original_aggregation_and_refuses_replay",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_v1_and_v2_raw_record_formats_cannot_be_mixed",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_recorder_contract.LinuxRecorderContractTests.test_v2_refuses_extra_case_or_nonempty_stdin",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_boundary_host_access_or_privilege_drift_refused_even_with_updated_hash",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_boundary_identity_and_environment_not_asserted_by_trusted_flag",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_candidate_trust_file_and_own_pin_cannot_replace_external_gate_pin",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_case_identity_operation_command_and_host_path_substitution_rejected",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_case_receipts_cannot_be_transplanted_between_two_registered_cases",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_changed_oracle_and_untrusted_self_asserted_flags_do_not_supply_review",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_complete_synthetic_receipt_reaches_real_gate_without_spawning_or_acceptance",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_completed_aggregation_cannot_overwrite_original_receipt",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_darwin_plan_entry_collector_and_schema_branch_still_reject_linux",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_empty_skipped_optional_duplicate_and_nonzero_exit_cases_rejected",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_every_external_pin_and_original_oracle_identity_is_required",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_explicit_linux_profile_fixed_paths_and_original_files_cannot_drift",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_detects_forged_outcome_and_cannot_accept_linux_as_darwin",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_rechecks_original_records_instead_of_trusting_aggregated_summary",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_gate_rejects_actual_trust_plan_evidence_or_aggregation_change_during_read",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_independent_oracle_mismatch_is_failed_not_passed_or_unverifiable",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_links_and_hardlinks_in_original_records_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_duplicate_conflicting_and_unknown_record_files_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_terminal_preserves_unknown_aggregation_and_never_retries",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_missing_unknown_or_unfinished_stream_cleanup_is_not_stopped_evidence",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_no_stopped_object_running_oom_or_wrong_original_cid_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_nonzero_observed_exit_with_confirmed_stop_is_failed",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_plan_preserves_original_binding_and_independent_expected_output",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_raw_log_hash_length_truncation_and_cross_channel_change_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_registered_nonobject_plan_returns_unverifiable_without_attribute_error",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_runtime_domain_recorder_and_original_run_pin_mismatch_refused",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_two_sequential_original_cases_have_distinct_identities_and_pass_gate",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_unknown_terminal_and_failed_output_collection_are_not_complete",
+        "outcome": "passed",
+        "passed": true
+      },
+      {
+        "name": "test_linux_quality_receipt.LinuxQualityReceiptTests.test_wrong_plan_pin_cannot_start_aggregation",
+        "outcome": "passed",
+        "passed": true
+      }
+    ],
+    "worker_execution_scope": "none"
+  },
+  "preflight": {
+    "candidate_loaded": false,
+    "checks": {
+      "assigned_addresses_only_loopback": true,
+      "bounded_directory_entries": true,
+      "bounded_total_input": true,
+      "bounded_writable_tmpfs_types": true,
+      "dependency_bytes_match_cached_wheels": true,
+      "dependency_directory_no_links": true,
+      "dependency_file_count_bounded": true,
+      "dependency_paths_fixed": true,
+      "dependency_payload_exact_set": true,
+      "dependency_site_canonical": true,
+      "dependency_versions_match_cached_wheels": true,
+      "effective_caps_zero": true,
+      "exact_input_hashes": true,
+      "exact_recursive_input_set": true,
+      "explicit_clean_environment": true,
+      "fixed_dependency_contract": true,
+      "fixed_directory_shape": true,
+      "fixed_entry_and_manifest_pin": true,
+      "fixed_nonroot_identity": true,
+      "fixed_readonly_sentinel": true,
+      "host_paths_and_sockets_absent": true,
+      "inputs_still_fixed": true,
+      "ipv4_route_header": true,
+      "ipv4_routes_only_lo": true,
+      "ipv6_route_shape": true,
+      "ipv6_routes_only_lo": true,
+      "linux_runtime": true,
+      "literal_connect_unreachable": true,
+      "manifest_fixed_required_files": true,
+      "manifest_fixed_scope": true,
+      "manifest_hash_shape": true,
+      "manifest_pinned": true,
+      "manifest_safe_paths": true,
+      "manifest_shape": true,
+      "no_credential_variables": true,
+      "no_host_home_mountpoints": true,
+      "no_linked_input_directories": true,
+      "no_new_privileges": true,
+      "no_unknown_input_files": true,
+      "preflight_only_self_pid_one": true,
+      "proc_dev_16_unsigned_counters": true,
+      "proc_dev_headers": true,
+      "proc_dev_row_shape": true,
+      "proc_dev_unique_names": true,
+      "proc_only_lo_or_observed_idle_tunnels": true,
+      "root_and_input_readonly": true,
+      "sentinel_denied_unchanged": true
+    },
+    "chromium_inner_sandbox_verified": false,
+    "failure": null,
+    "format": "v4-linux-quality-recorder-container-preflight/1",
+    "native_boundary_admitted": false,
+    "nested_namespace_tested": false,
+    "observations": {
+      "architecture": "aarch64",
+      "assigned_addresses": [
+        {
+          "address": "127.0.0.1",
+          "interface": "lo"
+        },
+        {
+          "address": "::1",
+          "interface": "lo"
+        }
+      ],
+      "dependency_contract_sha256": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+      "dependency_files_checked": 118,
+      "dependency_versions": {
+        "attrs": "25.4.0",
+        "jsonschema": "4.25.1",
+        "jsonschema-specifications": "2025.9.1",
+        "referencing": "0.36.2",
+        "rpds-py": "0.27.1",
+        "typing_extensions": "4.16.0"
+      },
+      "environment_names": [
+        "HOME",
+        "HOSTNAME",
+        "LANG",
+        "LC_ALL",
+        "PATH",
+        "PLAYWRIGHT_BROWSERS_PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONNOUSERSITE",
+        "PYTHONUNBUFFERED",
+        "TMPDIR"
+      ],
+      "gid": 65534,
+      "ipv4_routes": [],
+      "ipv6_routes": [
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000001",
+          "80",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00000000",
+          "00000002",
+          "00000000",
+          "80200001",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ]
+      ],
+      "literal_connect_result": "ENETUNREACH",
+      "pid": 1,
+      "platform": "linux",
+      "preflight_visible_pids": [
+        "1"
+      ],
+      "proc_counters": {
+        "erspan0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gretap0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6tnl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "lo": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "sit0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "tunl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "python": "3.12.3",
+      "sentinel_write_error": "EACCES",
+      "uid": 65534,
+      "writable_mountpoints": [
+        "/tmp",
+        "/dev/shm"
+      ]
+    },
+    "passed": true
+  },
+  "inputs_unchanged": true,
+  "cleanup": {
+    "v4-linux-quality-recorder-20261207-r1-author": {
+      "cid": "f4fef0b1591f9369a7487ba2d49d0c3f946955bc198d1231b54f21ef23212315",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-linux-quality-recorder-20261207-r1-author-input": {
+      "cid": "9c2f100ae8d57d404facd3f6ffe1ae7231ef6ea80383bf2a73a26ccbfb206519",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:adb69069c84d230e9431e6d78defa065da42319a4a56312a31bd03e5db4c6e15",
+      "removed": true
+    }
+  },
+  "finished_at": "2026-12-07T02:21:30.309695+00:00"
+}

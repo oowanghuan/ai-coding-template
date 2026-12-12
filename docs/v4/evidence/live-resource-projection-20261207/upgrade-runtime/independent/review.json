@@ -1,0 +1,94 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "at": "2026-12-06T23:25:32.363995+00:00",
+  "verdict": "GO_SCOPED_ACTUAL_RESTORE_ONLY_UPGRADE",
+  "observed_cases": {
+    "complete_original_bytes_unchanged": true,
+    "foreign_origin_rejected": true,
+    "local_get_200": true,
+    "resource_status_read_only": true,
+    "restore_only_new_generation": true
+  },
+  "new_cid": "2e156e22871441cf863842bd634bc9a9db583e96873871e4297edd6ee31f28f9",
+  "original_cid": "8fb7b8daba0a330c092782da6767d395db25a6d0150dbaa95766398da9da2a6b",
+  "original_volume": "v4-local-console-20261207-data",
+  "metadata_observed_at": "2026-12-06T23:24:25.808072+00:00",
+  "source_manifest_sha256": "185c748b50d8640df1874b64422fa7d48ee6d85f42afba7a228b5bc45600cdef",
+  "original_deadline_utc": "2026-12-06T23:40:58Z",
+  "original_task_expiry_utc": "2026-12-06T22:57:36Z",
+  "initial_tar_rehashed": true,
+  "original_tree_files": 40,
+  "original_tree_directories": 25,
+  "new_live_files_read_by_reviewer": false,
+  "original_tree_after_restore_evidence": "exact observer-produced hash manifest matched independently rehashed original tar; no second live tree capture",
+  "old_processes_absent": true,
+  "old_container_stopped": true,
+  "new_container_running": true,
+  "exclusive_old_lock_observed": true,
+  "native_browser_test_during_upgrade": false,
+  "provider_called": false,
+  "actual_lost_response_tested": false,
+  "full_engineering_acceptance": false,
+  "public_provenance": [
+    {
+      "file": "hosting-observation.json",
+      "raw_sha256": "782626096ae0779d8a882276bf10c1765c6fb7eb369563029e38053080c1402b",
+      "public_sha256": "782626096ae0779d8a882276bf10c1765c6fb7eb369563029e38053080c1402b"
+    },
+    {
+      "file": "hosting-observe-intent.json",
+      "raw_sha256": "b7e278cbdf604bc31f5023b30a843146416320853643a009eb913576a4220b42",
+      "public_sha256": "b7e278cbdf604bc31f5023b30a843146416320853643a009eb913576a4220b42"
+    },
+    {
+      "file": "upgrade-intent.json",
+      "raw_sha256": "82328ca2100be9d6ee0688bc90f614bf5b09d3d1363fa754f617d3620e384ca7",
+      "public_sha256": "82328ca2100be9d6ee0688bc90f614bf5b09d3d1363fa754f617d3620e384ca7"
+    },
+    {
+      "file": "promotion.json",
+      "raw_sha256": "b392681be64d873c63c5e0096b857165e3de87cc5700f8c964de5c35a0f2f71e",
+      "public_sha256": "b392681be64d873c63c5e0096b857165e3de87cc5700f8c964de5c35a0f2f71e"
+    },
+    {
+      "file": "original-fixture-manifest.json",
+      "raw_sha256": "3b6c2c93d61c2407419b0e888427e32c0c6005f720000125c6caebeee4bfa8da",
+      "public_sha256": "3b6c2c93d61c2407419b0e888427e32c0c6005f720000125c6caebeee4bfa8da"
+    },
+    {
+      "file": "predecessor-stopped-journal.json",
+      "raw_sha256": "9a3a05e94d1f32fd27cd7853748f5cc7fb2d26450c4ec16790579decede137be",
+      "public_sha256": "9a3a05e94d1f32fd27cd7853748f5cc7fb2d26450c4ec16790579decede137be"
+    },
+    {
+      "file": "journal.json",
+      "raw_sha256": "475859b003a718f5a1e7688386bb6547a5b6e2a229dddc28fd6e3344e9f19013",
+      "public_sha256": "475859b003a718f5a1e7688386bb6547a5b6e2a229dddc28fd6e3344e9f19013"
+    },
+    {
+      "file": "archive-independent-reconciliation.json",
+      "raw_sha256": "86d835cd1247ecf65e2bd0fea0a464f8339e3bba4ac0f38a1e216b09f580ed31",
+      "public_sha256": "86d835cd1247ecf65e2bd0fea0a464f8339e3bba4ac0f38a1e216b09f580ed31"
+    },
+    {
+      "file": "metadata-observation.json",
+      "raw_sha256": "402533f678119b06c26af3e24b5a691be6687f4998ff9036aaec598609f6feb0",
+      "public_sha256": "402533f678119b06c26af3e24b5a691be6687f4998ff9036aaec598609f6feb0"
+    },
+    {
+      "file": "lock-observation.json",
+      "raw_sha256": "ebcfab2b81ebf84440fd7ca30894cbb3aa7f37438a56089ce6a6297e1bc4db16",
+      "public_sha256": "ebcfab2b81ebf84440fd7ca30894cbb3aa7f37438a56089ce6a6297e1bc4db16"
+    },
+    {
+      "file": "predecessor-observer-exit.json",
+      "raw_sha256": "d0683bdb5b30fa0c011e479328401d75e1b31abbd8bc1d472dadc3157ee38d7e",
+      "public_sha256": "d0683bdb5b30fa0c011e479328401d75e1b31abbd8bc1d472dadc3157ee38d7e"
+    },
+    {
+      "file": "service-input-manifest.json",
+      "raw_sha256": "185c748b50d8640df1874b64422fa7d48ee6d85f42afba7a228b5bc45600cdef",
+      "public_sha256": "185c748b50d8640df1874b64422fa7d48ee6d85f42afba7a228b5bc45600cdef"
+    }
+  ]
+}

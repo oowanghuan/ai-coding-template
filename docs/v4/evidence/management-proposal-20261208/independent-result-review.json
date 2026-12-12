@@ -1,0 +1,99 @@
+{
+  "format": "v4-independent-management-proposal-result-review/1",
+  "reviewer": "guardian_independent_review",
+  "reviewed_at": "2026-12-08T09:43:48.817136+00:00",
+  "decision": "GO_EXACT_MANAGEMENT_PROPOSAL_LIMITED_RESULT",
+  "source_commit": "f13104a6cc92ea27647c2280ebcea07c16d87e70",
+  "source_manifest_sha256": "c9fe2cfc56736d16907a93fc7bfcb3de6678a4678dc1c411f4b076a4a30b4c9c",
+  "input_manifest_sha256": "ab042f29f093df8d6b2cea8f3e10da442f9ab6339eb9ef06a5de62f4d94d6238",
+  "controller_sha256": "5e948e4886c260b476ae46d3893403d5fc55c68166a5b45f1a849ae29ab656f8",
+  "harness_sha256": "2ca28723e4650f37791a48c59a622f043c4cbf65459dd344a07e57e2a2b0b37e",
+  "source_review_sha256": "45c673630b8c9583f4ae5c55beef67caf505000772a074a1ffaf8fdbe207ff13",
+  "execution_review_sha256": "fd09545ef697f996f911559fb4ac3e13a6cb74373253f5a55359aa9d10c548eb",
+  "unique_cases": 25,
+  "node_cases": 15,
+  "browser_groups": 10,
+  "runs": {
+    "author": {
+      "journal_sha256": "5250ac6f93192f57bc559506305370b24fcd4f0b8de78111a9ca6fb08420dc97",
+      "raw_test_output_sha256": "7d649dcfb452cb02c6a19ab600d1fd9f1ca7fb12083729beb1f281f93c7fa039",
+      "verified_raw_streams": 40,
+      "node_passed": 15,
+      "browser_passed": 10,
+      "preflight_checks_passed": 39,
+      "cid": "44a02671fbb584f0717f3e7e3881809ed12f40a8f558c6939c0d84756e113ba5",
+      "seed_cid": "6ae506ad1a5203aaed154efebc62e486421b88123b45375395dc5e0af3091822",
+      "derived_image": "sha256:04727732026cebdd6c737d57afe140fbfd312a2573e3a8a7f1dbf001a0c8a2b4",
+      "download_sha256": "25ff7114af3653d393234a0ef9138933fb76aba94832fda5b9e60804c333bda0",
+      "download_bytes": 5551,
+      "screenshot_sha256": "91f27affe72b44deda976476a4ce4e1a8b39acff60aea1a391482a18b316e8b4",
+      "screenshot_bytes": 75802,
+      "cleanup": {
+        "v4-management-proposal-validation-r1-20261208-author": {
+          "cid": "44a02671fbb584f0717f3e7e3881809ed12f40a8f558c6939c0d84756e113ba5",
+          "stopped": true,
+          "removed": true
+        },
+        "v4-management-proposal-validation-r1-20261208-author-input": {
+          "cid": "6ae506ad1a5203aaed154efebc62e486421b88123b45375395dc5e0af3091822",
+          "stopped": true,
+          "removed": true
+        },
+        "derived_image": {
+          "image": "sha256:04727732026cebdd6c737d57afe140fbfd312a2573e3a8a7f1dbf001a0c8a2b4",
+          "removed": true
+        }
+      },
+      "started_at": "2026-12-08T09:40:32.690430+00:00",
+      "finished_at": "2026-12-08T09:40:36.250351+00:00"
+    },
+    "independent": {
+      "journal_sha256": "66597a0a1be61ca0fa66277ede4c7dfb0aa1e35b9633bbbb417a5f3e88ecacf9",
+      "raw_test_output_sha256": "0002caecb3d76bfa5fd206f9e28e03c36a362d6de123c20759f38e56b1ad5af4",
+      "verified_raw_streams": 40,
+      "node_passed": 15,
+      "browser_passed": 10,
+      "preflight_checks_passed": 39,
+      "cid": "31645a165309472a37d39ce43aa0699290e08a468c36bdd9a02d386a4eee42fa",
+      "seed_cid": "b4a91eeabf4b83e48042e6a532fa32b79e463ecd6c094871b20c44d834d78316",
+      "derived_image": "sha256:1312d32df7ae671ae8c7fd18fb2f1592201e130ded3386e4d59111acac31f082",
+      "download_sha256": "5b19d26b07f07686fcba46063a639ddc087aec73d2b3017300f7ea3f39e17b27",
+      "download_bytes": 5551,
+      "screenshot_sha256": "91f27affe72b44deda976476a4ce4e1a8b39acff60aea1a391482a18b316e8b4",
+      "screenshot_bytes": 75802,
+      "cleanup": {
+        "v4-management-proposal-validation-r1-20261208-independent": {
+          "cid": "31645a165309472a37d39ce43aa0699290e08a468c36bdd9a02d386a4eee42fa",
+          "stopped": true,
+          "removed": true
+        },
+        "v4-management-proposal-validation-r1-20261208-independent-input": {
+          "cid": "b4a91eeabf4b83e48042e6a532fa32b79e463ecd6c094871b20c44d834d78316",
+          "stopped": true,
+          "removed": true
+        },
+        "derived_image": {
+          "image": "sha256:1312d32df7ae671ae8c7fd18fb2f1592201e130ded3386e4d59111acac31f082",
+          "removed": true
+        }
+      },
+      "started_at": "2026-12-08T09:41:58.454641+00:00",
+      "finished_at": "2026-12-08T09:42:01.597249+00:00"
+    }
+  },
+  "observations": [
+    "Both original once-only runs passed the same 15 Node cases plus 8 affected and 2 new Chromium groups; not 50 unique cases. Unchanged original model24 was not rerun.",
+    "All 80 retained stdout/stderr streams match original journal hashes, all 40 steps returned exit0; original input and product commit bytes match.",
+    "Raw created container configurations and 39 preflight checks per run establish the exact reviewed cached offline readonly nonroot boundary, no host mounts/ports/credentials; Chromium inner sandbox is disabled.",
+    "Actual browser preview/download preserves original task/source and six false authority flags. Download bytes equal preview newline; input changes and clear invalidate old draft. The artifact remains not_submitted.",
+    "Author and independent original container IDs observed stopped, original container rm and derived image rm returned success; no extra post-removal absence observation is claimed.",
+    "Independent actual 1280x1000 screenshot visually inspected: readable form and proposal summary; raw JSON collapsed and pending/unregistered status explicit."
+  ],
+  "limitations": [
+    "Only separate static file management page; no hosted HTTP upgrade or original running website/volume/window modification.",
+    "No authoritative proposal registration, assignment, task execution, engineering acceptance, goal completion, autonomous delivery or Issue15 acceptance.",
+    "Snapshot remains original c301581 revision and caller-supplied source binding, not current independently verified authority; Project Lead must reconcile current original ledger/decisions before amendment.",
+    "Original M5/B1/native guardian failures, unknowns and consumed scopes remain preserved."
+  ],
+  "review_roles": "Product source by root and guardian_source_recovery independently reviewed by this reviewer. External harness/controller authored by this reviewer, independently reviewed by root. Root author run and this reviewer independent run."
+}

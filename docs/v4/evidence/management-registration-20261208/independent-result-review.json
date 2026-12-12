@@ -1,0 +1,109 @@
+{
+  "format": "v4-independent-management-registration-result-review/1",
+  "decision": "GO_EXACT_MANAGEMENT_REGISTRATION_LIMITED_CONTRACT_RESULT",
+  "reviewer": "guardian_independent_review",
+  "reviewed_at": "2026-12-08T15:44:36.581334+00:00",
+  "source_commit": "7686d1cb0746606a89e7c12052151eab1e2a0ec2",
+  "source_manifest_sha256": "2ca796520d649cb59b2dd6c5baaa2ad1062d843b48c0ab520e473540859abb15",
+  "input_manifest_sha256": "b21713ea5ad71b397d6284f638d0a4251ce46c56a8913d9dddaa3fdbcab08216",
+  "controller_sha256": "38199806b022b10de1c937be21489258842bf2412abf66d6974610cbebf52b16",
+  "source_review_sha256": "56e9b7522a1f0baf7a9636172b92d47d23f7572712ff20e1b955139a20763c8c",
+  "execution_review_sha256": "32275d46c7df7d4dbcc09944978f7c8d65a0178c989fefc1401551c11ea500de",
+  "lineage_sha256": "81feb9ffb7bd5f31247fc9340f61e25801eaf4ad9ca9ece0fcf5ff20bcc04935",
+  "unique_case_count": 20,
+  "runs": {
+    "author": {
+      "journal_sha256": "7233ffe5dc6d0a1a79aff25f8754898e5e592a38dcb574bc8f9b26fb93c5024e",
+      "raw_test_output_sha256": "eb17987a9d46697e4b2bdf9dc9c47bbcfea16c1fdb7eae3772e689b2d0ad7b62",
+      "raw_test_output_bytes": 8159,
+      "verified_raw_streams": 40,
+      "unique_methods_passed": 20,
+      "preflight_checks_passed": 39,
+      "forbidden_api_counters_zero": 16,
+      "audit_counters_zero": 10,
+      "cid": "b092881129fca0dc1fb6c2c0782c48359361da57dc8e06277a6a36c2ef7d34c3",
+      "seed_cid": "6f6713399921cfc6a9f6b6744ee4e229a60deedc6a179d1b8e7bddcf2b8bbd32",
+      "derived_image": "sha256:8a7745e1b5ad42df4746ff9a9e4d169d767b886062fd11eee56a4ace4290e136",
+      "cleanup": {
+        "v4-management-registration-r2-20261208-author": {
+          "cid": "b092881129fca0dc1fb6c2c0782c48359361da57dc8e06277a6a36c2ef7d34c3",
+          "stopped": true,
+          "removed": true
+        },
+        "v4-management-registration-r2-20261208-author-input": {
+          "cid": "6f6713399921cfc6a9f6b6744ee4e229a60deedc6a179d1b8e7bddcf2b8bbd32",
+          "stopped": true,
+          "removed": true
+        },
+        "derived_image": {
+          "image": "sha256:8a7745e1b5ad42df4746ff9a9e4d169d767b886062fd11eee56a4ace4290e136",
+          "removed": true
+        }
+      },
+      "started_at": "2026-12-08T15:41:58.173339+00:00",
+      "finished_at": "2026-12-08T15:42:01.585255+00:00"
+    },
+    "independent": {
+      "journal_sha256": "66c76a9105004b5cc48a2409a433f7f6189b1c2f44825d37f3b4c7992f68264e",
+      "raw_test_output_sha256": "eb17987a9d46697e4b2bdf9dc9c47bbcfea16c1fdb7eae3772e689b2d0ad7b62",
+      "raw_test_output_bytes": 8159,
+      "verified_raw_streams": 40,
+      "unique_methods_passed": 20,
+      "preflight_checks_passed": 39,
+      "forbidden_api_counters_zero": 16,
+      "audit_counters_zero": 10,
+      "cid": "f3adac0bf2cc6f00e24db024779d28bb43cd52a3f81b13791737b5167ff45005",
+      "seed_cid": "fc91b7b5b6b265254af868501fccd2abe17974b4a9840d7b290a71a8d1d42c20",
+      "derived_image": "sha256:367645cfd1f4a037bee15403d1c2c6d380330b03f9bae2765ec2b2e07c32ed44",
+      "cleanup": {
+        "v4-management-registration-r2-20261208-independent": {
+          "cid": "f3adac0bf2cc6f00e24db024779d28bb43cd52a3f81b13791737b5167ff45005",
+          "stopped": true,
+          "removed": true
+        },
+        "v4-management-registration-r2-20261208-independent-input": {
+          "cid": "fc91b7b5b6b265254af868501fccd2abe17974b4a9840d7b290a71a8d1d42c20",
+          "stopped": true,
+          "removed": true
+        },
+        "derived_image": {
+          "image": "sha256:367645cfd1f4a037bee15403d1c2c6d380330b03f9bae2765ec2b2e07c32ed44",
+          "removed": true
+        }
+      },
+      "started_at": "2026-12-08T15:42:23.737513+00:00",
+      "finished_at": "2026-12-08T15:42:26.978958+00:00"
+    }
+  },
+  "original_failure": {
+    "format": "v4-management-registration-validation-lineage/1",
+    "prior_package_sha256": "b28e44f5f9d46bbbd5c54a55a33552f4da8b614ab475647d9ab35bc6a0ab37c1",
+    "prior_source_manifest_sha256": "17797fa9484c619b663b9a64b5ca333402d7718813fb2aef692f15c9a50e36cc",
+    "prior_author_journal_sha256": "67b1650899c27fa346ff2b775baa54ec5625cc295a797543fa89d6e8d88a48e3",
+    "prior_author_stdout_sha256": "7563913b519a07e01e02ba17ce62486593898a9d9cf8833fc24eb52806cdd759",
+    "prior_author_result": {
+      "unique_methods": 20,
+      "passed": 12,
+      "failed": 8,
+      "error": "comment_role_or_marker false refusal due to JSON field plus standalone marker counting",
+      "cleanup_confirmed": true,
+      "stopped_observed": true,
+      "independent_slot_used": false
+    },
+    "correction": "Count exactly one standalone marker at the fixed role/header position; JSON field value is data. Existing body negative method adds duplicate/fenced/quoted header cases. No suite expansion, no authority widening.",
+    "reviewer_omission": "Original static review did not identify the normal JSON-marker duplicate; preserved as a review miss, not erased."
+  },
+  "observations": [
+    "All frozen repository source bytes match exact committed source. Unchanged amendment dependency and original historical Git/download fixtures retained.",
+    "Author and independent each executed20 explicit methods in separate original r2 slots; no duplicate discovery or repeated original22 suite.",
+    "Actual Docker inspect and39-check preflight enforce cached nonroot/readonly/network-none/no host mounts/ports/credentials,512MiB64PID before imports;16API and10audit counters zero.",
+    "All80 r2 raw stdout/stderr and40 r1 failure hashes reconciled. Original test/seed CIDs stopped with PID0; exact rm output matches CID; derived image rm exit0. No extra post-removal absence observation claimed.",
+    "R1 author12PASS8FAIL retained; normal JSON marker data was incorrectly counted as a second header. Static review missed this. R2 only corrects standalone header validation and adds duplicate/fenced/quoted negatives within the same20 methods. R1 independent NOT_RUN.",
+    "Pure object-chain/current-proposal/prepare/review/body/pages validation uses historical originals and explicit synthetic future registration captures."
+  ],
+  "limitations": [
+    "All registered/assigned/accepted/execution/source/transport/review authenticity and complete-history flags remain false. Internal consistency is not a trusted publication receipt.",
+    "No actual user proposal applied, candidate PMO write, real Git/HTTP/provider effect, website or original volume access.",
+    "Actual trusted collection, controlled registration, page receipt delivery, responsibility confirmation and delivery checks remain future work."
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "non_author": true,
+  "product_review_sha": "c9bd60ff6c4434661947240590db4d31d769af89",
+  "runtime_review_sha": "70845f5e875a9ac2ad52d6fbc968c6040d9e03e3",
+  "verdict": "GO_LIMITED_SIXTEEN_NODE_FAKE_API_CASES",
+  "role": "independent",
+  "started_at": "2026-12-06T13:50:52.569418+00:00",
+  "finished_at": "2026-12-06T13:50:52.789782+00:00",
+  "runtime": {
+    "node_version": "v22.23.5",
+    "platform": "linux",
+    "arch": "arm64",
+    "pid": 1,
+    "uid": 65534,
+    "gid": 65534
+  },
+  "image": "node@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694",
+  "container_id": "af3fd6c46e2b84af172325687fd2608d18ef56ee5c1982afa044afd76e172199",
+  "controller_sha256": "23e4ee436c6ca40bf51f0a47712c9863d956ed4180925ea70865d5d216846f16",
+  "manifest_sha256": "4a7d83deb5b5a8b6a82273e19258eac40c6bc7843e277793b47468764927c2fd",
+  "receipt": {
+    "bridge_checks": 16,
+    "passed": 16,
+    "failed": 0,
+    "browser_execution": false,
+    "http_execution": false,
+    "native_unicode_decoder_verified": false
+  },
+  "preflight_check_count": 39,
+  "preflight_all_true": true,
+  "cases": [
+    "fragment removed synchronously before binding and sending any request",
+    "missing malformed or untrusted location cannot bind a controller",
+    "history failure leaves all requests disabled",
+    "sender uses only fixed same-origin POST with no credentials redirects or retry",
+    "HTTP failure redirect and incorrect content type are rejected without replay",
+    "declared oversized response is rejected before reading",
+    "stream size is bounded even when declared size is absent or dishonest",
+    "malformed envelope JSON and decoding errors never become controller results",
+    "lost mutation response leaves original client readonly after status reconciliation",
+    "permanently pending fetch times out and late success never opens a body",
+    "late fetch rejection remains observed after deadline without retry",
+    "pending stream and pending cancel cannot keep sender waiting or renew deadline",
+    "body failure does not await cancellation that never settles",
+    "one total deadline spans fetch and every body chunk and clears on success",
+    "register fetch timeout releases busy but preserves original handle and unknown after refresh",
+    "execute stream timeout preserves unknown after late body and readonly status reads"
+  ],
+  "input_invariance_verified": true,
+  "controller_exit_code": 0,
+  "container_exit_code": 0,
+  "container_oom_killed": false,
+  "stderr_bytes": 0,
+  "cleanup_confirmed": true,
+  "steps": [
+    {
+      "index": 0,
+      "operation": "create",
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "1ea8def8b5e433666432cb2e443b5d4ce028a7d9a6973f59a24a381878c6536d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "operation": "inspect",
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "1cea2cd4d49a85d3c43cb0c59636f525878e7402877866932548951fc1b7e620",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "operation": "start",
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "2770794042436801843df6602d031578537e01239e472164e17b85cfc745229c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "operation": "inspect",
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "922dd6a1baaeb1777cb50074a5531351787d59d5143a81f15bd05d7b36784a35",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "operation": "inspect",
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "922dd6a1baaeb1777cb50074a5531351787d59d5143a81f15bd05d7b36784a35",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "operation": "rm",
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "1ea8def8b5e433666432cb2e443b5d4ce028a7d9a6973f59a24a381878c6536d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "counts": {
+    "independent_container_creates": 1,
+    "independent_container_starts": 1,
+    "actual_node_cases": 16,
+    "passed": 16,
+    "failed": 0,
+    "actual_browser_runs": 0,
+    "actual_http_requests_from_tests": 0,
+    "real_120_second_waits": 0,
+    "provider_calls": 0,
+    "host_candidate_imports": 0
+  },
+  "limitations": [
+    "Fake fetch/AbortController/timers and ASCII TextDecoder shim; native browser/HTTP/Unicode not verified.",
+    "VM context is compatibility only, not a security boundary. The reviewed inspected container is this finite JS-only boundary.",
+    "M5 environment-read failure and B1 remain; no native CLI/nested namespace/provider/runner admission or full Lite/S15 acceptance.",
+    "Preflight product_loaded:false describes its record emitted before adapter load; later sixteen PASS lines establish this run did subsequently load the fixed product/test JS."
+  ]
+}

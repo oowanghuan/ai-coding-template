@@ -1,0 +1,49 @@
+{
+  "at": "2026-11-29T15:19:51.163894+00:00",
+  "records": [
+    {
+      "tool": "codex",
+      "args": [
+        "--version"
+      ],
+      "exit_code": 0,
+      "launcher_sha256": "0e0c66f50074965a40cbd12f625b0a35963baf41bbd8c201a93e32fddbe2e073",
+      "stdout_sha256": "505245a9a2b9e3d4374f26474a9810dc9a2528c89c3b2aee32ed5f07494d0e26",
+      "version": "codex-cli 0.172.0"
+    },
+    {
+      "tool": "codex_exec",
+      "args": [
+        "exec",
+        "--help"
+      ],
+      "exit_code": 0,
+      "launcher_sha256": "0e0c66f50074965a40cbd12f625b0a35963baf41bbd8c201a93e32fddbe2e073",
+      "stdout_sha256": "34ddfe0641ace4caaad89106468d9121bfa81978990eba230dc810985d00310d",
+      "version": null
+    },
+    {
+      "tool": "codex_sandbox",
+      "args": [
+        "sandbox",
+        "--help"
+      ],
+      "exit_code": 0,
+      "launcher_sha256": "0e0c66f50074965a40cbd12f625b0a35963baf41bbd8c201a93e32fddbe2e073",
+      "stdout_sha256": "9c1a28dd4817163ccdbe6bd9e808f87402cef5490170c37f4679fbb2c75139bf",
+      "version": null
+    },
+    {
+      "tool": "claude",
+      "args": [
+        "--version"
+      ],
+      "exit_code": 0,
+      "launcher_sha256": "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f",
+      "stdout_sha256": "56753082b8bc297c3983e5b1d72b79c9f68a31317e2ad392d23de8a79b20fe0a",
+      "version": "2.1.332 (Claude Code)"
+    }
+  ],
+  "provider_calls": 0,
+  "finding": "Codex CLI changed from recorded 0.169.0 to installed 0.172.0; previous native-boundary conclusions are historical evidence, not current-version admission. Claude remains 2.1.332. New exact-version boundary review is required before live invocation."
+}

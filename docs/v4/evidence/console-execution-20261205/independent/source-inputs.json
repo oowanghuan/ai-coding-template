@@ -1,0 +1,247 @@
+{
+  "subject_sha": "394151f6bbad9c8a33e3df4ec4696b4b35d73540",
+  "baseline": "4df479477a83551a2e79be14e9ff293f2fe096c4",
+  "changed_inputs": [
+    {
+      "path": "apps/resource-console/README.md",
+      "git_blob": "bc9f3f618c3271ba3ea4cbcc45d616cd7019df55",
+      "sha256": "491d798ff3a8cee10ef70990da63ca66e25103501bb484e718a29f6d162bd1d1",
+      "bytes": 13978,
+      "working_bytes_equal": true
+    },
+    {
+      "path": "apps/resource-console/index.html",
+      "git_blob": "f2887303bc477dc1bd9014e489ae9458068eb8dd",
+      "sha256": "37997beda3b59b15db6946cadd0bd9a338077c43abee72df003fae609354035d",
+      "bytes": 11282,
+      "working_bytes_equal": true
+    },
+    {
+      "path": "apps/resource-console/local-bridge.js",
+      "git_blob": "13a5f87a55c21a1da29537ba694be596193c2aa2",
+      "sha256": "e42fab5d89a158661f4d72ea334164c29993e7b49282324cd290fc8ae59990b8",
+      "bytes": 4033,
+      "working_bytes_equal": true
+    },
+    {
+      "path": "apps/resource-console/task-flow.js",
+      "git_blob": "a3ac3f0d9c09e2c1b294b807d5bf09242b9c8c0e",
+      "sha256": "2b0614320e9e6785e0b9b503b87afa0f5e54add645ee9775c3e1363ab5aa6001",
+      "bytes": 23614,
+      "working_bytes_equal": true
+    },
+    {
+      "path": "framework/lite/console_bootstrap.py",
+      "git_blob": "2eb3ee75766b92a53e2abb85ab05ee0854d2f0ee",
+      "sha256": "8850e01047f33553cb855376078ad6c2a85a71530b80c046bf1e0ccb0b228b9a",
+      "bytes": 28074,
+      "working_bytes_equal": true,
+      "syntax_check": "stdlib_ast_only_no_import",
+      "test_method_names": []
+    },
+    {
+      "path": "framework/lite/console_execution.py",
+      "git_blob": "0638fd855e2278ff26572765327f1b34b3d7f882",
+      "sha256": "6635482eda256a3b108e5eb1b6cec2dec6448ea894e7a5f12aa707a7d776a275",
+      "bytes": 26457,
+      "working_bytes_equal": true,
+      "syntax_check": "stdlib_ast_only_no_import",
+      "test_method_names": []
+    },
+    {
+      "path": "framework/lite/console_transport.py",
+      "git_blob": "a363e5efbef6b697555575ca8e15484659e30904",
+      "sha256": "b6a290dd0a88247171ed1187144a59e24db005ea77ae92790dce6e79e97b6743",
+      "bytes": 19498,
+      "working_bytes_equal": true,
+      "syntax_check": "stdlib_ast_only_no_import",
+      "test_method_names": []
+    },
+    {
+      "path": "tests/console/bridge_checks.js",
+      "git_blob": "3deef4cd1afe841edaec9d6943259d9b99088271",
+      "sha256": "1694441d005e6f4e8bcddfbca4ee84e21e7499db3713f870cd4a858eb2c541f8",
+      "bytes": 8293,
+      "working_bytes_equal": true
+    },
+    {
+      "path": "tests/console/browser_handshake_cases.py",
+      "git_blob": "f7108aa9494b71f1ef49282626d564f5d8dd78c6",
+      "sha256": "24c297150802e7fa8c335f65ed4144f643e1d754088d9bca496079fc65b0462c",
+      "bytes": 4353,
+      "working_bytes_equal": true,
+      "syntax_check": "stdlib_ast_only_no_import",
+      "test_method_names": []
+    },
+    {
+      "path": "tests/console/execution_checks.js",
+      "git_blob": "e664b35a8346521c47c78eb416d777cdb6900f5c",
+      "sha256": "6f6374dc861e2dc3583565e922c32393180ef219052e1984e20cb96ac5251e77",
+      "bytes": 8578,
+      "working_bytes_equal": true
+    },
+    {
+      "path": "tests/console/flow_checks.js",
+      "git_blob": "6824f3affd4637853478eae83f18f84592b775ed",
+      "sha256": "dc036c3de49056231aded2b4b0f618338217530e3c6be4e4ef72442438c8ea2d",
+      "bytes": 15538,
+      "working_bytes_equal": true
+    },
+    {
+      "path": "tests/console/quality_checks.js",
+      "git_blob": "bd15df8f1d5523aa46af061148ccf8eeae975064",
+      "sha256": "43afc471e57a5ae9e54f03ef9147df425c16d99067f224b4a09525a7863fdf67",
+      "bytes": 8046,
+      "working_bytes_equal": true
+    },
+    {
+      "path": "tests/console/test_console.py",
+      "git_blob": "88cdfe5769c4631f73eade47d77af1eaa1989052",
+      "sha256": "8b5b27fa122ebb251bf00930be09ad53d9700a10ad9248b75e7007771121a72e",
+      "bytes": 10415,
+      "working_bytes_equal": true,
+      "syntax_check": "stdlib_ast_only_no_import",
+      "test_method_names": [
+        "test_real_store_attention_sources_and_reported_consistency",
+        "test_real_store_inspection_before_and_after_shared_quota_event",
+        "test_actual_javascript_model_and_interaction_handlers",
+        "test_attention_projection_and_read_only_interactions",
+        "test_bounded_task_flow_client_and_form_handlers",
+        "test_fixed_local_bridge_fetch_and_original_client_reconciliation",
+        "test_quality_client_and_unverified_report_labels",
+        "test_fixed_execution_client_original_handle_and_unknown_outcome",
+        "test_local_assets_csp_and_accessible_unique_elements"
+      ]
+    },
+    {
+      "path": "tests/console/test_execution_flow.py",
+      "git_blob": "cb1e0f38376493c0c723dbcd0a9c5ca935c2258c",
+      "sha256": "8ec40aed4e9df0d054c0860d0fc13d12a9562c45fcf3417388b1e39746b6381d",
+      "bytes": 26545,
+      "working_bytes_equal": true,
+      "syntax_check": "stdlib_ast_only_no_import",
+      "test_method_names": [
+        "test_unconfigured_status_and_missing_invocation_never_start_a_worker",
+        "test_configuration_cannot_replace_original_registration_or_grant",
+        "test_original_authorization_and_fixed_configuration_do_not_execute_by_themselves",
+        "test_ready_reopen_keeps_original_binding_but_never_recreates_invocation",
+        "test_valid_hash_chain_cannot_downgrade_execution_v2_to_legacy_v1_tail",
+        "test_browser_cannot_supply_execution_configuration_or_change_original_handle",
+        "test_foreign_worker_session_actor_path_and_changed_configuration_fail_closed",
+        "test_owner_pause_and_revoked_grant_cannot_reach_invocation",
+        "test_expired_authorization_and_absent_role_cannot_reach_invocation",
+        "test_unknown_before_claim_is_preserved_and_not_reissued_on_reopen",
+        "test_lost_claim_response_preserves_real_receipt_and_never_reclaims",
+        "test_lost_prepare_response_retains_real_worktree_without_running",
+        "test_fake_run_fault_is_not_real_runner_success_or_permission_to_retry",
+        "test_invoke_self_reported_success_without_actual_store_effect_is_refused",
+        "test_failed_attempt_persistence_happens_before_invocation",
+        "test_real_run_with_wrong_operation_marker_cannot_submit_or_export",
+        "test_real_run_with_missing_operation_marker_cannot_submit_or_export",
+        "test_real_registered_authorized_task_executes_once_and_exports_existing_contract",
+        "test_completed_journey_reopen_does_not_rerun_or_resubmit",
+        "test_lost_submit_response_preserves_real_delivery_and_blocks_automatic_release",
+        "test_changed_artifact_after_completed_delivery_is_not_exported_as_original"
+      ]
+    },
+    {
+      "path": "tests/console/test_execution_transport.py",
+      "git_blob": "5001d262ec42291b7b87a5f8f20be28c6b8fe4aa",
+      "sha256": "8f4605400b61d8dc7855ff1c418cc6cc7054be80e188903b4e02593ee59941be",
+      "bytes": 5004,
+      "working_bytes_equal": true,
+      "syntax_check": "stdlib_ast_only_no_import",
+      "test_method_names": [
+        "test_read_and_one_confirmed_execution_have_distinct_mutation_metadata",
+        "test_browser_cannot_supply_trusted_parameters_or_ingress_and_authentication_still_applies",
+        "test_failed_read_does_not_poison_execution_but_unknown_write_is_sticky",
+        "test_malformed_acceptance_private_fields_and_contradictions_never_cross_dispatch"
+      ]
+    },
+    {
+      "path": "tests/console/test_transport.py",
+      "git_blob": "8da78d49287787daeb75c59d0fa33109af5464d7",
+      "sha256": "2d2fd095e218cf8569f12b01a8ffd5e0353f6636a411163147232f0ca55faa6d",
+      "bytes": 17420,
+      "working_bytes_equal": true,
+      "syntax_check": "stdlib_ast_only_no_import",
+      "test_method_names": [
+        "test_five_actions_dispatch_once_exact_payload_and_public_result",
+        "test_static_resources_are_exact_frozen_bytes_no_private_data_or_dispatch",
+        "test_host_origin_and_cross_site_cannot_be_rebound",
+        "test_bearer_is_required_exact_and_not_reflected",
+        "test_duplicate_headers_framing_and_header_injection_refused_before_dispatch",
+        "test_content_length_and_media_type_strict",
+        "test_invalid_json_utf8_duplicate_keys_and_nonfinite_numbers_rejected",
+        "test_extra_actions_payload_keys_bad_confirmations_and_shapes_refused",
+        "test_size_limits_and_http_methods_do_not_dispatch",
+        "test_public_errors_security_headers_and_no_cors",
+        "test_post_call_unknown_preserves_original_effect_and_never_retries",
+        "test_delivery_unknown_is_sticky_and_read_projection_does_not_mutate_controller",
+        "test_private_or_unserializable_result_is_not_exposed_or_retried",
+        "test_invalid_pre_dispatch_request_does_not_block_later_valid_request",
+        "test_delivery_classification_is_private_metadata_not_status_or_http_field",
+        "test_trusted_constructor_cannot_enable_wildcard_or_private_static_route"
+      ]
+    }
+  ],
+  "read_only_dependencies": [
+    {
+      "path": "framework/lite/console_flow.py",
+      "sha256": "cd08369970772f6cae92976c5f87b5c187119f9e432b588f2a34ebf592139b05",
+      "bytes": 18464,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "framework/lite/console_quality.py",
+      "sha256": "669b8767c078791a09bd8865ce3e3aa6fadbbe4b4343f347f42e9abd491cdd1a",
+      "bytes": 17850,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "framework/lite/delivery.py",
+      "sha256": "21f6365f96ff2949a768f4b1f36a8d3dca5758550f5f2502d6c6e33a826ad397",
+      "bytes": 11450,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "framework/local/store.py",
+      "sha256": "4733dd8bde188e4d660d2db7bbb5b5834be98681ad1fe360f17387f3a21393cc",
+      "bytes": 29887,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "framework/local/storage.py",
+      "sha256": "a10ff6d277ab12886adf673c69c5a23ce7b55788ae7d1682d4b379104ae55051",
+      "bytes": 3968,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "framework/local/runner.py",
+      "sha256": "c6b06a0fd06f543f25d576cd583df9a22c06b070f501368d7eb9a522aefb74df",
+      "bytes": 10466,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "framework/local/lifecycle.py",
+      "sha256": "2cc98efc8ded021a827fb32e97f41929601e2b5f61241bf023e869adb7635ee1",
+      "bytes": 16585,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "schemas/local-state.schema.json",
+      "sha256": "aae186335a1817c572e381c28982ebcdb701184606668774c91b5c74cc4789c9",
+      "bytes": 3846,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "framework/lite/console_server.py",
+      "sha256": "1d127b4a3262ef8a6b1432a9ce14a402141ab3b4a2dbe0d3dc3b7a659b3579d5",
+      "bytes": 11406,
+      "method": "read_only_contract_cross_reference"
+    }
+  ],
+  "candidate_imports": 0,
+  "python_ast_files": 8,
+  "js_parser_runs": 0
+}

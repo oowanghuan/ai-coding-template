@@ -1,0 +1,218 @@
+[
+  {
+    "name": "positive",
+    "input_kind": "actual_collector_bundle",
+    "expected": "passed",
+    "result": {
+      "format": "quality-gate/1",
+      "status": "passed",
+      "reasons": [],
+      "gate_id": "ae341c10cf75dabf07673a3a1ca5d7f2345b7b47efd1bf8a66616e0e33a3cb2c",
+      "evidence_id": "independent-positive",
+      "evidence_sha256": "acf7bb6add4221f4e5d6ede9d056645f59d773a04897ad423a75acc436d5a56b",
+      "plan_sha256": "893470222101d42611a6219c4e7229e20dd4d536f69fa133357e6a870cca3f90",
+      "trust_sha256": "cf95428c203dbb187097fb869f4388766af7ab621200fa5fd55998f5b0e38dc3",
+      "wp_id": "WP-DOC-52a36f5321358081dd11",
+      "wp_revision": 4,
+      "subject": {
+        "commit": "61a0296fffc136089a07d1d5790fcff4cf27b96e",
+        "manifest_sha256": "2ac4f055324f784eea1f96cd9739c689426e27790d5028e8a2daf38788d6c8ef",
+        "tree": "21169e2322115b77dc45f4d8fe79f681adee1d15"
+      }
+    }
+  },
+  {
+    "name": "negative",
+    "input_kind": "actual_collector_bundle",
+    "expected": "failed",
+    "result": {
+      "format": "quality-gate/1",
+      "status": "failed",
+      "reasons": [
+        "case:document-bytes:observed-check-failed"
+      ],
+      "gate_id": "1515d62c2cdbb9941b835f6fd6cb726e9010abaa1fbbb195ec5344e4db791e42",
+      "evidence_id": "independent-negative",
+      "evidence_sha256": "a2ee9fcc8aa1e5e14ed98128dc589fd82a17bf06e3dfc839e1125b3ff250a860",
+      "plan_sha256": "5cb3226bc751601f690b1af1ad297cec8e79898ffc37fc4dd3980fab2cd4e9ad",
+      "trust_sha256": "cc35f51c039389a021e2be4f6732e94e1b85b57dfaad39cbe5e76c188a0d0a27",
+      "wp_id": "WP-DOC-71fb5918458864fb0871",
+      "wp_revision": 4,
+      "subject": {
+        "commit": "33bab72ab72d3d6233ed899b3e1df08046026901",
+        "manifest_sha256": "93088ed7dc6542c37570c07801e579cb373904aa00ba6b83380843b8a7f939bb",
+        "tree": "6b4310ada6444c58fe28ff3e83206cd8ca34a5e3"
+      }
+    }
+  },
+  {
+    "name": "skipped",
+    "input_kind": "actual_collector_bundle",
+    "expected": "failed",
+    "result": {
+      "format": "quality-gate/1",
+      "status": "failed",
+      "reasons": [
+        "case:document-bytes:required-skip",
+        "receipt:no-executed-checks"
+      ],
+      "gate_id": "a32d61690b33c56f880cd4cad877d8ab96d87cd1bf0935efbd13c520423e966b",
+      "evidence_id": "independent-skipped",
+      "evidence_sha256": "545ca455a4de506435384002b60635f3376c0cd182424151a6452502223beec5",
+      "plan_sha256": "98a9f96892da59185760253db184d507a94098180a2431913c7add49aec1a38d",
+      "trust_sha256": "c34b7bf226919fe10c7a90720a627800c18baa75e6bb2d885551458fdb46f010",
+      "wp_id": "WP-DOC-52a36f5321358081dd11",
+      "wp_revision": 4,
+      "subject": {
+        "commit": "61a0296fffc136089a07d1d5790fcff4cf27b96e",
+        "manifest_sha256": "2ac4f055324f784eea1f96cd9739c689426e27790d5028e8a2daf38788d6c8ef",
+        "tree": "21169e2322115b77dc45f4d8fe79f681adee1d15"
+      }
+    }
+  },
+  {
+    "name": "wrong-operator-pin",
+    "input_kind": "explicit_wrong_controller_input",
+    "expected": "unverifiable",
+    "result": {
+      "format": "quality-gate/1",
+      "status": "unverifiable",
+      "reasons": [
+        "trust:pin-mismatch"
+      ],
+      "gate_id": "fc30d324744e541d176b91bc860f0029658020b38215ea80e49aa605029bcd13",
+      "evidence_id": null,
+      "evidence_sha256": null,
+      "plan_sha256": null,
+      "trust_sha256": "cf95428c203dbb187097fb869f4388766af7ab621200fa5fd55998f5b0e38dc3",
+      "wp_id": null,
+      "wp_revision": null,
+      "subject": null
+    }
+  },
+  {
+    "name": "stale-run-identity",
+    "input_kind": "explicit_wrong_controller_input",
+    "expected": "unverifiable",
+    "result": {
+      "format": "quality-gate/1",
+      "status": "unverifiable",
+      "reasons": [
+        "trust:unregistered-run"
+      ],
+      "gate_id": "ccf28199c607783bd9088998643cd2c669463964c2fb8d7761720ba05de7fb2e",
+      "evidence_id": null,
+      "evidence_sha256": null,
+      "plan_sha256": null,
+      "trust_sha256": "cf95428c203dbb187097fb869f4388766af7ab621200fa5fd55998f5b0e38dc3",
+      "wp_id": null,
+      "wp_revision": null,
+      "subject": null
+    }
+  },
+  {
+    "name": "unknown-receipt",
+    "input_kind": "in_memory_corruption_only_not_real_execution_outcome",
+    "expected": "unverifiable",
+    "original_sha256": "acf7bb6add4221f4e5d6ede9d056645f59d773a04897ad423a75acc436d5a56b",
+    "injected_sha256": "248872a1d8419391968174cd21523153c246302abcd4246ac243a38039fe0fc6",
+    "result": {
+      "format": "quality-gate/1",
+      "status": "unverifiable",
+      "reasons": [
+        "receipt:unknown-outcome"
+      ],
+      "gate_id": "5f5557d4bf32b64c2893dba13b9835a7650f55eb1c76dd841dcef2c66d89d232",
+      "evidence_id": "independent-positive",
+      "evidence_sha256": "248872a1d8419391968174cd21523153c246302abcd4246ac243a38039fe0fc6",
+      "plan_sha256": "893470222101d42611a6219c4e7229e20dd4d536f69fa133357e6a870cca3f90",
+      "trust_sha256": "cf95428c203dbb187097fb869f4388766af7ab621200fa5fd55998f5b0e38dc3",
+      "wp_id": "WP-DOC-52a36f5321358081dd11",
+      "wp_revision": 4,
+      "subject": {
+        "commit": "61a0296fffc136089a07d1d5790fcff4cf27b96e",
+        "manifest_sha256": "2ac4f055324f784eea1f96cd9739c689426e27790d5028e8a2daf38788d6c8ef",
+        "tree": "21169e2322115b77dc45f4d8fe79f681adee1d15"
+      }
+    }
+  },
+  {
+    "name": "changed-oracle-plan",
+    "input_kind": "in_memory_corruption_only_not_real_execution_outcome",
+    "expected": "unverifiable",
+    "original_sha256": "893470222101d42611a6219c4e7229e20dd4d536f69fa133357e6a870cca3f90",
+    "injected_sha256": "55b41f233d5c7991b6659a2a0ecd09928874e52b1ae6f080b44001c4576133d7",
+    "result": {
+      "format": "quality-gate/1",
+      "status": "unverifiable",
+      "reasons": [
+        "plan:registered-hash-mismatch"
+      ],
+      "gate_id": "f751fe76f7d6621e77d0c0c73c663f510368dc0161ceb4bb65235952a2bbcbdb",
+      "evidence_id": "independent-positive",
+      "evidence_sha256": null,
+      "plan_sha256": "55b41f233d5c7991b6659a2a0ecd09928874e52b1ae6f080b44001c4576133d7",
+      "trust_sha256": "cf95428c203dbb187097fb869f4388766af7ab621200fa5fd55998f5b0e38dc3",
+      "wp_id": "WP-DOC-52a36f5321358081dd11",
+      "wp_revision": 4,
+      "subject": {
+        "commit": "61a0296fffc136089a07d1d5790fcff4cf27b96e",
+        "manifest_sha256": "2ac4f055324f784eea1f96cd9739c689426e27790d5028e8a2daf38788d6c8ef",
+        "tree": "21169e2322115b77dc45f4d8fe79f681adee1d15"
+      }
+    }
+  },
+  {
+    "name": "stale-reviewed-revision",
+    "input_kind": "in_memory_corruption_only_not_real_execution_outcome",
+    "expected": "unverifiable",
+    "original_sha256": "cf95428c203dbb187097fb869f4388766af7ab621200fa5fd55998f5b0e38dc3",
+    "injected_sha256": "1469648c769c74e56949dfbf96e7b5f74a3a3969cc2c870206877fbe326ea802",
+    "result": {
+      "format": "quality-gate/1",
+      "status": "unverifiable",
+      "reasons": [
+        "plan:registration-binding-mismatch"
+      ],
+      "gate_id": "26cfd7a032ff73bae465ddc2c24a5096686669ac5fc35709b6d0628d9465bf7a",
+      "evidence_id": "independent-positive",
+      "evidence_sha256": null,
+      "plan_sha256": "893470222101d42611a6219c4e7229e20dd4d536f69fa133357e6a870cca3f90",
+      "trust_sha256": "1469648c769c74e56949dfbf96e7b5f74a3a3969cc2c870206877fbe326ea802",
+      "wp_id": "WP-DOC-52a36f5321358081dd11",
+      "wp_revision": 5,
+      "subject": {
+        "commit": "61a0296fffc136089a07d1d5790fcff4cf27b96e",
+        "manifest_sha256": "2ac4f055324f784eea1f96cd9739c689426e27790d5028e8a2daf38788d6c8ef",
+        "tree": "21169e2322115b77dc45f4d8fe79f681adee1d15"
+      }
+    }
+  },
+  {
+    "name": "claimed-pass-on-real-failed-output",
+    "input_kind": "in_memory_corruption_only_not_real_execution_outcome",
+    "expected": "unverifiable",
+    "original_sha256": "a2ee9fcc8aa1e5e14ed98128dc589fd82a17bf06e3dfc839e1125b3ff250a860",
+    "injected_sha256": "5d3f21737a7657cb9109fdf2692a884d5f4f114204c14b72110efa88684d98d4",
+    "result": {
+      "format": "quality-gate/1",
+      "status": "unverifiable",
+      "reasons": [
+        "case:document-bytes:observed-check-failed",
+        "case:document-bytes:reported-outcome-mismatch"
+      ],
+      "gate_id": "ec9104fd01d114fbed5475b240569e51e07ff3aadc90d0029e03a562da61f47c",
+      "evidence_id": "independent-negative",
+      "evidence_sha256": "5d3f21737a7657cb9109fdf2692a884d5f4f114204c14b72110efa88684d98d4",
+      "plan_sha256": "5cb3226bc751601f690b1af1ad297cec8e79898ffc37fc4dd3980fab2cd4e9ad",
+      "trust_sha256": "cc35f51c039389a021e2be4f6732e94e1b85b57dfaad39cbe5e76c188a0d0a27",
+      "wp_id": "WP-DOC-71fb5918458864fb0871",
+      "wp_revision": 4,
+      "subject": {
+        "commit": "33bab72ab72d3d6233ed899b3e1df08046026901",
+        "manifest_sha256": "93088ed7dc6542c37570c07801e579cb373904aa00ba6b83380843b8a7f939bb",
+        "tree": "6b4310ada6444c58fe28ff3e83206cd8ca34a5e3"
+      }
+    }
+  }
+]

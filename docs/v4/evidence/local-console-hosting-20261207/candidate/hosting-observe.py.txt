@@ -1,0 +1,355 @@
+"""One finite, trusted outside-repository hosting observation; SOURCE ONLY.
+
+Root promotes the exact reviewed hosting/proxy first. This observer imports only
+stdlib, consumes both capability URLs in memory, never journals them, and never
+registers, authorizes or executes a task. Successful observation leaves the SAME
+second start running, supervised here until its existing 3500-second lifetime
+ends. stdout is local user delivery: do not archive it into evidence logs.
+"""
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import pwd
+import re
+import selectors
+import signal
+import socket
+import stat
+import subprocess
+import sys
+import tarfile
+import time
+
+TASK_HOME = Path(pwd.getpwuid(os.getuid()).pw_dir)
+BASE = TASK_HOME / '.codex/v4-project-lead/wp303-evidence/local-console-hosting-20261207'
+PYTHON = '/usr/bin/python3'
+PYTHON_PIN = 'ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd'
+HOSTING_PIN = '57019abaf674170331163931ec5e17299e23836299fec879bf21a257a99aaa31'
+PROXY_PIN = '82758777a7a488175dc5da3356e08dbfae23b85352d53c57765e98fe5078bb11'
+INPUT_PIN = 'e3eb950871a4006958f0b358b3df72dad990a82797fcf8fe4183c4dffb96f124'
+DOCKER = '/usr/local/bin/docker'
+DOCKER_TARGET = Path('/Applications/Docker.app/Contents/Resources/bin/docker')
+DOCKER_PIN = 'd47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9'
+ORIGIN = 'http://127.0.0.1:18743'
+VOLUME = 'v4-local-console-20261207-data'
+STOP = [False]
+
+
+def require(value, reason):
+    if not value: raise ValueError(reason)
+
+
+def digest(raw): return hashlib.sha256(raw).hexdigest()
+
+
+def read(path, limit=131072):
+    require(not any(p.is_symlink() for p in (path, *path.parents)), 'linked trusted input')
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        info = os.fstat(fd)
+        # The exact Apple system interpreter has 78 hardlinks on this machine.
+        # This exception is confined to its literal path, root ownership,
+        # non-writable group/other mode and exact content pin below.
+        system_python_links = (path == Path(PYTHON) and info.st_nlink == 78
+            and info.st_uid == 0 and not (info.st_mode & 0o022))
+        require(stat.S_ISREG(info.st_mode) and (info.st_nlink == 1 or system_python_links)
+                and info.st_size <= limit, 'trusted input shape')
+        with os.fdopen(os.dup(fd), 'rb') as stream: raw = stream.read(limit + 1)
+        require(len(raw) <= limit, 'trusted input size')
+        if system_python_links:
+            require(digest(raw) == PYTHON_PIN, 'exact system Python hardlink exception pin')
+        return raw
+    finally: os.close(fd)
+
+
+def write_new(name, value):
+    with os.fdopen(os.open(BASE / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600), 'wb') as stream:
+        stream.write((json.dumps(value, sort_keys=True, separators=(',', ':')) + '\n').encode())
+        stream.flush(); os.fsync(stream.fileno())
+    fd = os.open(BASE, os.O_RDONLY | os.O_DIRECTORY)
+    try: os.fsync(fd)
+    finally: os.close(fd)
+
+
+def env():
+    return dict(HOME=str(BASE / 'cli-home'), PATH='/usr/bin:/bin:/usr/sbin:/sbin', LANG='C')
+
+
+def hosting(action):
+    require(action in ('prepare', 'start', 'stop'), 'fixed hosting action')
+    require(digest(read(BASE / 'hosting.py', 65536)) == HOSTING_PIN, 'hosting bytes changed')
+    return [PYTHON, '-I', '-B', str(BASE / 'hosting.py'), action]
+
+
+def docker(args):
+    return [DOCKER, '--host', 'unix://' + str(TASK_HOME / '.docker/run/docker.sock'),
+            '--config', str(BASE / 'docker-config'), *args]
+
+
+def finite(argv, timeout=45, limit=4 * 1024 * 1024):
+    """Bounded trusted CLI call; no raw stdout/stderr is stored or reflected."""
+    process = None; output = bytearray(); errors = bytearray()
+    try:
+        process = subprocess.Popen(argv, env=env(), stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, close_fds=True, start_new_session=True)
+        deadline = time.monotonic() + timeout
+        with selectors.DefaultSelector() as selector:
+            for stream, label in ((process.stdout, 'out'), (process.stderr, 'err')):
+                os.set_blocking(stream.fileno(), False); selector.register(stream, selectors.EVENT_READ, label)
+            while selector.get_map():
+                remaining = deadline - time.monotonic()
+                require(remaining > 0, 'trusted CLI deadline')
+                for key, _ in selector.select(min(0.25, remaining)):
+                    raw = os.read(key.fd, 65536)
+                    if not raw:
+                        selector.unregister(key.fileobj); key.fileobj.close(); continue
+                    target = output if key.data == 'out' else errors
+                    target.extend(raw)
+                    require(len(target) <= (limit if key.data == 'out' else 32768), 'trusted CLI output bound')
+            require(process.wait(timeout=max(0.001, deadline - time.monotonic())) == 0, 'trusted CLI failed')
+        return bytes(output)
+    finally:
+        if process is not None:
+            if process.poll() is None:
+                try: os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError: pass
+            process.wait(timeout=5)
+            for stream in (process.stdout, process.stderr): stream.close()
+        # A killed CLI never proves its daemon-side effect did not occur.
+
+
+def journal():
+    require(not (BASE / 'unknown.flag').exists() and not (BASE / 'journal.pending').exists(),
+            'original hosting journal unresolved')
+    value = json.loads(read(BASE / 'journal.json'))
+    require(value['format'] == 'v4-local-console-hosting/1' and value['input_pin'] == INPUT_PIN
+            and re.fullmatch('[0-9a-f]{64}', value['cid']) is not None, 'original hosting identity')
+    return value
+
+
+def start():
+    child = subprocess.Popen(hosting('start'), env=env(), stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, close_fds=True, start_new_session=True)
+    service = dict(child=child, stop_attempted=False)
+    # Caller must own the child even if the subsequent readiness read fails.
+    return service
+
+
+def ready(service):
+    child = service['child']; buffer = bytearray(); errors = bytearray()
+    deadline = time.monotonic() + 90
+    with selectors.DefaultSelector() as selector:
+        for stream, kind in ((child.stdout, 'out'), (child.stderr, 'err')):
+            os.set_blocking(stream.fileno(), False); selector.register(stream, selectors.EVENT_READ, kind)
+        while time.monotonic() < deadline:
+            require(child.poll() is None and not STOP[0], 'original start ended before URL')
+            for key, _ in selector.select(0.25):
+                raw = os.read(key.fd, 4096)
+                require(bool(raw), 'original start pipe closed')
+                target = buffer if key.data == 'out' else errors
+                target.extend(raw)
+                require(len(target) <= 4096, 'original start output bound')
+                if key.data == 'out' and b'\n' in buffer:
+                    require(buffer.count(b'\n') == 1 and buffer.endswith(b'\n'), 'exact one URL line')
+                    match = re.fullmatch(rb'http://127\.0\.0\.1:18743/#v4-cap=([0-9a-f]{64})\n', buffer)
+                    require(match is not None, 'fixed local capability entry')
+                    return bytes(buffer[:-1]).decode(), match[1].decode()
+    raise ValueError('original start readiness deadline')
+
+
+def stop(service):
+    require(not service['stop_attempted'], 'no repeated stop attempt')
+    service['stop_attempted'] = True
+    finite(hosting('stop'), timeout=150, limit=32768)
+    require(service['child'].wait(timeout=20) == 0, 'original hosting parent exit not successful')
+    value = journal()
+    require(value['state'] == 'stopped' and value.get('container_stopped') is True
+            and value['pending_relay'] is None and value['pending_effect'] is None, 'original stop not confirmed')
+    for stream in (service['child'].stdout, service['child'].stderr): stream.close()
+
+
+def http(capability=None, origin=ORIGIN):
+    body = b'{"action":"describe","payload":{}}'
+    if capability is None:
+        wire = b'GET / HTTP/1.0\r\nHost: 127.0.0.1:18743\r\nConnection: close\r\n\r\n'
+    else:
+        wire = ('POST /api/flow HTTP/1.0\r\nHost: 127.0.0.1:18743\r\nOrigin: ' + origin
+            + '\r\nAuthorization: Bearer ' + capability + '\r\nContent-Type: application/json\r\n'
+            + 'Content-Length: ' + str(len(body)) + '\r\nConnection: close\r\n\r\n').encode() + body
+    deadline = time.monotonic() + 15; data = bytearray()
+    with socket.create_connection(('127.0.0.1', 18743), timeout=3) as connection:
+        connection.sendall(wire)
+        while True:
+            remaining = deadline - time.monotonic(); require(remaining > 0, 'fixed HTTP deadline')
+            connection.settimeout(remaining)
+            chunk = connection.recv(65536)
+            if not chunk: break
+            data.extend(chunk); require(len(data) <= 2 * 1024 * 1024 + 16384, 'fixed HTTP response bound')
+    head, separator, content = bytes(data).partition(b'\r\n\r\n')
+    lines = head.split(b'\r\n'); status = re.fullmatch(rb'HTTP/1\.0 ([0-9]{3}) [\x20-\x7e]*', lines[0])
+    require(separator and len(head) <= 16384 and len(lines) <= 65 and status, 'fixed HTTP response shape')
+    headers = {}
+    for line in lines[1:]:
+        key, sep, val = line.partition(b':'); name = key.decode('ascii').lower()
+        require(sep and name not in headers, 'duplicate response headers')
+        headers[name] = val.strip().decode('ascii')
+    require(headers.get('connection') == 'close' and headers.get('cache-control') == 'no-store'
+            and headers.get('content-length') == str(len(content)), 'response framing/security')
+    return int(status[1]), content
+
+
+def snapshot(cid):
+    """Read four fixed paths via Docker archive API; never extract an archive."""
+    require(re.fullmatch('[0-9a-f]{64}', cid) is not None, 'fixed CID')
+    targets = (('startup', '/data/fixture/startup.json', {'startup.json'}),
+        ('installation', '/data/fixture/installation-plan.json', {'installation-plan.json'}),
+        ('store', '/data/fixture/project/.ai-org/state.json', {'state.json'}),
+        ('provenance', '/data/fixture/original-inputs', {
+            'original-inputs/binding.json', 'original-inputs/head.json',
+            'original-inputs/request-00000001.json', 'original-inputs/lifecycle.lock'}))
+    contents = {}
+    for label, target, expected in targets:
+        raw = finite(docker(['cp', cid + ':' + target, '-']), timeout=30, limit=4 * 1024 * 1024)
+        found = {}
+        with tarfile.open(fileobj=io.BytesIO(raw), mode='r:') as archive:
+            for member in archive:
+                name = member.name.rstrip('/')
+                if member.isdir():
+                    require(label == 'provenance' and name == 'original-inputs', 'unexpected archive directory')
+                    continue
+                require(member.isreg() and name in expected and name not in found
+                        and 0 <= member.size <= 1024 * 1024 and not member.linkname, 'fixed regular archive entries')
+                with archive.extractfile(member) as stream: data = stream.read(1024 * 1024 + 1)
+                require(len(data) == member.size, 'complete bounded original bytes')
+                found[name] = data
+        require(set(found) == expected, 'missing original archive bytes')
+        contents.update({label + '/' + name: data for name, data in found.items()})
+    startup = json.loads(contents['startup/startup.json'])
+    state = json.loads(contents['store/state.json'])
+    original = json.loads(contents['provenance/original-inputs/request-00000001.json'])['inputs']
+    require(startup['source'] == 'synthetic_fixture' and startup['provider_live'] is False
+            and startup['engineering_accepted'] is False and re.fullmatch(
+                '[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z', startup['expires_at']), 'original finite decision')
+    require(set(state['operations']) == {'synthetic-console:register-worker'}
+            and not state['snapshot']['authorizations'] and not state['snapshot']['assignments']
+            and not state['deliveries'] and not state['workspaces'], 'observation must not consume a task')
+    require(original['handle'] is None and original['registration'] is None
+            and original['authorization'] is None and original['attempted'] == [], 'untouched original flow')
+    return {key: digest(raw) for key, raw in sorted(contents.items())}, startup['expires_at']
+
+
+def main():
+    require(sys.argv == [str(BASE / 'hosting-observe.py')], 'fixed outside observer entry; no arguments')
+    for path, pin, limit in ((Path(PYTHON), PYTHON_PIN, 10485760),
+            (BASE / 'hosting.py', HOSTING_PIN, 65536), (BASE / 'loopback-proxy.py', PROXY_PIN, 65536),
+            (BASE / 'inputs/input-manifest.json', INPUT_PIN, 131072), (DOCKER_TARGET, DOCKER_PIN, 100 * 1024 * 1024)):
+        require(digest(read(path, limit)) == pin, 'exact reviewed dependency differs')
+    require(Path(DOCKER).is_symlink() and os.readlink(DOCKER) == str(DOCKER_TARGET), 'exact Docker link')
+    require(not (BASE / 'journal.json').exists() and not (BASE / 'journal.pending').exists()
+            and not (BASE / 'unknown.flag').exists(), 'do not adopt/retry prior hosting effects')
+    write_new('hosting-observe-intent.json', dict(format='v4-hosting-observe-intent/1',
+        input_pin=INPUT_PIN, hosting_pin=HOSTING_PIN, observer_sha256=digest(read(Path(__file__), 65536)),
+        mutations_requested=[], restores=1))
+    report = dict(format='v4-hosting-observation/1', stage='prepare', passed=False, cases={}, hashes_before=None,
+        hashes_after_stop=None, hashes_after_restore=None, provider_live=False, engineering_accepted=False,
+        task_consumed=False, actual_lost_response_tested=False, service_window_seconds=3500)
+    current = None; delivered = False
+    try:
+        finite(hosting('prepare'), timeout=180, limit=32768)
+        prepared = journal(); require(prepared['state'] == 'prepared' and prepared['starts'] == 0, 'original preparation')
+        cid = prepared['cid']; report['cid'] = cid; report['volume'] = VOLUME
+        report['stage'] = 'fresh_ready'
+        current = start(); first_url, first_cap = ready(current); first_url = None
+        first = journal(); require(first['cid'] == cid and first['state'] == 'serving' and first['starts'] == 1,
+                                   'first original start')
+        report['stage'] = 'http_get'
+        status, html = http(); require(status == 200 and b'id="flow-goal"' in html, 'actual local page')
+        require(first_cap.encode() not in html, 'no capability in HTML')
+        report['cases']['local_get_200'] = True
+        report['stage'] = 'http_describe'
+        status, raw = http(first_cap); value = json.loads(raw)
+        require(status == 200 and value['ok'] is True and value['result']['handle'] is None
+                and value['result']['flow'] is None, 'original capability describe')
+        report['cases']['capability_describe'] = True
+        report['stage'] = 'http_bad_origin'
+        status, raw = http(first_cap, origin='http://127.0.0.1:18744')
+        require(status == 400 and json.loads(raw) == {'ok': False, 'error': 'request_rejected'}, 'foreign Origin refused')
+        report['cases']['foreign_origin_rejected'] = True
+        report['stage'] = 'first_snapshot'
+        before, expiry = snapshot(cid); report['hashes_before'] = before; report['expires_at'] = expiry
+        report['stage'] = 'stop'
+        stop(current); current = None
+        stopped = journal(); require(stopped['cid'] == cid and stopped['starts'] == 1, 'same original stopped CID')
+        report['stage'] = 'stopped_snapshot'
+        after_stop, stopped_expiry = snapshot(cid)
+        require(after_stop == before and stopped_expiry == expiry, 'stop retained original bytes')
+        report['hashes_after_stop'] = after_stop; report['cases']['stop_retains_originals'] = True
+        report['stage'] = 'restore_ready'
+        current = start(); final_url, final_cap = ready(current)
+        restored = journal()
+        require(restored['cid'] == cid and restored['starts'] == 2 and restored['state'] == 'serving'
+                and restored['nonce'] == prepared['nonce'] and restored['derived_image'] == prepared['derived_image']
+                and restored['volume_created_at'] == prepared['volume_created_at'], 'same original deployment restore')
+        require(final_cap != first_cap, 'new local entry capability')
+        report['stage'] = 'restored_capability_checks'
+        status, raw = http(first_cap)
+        require(status == 400 and json.loads(raw) == {'ok': False, 'error': 'request_rejected'}, 'old capability rejected')
+        first_cap = None
+        status, raw = http(final_cap); value = json.loads(raw)
+        require(status == 200 and value['ok'] is True and value['result']['handle'] is None
+                and value['result']['flow'] is None, 'restored original empty flow')
+        status, html = http(); require(status == 200 and final_cap.encode() not in html, 'restored page')
+        report['stage'] = 'compare_original_bytes'
+        after_restore, restored_expiry = snapshot(cid)
+        require(after_restore == before and restored_expiry == expiry, 'restore retained original bytes/expiry')
+        report['hashes_after_restore'] = after_restore
+        report['cases'].update(same_cid_restore=True, original_bytes_unchanged=True, old_capability_rejected=True)
+        report['stage'] = 'user_handoff'
+        report['passed'] = True; report['service_left_running'] = True
+        write_new('hosting-observation.json', report)  # Hashes/expiry only, NEVER the URL/capability.
+        print(json.dumps(dict(url=final_url, source='fixed_synthetic_trial', expires_at=expiry,
+            service_maximum_seconds_from_start=3500, after_completion='original_result_read_only',
+            complete_v4_acceptance=False), ensure_ascii=False), flush=True)
+        final_url = None; final_cap = None; delivered = True
+        # Preserve the owned start process and its pipe lifetime. No new requests,
+        # restart, renewal or background daemon installation after user handoff.
+        report['stage'] = 'serving_until_original_deadline'
+        while current['child'].poll() is None:
+            if STOP[0]:
+                stop(current); break
+            time.sleep(0.25)
+        exit_journal = journal()
+        require(current['child'].poll() == 0 and exit_journal['state'] == 'stopped', 'original service exit')
+        write_new('hosting-observe-service-exit.json', dict(format='v4-hosting-service-exit/1',
+            cid=cid, stopped=True, exit_code=current['child'].returncode, volume_preserved=True))
+    except BaseException as error:
+        report['failure_type'] = type(error).__name__
+        report['service_left_running'] = bool(current is not None and current['child'].poll() is None)
+        if not delivered:
+            try: write_new('hosting-observation.json', report)
+            except FileExistsError: pass
+        raise
+    finally:
+        if not delivered and current is not None and not current['stop_attempted']:
+            # One cleanup request, not a retry or state repair. Any failure keeps
+            # original journals/IDs/volume and is separately reported as unknown.
+            try:
+                stop(current)
+            except BaseException as error:
+                write_new('hosting-observe-cleanup-unknown.json', dict(error_type=type(error).__name__,
+                    original_start_pid=current['child'].pid, reset=False, retried=False))
+        if current is not None and current['child'].poll() is not None:
+            for stream in (current['child'].stdout, current['child'].stderr): stream.close()
+
+
+if __name__ == '__main__':
+    def stop_requested(signum, frame): STOP[0] = True
+    signal.signal(signal.SIGINT, stop_requested)
+    signal.signal(signal.SIGTERM, stop_requested)
+    try:
+        main()
+    except BaseException as error:
+        print(json.dumps({'error': 'fixed_hosting_observation_failed', 'type': type(error).__name__}), file=sys.stderr)
+        raise SystemExit(2)

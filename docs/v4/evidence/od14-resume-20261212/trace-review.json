@@ -1,0 +1,84 @@
+{
+  "format": "v4-od14-trace-result-review/1",
+  "decision": "GO_EXACT_OD14_SIMULATED_RESOURCE_TRACE",
+  "reviewed_at": "2026-12-12T12:19:02.735481+00:00",
+  "reviewer": "Non-author product, interaction and execution reviewer browser_review",
+  "source_commit": "e0a7492344cc2670f99185ec6a18a417b23cf1f9",
+  "page_sha256": "2ce45662168b142f0739650dee905b006ba81d3ce807a73389c460c8c3e61fa7",
+  "ledger_revision": "471ed859d99486eb7dbac0fce1f080f98bf5b161",
+  "ledger_sha256": "65a1d1f863ffd88ba70b9c4fa04392b40af359f896f51dfcc4b3a4c964a43248",
+  "advisor_comment": "7650994371",
+  "advisor_body_sha256": "1c764d32ecc59b51f5ac3438b44d185f5fc6b13751a927e9271425d89543deaf",
+  "architecture_sha256": "47e4963ba59adf9fe52e84683647b6732bc361fc8cd41cbea2b5948d4ed1af20",
+  "prior_source_commit": "5f0307a7184ef8fddde9bcc9c22ab83ccb6da660",
+  "source_manifest_sha256": "4878eaf318e276ad5c392eb99258e0a4c363c5f2a83b67351465a6044bc3506c",
+  "source_review_sha256": "67884fee8d0ac1219aa2f421ad1f45ffa0630508b5330d2dcfc2cb25977f49cc",
+  "preexecution_review_sha256": "140794e795866eb9d5f3123920cefcb5f26214c660635d58ccf6c0144843491b",
+  "input_manifest_sha256": "384a573204db5ced26ad6d748b12a99ffbc463a73ee3d06ea538f840ae28bf9e",
+  "controller_sha256": "1d70dd5afee659ac1c51edd4ca9653f96fba1f423bd748091a21c81db208a8c1",
+  "package_manifest_sha256": "ac4d3b479d23083fb1fa02b7d05a7512c6bb55e3a94766e57f5d62eee284eab3",
+  "historical_execution": "NOT_RUN",
+  "browser_version": "156.0.8078.4",
+  "browser_cases": [
+    "same_resources_three_views",
+    "dispatch_and_claim_constraints",
+    "running_worker_constraints",
+    "eligibility_without_reassignment",
+    "review_and_return_during_disruption",
+    "retained_checkpoint_and_new_review",
+    "release_without_auto_assignment"
+  ],
+  "author": {
+    "journal_sha256": "e78a165517429889bbeefbfce4b67840e489398f2c1bad4482daa6aa855d46e7",
+    "raw_stdout_sha256": "49597eed3110c72dc0ef660e7b5c784a491aee6c4219ef3694bdd8bab175084b",
+    "started_at": "2026-12-12T12:18:00.183097+00:00",
+    "finished_at": "2026-12-12T12:18:08.195407+00:00",
+    "preflight_checks": 39,
+    "geometry_states": 22,
+    "images": {
+      "desktop-binding": "8e6a1645540798dc6df30bc18073dd8a88093b41637f5b3003b03bb85c2851f9",
+      "desktop-guard": "1395793b992bd50a1240efb3a43f42ce74103f9bf704515c9f548dea70eb2f64",
+      "desktop-identity": "2ca076a3014e23f5114c824394580d422cfeff23fb1c3f37aa307762bf0437f8",
+      "desktop-offline": "561c80ec33d51ef454a43b57160f4f3d2bd0b1b556d91b05e5bd57c298bb9f7e",
+      "desktop-quota": "701aff081b263cd540cf7e624942f17a2753d03086f83d69d97da297de5d735b",
+      "desktop-released": "169bb88d347cd76e3d063bf860b8a38a42707b224620117c353b041ff014a04b",
+      "mobile-guard": "23a7d0682628ba40b20ec88e51459ae6a3a2f32312dc52d53611ba589fea5626",
+      "narrow-board": "2067c1fd5857ade45800c96bf0f103d0d0e2686eb17c0db96c074e8641672ebc",
+      "narrow-trace": "7b1b725fd8d1880bddb0658587920a125ff7d7f3690cbb8c3488dfd83e363744"
+    },
+    "stopped_and_removal_observed": true
+  },
+  "independent": {
+    "journal_sha256": "372a1e9b38a2399c4a44dedafb7dacebf2df20f5f96eb60b11995c56a0667a4d",
+    "raw_stdout_sha256": "49597eed3110c72dc0ef660e7b5c784a491aee6c4219ef3694bdd8bab175084b",
+    "started_at": "2026-12-12T12:18:15.815797+00:00",
+    "finished_at": "2026-12-12T12:18:21.238674+00:00",
+    "preflight_checks": 39,
+    "geometry_states": 22,
+    "images": {
+      "desktop-binding": "8e6a1645540798dc6df30bc18073dd8a88093b41637f5b3003b03bb85c2851f9",
+      "desktop-guard": "1395793b992bd50a1240efb3a43f42ce74103f9bf704515c9f548dea70eb2f64",
+      "desktop-identity": "2ca076a3014e23f5114c824394580d422cfeff23fb1c3f37aa307762bf0437f8",
+      "desktop-offline": "561c80ec33d51ef454a43b57160f4f3d2bd0b1b556d91b05e5bd57c298bb9f7e",
+      "desktop-quota": "701aff081b263cd540cf7e624942f17a2753d03086f83d69d97da297de5d735b",
+      "desktop-released": "169bb88d347cd76e3d063bf860b8a38a42707b224620117c353b041ff014a04b",
+      "mobile-guard": "23a7d0682628ba40b20ec88e51459ae6a3a2f32312dc52d53611ba589fea5626",
+      "narrow-board": "2067c1fd5857ade45800c96bf0f103d0d0e2686eb17c0db96c074e8641672ebc",
+      "narrow-trace": "7b1b725fd8d1880bddb0658587920a125ff7d7f3690cbb8c3488dfd83e363744"
+    },
+    "stopped_and_removal_observed": true
+  },
+  "observations": [
+    "Confirmed the original Advisor request, 471ed85 ledger action, unchanged architecture and source identity. Only the standalone simulated team page changed. Two distinct sequential browser roles exited 0. Reconciled 20 controller steps and 39 preflight checks per role, matching input archives, isolated read-only non-root containers, no network or host mounts, stop and removal. Chromium inner sandbox disabled within this boundary. No unexpected request, storage write, page error, download or popup observed.",
+    "Each run passed seven groups. Matched nine recorded fields for every A, B and C board, Gantt and role row in 26 transitions. Checked 12 detail openings, ten simulated identity fields and three focus jumps. PMO proposals, distinct worker claims, Reviewer checks and Owner acceptance remain separate. Advisor receives no assignment.",
+    "H1 outage left C on H2 available. Q1 depletion blocked both A and C for new offers, claims and submissions where applicable. B remained dependent on A, with unknown timing when A was held or returned. B last verification explicitly unknown. A v1 was still reviewable offline, then could not restart under outage or exhaustion. Preserved the submitted H1/Q1 record in v2. A fresh check preceded simulated Owner acceptance. B became eligible without assignment.",
+    "Only a held running claim offers the hypothetical checklist. Eight verdict observations included all five individual omissions, full satisfaction, initial and reopened state. Closing or jumping kept assignments unchanged.",
+    "Raw attached browser outputs and all nine JPEG pairs were byte-identical. Reviewed offline, shared quota, identity, checklist, prior binding, release and narrow views. No horizontal overflow in 22 sampled document and dialog layouts across 1440, 390 and 320 px."
+  ],
+  "limitations": [
+    "Synthetic fixed resource aliases only. Last verification and capacity describe fictional records. The baseline switch exits a comparison. It proves no real login, limit exhaustion, restored rights, takeover or replacement binding.",
+    "The path stops at B ready and unassigned, C still running. Historical full-team acceptance stays tied to its earlier SHA. No prior suite rerun. No change to Lite, production state or actual authorization. No Owner design approval, engineering delivery or S15 acceptance.",
+    "Narrow dialogs require vertical scrolling. The held state repeats the PMO action in the reason and next-step text. Real assistive devices were not tested."
+  ],
+  "blocking_findings": []
+}

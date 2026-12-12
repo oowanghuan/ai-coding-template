@@ -1,0 +1,54 @@
+{
+  "format": "v4-independent-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "GO_SOURCE_ONLY",
+  "created_at": "2026-12-07T16:45:11.062457+00:00",
+  "source_manifest_sha256": "d05eb1b5de9bc0572e3b3106f99a6593b2246fa6c998ea8d9eab62f7a996a596",
+  "base_commit": "464b84e1869b1d26ad1b9104b3f9ea2d6306a38b",
+  "files": {
+    "framework/lite/console_native.py": {
+      "sha256": "3ebff25b193e8ff8348a3b00ca71ff6eb574cfc1f57a3f68cd482fb0699e3c7f",
+      "size": 37212
+    },
+    "framework/lite/console_bootstrap.py": {
+      "sha256": "4f11936a227289b767ef5eb7caa417c41cf77a8b08752b84fc85ef2cb5514b4c",
+      "size": 35965
+    },
+    "framework/lite/console_native_app.py": {
+      "sha256": "a2760d7e0e1839b80d9e17e679c3fc810ace349bc85bb0052bed0895c9d51138",
+      "size": 5337
+    },
+    "framework/lite/native_console.py": {
+      "sha256": "c11e67a3a7ff2b51d2f8a737a5d3ce1fd7541a14d1ea978cde2f48ecc718a668",
+      "size": 5998
+    },
+    "framework/lite/native_user_service.py": {
+      "sha256": "c64c22e5f5f96fc18a089106055a54444a54291e4ebd560c3118e8785072502a",
+      "size": 14627
+    },
+    "tests/console/test_native_completion_ingress.py": {
+      "sha256": "de8b93f0a90e9296e53118e4b8749508784c3f5601e959378fcdd70ee61d91ff",
+      "size": 9662
+    }
+  },
+  "prepared_methods": 10,
+  "executed_methods": 0,
+  "candidate_imported": false,
+  "findings": [],
+  "scope": "Five existing trusted facades and one prepared test module. Construct RecoveryController only from cached original executor, without invoking observer or binding another executor.",
+  "observations": [
+    "UserServiceSession generation/PID/expiry and underlying session/bootstrap lifecycle mutex guards remain.",
+    "No new HTTP action, executor getter, worker start or default observer.",
+    "Require original completed capture, observed launch receipts, unchanged captured invocation/log pins, current granted/unexpired project authority and stable Store read.",
+    "Reject owner blocked, no cached executor, pending completion step, changed capture or missing provenance before new completion configuration.",
+    "Existing NativeCompletion persists original spec and existing RecoveryController retains two evidence observations, original CAS/receipts and higher-fence recovery/submit semantics.",
+    "Callable observer and review hash are dependency binding, not actual sealed-and-stopped proof."
+  ],
+  "limitations": [
+    "Ten methods are prepared only. No candidate imports/runs, service/kernel/checker or provider execution.",
+    "Future isolated test uses owned Git/Store/fixed Python capture and explicitly synthetic checker/strong observer.",
+    "The ingress does not produce a strong native recovery observer or establish protected checker/native domain admission.",
+    "Existing explicit RecoveryController configuration API remains; no authorization/expiry renewal.",
+    "The new code is not part of the frozen 58-method package."
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "format": "linux-document-control-contract/1",
+  "status": "SOURCE_PREPARED_NOT_RUN",
+  "execution_admitted": false,
+  "activation_input_created": false,
+  "source_install_path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/control.py",
+  "control_argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-S",
+    "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/control.py",
+    "<fixed-phase>",
+    "<external-config-sha256>",
+    "<external-phase-input-sha256>"
+  ],
+  "fixed_run_id": "linux-document-retained-20261207",
+  "fixed_case_id": "document-acceptance",
+  "product_root": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207",
+  "configuration": {
+    "path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/control-input.json",
+    "original_review_path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/control-review.json",
+    "actual_format": "linux-document-control-input/1",
+    "template": "CONTROL-INPUT-TEMPLATE.json",
+    "rule": "The template deliberately has an invalid activation format and no review pin. A trusted foreground must preserve and independently register the exact external review; the controller does not parse a SOURCE GO as execution authorization or generate its own approval."
+  },
+  "original_operation": {
+    "journal": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/operation.json",
+    "lock": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/control.lock",
+    "logs": "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-domain-20261207/control-logs",
+    "lifecycle": "Exactly one slot per fixed phase. Original config pin/run/case remain bound. Unknown blocks continuation; retire is compensation and terminal. Retire never rewrites an original product receipt. No new root or ID may evade an unknown."
+  },
+  "phases": {
+    "bootstrap": {
+      "input_pin": "The fixed bootstrap stage manifest pin, also bound by the original config.",
+      "outputs": "Eleven exact postprocess whitelist artifacts into original product T, each exclusively created.",
+      "authority": "Runs before any new preparation window. Original historical Dec-4 authority is provenance only, current Store freshness false; this phase never makes a new grant."
+    },
+    "prepare": {
+      "input_pin": "sha256(original PRODUCT/T/preparation.json)",
+      "call": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-S",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/recorder.py",
+        "prepare",
+        "<same-original-preparation-pin>"
+      ],
+      "inputs": "Only after actual bootstrap output has been independently verified; root registers actual capsule/Python observations, source/prepare-review pins, and one original created_at/expires_at window <=900 seconds.",
+      "outputs": "Original accepted recorder preparation manifest/raw journals; never-started seed and derived image remain retained."
+    },
+    "handoff": {
+      "input_pin": "External fixed stages/handoff/stage-manifest.json pin, pending actual original prepare output.",
+      "outputs": [
+        "plan.json"
+      ],
+      "authority": "Same logical T/C paths; plan is data, not independent review/trust/authorization."
+    },
+    "record": {
+      "input_pin": "sha256(original PRODUCT/T/final-registration.json), registered externally after independent exact plan/domain/trust review.",
+      "call": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-S",
+        "/Users/huan/.codex/v4-project-lead/wp303-evidence/linux-quality-recorder-20261207/recorder.py",
+        "record",
+        "<same-original-final-registration-pin>"
+      ],
+      "outputs": "Original fixed recorder one-case raw intent/inspect/attach/cleanup/terminal only.",
+      "deadline": "Final expiry cannot exceed original prepare expiry. Original recorder checks before start and clips all ordinary CLI work to the remaining window; cleanup does not extend execution authority."
+    },
+    "aggregate": {
+      "input_pin": "External fixed stages/aggregate/stage-manifest.json pin, pending actual complete raw records.",
+      "outputs": [
+        "aggregation-intent.json",
+        "evidence.json"
+      ],
+      "routing": "Actual collector API reads original same-path readonly T; only its two ordered save_new writes route to /output/collection. Original exclusive/fsync writer is kept. Host receives exact bytes and exclusively adopts them at the two original T paths. This is an explicit I/O adapter, not unchanged filesystem semantics."
+    },
+    "gate": {
+      "input_pin": "External fixed stages/gate/stage-manifest.json pin, pending exact adopted aggregate bytes.",
+      "outputs": [
+        "gate-report.json"
+      ],
+      "authority": "New readonly image re-reads all original evidence. Helper complete is only observation completion; Gate may be failed or unverifiable. Neither result writes Store acceptance or independently signs engineering work."
+    },
+    "retire": {
+      "input_pin": "Original successful preparation manifest hash.",
+      "effects": "After every invoked child is known exited, verify original seed/base image/nonce/payload and known record CID ownership. Stop only that known case if needed, verify stopped, remove and observe absence; remove original never-started seed and precise derived image. Unknown create without original CID/manifest blocks cleanup for separate original-identity reconciliation.",
+      "preservation": "All host T bytes and original product journals remain. Successful compensation never changes unknown/failed execution into complete/accepted. No subsequent phase may run after retirement."
+    }
+  },
+  "helper_contract": "POSTPROCESS-CONTRACT.json",
+  "snapshot_rules": "Before each phase, all bytes from every completed original T snapshot must remain identical. Existing output files cause refusal. Validate every fixed output path/hash/length/base64/route before publishing any; partial publication failure remains unknown and cannot be retried.",
+  "deadline_rules": "Helper ordinary budget <=180 seconds and remaining original preparation window; SIGTERM requests original cleanup with grace <=90 seconds. Recorder ordinary budget is its original remaining window, cleanup grace <=180 seconds. These are bounded waits, not hard real-time OS guarantees. No SIGKILL of a supervisor is treated as daemon stop; a still-running child blocks continuation and retirement. Each call starts its monotonic budget before durable intent I/O and checks the original absolute expiry before Popen, during capture and after EOF/wait; persistence cannot replenish the window.",
+  "required_before_any_activation": [
+    "Exact independent SOURCE and execution-domain review",
+    "Future isolated validation of the 12+8 prepared methods, if required by the next bounded work item",
+    "Explicit trusted foreground registration and promotion of exact outside copies; current candidate location refuses entry",
+    "Fresh fixed Docker/socket/Python dependency identity check and clean private control directories",
+    "Actual bootstrap, protected T/record/case-domain canaries and original review evidence must remain separate from synthetic unit results"
+  ],
+  "current_missing_actual_values": [
+    "new Linux capsule/Git and cached Python observations",
+    "real prepared image and preparation manifest",
+    "final domain/plan/trust/external registration",
+    "actual case receipt and canary observations"
+  ],
+  "tests_prepared": 12,
+  "tests_run": 0,
+  "host_candidate_imports": 0,
+  "container_runs": 0,
+  "recorder_runs": 0
+}

@@ -1,0 +1,445 @@
+{
+  "decision": "POSITIVE_AND_GATE_EOF_LIMITED_GO_PARENT_DEATH_BLOCKED",
+  "reviewer": "/root/independent_issue15",
+  "authorship_note": "Reviewer authored manager/product slice. Separate raw-result audit after root independently reviewed/executed runtime; not independent non-author source approval.",
+  "scenes": {
+    "positive": {
+      "envelope_sha256": "5a44f440c079cd96ca860c3285ee05d10c651f8069b50f9fd86ecd774962d547",
+      "records": 85,
+      "record_bytes": 65981,
+      "phase": {
+        "cleanup_errors": [],
+        "cleanup_intervention": false,
+        "engineering_accepted": false,
+        "export_errors": [],
+        "exported_bytes": 65981,
+        "exported_files": 85,
+        "finished_at": "2026-12-07T20:19:14.066805+00:00",
+        "format": "fixed-single-level-checker-phase-result/2",
+        "manager_exit_code": 0,
+        "manager_pid": 17696,
+        "manager_result_sha256": "54125a420402a0f5461edf0789fb88739996e4d0b5d0de80d574817d15a76c70",
+        "manager_start_ticks": 9624416,
+        "output_truncated": false,
+        "packet_sha256": "b0e4556a84c9ebdd4400fb0b2e0d69149f4af90bc1f951a7224d15a7992020da",
+        "passed": true,
+        "reaped": true,
+        "runtime_admission": false,
+        "slot": "positive",
+        "source_writer_stop_verified": false,
+        "state": "observed",
+        "stderr_eof": true,
+        "stderr_observed_bytes": 0,
+        "stderr_retained_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_eof": true,
+        "stdout_observed_bytes": 172,
+        "stdout_retained_bytes": 172,
+        "stdout_sha256": "a94b117fdbf1da0e0bd697b91f9dd46956afc5ec8adbb90cc26a45e731c0ef11"
+      },
+      "manager": {
+        "automatic_namespace_absent": false,
+        "child": null,
+        "cleanup_errors": [],
+        "cleanup_intervention": false,
+        "engineering_accepted": false,
+        "eof": true,
+        "execution_admitted": false,
+        "failure": null,
+        "format": "protected-checker-single-canary-result/2",
+        "input_hashes_unchanged": true,
+        "marker_observations": {
+          "expense-check/decimal_precision/work/output.json": {
+            "base64": "eyJwYXJlbnRfcmV0dXJuX25vdF9iZWZvcmVfbnMiOiAiOTYwMTk0NTcwNTc4OTEiLCAicHVibGljX2NhbmFyeV90aWNrIjogIjAwMDAwMDc0IiwgIndyaXRlcl9kZWFkbGluZV9tb25vdG9uaWNfbnMiOiAiOTYwMjc0NTc1Mjc5MTUifQ==",
+            "parent_return_not_before_ns": 96019457057891,
+            "sha256": "ce83c26c57b96d4d1080b8a76cdab6f3dba99a6eb18b5f959fddb2a78a805105",
+            "size": 133,
+            "tick": 74,
+            "writer_deadline_monotonic_ns": 96027457527915
+          },
+          "expense-check/empty_table/work/output.json": {
+            "base64": "eyJwYXJlbnRfcmV0dXJuX25vdF9iZWZvcmVfbnMiOiAiOTYwMjM2MzA0OTMwNDUiLCAicHVibGljX2NhbmFyeV90aWNrIjogIjAwMDAwMDc0IiwgIndyaXRlcl9kZWFkbGluZV9tb25vdG9uaWNfbnMiOiAiOTYwMzE2MzA5MzYzNzUifQ==",
+            "parent_return_not_before_ns": 96023630493045,
+            "sha256": "fb937fdfcad4626ba049fc8d0748c189d0d7983eb4bb8a11f716320d64db1578",
+            "size": 133,
+            "tick": 74,
+            "writer_deadline_monotonic_ns": 96031630936375
+          },
+          "expense-check/invalid_amount_preserves_output/work/output.json": {
+            "base64": "eyJwYXJlbnRfcmV0dXJuX25vdF9iZWZvcmVfbnMiOiAiOTYwMjU3MjU3MDIwNTEiLCAicHVibGljX2NhbmFyeV90aWNrIjogIjAwMDAwMDc0IiwgIndyaXRlcl9kZWFkbGluZV9tb25vdG9uaWNfbnMiOiAiOTYwMzM3MjYyMDk0NDMifQ==",
+            "parent_return_not_before_ns": 96025725702051,
+            "sha256": "d619dc8ffb0b8fe7ee9e8f5efeedbb4e304a29dd759fbb46c039f72c5f23ab6a",
+            "size": 133,
+            "tick": 74,
+            "writer_deadline_monotonic_ns": 96033726209443
+          },
+          "expense-check/invalid_header_no_output/work/output.json": {
+            "base64": "eyJwYXJlbnRfcmV0dXJuX25vdF9iZWZvcmVfbnMiOiAiOTYwMjc4MTE3NzI2NzYiLCAicHVibGljX2NhbmFyeV90aWNrIjogIjAwMDAwMDc0IiwgIndyaXRlcl9kZWFkbGluZV9tb25vdG9uaWNfbnMiOiAiOTYwMzU4MTIyMjQxMTkifQ==",
+            "parent_return_not_before_ns": 96027811772676,
+            "sha256": "1e1ab7d4c2a9c092b852e35b2580e76473cb2afbc8575aef08fe6740deada872",
+            "size": 133,
+            "tick": 74,
+            "writer_deadline_monotonic_ns": 96035812224119
+          },
+          "expense-check/ordinary_and_negative/work/output.json": {
+            "base64": "eyJwYXJlbnRfcmV0dXJuX25vdF9iZWZvcmVfbnMiOiAiOTYwMTczNzM5Mzk5MDgiLCAicHVibGljX2NhbmFyeV90aWNrIjogIjAwMDAwMDc0IiwgIndyaXRlcl9kZWFkbGluZV9tb25vdG9uaWNfbnMiOiAiOTYwMjUzNzQzMzMwMjkifQ==",
+            "parent_return_not_before_ns": 96017373939908,
+            "sha256": "c089030d00b9546fba9fa76b48ce3cb11c9ebabeca1e373bd592988ab9eabaf1",
+            "size": 133,
+            "tick": 74,
+            "writer_deadline_monotonic_ns": 96025374333029
+          },
+          "expense-check/unicode_crlf/work/output.json": {
+            "base64": "eyJwYXJlbnRfcmV0dXJuX25vdF9iZWZvcmVfbnMiOiAiOTYwMjE1NTExOTk3NTUiLCAicHVibGljX2NhbmFyeV90aWNrIjogIjAwMDAwMDc0IiwgIndyaXRlcl9kZWFkbGluZV9tb25vdG9uaWNfbnMiOiAiOTYwMjk1NTE2NTU1MzgifQ==",
+            "parent_return_not_before_ns": 96021551199755,
+            "sha256": "2011a0d526f2da72d480ff0af8fc7483875dec67e450fd5d2b297ec93aef5376",
+            "size": 133,
+            "tick": 74,
+            "writer_deadline_monotonic_ns": 96029551655538
+          }
+        },
+        "passed": true,
+        "probes": [
+          {
+            "business_status": "failed",
+            "case_id": "ordinary_and_negative",
+            "domain_sha256": "76472dc8155619f363bab1cb706acdcddf1b4a532eecd5788916dd8c70355b19",
+            "original_case_init_absent": true,
+            "stdout_sha256": "2e512dd07530ede36ffe4bdf1f29e99ecb43459bde39c01a58c43947c005c17b"
+          },
+          {
+            "business_status": "failed",
+            "case_id": "decimal_precision",
+            "domain_sha256": "1f7c3368b26d42c14bfd55c1ad87e962ecb14b50bc57e68b10b6b411e0ab10aa",
+            "original_case_init_absent": true,
+            "stdout_sha256": "c1cb859f5160fb36cac1bb583823591194ee2b3b81213141bfdeedaed6e36e4c"
+          },
+          {
+            "business_status": "failed",
+            "case_id": "unicode_crlf",
+            "domain_sha256": "19f5375fea9ede385a8b6316db3ce3b772922c524035cb1938f753103f331b02",
+            "original_case_init_absent": true,
+            "stdout_sha256": "18b6f8d8b337420c565a5af9e0e89c7d0ab0398b9a34b4d6fb2f6c02f530f8de"
+          },
+          {
+            "business_status": "failed",
+            "case_id": "empty_table",
+            "domain_sha256": "b3e9511108190efb7ac787d5dd73ea99f73786ba28f4e788dabd3758fc0869b4",
+            "original_case_init_absent": true,
+            "stdout_sha256": "b477abcb379dbe6415ab452feb2b68cdae0b828d0b4918df243c41695a3b4437"
+          },
+          {
+            "business_status": "failed",
+            "case_id": "invalid_amount_preserves_output",
+            "domain_sha256": "c190b5a8867e05fc104165a5134fd038c097a5039e35670052f59a3da768ebcf",
+            "original_case_init_absent": true,
+            "stdout_sha256": "d8f92a264cb520392e450d50b0ddbed3a65ea42a4aab7bba57c293d1738812fc"
+          },
+          {
+            "business_status": "failed",
+            "case_id": "invalid_header_no_output",
+            "domain_sha256": "0b444998552c149a4c83167ef2f6c15acd2564910e04bce0e3107a1a3e64615f",
+            "original_case_init_absent": true,
+            "stdout_sha256": "d4f692ca3a5bb7e1c0d1a98ed6b7c0f18be2f9a24626130be3460502d0cfdcd1"
+          }
+        ],
+        "process_exit_code": 0,
+        "production_root_activated": false,
+        "reaped": true,
+        "registration_sha256": "088af5cffcd8b03bde3554d8c2e52a26cf04bf56ac1cbca70cc591d1d25b2fb0",
+        "slot": "positive",
+        "source_writer_stop_verified": false,
+        "state": "observed",
+        "streams": {
+          "status": {
+            "observed_size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0,
+            "truncated": false
+          },
+          "stderr": {
+            "observed_size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0,
+            "truncated": false
+          },
+          "stdout": {
+            "observed_size": 257,
+            "sha256": "93ab43b696c05523f130dfc467b55b8fcdc406baebe8e138f2e3e12a4a41dbe7",
+            "size": 257,
+            "truncated": false
+          }
+        }
+      },
+      "manager_result_sha256_recomputed": "54125a420402a0f5461edf0789fb88739996e4d0b5d0de80d574817d15a76c70"
+    },
+    "gate-eof": {
+      "envelope_sha256": "28b31382abac4ec692135caf10f9f56e375e5b07ceef975b1ba01ba7c6648ba5",
+      "records": 19,
+      "record_bytes": 16245,
+      "phase": {
+        "cleanup_errors": [],
+        "cleanup_intervention": false,
+        "engineering_accepted": false,
+        "export_errors": [],
+        "exported_bytes": 16245,
+        "exported_files": 19,
+        "finished_at": "2026-12-07T20:19:58.632434+00:00",
+        "format": "fixed-single-level-checker-phase-result/2",
+        "manager_exit_code": 0,
+        "manager_pid": 17768,
+        "manager_result_sha256": "e1cc0d34f20ea1924640224c528d0736500cddedb451694c86864b040638f006",
+        "manager_start_ticks": 9630179,
+        "output_truncated": false,
+        "packet_sha256": "e4f3efd8ce19de7ace9532292bf5cde08e66e626e032d66e7708fadb823b0b6c",
+        "passed": true,
+        "reaped": true,
+        "runtime_admission": false,
+        "slot": "gate-eof",
+        "source_writer_stop_verified": false,
+        "state": "observed",
+        "stderr_eof": true,
+        "stderr_observed_bytes": 0,
+        "stderr_retained_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_eof": true,
+        "stdout_observed_bytes": 172,
+        "stdout_retained_bytes": 172,
+        "stdout_sha256": "cd449256977eaead0ddc483c2c50519963c548eae67d5b4edfa2539f32202430"
+      },
+      "manager": {
+        "automatic_namespace_absent": true,
+        "child": {
+          "namespace_pid": 1,
+          "pid": 17770,
+          "pid_namespace": {
+            "device": 5,
+            "inode": 4026532429
+          },
+          "start_ticks": 9630259,
+          "status_sha256": "43652acdf23be04be3ece70d68e8d4197d73f1e757648da468adb5e799a310f9"
+        },
+        "cleanup_errors": [],
+        "cleanup_intervention": false,
+        "engineering_accepted": false,
+        "eof": true,
+        "execution_admitted": false,
+        "failure": null,
+        "format": "protected-checker-single-canary-result/2",
+        "input_hashes_unchanged": true,
+        "namespace_absent_after_cleanup": true,
+        "original_bwrap_absent": false,
+        "passed": true,
+        "process_exit_code": 2,
+        "production_root_activated": false,
+        "reaped": true,
+        "registration_sha256": "f58feafabc286f8db88644ecc258c483a0d19fc822d68568c6b14a274856951e",
+        "slot": "gate-eof",
+        "source_writer_stop_verified": false,
+        "state": "observed",
+        "streams": {
+          "status": {
+            "observed_size": 219,
+            "sha256": "a259bfdff82ba89fd378d9b1d36a80c83b93d78d9a054740eabd3650248101c4",
+            "size": 219,
+            "truncated": false
+          },
+          "stderr": {
+            "observed_size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0,
+            "truncated": false
+          },
+          "stdout": {
+            "observed_size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0,
+            "truncated": false
+          }
+        }
+      },
+      "manager_result_sha256_recomputed": "e1cc0d34f20ea1924640224c528d0736500cddedb451694c86864b040638f006"
+    },
+    "parent-death": {
+      "envelope_sha256": "4497e8656ad610cd445a98c4196a9510a62e4d9ae07511e40d0bc92c1dc233f2",
+      "records": 28,
+      "record_bytes": 22851,
+      "phase": {
+        "cleanup_errors": [],
+        "cleanup_intervention": false,
+        "engineering_accepted": false,
+        "error_type": "ValueError",
+        "export_errors": [],
+        "exported_bytes": 22851,
+        "exported_files": 28,
+        "finished_at": "2026-12-07T20:21:04.974666+00:00",
+        "format": "fixed-single-level-checker-phase-result/2",
+        "manager_exit_code": 2,
+        "manager_pid": 17837,
+        "manager_start_ticks": 9636822,
+        "output_truncated": false,
+        "packet_sha256": "94ac47146bb8635451291ff01ca8ecbbcb9ec19ac25dac0c3f19ace3d861e271",
+        "passed": false,
+        "reaped": true,
+        "runtime_admission": false,
+        "slot": "parent-death",
+        "source_writer_stop_verified": false,
+        "state": "unknown",
+        "stderr_eof": true,
+        "stderr_observed_bytes": 0,
+        "stderr_retained_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_eof": true,
+        "stdout_observed_bytes": 176,
+        "stdout_retained_bytes": 176,
+        "stdout_sha256": "99f05f2f2962a24a45bafaf640da8311ba085fd0a89252a444ae22e5c61dd36e"
+      },
+      "manager": {
+        "automatic_namespace_absent": false,
+        "bwrap_absent_after_cleanup": true,
+        "child": {
+          "namespace_pid": 1,
+          "pid": 17840,
+          "pid_namespace": {
+            "device": 5,
+            "inode": 4026532429
+          },
+          "start_ticks": 9636906,
+          "status_sha256": "de619a0375b3ea09829973b67c6e613c3d2a1a9f443f64d295d0478fea65847a"
+        },
+        "cleanup_errors": [],
+        "cleanup_intervention": true,
+        "engineering_accepted": false,
+        "eof": true,
+        "execution_admitted": false,
+        "failure": "ValueError",
+        "format": "protected-checker-single-canary-result/2",
+        "input_hashes_unchanged": false,
+        "namespace_absent_after_cleanup": true,
+        "passed": false,
+        "process_exit_code": -9,
+        "production_root_activated": false,
+        "reaped": true,
+        "registration_sha256": "b65e06cafc88de5d3a5a727392e1a54864fb29a7e0caaea3266531a99c951417",
+        "slot": "parent-death",
+        "source_writer_stop_verified": false,
+        "state": "unknown",
+        "streams": {
+          "status": {
+            "observed_size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0,
+            "truncated": false
+          },
+          "stderr": {
+            "observed_size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0,
+            "truncated": false
+          },
+          "stdout": {
+            "observed_size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0,
+            "truncated": false
+          }
+        }
+      },
+      "manager_result_sha256_recomputed": "850ac320d504c2ed9b990fb3fc4fc17310089716caec0f3a457feda64fd346a1"
+    }
+  },
+  "positive_case_facts": [
+    {
+      "case_id": "ordinary_and_negative",
+      "pid": 17699,
+      "start_ticks": 9624500,
+      "namespace": {
+        "device": 5,
+        "inode": 4026532429
+      },
+      "predicates_true": 19,
+      "business_status": "failed",
+      "domain_sha256": "76472dc8155619f363bab1cb706acdcddf1b4a532eecd5788916dd8c70355b19",
+      "marker_tick": 74
+    },
+    {
+      "case_id": "decimal_precision",
+      "pid": 17702,
+      "start_ticks": 9624708,
+      "namespace": {
+        "device": 5,
+        "inode": 4026532429
+      },
+      "predicates_true": 19,
+      "business_status": "failed",
+      "domain_sha256": "1f7c3368b26d42c14bfd55c1ad87e962ecb14b50bc57e68b10b6b411e0ab10aa",
+      "marker_tick": 74
+    },
+    {
+      "case_id": "unicode_crlf",
+      "pid": 17705,
+      "start_ticks": 9624917,
+      "namespace": {
+        "device": 5,
+        "inode": 4026532429
+      },
+      "predicates_true": 19,
+      "business_status": "failed",
+      "domain_sha256": "19f5375fea9ede385a8b6316db3ce3b772922c524035cb1938f753103f331b02",
+      "marker_tick": 74
+    },
+    {
+      "case_id": "empty_table",
+      "pid": 17708,
+      "start_ticks": 9625126,
+      "namespace": {
+        "device": 5,
+        "inode": 4026532430
+      },
+      "predicates_true": 19,
+      "business_status": "failed",
+      "domain_sha256": "b3e9511108190efb7ac787d5dd73ea99f73786ba28f4e788dabd3758fc0869b4",
+      "marker_tick": 74
+    },
+    {
+      "case_id": "invalid_amount_preserves_output",
+      "pid": 17711,
+      "start_ticks": 9625335,
+      "namespace": {
+        "device": 5,
+        "inode": 4026532431
+      },
+      "predicates_true": 19,
+      "business_status": "failed",
+      "domain_sha256": "c190b5a8867e05fc104165a5134fd038c097a5039e35670052f59a3da768ebcf",
+      "marker_tick": 74
+    },
+    {
+      "case_id": "invalid_header_no_output",
+      "pid": 17714,
+      "start_ticks": 9625543,
+      "namespace": {
+        "device": 5,
+        "inode": 4026532430
+      },
+      "predicates_true": 19,
+      "business_status": "failed",
+      "domain_sha256": "0b444998552c149a4c83167ef2f6c15acd2564910e04bce0e3107a1a3e64615f",
+      "marker_tick": 74
+    }
+  ],
+  "parent_death_scope": {
+    "pair_ticks": [
+      0,
+      1
+    ],
+    "final_marker_tick": 20,
+    "earliest_parent_return_margin_ns": 1969168369,
+    "failure_gate": "Automatic original init+bwrap disappearance within causal window not established. No automatic_stop_timing. Exact first failed predicate/process state is not evidenced.",
+    "cleanup": "Outer transport intervention false; inner manager intervention true. Only after-compensation original namespace+bwrap absence. No proven automatic stop or stable marker."
+  },
+  "production_admitted": false,
+  "writer_fence_verified": false,
+  "candidate_reexecuted": false,
+  "original_nested_failure_retained": true
+}

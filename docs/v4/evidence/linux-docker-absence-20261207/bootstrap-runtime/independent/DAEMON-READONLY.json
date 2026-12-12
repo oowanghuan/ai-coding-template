@@ -1,0 +1,68 @@
+{
+  "format": "independent-bootstrap-readonly-observation/1",
+  "reviewer": "/root/independent_issue15",
+  "queries": [
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "image",
+        "inspect",
+        "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4"
+      ],
+      "started_at": "2026-12-07T05:58:32.376625+00:00",
+      "finished_at": "2026-12-07T05:58:32.459134+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "831a6092d3b83214140b00243b981b6cce541b75c1b892b635e8663922956331",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2039,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "inspect",
+        "v4-quality-postprocess-20261207-bootstrap"
+      ],
+      "started_at": "2026-12-07T05:58:32.459574+00:00",
+      "finished_at": "2026-12-07T05:58:32.491067+00:00",
+      "exit_code": 1,
+      "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "stderr_sha256": "7b2a2e756342b5ed0fcb221666249232c6b8e9b604c186cebbff14feb6b5c5be",
+      "stdout_bytes": 3,
+      "stderr_bytes": 65
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix://<ACCOUNT_HOME>/.docker/run/docker.sock",
+        "--config",
+        "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/linux-docker-absence-20261207/runtime/docker-config",
+        "inspect",
+        "v4-quality-postprocess-20261207-bootstrap-input"
+      ],
+      "started_at": "2026-12-07T05:58:32.491502+00:00",
+      "finished_at": "2026-12-07T05:58:32.521210+00:00",
+      "exit_code": 1,
+      "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "stderr_sha256": "647b67ade347b594e4ec58ccb4b5f4043bd81cad74e172c0884506f4e7fea017",
+      "stdout_bytes": 3,
+      "stderr_bytes": 71
+    }
+  ],
+  "cached_image_exact": true,
+  "original_names_absent": true,
+  "candidate_imports": 0,
+  "daemon_write_effects": 0,
+  "host_copy_manifest_sha256": "3ff2ef05ee98aa8262b522da167c16d5976e7f997d2cc1fa8c832f3b6ca85a21",
+  "paths_record_sha256": "4bb2399b158251bca67482bef34b50a7094ccd42701e9846e0c07e3139a286b2",
+  "active_targets_still_absent": true
+}

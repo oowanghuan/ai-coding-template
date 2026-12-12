@@ -1,0 +1,16 @@
+test_preserved_invocation_recovers_to_higher_fence_and_one_delivery (test_reconciliation.ReconciliationTests) ... ERROR
+
+======================================================================
+ERROR: test_preserved_invocation_recovers_to_higher_fence_and_one_delivery (test_reconciliation.ReconciliationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-ahh26nbu/T/source/tests/adapters/test_reconciliation.py", line 32, in test_preserved_invocation_recovers_to_higher_fence_and_one_delivery
+    controller = self.controller(job)
+  File "<HOME>/.codex/v4-project-lead/wp302-evidence/owned-recovery-20261202/run-ahh26nbu/T/source/tests/adapters/test_reconciliation.py", line 18, in controller
+    from framework.adapters.reconciliation import RecoveryController
+ModuleNotFoundError: No module named 'framework.adapters.reconciliation'
+
+----------------------------------------------------------------------
+Ran 1 test in 4.072s
+
+FAILED (errors=1)

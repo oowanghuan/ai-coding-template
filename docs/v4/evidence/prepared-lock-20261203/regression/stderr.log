@@ -1,0 +1,66 @@
+test_claim_rechecks_elapsed_worker_heartbeat_after_file_work (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_concurrent_distinct_claims_cannot_both_commit (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_concurrent_same_claim_replays_one_committed_receipt (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_concurrent_same_target_restore_is_rejected_before_writes (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_real_revocation_during_claim_validation_is_timely (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_real_revocation_during_restore_is_timely (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_restore_failure_preserves_partial_target_and_refuses_automatic_retry (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_restore_preserves_unrelated_heartbeat_and_operations (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_restore_rechecks_elapsed_lease_before_prepared_commit (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_same_revision_mutation_cannot_bypass_claim_snapshot_check (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_slow_claim_keeps_independent_worker_running (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_slow_dispatch_keeps_independent_worker_running (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_slow_restore_keeps_independent_worker_running (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_source_metadata_changed_during_restore_cannot_be_accepted (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_target_revoked_during_restore_keeps_unknown_and_artifact (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_unrelated_commit_during_claim_conflicts_without_overwriting_it (test_handoff_file_work_concurrency.HandoffFileWorkTests) ... ok
+test_external_client_refuses_reserved_domain_before_reading_config (test_unstarted_handoff.ExternalDomainExclusionTests) ... ok
+test_normal_external_configuration_remains_valid_without_spawning (test_unstarted_handoff.ExternalDomainExclusionTests) ... ok
+test_reserved_workspace_ancestor_and_output_paths_reject_before_external_launch (test_unstarted_handoff.ExternalDomainExclusionTests) ... ok
+test_actual_authority_lock_serializes_recovery_and_launch_in_both_orders (test_unstarted_handoff.UnstartedHandoffTests) ... ok
+test_default_domain_cannot_claim_never_launched (test_unstarted_handoff.UnstartedHandoffTests) ... ok
+test_direct_domain_actual_owned_process_requires_real_stop_path (test_unstarted_handoff.UnstartedHandoffTests) ... ok
+test_explicit_general_domain_is_rejected_and_unknown_domains_do_not_claim (test_unstarted_handoff.UnstartedHandoffTests) ... ok
+test_identity_epoch_token_and_operation_conflicts_do_not_mutate (test_unstarted_handoff.UnstartedHandoffTests) ... ok
+test_late_head_change_rejected_without_rewriting_checkpoint_or_original (test_unstarted_handoff.UnstartedHandoffTests) ... ok
+test_launching_unknown_without_pid_is_not_never_launched (test_unstarted_handoff.UnstartedHandoffTests) ... ok
+test_legacy_missing_or_ambiguous_start_proof_rejected (test_unstarted_handoff.UnstartedHandoffTests) ... ok
+test_missing_checkpoint_and_stale_revision_never_release (test_unstarted_handoff.UnstartedHandoffTests) ... ok
+test_prior_launch_receipt_cannot_be_erased_by_run_none (test_unstarted_handoff.UnstartedHandoffTests) ... ok
+test_quota_fenced_prepared_workspace_uses_same_never_launched_proof (test_unstarted_handoff.UnstartedHandoffTests) ... ok
+test_real_prepared_handoff_preserves_files_and_delivers_once_at_new_fence (test_unstarted_handoff.UnstartedHandoffTests) ... ok
+test_same_authorization_reference_changed_or_expired_rejected (test_unstarted_handoff.UnstartedHandoffTests) ... ok
+test_stale_latest_pin_late_content_and_scope_changes_rejected (test_unstarted_handoff.UnstartedHandoffTests) ... ok
+test_start_bound_scope_cannot_be_reset_by_new_checkpoint (test_unstarted_handoff.UnstartedHandoffTests) ... ok
+test_terminal_unknown_delivery_and_epoch_change_are_not_unstarted (test_unstarted_handoff.UnstartedHandoffTests) ... ok
+test_authorization_budget_quota_and_pause_block_claim (test_local.LocalTests) ... ok
+test_before_commit_preserves_authority (test_local.LocalTests) ... ok
+test_cli_failed_run_replay_stays_failed_and_does_not_launch (test_local.LocalTests) ... ok
+test_cli_success_receipt_replay_preserves_result (test_local.LocalTests) ... ok
+test_commit_crash_replay_and_payload_mismatch (test_local.LocalTests) ... ok
+test_created_worktree_can_reconcile_without_duplicate (test_local.LocalTests) ... ok
+test_expired_reservation_reclaims_with_new_token (test_local.LocalTests) ... ok
+test_launch_intent_is_not_retried (test_local.LocalTests) ... ok
+test_no_sandbox_fallback_on_nested_launch_failure (test_local.LocalTests) ... ok
+test_partial_worktree_cannot_be_reconciled_as_complete (test_local.LocalTests) ... ok
+test_path_escape_symlink_and_hardlink_refused (test_local.LocalTests) ... ok
+test_process_started_failure_is_stopped_not_accepted (test_local.LocalTests) ... ok
+test_protocol_01_stays_strict_and_02_requires_known_execution_baseline (test_local.LocalTests) ... ok
+test_real_crash_after_atomic_write_reconciles_on_restart (test_local.LocalTests) ... ok
+test_real_process_race_has_one_winner (test_local.LocalTests) ... ok
+test_reserved_start_and_controlled_delivery (test_local.LocalTests) ... skipped 'nested Seatbelt unavailable; full runner integration requires independent isolated host'
+test_revoke_fences_old_delivery_and_preserves_workspace (test_local.LocalTests) ... ok
+test_sandbox_denies_network_host_read_write_and_credentials (test_local.LocalTests) ... skipped 'nested Seatbelt unavailable; policy/worker is separately tested by trusted outer harness'
+test_scope_conflict_and_capacity (test_local.LocalTests) ... ok
+test_two_actual_workers_inherit_outer_sandbox_and_submit (test_local.LocalTests) ... ok
+test_two_isolated_runners_capture_distinct_deliveries (test_local.LocalTests) ... skipped 'nested Seatbelt unavailable; not counted as end-to-end runner acceptance'
+test_unauthorized_actor_cannot_claim_or_revoke (test_local.LocalTests) ... ok
+test_unknown_worktree_intent_blocks_reassignment (test_local.LocalTests) ... ok
+test_unmet_dependency (test_local.LocalTests) ... ok
+test_worker_registration_owner_only_and_immutable (test_local.LocalTests) ... ok
+test_wrong_epoch_token_and_expired_lease (test_local.LocalTests) ... ok
+
+----------------------------------------------------------------------
+Ran 61 tests in 239.628s
+
+OK (skipped=3)

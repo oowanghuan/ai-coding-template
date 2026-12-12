@@ -1,0 +1,67 @@
+{
+  "format": "independent-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "SOURCE_GO_LIMITED_FIXED_EXPENSE_SMOKE_PRODUCER",
+  "files": [
+    {
+      "path": "framework/quality/expense_checker.py",
+      "sha256": "f5f9f5021f466aebeede9c1dec8be92f785aa47776210bc6fed00b2ea6e311d2",
+      "bytes": 23484
+    },
+    {
+      "path": "tests/quality/test_expense_checker.py",
+      "sha256": "d0f84409e01c01501999f04567827c15310e5e66a98fb39cda0955deba0ca233",
+      "bytes": 27268
+    },
+    {
+      "path": "tests/quality/fixtures/expense-cases.json",
+      "sha256": "ff1a764b547f1a0c80fe5b318d5156b2675446298cc104a8a0166da099a909ff",
+      "bytes": 1352
+    }
+  ],
+  "previous_review_sha256": "3c6dd4ac14f5225aac34173ed978bb7a987288c001f518a651770870a177e176",
+  "findings_closed": [
+    "CHECKER-R1",
+    "CHECKER-R2",
+    "CHECKER-R3"
+  ],
+  "prepared_methods": [
+    "test_exact_original_oracle_and_binding",
+    "test_wrong_manifest_pin_and_unrequested_field",
+    "test_original_observation_identity_and_self_admission_rejected",
+    "test_changed_oracle_artifact_checkpoint_fail_closed",
+    "test_links_hardlinks_and_parent_escape_rejected",
+    "test_fixed_command_hides_oracle_control_other_cases",
+    "test_independent_positive_and_wrong_output",
+    "test_decimal_chinese_crlf_and_empty_have_distinct_expected",
+    "test_invalid_input_requires_unchanged_or_absent_output_and_stderr",
+    "test_tool_failure_cannot_pass_negative_case",
+    "test_timeout_unknown_or_missing_eof_is_unverifiable",
+    "test_duplicate_nonfinite_and_bool_status_rejected",
+    "test_full_fake_transport_produces_original_six_raw_records",
+    "test_original_operation_cannot_be_repeated",
+    "test_output_symlink_preserves_failure_no_follow",
+    "test_changed_original_after_child_never_passes",
+    "test_exclusive_writer_does_not_clear_partial_record",
+    "test_partial_tool_observation_stops_later_cases",
+    "test_root_artifact_and_checkpoint_original_identity_cannot_be_swapped",
+    "test_actual_capture_popen_failure_keeps_intent_without_fake_exit",
+    "test_binding_requires_actual_canonical_executor_descriptor",
+    "test_cleanup_faults_do_not_erase_captured_bytes_or_skip_other_cleanup",
+    "test_close_failure_after_actual_fake_eof_preserves_facts_but_not_success"
+  ],
+  "prepared_count": 23,
+  "tests_run": 0,
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "runtime_admission": false,
+  "writer_stop_verified": false,
+  "store_acceptance": false,
+  "scope": "Fixed six-case expense smoke producer SOURCE and prepared unit contract only",
+  "limitations": [
+    "Original source observation still reports writer_stop_confirmed=false, external_effects=unverified and execution_admitted=false.",
+    "No real bwrap, namespace, cgroup or candidate execution; exact installed status-FD protocol/runtime-loader paths/resource boundary remain unverified.",
+    "No authenticated checkpoint/capture producer, complete native delivery acceptance, Store submission or signature is established by this checker source review.",
+    "Prepared tests construct real ProcessExecutor objects and use owned files plus mocked transport; future test package must pin those dependencies and be independently reviewed before import."
+  ]
+}

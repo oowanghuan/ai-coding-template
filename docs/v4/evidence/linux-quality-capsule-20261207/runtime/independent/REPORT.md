@@ -1,0 +1,13 @@
+# Independent Linux capsule validation result
+
+**GO — limited builder and mocked-checker runtime**, exact product Git `79cbaf447985f9fcedc9c97dcc7168e234c943de`. Non-author `/root/independent_issue15` first reconciled the author's original pass, then executed the reserved independent slot once. Tool session **76270**, chunks **95a2f9 / f934c7**, returned **exit 0** at **2026-12-07T00:14:12.259321Z–00:14:14.415271Z**.
+
+All **11 methods passed**: eight builder/compatibility methods and three checker mock methods; zero failures, errors, skips, expected failures or unexpected successes. The fixed suite took 0.067 seconds. **39 independent preflight checks** passed. All ten frozen inputs stayed unchanged, 40 original log hashes were independently reconciled, and captured test stdout/stderr were empty.
+
+The builder cases executed actual fixed Git commands in owned temporary directories and checked real capsule commit/tree/manifest consistency, original artifact/binding bytes, unchanged Darwin checker/API, explicit Linux-profile rejection, bad capture/identity, symlink/hardlink/extra-file refusal and retained partial construction. Those assertions passed in the actual suite; temporary Git fixtures were removed as designed. This evidence does not claim an additional permanently exported capsule or retain a separately inspected Git repository after cleanup.
+
+The three checker unit methods executed fixed helper logic and mocked main early-refusal branches. They did **not** execute the checker's real Linux filesystem/network canaries or successful main path. Existing pure collector source-verification functions were dependencies; no collector/Gate workflow, independent oracle evaluation, engineering signature or approval was executed. The container preflight's expected-unreachable literal connection is a separate boundary observation, not the candidate checker's canary result.
+
+Original PID/temporary-file cleanup passed, and exact nonce-owned test container, never-started seed and derived image were stopped/removed. The cached-image domain retained non-root/read-only root, no host mounts/volumes/published ports/network, 1 CPU, 512 MiB, 64 PIDs, 128 MiB tmp, 64 MiB shared memory and the reviewed finite timeout/output bounds. No original website or volume was accessed or changed.
+
+This result closes only the finite builder/mock validation slice. Actual protected-layout Linux canaries, Linux plan/collector/Gate integration, independent end-to-end engineering acceptance and complete V4 delivery remain separate work. Runtime identity, exact individual cases, raw logs, input pins and raw/public hashes accompany this report; the original source-only report is retained unchanged.

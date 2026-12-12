@@ -1,0 +1,181 @@
+{
+  "subject_sha": "10180918d84210f852cc7659fe0028ba6ae445d6",
+  "baseline": "bffe26c3528224eba4f1cffc17a5a8e7cd845957",
+  "changed_inputs": [
+    {
+      "path": "apps/resource-console/README.md",
+      "sha256": "d74d86c66c32a992ab473a5c2e0528ecaa5727933f49c8060062e958d22b4f58",
+      "bytes": 17251,
+      "git_blob": "125ef57dc7f173b1a7a83ad72d6c845370f98740",
+      "worktree_matches_git": true
+    },
+    {
+      "path": "framework/lite/console_fixture_launcher.py",
+      "sha256": "c70b1578f6d84399825c054ef3abb5b4dde1ecae16a2a6ab2da547cf450ca210",
+      "bytes": 14490,
+      "git_blob": "606194f9f8f49a23da4b459cd628c3ce10f38a6a",
+      "worktree_matches_git": true,
+      "syntax_check": "stdlib_AST_only_no_import",
+      "test_methods": [],
+      "class_test_methods": {
+        "FixtureConsoleSession": []
+      }
+    },
+    {
+      "path": "tests/console/browser_fixture_journey.py",
+      "sha256": "5eddcdef93b4df3ad225adf849bf7eac6c52ea6a4d8342561016da67c2bb20d5",
+      "bytes": 6737,
+      "git_blob": "36a12b2779d4928aa0641ab9218dcfca99b926f3",
+      "worktree_matches_git": true,
+      "syntax_check": "stdlib_AST_only_no_import",
+      "test_methods": [],
+      "class_test_methods": {}
+    },
+    {
+      "path": "tests/console/test_fixture_launcher.py",
+      "sha256": "db504ee5c16f1b92a400b5bf73d2c355099a3c225beb6433f33a8cf0eb1cef5e",
+      "bytes": 19489,
+      "git_blob": "9b0bed778547d0fe178fb006c14cb3daace0fdea",
+      "worktree_matches_git": true,
+      "syntax_check": "stdlib_AST_only_no_import",
+      "test_methods": [
+        "test_default_and_boolean_or_string_boundary_cannot_touch_resources_or_bind",
+        "test_failed_boundary_entry_never_reads_assets_or_constructs_controller",
+        "test_invalid_fixed_fixture_port_or_callback_flag_cannot_open_service",
+        "test_fixed_composition_defaults_to_restoration_and_no_execution",
+        "test_capability_is_new_single_use_fragment_and_never_a_resource_or_provenance_field",
+        "test_asset_failure_and_controller_failure_release_entered_boundary",
+        "test_server_entry_failure_releases_controller_before_boundary",
+        "test_body_exception_closes_server_before_releasing_controller_and_boundary",
+        "test_boundary_cannot_suppress_original_unknown_exception",
+        "test_serving_failure_closes_owned_layers_without_retrying_request",
+        "test_explicit_authorization_forwards_original_request_without_rebuilding_it",
+        "test_original_quality_bytes_requests_and_pins_forward_only_while_live",
+        "test_fixed_fixture_and_callback_do_not_auto_configure_or_claim_admission",
+        "test_missing_callback_and_changed_handle_cannot_enable_fixture",
+        "test_bounded_serving_and_stop_never_claim_worker_termination",
+        "test_closed_or_forked_session_rejects_reuse_before_accept",
+        "test_real_original_store_reopen_does_not_recreate_invocation_or_rewrite_requests",
+        "test_unknown_original_attempt_survives_launcher_rebind_without_repeat",
+        "test_fresh_cannot_replace_existing_real_request_history"
+      ],
+      "class_test_methods": {
+        "FakeBoundary": [],
+        "FakeBootstrap": [],
+        "FakeServer": [],
+        "FixtureLauncherCompositionTests": [
+          "test_default_and_boolean_or_string_boundary_cannot_touch_resources_or_bind",
+          "test_failed_boundary_entry_never_reads_assets_or_constructs_controller",
+          "test_invalid_fixed_fixture_port_or_callback_flag_cannot_open_service",
+          "test_fixed_composition_defaults_to_restoration_and_no_execution",
+          "test_capability_is_new_single_use_fragment_and_never_a_resource_or_provenance_field",
+          "test_asset_failure_and_controller_failure_release_entered_boundary",
+          "test_server_entry_failure_releases_controller_before_boundary",
+          "test_body_exception_closes_server_before_releasing_controller_and_boundary",
+          "test_boundary_cannot_suppress_original_unknown_exception",
+          "test_serving_failure_closes_owned_layers_without_retrying_request",
+          "test_explicit_authorization_forwards_original_request_without_rebuilding_it",
+          "test_original_quality_bytes_requests_and_pins_forward_only_while_live",
+          "test_fixed_fixture_and_callback_do_not_auto_configure_or_claim_admission",
+          "test_missing_callback_and_changed_handle_cannot_enable_fixture",
+          "test_bounded_serving_and_stop_never_claim_worker_termination",
+          "test_closed_or_forked_session_rejects_reuse_before_accept"
+        ],
+        "FixtureLauncherOriginalStoreTests": [
+          "test_real_original_store_reopen_does_not_recreate_invocation_or_rewrite_requests",
+          "test_unknown_original_attempt_survives_launcher_rebind_without_repeat",
+          "test_fresh_cannot_replace_existing_real_request_history"
+        ]
+      }
+    }
+  ],
+  "contract_dependencies": [
+    {
+      "path": "framework/lite/console_server.py",
+      "sha256": "1d127b4a3262ef8a6b1432a9ce14a402141ab3b4a2dbe0d3dc3b7a659b3579d5",
+      "bytes": 11406,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "framework/lite/console_bootstrap.py",
+      "sha256": "8850e01047f33553cb855376078ad6c2a85a71530b80c046bf1e0ccb0b228b9a",
+      "bytes": 28074,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "framework/lite/console_execution.py",
+      "sha256": "6635482eda256a3b108e5eb1b6cec2dec6448ea894e7a5f12aa707a7d776a275",
+      "bytes": 26457,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "framework/lite/console_flow.py",
+      "sha256": "cd08369970772f6cae92976c5f87b5c187119f9e432b588f2a34ebf592139b05",
+      "bytes": 18464,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "framework/lite/console_transport.py",
+      "sha256": "b6a290dd0a88247171ed1187144a59e24db005ea77ae92790dce6e79e97b6743",
+      "bytes": 19498,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "framework/lite/console_quality.py",
+      "sha256": "669b8767c078791a09bd8865ce3e3aa6fadbbe4b4343f347f42e9abd491cdd1a",
+      "bytes": 17850,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "framework/local/intake.py",
+      "sha256": "b2c724b3c7e91f19be39476ba0a85cc6dbd051ea5fb15ccd4ee80fc4f4729f17",
+      "bytes": 10014,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "framework/local/store.py",
+      "sha256": "4733dd8bde188e4d660d2db7bbb5b5834be98681ad1fe360f17387f3a21393cc",
+      "bytes": 29887,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "apps/resource-console/index.html",
+      "sha256": "37997beda3b59b15db6946cadd0bd9a338077c43abee72df003fae609354035d",
+      "bytes": 11282,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "apps/resource-console/task-flow.js",
+      "sha256": "2b0614320e9e6785e0b9b503b87afa0f5e54add645ee9775c3e1363ab5aa6001",
+      "bytes": 23614,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "apps/resource-console/local-bridge.js",
+      "sha256": "e42fab5d89a158661f4d72ea334164c29993e7b49282324cd290fc8ae59990b8",
+      "bytes": 4033,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "tests/console/test_bootstrap.py",
+      "sha256": "f59fdca05dd47dc39be1338c1e1fe2f67e9617aecb5cd3c5c0ff1885e4612875",
+      "bytes": 17038,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "tests/console/test_execution_flow.py",
+      "sha256": "8ec40aed4e9df0d054c0860d0fc13d12a9562c45fcf3417388b1e39746b6381d",
+      "bytes": 26545,
+      "method": "read_only_contract_cross_reference"
+    },
+    {
+      "path": "tests/console/browser_handshake_cases.py",
+      "sha256": "24c297150802e7fa8c335f65ed4144f643e1d754088d9bca496079fc65b0462c",
+      "bytes": 4353,
+      "method": "read_only_contract_cross_reference"
+    }
+  ],
+  "python_ast_files": 3,
+  "candidate_imports": 0,
+  "behavior_execution": 0
+}

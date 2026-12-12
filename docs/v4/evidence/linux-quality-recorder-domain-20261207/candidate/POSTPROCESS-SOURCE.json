@@ -1,0 +1,60 @@
+{
+  "format": "linux-quality-postprocess-source/1",
+  "status": "SOURCE_PREPARED_NOT_RUN",
+  "files": [
+    {
+      "path": "postprocess-harness.py",
+      "sha256": "f0fa52aeb39e4c56bae842cd42c78d9a5e4c79aa2a7d25cd6e126ea9c554fed9",
+      "bytes": 17578
+    },
+    {
+      "path": "postprocess-runner.py",
+      "sha256": "bb80f8769a115b10cf1d2a16e4f423c28ebeef8cbb05ad54ea334650cefc1d4c",
+      "bytes": 26214
+    },
+    {
+      "path": "test_postprocess_contract.py",
+      "sha256": "bb4d5d10ca7c705c76b2eeb7cb5074b8645a106f9e95a8b61658dafceb9fa1f6",
+      "bytes": 4626
+    },
+    {
+      "path": "POSTPROCESS-CONTRACT.json",
+      "sha256": "9bfb7e3ac0433053ae7f2f05153b636baa452601cfa276c59f9bde1af3d311e0",
+      "bytes": 6584
+    },
+    {
+      "path": "PRODUCT-SOURCE.json",
+      "sha256": "6b85d285502036622a65693a5f55700c1c25afffd0a7dd0f099118400efea050",
+      "bytes": 2130
+    },
+    {
+      "path": "dependency-contract.json",
+      "sha256": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d",
+      "bytes": 14257
+    },
+    {
+      "path": "stages/bootstrap/stage-manifest.json",
+      "sha256": "c0f0a3090c75e9eeb96825069ace3bceb675f9e06675f2b0baff77b4ae6c88f5",
+      "bytes": 3915
+    }
+  ],
+  "prepared_methods": [
+    "test_only_two_ordered_original_paths_route_to_distinct_exclusive_outputs",
+    "test_third_original_path_is_refused_before_any_write",
+    "test_evidence_cannot_precede_original_aggregation_intent",
+    "test_duplicate_intent_refused_without_overwrite",
+    "test_existing_output_keeps_original_exclusive_failure",
+    "test_partial_failed_write_is_not_retried_with_same_router",
+    "test_nonfixed_output_destination_is_refused",
+    "test_json_duplicates_and_output_limit_cannot_supply_complete_artifact"
+  ],
+  "test_count": 8,
+  "tests_run": 0,
+  "container_runs": 0,
+  "recorder_runs": 0,
+  "host_candidate_imports": 0,
+  "bootstrap_stage_frozen": true,
+  "later_stage_manifests_pending": true,
+  "review_verdict": "pending",
+  "execution_admitted": false
+}

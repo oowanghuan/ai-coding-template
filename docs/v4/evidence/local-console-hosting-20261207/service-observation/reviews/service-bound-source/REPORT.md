@@ -1,0 +1,9 @@
+# Bound hosting source and domain design review
+
+**GO for the bound SOURCE design; actual service validation remains separate.** Hosting `9600a36e5eb1692a7fbacfd23ec0d86733e0b858562c5e3299447788fe5f88f5`, proxy `d059e9902ffe4516f22bf72fa3b42767a9cc3d67ef5f650f234bd721af5010cc`,63-file service manifest `e3eb950871a4006958f0b358b3df72dad990a82797fcf8fe4183c4dffb96f124`. All hashes match and59 product/assets files match original Git a0de05e. This exact binding changes only the reviewed pin/comments, retaining all three previous corrections.
+
+This is explicitly a new domain: reviewed stdlib host controller/proxy plus one Docker-owned persistent local volume, not the previous zero-host-execution/no-volume container test. The host listener is fixed IPv4 loopback; all actual product work stays in the nonroot, read-only, network-none container with pinned input, image, endpoint and resource constraints. No host directory/socket mounts, Docker port publication or provider calls are added.
+
+The code preserves original CID/volume/start sequence and all pending/unknown records. Mutation intent is durable before forwarding; response/send uncertainty stops serving and separately observes container stop. There is no automatic regrant, new-ID recovery or volume deletion. Capability is ephemeral and must not be archived from start stdout.
+
+No remaining blocking SOURCE issue was found after the three corrections. Fourteen independently executed mocked guard cases passed, but real volume population/ownership, host relay browser access, persistent clean restart and uncertain mutation recovery still need their exact bounded service validation. Promoted helper bytes/actual Docker boundary must be checked at use. This review does not itself activate hosting or declare those runtime properties passed.

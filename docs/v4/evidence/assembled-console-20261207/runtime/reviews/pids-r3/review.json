@@ -1,0 +1,135 @@
+{
+  "reviewer": "independent reviewer",
+  "reviewed_at": "2026-12-06T22:17:34.319999+00:00",
+  "decision": "GO_ONE_AUTHOR_R3",
+  "controller_sha256": "f99e463af7d1b54173a558f0146bc96f97c2aa4059208d487be6652615d85e96",
+  "manifest_sha256": "6d13394832dcd2b60a2fa6759ff39bdfd296d4997e152b873cff4f42ec57f668",
+  "change": "PidsLimit 64 -> 256 in create and effective-inspect check; distinct author-r3/independent-r3 slots and controller self path only.",
+  "author_r2_original": {
+    "journal_sha256": "eb11035a942ccdbc5d6e9425bfff2f2e5534bce094e6e6442d1e5e5b5139284a",
+    "attach_stdout_sha256": "efb69b0463448650822209cdf8224e59cb72782ba99bb1c4831df9345e2b9985",
+    "all_raw_log_hashes_match": true,
+    "unit_passed": 11,
+    "browser_passed": 0,
+    "container_exit": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 1,
+      "Error": "",
+      "StartedAt": "2026-12-06T22:16:22.804670052Z",
+      "FinishedAt": "2026-12-06T22:16:25.271878553Z"
+    },
+    "outer_cleanup_confirmed": true,
+    "diagnostics": {
+      "browser_events": [
+        {
+          "elapsed_ms": 1948.551,
+          "event": "navigation_attempt",
+          "port": 18853
+        },
+        {
+          "elapsed_ms": 2036.173,
+          "event": "request",
+          "navigation": true,
+          "resource_type": "document",
+          "target": "/"
+        },
+        {
+          "elapsed_ms": 2037.451,
+          "event": "response",
+          "status": 200,
+          "target": "/"
+        },
+        {
+          "category": "net::ERR_ABORTED",
+          "elapsed_ms": 2039.241,
+          "event": "requestfailed",
+          "navigation": true,
+          "target": "/"
+        },
+        {
+          "elapsed_ms": 2039.41,
+          "event": "navigation_failed",
+          "port": 18853
+        },
+        {
+          "elapsed_ms": 2049.753,
+          "event": "page_close"
+        }
+      ],
+      "cgroup_after": {
+        "memory.events": {
+          "counters": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "observed": true
+        },
+        "pids.events": {
+          "counters": {
+            "max": 12
+          },
+          "observed": true
+        }
+      },
+      "cgroup_before": {
+        "memory.events": {
+          "counters": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "observed": true
+        },
+        "pids.events": {
+          "counters": {
+            "max": 0
+          },
+          "observed": true
+        }
+      },
+      "dropped_browser_events": 0,
+      "dropped_transport_get": 0,
+      "transport_get": [
+        {
+          "body_bytes": 11330,
+          "elapsed_ms": 1951.255,
+          "layer": "transport_return",
+          "mime": "text/html; charset=utf-8",
+          "reply_observed": true,
+          "status": 200,
+          "target": "/"
+        }
+      ]
+    },
+    "pthread_create_resource_unavailable_in_actual_trace": true
+  },
+  "assessment": "Actual cgroup pids.events.max increased 0 to 12 and Chromium reported pthread_create EAGAIN, while original GET returned 200 HTML/11330 bytes. This directly supports increasing this finite PID resource cap. Memory counters remained zero. It is not evidence of a product HTTP response defect or a passed browser journey.",
+  "unchanged": [
+    "67 frozen input bytes",
+    "product a0de05e",
+    "all original assertions and observers",
+    "cached image/Docker fixed endpoint",
+    "nonroot/readonly/network-none/cap-drop/no-new-privileges",
+    "no host mounts or published ports",
+    "512MiB RAM/swap/1CPU/64MiB shm/128MiB tmp",
+    "original nonce journaling and cleanup"
+  ],
+  "review_execution_count": 0,
+  "scope": "One author-r3 run; independent reserved slot remains unexecuted until original result reconciliation.",
+  "limits": "No hosting/named-volume/provider/full V4 admission; known R1/R2 failures retained."
+}

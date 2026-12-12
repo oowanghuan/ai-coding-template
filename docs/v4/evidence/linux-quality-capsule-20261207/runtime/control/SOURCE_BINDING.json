@@ -1,0 +1,54 @@
+{
+  "format": "linux-quality-capsule-runtime-source-binding/1",
+  "product_commit": "79cbaf447985f9fcedc9c97dcc7168e234c943de",
+  "git_files": {
+    "framework/lite/linux_quality_capsule.py": {
+      "sha256": "71d9cd33c665bcd6d4c0616e5622414f351e489d17faacaa10a4cb81cf4b2ef9",
+      "git_blob": "857ce9666ec80cbf8f3147c0e59391d7f548d77a"
+    },
+    "tests/quality/test_linux_quality_capsule.py": {
+      "sha256": "a9cfce54bfb7ce3b6ce6ac510a9420aaa42e063619bfd7190a1cde63a90ec0b6",
+      "git_blob": "2402eecdf83907ab5c7655b599eee7a7105bb551"
+    },
+    "framework/lite/quality_handoff.py": {
+      "sha256": "1b6bdec9e8087b42b0c58b034d087ec97d4d99478ec8bf175d2c4d4608be63b2",
+      "git_blob": "dede578676d892f37f1ef5575f17f8a63177e3be"
+    },
+    "framework/quality/collector.py": {
+      "sha256": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+      "git_blob": "892bbdd8159173bef2804ccbb14b8f1e40173994"
+    },
+    "scripts/run_worker_demo.py": {
+      "sha256": "e1dcf96a63994869c770ab6bb954294218d529dced2e33b095c6c114bebd63c1",
+      "git_blob": "e7c10f4003d15269393bb064a18c4210242700ae"
+    },
+    "framework/lite/__init__.py": {
+      "sha256": "0fca230f3a13c7b68ac9649054bb94f905540f982d2764e0780793d12b821fdd",
+      "git_blob": "6027f9b6700e475ea44979323b7f297e01e1a3fb"
+    }
+  },
+  "input_manifest_sha256": "02041e94784c8abb9558651447b29c1c68ee71bc44863047d367be4200a23ae8",
+  "controller_sha256": "f9e8bb8ac0e5759673d912786d0781cd6307666177156a26f1f1de59bb0d4fa8",
+  "harness_sha256": "c89c7e7ef62b1dc34cbf141a93e2304b86993f5d9a1a8ee8425ac7c8d22c6616",
+  "preflight_sha256": "5c080a04add0eba82ef42d8a5e7494c8fd8b492dca8f51c4814c92e870b47053",
+  "original_controller_sha256": "5e374a1e39d2db6be866594d2e4024b512949dedd0b4aa7d556884f1170b716f",
+  "test_count": 11,
+  "builder_cases": 8,
+  "checker_mock_cases": 3,
+  "candidate_executions": 0,
+  "required_inputs": 10,
+  "scope": "owned Git builder and mocked checker only; no actual checker effects, collector or Gate",
+  "expected_tests": [
+    "test_linux_quality_capsule.LinuxDocumentCapsuleTests.test_changed_checker_artifact_and_extra_files_fail_validation",
+    "test_linux_quality_capsule.LinuxDocumentCapsuleTests.test_existing_or_linked_roots_are_not_overwritten",
+    "test_linux_quality_capsule.LinuxDocumentCapsuleTests.test_linked_artifact_and_failed_git_leave_preserved_nonretryable_construction",
+    "test_linux_quality_capsule.LinuxDocumentCapsuleTests.test_linux_wrapper_is_rejected_by_original_darwin_plan_entry",
+    "test_linux_quality_capsule.LinuxDocumentCapsuleTests.test_mismatched_capture_refused_before_files_or_git",
+    "test_linux_quality_capsule.LinuxDocumentCapsuleTests.test_original_darwin_api_and_checker_are_unchanged",
+    "test_linux_quality_capsule.LinuxDocumentCapsuleTests.test_real_git_nested_capsule_preserves_original_bytes_and_explicit_profile",
+    "test_linux_quality_capsule.LinuxDocumentCapsuleTests.test_wrong_profile_unknown_fields_and_git_identity_refused",
+    "test_linux_quality_capsule.LinuxDocumentCheckerUnitTests.test_effect_specific_expected_errno_is_a_denial_observation_only",
+    "test_linux_quality_capsule.LinuxDocumentCheckerUnitTests.test_refused_connection_timeout_missing_path_and_wrong_errors_never_pass",
+    "test_linux_quality_capsule.LinuxDocumentCheckerUnitTests.test_wrong_platform_root_or_credential_presence_fail_before_any_effect"
+  ]
+}

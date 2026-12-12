@@ -1,0 +1,469 @@
+{
+  "format": "v4-bridge-runtime/1",
+  "role": "author-r2",
+  "started_at": "2026-12-06T13:50:20.305894+00:00",
+  "finished_at": "2026-12-06T13:50:20.546304+00:00",
+  "controller_sha256": "23e4ee436c6ca40bf51f0a47712c9863d956ed4180925ea70865d5d216846f16",
+  "image": "node@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694",
+  "docker_sha256": "d47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9",
+  "manifest_sha256": "4a7d83deb5b5a8b6a82273e19258eac40c6bc7843e277793b47468764927c2fd",
+  "inputs": {
+    "format": "v4-bridge-inputs/1",
+    "sha256": {
+      "bridge_checks.js": "e741cf06851d7816285b5ee7eb73f8a317a52d3e5d69227b4ab64d72b43acf5e",
+      "container-preflight.cjs": "762d31c570c8f0f91976dc835126e3917371a4c43c508a6ca3d171bfb43e2f14",
+      "local-bridge.js": "f6941fc41d5f37308b1075e5ee827699f29b360d130ded18a2b7940de55e96b2",
+      "node-bridge-adapter.cjs": "1a985d56082812f95102948fe9f058f711f9fff994716a5eb75eb8832962f8a7",
+      "readonly-sentinel.txt": "4022860b5231837516b85320a1bf51d261d3604a1f074e558f2a3abf186c5b15",
+      "task-flow.js": "2b0614320e9e6785e0b9b503b87afa0f5e54add645ee9775c3e1363ab5aa6001"
+    }
+  },
+  "state": "tests_observed",
+  "cid": "8f7b3c282d9030650bddc3c81db6eae22a5d84087a832985d9cf826b9e7feab8",
+  "cleanup_confirmed": true,
+  "tests_passed": true,
+  "boundary_inspect_passed": true,
+  "container_attach_exit_code": 0,
+  "exit_observation": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-06T13:50:20.398247219Z",
+    "FinishedAt": "2026-12-06T13:50:20.475708511Z"
+  },
+  "stopped_observed": true,
+  "receipt": {
+    "bridge_checks": 16,
+    "passed": 16,
+    "failed": 0,
+    "browser_execution": false,
+    "http_execution": false,
+    "native_unicode_decoder_verified": false
+  },
+  "preflight": {
+    "format": "v4-js-container-preflight/1",
+    "passed": true,
+    "checks": {
+      "fixed_entry_and_external_manifest_pin": true,
+      "manifest_bytes_pinned": true,
+      "fixed_manifest_shape": true,
+      "fixed_input_directory": true,
+      "pin_bridge_checks.js": true,
+      "pin_container-preflight.cjs": true,
+      "pin_local-bridge.js": true,
+      "pin_node-bridge-adapter.cjs": true,
+      "pin_readonly-sentinel.txt": true,
+      "pin_task-flow.js": true,
+      "nonroot_fixed_identity": true,
+      "effective_caps_zero": true,
+      "no_new_privileges": true,
+      "only_self_pid_one": true,
+      "explicit_clean_environment": true,
+      "no_credential_variables": true,
+      "socket_only_loopback": true,
+      "proc_dev_headers": true,
+      "proc_dev_row_shape": true,
+      "proc_dev_unique_rows": true,
+      "proc_dev_16_unsigned_counters": true,
+      "proc_only_lo_or_observed_idle_tunnels": true,
+      "ipv4_route_header": true,
+      "ipv4_routes_only_lo": true,
+      "ipv6_route_shape": true,
+      "ipv6_routes_only_lo": true,
+      "root_and_input_readonly": true,
+      "no_host_home_mountpoint": true,
+      "users_directory_absent": true,
+      "fixed_readonly_sentinel": true,
+      "sentinel_write_denied_unchanged": true,
+      "literal_connect_unreachable": true,
+      "manifest_still_fixed": true,
+      "unchanged_bridge_checks.js": true,
+      "unchanged_container-preflight.cjs": true,
+      "unchanged_local-bridge.js": true,
+      "unchanged_node-bridge-adapter.cjs": true,
+      "unchanged_readonly-sentinel.txt": true,
+      "unchanged_task-flow.js": true
+    },
+    "observations": {
+      "pid": 1,
+      "node_version": "v22.23.5",
+      "platform": "linux",
+      "arch": "arm64",
+      "uid": 65534,
+      "gid": 65534,
+      "visible_pids": [
+        "1"
+      ],
+      "environment_names": [
+        "HOME",
+        "HOSTNAME",
+        "LANG",
+        "NODE_VERSION",
+        "PATH",
+        "YARN_VERSION"
+      ],
+      "socket_interfaces": [
+        "lo"
+      ],
+      "proc_interfaces": [
+        "erspan0",
+        "gre0",
+        "gretap0",
+        "ip6_vti0",
+        "ip6gre0",
+        "ip6tnl0",
+        "ip_vti0",
+        "lo",
+        "sit0",
+        "tunl0"
+      ],
+      "proc_counters": {
+        "lo": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "tunl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "gretap0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "erspan0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6_vti0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "sit0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6tnl0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "ip6gre0": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "ipv4_routes": [],
+      "ipv6_routes": [
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000001",
+          "80",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00000000",
+          "00000002",
+          "00000000",
+          "80200001",
+          "lo"
+        ],
+        [
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "00",
+          "00000000000000000000000000000000",
+          "ffffffff",
+          "00000001",
+          "00000000",
+          "00200200",
+          "lo"
+        ]
+      ],
+      "sentinel_write_error": "EROFS",
+      "literal_connect_result": "ENETUNREACH"
+    },
+    "failure": null,
+    "product_loaded": false,
+    "native_boundary_admitted": false,
+    "nested_namespace_tested": false
+  },
+  "inputs_unchanged": true,
+  "original_journal_sha256": "e4f1e7efff690ed9396fdf55a62acdd1c68248675d4f545887f6e1666fa56a06",
+  "operation_steps": [
+    {
+      "index": 0,
+      "action": [
+        "create",
+        "--name"
+      ],
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "7879ec70744cb88155f9cce49ab0f98bb32efaef592000922c982af1d5af1b08",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "action": [
+        "inspect",
+        "8f7b3c282d9030650bddc3c81db6eae22a5d84087a832985d9cf826b9e7feab8"
+      ],
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "38560adce3df2dc7451835400a47317308e6b210dc785b6db1f7f45a16c0c2c9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "action": [
+        "start",
+        "--attach"
+      ],
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "2770794042436801843df6602d031578537e01239e472164e17b85cfc745229c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "action": [
+        "inspect",
+        "8f7b3c282d9030650bddc3c81db6eae22a5d84087a832985d9cf826b9e7feab8"
+      ],
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "3739fd92415bc4b9e30c69124a3ff77fba1ee82d374dc54bca3191bc60cd72e3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "action": [
+        "inspect",
+        "8f7b3c282d9030650bddc3c81db6eae22a5d84087a832985d9cf826b9e7feab8"
+      ],
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "3739fd92415bc4b9e30c69124a3ff77fba1ee82d374dc54bca3191bc60cd72e3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "action": [
+        "rm",
+        "8f7b3c282d9030650bddc3c81db6eae22a5d84087a832985d9cf826b9e7feab8"
+      ],
+      "state": "returned",
+      "exit_code": 0,
+      "stdout_sha256": "7879ec70744cb88155f9cce49ab0f98bb32efaef592000922c982af1d5af1b08",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "observed_boundary": {
+    "image": "sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694",
+    "user": "65534:65534",
+    "entrypoint": [
+      "/usr/local/bin/node"
+    ],
+    "cmd": [
+      "--jitless",
+      "--no-expose-wasm",
+      "/input/container-preflight.cjs",
+      "4a7d83deb5b5a8b6a82273e19258eac40c6bc7843e277793b47468764927c2fd"
+    ],
+    "environment": [
+      "HOSTNAME=v4-bridge16",
+      "HOME=/tmp",
+      "LANG=C",
+      "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "NODE_VERSION=22.23.5",
+      "YARN_VERSION=1.22.22"
+    ],
+    "network_mode": "none",
+    "readonly_rootfs": true,
+    "cap_drop": [
+      "ALL"
+    ],
+    "security_options": [
+      "no-new-privileges:true"
+    ],
+    "pid_mode": "",
+    "memory": 268435456,
+    "memory_swap": 268435456,
+    "pids_limit": 64,
+    "nano_cpus": 1000000000,
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=16m,mode=1777"
+    },
+    "mounts": [
+      {
+        "type": "bind",
+        "destination": "/input",
+        "read_write": false
+      }
+    ]
+  }
+}

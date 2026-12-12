@@ -1,0 +1,85 @@
+"""Prepared NOT_RUN hosting guard cases for a future frozen isolated harness.
+
+No Docker/service/volume is started. The actual stdlib runpy entry is exercised
+only until an injected stdin timeout BEFORE candidate imports or fixture writes.
+Mock PID observations here test guard control flow, never actual domain admission.
+"""
+import contextlib
+import copy
+import importlib.util
+import io
+import runpy
+import sys
+import unittest
+from unittest.mock import patch
+
+spec = importlib.util.spec_from_file_location('fixed_hosting_contract', '/input/hosting.py')
+hosting = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(hosting)
+
+
+class HostingContractTests(unittest.TestCase):
+    def test_runpy_passes_exact_serve_argv_zero_before_reading_startup_input(self):
+        with patch.object(sys, 'argv', ['/input/container-preflight.py', 'a' * 64]), \
+                patch('os.getpid', return_value=1), \
+                patch('select.select', return_value=([], [], [])) as reader, \
+                contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(SystemExit) as ended:
+                runpy.run_path('/input/serve-fixture.py', run_name='__main__')
+            self.assertEqual(ended.exception.code, 2)
+            reader.assert_called_once()  # Exact argv check passed; no app import/effect.
+            self.assertEqual(sys.argv, ['/input/container-preflight.py', 'a' * 64])
+
+    def test_runpy_extra_arguments_are_rejected_before_reading_startup_input(self):
+        with patch.object(sys, 'argv', ['/input/container-preflight.py', 'a' * 64, 'unexpected']), \
+                patch('os.getpid', return_value=1), patch('select.select') as reader, \
+                contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(SystemExit):
+                runpy.run_path('/input/serve-fixture.py', run_name='__main__')
+            reader.assert_not_called()
+
+    def seed(self):
+        journal = {'seed': 'b' * 64, 'nonce': 'c' * 32}
+        value = dict(Id=journal['seed'], Name='/' + hosting.SEED, Image=hosting.IMAGE, Mounts=[],
+            State=dict(Status='created', Restarting=False, Pid=0, Running=False,
+                       StartedAt='0001-01-01T00:00:00Z'),
+            Config=dict(Labels={'v4.nonce': journal['nonce'], 'v4.operation': hosting.OPERATION}),
+            HostConfig=dict(Privileged=False, NetworkMode='none', CapDrop=['ALL']))
+        return journal, value
+
+    def test_seed_observation_retains_each_stage_and_same_original_identity(self):
+        journal, value = self.seed()
+        with patch.object(hosting, 'inspect', return_value=value) as observe, patch.object(hosting, 'save') as save:
+            for stage in ('created', 'before-commit', 'after-commit'):
+                hosting.seed_check(journal, stage)
+        self.assertEqual(observe.call_count, 3)
+        self.assertTrue(all(call.args == (journal['seed'],) for call in observe.call_args_list))
+        self.assertEqual(save.call_count, 3)
+        self.assertEqual([row['stage'] for row in journal['seed_observations']],
+                         ['created', 'before-commit', 'after-commit'])
+        self.assertTrue(all(row['cid'] == journal['seed'] for row in journal['seed_observations']))
+
+    def test_seed_started_after_initial_observation_fails_before_or_after_commit(self):
+        for later_stage in ('before-commit', 'after-commit'):
+            journal, value = self.seed()
+            with patch.object(hosting, 'inspect', return_value=value), patch.object(hosting, 'save'):
+                hosting.seed_check(journal, 'created')
+                value['State'].update(Status='exited', StartedAt='2026-12-07T00:00:00Z')
+                with self.assertRaisesRegex(ValueError, 'never-started'):
+                    hosting.seed_check(journal, later_stage)
+            self.assertEqual(len(journal['seed_observations']), 1)
+
+    def test_seed_identity_and_nonce_changes_never_become_new_originals(self):
+        for field in ('cid', 'nonce'):
+            journal, value = self.seed(); original = copy.deepcopy(journal)
+            if field == 'cid': value['Id'] = 'd' * 64
+            else: value['Config']['Labels']['v4.nonce'] = 'e' * 32
+            with patch.object(hosting, 'inspect', return_value=value), patch.object(hosting, 'save') as save:
+                with self.assertRaisesRegex(ValueError, 'never-started'):
+                    hosting.seed_check(journal, 'after-commit')
+            self.assertEqual(journal, original)
+            save.assert_not_called()
+
+
+if __name__ == '__main__':
+    unittest.main()

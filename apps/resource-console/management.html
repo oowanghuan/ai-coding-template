@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>V4 · 项目交付总览</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="management.css">
+  <script defer src="management-model.js"></script>
+  <script defer src="management-snapshot.js"></script>
+  <script defer src="management-proposal.js"></script>
+  <script defer src="management-current-snapshot.js"></script>
+  <script defer src="management-reconcile.js"></script>
+  <script defer src="management-receipt-data.js"></script>
+  <script defer src="management-receipt.js"></script>
+  <script defer src="management.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳转到内容</a>
+  <aside class="sidebar">
+    <a class="brand" href="#main"><span class="brand-mark">V4</span><span>ENGINEERING<br><strong>RESOURCE POOL</strong></span></a>
+    <div class="side-label">项目协作</div>
+    <nav aria-label="主导航">
+      <a class="nav active" href="management.html" aria-current="page"><span>◷</span>项目交付总览</a>
+      <a class="nav" href="index.html"><span>◈</span>资源与任务操作</a>
+    </nav>
+    <div class="side-note"><span class="tiny-label">ONE PROJECT · ONE LEDGER</span><p>明确目标与标准<br>落实责任与交付<br>持续检查下一步</p><span class="version">只读项目记录</span></div>
+  </aside>
+  <main id="main">
+    <header class="topbar"><span>项目 <span class="slash">/</span> <strong id="management-project">来源待核对</strong></span><span class="chip neutral">原账本的只读投影</span></header>
+    <section class="heading"><div><div class="eyebrow">PROJECT DELIVERY</div><h1>目标不丢，工作有着落</h1><p>看清当前计划、谁负责、如何验收，以及下一步。</p></div><a class="button secondary" href="#management-sources">核对原始来源</a></section>
+    <div id="management-error" role="alert" hidden></div>
+    <noscript><p class="empty">此页面需要 JavaScript 显示冻结的项目记录。没有加载数据时不能判断进展。</p></noscript>
+    <div id="management-content" hidden>
+      <section class="goal-panel" aria-labelledby="management-goal-title">
+        <div class="goal-top"><span class="eyebrow">最终用户结果</span><span id="management-assessment" class="chip warn">未核对</span></div>
+        <h2 id="management-goal-title"></h2>
+        <p>从目标与标准出发，拆解工作、分配责任、检查成果，再推进下一项；更换人员、模型或机器后保留原目标与工作状态。</p>
+        <div class="goal-bottom"><div><span class="muted">本阶段</span><strong id="management-stage"></strong></div><div><span class="muted">总体交付</span><strong>按完整用户旅程验收</strong></div></div>
+        <p class="muted">局部任务完成、测试通过、页面可访问，均不能代替完整产品验收。</p>
+      </section>
+      <section id="management-warnings" class="management-notices" aria-label="数据完整性与时效"></section>
+      <div class="management-section-title"><h2>当前执行片段</h2><p>这是原台账登记的有限任务集合，不是全产品完成率。任务状态不等于实际机器在线或当前执行授权。</p></div>
+      <section id="management-counts" class="stats" aria-label="有限任务计数"></section>
+      <section class="panel" aria-labelledby="management-tasks-title">
+        <div class="panel-heading"><div><h2 id="management-tasks-title">计划与责任</h2><p>先看当前可推进的工作。优先级与任务状态分别核对，不从任务编号推断重要性。</p></div><span id="management-task-count" class="muted" aria-live="polite"></span></div>
+        <div class="filters"><label class="search"><span>查找任务或责任角色</span><input id="management-search" type="search" placeholder="工作包、目标、负责人"></label><label><span>记录状态</span><select id="management-filter"><option value="ready">可推进</option><option value="blocked">受阻塞</option><option value="done">局部已完成</option><option value="all">全部记录</option><option value="unknown">信息待核对</option></select></label></div>
+        <div id="management-tasks" class="cards"></div>
+        <p id="management-no-tasks" class="empty" hidden>没有符合条件的记录。没有可推进项不代表总目标完成；请核对验收缺口与可解除的阻塞。</p>
+      </section>
+      <section id="management-proposal-panel" class="panel" aria-labelledby="management-proposal-title">
+        <div class="panel-heading"><div><h2 id="management-proposal-title">提出计划调整</h2><p>针对原任务说明目标贡献、责任建议和验收补充。这里生成待 Lead 核对的提案，不修改任务或授予执行权。</p></div></div>
+        <form id="management-proposal-form" class="management-source-body">
+          <label for="proposal-task">原任务</label><select id="proposal-task" required><option value="">选择原任务</option></select>
+          <label for="proposal-goal">这项工作如何推进总目标</label><textarea id="proposal-goal" rows="3" maxlength="2048" required placeholder="说明目标贡献及任务完成后仍然欠缺的交付"></textarea>
+          <label for="proposal-responsibility">责任安排建议</label><textarea id="proposal-responsibility" rows="2" maxlength="512" required placeholder="例如：Lead 负责目标追溯，Reviewer 独立核对来源"></textarea>
+          <label for="proposal-acceptance">补充验收条件（每行一项，可留空）</label><textarea id="proposal-acceptance" rows="3" maxlength="8192" placeholder="例如：局部任务完成不能误报为整体交付"></textarea>
+          <div class="actions"><button class="button primary" type="submit">预览提案</button><button id="proposal-download" class="button secondary" type="button" disabled>下载待核对提案</button><button id="proposal-reconcile" class="button secondary" type="button" disabled>对照较新账本</button><button id="proposal-clear" class="button secondary" type="button">清除草稿</button></div>
+          <p id="proposal-message" role="status" aria-live="polite">尚未草拟。提案不会自动提交；登记结果以 Lead 更新原账本及事件记录为准。</p>
+          <dl id="proposal-preview" hidden></dl>
+          <details id="proposal-raw" hidden><summary>查看提案原文与来源</summary><pre id="proposal-result"></pre></details>
+          <section id="proposal-comparison" class="proposal-comparison" aria-labelledby="proposal-comparison-title" hidden>
+            <h3 id="proposal-comparison-title">登记前对账</h3>
+            <p id="proposal-comparison-status" role="status" aria-live="polite"></p>
+            <p>对照随页面冻结的较新版本，不是实时查询。预览不提交、更改责任或授予执行权；正式登记仍由 Lead 核对原账本与既有决定。</p>
+            <dl id="proposal-comparison-source"></dl>
+            <div id="proposal-comparison-issues"></div>
+            <div id="proposal-comparison-diffs"></div>
+            <h4 id="proposal-changes-title" hidden>建议改什么（尚未登记）</h4>
+            <dl id="proposal-suggested-changes" hidden></dl>
+            <details id="proposal-registration-preview" hidden><summary>查看供 Lead 核对的登记文本</summary><pre id="proposal-registration-text"></pre></details>
+          </section>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="management-gaps-title"><div class="panel-heading"><div><h2 id="management-gaps-title">距离交付还缺什么</h2><p>沿原验收条件检查缺口，明确责任和下一检查条件。</p></div></div><div id="management-gaps" class="cards"></div></section>
+      <section class="panel" aria-labelledby="management-roles-title"><div class="panel-heading"><h2 id="management-roles-title">谁负责什么</h2></div><div class="role-grid"><article><h3>Owner</h3><p>确定目标、重大取舍与资源授权。</p></article><article><h3>Project Lead</h3><p>维护计划、分解任务、安排责任、解除阻塞并推进交付。</p></article><article><h3>Worker / Reviewer</h3><p>分别实施和独立检查成果。角色名称不证明已有实际人员接单。</p></article><article><h3>Advisor</h3><p>独立核对目标、风险、证据和关键路径；不代替 Lead 派单。</p></article></div></section>
+      <section id="management-sources" class="panel" aria-labelledby="management-sources-title"><div class="panel-heading"><div><h2 id="management-sources-title">来源与观察时间</h2><p>此页面随已冻结的公开账本交付，不自动刷新，不写任务，不连接 Worker。资源页的演示或 Store 数据不会改变这里的项目。</p></div></div><div class="management-source-body"><dl id="management-provenance"></dl><div id="management-source-links" class="actions"></div></div></section>
+    </div>
+    <footer>AI Coding Template V4 <span>计划 → 分工 → 交付检查 → 下一步</span></footer>
+  </main>
+  <dialog id="management-detail" aria-labelledby="management-detail-title">
+    <div class="dialog-top"><h2 id="management-detail-title">任务详情</h2><button id="management-close" class="button secondary">关闭</button></div>
+    <dl id="management-detail-fields"></dl><div id="management-detail-links" class="evidence-links"></div>
+    <section id="management-receipt" class="receipt-panel" aria-labelledby="receipt-title">
+      <h3 id="receipt-title">建议登记与后续处理</h3>
+      <p id="receipt-status" role="status" aria-live="polite">尚未核对随包回执。</p>
+      <div id="receipt-content" hidden>
+        <p>以下是随包独立核对过的历史记录。本页只核对固定材料是否一致，不实时查询，也不授予执行权。</p>
+        <dl id="receipt-fields"></dl><div id="receipt-links" class="evidence-links"></div>
+        <section id="receipt-followup" class="receipt-panel" hidden aria-labelledby="receipt-followup-title">
+          <h4 id="receipt-followup-title">后续历史责任确认与有限交付检查</h4>
+          <p id="receipt-followup-status" role="status"></p>
+          <p id="receipt-followup-source" class="muted"></p>
+          <dl id="receipt-followup-fields"></dl>
+          <div id="receipt-followup-links" class="evidence-links"></div>
+          <h4>按原标准逐项说明本次范围</h4>
+          <div id="receipt-followup-coverage"></div>
+          <p id="receipt-followup-next"></p>
+        </section>
+        <h4>历史准备材料（不是本次处理回执）</h4>
+        <p>以下保留原交接文本，用于追溯当时需要谁处理；不替代上方实际历史确认，也不自动提交新的责任或验收决定。</p>
+        <p>有限检查结论不等于整个任务通过；本页没有分派 Worker 或变更原任务授权、状态和标准。</p>
+        <div class="actions"><button id="receipt-responsibility" class="button secondary" type="button" disabled>查看原责任确认准备材料</button><button id="receipt-delivery" class="button secondary" type="button" disabled>查看原交付检查准备材料</button></div>
+        <pre id="receipt-handoff" hidden aria-live="polite"></pre>
+        <p id="receipt-handoff-status" role="status">以下是原历史准备文本；实际处理以独立回执为准，查看不会再次提交。</p>
+      </div>
+    </section>
+    <button id="management-propose-task" class="button secondary" type="button">为此任务草拟调整</button>
+  </dialog>
+</body>
+</html>

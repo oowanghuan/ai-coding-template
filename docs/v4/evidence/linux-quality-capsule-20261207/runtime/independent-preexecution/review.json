@@ -1,0 +1,24 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "at": "2026-12-07T00:13:13.493237+00:00",
+  "verdict": "GO_ONE_AUTHOR_ATTEMPT_EXACT_BUILDER_MOCK_DOMAIN",
+  "product_git": "79cbaf447985f9fcedc9c97dcc7168e234c943de",
+  "controller_sha256": "f9e8bb8ac0e5759673d912786d0781cd6307666177156a26f1f1de59bb0d4fa8",
+  "input_manifest_sha256": "02041e94784c8abb9558651447b29c1c68ee71bc44863047d367be4200a23ae8",
+  "harness_sha256": "c89c7e7ef62b1dc34cbf141a93e2304b86993f5d9a1a8ee8425ac7c8d22c6616",
+  "preflight_sha256": "5c080a04add0eba82ef42d8a5e7494c8fd8b492dca8f51c4814c92e870b47053",
+  "input_files_verified": 10,
+  "git_bound_files_verified": 6,
+  "prepared_cases": 11,
+  "case_scopes": {
+    "owned_Git_builder_compatibility": 8,
+    "mock_checker_helpers_and_main_early_refusal": 3
+  },
+  "candidate_runs_by_reviewer": 0,
+  "scope": "Exact cached-image nonroot readonly/no-network/nohostmount/noports/no volume test domain,1CPU512MiB64PIDs128MiBtmp64MiBshm180sec. Guard preflight includes one fixed expected-unreachable literal connect, distinct from mocked checker tests.",
+  "excluded": [
+    "Actual fixed checker filesystem/network canary effects or successful main path",
+    "Collector/Gate workflow, provider, real host service or original volume",
+    "Any independent attempt before author reconciliation and parent instruction"
+  ]
+}

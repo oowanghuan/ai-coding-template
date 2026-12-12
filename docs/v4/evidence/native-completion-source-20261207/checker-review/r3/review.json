@@ -1,0 +1,48 @@
+{
+  "format": "independent-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "SOURCE_GO_LIMITED_R3_SUMMARY_CORRECTION",
+  "files": [
+    {
+      "path": "framework/quality/expense_checker.py",
+      "sha256": "803a65ce5f8136469ba84a4b610637cefe7fce8a89055897317082e14bac48db",
+      "bytes": 23615
+    },
+    {
+      "path": "tests/quality/test_expense_checker.py",
+      "sha256": "863fee560c7098d4d91956211ea9f2035f27906c753ba18e97e671de1c2f996e",
+      "bytes": 29523
+    },
+    {
+      "path": "tests/quality/fixtures/expense-cases.json",
+      "sha256": "ff1a764b547f1a0c80fe5b318d5156b2675446298cc104a8a0166da099a909ff",
+      "bytes": 1352
+    }
+  ],
+  "prepared_count": 24,
+  "tests_run": 0,
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "advisor_event": "7477743072",
+  "previous_review_sha256": "5bf23ac3e74444aecc8451cfb5ebe91491d5e82ba194d78ddbcffecb8445471d",
+  "finding": "R2 classified a sixth unverifiable outcome as observed solely because outcomes length was six; R3 requires all six statuses to be passed or failed.",
+  "expected_pairs": [
+    {
+      "first_five": "passed",
+      "last": "failed",
+      "summary": "observed",
+      "passed": 5,
+      "total": 6
+    },
+    {
+      "first_five": "passed",
+      "last": "unverifiable",
+      "summary": "incomplete",
+      "passed": 5,
+      "total": 6
+    }
+  ],
+  "runtime_admission": false,
+  "writer_stop_verified": false,
+  "store_acceptance": false
+}

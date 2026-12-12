@@ -1,0 +1,225 @@
+"""Prepared NOT_RUN; pure fake socket/forwarder tests in a future frozen harness.
+
+No listening sockets, Docker, browser, candidate framework imports or credentials.
+The independent harness must pin this file and /input/loopback-proxy.py first.
+"""
+import importlib.util
+import json
+from pathlib import Path
+import unittest
+from unittest.mock import Mock, patch, call
+
+spec = importlib.util.spec_from_file_location('fixed_proxy_under_test', '/input/loopback-proxy.py')
+proxy = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(proxy)
+CAP = 'a' * 64
+
+
+def request_bytes(action='register', extra=b'', origin=proxy.ORIGIN, capability=CAP):
+    body = json.dumps({'action': action, 'payload': {'handle': 'b' * 32, 'confirm': True}}).encode()
+    return (b'POST /api/flow HTTP/1.1\r\nHost: 127.0.0.1:18743\r\nOrigin: ' + origin.encode()
+        + b'\r\nAuthorization: Bearer ' + capability.encode() + b'\r\nContent-Type: application/json\r\n'
+        + ('Content-Length: %d\r\n' % len(body)).encode() + extra + b'\r\n' + body)
+
+
+RESPONSE = (b'HTTP/1.0 200 OK\r\nContent-Type: application/json\r\nContent-Length: 11\r\n'
+            b'Cache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nConnection: close\r\n\r\n{"ok":true}')
+
+
+class Connection:
+    def __init__(self, data, failed_send=False):
+        self.data, self.failed_send, self.sent = data, failed_send, []
+    def settimeout(self, timeout):
+        if timeout <= 0: raise AssertionError('nonpositive timeout')
+    def recv(self, size):
+        value = self.data[:size]; self.data = self.data[size:]; return value
+    def sendall(self, data):
+        if self.failed_send: raise BrokenPipeError('synthetic disconnect')
+        self.sent.append(data)
+    def __enter__(self): return self
+    def __exit__(self, *args): return False
+
+
+class ProxyTests(unittest.TestCase):
+    def relay(self, connection, fault=None):
+        value = proxy.Proxy.__new__(proxy.Proxy)
+        value.capability = CAP; value.stopped = False
+        events = []
+        value.listener = Mock()
+        value.listener.accept.return_value = (connection, ('127.0.0.1', 1))
+        def forward(wire):
+            events.append('forward')
+            if fault: raise TimeoutError('injected forwarding deadline')
+            return RESPONSE
+        value.forward = forward
+        value.begin = lambda action, sha: events.append(('intent', action, sha))
+        value.delivered = lambda: events.append('transport-delivered')
+        value.uncertain = lambda: events.append('unknown')
+        return value, events
+
+    def test_time_wait_reuse_only_and_active_listener_conflict_closes_without_fallback(self):
+        listener = Mock()
+        callbacks = dict(forward=Mock(), begin=Mock(), delivered=Mock(), uncertain=Mock())
+        with patch.object(proxy.socket, 'socket', return_value=listener) as create:
+            instance = proxy.Proxy(capability=CAP, **callbacks)
+        create.assert_called_once_with(proxy.socket.AF_INET, proxy.socket.SOCK_STREAM)
+        listener.setsockopt.assert_called_once_with(proxy.socket.SOL_SOCKET, proxy.socket.SO_REUSEADDR, 1)
+        self.assertEqual(listener.method_calls[:3], [
+            call.setsockopt(proxy.socket.SOL_SOCKET, proxy.socket.SO_REUSEADDR, 1),
+            call.bind(('127.0.0.1', 18743)), call.listen(8)])
+        instance.close()
+        conflicting = Mock()
+        conflicting.bind.side_effect = OSError('injected active listener conflict')
+        with patch.object(proxy.socket, 'socket', return_value=conflicting) as create:
+            with self.assertRaises(OSError): proxy.Proxy(capability=CAP, **callbacks)
+        create.assert_called_once_with(proxy.socket.AF_INET, proxy.socket.SOCK_STREAM)
+        conflicting.setsockopt.assert_called_once_with(proxy.socket.SOL_SOCKET, proxy.socket.SO_REUSEADDR, 1)
+        conflicting.bind.assert_called_once_with(('127.0.0.1', 18743))
+        conflicting.listen.assert_not_called()
+        conflicting.close.assert_called_once()
+
+    def test_exact_origin_capability_and_body_are_forwarded_without_new_route(self):
+        wire, action, fingerprint = proxy.request(Connection(request_bytes()), CAP)
+        self.assertEqual(action, 'register')
+        self.assertEqual(len(fingerprint), 64)
+        self.assertIn(b'origin: http://127.0.0.1:18743\r\n', wire)
+        self.assertIn(('authorization: Bearer ' + CAP + '\r\n').encode(), wire)
+        self.assertTrue(wire.startswith(b'POST /api/flow HTTP/1.0\r\n'))
+        self.assertIn(b'Connection: close\r\n', wire)
+
+    def test_unrelated_localhost_cookies_and_proxy_credentials_never_cross_boundary(self):
+        wire, _, _ = proxy.request(Connection(request_bytes(extra=
+            b'Cookie: unrelated=private\r\nProxy-Authorization: Basic private\r\nReferer: http://private.invalid/\r\n')), CAP)
+        self.assertNotIn(b'private', wire)
+        self.assertNotIn(b'cookie:', wire)
+        self.assertNotIn(b'proxy-authorization:', wire)
+
+    def test_foreign_null_origin_wrong_capability_and_duplicate_headers_rejected(self):
+        for wire in (request_bytes(origin='null'), request_bytes(origin='http://127.0.0.1:18744'),
+                     request_bytes(capability='c' * 64), request_bytes(extra=b'Content-Length: 0\r\n'),
+                     request_bytes(extra=b'Transfer-Encoding: chunked\r\n')):
+            with self.subTest(case=wire[:4]), self.assertRaises(ValueError):
+                proxy.request(Connection(wire), CAP)
+
+    def test_arbitrary_routes_and_oversized_bodies_are_rejected(self):
+        for wire in (b'GET /credentials HTTP/1.1\r\nHost: 127.0.0.1:18743\r\n\r\n',
+            b'POST /api/flow HTTP/1.1\r\nHost: 127.0.0.1:18743\r\nContent-Length: 131073\r\n\r\n'):
+            with self.assertRaises(ValueError): proxy.request(Connection(wire), CAP)
+
+    def test_response_rejects_cookie_redirect_duplicate_and_body_mismatch(self):
+        self.assertEqual(proxy.response(RESPONSE), RESPONSE)
+        for extra in (b'Set-Cookie: session=never\r\n', b'Location: http://example.invalid/\r\n',
+                      b'Content-Length: 11\r\n'):
+            bad = RESPONSE.replace(b'\r\n\r\n', b'\r\n' + extra + b'\r\n')
+            with self.assertRaises(ValueError): proxy.response(bad)
+        with self.assertRaises(ValueError): proxy.response(RESPONSE + b'!')
+
+    def test_intent_precedes_forward_and_delivery_is_transport_only(self):
+        connection = Connection(request_bytes())
+        value, events = self.relay(connection)
+        value.serve_once()
+        self.assertEqual(events[0][:2], ('intent', 'register'))
+        self.assertEqual(events[1:], ['forward', 'transport-delivered'])
+        self.assertEqual(connection.sent, [RESPONSE])
+        self.assertFalse(value.stopped)
+
+    def test_forward_timeout_preserves_unknown_and_never_retries(self):
+        value, events = self.relay(Connection(request_bytes()), fault=True)
+        value.serve_once(); value.serve_once()
+        self.assertTrue(value.stopped)
+        self.assertEqual(events[1:], ['forward', 'unknown'])
+        value.listener.accept.assert_called_once()
+
+    def test_post_forward_browser_disconnect_preserves_unknown(self):
+        value, events = self.relay(Connection(request_bytes(), failed_send=True))
+        value.serve_once()
+        self.assertTrue(value.stopped)
+        self.assertEqual(events[1:], ['forward', 'unknown'])
+        self.assertNotIn('transport-delivered', events)
+
+    def test_read_only_disconnect_does_not_claim_mutation_or_poison_next_request(self):
+        value, events = self.relay(Connection(request_bytes(action='status'), failed_send=True))
+        value.serve_once()
+        self.assertEqual(events, ['forward'])
+        self.assertFalse(value.stopped)
+
+
+    def resource_request(self, payload, **headers):
+        original = request_bytes(action='resource-status', **headers)
+        head, old_body = original.split(b'\r\n\r\n', 1)
+        body = json.dumps({'action': 'resource-status', 'payload': payload}).encode()
+        head = head.replace(('Content-Length: %d' % len(old_body)).encode(),
+                            ('Content-Length: %d' % len(body)).encode())
+        return head + b'\r\n\r\n' + body
+
+    def test_resource_status_empty_payload_is_forwarded_as_read_only(self):
+        original = self.resource_request({})
+        wire, action, fingerprint = proxy.request(Connection(original), CAP)
+        self.assertEqual(action, 'resource-status')
+        self.assertEqual(wire.split(b'\r\n\r\n', 1)[1], original.split(b'\r\n\r\n', 1)[1])
+        self.assertEqual(fingerprint, proxy.hashlib.sha256(original.split(b'\r\n\r\n', 1)[1]).hexdigest())
+        connection = Connection(original)
+        value, events = self.relay(connection)
+        value.serve_once()
+        self.assertEqual(events, ['forward'])
+        self.assertEqual(connection.sent, [RESPONSE])
+        self.assertFalse(value.stopped)
+
+    def test_resource_status_rejects_nonempty_or_nondict_payload_before_forward(self):
+        for payload in ({'handle': 'b' * 32}, {'path': '/private'}, {'actor': 'owner'},
+                        {'confirm': True}, {'command': 'never'}, [], None, False, ''):
+            with self.subTest(payload=payload):
+                connection = Connection(self.resource_request(payload))
+                value, events = self.relay(connection)
+                value.serve_once()
+                self.assertEqual(events, [])
+                self.assertTrue(connection.sent[0].startswith(b'HTTP/1.0 400 '))
+                self.assertFalse(value.stopped)
+
+    def test_resource_status_keeps_origin_capability_and_framing_guards(self):
+        for headers in ({'origin': 'null'}, {'origin': 'http://127.0.0.1:18744'},
+                        {'capability': 'c' * 64}, {'extra': b'Content-Length: 0\r\n'}):
+            with self.subTest(headers=list(headers)):
+                value, events = self.relay(Connection(self.resource_request({}, **headers)))
+                value.serve_once()
+                self.assertEqual(events, [])
+                self.assertFalse(value.stopped)
+
+    def test_resource_status_forward_failure_does_not_set_or_clear_mutation_unknown(self):
+        value, events = self.relay(Connection(self.resource_request({})), fault=True)
+        value.begin = Mock(); value.delivered = Mock(); value.uncertain = Mock()
+        value.serve_once()
+        self.assertEqual(events, ['forward'])
+        self.assertFalse(value.stopped)
+        value.begin.assert_not_called(); value.delivered.assert_not_called(); value.uncertain.assert_not_called()
+        # A later explicit read is separate input, never an automatic retry.
+        next_connection = Connection(self.resource_request({}))
+        value.listener.accept.return_value = (next_connection, ('127.0.0.1', 1))
+        value.forward = lambda wire: RESPONSE
+        value.serve_once()
+        self.assertEqual(next_connection.sent, [RESPONSE])
+        value.begin.assert_not_called(); value.delivered.assert_not_called(); value.uncertain.assert_not_called()
+
+    def test_resource_status_response_loss_does_not_set_or_clear_mutation_unknown(self):
+        value, events = self.relay(Connection(self.resource_request({}), failed_send=True))
+        value.begin = Mock(); value.delivered = Mock(); value.uncertain = Mock()
+        value.serve_once()
+        self.assertEqual(events, ['forward'])
+        self.assertFalse(value.stopped)
+        value.begin.assert_not_called(); value.delivered.assert_not_called(); value.uncertain.assert_not_called()
+
+    def test_resource_status_cannot_unlock_original_mutation_unknown(self):
+        value, events = self.relay(Connection(request_bytes()), fault=True)
+        value.serve_once()
+        self.assertTrue(value.stopped)
+        original_events = list(events)
+        value.listener.accept.return_value = (Connection(self.resource_request({})), ('127.0.0.1', 1))
+        value.serve_once()
+        self.assertEqual(events, original_events)
+        self.assertTrue(value.stopped)
+        value.listener.accept.assert_called_once()
+
+
+
+if __name__ == '__main__':
+    unittest.main()

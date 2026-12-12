@@ -1,0 +1,46 @@
+{
+  "conclusion": "LIMITED_AUTHOR_RUNTIME_PASS",
+  "product_commit": "47da35c9dfe0751b5789b435dbd2a78f25767e51",
+  "controller_sha256": "6fc578567f1467b8c59f0d8b50eca9ceb4a4e15e20cbe9ce1773e7655901ea9f",
+  "manifest_sha256": "f1ca7e865dc102d56406c6204c4f20ef1db380c710d5eb6b86fb28907501afa4",
+  "state": "tests_observed",
+  "started_at": "2026-12-06T21:28:09.885040+00:00",
+  "finished_at": "2026-12-06T21:28:12.479550+00:00",
+  "preflight_count": 39,
+  "preflight_all_passed": true,
+  "unit_tests": {
+    "run": 19,
+    "passed": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cli_cases": {
+    "run": 3,
+    "passed": 3
+  },
+  "harness_elapsed_seconds": 0.126,
+  "input_hashes_unchanged": true,
+  "seed_never_started_observed": true,
+  "boundary_inspect_passed": true,
+  "inner_cleanup_confirmed": true,
+  "outer_cleanup_confirmed": true,
+  "cleanup": {
+    "v4-worker-setup-20261207-author-r2": {
+      "cid": "fc017275d3c709368b28c669c77a7e49e0561367e7f725f0ddb04df3b87788d5",
+      "stopped": true,
+      "removed": true
+    },
+    "v4-worker-setup-20261207-author-r2-input": {
+      "cid": "825e195c162b652bcefe44a33a848beb64fc69d7e57a00c02def6ac9caa14165",
+      "stopped": true,
+      "removed": true
+    },
+    "derived_image": {
+      "image": "sha256:113765b3d849c8982c0d46f33b8626e699e3145ec4e76409ebb0e0e31375432b",
+      "removed": true
+    }
+  },
+  "raw_journal_sha256": "0ece6ef68e220433a6ec665fc25720ed69e2c2d5bc31af0736b45ef218058494",
+  "scope": "Container-only unit/CLI validation, not installation, Ubuntu-host or Worker admission"
+}

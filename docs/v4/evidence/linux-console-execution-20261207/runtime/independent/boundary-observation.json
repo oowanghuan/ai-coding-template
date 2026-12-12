@@ -1,0 +1,57 @@
+{
+  "raw_inspect_sha256": "80cd812bce38d62bf3748b34445d6ec780e9638726910f2f49bf0e1dd33d9819",
+  "User": "65534:65534",
+  "Env": [
+    "PYTHONNOUSERSITE=1",
+    "PATH=/usr/bin:/bin",
+    "TMPDIR=/tmp",
+    "LANG=C.UTF-8",
+    "LC_ALL=C.UTF-8",
+    "HOSTNAME=v4-linux-execution",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "HOME=/tmp/home",
+    "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright",
+    "PYTHONUNBUFFERED=1"
+  ],
+  "Entrypoint": [
+    "/usr/bin/python3"
+  ],
+  "Cmd": [
+    "-I",
+    "-B",
+    "/input/container-preflight.py",
+    "2beb173c6c00eac922c34b9d59051047077bd7a4b60072feae0da2ecb2c755d3"
+  ],
+  "Mounts": [],
+  "HostConfig": {
+    "NetworkMode": "none",
+    "ReadonlyRootfs": true,
+    "Privileged": false,
+    "PidMode": "",
+    "IpcMode": "private",
+    "CapAdd": null,
+    "CapDrop": [
+      "ALL"
+    ],
+    "SecurityOpt": [
+      "no-new-privileges:true"
+    ],
+    "PidsLimit": 64,
+    "Memory": 536870912,
+    "MemorySwap": 536870912,
+    "NanoCpus": 1000000000,
+    "ShmSize": 67108864,
+    "PortBindings": {},
+    "Devices": [],
+    "DeviceRequests": null,
+    "Binds": null,
+    "VolumesFrom": null,
+    "Tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=128m,mode=1777"
+    },
+    "RestartPolicy": {
+      "Name": "no",
+      "MaximumRetryCount": 0
+    }
+  }
+}

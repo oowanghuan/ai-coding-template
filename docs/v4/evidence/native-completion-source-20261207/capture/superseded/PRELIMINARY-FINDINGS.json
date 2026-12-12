@@ -1,0 +1,42 @@
+{
+  "format": "native-capture-preliminary-review/1",
+  "status": "DRAFT_NOT_FINAL_GO",
+  "reviewer": "/root/independent_issue15",
+  "observed_working_tree_hashes": {
+    "framework/lite/native_capture.py": "a53380928c2c97318c0b1d3a85bf770b74ffc6798c49c3304b1844378a62fba4",
+    "framework/lite/console_native.py": "4e52658d09311b93d2ff322a5a23f16e2e8a507a66d7422459a6bd690df8261d",
+    "framework/lite/console_bootstrap.py": "f30361358bd5ff3ea60386cdab741c8ebea461324626dc5cb514d4e761b5ee8e",
+    "framework/lite/console_native_app.py": "14b58ae265df600c8af45f4b5db46c7f9ab3029eec4b81423c0e8133723ec019",
+    "tests/console/test_native_capture.py": "66484ca5efefc64fbd0b60950e388e89baad727b066b91513fe51c4cfb5eab81"
+  },
+  "history": [
+    {
+      "id": "CAPTURE-P1",
+      "finding": "Second source read not rebound to persisted request before preservation",
+      "current_source": "_bind_source immediately before preserve now compares observation/descriptor/logs/domain/original pins; final exact review pending"
+    },
+    {
+      "id": "CAPTURE-P2",
+      "finding": "Export root overlaps protected invocation/reservation/domain roots",
+      "current_source": "Explicit equality/ancestry rejection added; final exact review pending"
+    }
+  ],
+  "open_feedback": [
+    {
+      "id": "CAPTURE-P3",
+      "finding": "After final result persistence failure, _save leaves result in memory and _blocked true; capture_inputs replay branch precedes blocked guard. Actual Bootstrap outer failed guard mitigates, component should not report that in-memory result as confirmed.",
+      "requested": "Reject blocked replay and test final-result-persistence failure."
+    },
+    {
+      "id": "CAPTURE-T1",
+      "finding": "Journal fixture mocks _shape, with no visible actual persisted observation validator roundtrip.",
+      "requested": "Roundtrip actual materialized request/result/spec and changed binding negatives."
+    },
+    {
+      "id": "CAPTURE-T2",
+      "finding": "Expiry test patches store.now while preservation/commit handoff.now remains fixed old AT.",
+      "requested": "Exercise actual relevant expiry clock or narrow claim/name."
+    }
+  ],
+  "execution": "No candidate imports, tests, native process, checker, SSH, daemon or service effects. Draft hashes are observations, not author freeze."
+}

@@ -1,0 +1,113 @@
+{
+  "implementation": "d861bae5bd9860c874a18f8d6e90529b82c0ec8a",
+  "inputs": [
+    {
+      "revision": "d861bae5bd9860c874a18f8d6e90529b82c0ec8a",
+      "file": "apps/resource-console/delivery-facts.js",
+      "sha256": "d326e554414278a8716c8ec6bb103a2ba6332aa78056706eadcb9765e4266764"
+    },
+    {
+      "revision": "d861bae5bd9860c874a18f8d6e90529b82c0ec8a",
+      "file": "apps/resource-console/delivery-snapshot.js",
+      "sha256": "42d55e63a9e5bd65134271608796cd1806a45add601d4fbb7dad723fad4fbd71"
+    },
+    {
+      "revision": "d861bae5bd9860c874a18f8d6e90529b82c0ec8a",
+      "file": "apps/resource-console/delivery.css",
+      "sha256": "758ccfa528db41b4afe406d73f4b0965b2593d768cd969b55d1685a94bfcfb4a"
+    },
+    {
+      "revision": "d861bae5bd9860c874a18f8d6e90529b82c0ec8a",
+      "file": "apps/resource-console/delivery.html",
+      "sha256": "ab72e8aa05cfc43a115325581b2fc197ddf651321ac0849dc605548170d5be8e"
+    },
+    {
+      "revision": "d861bae5bd9860c874a18f8d6e90529b82c0ec8a",
+      "file": "apps/resource-console/delivery.js",
+      "sha256": "2287d5b53a54e9a3e68757cbf647087f77f4c464efded4288190b5d79bea8f7c"
+    },
+    {
+      "revision": "d861bae5bd9860c874a18f8d6e90529b82c0ec8a",
+      "file": "apps/resource-console/delivery-preview.js",
+      "sha256": "4e2c367e795edfcc83a75753dd6e838726e848831c34426e5caee3e8b37ec392"
+    },
+    {
+      "revision": "d861bae5bd9860c874a18f8d6e90529b82c0ec8a",
+      "file": "apps/resource-console/management-model.js",
+      "sha256": "8331e3d2bf60613b9b2ec9ef0f219c016c4b26d982d4650af77e148d3096f20a"
+    },
+    {
+      "revision": "d861bae5bd9860c874a18f8d6e90529b82c0ec8a",
+      "file": "apps/resource-console/management-proposal.js",
+      "sha256": "23c5e5f280c268edb69b7fd3ab84fa7417dba6b8fd2130ef2bd38125dee08797"
+    }
+  ],
+  "ledger": {
+    "revision": "b772ac53328d175486ff0c9da8f7bb6122fed9cd",
+    "file": "docs/v4/V4_WORK_PACKAGES.md",
+    "sha256": "6755486c6dd9098eef9285fcc58ea9acb39d25dbdbc6c7e5af649b12490f36dc"
+  },
+  "excerpt": {
+    "sha256": "16f5f10264dde96c00815d867ad753c8574b4fa79d0d6f8e0ee21dd325066942",
+    "bytes": 95771,
+    "revision": "b772ac53328d175486ff0c9da8f7bb6122fed9cd",
+    "observed_at": "2026-12-12T12:57:33.183+00:00"
+  },
+  "snapshot_json_sha256": "ddfa21124a2434b30683a4fcbb269a68cbf6f94a3062ffd11c4fb29e8000fea6",
+  "task_count": 32,
+  "direct_dependencies": 26,
+  "task_basis": "036722dccf3e93396b2d6e50107923bef2fc8dc3f53a94d51c4a723370eefce5",
+  "evidence_reference_count": 381,
+  "distinct_references": 190,
+  "reference_check": "Paths at the pinned revision or project Issue URL format only. No external navigation.",
+  "requirements": {
+    "revision": "b772ac53328d175486ff0c9da8f7bb6122fed9cd",
+    "file": "docs/v4/evidence/od14-resume-20261212/requirement-events.json",
+    "sha256": "c73f9102cdcdf49f7383de6148c8356ce31ecdb60359c18e9548a9ff4b2eefd6"
+  },
+  "requirement_comments": [
+    7525468467,
+    7650072478,
+    7650255773,
+    7650856114,
+    7650984756,
+    7650994371,
+    7651077327,
+    7651476020,
+    7651733927,
+    7651742020,
+    7651751650
+  ],
+  "version_bindings": [
+    {
+      "implementation": "5f0307a7184ef8fddde9bcc9c22ab83ccb6da660",
+      "review_subject": "4effb8737f43719d4ac7e34975230fc6c5f65d21",
+      "request": 7650255773,
+      "response": 7650984756,
+      "compared_assets": 1,
+      "independent_decision": "GO_EXACT_OD14_SYNTHETIC_TEAM_WALKTHROUGH"
+    },
+    {
+      "implementation": "e0a7492344cc2670f99185ec6a18a417b23cf1f9",
+      "review_subject": "7e79700d99e7b44e29630edfa4ed83806477fe8f",
+      "request": 7651476020,
+      "response": 7651742020,
+      "compared_assets": 1,
+      "independent_decision": "GO_EXACT_OD14_SIMULATED_RESOURCE_TRACE"
+    },
+    {
+      "implementation": "ad8bac8d2c7e7a8d7e6c0de4d0a7429db7b86578",
+      "review_subject": "471ed859d99486eb7dbac0fce1f080f98bf5b161",
+      "request": 7651077327,
+      "response": 7651733927,
+      "compared_assets": 6,
+      "independent_decision": "GO_EXACT_OD14_READONLY_GOAL_PLAN"
+    }
+  ],
+  "constraints": [
+    "Immutable public ledger plus original requirement evidence. No imported state, live Worker binding or Owner acceptance.",
+    "The unchanged proposal model checks the original observation time when creating a preview. No timer revokes an already visible comparison.",
+    "The three types are suggestions for manual review. Observability and scope require human judgment. There is no automated validation of natural-language acceptance criteria.",
+    "Execution and registration authority unchanged. Original attention16 NOT_RUN and unmet Store behavior unchanged."
+  ]
+}

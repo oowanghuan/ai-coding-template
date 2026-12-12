@@ -1,0 +1,7 @@
+74 fixed diagnostic methods, prepared NOT_RUN
+
+Original 71 selectors/assertions remain; three HostDiagnosticTests cover fixed CLI-only logging, unchanged limits/embeddings and prior-wire closure positive/corruption/partial/group-still-present refusal using explicit fake reads. All sockets/processes/fork/exec/rlimits/signals/threads remain behind the same 11 failing mock backstops; only owned temporary regular files are used by suites. No candidate host import or tests during assembly. The outer container remains exact cached image, 1 CPU/512 MiB/64 PIDs/read-only root/no network/no host mount/no port/nonroot, identical 180-second boundary and cleanup. This is not the actual Ubuntu scope.
+
+The 21 payload files retain original six product policy files and 118 exact dependency observations. Private empty docker-config contains only config.json bytes {} newline; cli-home is empty. Original author/independent slots and all 71-case results are untouched; only these new fixed slots may be run after independent exact review. All old source/failure/admission windows remain immutable.
+
+Reviewed command form: /usr/bin/env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin HOME=<ACCOUNT_HOME> LANG=C /usr/bin/python3 -I -B -S <ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-tool-entry-host-diagnostic-validation/run-tests.py author (or independent only for separately reviewed role). No command was executed in this preparation.

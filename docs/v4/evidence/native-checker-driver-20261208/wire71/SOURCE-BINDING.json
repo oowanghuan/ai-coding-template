@@ -1,0 +1,131 @@
+{
+  "candidate_executed": false,
+  "copied_policy_files": {
+    "source/framework/adapters/__init__.py": "21092ba6faff3e8eec72838825c0e5c34e4937d284190429cec5ab9af592bc2a",
+    "source/framework/adapters/entries.py": "3dd40fc0261568c798a0ce6f2fb65a03c84e5fdd99ea25e39e36a8409856e855",
+    "source/framework/adapters/native_cgroup.py": "a717075babb57bef2bf73bb204a762b3cbaf788d6788a7d479ef85669f881d8d",
+    "source/framework/adapters/registry.py": "75023687943b7b86fbf979ea6b4c08a230f96b193892728c74e1265af4382ce6",
+    "source/framework/adapters/results.py": "8c9bf0774369c187a5d02ca53d7764760f9a067cb61599088293b7bc9805f534",
+    "source/framework/adapters/runspec.py": "5e799b9601d12b4a57f038b9afaae71a9fc44ac51394e1417c13bdbe130c5a96"
+  },
+  "dependency_contract": {
+    "bytes": 14257,
+    "sha256": "058a1336e3e2dec668b59f7a6c35d0b892bf7ef69eba6199c9124fdce299530d"
+  },
+  "expected_tests": [
+    "test_canary.NoModelCanaryTests.test_barrier_timeout_never_reads",
+    "test_canary.NoModelCanaryTests.test_child_regular_output_hard_limit_and_signal_are_fixed",
+    "test_canary.NoModelCanaryTests.test_cli_rejects_missing_or_arbitrary_parameters_before_effects",
+    "test_canary.NoModelCanaryTests.test_dbus_requires_actual_connect_denial_not_success_or_timeout",
+    "test_canary.NoModelCanaryTests.test_denied_open_never_writes_parent_or_peer",
+    "test_canary.NoModelCanaryTests.test_embedded_probe_is_exact_separate_original_bytes",
+    "test_canary.NoModelCanaryTests.test_exact_release_requires_full_frame_and_eof",
+    "test_canary.NoModelCanaryTests.test_export_preserves_exact_fixed_raw_bytes_and_missing_records",
+    "test_canary.NoModelCanaryTests.test_original_policy_features_and_exec_entry_preserved_with_explicit_local_provider_delta",
+    "test_canary.NoModelCanaryTests.test_parent_eof_and_extra_release_bytes_never_execute",
+    "test_canary.NoModelCanaryTests.test_release_refuses_expiry_or_stop_after_intent",
+    "test_canary.NoModelCanaryTests.test_slow_release_intent_never_releases_after_ordinary_deadline",
+    "test_canary.NoModelCanaryTests.test_socket_creation_failure_is_not_connect_denial",
+    "test_canary.NoModelCanaryTests.test_source_reader_rejects_links_and_exclusive_write_retains_original",
+    "test_canary.NoModelCanaryTests.test_unrelated_open_error_is_not_isolation_success",
+    "test_canary.UserServiceCanaryTests.test_embedded_controller_exact_source_and_original_failure_pins",
+    "test_canary.UserServiceCanaryTests.test_expired_or_stopped_manager_never_starts_ordinary_effect",
+    "test_canary.UserServiceCanaryTests.test_fixed_service_has_all_descendants_below_unit_and_no_scope_migration",
+    "test_canary.UserServiceCanaryTests.test_main_exit_is_not_unit_absence_or_terminal_proof",
+    "test_canary.UserServiceCanaryTests.test_requested_properties_are_not_substitute_for_actual_show",
+    "test_canary.UserServiceCanaryTests.test_service_trampoline_replaces_environment_and_does_not_receive_manager_bus",
+    "test_canary.UserServiceCanaryTests.test_unit_layout_rejects_other_internal_process_before_any_write",
+    "test_canary.UserServiceCanaryTests.test_unit_properties_reject_duplicate_and_unselected_fields",
+    "test_canary.ClientOutputBoundsTests.test_actual_preexec_hooks_set_distinct_hard_limits_and_default_signal",
+    "test_canary.ClientOutputBoundsTests.test_at_hard_limit_retains_all_bounded_bytes_but_never_complete",
+    "test_canary.ClientOutputBoundsTests.test_fixed_command_captures_both_original_streams_and_completed_hashes",
+    "test_canary.ClientOutputBoundsTests.test_one_stream_read_failure_does_not_discard_other_original_bytes",
+    "test_canary.ClientOutputBoundsTests.test_spawn_failure_retains_original_empty_files_and_unknown",
+    "test_canary.ClientOutputBoundsTests.test_timeout_retains_partial_bytes_and_only_kills_original_client",
+    "test_canary.ClientOutputBoundsTests.test_unlisted_client_command_is_rejected_before_any_file_or_process",
+    "test_canary.ToolEntryDeltaTests.test_embedded_mock_is_exact_and_no_arbitrary_tool_command",
+    "test_canary.ToolEntryDeltaTests.test_invalid_admission_template_has_no_runtime_window",
+    "test_canary.ToolEntryDeltaTests.test_missing_and_partial_probe_is_preserved_as_missing_not_success",
+    "test_canary.ToolEntryDeltaTests.test_network_creation_failure_never_counts_as_connect",
+    "test_canary.ToolEntryDeltaTests.test_network_requires_actual_unreachable_not_timeout_or_eperm",
+    "test_canary.ToolEntryDeltaTests.test_new_root_unit_and_local_home_do_not_reuse_prior_slots",
+    "test_canary.ToolEntryReviewR2Tests.test_code_mode_host_pin_is_exact_and_drift_refused_before_config_checks",
+    "test_canary.ToolEntryReviewR2Tests.test_ordinary_deadline_clips_original_expiry_without_extending_cleanup",
+    "test_canary.ToolEntryEnvironmentR2Tests.test_exact_official_runtime_injections_and_bounded_shell_entries",
+    "test_canary.ToolEntryEnvironmentR2Tests.test_missing_changed_unknown_environment_never_exports_arbitrary_values",
+    "test_canary.ToolEntryEnvironmentR2Tests.test_old_sandbox_six_variable_shape_is_not_exec_runtime_contract",
+    "test_canary.CorrectedOutputAndTerminalTests.test_different_generation_or_existing_group_cannot_be_adopted_as_terminal",
+    "test_canary.CorrectedOutputAndTerminalTests.test_exact_64k_prefix_with_eof_is_complete_without_global_fsize_change",
+    "test_canary.CorrectedOutputAndTerminalTests.test_inherited_service_limit_must_match_without_raising_or_lowering_it",
+    "test_canary.CorrectedOutputAndTerminalTests.test_pipe_eagain_is_not_eof_or_complete",
+    "test_canary.CorrectedOutputAndTerminalTests.test_pipe_prefix_is_bounded_and_overflow_never_claims_complete",
+    "test_canary.CorrectedOutputAndTerminalTests.test_same_generation_failed_and_absent_group_is_terminal_not_unit_absence",
+    "test_mock_responses.FixedResponseTests.test_code_mode_uses_advertised_namespace_and_callback",
+    "test_mock_responses.FixedResponseTests.test_credentials_chunked_duplicate_header_and_other_route_refused",
+    "test_mock_responses.FixedResponseTests.test_direct_uses_only_original_advertised_function_and_fixed_command",
+    "test_mock_responses.FixedResponseTests.test_duplicate_json_and_nonfinite_input_refused",
+    "test_mock_responses.FixedResponseTests.test_missing_duplicate_wrong_namespace_and_wrong_kind_refused",
+    "test_mock_responses.FixedResponseTests.test_mixed_advertisement_selects_existing_exec_without_changing_tools",
+    "test_mock_responses.FixedResponseTests.test_original_absolute_deadline_cannot_be_renewed_by_chunks",
+    "test_mock_responses.FixedResponseTests.test_partial_body_eof_and_oversize_header_refused",
+    "test_mock_responses.FixedResponseTests.test_receive_preserves_original_body_split_across_chunks",
+    "test_mock_responses.FixedResponseTests.test_second_response_requires_original_call_output_and_same_model_tools",
+    "test_mock_responses.ProtocolDiagnosticTests.test_compression_and_credentials_remain_refused_with_fixed_codes",
+    "test_mock_responses.ProtocolDiagnosticTests.test_get_catalog_is_classified_without_header_or_body_export",
+    "test_mock_responses.ProtocolDiagnosticTests.test_partial_header_and_body_are_distinct_without_retaining_raw",
+    "test_mock_responses.LiteWireTests.test_additional_role_fields_id_and_catalog_shape_are_strict",
+    "test_mock_responses.LiteWireTests.test_catalog_sources_mutually_exclusive_even_when_top_empty",
+    "test_mock_responses.LiteWireTests.test_diagnostic_contains_only_type_count_and_fixed_enums",
+    "test_mock_responses.LiteWireTests.test_duplicate_or_wrong_type_exec_in_lite_still_refused",
+    "test_mock_responses.LiteWireTests.test_invalid_json_and_nonobject_body_have_fixed_reason_without_raw",
+    "test_mock_responses.LiteWireTests.test_lite_optional_id_and_null_or_missing_top_tools",
+    "test_mock_responses.LiteWireTests.test_lite_second_catalog_nonselected_members_and_model_cannot_drift",
+    "test_mock_responses.LiteWireTests.test_lite_second_response_original_output_and_source_are_required",
+    "test_mock_responses.LiteWireTests.test_original_lite_custom_exec_uses_code_mode_and_complete_catalog_pin",
+    "test_mock_responses.LiteWireTests.test_original_lite_direct_namespace_without_forcing_model_or_feature",
+    "test_mock_responses.LiteWireTests.test_zero_or_multiple_additional_items_cannot_select_arbitrary_catalog"
+  ],
+  "format": "native-tool-entry-wire-validation-source/1",
+  "host_candidate_imported": false,
+  "method_count": 71,
+  "previous_package": {
+    "bytes": 3205,
+    "sha256": "d383b7873e6ec6bcfad00eac423a6af80205fe9bf9c32e3e5108d21518464236"
+  },
+  "scope": "pure mock syscall/process/network/backstops and owned temporary files only; real outer Docker after review",
+  "source": {
+    "canary-probe.py": {
+      "bytes": 7312,
+      "sha256": "b6b9160637d8e2bf6b2906528462187e93c1d526f1f691cde7bf9fbc23b6fbbd"
+    },
+    "canary.py": {
+      "bytes": 64435,
+      "sha256": "34ea6fdba552ff4c42bc693a143ff420c1773df9aeb6b90d2021563541f5802c"
+    },
+    "mock_responses.py": {
+      "bytes": 14755,
+      "sha256": "acbf2561c535608f0bc09d13135c1cd4bc2a862236b5fd60ef30fb8e0c9cb63f"
+    },
+    "remote-manager.py": {
+      "bytes": 118433,
+      "sha256": "ad85e29948e2e86abcf67029a7af1e1e4700d7afb446265653a6b3c73414f395"
+    },
+    "run-service-canary.py": {
+      "bytes": 7932,
+      "sha256": "f663af262e9375aa7b21f2dcd9f487b14ad0120e3f1e48041712de5c457aa9d3"
+    },
+    "test_canary.py": {
+      "bytes": 30335,
+      "sha256": "e4fa66800c056dfe098f1ad02edf06fd350a7d93c7d07ecfeb49ced2122960aa"
+    },
+    "test_mock_responses.py": {
+      "bytes": 13679,
+      "sha256": "63fc176e6d1f61d8174b1037725cf3235b189c9e979193ea74e2ca46f760c3a7"
+    }
+  },
+  "source_manifest": {
+    "bytes": 12090,
+    "sha256": "c9b14dacf983d57f14ac1a62e9f87bb1190850ed233ae4d31cbc70807ae79c7f"
+  },
+  "source_root": "<ACCOUNT_HOME>/.codex/v4-project-lead/wp303-evidence/native-console-bridge-20261207/native-admission-preparation/native-tool-entry-wire-canary-source"
+}

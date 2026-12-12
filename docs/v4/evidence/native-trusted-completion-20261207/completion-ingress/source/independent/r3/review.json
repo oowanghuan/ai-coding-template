@@ -1,0 +1,42 @@
+{
+  "format": "v4-independent-source-review/1",
+  "reviewer": "/root/independent_issue15",
+  "decision": "GO_SOURCE_ONLY",
+  "source_manifest_sha256": "fd653e65c28d9c3ca69a57f58cf318fce4752a6bb2d0e767652f06c62640016d",
+  "base_commit": "33b60f8e835d1ccfece5a787f1c963e6d5dd82d6",
+  "files": {
+    "framework/lite/console_native.py": {
+      "sha256": "05c2af53ea7e77fc16a3df6c03d47dfab8bc8aec5847e299f08cd4f11e2cdec9",
+      "size": 37277
+    },
+    "framework/lite/console_bootstrap.py": {
+      "sha256": "4f11936a227289b767ef5eb7caa417c41cf77a8b08752b84fc85ef2cb5514b4c",
+      "size": 35965
+    },
+    "framework/lite/console_native_app.py": {
+      "sha256": "a2760d7e0e1839b80d9e17e679c3fc810ace349bc85bb0052bed0895c9d51138",
+      "size": 5337
+    },
+    "framework/lite/native_console.py": {
+      "sha256": "c11e67a3a7ff2b51d2f8a737a5d3ce1fd7541a14d1ea978cde2f48ecc718a668",
+      "size": 5998
+    },
+    "framework/lite/native_user_service.py": {
+      "sha256": "c64c22e5f5f96fc18a089106055a54444a54291e4ebd560c3118e8785072502a",
+      "size": 14627
+    },
+    "tests/console/test_native_completion_ingress.py": {
+      "sha256": "36dfb07133b1bc6447a2851e27bd4a4cdfcd608dd6cc17fd847793817ce41589",
+      "size": 11176
+    }
+  },
+  "prepared_methods": 12,
+  "executed_methods": 0,
+  "candidate_imported": false,
+  "closed_finding": "INGRESS-OBSERVED-TIME",
+  "delta": "Compare latest state with original state and separately require no latest consistency_errors. No authority/expiry/pending/executor guard relaxed.",
+  "test_evidence": "Prepared deterministic timestamp-only change accepted; actual original Store.change heartbeat revision drift rejected before completion provenance write.",
+  "historical_review_preserved": true,
+  "old_54_package_not_admitted": true,
+  "remaining": "New exact frozen 56-method package input/controller/domain review before any candidate run; real strong observer/protected checker/native admission remains separate."
+}

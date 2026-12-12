@@ -31,8 +31,100 @@ Reclaiming a stopped/released workspace allocates a new token and new directory.
 This initial API deliberately has no generic JSON overwrite endpoint. Import an
 explicitly reviewed snapshot, then register/claim/start/heartbeat/release/revoke.
 Changing live task definitions or authorizations needs a reviewed migration, not
-hand edits to the aggregate. Full PMO/task editing and provider adapters are later
-packages. An installed bootstrap project is therefore not automatically runnable.
+hand edits to the aggregate. The bounded document-task entry below adds one
+explicit grant without introducing a general snapshot editor. An installed
+bootstrap project is still not automatically runnable.
+
+## Confirm a registered document task
+
+The existing `v4_local.py` controller exposes `register-document-task` and
+`authorize-document-task`. The first stores an exact checked draft as `planned`;
+the second records an explicit Owner decision for that registered definition.
+Neither action launches a Worker or changes the project budget. They operate on
+the existing project's Store, never this checkout's Project Lead records.
+
+The trusted controller supplies the original registration operation and draft,
+the current work-package fingerprint and revision, an explicit `decision_ref`,
+`expires_at`, registered `environment_refs`, and `confirmed_risk: "medium"`.
+These are controller bindings, not extra hashes or role tables for the end user
+to fill in. An actor or decision-reference string is not authentication or proof
+that an outside system approved the action; the reviewed controller must obtain
+the actual decision before calling this API.
+
+This entry preserves the draft's medium risk and existing acceptance milestones.
+It does not infer low risk from a document extension. It grants only that task's
+existing role and exact paths, in the explicitly selected existing environments,
+with no external effects and an explicit expiry no more than 24 hours away.
+Environment IDs must be sorted and unique. It cannot clear another blocker,
+reuse an unrelated planned task, rewrite an existing grant, replenish budget,
+or turn a scoped technical review into execution authority.
+
+A paused project or unknown/exhausted project budget blocks a new grant. The
+bootstrap default remains `budget: "unknown"`; setting an actual project budget
+is a separate controller responsibility, not a side effect of confirming a task.
+File and installation checks run outside the shared Store lock; the final commit
+checks the current revision, full state fingerprint and expiry again. These file
+checks are observations, not a seal of a later execution workspace.
+The original operation receipt reconciles retries without creating another grant
+or reviving revoked rights. Future claim/start still check current permissions,
+budget, resource eligibility and the independently admitted execution boundary.
+This component is not the complete S12 user journey or native-provider admission.
+
+## Add a Worker to an enabled pool
+
+`register-worker` now accepts a **new** Worker after `enable-lifecycle`, in the
+same locked transaction as its provider, host, session and runtime membership.
+Supply `worker`, `provider`, `host`, `session` as before, plus `runtime`:
+
+```json
+{
+  "worker_id": "worker-new",
+  "quota_group": "shared-subscription-group",
+  "auth_identity": "authorized-identity-ref",
+  "mode": "elastic",
+  "authenticated": true,
+  "authorized": true,
+  "resource": {
+    "agent_tool": "tool-ref",
+    "model_provider": "provider-ref",
+    "model": null,
+    "credential_ref": "credential-ref-only"
+  }
+}
+```
+
+These are observations from the trusted Owner controller, not self-attestation
+from a remote applicant. No credential content is stored. Unknown/unverified
+authentication or authorization admits an unschedulable member; task-specific
+authorization, host, capability, scope, budget and capacity checks still apply
+when claiming. Registration neither starts a process nor verifies a real login.
+Hot admission rejects a new Worker reported as `busy`, even with multiple slots:
+there is no pool Assignment accounting for its existing occupancy, so available
+capacity is unknown. The rejection commits nothing and does not stop or alter
+existing work. Retry admission only after the trusted controller actually
+observes the resource as idle (`available`); login or authorization checks alone
+are not an idle observation. This path does not discover or import outside tasks.
+The resource references do not prescribe a tool/provider one-to-one mapping.
+
+Existing identities cannot be reconfigured through this path. Reuse the original
+operation ID and identical intent to reconcile an unknown response, even after
+the new Worker has claimed work. A new operation against an existing runtime
+Worker, identity conflict or stale revision is rejected without a partial write.
+Expired leases still follow the ordinary Store expiration policy.
+
+Joining a shared quota group preserves its restrictions, retry time, generation,
+pending probe and retry count. A new member cannot replenish shared quota. If it
+reports a restriction inconsistent with an unrestricted existing group, admission
+is rejected: record that group observation through `worker-event` first, which
+applies the existing fencing rules to all affected members. Existing valid
+assignments are otherwise preserved. A new group with unknown quota starts
+limited. The controller is responsible for correct shared-group/identity mapping;
+this API does not discover vendor subscription relationships.
+
+This is local cooperative membership, not cross-machine authentication, a live
+CLI daemon, or an upgrade of an existing Worker's identity/permissions. See
+`tests/lifecycle/test_worker_membership.py` for bounded synthetic admission and
+reconciliation scenarios.
 
 ## Execution and recovery
 
@@ -229,3 +321,23 @@ commit. The project's separate Issue #3 operations broker now has actual receipt
 from delivery to an existing Codex session. Those operational transport receipts
 do not implement or validate a product provider adapter, the external launcher,
 or the full V4 scheduling and recovery workflow.
+
+## Prepared recovery and authority-lock contention
+
+`handoff.recover_prepared` applies only to the existing direct-local-only,
+never-launched workspace protocol. It requires the final pinned checkpoint and
+unambiguous versioned preparation history. It does not prove OS process absence
+or release a workspace with an existing launch intent.
+
+Its file verification runs on detached state outside the shared authority lock,
+as claim/dispatch verification does. The final commit requires the original
+expected revision and full state fingerprint. Concurrent launch, revocation,
+heartbeat or even an unversioned state change therefore conflicts; reconcile the
+latest state and retry the original operation. If another call already committed
+that exact operation, return its receipt without another mutation. If recovery
+wins first, its revoked credentials cannot authorize a later launch.
+
+Authorization must still be granted and unexpired at commit time. The old Worker
+need not be claimable: a quota-limited Worker may preserve and recover a proven
+never-launched workspace without recovering quota or receiving new execution
+rights. Claiming the next assignment still uses the normal independent checks.

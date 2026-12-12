@@ -1,0 +1,127 @@
+[
+  {
+    "argv": [
+      "/usr/bin/git",
+      "-c",
+      "core.hooksPath=/dev/null",
+      "-c",
+      "core.fsmonitor=false",
+      "-c",
+      "core.untrackedCache=false",
+      "-c",
+      "commit.gpgsign=false",
+      "-c",
+      "init.templateDir=",
+      "init",
+      "-q"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "-c",
+      "core.hooksPath=/dev/null",
+      "-c",
+      "core.fsmonitor=false",
+      "-c",
+      "core.untrackedCache=false",
+      "-c",
+      "commit.gpgsign=false",
+      "-c",
+      "init.templateDir=",
+      "add",
+      "--",
+      "artifact.txt",
+      "check.py",
+      "delivery-binding.json"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "-c",
+      "core.hooksPath=/dev/null",
+      "-c",
+      "core.fsmonitor=false",
+      "-c",
+      "core.untrackedCache=false",
+      "-c",
+      "commit.gpgsign=false",
+      "-c",
+      "init.templateDir=",
+      "commit",
+      "-qm",
+      "Synthetic document verification capsule; not a Worker code commit"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "-c",
+      "core.hooksPath=/dev/null",
+      "-c",
+      "core.fsmonitor=false",
+      "-c",
+      "core.untrackedCache=false",
+      "-c",
+      "commit.gpgsign=false",
+      "-c",
+      "init.templateDir=",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "61a0296fffc136089a07d1d5790fcff4cf27b96e\n"
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "-c",
+      "core.hooksPath=/dev/null",
+      "-c",
+      "core.fsmonitor=false",
+      "-c",
+      "core.untrackedCache=false",
+      "-c",
+      "commit.gpgsign=false",
+      "-c",
+      "init.templateDir=",
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "21169e2322115b77dc45f4d8fe79f681adee1d15\n"
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "-c",
+      "core.hooksPath=/dev/null",
+      "-c",
+      "core.fsmonitor=false",
+      "-c",
+      "core.untrackedCache=false",
+      "-c",
+      "commit.gpgsign=false",
+      "-c",
+      "init.templateDir=",
+      "cat-file",
+      "commit",
+      "61a0296fffc136089a07d1d5790fcff4cf27b96e"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "tree 21169e2322115b77dc45f4d8fe79f681adee1d15\nauthor Synthetic Delivery Capsule <fixture@example.invalid> 1796358910 +0000\ncommitter Synthetic Delivery Capsule <fixture@example.invalid> 1796358910 +0000\n\nSynthetic document verification capsule; not a Worker code commit\n"
+  }
+]

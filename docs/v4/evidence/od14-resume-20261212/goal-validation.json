@@ -1,0 +1,2100 @@
+{
+  "author": {
+    "role": "author",
+    "started_at": "2026-12-12T09:34:24.548039+00:00",
+    "finished_at": "2026-12-12T09:34:26.370285+00:00",
+    "controller_sha256": "f8ad1075390617fde58b29ccd8e4e4956ecfc527f3e390fd7628a5062a5013c8",
+    "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+    "manifest_sha256": "ececf589a54efb16afc01b47f97c29319562ee561720df5f3e1f8229d2efec80",
+    "state": "tests_observed",
+    "tests_passed": true,
+    "container_attach_exit_code": 0,
+    "error": null,
+    "cleanup_confirmed": true,
+    "stopped_observed": true,
+    "candidate_host_imported": false,
+    "journal_sha256": "8b50db1828db5fa3eb9b7f416c6c21e5cbc1bce9d387ebf92ce839b116b17d74",
+    "stdout_sha256": "68e91870c1953601bce45121f3456d39a4d40940eebb33881ff426dda6046625",
+    "preflight_count": 38,
+    "inner_result": {
+      "audit_effect_calls": {
+        "os.exec": 0,
+        "os.fork": 0,
+        "os.forkpty": 0,
+        "os.kill": 0,
+        "os.killpg": 0,
+        "os.posix_spawn": 0,
+        "socket.__new__": 0,
+        "socket.bind": 0,
+        "socket.connect": 0,
+        "subprocess.Popen": 0
+      },
+      "candidate_host_imported": false,
+      "captured_stderr": "",
+      "cleanup_confirmed": true,
+      "clock_scope": "fixed mocked monotonic_ns inside all candidate imports/tests",
+      "errors": 0,
+      "expected_failures": 0,
+      "failed": 0,
+      "forbidden_effect_calls": {
+        "os._exit": 0,
+        "os.execv": 0,
+        "os.execve": 0,
+        "os.execvp": 0,
+        "os.execvpe": 0,
+        "os.fork": 0,
+        "os.forkpty": 0,
+        "os.kill": 0,
+        "os.killpg": 0,
+        "os.pidfd_open": 0,
+        "os.posix_spawn": 0,
+        "os.posix_spawnp": 0,
+        "os.system": 0,
+        "signal.pidfd_send_signal": 0,
+        "socket.socket": 0,
+        "subprocess.Popen": 0
+      },
+      "format": "v4-od14-goal-audit-contract-result/1",
+      "input_hashes_unchanged": true,
+      "passed": 195,
+      "provider_live": false,
+      "raw_failure_tracebacks": [],
+      "raw_failure_tracebacks_truncated": false,
+      "real_canary": false,
+      "remaining_children_gone": true,
+      "site_or_original_volume_accessed": false,
+      "skipped": 0,
+      "ssh_execution": false,
+      "temporary_fixture_cleanup": true,
+      "test_count": 195,
+      "unexpected_successes": 0,
+      "unit_cases": [
+        {
+          "name": "test_advice_notifications.AdviceSelectionTests.test_advice_never_infers_subject_from_incidental_hash",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_advice_notifications.AdviceSelectionTests.test_exact_later_receipt_closes_only_its_event",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_advice_notifications.AdviceSelectionTests.test_foreground_receipt_compatible_but_request_mention_is_not_receipt",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_advice_notifications.AdviceSelectionTests.test_foreign_quoted_indented_and_embedded_advice_not_delivered",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_advice_notifications.AdviceSelectionTests.test_orphan_review_still_requires_foreground_reconciliation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_advice_notifications.AdviceSelectionTests.test_unsolicited_advice_is_notification_not_code_review",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_advice_notifications.AdvicePollTests.test_advice_notifies_and_blocks_continuation_without_post_or_ack",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_advice_notifications.AdvicePollTests.test_published_journal_retains_exact_bytes_and_mtime_on_repeated_poll",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_ack_wrong_session_client_or_content_refused",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_acknowledged_prior_binding_is_retained_and_counts_against_total_budget",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_active_never_steers_or_queues",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_advisor_or_unknown_broker_operation_has_priority",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_branch_advance_before_delivery_refuses",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_done_all_no_ready_and_blocked_dependency",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_duplicate_public_authority_keys_never_dispatch",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_git_sha_alone_does_not_reset_stall",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_idle_ready_add_start_and_model_ack_is_not_done",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_idle_to_active_race_keeps_queue_without_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_known_queued_race_can_start_once_when_idle_without_second_add",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_legacy_budget_does_not_bypass_resource_permission",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_new_batch_cannot_recharge_same_progress_or_local_total_budget",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_nonstandard_owner_comment_add_edit_delete_requires_foreground_read_cache",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_out_of_scope_or_unbounded_authority_rejected",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_owner_pause_public_pause_expiry_and_disabled_stop",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_persistent_cooldown_and_restart",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_public_progress_resets_slots_but_total_budget_caps",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_two_acknowledged_pulses_without_progress_then_stalled",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_unacked_acceptance_never_requeues",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_unacknowledged_prior_binding_blocks_without_rewriting_or_starting",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_unknown_add_and_start_never_repeat_even_new_progress",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_unloaded_never_creates_or_resumes",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_user_queue_takes_precedence",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_wrong_thread_cwd_rejected",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyDisableTests.test_quota_loss_recovery_and_unknown_start_do_not_replay",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyDisableTests.test_recovered_queue_edit_during_quota_never_starts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyDisableTests.test_revocation_after_quota_at_final_thread_read",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyDisableTests.test_revocation_during_quota_before_new_add",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyDisableTests.test_revocation_during_quota_before_recovered_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyDisableTests.test_revocation_during_quota_before_same_run_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyDisableTests.test_same_run_queue_edit_during_quota_never_starts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyDisableTests.test_valid_recovery_starts_original_event_once",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyRebindTests.test_quota_loss_recovery_and_unknown_start_do_not_replay",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyRebindTests.test_recovered_queue_edit_during_quota_never_starts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyRebindTests.test_revocation_after_quota_at_final_thread_read",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyRebindTests.test_revocation_during_quota_before_new_add",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyRebindTests.test_revocation_during_quota_before_recovered_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyRebindTests.test_revocation_during_quota_before_same_run_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyRebindTests.test_same_run_queue_edit_during_quota_never_starts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyRebindTests.test_valid_recovery_starts_original_event_once",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalDisableTests.test_quota_loss_recovery_and_unknown_start_do_not_replay",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalDisableTests.test_recovered_queue_edit_during_quota_never_starts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalDisableTests.test_revocation_after_quota_at_final_thread_read",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalDisableTests.test_revocation_during_quota_before_new_add",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalDisableTests.test_revocation_during_quota_before_recovered_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalDisableTests.test_revocation_during_quota_before_same_run_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalDisableTests.test_same_run_queue_edit_during_quota_never_starts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalDisableTests.test_valid_recovery_starts_original_event_once",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalRebindTests.test_quota_loss_recovery_and_unknown_start_do_not_replay",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalRebindTests.test_recovered_queue_edit_during_quota_never_starts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalRebindTests.test_revocation_after_quota_at_final_thread_read",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalRebindTests.test_revocation_during_quota_before_new_add",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalRebindTests.test_revocation_during_quota_before_recovered_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalRebindTests.test_revocation_during_quota_before_same_run_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalRebindTests.test_same_run_queue_edit_during_quota_never_starts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalRebindTests.test_valid_recovery_starts_original_event_once",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_dependency_cycle_and_false_done_rejected",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_disabled_activation_still_reports_task_snapshot",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_explicit_goal_grant_does_not_rewrite_or_reuse_expired_budget",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_goal_does_not_remove_no_progress_guard",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_goal_requires_registered_scope_and_does_not_expand_fees",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_new_public_batch_alone_cannot_renew_expired_legacy_authorization",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_quota_false_or_unknown_never_activates_or_infers_recovery_from_reset",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_quota_loss_after_queue_add_preserves_row_then_starts_same_row_once",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_quota_recovery_does_not_override_owner_pause",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_refreshing_read_cache_cannot_replace_edited_or_deleted_grant_source",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_task_expiry_and_all_blocked_have_release_reason_without_task_activation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_two_dependent_tasks_need_real_state_progress_not_ack",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_unknown_old_binding_survives_new_goal",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.EventContractTests.test_handoff_is_detected_and_exact_receipt_prevents_replay",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.EventContractTests.test_unknown_trusted_role_is_visible_not_executable_and_can_be_reconciled",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.EventContractTests.test_unsolicited_review_is_audited_without_inventing_a_request",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.EventContractTests.test_usage_rpc_does_not_allow_reserve_reset_or_arbitrary_account_actions",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_advisor_and_unknown_broker_operations_preempt_pmo_pulse",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_all_declared_done_without_goal_evidence_is_not_product_complete",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_batch_head_timestamps_checkpoint_and_wording_do_not_recharge_observation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_completed_control_does_not_activate_general_decomposition",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_completed_finite_control_still_observes_pending_acceptance_once",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_completed_pending_acceptance_cannot_override_owner_pause_or_public_stops",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_completion_cannot_hide_unfinished_tasks_or_gaps",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_declared_complete_first_requires_traceable_independent_acceptance_review",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_declared_complete_same_facts_do_not_repeat_pending_acceptance_notification",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_decomposition_and_information_gaps_are_not_legitimate_wait",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_disabled_inspection_reports_goal_gap_without_activating",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_due_condition_crossing_does_not_repeat_with_clock_or_deadline_refresh",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_duplicate_existing_task_evidence_ref_is_not_a_new_fact_or_pmo_slot",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_evidence_order_and_task_order_do_not_change_basis_or_fingerprint",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_exact_registered_independent_acceptance_stops_only_for_unchanged_scope_and_events",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_existing_grant_must_explicitly_cover_wp004_control_work",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_expired_task_is_not_reauthorized_by_control_plane_reconciliation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_gap_narrative_changes_without_new_evidence_do_not_buy_another_pmo_slot",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_legacy_scope_cannot_mint_goal_reconciliation_or_replenish_expired_budget",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_legitimate_wait_has_evidence_owner_minimum_release_and_no_model_call",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_malformed_review_or_reserved_control_id_never_becomes_ready",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_missing_blocker_evidence_or_uncovered_pending_task_requires_reconciliation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_new_blocker_evidence_reconciles_once_but_persistent_cooldown_still_applies",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_no_new_comment_and_zero_ready_one_bounded_diagnostic_then_stalled",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_owner_pause_and_quota_failure_remain_global_stops",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_public_ready_item_cannot_inject_control_purpose_to_bypass_wp004_scope",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_queued_goal_authority_change_preserves_unknown_and_does_not_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_queued_goal_busy_race_resumes_exact_row_once_without_second_add",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_ready_task_execution_keeps_priority_and_cannot_replenish_its_no_progress_slots",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_unacknowledged_existing_task_is_reconciled_before_any_goal_notification",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_unknown_goal_add_or_start_never_resends_after_evidence_change",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_notification_quota.NotificationQuotaTests.test_binding_revoked_during_quota_read_blocks_each_write",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_notification_quota.NotificationQuotaTests.test_loss_after_add_preserves_queue_then_starts_original_once",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_notification_quota.NotificationQuotaTests.test_pending_event_recovers_once_with_same_identity",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_notification_quota.NotificationQuotaTests.test_pending_input_change_requires_reconciliation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_notification_quota.NotificationQuotaTests.test_revoked_binding_blocks_recovery_even_when_quota_returns",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_notification_quota.NotificationQuotaTests.test_unavailable_permission_retains_event_without_any_write",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_notification_quota.NotificationQuotaTests.test_unknown_start_remains_read_only_through_quota_changes",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_blocked_task_without_evidence_prevents_false_wait",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_inactive_goal_prevents_false_wait",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_missing_running_evidence_is_visible_and_ack_never_supplies_it",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_paused_handoff_cannot_dispatch",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_real_running_snapshot_is_not_waiting_or_accepted",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_review_backlog_and_successor_with_another_task_ready",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_task_count_and_reference_bounds_independent",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_uncovered_blocker_visible_with_ready",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_zero_ready_review_wait_deadline_then_dedup_then_real_work",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_poll_continuation.PollTests.test_fixed_read_paths_do_not_expand_writes",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_poll_continuation.PollTests.test_single_instance_busy_never_runs_api_or_continuation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_poll_continuation.PollTests.test_zero_advisor_round_reaches_continuation_under_same_lock",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_both_requests_keep_quoted_fenced_inline_and_body_examples_pending",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_dedicated_legacy_fallback_ignores_quoted_id_and_sha",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_indented_role_after_valid_marker_does_not_become_receipt",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_known_footer_metadata_is_not_a_receipt_or_a_quote_container",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_leading_marker_indentation_is_preserved_at_every_prefix_boundary",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_legacy_prefix_limit_remains_four_markers",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_orphan_examples_remain_visible",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_outbox_requires_protocol_position_not_quoted_marker",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_real_header_footer_and_leading_legacy_receipts_close",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_reconcile_unknown_post_does_not_accept_quoted_receipt",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_unfinished_inline_code_and_html_are_not_footer_receipts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_wrong_header_does_not_promote_correct_marker_in_quote",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_zero_column_legacy_markers_allow_blank_lines_and_crlf",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_ambiguous_linked_review_remains_one_unbound_investigation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_both_request_roles_keep_orphan_mentions_visible",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_both_request_roles_keep_plain_prior_review_mentions_pending",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_dedicated_legacy_receipt_roles_still_close_exact_review",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_duplicate_ids_fail_closed_before_selection",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_foreground_receipt_closes_orphan_audit_only_for_exact_object",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_foreign_author_marker_cannot_create_request_or_receipt",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_incidental_citation_and_wrong_id_do_not_match",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_known_leading_marker_and_whitespace_preserve_exact_event",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_marked_reply_closes_same_event_without_replay",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_marker_hash_does_not_supply_or_override_review_target",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_new_review_request_can_carry_exact_prior_event_receipt",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_orphan_review_is_audited_not_automatically_authorized",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_prior_receipt_cannot_close_a_future_event",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_prose_with_role_is_only_audit_warning_not_a_pending_event",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_request_receipts_require_exact_event_and_sha",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_review_target_must_match_request_target_not_incidental_hash",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_unknown_author_not_added_to_operational_audit",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_unknown_marker_or_embedded_role_does_not_become_command",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.LegacyReceiptTests.test_exact_historical_combined_receipt_preserves_closed_input",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.LegacyReceiptTests.test_historical_receipt_body_or_event_body_edits_fail_visible",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.LegacyReceiptTests.test_historical_receipt_ids_author_and_target_are_not_transferable",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_expired_budget_is_reported_before_missing_socket",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_failed_get_exhausts_three_attempts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_nontransient_read_and_failed_post_are_not_retried",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_paginated_orphan_blocks_continuation_and_is_visible",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_paused_budget_does_not_connect",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_post_timeout_is_never_retried",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_read_failure_is_not_reported_as_zero_pending_or_completion",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_timeout_get_retries_but_malformed_json_does_not",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_transient_get_retries_are_bounded",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_ack_idempotency_and_real_ack_required",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_ack_rejects_other_session_client_and_existing_mismatch",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_active_acceptance_waits_for_ack_and_never_resteers",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_binding_revocation_during_final_queue_read_refuses_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_changed_body_requires_foreground_reconciliation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_identity_and_cwd_mismatch_fail_without_write",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_idle_unique_queue_starts_only_specific_id",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_other_queue_entry_blocks_both_orderings",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_queue_add_unknown_reconciles_without_second_add",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_queue_add_unknown_without_visible_receipt_never_resends",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_queue_edit_during_start_quota_read_refuses_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_queued_input_mismatch_refuses_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_same_run_queue_replacement_refuses_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_steer_unknown_never_resends_and_history_can_confirm",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_unknown_start_absent_queue_never_retries",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_unknown_start_history_still_requires_model_ack",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_unknown_start_model_ack_resolves_without_write",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_unknown_start_visible_queue_never_retries",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_unloaded_session_and_changed_turn_do_not_start",
+          "outcome": "passed",
+          "passed": true
+        }
+      ],
+      "write_denials": []
+    }
+  },
+  "independent": {
+    "role": "independent",
+    "started_at": "2026-12-12T09:34:43.413538+00:00",
+    "finished_at": "2026-12-12T09:34:45.233919+00:00",
+    "controller_sha256": "f8ad1075390617fde58b29ccd8e4e4956ecfc527f3e390fd7628a5062a5013c8",
+    "image": "sha256:c5815b1f22591a1e3919f8a2b5373e6b6e5f1b0c53f4050c7970e626e823ace4",
+    "manifest_sha256": "ececf589a54efb16afc01b47f97c29319562ee561720df5f3e1f8229d2efec80",
+    "state": "tests_observed",
+    "tests_passed": true,
+    "container_attach_exit_code": 0,
+    "error": null,
+    "cleanup_confirmed": true,
+    "stopped_observed": true,
+    "candidate_host_imported": false,
+    "journal_sha256": "10b9d17e14c7810b5fa3078451f7f3531d9f175ef17b58036340fe2cb732321d",
+    "stdout_sha256": "68e91870c1953601bce45121f3456d39a4d40940eebb33881ff426dda6046625",
+    "preflight_count": 38,
+    "inner_result": {
+      "audit_effect_calls": {
+        "os.exec": 0,
+        "os.fork": 0,
+        "os.forkpty": 0,
+        "os.kill": 0,
+        "os.killpg": 0,
+        "os.posix_spawn": 0,
+        "socket.__new__": 0,
+        "socket.bind": 0,
+        "socket.connect": 0,
+        "subprocess.Popen": 0
+      },
+      "candidate_host_imported": false,
+      "captured_stderr": "",
+      "cleanup_confirmed": true,
+      "clock_scope": "fixed mocked monotonic_ns inside all candidate imports/tests",
+      "errors": 0,
+      "expected_failures": 0,
+      "failed": 0,
+      "forbidden_effect_calls": {
+        "os._exit": 0,
+        "os.execv": 0,
+        "os.execve": 0,
+        "os.execvp": 0,
+        "os.execvpe": 0,
+        "os.fork": 0,
+        "os.forkpty": 0,
+        "os.kill": 0,
+        "os.killpg": 0,
+        "os.pidfd_open": 0,
+        "os.posix_spawn": 0,
+        "os.posix_spawnp": 0,
+        "os.system": 0,
+        "signal.pidfd_send_signal": 0,
+        "socket.socket": 0,
+        "subprocess.Popen": 0
+      },
+      "format": "v4-od14-goal-audit-contract-result/1",
+      "input_hashes_unchanged": true,
+      "passed": 195,
+      "provider_live": false,
+      "raw_failure_tracebacks": [],
+      "raw_failure_tracebacks_truncated": false,
+      "real_canary": false,
+      "remaining_children_gone": true,
+      "site_or_original_volume_accessed": false,
+      "skipped": 0,
+      "ssh_execution": false,
+      "temporary_fixture_cleanup": true,
+      "test_count": 195,
+      "unexpected_successes": 0,
+      "unit_cases": [
+        {
+          "name": "test_advice_notifications.AdviceSelectionTests.test_advice_never_infers_subject_from_incidental_hash",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_advice_notifications.AdviceSelectionTests.test_exact_later_receipt_closes_only_its_event",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_advice_notifications.AdviceSelectionTests.test_foreground_receipt_compatible_but_request_mention_is_not_receipt",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_advice_notifications.AdviceSelectionTests.test_foreign_quoted_indented_and_embedded_advice_not_delivered",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_advice_notifications.AdviceSelectionTests.test_orphan_review_still_requires_foreground_reconciliation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_advice_notifications.AdviceSelectionTests.test_unsolicited_advice_is_notification_not_code_review",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_advice_notifications.AdvicePollTests.test_advice_notifies_and_blocks_continuation_without_post_or_ack",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_advice_notifications.AdvicePollTests.test_published_journal_retains_exact_bytes_and_mtime_on_repeated_poll",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_ack_wrong_session_client_or_content_refused",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_acknowledged_prior_binding_is_retained_and_counts_against_total_budget",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_active_never_steers_or_queues",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_advisor_or_unknown_broker_operation_has_priority",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_branch_advance_before_delivery_refuses",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_done_all_no_ready_and_blocked_dependency",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_duplicate_public_authority_keys_never_dispatch",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_git_sha_alone_does_not_reset_stall",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_idle_ready_add_start_and_model_ack_is_not_done",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_idle_to_active_race_keeps_queue_without_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_known_queued_race_can_start_once_when_idle_without_second_add",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_legacy_budget_does_not_bypass_resource_permission",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_new_batch_cannot_recharge_same_progress_or_local_total_budget",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_nonstandard_owner_comment_add_edit_delete_requires_foreground_read_cache",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_out_of_scope_or_unbounded_authority_rejected",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_owner_pause_public_pause_expiry_and_disabled_stop",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_persistent_cooldown_and_restart",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_public_progress_resets_slots_but_total_budget_caps",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_two_acknowledged_pulses_without_progress_then_stalled",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_unacked_acceptance_never_requeues",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_unacknowledged_prior_binding_blocks_without_rewriting_or_starting",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_unknown_add_and_start_never_repeat_even_new_progress",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_unloaded_never_creates_or_resumes",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_user_queue_takes_precedence",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation.PulseTests.test_wrong_thread_cwd_rejected",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyDisableTests.test_quota_loss_recovery_and_unknown_start_do_not_replay",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyDisableTests.test_recovered_queue_edit_during_quota_never_starts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyDisableTests.test_revocation_after_quota_at_final_thread_read",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyDisableTests.test_revocation_during_quota_before_new_add",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyDisableTests.test_revocation_during_quota_before_recovered_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyDisableTests.test_revocation_during_quota_before_same_run_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyDisableTests.test_same_run_queue_edit_during_quota_never_starts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyDisableTests.test_valid_recovery_starts_original_event_once",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyRebindTests.test_quota_loss_recovery_and_unknown_start_do_not_replay",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyRebindTests.test_recovered_queue_edit_during_quota_never_starts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyRebindTests.test_revocation_after_quota_at_final_thread_read",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyRebindTests.test_revocation_during_quota_before_new_add",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyRebindTests.test_revocation_during_quota_before_recovered_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyRebindTests.test_revocation_during_quota_before_same_run_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyRebindTests.test_same_run_queue_edit_during_quota_never_starts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.LegacyRebindTests.test_valid_recovery_starts_original_event_once",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalDisableTests.test_quota_loss_recovery_and_unknown_start_do_not_replay",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalDisableTests.test_recovered_queue_edit_during_quota_never_starts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalDisableTests.test_revocation_after_quota_at_final_thread_read",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalDisableTests.test_revocation_during_quota_before_new_add",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalDisableTests.test_revocation_during_quota_before_recovered_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalDisableTests.test_revocation_during_quota_before_same_run_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalDisableTests.test_same_run_queue_edit_during_quota_never_starts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalDisableTests.test_valid_recovery_starts_original_event_once",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalRebindTests.test_quota_loss_recovery_and_unknown_start_do_not_replay",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalRebindTests.test_recovered_queue_edit_during_quota_never_starts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalRebindTests.test_revocation_after_quota_at_final_thread_read",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalRebindTests.test_revocation_during_quota_before_new_add",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalRebindTests.test_revocation_during_quota_before_recovered_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalRebindTests.test_revocation_during_quota_before_same_run_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalRebindTests.test_same_run_queue_edit_during_quota_never_starts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_continuation_binding.GoalRebindTests.test_valid_recovery_starts_original_event_once",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_dependency_cycle_and_false_done_rejected",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_disabled_activation_still_reports_task_snapshot",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_explicit_goal_grant_does_not_rewrite_or_reuse_expired_budget",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_goal_does_not_remove_no_progress_guard",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_goal_requires_registered_scope_and_does_not_expand_fees",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_new_public_batch_alone_cannot_renew_expired_legacy_authorization",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_quota_false_or_unknown_never_activates_or_infers_recovery_from_reset",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_quota_loss_after_queue_add_preserves_row_then_starts_same_row_once",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_quota_recovery_does_not_override_owner_pause",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_refreshing_read_cache_cannot_replace_edited_or_deleted_grant_source",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_task_expiry_and_all_blocked_have_release_reason_without_task_activation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_two_dependent_tasks_need_real_state_progress_not_ack",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.GoalTests.test_unknown_old_binding_survives_new_goal",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.EventContractTests.test_handoff_is_detected_and_exact_receipt_prevents_replay",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.EventContractTests.test_unknown_trusted_role_is_visible_not_executable_and_can_be_reconciled",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.EventContractTests.test_unsolicited_review_is_audited_without_inventing_a_request",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_continuation.EventContractTests.test_usage_rpc_does_not_allow_reserve_reset_or_arbitrary_account_actions",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_advisor_and_unknown_broker_operations_preempt_pmo_pulse",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_all_declared_done_without_goal_evidence_is_not_product_complete",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_batch_head_timestamps_checkpoint_and_wording_do_not_recharge_observation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_completed_control_does_not_activate_general_decomposition",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_completed_finite_control_still_observes_pending_acceptance_once",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_completed_pending_acceptance_cannot_override_owner_pause_or_public_stops",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_completion_cannot_hide_unfinished_tasks_or_gaps",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_declared_complete_first_requires_traceable_independent_acceptance_review",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_declared_complete_same_facts_do_not_repeat_pending_acceptance_notification",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_decomposition_and_information_gaps_are_not_legitimate_wait",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_disabled_inspection_reports_goal_gap_without_activating",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_due_condition_crossing_does_not_repeat_with_clock_or_deadline_refresh",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_duplicate_existing_task_evidence_ref_is_not_a_new_fact_or_pmo_slot",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_evidence_order_and_task_order_do_not_change_basis_or_fingerprint",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_exact_registered_independent_acceptance_stops_only_for_unchanged_scope_and_events",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_existing_grant_must_explicitly_cover_wp004_control_work",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_expired_task_is_not_reauthorized_by_control_plane_reconciliation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_gap_narrative_changes_without_new_evidence_do_not_buy_another_pmo_slot",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_legacy_scope_cannot_mint_goal_reconciliation_or_replenish_expired_budget",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_legitimate_wait_has_evidence_owner_minimum_release_and_no_model_call",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_malformed_review_or_reserved_control_id_never_becomes_ready",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_missing_blocker_evidence_or_uncovered_pending_task_requires_reconciliation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_new_blocker_evidence_reconciles_once_but_persistent_cooldown_still_applies",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_no_new_comment_and_zero_ready_one_bounded_diagnostic_then_stalled",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_owner_pause_and_quota_failure_remain_global_stops",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_public_ready_item_cannot_inject_control_purpose_to_bypass_wp004_scope",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_queued_goal_authority_change_preserves_unknown_and_does_not_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_queued_goal_busy_race_resumes_exact_row_once_without_second_add",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_ready_task_execution_keeps_priority_and_cannot_replenish_its_no_progress_slots",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_unacknowledged_existing_task_is_reconciled_before_any_goal_notification",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_goal_reconciliation.GoalReconciliationTests.test_unknown_goal_add_or_start_never_resends_after_evidence_change",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_notification_quota.NotificationQuotaTests.test_binding_revoked_during_quota_read_blocks_each_write",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_notification_quota.NotificationQuotaTests.test_loss_after_add_preserves_queue_then_starts_original_once",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_notification_quota.NotificationQuotaTests.test_pending_event_recovers_once_with_same_identity",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_notification_quota.NotificationQuotaTests.test_pending_input_change_requires_reconciliation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_notification_quota.NotificationQuotaTests.test_revoked_binding_blocks_recovery_even_when_quota_returns",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_notification_quota.NotificationQuotaTests.test_unavailable_permission_retains_event_without_any_write",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_notification_quota.NotificationQuotaTests.test_unknown_start_remains_read_only_through_quota_changes",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_blocked_task_without_evidence_prevents_false_wait",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_inactive_goal_prevents_false_wait",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_missing_running_evidence_is_visible_and_ack_never_supplies_it",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_paused_handoff_cannot_dispatch",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_real_running_snapshot_is_not_waiting_or_accepted",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_review_backlog_and_successor_with_another_task_ready",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_task_count_and_reference_bounds_independent",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_uncovered_blocker_visible_with_ready",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_od14_goal_audit.GoalAuditTests.test_zero_ready_review_wait_deadline_then_dedup_then_real_work",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_poll_continuation.PollTests.test_fixed_read_paths_do_not_expand_writes",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_poll_continuation.PollTests.test_single_instance_busy_never_runs_api_or_continuation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_poll_continuation.PollTests.test_zero_advisor_round_reaches_continuation_under_same_lock",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_both_requests_keep_quoted_fenced_inline_and_body_examples_pending",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_dedicated_legacy_fallback_ignores_quoted_id_and_sha",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_indented_role_after_valid_marker_does_not_become_receipt",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_known_footer_metadata_is_not_a_receipt_or_a_quote_container",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_leading_marker_indentation_is_preserved_at_every_prefix_boundary",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_legacy_prefix_limit_remains_four_markers",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_orphan_examples_remain_visible",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_outbox_requires_protocol_position_not_quoted_marker",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_real_header_footer_and_leading_legacy_receipts_close",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_reconcile_unknown_post_does_not_accept_quoted_receipt",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_unfinished_inline_code_and_html_are_not_footer_receipts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_wrong_header_does_not_promote_correct_marker_in_quote",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_receipt_positions.ReceiptPositionTests.test_zero_column_legacy_markers_allow_blank_lines_and_crlf",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_ambiguous_linked_review_remains_one_unbound_investigation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_both_request_roles_keep_orphan_mentions_visible",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_both_request_roles_keep_plain_prior_review_mentions_pending",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_dedicated_legacy_receipt_roles_still_close_exact_review",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_duplicate_ids_fail_closed_before_selection",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_foreground_receipt_closes_orphan_audit_only_for_exact_object",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_foreign_author_marker_cannot_create_request_or_receipt",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_incidental_citation_and_wrong_id_do_not_match",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_known_leading_marker_and_whitespace_preserve_exact_event",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_marked_reply_closes_same_event_without_replay",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_marker_hash_does_not_supply_or_override_review_target",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_new_review_request_can_carry_exact_prior_event_receipt",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_orphan_review_is_audited_not_automatically_authorized",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_prior_receipt_cannot_close_a_future_event",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_prose_with_role_is_only_audit_warning_not_a_pending_event",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_request_receipts_require_exact_event_and_sha",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_review_target_must_match_request_target_not_incidental_hash",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_unknown_author_not_added_to_operational_audit",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.SelectionTests.test_unknown_marker_or_embedded_role_does_not_become_command",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.LegacyReceiptTests.test_exact_historical_combined_receipt_preserves_closed_input",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.LegacyReceiptTests.test_historical_receipt_body_or_event_body_edits_fail_visible",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.LegacyReceiptTests.test_historical_receipt_ids_author_and_target_are_not_transferable",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_expired_budget_is_reported_before_missing_socket",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_failed_get_exhausts_three_attempts",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_nontransient_read_and_failed_post_are_not_retried",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_paginated_orphan_blocks_continuation_and_is_visible",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_paused_budget_does_not_connect",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_post_timeout_is_never_retried",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_read_failure_is_not_reported_as_zero_pending_or_completion",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_timeout_get_retries_but_malformed_json_does_not",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_recovery.OperationalTests.test_transient_get_retries_are_bounded",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_ack_idempotency_and_real_ack_required",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_ack_rejects_other_session_client_and_existing_mismatch",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_active_acceptance_waits_for_ack_and_never_resteers",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_binding_revocation_during_final_queue_read_refuses_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_changed_body_requires_foreground_reconciliation",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_identity_and_cwd_mismatch_fail_without_write",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_idle_unique_queue_starts_only_specific_id",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_other_queue_entry_blocks_both_orderings",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_queue_add_unknown_reconciles_without_second_add",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_queue_add_unknown_without_visible_receipt_never_resends",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_queue_edit_during_start_quota_read_refuses_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_queued_input_mismatch_refuses_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_same_run_queue_replacement_refuses_start",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_steer_unknown_never_resends_and_history_can_confirm",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_unknown_start_absent_queue_never_retries",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_unknown_start_history_still_requires_model_ack",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_unknown_start_model_ack_resolves_without_write",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_unknown_start_visible_queue_never_retries",
+          "outcome": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_session_delivery.DeliveryTests.test_unloaded_session_and_changed_turn_do_not_start",
+          "outcome": "passed",
+          "passed": true
+        }
+      ],
+      "write_denials": []
+    }
+  }
+}

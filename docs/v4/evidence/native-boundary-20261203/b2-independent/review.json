@@ -1,0 +1,50 @@
+{
+  "format": "v4-independent-static-launcher-review/1",
+  "reviewer": "/root/independent_issue15",
+  "role": "non-author model source reviewer",
+  "completed_at": "2026-12-04T21:59:46.485086+00:00",
+  "decision": "GO_FOR_ONE_EXACT_OWNER_APPROVAL",
+  "launcher_sha256": "938e4546d3a689db05778db800a2e84307104cb07c513629e42b27cf0946f68e",
+  "plan_sha256": "08c29d273a9e7695e23265c2d5f5607091a0c05914e621a92ceeb98fae89e599",
+  "probe_sha256": "c1e2b006c15592f5789145af4b5636a698f289f8156d216bddeaf6d445e27e6f",
+  "authorization_to_execute": false,
+  "environment_probe_passed": false,
+  "native_boundary_admitted": false,
+  "candidate_imports": 0,
+  "candidate_executions": 0,
+  "Docker_calls": 0,
+  "simulated_runner_executions": 0,
+  "tests_run": 0,
+  "finding_resolution": {
+    "initial_decision": "REVISE_TIME_BUDGET_CONTRACT",
+    "initial_launcher_sha256": "d63cb3e4f987e7f93a1094123024ba08d1e65f68ce934fd64098140505200de9",
+    "initial_plan_sha256": "2a900c2d9250e05e7a9adfaa05591b7a7c9318bd60fddf4d1f174caacf066505",
+    "issue": "Initial cleanup used only start+240 deadline, not a distinct cleanup-entry+60 bound, despite journal cleanup_budget_seconds=60.",
+    "resolution": "First cleanup entry sets min(previous absolute start+240 deadline, current monotonic+60); cleaning latch prevents renewal. Plan states both limits and OS/fs/reap caveats.",
+    "status": "STATIC_CORRECTED_NOT_EXECUTED"
+  },
+  "scope_checks": {
+    "fixed_docker_image_endpoint_and_probe": "Pinned to original Docker binary/image and original 30-line c1e2 probe; clean CLI environment and isolated empty configuration; cached image only.",
+    "no_boundary_expansion": "network none, IPC none, drop ALL caps, default builtin seccomp, no-new-privileges, UID/GID65532, readonly root/input and original resource limits; no new credentials/mounts/ports/device/host namespaces.",
+    "no_pull_or_extra_kill": "No image pull path or separate Docker kill; only one owned stop --time 2 after observed running. Own CLI process-group kill/reap remains solely output/timeout cleanup.",
+    "bounded_observation": "180s observation phase; ordinary15s/64KiB calls; attach60s/1MiB combined output; cleanup at most own60s and absolute240s call budgets, except documented process reap and OS/fs scheduling caveats.",
+    "operation_and_identity": "Durable operation nonce and per-call intent before invocation; one create/start; exact CID plus operation/scope identity and effective boundary before start/cleanup.",
+    "stop_remove": "At most one stop if running; reread same CID; save stopped/nonrestarting evidence and full boundary before exact nonforce rm; unresolved stop/removal never replayed.",
+    "unknown_and_reentry": "Unknown create only readonly inspection, no automatic adoption; checked known-CID unknown attach has one bounded cleanup; existing journal only readonly reconciliation; partial root without journal refuses; no new ID to replace unknown operation.",
+    "result_semantics": "Diagnostic completion checks report shape, not isolation success. Environment/native flags stay false and original namespace EPERM remains blocking."
+  },
+  "remaining_source_blockers": [],
+  "required_before_any_execution": [
+    "Separate explicit Owner approval for this exact one-shot B2 package; old B1 allowance is consumed.",
+    "Lead verifies exact promoted launcher/probe hashes and preserves original B1 journals/inputs/logs.",
+    "Read-only confirm fixed Docker binary/socket and absence of conflicting B2 root/journal; cached image verification may block without pull.",
+    "Preserve raw bounded stdout/stderr, mutation intents/CID and cleanup outcomes for independent review; do not automatically launch a second probe."
+  ],
+  "limitations": [
+    "Static source review only; no runtime or mock execution establishes behavior.",
+    "No guaranteed cleanup after crash, signal, disk error or exhausted deadline; unresolved original CID remains blocked for separately authorized reconciliation.",
+    "No hard real-time bound over OS/filesystem blocking; CLI process reaping can add up to5s per bounded call.",
+    "Trusted same-account control of promoted files, evidence directory, Docker binary and daemon remains assumed; this is not an isolation proof against hostile same-UID replacement.",
+    "This package cannot resolve original EPERM, admit general candidate/native/provider execution or establish Lite/Alpha/Issue15 completion."
+  ]
+}

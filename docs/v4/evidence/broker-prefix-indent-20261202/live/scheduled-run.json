@@ -1,0 +1,70 @@
+{
+  "run_id": "20261202T014005210419Z",
+  "started_at": "2026-12-02T01:40:05.211392+00:00",
+  "trigger": "com.ai-coding-template.v4.project-lead",
+  "status": "waiting",
+  "mode": "read_notify_and_reviewed_reply",
+  "runner_sha256": "1a864763d010c9452caab186d653e276ab1797e8d417f30140afac32b8a5e514",
+  "notification_bridge_sha256": "6b272a3663488ec38085406ceae88162f0642847f54309314c896665fea329b2",
+  "processed": 0,
+  "waiting": [
+    {
+      "key": "v4-pl:7331944492:2ff240ff387ce8e4f423f983a99ee670750dcf0a",
+      "reason": "Await Project Lead handling; candidate execution remains isolated",
+      "notification": {
+        "state": "queued",
+        "reason": "only this event may be queued; other entries take precedence"
+      }
+    },
+    {
+      "continuation": {
+        "state": "deferred",
+        "reason": "Advisor/Owner events first"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "step": "identity_verified",
+      "at": "2026-12-02T01:40:05.745220+00:00"
+    },
+    {
+      "step": "issue_read",
+      "at": "2026-12-02T01:40:06.333073+00:00"
+    },
+    {
+      "step": "pending_selected",
+      "at": "2026-12-02T01:40:08.639513+00:00"
+    },
+    {
+      "step": "remote_head_verified",
+      "at": "2026-12-02T01:40:09.329150+00:00"
+    },
+    {
+      "step": "journals_reconciled",
+      "at": "2026-12-02T01:40:09.349469+00:00"
+    },
+    {
+      "step": "session_notification_checked",
+      "at": "2026-12-02T01:40:09.594656+00:00"
+    },
+    {
+      "step": "continuation_checked",
+      "at": "2026-12-02T01:40:09.598317+00:00"
+    },
+    {
+      "step": "complete",
+      "at": "2026-12-02T01:40:09.600079+00:00"
+    }
+  ],
+  "last_successful_step": "complete",
+  "comments_read": 104,
+  "pending": 1,
+  "owner_decisions_seen": 2,
+  "remote_head": "1fbe382a2ffce858f15ba1769e3068054e589f96",
+  "continuation": {
+    "state": "deferred",
+    "reason": "Advisor/Owner events first"
+  },
+  "finished_at": "2026-12-02T01:40:09.601679+00:00"
+}

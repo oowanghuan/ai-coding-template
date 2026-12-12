@@ -1,0 +1,32 @@
+{
+  "format": "native-website-startup-source/1",
+  "status": "PREPARED_NOT_RUN",
+  "files": {
+    "website-entry.py": "c26ce7f5de6a17e9b1bf488eb0993bc43a4b4b8b57f4a4d572c65197c691bcf8",
+    "test_website_entry.py": "0cdbfa908166fb48d8a5b4c370a6228a65a14deba0e265a17cd3925f6d316d96",
+    "website-source-pins.json": "2fd7c351eee4ad5e84e9e4caeda50025508e755f521a822d242d94bea61153db",
+    "website-dependency-pins.json": "c118a8ae6688c1da96a368ee839d9ef2c6dd29f0dbc22591f2f2abeee4d826ad"
+  },
+  "product_git": "27bba74cc0be58c323625b6b3e5550e20a97c467",
+  "product_files": 81,
+  "actual_dependency_files": 125,
+  "actual_dependency_bytes": 1778062,
+  "dependency_observation_sha256": "4d4812c4760cff39c26d63acafd3c44ca943887abde2ea04aad9f077b3492082",
+  "prepared_methods": [
+    "WebsiteEntryContracts.test_original_external_gate_records_only_same_layout_review_pin",
+    "WebsiteEntryContracts.test_gate_expired_before_read_cannot_renew_or_persist",
+    "WebsiteEntryContracts.test_gate_refuses_other_generation_extra_fields_and_multiple_frames",
+    "WebsiteEntryContracts.test_exact_projection_reads_original_bytes_without_package_import",
+    "WebsiteEntryContracts.test_projection_refuses_wrong_python_abi_even_when_its_bytes_are_pinned",
+    "WebsiteEntryContracts.test_projection_refuses_extra_symlink_directory",
+    "WebsiteEntryContracts.test_projection_refuses_traversal_without_reading_external_bytes",
+    "WebsiteEntryContracts.test_pending_manifest_is_not_activation"
+  ],
+  "count": 8,
+  "candidate_imported_on_host": false,
+  "website_started": false,
+  "active_config_created": false,
+  "grant_created": false,
+  "credentials_copied": false,
+  "runtime_claim": "none; imports/ABI and current native/checker/HTTP boundaries await exact review"
+}

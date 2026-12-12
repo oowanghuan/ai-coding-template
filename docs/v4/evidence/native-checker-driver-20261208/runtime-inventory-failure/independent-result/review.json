@@ -1,0 +1,46 @@
+{
+  "binary_pins_match": true,
+  "checker_admission": false,
+  "controller_sha256": "e118bb0a92f6e13254c718fca5f841b2b4a1b950856618630e96ca5fcdaa4112",
+  "decision": "KNOWN_READONLY_INVENTORY_FAILURE_NO_CHECKER_ADMISSION",
+  "error": {
+    "class": "ValueError",
+    "errno": null,
+    "path": "/usr/lib/x86_64-linux-gnu/libLLVM.so.21.1",
+    "reason": "fixed_per_file_limit"
+  },
+  "exit_code": 2,
+  "failed_slot_consumed": true,
+  "full_inventory_available": false,
+  "intent_sha256": "807d216e25f56ed264884f96a4e456e1f0d2fc0554467e234d5309d8b9589c37",
+  "limitation": "LLVM actual size and dependency relationship are not observed; only size above32MiB follows from the exact guard. No full inventory emitted.",
+  "original_state": "returned",
+  "partial_entries": 1802,
+  "partial_library_bytes": 48589647,
+  "raw_complete": true,
+  "remote_cleanup_or_global_unused_claim": false,
+  "repeat_performed": false,
+  "result_sha256": "ea83abac7b73672528a5c2e76e5a3eeb6d68cc488a78a98d61b3f419ab361d54",
+  "reviewer": "/root/independent_issue15",
+  "roots": {
+    "/home/ubuntu/.local/state/v4-setup/native-first-delivery-checker-20261207": {
+      "state": "absent_unverified"
+    },
+    "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-20261207": {
+      "state": "absent_unverified"
+    },
+    "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-gate-eof-20261207": {
+      "state": "absent_unverified"
+    },
+    "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-parent-death-20261207": {
+      "state": "absent_unverified"
+    },
+    "/home/ubuntu/.local/state/v4-setup/protected-checker-canary-positive-20261207": {
+      "state": "absent_unverified"
+    }
+  },
+  "source_sha256": "391b445eeebdb04d9530e73012b06534d33027e803ebd05b8dbd8f667ddd8fe7",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "74ef2caf5403f9411d29a2714b62d02496365c42c3e2899699978b683351330e",
+  "truncated": false
+}

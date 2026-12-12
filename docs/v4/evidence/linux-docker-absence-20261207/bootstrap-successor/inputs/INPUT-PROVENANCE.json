@@ -1,0 +1,80 @@
+{
+  "format": "v4-historical-document-inputs/1",
+  "status": "PREPARED_NOT_RUN",
+  "source_evidence": "docs/v4/evidence/lite-quality-cli-20261204/README.md",
+  "historical_source_implementation": "fa97be611f81ac6d9752ddc402f5936ddc40ad0f",
+  "current_store_freshness": false,
+  "grants_authority": false,
+  "engineering_accepted": false,
+  "case_id": "document-acceptance",
+  "originals": [
+    {
+      "path": "historical/capture.json",
+      "sha256": "777ef6ce13e9345f4fd649d9cc571957c8dc24cf4e20825fabeac4bc5e6fc326",
+      "bytes": 1165,
+      "original_path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/quality-cli-20261204/run-y_colknh/C/positive/capture.json"
+    },
+    {
+      "path": "historical/oracle.json",
+      "sha256": "ce5969ac43b7fceeb0b88419fdeb42102715c4295e1885a764f764d3a26defb5",
+      "bytes": 462,
+      "original_path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/quality-cli-20261204/run-y_colknh/C/positive/oracle.json"
+    },
+    {
+      "path": "historical/capsule.json",
+      "sha256": "d44391671afad9b54b51d36f3c5b6a6bc4db5660f880ffec5262824ff96b0cba",
+      "bytes": 986,
+      "original_path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/quality-cli-20261204/run-y_colknh/C/positive/capsule.json"
+    },
+    {
+      "path": "historical/authority.json",
+      "sha256": "44c4f5bf828a3a036eef3f0010ae8537895b2c094556e4943cfba6987e358a78",
+      "bytes": 13244,
+      "original_path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/quality-cli-20261204/run-y_colknh/C/positive/authority.json"
+    },
+    {
+      "path": "historical/authority.raw.json",
+      "sha256": "5815c8104ae18ce88527b1b1340266b8990bb97346b91c9eecd0d51684329a72",
+      "bytes": 9214,
+      "original_path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/quality-cli-20261204/run-y_colknh/C/positive/authority.raw.json"
+    },
+    {
+      "path": "historical/requests.json",
+      "sha256": "53a619c00e45acb9968b737ca7cfd4c83e4850675f1d87871f25758bfc840ed3",
+      "bytes": 10520,
+      "original_path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/quality-cli-20261204/run-y_colknh/C/positive/requests.json"
+    },
+    {
+      "path": "historical/cli-export.json",
+      "sha256": "5643225a634c8d0e8c863c29cafaf9c7bbebc285801300b4172c132ccd77f930",
+      "bytes": 13894,
+      "original_path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/quality-cli-20261204/run-y_colknh/C/positive/cli-export.json"
+    },
+    {
+      "path": "historical/quality/subject/delivery-binding.json",
+      "sha256": "817a9d024ad6ca42c8cadc0026206f96d06592a78f85476f13d6a9773a7e708f",
+      "bytes": 624,
+      "original_path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/quality-cli-20261204/run-y_colknh/C/positive/quality/subject/delivery-binding.json"
+    },
+    {
+      "path": "historical/quality/subject/artifact.txt",
+      "sha256": "a8f7e88c9cfe9cecd38c3f06bcb337261f1430f1ce22bbe49c496c2817ca0b05",
+      "bytes": 57,
+      "original_path": "/Users/huan/.codex/v4-project-lead/wp303-evidence/quality-cli-20261204/run-y_colknh/C/positive/quality/subject/artifact.txt"
+    }
+  ],
+  "oracle_projection": {
+    "path": "oracle.json",
+    "sha256": "2a6bef042067774407c93d4513d0dc93116bd135cb6d1864ead7bbfb679c07ed",
+    "transformation": "JSON object preserving canonical serialization; original independent expected bytes hash unchanged; no expected value derived from artifact/output"
+  },
+  "future_bootstrap_required": [
+    "actual isolated Linux capsule builder and Git observations",
+    "actual cached Python binary SHA/version",
+    "external validation before original preparation deadline begins"
+  ],
+  "linux_capsule": null,
+  "python_binary_sha256": null,
+  "final_plan": null,
+  "final_domain": null
+}

@@ -1,0 +1,51 @@
+"""Temporary A01 diagnostic; lock timings, not an acceptance suite."""
+from contextlib import contextmanager, ExitStack
+import json
+import threading
+import time
+from unittest.mock import patch
+import test_preservation_concurrency as helpers
+from framework.adapters import preservation, store_binding
+from framework.local import handoff, store
+
+
+class ProfileTests(helpers.PreservationConcurrencyTests):
+    def test_profile_lock_holds(self):
+        job,record=self.finished();traces=[]
+        def emit(stage,start,**extra):
+            row=dict(stage=stage,seconds=time.monotonic()-start,thread=threading.current_thread().name,**extra)
+            traces.append(row);print(json.dumps({'preservation_lock_profile':row}),flush=True)
+        def lock_wrapper(original,label):
+            @contextmanager
+            def measured(*args,**kwargs):
+                waiting=time.monotonic()
+                with original(*args,**kwargs):
+                    acquired=time.monotonic()
+                    try:yield
+                    finally:emit(label,acquired,wait_seconds=acquired-waiting)
+            return measured
+        def call_wrapper(original,label):
+            def measured(*args,**kwargs):
+                start=time.monotonic()
+                try:return original(*args,**kwargs)
+                finally:emit(label,start)
+            return measured
+        with ExitStack() as stack:
+            for module in [preservation,store_binding,handoff,store]:
+                for name in ['authority_lock','shape','validate']:
+                    if not hasattr(module,name):continue
+                    original=getattr(module,name);label=module.__name__+'.'+name
+                    wrapper=lock_wrapper if name=='authority_lock' else call_wrapper
+                    stack.enter_context(patch.object(module,name,wrapper(original,label)))
+            other,active=self.running_independent()
+            try:
+                cp=self.preserve(job,record)
+                observed=other['registry'].status('synthetic',active['invocation_id'])
+                print(json.dumps({'profile_observation':dict(state=observed['state'],reason=observed.get('stop_reason'),provisional=cp['provisional'])}),flush=True)
+                self.assertEqual(observed['state'],'running')
+            finally:
+                other['registry'].stop('synthetic',active['invocation_id']);self.finish(other,active)
+
+
+for name in dir(helpers.PreservationConcurrencyTests):
+    if name.startswith('test_'):setattr(ProfileTests,name,None)

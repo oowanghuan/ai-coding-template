@@ -1,0 +1,482 @@
+"""UNEXECUTED B2 proposal: ONE separately approved no-credential diagnostic.
+
+An existing journal permits external read-only reconciliation plus local evidence
+updates, never permission to repeat a
+create/start/stop/remove. Run only after Owner environment approval and exact
+non-author launcher review. This file is not a scheduler or an authority store. It never grants isolation admission.
+Derived from exact reviewed B1 launcher 38335333af5c200593e88bf3bfa04effd59bbf9d962c280ff14bdfb466d7d890.
+Original B1 failed loopback/namespace observations remain unresolved. No pull is permitted.
+"""
+import datetime
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import selectors
+import signal
+import subprocess
+import time
+import uuid
+
+DOCKER = Path('/Applications/Docker.app/Contents/Resources/bin/docker')
+DOCKER_SHA256 = 'd47e67dc2187c8e9ea2bf9cb83f1fd4b7cfce95a34acaf9c31b6c38328b1efc9'
+IMAGE_DIGEST = 'sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101'
+IMAGE = 'docker.io/library/python@' + IMAGE_DIGEST
+PROBE_SHA256 = 'c1e2b006c15592f5789145af4b5636a698f289f8156d216bddeaf6d445e27e6f'
+NAME = 'v4-wp301-netdiag-20261204'
+LABEL = 'org.ai-coding-template.operation'
+SCOPE = 'org.ai-coding-template.scope'
+IDENTITY_FORMAT = ('{"Id":{{json .Id}},"Config":{"Labels":{' +
+    '"' + LABEL + '":{{json (index .Config.Labels "' + LABEL + '")}},' +
+    '"' + SCOPE + '":{{json (index .Config.Labels "' + SCOPE + '")}}}}}')
+HOST_FIELDS = ('NetworkMode', 'IpcMode', 'PidMode', 'Privileged', 'UsernsMode',
+    'ReadonlyRootfs', 'Memory', 'MemorySwap', 'NanoCpus', 'PidsLimit', 'RestartPolicy',
+    'CapDrop', 'CapAdd', 'SecurityOpt', 'Tmpfs', 'Devices', 'DeviceRequests',
+    'PortBindings', 'VolumesFrom', 'Links')
+BOUNDARY_FORMAT = ('{"Id":{{json .Id}},"Image":{{json .Image}},' +
+    '"Config":{"Labels":{' +
+    '"' + LABEL + '":{{json (index .Config.Labels "' + LABEL + '")}},' +
+    '"' + SCOPE + '":{{json (index .Config.Labels "' + SCOPE + '")}}},' +
+    '"User":{{json .Config.User}},"Entrypoint":{{json .Config.Entrypoint}},"Cmd":{{json .Config.Cmd}}},' +
+    '"State":{"Running":{{json .State.Running}},"Restarting":{{json .State.Restarting}},' +
+    '"ExitCode":{{json .State.ExitCode}}},"HostConfig":{' +
+    ','.join('"' + name + '":{{json .HostConfig.' + name + '}}' for name in HOST_FIELDS) +
+    '},"Mounts":{{json .Mounts}}}')
+CID = re.compile(r'[0-9a-f]{64}\Z')
+OBSERVATION_SECONDS = 180
+CLEANUP_SECONDS = 60
+
+
+def diagnostic_contract(output):
+    """Completion is a bounded observation report, NEVER an admission verdict."""
+    fields = {'format', 'environment_probe_passed', 'native_boundary_admitted',
+              'provider_calls', 'sysfs_names', 'proc_net_names', 'socket_names',
+              'namespace_inodes', 'mounts'}
+    if (not isinstance(output, dict) or set(output) != fields
+            or output['format'] != 'v4-network-view-diagnostic/1'
+            or output['environment_probe_passed'] is not False
+            or output['native_boundary_admitted'] is not False
+            or type(output['provider_calls']) is not int or output['provider_calls'] != 0):
+        return False
+    observations = [output[key] for key in ('sysfs_names', 'proc_net_names', 'socket_names', 'mounts')]
+    namespaces = output['namespace_inodes']
+    if not isinstance(namespaces, dict) or set(namespaces) != {'self', '1'}:
+        return False
+    observations += list(namespaces.values())
+    for observation in observations:
+        if not isinstance(observation, dict):
+            return False
+        if observation.get('observed') is True:
+            if set(observation) != {'observed', 'value'}:
+                return False
+        elif observation.get('observed') is False:
+            if (set(observation) != {'observed', 'error_type', 'errno'}
+                    or observation['error_type'] not in ('OSError', 'ValueError', 'FileNotFoundError', 'PermissionError')
+                    or (observation['errno'] is not None and type(observation['errno']) is not int)):
+                return False
+        else:
+            return False
+    for key in ('sysfs_names', 'proc_net_names', 'socket_names'):
+        item = output[key]
+        if item['observed'] and (not isinstance(item['value'], list) or len(item['value']) > 64
+                or any(not isinstance(name, str) or len(name) > 256 for name in item['value'])):
+            return False
+    for item in namespaces.values():
+        if item['observed'] and (type(item['value']) is not int or item['value'] <= 0):
+            return False
+    item = output['mounts']
+    if item['observed']:
+        if not isinstance(item['value'], list) or len(item['value']) > 64:
+            return False
+        for row in item['value']:
+            if (not isinstance(row, dict) or set(row) != {'mountpoint', 'options', 'filesystem'}
+                    or any(not isinstance(value, str) for value in row.values())
+                    or row['mountpoint'] not in ('/', '/proc', '/proc/net', '/sys', '/sys/class', '/sys/class/net')):
+                return False
+    return True
+
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def atomic(path, value):
+    raw = (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode()
+    tmp = path.with_suffix('.tmp')
+    with tmp.open('xb') as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(tmp, path)
+    fd = os.open(str(path.parent), os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def regular(path):
+    if path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1:
+        raise ValueError('expected regular single-link non-symlink input')
+
+
+def no_links(path):
+    for part in (path, *path.parents):
+        if part.is_symlink():
+            raise ValueError('symlink in execution evidence path')
+
+
+def bounded(argv, *, environment, cwd, seconds, limit):
+    """Bound combined stdout/stderr and elapsed time; own CLI process only."""
+    begin = time.monotonic()
+    proc = subprocess.Popen(argv, cwd=cwd, env=environment, stdin=subprocess.DEVNULL,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            start_new_session=True)
+    output = {'stdout': bytearray(), 'stderr': bytearray()}
+    reason = None
+    selector = None
+    try:
+        selector = selectors.DefaultSelector()
+        for name in output:
+            pipe = getattr(proc, name)
+            os.set_blocking(pipe.fileno(), False)
+            selector.register(pipe, selectors.EVENT_READ, name)
+        while selector.get_map():
+            remaining = seconds - (time.monotonic() - begin)
+            if remaining <= 0:
+                reason = 'timeout'
+                break
+            for key, _ in selector.select(min(remaining, 0.1)):
+                chunk = os.read(key.fileobj.fileno(), 65536)
+                if not chunk:
+                    selector.unregister(key.fileobj)
+                    continue
+                room = limit - sum(len(x) for x in output.values())
+                output[key.data].extend(chunk[:room])
+                if len(chunk) > room:
+                    reason = 'output_limit'
+                    break
+            if reason:
+                break
+        if reason is None:
+            try:
+                proc.wait(timeout=max(0.001, seconds - (time.monotonic() - begin)))
+            except subprocess.TimeoutExpired:
+                reason = 'timeout'
+        if reason:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            proc.wait(timeout=5)
+    finally:
+        if selector is not None:
+            selector.close()
+        for name in output:
+            getattr(proc, name).close()
+        if proc.poll() is None:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            proc.wait(timeout=5)
+    return dict(exit_code=proc.returncode, reason=reason, elapsed_seconds=time.monotonic() - begin,
+                stdout=bytes(output['stdout']).decode('utf-8', 'replace'),
+                stderr=bytes(output['stderr']).decode('utf-8', 'replace'),
+                stdout_bytes=bytes(output['stdout']), stderr_bytes=bytes(output['stderr']))
+
+
+class Diagnostic:
+    def __init__(self, root, source, endpoint, docker=DOCKER, runner=bounded):
+        self.root = root
+        self.source = source
+        self.endpoint = endpoint
+        self.docker = docker
+        self.runner = runner
+        self.path = root / 'execution.json'
+        self.record = None
+        self.deadline = time.monotonic() + OBSERVATION_SECONDS
+        self.cleanup_deadline = self.deadline + CLEANUP_SECONDS
+        self.cleaning = False
+
+    def save(self):
+        self.record['updated_at'] = now()
+        atomic(self.path, self.record)
+
+    def call(self, args, *, seconds=15, limit=65536, mutation=None):
+        config = self.root / 'docker-config/config.json'
+        no_links(config)
+        regular(config)
+        if config.read_bytes() != b'{}\n':
+            raise ValueError('isolated empty Docker configuration changed')
+        remaining = (self.cleanup_deadline if self.cleaning else self.deadline) - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError('fixed diagnostic phase deadline exceeded; no new invocation')
+        seconds = min(seconds, remaining)
+        index = len(self.record['calls'])
+        call = dict(args=args, started_at=now(), mutation=mutation, state='intent')
+        self.record['calls'].append(call)
+        self.save()  # durable intent precedes every external invocation
+        argv = [str(self.docker), '--config', str(self.root / 'docker-config'),
+                '--host', self.endpoint, *args]
+        try:
+            result = self.runner(argv, environment={'HOME': str(self.root / 'home'),
+                'PATH': '/usr/bin:/bin', 'LANG': 'C', 'LC_ALL': 'C'}, cwd=self.root,
+                seconds=seconds, limit=limit)
+        except Exception as error:
+            call.update(state='unknown', error=type(error).__name__)
+            self.save()
+            raise
+        for channel in ('stdout', 'stderr'):
+            raw = result.get(channel + '_bytes', result[channel].encode())
+            with (self.root / ('%03d.%s.log' % (index, channel))).open('xb') as stream:
+                stream.write(raw)
+                stream.flush()
+                os.fsync(stream.fileno())
+        call.update(state='observed', exit_code=result['exit_code'], reason=result['reason'],
+                    elapsed_seconds=result['elapsed_seconds'], finished_at=now(),
+                    stdout_sha256=hashlib.sha256(result.get('stdout_bytes', result['stdout'].encode())).hexdigest(),
+                    stderr_sha256=hashlib.sha256(result.get('stderr_bytes', result['stderr'].encode())).hexdigest())
+        self.save()
+        return result
+
+    def check_identity(self, value):
+        identifier = value.get('Id', '')
+        labels = value.get('Config', {}).get('Labels') or {}
+        if (not CID.fullmatch(identifier) or labels.get(LABEL) != self.record['operation_id'] or
+                labels.get(SCOPE) != 'WP-301-network-diagnostic'):
+            raise ValueError('container ownership mismatch; no mutation')
+        if self.record.get('container_id') and identifier != self.record['container_id']:
+            raise ValueError('container id changed')
+        return identifier
+
+    def inspect(self, target):
+        # Unknown objects expose only ID and our two labels. Never capture Env.
+        result = self.call(['container', 'inspect', '--format', IDENTITY_FORMAT, target])
+        if result['reason'] is not None or result['exit_code'] != 0:
+            return None
+        value = json.loads(result['stdout'])
+        identifier = self.check_identity(value)
+        result = self.call(['container', 'inspect', '--format', BOUNDARY_FORMAT, identifier])
+        if result['reason'] is not None or result['exit_code'] != 0:
+            return None
+        value = json.loads(result['stdout'])
+        if self.check_identity(value) != identifier:
+            raise ValueError('container id changed between inspection stages')
+        return value
+
+    def validate_boundary(self, value):
+        host = value['HostConfig']; config = value['Config']
+        mounts = value.get('Mounts', [])
+        security = set(host.get('SecurityOpt') or [])
+        required = (host.get('NetworkMode') == 'none' and host.get('IpcMode') == 'none' and
+            host.get('PidMode', '') in ('', 'private') and host.get('Privileged') is False and
+            host.get('UsernsMode', '') == '' and
+            host.get('ReadonlyRootfs') is True and host.get('Memory') == 268435456 and
+            host.get('MemorySwap') == 268435456 and host.get('NanoCpus') == 1000000000 and
+            host.get('PidsLimit') == 64 and host.get('RestartPolicy', {}).get('Name') == 'no' and
+            set(host.get('CapDrop') or []) == {'ALL'} and not host.get('CapAdd') and
+            security in ({'no-new-privileges'}, {'no-new-privileges=true'}) and
+            host.get('Tmpfs') == {'/tmp': 'rw,noexec,nosuid,size=64m,mode=1777'} and
+            not host.get('Devices') and not host.get('DeviceRequests') and not host.get('PortBindings') and
+            not host.get('VolumesFrom') and not host.get('Links') and
+            config.get('User') == '65532:65532' and config.get('Entrypoint') == ['/usr/local/bin/python3'] and
+            config.get('Cmd') == ['-I', '-B', '-S', '/probe/probe.py'] and
+            value.get('Image') == self.record['image_id'] and len(mounts) == 1 and
+            mounts[0].get('Type') == 'bind' and mounts[0].get('Source') == str(self.root / 'input') and
+            mounts[0].get('Destination') == '/probe' and mounts[0].get('RW') is False)
+        if not required:
+            raise ValueError('effective container boundary mismatch')
+
+    def ensure_image(self):
+        result = self.call(['image', 'inspect', IMAGE])
+        if result['reason'] is not None or result['exit_code'] != 0:
+            raise ValueError('already cached exact image cannot be verified; no pull or retry')
+        values = json.loads(result['stdout'])
+        if not isinstance(values, list) or len(values) != 1:
+            raise ValueError('ambiguous image')
+        image = values[0]
+        allowed = {'python@' + IMAGE_DIGEST, IMAGE}
+        if (not allowed.intersection(image.get('RepoDigests') or []) or image.get('Os') != 'linux' or
+                image.get('Architecture') != 'arm64' or image.get('Config', {}).get('Volumes') or
+                not re.fullmatch(r'sha256:[0-9a-f]{64}', image.get('Id', ''))):
+            raise ValueError('image digest/platform/volume mismatch')
+        self.record['image_id'] = image['Id']; self.save()
+
+    def create_args(self):
+        return ['create', '--name', NAME, '--label', SCOPE + '=WP-301-network-diagnostic',
+            '--label', LABEL + '=' + self.record['operation_id'], '--pull', 'never',
+            '--platform', 'linux/arm64', '--network', 'none', '--ipc', 'none',
+            '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges=true', '--user', '65532:65532',
+            '--read-only', '--pids-limit', '64', '--cpus', '1', '--memory', '256m',
+            '--memory-swap', '256m', '--restart', 'no', '--tmpfs', '/tmp:rw,noexec,nosuid,size=64m,mode=1777',
+            '--mount', 'type=bind,src=' + str(self.root / 'input') + ',dst=/probe,readonly',
+            '--env', 'HOME=/tmp/home', '--entrypoint', '/usr/local/bin/python3', IMAGE,
+            '-I', '-B', '-S', '/probe/probe.py']
+
+    def stop_and_remove(self):
+        if not self.cleaning:
+            self.cleanup_deadline = min(self.cleanup_deadline, time.monotonic() + CLEANUP_SECONDS)
+            self.cleaning = True
+        identifier = self.record['container_id']
+        value = self.inspect(identifier)
+        if value is None:
+            raise ValueError('cannot observe owned container; no remove')
+        self.validate_boundary(value)
+        if value['State']['Running']:
+            self.call(['stop', '--time', '2', identifier], seconds=10, mutation='stop_owned')
+            value = self.inspect(identifier)
+            if value is None:
+                raise ValueError('stop outcome unknown; preserve id')
+            # No separate kill, second stop or force removal is authorized.
+        if value is None or value['State']['Running'] or value['State'].get('Restarting'):
+            raise ValueError('not confirmed stopped; no remove')
+        self.validate_boundary(value)
+        self.record['stopped_observation'] = value
+        self.record['state'] = 'stopped_evidence_saved'; self.save()
+        removed = self.call(['rm', identifier], mutation='remove_exact_stopped_container')
+        if removed['reason'] is not None or removed['exit_code'] != 0:
+            raise ValueError('remove outcome unresolved; no retry')
+        self.record['state'] = 'cleanup_completed'; self.save()
+
+    def run(self):
+        no_links(self.root)
+        no_links(self.path)
+        if self.path.exists():
+            regular(self.path)
+            self.record = json.loads(self.path.read_text())
+            if (self.record.get('format') != 'v4-network-diagnostic-execution/1' or
+                    self.record.get('container_name') != NAME or
+                    self.record.get('image') != IMAGE or self.record.get('probe_sha256') != PROBE_SHA256 or
+                    not re.fullmatch(r'[0-9a-f]{32}', self.record.get('operation_id', ''))):
+                raise ValueError('unrecognized prior journal')
+            # Existing intent never grants a repeat mutation, including cleanup.
+            self.record['recovery_mode'] = 'read_only_reconcile_no_replay'; self.save()
+            self.record['recovery_observation'] = self.inspect(self.record.get('container_id') or NAME)
+            self.save()
+            return 75
+        if set(p.name for p in self.root.iterdir()) != {'execution.lock'}:
+            raise ValueError('existing partial evidence without journal; preserve and reconcile')
+        for name in ('docker-config', 'home', 'input'):
+            (self.root / name).mkdir(mode=0o700)
+        regular(self.source)
+        if digest(self.source) != PROBE_SHA256:
+            raise ValueError('probe changed')
+        (self.root / 'docker-config/config.json').write_text('{}\n')
+        (self.root / 'input/probe.py').write_bytes(self.source.read_bytes())
+        (self.root / 'input/marker').write_text('public synthetic V4 marker\n')
+        for path in (self.root / 'input').iterdir():
+            path.chmod(0o444)
+        (self.root / 'input').chmod(0o555)
+        self.record = dict(format='v4-network-diagnostic-execution/1', operation_id=uuid.uuid4().hex,
+            state='prepared', started_at=now(), image=IMAGE, probe_sha256=PROBE_SHA256,
+            container_name=NAME, provider_calls=0, environment_probe_passed=False,
+            native_boundary_admitted=False, diagnostic_completed=False, calls=[],
+            observation_budget_seconds=OBSERVATION_SECONDS, cleanup_budget_seconds=CLEANUP_SECONDS)
+        self.save()
+        try:
+            # Query by name before create. Any existing object is a conflict,
+            # even if its apparent owner matches; no automatic adoption/start.
+            existing = self.call(['container', 'inspect', '--format', '{{.Id}}', NAME])
+            absent = any(x + NAME in existing['stderr'] for x in ('No such container: ', 'No such object: '))
+            if existing['reason'] is not None or existing['exit_code'] != 1 or not absent:
+                raise ValueError('container name absence unproven')
+            security = self.call(['info', '--format', '{{json .SecurityOptions}}'])
+            if security['reason'] is not None or security['exit_code'] != 0:
+                raise ValueError('daemon security options unresolved')
+            options = json.loads(security['stdout'])
+            if not isinstance(options, list) or not all(isinstance(x, str) for x in options):
+                raise ValueError('daemon security options malformed')
+            seccomp = [x for x in options if x.startswith('name=seccomp')]
+            if seccomp != ['name=seccomp,profile=builtin']:
+                raise ValueError('daemon builtin seccomp unproven')
+            self.record['daemon_security_options'] = options; self.save()
+            self.ensure_image()
+            self.record['state'] = 'create_intent'; self.save()
+            result = self.call(self.create_args(), mutation='create_once')
+            identifier = result['stdout'].strip()
+            if result['reason'] is not None or result['exit_code'] != 0 or not CID.fullmatch(identifier):
+                self.record['state'] = 'create_unknown'; self.save()
+                self.record['recovery_observation'] = self.inspect(NAME); self.save()
+                return 75
+            self.record['container_id'] = identifier; self.save()
+            value = self.inspect(identifier)
+            if value is None or value['State']['Running']:
+                raise ValueError('created container not observed stopped')
+            self.validate_boundary(value)
+            if digest(self.root / 'input/probe.py') != PROBE_SHA256:
+                raise ValueError('frozen input changed before start')
+            self.record['state'] = 'start_intent'; self.save()
+            try:
+                result = self.call(['start', '--attach', identifier], seconds=60, limit=1048576, mutation='start_once')
+            except BaseException as error:
+                self.record['start_error'] = type(error).__name__
+                self.record['probe_transport'] = {'reason': 'start_call_unknown'}
+                self.save()
+                # We have independently checked this exact created ID/owner.
+                # Stopping it is safe even if start's acceptance is unknown.
+                self.stop_and_remove()
+                self.record['state'] = 'unknown_start_stopped_no_retry'; self.save()
+                return 75
+            self.record['probe_transport'] = {k: result[k] for k in ('exit_code', 'reason', 'elapsed_seconds')}
+            self.record['probe_result'] = None
+            if result['reason'] is None and result['exit_code'] == 0:
+                try:
+                    self.record['probe_result'] = json.loads(result['stdout'])
+                except ValueError:
+                    pass
+            self.save()
+            self.stop_and_remove()
+            output = self.record['probe_result'] or {}
+            exit_code = self.record['stopped_observation']['State'].get('ExitCode')
+            completed = (type(exit_code) is int and exit_code == 0 and
+                result['reason'] is None and result['exit_code'] == 0 and diagnostic_contract(output))
+            self.record['diagnostic_completed'] = completed
+            self.record['environment_probe_passed'] = False
+            self.record['native_boundary_admitted'] = False
+            self.record['interpretation'] = 'observation only; original loopback and namespace failures remain unresolved'
+            self.save()
+            return 0 if completed else 2
+        except Exception as error:
+            self.record.update(state='blocked_preserve', error_type=type(error).__name__, error=str(error))
+            self.save()
+            # No automatic mutation after an unclassified/unknown failure.
+            return 75
+
+
+def main():
+    os.umask(0o077)
+    base = Path.home() / '.codex/v4-project-lead/wp301-evidence/native-boundary-20261203'
+    root = base / 'proposed-network-diagnostic-1'
+    source = Path(__file__).with_name('network-diagnostic.py.txt')
+    endpoint = 'unix://' + str(Path.home() / '.docker/run/docker.sock')
+    regular(DOCKER)
+    if digest(DOCKER) != DOCKER_SHA256:
+        raise ValueError('Docker binary drift')
+    if not (Path.home() / '.docker/run/docker.sock').is_socket():
+        raise ValueError('fixed local socket missing')
+    # The approved copy lives in the existing private evidence tree. No repo run.
+    if Path(__file__).resolve().parent != base.resolve():
+        raise ValueError('only the reviewed promoted copy may run')
+    no_links(base)
+    def interrupted(signum, frame):
+        raise InterruptedError('owned B2 diagnostic interrupted')
+    signal.signal(signal.SIGTERM, interrupted)
+    signal.signal(signal.SIGINT, interrupted)
+    root.mkdir(mode=0o700, exist_ok=True)
+    no_links(root)
+    no_links(root / 'execution.lock')
+    with (root / 'execution.lock').open('a+') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return Diagnostic(root, source, endpoint).run()
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

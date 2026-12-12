@@ -1,0 +1,59 @@
+{
+  "format": "linux-quality-domain-contract-runtime-source/1",
+  "candidate_source": "9929efb1d264992f75299426b965f380d6430e14",
+  "freeze_head": "ef6a2e9e807b8d166a198ff59940a0e362d00787",
+  "git_files": {
+    "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/control.py": {
+      "input_path": "source/candidate/control.py",
+      "sha256": "cde731e6570f1a320df5e8e495928085eb1e505e04daccbe6f743e7b16fd3278",
+      "git_blob": "db7bac2c2f1d51fcd42fb0742cdf4ab6792b57e1"
+    },
+    "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/postprocess-harness.py": {
+      "input_path": "source/candidate/postprocess-harness.py",
+      "sha256": "f0fa52aeb39e4c56bae842cd42c78d9a5e4c79aa2a7d25cd6e126ea9c554fed9",
+      "git_blob": "f8b877ebfb2a8a0433fa79dc4cdcf97edfce2352"
+    },
+    "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/test_control.py": {
+      "input_path": "source/candidate/test_control.py",
+      "sha256": "1c2fa4d73f2e40e6f44fc647fa2722dba51ae51c391e65d2daac70362741f059",
+      "git_blob": "2f7fdb1a22dbcbc3be7ba9c331836b27e6e0e224"
+    },
+    "docs/v4/evidence/linux-quality-recorder-domain-20261207/candidate/test_postprocess_contract.py": {
+      "input_path": "source/candidate/test_postprocess_contract.py",
+      "sha256": "bb4d5d10ca7c705c76b2eeb7cb5074b8645a106f9e95a8b61658dafceb9fa1f6",
+      "git_blob": "92dfcdcd160fb972099a1a7994f7f25c4c0e67ea"
+    },
+    "framework/quality/collector.py": {
+      "input_path": "source/framework/quality/collector.py",
+      "sha256": "f4ad7874c7dc9415f4dc0d1d26f2d4d095b42ef7580b786152f0886452d9ab6f",
+      "git_blob": "892bbdd8159173bef2804ccbb14b8f1e40173994"
+    }
+  },
+  "input_manifest_sha256": "c9389b37773e4551f993ee8881eb7349f16e16668891638f0174a23f38b9c1f2",
+  "controller_sha256": "ec8e4c19ca11090f5332c372bf055f4cac5282bff61fe008d565fabe89ca6d77",
+  "harness_sha256": "bedb3082ff48ab17cf7367a38990d22d624f4e072a79a0353fcba9bb8e11d5cf",
+  "preflight_sha256": "e185266b8c27845a59fe48ea27df8c93a7c70c0a873c737dbe4c346dee466924",
+  "test_ids": [
+    "test_control.OrchestrationTests.test_all_artifact_hashes_prevalidated_before_any_publication",
+    "test_control.OrchestrationTests.test_bootstrap_fixed_output_publication_keeps_original_files",
+    "test_control.OrchestrationTests.test_completed_snapshot_change_refuses_continuation",
+    "test_control.OrchestrationTests.test_exact_hex_pin_is_accepted_without_escaped_anchor_regression",
+    "test_control.OrchestrationTests.test_existing_original_artifact_never_overwritten",
+    "test_control.OrchestrationTests.test_helper_unknown_cleanup_wrong_pin_and_extra_artifact_do_not_publish",
+    "test_control.OrchestrationTests.test_only_exact_two_collector_write_routes_are_accepted",
+    "test_control.OrchestrationTests.test_original_preparation_expiry_cannot_be_renewed_by_record_registration",
+    "test_control.OrchestrationTests.test_retire_removes_only_known_original_seed_and_image_and_keeps_receipt",
+    "test_control.OrchestrationTests.test_retire_wrong_nonce_or_unknown_case_cid_never_deletes",
+    "test_control.OrchestrationTests.test_unknown_live_child_is_not_killed_or_reported_as_stopped",
+    "test_control.OrchestrationTests.test_unknown_original_phase_blocks_next_phase_without_subprocess",
+    "test_postprocess_contract.PostprocessContractTests.test_duplicate_intent_refused_without_overwrite",
+    "test_postprocess_contract.PostprocessContractTests.test_evidence_cannot_precede_original_aggregation_intent",
+    "test_postprocess_contract.PostprocessContractTests.test_existing_output_keeps_original_exclusive_failure",
+    "test_postprocess_contract.PostprocessContractTests.test_json_duplicates_and_output_limit_cannot_supply_complete_artifact",
+    "test_postprocess_contract.PostprocessContractTests.test_nonfixed_output_destination_is_refused",
+    "test_postprocess_contract.PostprocessContractTests.test_only_two_ordered_original_paths_route_to_distinct_exclusive_outputs",
+    "test_postprocess_contract.PostprocessContractTests.test_partial_failed_write_is_not_retried_with_same_router",
+    "test_postprocess_contract.PostprocessContractTests.test_third_original_path_is_refused_before_any_write"
+  ],
+  "candidate_executions": 0
+}

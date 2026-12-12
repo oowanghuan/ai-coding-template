@@ -1,0 +1,21 @@
+{
+  "reviewer": "/root",
+  "decision": "GO_EXACT_READONLY_DEPENDENCY_SOURCE",
+  "source_sha256": "64064fff49116871dcdb1e9d008dd20724e27f09cd85db568c20d258c04c1b6a",
+  "scope": "Five literal Python3.14site roots, six named distributions/module trees only; fixed Python binary hash+metadata/ABI checks; no thirdparty/candidate imports, sys.path additions, installs or writes.",
+  "limits": {
+    "per_file_bytes": 33554432,
+    "total_bytes": 134217728,
+    "files": 4096,
+    "output_bytes": 1048576,
+    "outer_sender_seconds": 120
+  },
+  "checks": [
+    "Root path ancestors must be directories without symlink; nofollow regular single-link read and stable metadata.",
+    "No raw metadata bodies/credentials/env variables exported; selected package file hashes and fixed version/tags only.",
+    "Unknown/incomplete or absent packages not accepted as successful imports.",
+    "Python sysconfig and_imp are installed standard library; no downloaded imports."
+  ],
+  "runtime_admission": false,
+  "tests_executed": 0
+}

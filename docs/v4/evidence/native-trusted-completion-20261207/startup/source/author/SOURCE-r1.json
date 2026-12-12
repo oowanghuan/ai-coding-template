@@ -1,0 +1,34 @@
+{
+  "format": "native-startup-source/1",
+  "base_sha": "77de25a32da7c4f906cc8620e3d4bf331c729a83",
+  "files": {
+    "framework/lite/native_startup.py": {
+      "sha256": "4272110faaa4408540908920994f925784a13c35971e3a2e77a93740035f0d4c",
+      "size": 12869
+    },
+    "tests/console/test_native_startup.py": {
+      "sha256": "7adf3c88fecfb7def9115c4f638e70bbb33950bc3a62a428db4d2896b5919112",
+      "size": 13429
+    }
+  },
+  "methods": [
+    "test_real_installed_store_three_original_actions_without_grant_or_worker_start",
+    "test_replay_after_expiry_is_historical_and_does_not_refresh_runtime",
+    "test_wrong_pin_or_changed_original_store_is_rejected_before_effect",
+    "test_resource_bytes_pin_and_payload_binding_are_not_inferred",
+    "test_unverified_authentication_is_retained_and_never_promoted_available",
+    "test_boolean_cas_or_missing_explicit_resource_observation_is_rejected",
+    "test_expired_observation_or_stale_cas_starts_no_original_request",
+    "test_before_commit_response_loss_preserves_unknown_and_never_resends",
+    "test_after_commit_response_loss_adopts_only_original_receipt",
+    "test_persistence_failure_prevents_store_write_and_partial_folder_is_not_fresh",
+    "test_changed_operation_or_unknown_tail_does_not_replace_original_inputs",
+    "test_no_completed_history_repair_and_links_or_fifo_are_rejected",
+    "test_historical_replay_does_not_reset_later_exhausted_project",
+    "test_read_only_missing_or_partial_completion_does_not_initialize_or_adopt"
+  ],
+  "prepared_methods": 14,
+  "executed_methods": 0,
+  "scope": "fixed original installation, 3 exact Store requests and supplied retained observation; no task grants, model process, authentication or quota measurement",
+  "runtime": "NOT_RUN"
+}

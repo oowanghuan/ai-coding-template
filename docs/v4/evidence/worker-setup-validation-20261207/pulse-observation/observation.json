@@ -1,0 +1,134 @@
+{
+  "format": "v4-public-natural-pulse-observation/1",
+  "observed_at": "2026-12-06T21:12:48.870912+00:00",
+  "source_hashes": {
+    "result": "62ccc99fbbecec18bcf4a26c45830af96079dda14632dacc7be804213fc8d688",
+    "input": "79eae874a2681e98c7e74d9e2877c2add3fec4595198b352589913eeb166cfc4",
+    "journal": "8f6c926d61ed543b61c2cf1c73aad381143a81e3888627e8afa8a1b1af4cb58c",
+    "ack": "457163a8432d0908f7cfe6d978b93a574da7d7e271385047da615afb32d7480a",
+    "prior": "ca43246e4f119289250cc551334cdfa8790b2ee28cbc9a097237bb41fda4df1f",
+    "foreground": "ca43246e4f119289250cc551334cdfa8790b2ee28cbc9a097237bb41fda4df1f",
+    "binding": "c7323285bcde520bf091b64cba432e3626b2b8efcb74ce2c4ac2d765b3ec3cbb",
+    "checkpoint": "2ed76eccecac1903327a8bdbcf3d9418a093f297f41f7ec283f248f622e865f1"
+  },
+  "run": {
+    "run_id": "20261206T211004788171Z",
+    "started_at": "2026-12-06T21:10:04.789306+00:00",
+    "finished_at": "2026-12-06T21:10:23.497652+00:00",
+    "trigger": "com.ai-coding-template.v4.project-lead",
+    "comments_read": 211,
+    "pending": 0,
+    "review_audit": {
+      "unhandled": [],
+      "unclassified_role_mentions": []
+    },
+    "continuation": {
+      "state": "queued",
+      "event": "v4-continue:89bcb5dfbd52b06110453c6439e9bb8ff22429526e2dec548417882fb480b022",
+      "reason": "other queue entries take precedence"
+    },
+    "remote_head": "1fbe382a2ffce858f15ba1769e3068054e589f96"
+  },
+  "work_state": {
+    "state": "observed",
+    "source_head": "66fcdf07fac36c62274cf532cb9b9b117193c4a5",
+    "document_sha256": "a5954794f0905cb44e54e2c2def5d954134a2d76f848df5510e946ab43ac6b87",
+    "ready": [
+      "wp303-worker-setup-preflight-validation"
+    ],
+    "done_count": 18,
+    "blocked_count": 4,
+    "activation_blockers": []
+  },
+  "journal": {
+    "event": "v4-continue:89bcb5dfbd52b06110453c6439e9bb8ff22429526e2dec548417882fb480b022",
+    "item_id": "wp303-worker-setup-preflight-validation",
+    "head_sha": "66fcdf07fac36c62274cf532cb9b9b117193c4a5",
+    "document_sha256": "a5954794f0905cb44e54e2c2def5d954134a2d76f848df5510e946ab43ac6b87",
+    "input_sha256": "0edab7c71244b7db6a105d3d204451480347f45d95b9f781781c85ab3f9ac416",
+    "created_at": "2026-12-06T21:10:15.154248+00:00",
+    "delivery_state": "queued",
+    "lifetime_activation_ordinal": 15
+  },
+  "ack": {
+    "event": "v4-continue:89bcb5dfbd52b06110453c6439e9bb8ff22429526e2dec548417882fb480b022",
+    "input_sha256": "0edab7c71244b7db6a105d3d204451480347f45d95b9f781781c85ab3f9ac416",
+    "received_at": "2026-12-06T21:10:34.508168+00:00",
+    "completed": false
+  },
+  "binding_checks": {
+    "journal_ack_client_matches": true,
+    "journal_ack_binding_thread_matches": true,
+    "binding_cwd_matches": true,
+    "native_received_text_as_original_canonical_input_matches_journal": true
+  },
+  "comments": {
+    "natural_count": 211,
+    "prior_count": 211,
+    "foreground_count": 211,
+    "prior_unchanged": true,
+    "foreground_unchanged": true
+  },
+  "checkpoint": {
+    "head": "66fcdf07fac36c62274cf532cb9b9b117193c4a5",
+    "runtime": "NOT_RUN",
+    "tests_run": 0,
+    "next_ready": "wp303-worker-setup-preflight-validation",
+    "unknown_external_writes": []
+  },
+  "native_records": [
+    {
+      "line": 14111,
+      "timestamp": "2026-12-06T21:07:00.231Z",
+      "type": "event_msg",
+      "subtype": "task_complete",
+      "role": null,
+      "contains_exact_event": false,
+      "record_sha256": "657954536d2d97c96c91fd1933b65b63c632115f9f6ae400d9b0f09cd9d4d1ec",
+      "cwd_matches": null
+    },
+    {
+      "line": 14112,
+      "timestamp": "2026-12-06T21:10:23.489Z",
+      "type": "event_msg",
+      "subtype": "task_started",
+      "role": null,
+      "contains_exact_event": false,
+      "record_sha256": "dfa9f532d392bad181546daf24f046d4d6ad06521e3539789586e5b0f22b82c9",
+      "cwd_matches": null
+    },
+    {
+      "line": 14113,
+      "timestamp": "2026-12-06T21:10:23.497Z",
+      "type": "turn_context",
+      "subtype": null,
+      "role": null,
+      "contains_exact_event": false,
+      "record_sha256": "544391c7cb0a4d9b0e602a9456e228185fda71e9274ea78e954140b13b1dc409",
+      "cwd_matches": true
+    },
+    {
+      "line": 14114,
+      "timestamp": "2026-12-06T21:10:23.498Z",
+      "type": "response_item",
+      "subtype": "message",
+      "role": "user",
+      "contains_exact_event": true,
+      "record_sha256": "594dfc30297073a6f03f48e599741db49b5486b866c8c63832da50d2562c2a0d",
+      "cwd_matches": null
+    }
+  ],
+  "native_canonical_input_sha256": "0edab7c71244b7db6a105d3d204451480347f45d95b9f781781c85ab3f9ac416",
+  "input_hash_semantics": "Journal input_sha256 hashes canonical queued tool input, not Issue snapshot bytes. Native received user text reconstructed using installed continuation.py lines348-350 and canonical() line29, read-only stdlib.",
+  "limits": [
+    "Queued transport is not explicit broker start acceptance.",
+    "Actual native new turn and ACK are separate observations; neither is completed task acceptance.",
+    "remote_head field is protected branch observation, not PR/source_head; do not conflate.",
+    "No broker/cache/ACK/budget mutation or runtime candidate execution by this audit."
+  ],
+  "redactions": [
+    "Original session/client/turn identifiers and absolute machine paths omitted.",
+    "No complete native conversation or Issue body is published."
+  ],
+  "private_projection_sha256": "3e431608943cab72b1d9d74d438d4abb796ec1786be3fc41168275e812d4f0d1"
+}

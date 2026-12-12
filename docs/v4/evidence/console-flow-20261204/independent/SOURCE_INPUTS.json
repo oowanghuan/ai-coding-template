@@ -1,0 +1,216 @@
+{
+  "reviewer": "/root/independent_issue15",
+  "time": "2026-12-04T08:40:10.576506+00:00",
+  "exact_commit": "3c3bf1019063dc10e196c778510d29259f0981e4",
+  "baseline": "e1f868265f835b14fecd966b0097b330fb5b7eea",
+  "changed_files": [
+    "apps/resource-console/README.md",
+    "apps/resource-console/app.js",
+    "apps/resource-console/index.html",
+    "apps/resource-console/styles.css",
+    "apps/resource-console/task-flow.js",
+    "framework/lite/console_flow.py",
+    "tests/console/attention_checks.js",
+    "tests/console/console_checks.js",
+    "tests/console/flow_checks.js",
+    "tests/console/test_console.py",
+    "tests/console/test_flow.py"
+  ],
+  "input_count": 22,
+  "inputs": {
+    "apps/resource-console/README.md": {
+      "git_blob": "24f8f1b77b6651fc7bfe29121c7ec885a37be2e8",
+      "sha256": "6682fe08d171ef56cd9c981d2b1876896d20e98b5c7bd64ec1877fe5a90c6b62",
+      "bytes": 5713,
+      "changed": true
+    },
+    "apps/resource-console/app.js": {
+      "git_blob": "7e4667d731ee020b30365ee9e57d056dca0e41bc",
+      "sha256": "687822e2dd2b48825d02ee833f865648e11cdcd648a306a7d962d32ba34c9b5f",
+      "bytes": 12681,
+      "changed": true
+    },
+    "apps/resource-console/index.html": {
+      "git_blob": "560552e52183bc85b65e393dc56b28dfa6a8d719",
+      "sha256": "d88191669690da4fdcef36251c916a767929c3f5611082dda94cc6194925e612",
+      "bytes": 9911,
+      "changed": true
+    },
+    "apps/resource-console/styles.css": {
+      "git_blob": "cfc3e10e00ea1352fb2bccf42b405b24cc9409aa",
+      "sha256": "4a75beaaf808eec5eee2e7094c9161d0f637977a5a7071bbd344d4bd97eb8888",
+      "bytes": 9785,
+      "changed": true
+    },
+    "apps/resource-console/task-flow.js": {
+      "git_blob": "1402e35d1cac8ec4dd8061e1358a73111334cacc",
+      "sha256": "4953d661449ec99856e78adddeeedbee028411a0214da2e8068bcd43f5204271",
+      "bytes": 13130,
+      "changed": true
+    },
+    "framework/lite/console_flow.py": {
+      "git_blob": "9e0742fcf695219a5afa367594ca7e07937d5b95",
+      "sha256": "cd08369970772f6cae92976c5f87b5c187119f9e432b588f2a34ebf592139b05",
+      "bytes": 18464,
+      "changed": true
+    },
+    "tests/console/attention_checks.js": {
+      "git_blob": "b7926560e14476c0c617cb5535d6ccd14f039975",
+      "sha256": "2e7965788e8b33b3feaf83044d5e67884a8f2c8bfdea7b80c5228f1105756cea",
+      "bytes": 8298,
+      "changed": true
+    },
+    "tests/console/console_checks.js": {
+      "git_blob": "ca2ccced37571db1b2c52f1a74f68b285b051856",
+      "sha256": "72bef7c87913bdf10e09175cb70bfa8b7e5fbf5a0dd8c116ff58c9959940ca58",
+      "bytes": 11826,
+      "changed": true
+    },
+    "tests/console/flow_checks.js": {
+      "git_blob": "4ad99939c6eb8f00df634029f3fbe7428e5e4633",
+      "sha256": "fb4ac1c148094607bd4d16d095f73b1d722c722468104dc905784f042ee3e293",
+      "bytes": 12429,
+      "changed": true
+    },
+    "tests/console/test_console.py": {
+      "git_blob": "160990dffdd5453671a4a84e3e7c779d7866668d",
+      "sha256": "237c75f408df0653da749c3c19c17c8721b930060e33fa128dfd12f5fc623239",
+      "bytes": 8410,
+      "changed": true
+    },
+    "tests/console/test_flow.py": {
+      "git_blob": "82ac58a121d8873b4b5b365dd9569a85ca66a5a1",
+      "sha256": "c18cc591d53846cd0c4a9ec148b9fd3d5333bc4997b63098cbb9c856e5177b41",
+      "bytes": 13709,
+      "changed": true
+    },
+    "framework/local/intake.py": {
+      "git_blob": "5a98c0b65eabe3d42b182c20a4c9891629178dae",
+      "sha256": "b2c724b3c7e91f19be39476ba0a85cc6dbd051ea5fb15ccd4ee80fc4f4729f17",
+      "bytes": 10014,
+      "changed": false
+    },
+    "framework/local/task_registration.py": {
+      "git_blob": "36ef944285a20e20b3f8d0f7a43686312a9d6eb9",
+      "sha256": "ebbfedcbb6cbf7443fd59117a86c062c13fcc5ea469786b070869506cb9b6504",
+      "bytes": 6257,
+      "changed": false
+    },
+    "framework/local/task_authorization.py": {
+      "git_blob": "abfb83369c39bef98d0c0e8e841294500b5aa564",
+      "sha256": "6b5b86673d7f5645067d965c4c7b3d3e1ec90755fed733b1dc828d270301886b",
+      "bytes": 7790,
+      "changed": false
+    },
+    "framework/local/store.py": {
+      "git_blob": "eb8a07262dc6eabead0691428b67af8fa9da1955",
+      "sha256": "4733dd8bde188e4d660d2db7bbb5b5834be98681ad1fe360f17387f3a21393cc",
+      "bytes": 29887,
+      "changed": false
+    },
+    "framework/local/storage.py": {
+      "git_blob": "9dc0756dcbed053dc96246fa55a9a663495fa9a3",
+      "sha256": "a10ff6d277ab12886adf673c69c5a23ce7b55788ae7d1682d4b379104ae55051",
+      "bytes": 3968,
+      "changed": false
+    },
+    "framework/core/protocol.py": {
+      "git_blob": "43e458113518d860f6452730bc0bbcfa9ee3d118",
+      "sha256": "7d4a73ca454dd1791f7ad76b1fb005edb7755cd38b6f3f79bf3358f81e724626",
+      "bytes": 20453,
+      "changed": false
+    },
+    "apps/resource-console/model.js": {
+      "git_blob": "c551c58959b69e5795df72311bdb49f76908195e",
+      "sha256": "23261ea44912be2936656812f8039778c02368f03ccedf9d143743602dc06ac2",
+      "bytes": 9260,
+      "changed": false
+    },
+    "apps/resource-console/demo.js": {
+      "git_blob": "3b462505d72ceedfc5ccb2076fe89255a5f4cd42",
+      "sha256": "a42ecf3384b86146afdbe7810a9df80718884dd2fce6124eaabb471f58884f13",
+      "bytes": 3186,
+      "changed": false
+    },
+    "tests/console/bootstrap.js": {
+      "git_blob": "e3b1a3a8e07cb6ece893b3f2a5f169c37d67ff1f",
+      "sha256": "328c1be6e5601e9be4ff12b8d7de4c2134f12a1101d9f847313416b5ee318556",
+      "bytes": 339,
+      "changed": false
+    },
+    "tests/worker_demo/test_lite_intake.py": {
+      "git_blob": "dd5fe1f4c80852f31ca5c1481767ad9ce4f1cd17",
+      "sha256": "fd70e40ee96f71881b06bdec83386b3ac77653d77861cb73189dee6a213d1ca5",
+      "bytes": 12512,
+      "changed": false
+    },
+    "templates/project/planned.json": {
+      "git_blob": "a7a853fbd6d62ecd6ee8df7076faf6f2c48181ae",
+      "sha256": "5b8bc2c8156c564dcf9361411c28c5c9ca745add73e2510363d32b892659a3e9",
+      "bytes": 2765,
+      "changed": false
+    }
+  },
+  "static_observations": {
+    "html_unique_ids": true,
+    "html_local_scripts_only": true,
+    "html_no_inline_scripts": true,
+    "html_connect_none": true,
+    "flow_initial_controls_disabled": true,
+    "form_label_targets_exist": true,
+    "backend_test_methods_prepared": 11,
+    "flow_named_cases_prepared": 16,
+    "attention_added_full_detail_cases_prepared": 4,
+    "python_ast_only": true,
+    "javascript_parser_execution": false,
+    "behavioral_execution_count": 0
+  },
+  "test_methods_prepared": {
+    "framework/lite/console_flow.py": [],
+    "tests/console/test_console.py": [
+      "test_real_store_attention_sources_and_reported_consistency",
+      "test_real_store_inspection_before_and_after_shared_quota_event",
+      "test_actual_javascript_model_and_interaction_handlers",
+      "test_attention_projection_and_read_only_interactions",
+      "test_bounded_task_flow_client_and_form_handlers",
+      "test_local_assets_csp_and_accessible_unique_elements"
+    ],
+    "tests/console/test_flow.py": [
+      "test_real_draft_register_controller_grant_and_reopen_preserve_original_requests",
+      "test_exact_browser_allowlist_scope_and_confirmation",
+      "test_predraft_edit_invalidates_old_handle_but_after_attempt_is_immutable",
+      "test_precommit_unknown_survives_restart_and_absence_does_not_allow_retry",
+      "test_lost_response_after_commit_is_reconciled_from_original_receipt_without_repeat_write",
+      "test_unconfirmed_or_failed_durable_preservation_prevents_store_call",
+      "test_missing_inputs_foreign_bootstrap_scope_and_store_identity_refused",
+      "test_original_grant_draft_revision_expiry_and_no_auto_refresh",
+      "test_stale_cas_preserves_exact_attempt_and_does_not_replan",
+      "test_changed_original_receipt_is_conflict_not_a_new_operation",
+      "test_restore_cannot_refresh_original_approval_cas_or_weaken_receipt_result"
+    ],
+    "framework/local/intake.py": [],
+    "framework/local/task_registration.py": [],
+    "framework/local/task_authorization.py": [],
+    "framework/local/store.py": [],
+    "framework/local/storage.py": [],
+    "framework/core/protocol.py": [],
+    "tests/worker_demo/test_lite_intake.py": [
+      "test_three_fields_generate_valid_planned_task_without_grant_or_state_write",
+      "test_real_cli_needs_only_request_and_root",
+      "test_scope_escape_code_rules_and_directory_inputs_rejected",
+      "test_execution_authority_fields_cannot_be_smuggled_into_request",
+      "test_actual_dirty_document_and_new_file_observed_without_fabricated_tests",
+      "test_symlink_hardlink_and_executable_document_refused",
+      "test_unknown_installation_or_changed_guide_does_not_get_invented_pin",
+      "test_same_revision_authority_change_during_read_is_detected",
+      "test_scope_changes_during_draft_are_detected",
+      "test_malformed_request_is_rejected_without_project_mutation",
+      "test_missing_store_mutex_is_created_and_reported_separately_from_authority",
+      "test_template_authority_delivery_and_policy_claims_are_not_inherited",
+      "test_installation_journal_change_during_draft_is_detected",
+      "test_new_scope_parent_becoming_a_file_is_rejected"
+    ]
+  },
+  "source_unchanged_after_reads": true,
+  "no_candidate_import_or_execution": true
+}
