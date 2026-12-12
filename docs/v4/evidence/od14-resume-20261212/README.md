@@ -66,3 +66,33 @@ delivery-snapshot.js、delivery.js 和原 management-model.js。首个 ef191b9 �
 覆盖准确来源和两个本地链接、键盘与筛选、窄屏展开、缺失及更换版本时拒绝。
 两项更正文案均已展开实查，未观察到网络、存储写入、弹窗或下载。两个原始操作均已清理。
 只检查本地链接地址，未通过浏览器跳转到另一执行域。原型走查单独取证。
+
+## 从工作包核对送审版本和缺口
+
+[进入检查页](../../../../apps/resource-console/delivery.html#inspection) · [桌面](inspection-desktop.jpg) · [展开第一项](inspection-expanded.jpg) · [手机](inspection-mobile.jpg) · [320px](inspection-narrow.jpg) · [第七项](inspection-criterion-narrow.jpg) · [拒绝显示](inspection-refused.jpg)
+
+选「逐条检查交付物」，勾选「仅看原验收缺证项」，应只剩第一至三条。取消勾选应恢复七条。
+用 Tab 移到一项，用 Enter 展开，核对英文标准、历史结论、缺口、完整送审提交和两份原件链接。
+第六项区分总览送审版和实际模拟程序。第七项只说明模拟退回时 B 的状态。
+Owner 尚未确认设计，未授权真实派单或写回。共享用量无法分摊，单项费用未知。
+
+| 标准 | 送审依据和独立结论 | 仍缺什么 |
+|---|---|---|
+| 1–3 | [原五条复核](../console-acceptance-reconciliation-20261209/INDEPENDENT-REVIEW.json)针对 6aa1242，收录于 663dabf | 原关注事项的未知值、导入和详情、独立边界实测。16 项仍 NOT_RUN |
+| 4–5 | 同一复核仅覆盖历史管理视图的来源与权限 | 不能据此认定目标完整、当前可写或工程验收通过 |
+| 6 | [Advisor 7649316516](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7649316516)核对 [083f091 的总览](https://github.com/oowanghuan/ai-coding-template/blob/083f091be5d593c8fe3f6e0261b949bcae8d0fa7/docs/v4/V4_WORK_PACKAGES.md) | 限离线资料与复现入口 |
+| 7 | [原型独立报告](ui-review.json)针对 60da56b，收录于 083f091 | 固定模拟不能核验任意自定义规则 |
+
+[提交与原件摘要](inspection-sources.json) · [源码独立检查](inspection-source-review.json) · [两次浏览器运行](inspection-checks.json) · [最终独立评审](inspection-review.json)
+
+实现为 `9f6f12cdfd49f53bf16bcd3011777aa4cd9e8b50`。保持 ef2536c 的标准原文和排序。
+七份原件按送审提交和交付文件两端核对字节。独立核对原报告的 18 项引用。
+浏览器只核对 href，不跨文件执行。页面不实时检查原件可用性。运行环境和边界沿用本页的隔离说明。
+两个角色各 39 项预检、6 组 Chromium 通过，退出 0，已观察停止与清理。每轮 13 个布局观测未见横向溢出。
+390px 标题末行偏短，窄屏需要纵向滚动。六张图中五张字节一致。
+[作者展开截图](inspection-expanded-author.jpg)和[独立展开截图](inspection-expanded.jpg)哈希不同，
+含截图的原始输出摘要也不同。目视内容、焦点和布局一致，去除截图后的浏览器结果字段相同。未重跑。
+
+[自然续做记录](inspection-pulse.json)对应 2026-12-12 新加坡时间 17:55 的原轮询。
+读到原 322 条评论，无新增待投递，选中本项。原生入队后线程已忙，broker 未显式调用启动。
+17:55:36 模型确认收到，随后有实现、独立运行与报告。此观察不证明连续两项依赖交付、额度恢复或整个 #15 验收。
