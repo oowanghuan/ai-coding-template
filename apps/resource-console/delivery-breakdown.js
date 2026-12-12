@@ -1,7 +1,7 @@
 /* Temporary planning for an existing suggestion. No task creation or execution API. */
 (function (global) {
   'use strict';
-  function mount({panel,base,task,title,draft,kind,before,after,valid,add,button}) {
+  function mount({panel,base,task,title,draft,kind,namedGap,taskTitle,tasks,sources,valid,add,button}) {
     const proposal = draft.proposed;
     const host = add(panel,'div');
     host.className = 'breakdown';
@@ -71,6 +71,7 @@
     result.setAttribute('role','region');
     result.setAttribute('aria-label','拟议工作安排');
     let previous;
+    let inspection;
 
     function input(parent,key,label,hint,max) {
       const wrapper = add(parent,'label',label);
@@ -88,6 +89,8 @@
       return host.isConnected && valid();
     }
     function emptyResult() {
+      inspection?.remove();
+      inspection = undefined;
       result.hidden = true;
       result.replaceChildren();
       error.textContent = '';
@@ -157,6 +160,21 @@
     function display(plan) {
       emptyResult();
       context.hidden = editor.hidden = true;
+      function current() {
+        if (previous!==plan || !ready()) return false;
+        if (usable(user) && user.value.trim()===plan.user && relation.value===plan.relation &&
+            groups.every((group,i) => group.every((field,j) =>
+              usable(field) && field.value.trim()===plan.values[i][j]))) return true;
+        edited();
+        error.textContent = '拆解输入已变化，请重新预览。';
+        error.tabIndex = -1;
+        error.focus();
+        return false;
+      }
+      function revise() {
+        context.hidden = false;
+        startEditing();
+      }
       add(result,'b',title+' · 拟议拆解，未登记');
       const intent = add(result,'dl');
       fact(intent,'业务目标',proposal.goalContribution);
@@ -180,6 +198,22 @@
         add(card,'strong','拟议交付 '+key.toUpperCase());
         const list = add(card,'dl');
         fields.forEach(([,label],i) => fact(list,label,values[i]));
+        if (!global.V4DeliveryAssignment) return;
+        const openCheck = button(card,'核对 '+key.toUpperCase()+' 分派条件 →',() => {
+          if (!openCheck.isConnected || result.hidden || !current()) return;
+          result.hidden = true;
+          inspection = V4DeliveryAssignment.show({area,task,title,namedGap,taskTitle,tasks,
+            plan,index,kind,add,button,fact,sources,current,revise,
+            back() {
+              inspection.remove();
+              inspection = undefined;
+              result.hidden = false;
+              openCheck.focus();
+            }});
+          inspection.focus({preventScroll:true});
+          inspection.scrollIntoView({block:'start'});
+        });
+        openCheck.id = 'assign-'+key;
       });
       add(result,'b','两项均基于 '+task.wpId+' / '+task.id);
       add(result,'p','未改变原有依赖和验收标准。共用缺口仍须逐项核对，不构成先后关系。');
@@ -187,25 +221,9 @@
       basis.id = 'split-basis';
       add(basis,'summary','核对两项交付的共同依据和原件');
       add(basis,'code',task.wpId+' / '+task.id);
-      const versions = add(basis,'div');
-      versions.className = 'work-columns';
-      for (const [label,ref,t] of [['原计划',before,base],['新版计划',after,task]]) {
-        const cell = add(versions,'div');
-        function source(text,url) {
-          const anchor = add(cell,'a',text+' ↗');
-          anchor.href = url;
-          anchor.rel = 'noreferrer';
-        }
-        source(label+'账本',ref.sourceUrl);
-        add(cell,'code',ref.revision);
-        add(cell,'code','观察时间 · '+ref.observedAt);
-        add(cell,'code','检查点 · '+(t.progress.checkpoint || '未知'));
-        const evidence = t.evidence[t.evidence.length-1];
-        if (evidence) source('末条证据 · '+evidence.label,evidence.href);
-        else add(cell,'p','原任务证据未知');
-      }
+      sources(basis,current);
       basis.addEventListener('toggle',() => {
-        if (basis.open && basis.isConnected) ready();
+        if (basis.open && basis.isConnected) current();
       });
       const gate = add(result,'div');
       gate.className = 'split-gate';
@@ -217,10 +235,7 @@
       if (task.blockedReason) add(gate,'b','原任务仍受阻，先核实解除条件。');
       if (task.declaredStatus==='done') add(gate,'b','原任务已完成，未重新开启。');
       button(result,'修改拆解',() => {
-        if (!result.hidden && ready()) {
-          context.hidden = false;
-          startEditing();
-        }
+        if (!result.hidden && current()) revise();
       }).id = 'split-edit';
       result.hidden = false;
       result.focus({preventScroll:true});
@@ -228,7 +243,7 @@
     }
     function edited() {
       if (area.hidden || !ready()) return;
-      if (!result.hidden) {
+      if (!result.hidden || inspection) {
         emptyResult();
         context.hidden = editor.hidden = undo.hidden = false;
       }

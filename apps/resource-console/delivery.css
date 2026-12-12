@@ -273,6 +273,28 @@ button:hover { border-color:#7985ed; background:#f4f6ff }
 .split-gate p { margin:4px 0; color:inherit }
 #split-error { color:#9b3316 }
 #split-error:empty { margin:0 }
+#revision-impact .work-columns a { max-width:100%; margin-right:0; overflow-wrap:anywhere }
+.link-tail { display:inline-block; white-space:nowrap }
+#split-result .split-item { display:flex; flex-direction:column }
+#split-result .split-item dl { flex:1; margin-bottom:16px }
+.split-item button { align-self:flex-start; border-color:#bcc6e8; font-weight:600 }
+#assign-panel { scroll-margin:12px }
+#assign-summary { background:#edf1ff; color:#23346f; padding:14px 18px; margin:14px 0; border-radius:10px }
+#assign-panel[data-state=blocked] #assign-summary { background:#fff3df; color:#723909 }
+#work #assign-summary h3 { margin:4px 0; font-size:19px; white-space:pre-wrap }
+#assign-summary strong { color:inherit; margin-top:8px }
+.assign-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:14px }
+.assign-grid > div { padding:14px 16px; border-radius:10px; border:1px solid #d9e0ef }
+#assign-panel dl { margin:10px 0; grid-template-columns:6.2em minmax(0,1fr); gap:6px 10px }
+#assign-panel p { margin:6px 0 0 }
+#assign-panel #assign-gaps code { display:inline; font-size:12px; margin-left:8px }
+#assign-order { padding:12px 16px; margin-bottom:14px; background:#eaf8f5; color:#164b41; border-radius:10px }
+#assign-order b { margin-right:12px }
+#assign-order div { white-space:pre-wrap }
+#assign-needs { background:#f5f7fc; border-radius:10px; padding:14px 16px; margin-bottom:14px }
+#assign-needs ul { margin:8px 0 }
+#assign-needs li { margin:4px 0 }
+#assign-records p { font-size:13px; hyphens:auto }
 #execution,#revision-result details { padding:10px 0 0 }
 #execution summary,#revision-result summary { color:#3345bd }
 #execution a { padding:4px 0; max-width:100% }
@@ -286,6 +308,9 @@ button:hover { border-color:#7985ed; background:#f4f6ff }
 [data-version=prior] .observed { background:#fff3e4; color:#784117 }
 [data-version=goal] .observed { background:#edf0ff; color:#263789 }
 @media(max-width:800px) {
+  .assign-grid { grid-template-columns:minmax(0,1fr); gap:8px }
+  .assign-grid > div,#assign-order,#assign-needs,#assign-summary { padding:10px 12px }
+  #assign-order b,#assign-panel #assign-gaps code { display:block; margin:0 0 3px }
   .split-columns { grid-template-columns:minmax(0,1fr) }
   #split-panel dl { display:block }
   #split-panel dt { margin-top:6px; font-size:13px }

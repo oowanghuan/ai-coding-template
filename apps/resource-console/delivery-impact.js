@@ -147,7 +147,8 @@
             return false;
           }
           discardPlan = V4DeliveryBreakdown.mount({panel,base,task,title:taskTitle(task),draft,kind,
-            before:model.provenance,after:view.provenance,valid,add,button});
+            namedGap,taskTitle,tasks:view.tasks,valid,add,button,
+            sources:(parent,guard) => versionColumns(parent,view,task,guard)});
         }
         records(view,task,critical);
       }
@@ -227,24 +228,40 @@
       });
       add(details,'code',task.wpId+' / '+id);
       for (const row of critical) add(details,'code','冲突字段 · '+row.field);
+      versionColumns(details,view,task,() => {
+        if (!active()) return false;
+        if (later?.()) return true;
+        compare();
+        return false;
+      },true);
+    }
+
+    function versionColumns(details,view,task,guard,expanded=false) {
       const box = add(details,'div');
       box.className = 'work-columns';
       for (const [label,source,t] of [['原计划',model,base],['新版计划',view,task]]) {
         const cell = add(box,'div');
         const ref = source.provenance;
-        const link = add(cell,'a',label+'账本 ↗');
-        link.href = ref.sourceUrl;
-        link.rel = 'noreferrer';
+        function link(text,url) {
+          // Keep the file extension (or the end of a short label) with the arrow.
+          const tail = text.match(/\.[a-z0-9]{1,5}$/i)?.[0] || text.slice(-2);
+          const anchor = add(cell,'a',text.slice(0,-tail.length));
+          add(anchor,'span',tail+' ↗').className = 'link-tail';
+          anchor.href = url;
+          anchor.rel = 'noreferrer';
+          anchor.addEventListener('click',event => {
+            if (!anchor.isConnected || !guard()) event.preventDefault();
+          });
+        }
+        link(label+'账本',ref.sourceUrl);
         add(cell,'code',ref.revision);
         add(cell,'code','观察时间 · '+ref.observedAt);
-        add(cell,'code','更新记录 · '+t.updatedAt);
+        if (expanded) add(cell,'code','更新记录 · '+t.updatedAt);
         add(cell,'code','检查点 · '+(t.progress.checkpoint || '未知'));
         const evidence = t.evidence[t.evidence.length-1];
-        if (evidence) {
-          const anchor = add(cell,'a','末条证据 · '+evidence.label+' ↗');
-          anchor.href = evidence.href;
-          anchor.rel = 'noreferrer';
-        }
+        if (evidence) link('末条证据 · '+evidence.label,evidence.href);
+        else add(cell,'p','原任务证据未知');
+        if (!expanded) continue;
         const text = add(cell,'details');
         text.className = 'record-text';
         add(text,'summary',label+' · 进度、下一步及 '+t.acceptance.length+' 项标准');
