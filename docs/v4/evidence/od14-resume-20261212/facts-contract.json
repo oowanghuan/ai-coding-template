@@ -1,0 +1,849 @@
+{
+  "browser_cases": [
+    "fixed_ledger_identity_and_local_links",
+    "facts_and_readonly_owner_followup",
+    "next_actions_and_all_filters",
+    "narrow_actual_facts_and_owner",
+    "absent_and_replaced_snapshot_refused",
+    "six_sanitized_module_cases_in_blank_document"
+  ],
+  "chromium": "156.0.8078.4",
+  "format": "v4-od14-facts-contract/1",
+  "last_refs": {
+    "issue15-natural-delivery": [
+      "docs/v4/evidence/lite-quality-handoff-20261204/README.md",
+      "docs/v4/evidence/lite-quality-cli-20261204/README.md",
+      "docs/v4/evidence/od14-resume-20261212/README.md"
+    ],
+    "wp302-stopped-observer": [
+      "docs/v4/evidence/pre-spawn-cancellation-20261204/README.md"
+    ],
+    "wp303-console-attention": [
+      "docs/v4/evidence/od14-resume-20261212/project-review.json",
+      "docs/v4/evidence/od14-resume-20261212/inspection-review.json",
+      "docs/v4/evidence/od14-resume-20261212/return-review.json",
+      "docs/v4/evidence/od14-resume-20261212/team-review.json"
+    ],
+    "wp303-linux-quality-prepare-case-runtime": [
+      "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/README.md",
+      "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/SNAPSHOT.json",
+      "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/runtime/independent/retire-result.json",
+      "docs/v4/evidence/linux-prepare-case-admission-20261207/runtime/FILE-MANIFEST.json"
+    ],
+    "wp303-native-first-delivery": [
+      "docs/v4/evidence/native-guardian-validation-20261208/README.md",
+      "docs/v4/evidence/native-guardian-canary-20261208/README.md",
+      "docs/v4/evidence/local-readonly-website-20261208/README.md",
+      "docs/v4/evidence/guardian-canary-sender-validation-20261208/README.md"
+    ]
+  },
+  "ledger_revision": "4effb8737f43719d4ac7e34975230fc6c5f65d21",
+  "observed_at": "2026-12-12T10:57:56.721+00:00",
+  "ref_counts": {
+    "issue15-natural-delivery": 3,
+    "wp302-stopped-observer": 1,
+    "wp303-console-attention": 24,
+    "wp303-linux-quality-prepare-case-runtime": 4,
+    "wp303-native-first-delivery": 52
+  },
+  "sanitized_cases": [
+    {
+      "case": "missing_versus_explicit_observations",
+      "samples": [
+        {
+          "excludes": [
+            "显示 0 / 0",
+            "记录为未暂停"
+          ],
+          "expected": {
+            "authenticated": null,
+            "authorized": null,
+            "blockerCount": null,
+            "blockers": [],
+            "budget": "unknown",
+            "conflict": null,
+            "consistencyCount": null,
+            "executionAuthorized": false,
+            "limited": null,
+            "paused": null,
+            "shown": 0,
+            "unknownCount": null,
+            "workerStatus": "unknown"
+          },
+          "includes": [
+            "阻塞数量未知",
+            "状态未知",
+            "未决操作记录 · 未知",
+            "冲突尚无法判定",
+            "仅统计记录条数，内容和结果未核实"
+          ],
+          "input": {},
+          "name": "absent"
+        },
+        {
+          "excludes": [
+            "阻塞数量未知"
+          ],
+          "expected": {
+            "authenticated": null,
+            "authorized": null,
+            "blockerCount": 0,
+            "blockers": [],
+            "budget": "available",
+            "conflict": null,
+            "consistencyCount": 0,
+            "executionAuthorized": false,
+            "limited": null,
+            "paused": false,
+            "shown": 0,
+            "unknownCount": 0,
+            "workerStatus": "unknown"
+          },
+          "includes": [
+            "显示 0 / 0",
+            "不证明无阻塞",
+            "记录为未暂停",
+            "记录为可用",
+            "未决操作记录 · 0 项",
+            "仅统计记录条数，内容和结果未核实",
+            "空列表不能证明所有操作均已结束"
+          ],
+          "input": {
+            "blocking_conditions": [],
+            "budget": "available",
+            "consistency_errors": [],
+            "paused": false,
+            "unknown_operations": []
+          },
+          "name": "explicit_zero"
+        },
+        {
+          "excludes": [],
+          "expected": {
+            "authenticated": null,
+            "authorized": null,
+            "blockerCount": null,
+            "blockers": [],
+            "budget": "unknown",
+            "conflict": null,
+            "consistencyCount": null,
+            "executionAuthorized": false,
+            "limited": null,
+            "paused": null,
+            "shown": 0,
+            "unknownCount": null,
+            "workerStatus": "unknown"
+          },
+          "includes": [
+            "阻塞数量未知",
+            "状态未知",
+            "未决操作记录 · 未知",
+            "冲突尚无法判定",
+            "仅统计记录条数，内容和结果未核实"
+          ],
+          "inherited": {
+            "blocking_conditions": [],
+            "budget": "available",
+            "consistency_errors": [],
+            "paused": false,
+            "unknown_operations": [],
+            "worker": {
+              "authenticated": true,
+              "authorized": true,
+              "limited": false,
+              "status": "available"
+            }
+          },
+          "input": {},
+          "name": "own_fields_only"
+        },
+        {
+          "excludes": [],
+          "expected": {
+            "authenticated": null,
+            "authorized": null,
+            "blockerCount": null,
+            "blockers": [],
+            "budget": "unknown",
+            "conflict": null,
+            "consistencyCount": null,
+            "executionAuthorized": false,
+            "limited": null,
+            "paused": null,
+            "shown": 0,
+            "unknownCount": null,
+            "workerStatus": "unknown"
+          },
+          "includes": [
+            "阻塞数量未知",
+            "状态未知",
+            "未决操作记录 · 未知",
+            "冲突尚无法判定",
+            "仅统计记录条数，内容和结果未核实"
+          ],
+          "input": {
+            "worker": {}
+          },
+          "name": "nested_own_fields_only",
+          "worker_inherited": {
+            "authenticated": true,
+            "authorized": true,
+            "limited": false,
+            "status": "available"
+          }
+        },
+        {
+          "excludes": [
+            "记录为未暂停"
+          ],
+          "expected": {
+            "authenticated": null,
+            "authorized": null,
+            "blockerCount": null,
+            "blockers": [],
+            "budget": "exhausted",
+            "conflict": null,
+            "consistencyCount": null,
+            "executionAuthorized": false,
+            "limited": null,
+            "paused": true,
+            "shown": 0,
+            "unknownCount": null,
+            "workerStatus": "unknown"
+          },
+          "includes": [
+            "已暂停",
+            "已耗尽",
+            "状态未知",
+            "未决操作记录 · 未知",
+            "仅统计记录条数，内容和结果未核实"
+          ],
+          "input": {
+            "budget": "exhausted",
+            "paused": true
+          },
+          "name": "paused_and_exhausted"
+        }
+      ]
+    },
+    {
+      "case": "malformed_values_not_clear",
+      "samples": [
+        {
+          "excludes": [
+            "显示 0 / 0",
+            "记录为未暂停"
+          ],
+          "expected": {
+            "authenticated": null,
+            "authorized": null,
+            "blockerCount": null,
+            "blockers": [],
+            "budget": "unknown",
+            "conflict": null,
+            "consistencyCount": null,
+            "executionAuthorized": false,
+            "limited": null,
+            "paused": null,
+            "shown": 0,
+            "unknownCount": null,
+            "workerStatus": "unknown"
+          },
+          "includes": [
+            "阻塞数量未知",
+            "状态未知",
+            "未决操作记录 · 未知",
+            "冲突尚无法判定",
+            "仅统计记录条数，内容和结果未核实"
+          ],
+          "input": {
+            "blocking_conditions": "true",
+            "budget": "true",
+            "consistency_errors": "true",
+            "paused": "true",
+            "unknown_operations": "true",
+            "worker": {
+              "authenticated": "true",
+              "authorized": "true",
+              "limited": "true",
+              "status": "true"
+            }
+          },
+          "name": "bad_type_1"
+        },
+        {
+          "excludes": [
+            "显示 0 / 0",
+            "记录为未暂停"
+          ],
+          "expected": {
+            "authenticated": null,
+            "authorized": null,
+            "blockerCount": null,
+            "blockers": [],
+            "budget": "unknown",
+            "conflict": null,
+            "consistencyCount": null,
+            "executionAuthorized": false,
+            "limited": null,
+            "paused": null,
+            "shown": 0,
+            "unknownCount": null,
+            "workerStatus": "unknown"
+          },
+          "includes": [
+            "阻塞数量未知",
+            "状态未知",
+            "未决操作记录 · 未知",
+            "冲突尚无法判定",
+            "仅统计记录条数，内容和结果未核实"
+          ],
+          "input": {
+            "blocking_conditions": true,
+            "budget": true,
+            "consistency_errors": true,
+            "paused": "false",
+            "unknown_operations": true,
+            "worker": {
+              "authenticated": 1,
+              "authorized": "true",
+              "limited": {},
+              "status": true
+            }
+          },
+          "name": "bad_type_2"
+        },
+        {
+          "excludes": [
+            "显示 0 / 0",
+            "记录为未暂停"
+          ],
+          "expected": {
+            "authenticated": null,
+            "authorized": null,
+            "blockerCount": null,
+            "blockers": [],
+            "budget": "unknown",
+            "conflict": null,
+            "consistencyCount": null,
+            "executionAuthorized": false,
+            "limited": null,
+            "paused": null,
+            "shown": 0,
+            "unknownCount": null,
+            "workerStatus": "unknown"
+          },
+          "includes": [
+            "阻塞数量未知",
+            "状态未知",
+            "未决操作记录 · 未知",
+            "冲突尚无法判定",
+            "仅统计记录条数，内容和结果未核实"
+          ],
+          "input": {
+            "blocking_conditions": {},
+            "budget": {},
+            "consistency_errors": {},
+            "paused": {},
+            "unknown_operations": {},
+            "worker": {
+              "authenticated": {},
+              "authorized": {},
+              "limited": {},
+              "status": {}
+            }
+          },
+          "name": "bad_type_3"
+        },
+        {
+          "excludes": [
+            "显示 0 / 0",
+            "记录为未暂停"
+          ],
+          "expected": {
+            "authenticated": null,
+            "authorized": null,
+            "blockerCount": null,
+            "blockers": [],
+            "budget": "unknown",
+            "conflict": null,
+            "consistencyCount": null,
+            "executionAuthorized": false,
+            "limited": null,
+            "paused": null,
+            "shown": 0,
+            "unknownCount": null,
+            "workerStatus": "unknown"
+          },
+          "includes": [
+            "阻塞数量未知",
+            "状态未知",
+            "未决操作记录 · 未知",
+            "冲突尚无法判定",
+            "仅统计记录条数，内容和结果未核实"
+          ],
+          "input": {
+            "blocking_conditions": 1,
+            "budget": 1,
+            "consistency_errors": 1,
+            "paused": 1,
+            "unknown_operations": 1,
+            "worker": {
+              "authenticated": 1,
+              "authorized": 1,
+              "limited": 1,
+              "status": 1
+            }
+          },
+          "name": "bad_type_4"
+        }
+      ]
+    },
+    {
+      "case": "object_blockers_and_diagnostics",
+      "samples": [
+        {
+          "excludes": [],
+          "expected": {
+            "authenticated": null,
+            "authorized": null,
+            "blockerCount": 1,
+            "blockers": [
+              "未识别记录 · 内容隐藏"
+            ],
+            "budget": "unknown",
+            "conflict": null,
+            "consistencyCount": 1,
+            "executionAuthorized": false,
+            "limited": null,
+            "paused": null,
+            "shown": 1,
+            "unknownCount": null,
+            "workerStatus": "unknown"
+          },
+          "includes": [
+            "显示 1 / 1",
+            "未识别记录 · 内容隐藏",
+            "一致性问题记录 · 1 项",
+            "仅统计记录条数，内容和结果未核实"
+          ],
+          "input": {
+            "blocking_conditions": [
+              {
+                "credential_ref": "SECRET_TEST",
+                "reason": "PRIVATE_TEST"
+              }
+            ],
+            "consistency_errors": [
+              "DIAG_TEST"
+            ]
+          },
+          "name": "hidden_object"
+        },
+        {
+          "excludes": [],
+          "expected": {
+            "authenticated": null,
+            "authorized": null,
+            "blockerCount": 3,
+            "blockers": [
+              "无人干预的连续交付",
+              "未识别记录 · 内容隐藏",
+              "未识别记录 · 内容隐藏"
+            ],
+            "budget": "unknown",
+            "conflict": null,
+            "consistencyCount": null,
+            "executionAuthorized": false,
+            "limited": null,
+            "paused": null,
+            "shown": 3,
+            "unknownCount": null,
+            "workerStatus": "unknown"
+          },
+          "includes": [
+            "显示 3 / 3",
+            "无人干预的连续交付",
+            "未识别记录 · 内容隐藏",
+            "仅统计记录条数，内容和结果未核实"
+          ],
+          "input": {
+            "blocking_conditions": [
+              "issue15-natural-delivery",
+              {
+                "reason": "PRIVATE_TEST"
+              },
+              "private-input"
+            ]
+          },
+          "name": "mixed_blockers"
+        }
+      ]
+    },
+    {
+      "case": "availability_and_conflict",
+      "samples": [
+        {
+          "excludes": [],
+          "expected": {
+            "authenticated": false,
+            "authorized": false,
+            "blockerCount": null,
+            "blockers": [],
+            "budget": "unknown",
+            "conflict": true,
+            "consistencyCount": null,
+            "executionAuthorized": false,
+            "limited": true,
+            "paused": null,
+            "shown": 0,
+            "unknownCount": null,
+            "workerStatus": "available"
+          },
+          "includes": [
+            "可用",
+            "认证未通过",
+            "未授权",
+            "额度受限",
+            "可用标记与准入记录冲突",
+            "此页不派单",
+            "仅统计记录条数，内容和结果未核实"
+          ],
+          "input": {
+            "worker": {
+              "authenticated": false,
+              "authorized": false,
+              "limited": true,
+              "status": "available"
+            }
+          },
+          "name": "conflicting_worker"
+        },
+        {
+          "excludes": [],
+          "expected": {
+            "authenticated": true,
+            "authorized": null,
+            "blockerCount": null,
+            "blockers": [],
+            "budget": "unknown",
+            "conflict": null,
+            "consistencyCount": null,
+            "executionAuthorized": false,
+            "limited": null,
+            "paused": null,
+            "shown": 0,
+            "unknownCount": null,
+            "workerStatus": "available"
+          },
+          "includes": [
+            "认证通过",
+            "授权未知",
+            "额度未知",
+            "可用性冲突尚无法判定",
+            "仅统计记录条数，内容和结果未核实"
+          ],
+          "input": {
+            "worker": {
+              "authenticated": true,
+              "status": "available"
+            }
+          },
+          "name": "partial_worker"
+        },
+        {
+          "excludes": [],
+          "expected": {
+            "authenticated": true,
+            "authorized": true,
+            "blockerCount": null,
+            "blockers": [],
+            "budget": "unknown",
+            "conflict": false,
+            "consistencyCount": null,
+            "executionAuthorized": false,
+            "limited": false,
+            "paused": null,
+            "shown": 0,
+            "unknownCount": null,
+            "workerStatus": "available"
+          },
+          "includes": [
+            "未发现矛盾",
+            "不能据此执行",
+            "仅统计记录条数，内容和结果未核实"
+          ],
+          "input": {
+            "worker": {
+              "authenticated": true,
+              "authorized": true,
+              "limited": false,
+              "status": "available"
+            }
+          },
+          "name": "observations_without_grant"
+        }
+      ]
+    },
+    {
+      "case": "count_and_truncation",
+      "samples": [
+        {
+          "excludes": [],
+          "expected": {
+            "authenticated": null,
+            "authorized": null,
+            "blockerCount": 12,
+            "blockers": [
+              "真实 Worker 首单",
+              "未识别记录 · 内容隐藏",
+              "未识别记录 · 内容隐藏",
+              "未识别记录 · 内容隐藏"
+            ],
+            "budget": "unknown",
+            "conflict": null,
+            "consistencyCount": 80,
+            "executionAuthorized": false,
+            "limited": null,
+            "paused": null,
+            "shown": 4,
+            "unknownCount": null,
+            "workerStatus": "unknown"
+          },
+          "includes": [
+            "显示 4 / 12",
+            "截断",
+            "真实 Worker 首单",
+            "一致性问题记录 · 80 项",
+            "仅统计记录条数，内容和结果未核实"
+          ],
+          "input": {
+            "blocking_conditions": [
+              "wp303-native-first-delivery",
+              "private-1",
+              "private-2",
+              "private-3",
+              "private-4",
+              "private-5",
+              "private-6",
+              "private-7",
+              "private-8",
+              "private-9",
+              "private-10",
+              "private-11"
+            ],
+            "consistency_errors": [
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST",
+              "DIAG_TEST"
+            ]
+          },
+          "name": "bounded_public_names"
+        }
+      ]
+    },
+    {
+      "case": "checkpoint_reconcile_without_replay",
+      "samples": [
+        {
+          "excludes": [],
+          "expected": {
+            "authenticated": null,
+            "authorized": null,
+            "blockerCount": null,
+            "blockers": [],
+            "budget": "unknown",
+            "conflict": null,
+            "consistencyCount": null,
+            "executionAuthorized": false,
+            "limited": null,
+            "paused": null,
+            "shown": 0,
+            "unknownCount": 1,
+            "workerStatus": "unknown"
+          },
+          "includes": [
+            "未决操作记录 · 1 项",
+            "只读核对",
+            "不重试",
+            "仅统计记录条数，内容和结果未核实"
+          ],
+          "input": {
+            "unknown_operations": [
+              {
+                "id": "OP_TEST",
+                "intent": "PRIVATE_TEST",
+                "reconciliation": "SECRET_TEST"
+              }
+            ]
+          },
+          "name": "object_intent"
+        },
+        {
+          "excludes": [],
+          "expected": {
+            "authenticated": null,
+            "authorized": null,
+            "blockerCount": null,
+            "blockers": [],
+            "budget": "unknown",
+            "conflict": null,
+            "consistencyCount": null,
+            "executionAuthorized": false,
+            "limited": null,
+            "paused": null,
+            "shown": 0,
+            "unknownCount": 2,
+            "workerStatus": "unknown"
+          },
+          "includes": [
+            "未决操作记录 · 2 项",
+            "只读核对",
+            "不重试",
+            "仅统计记录条数，内容和结果未核实"
+          ],
+          "input": {
+            "unknown_operations": [
+              "private-entry",
+              {
+                "intent": "INTENT_TEST",
+                "reconciliation": "RECON_TEST"
+              }
+            ]
+          },
+          "name": "mixed_operation_list"
+        }
+      ]
+    }
+  ],
+  "screenshots": {
+    "desktop": [
+      1440,
+      960
+    ],
+    "facts": [
+      1440,
+      960
+    ],
+    "facts-narrow": [
+      320,
+      760
+    ],
+    "followup": [
+      1440,
+      960
+    ],
+    "followup-narrow": [
+      320,
+      760
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "refused": [
+      390,
+      844
+    ]
+  },
+  "snapshot_sha256": "eb3b7ae190f7419f72601a1b96d97b5b184d16974d29bea622e536fbe98596eb",
+  "source_url": "https://github.com/oowanghuan/ai-coding-template/blob/4effb8737f43719d4ac7e34975230fc6c5f65d21/docs/v4/V4_WORK_PACKAGES.md",
+  "task_ids": {
+    "#blocked": [
+      "issue15-natural-delivery",
+      "wp302-stopped-observer",
+      "wp303-linux-quality-prepare-case-runtime",
+      "wp303-native-first-delivery"
+    ],
+    "#list": [
+      "issue15-natural-delivery",
+      "wp302-stopped-observer",
+      "wp303-console-attention",
+      "wp303-linux-quality-prepare-case-runtime",
+      "wp303-native-first-delivery"
+    ]
+  },
+  "team": {
+    "artifact": "../../docs/v4/prototype/team.html",
+    "original": "OD-14 organization walkthrough: one goal, scope, cap and criteria through feature map and customer trial to a shared board and Gantt. Independent return of A blocks B while C progresses. Owner compares version, work and evidence, returns or accepts. Replan with unknowns and no inherited authority. Keep Lite unchanged.",
+    "subject": "5f0307a7184ef8fddde9bcc9c22ab83ccb6da660",
+    "verdict": "../../docs/v4/evidence/od14-resume-20261212/team-review.json"
+  }
+}

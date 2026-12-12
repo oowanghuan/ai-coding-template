@@ -1,0 +1,471 @@
+"""Only the fixed outer container may load this offline Chromium walkthrough.
+
+Check the frozen read-only delivery facts and two offline refusal fixtures. No server,
+authenticated context, application mutation or test-only browser globals.
+"""
+import asyncio
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import sys
+import time
+import traceback
+
+ROOT = Path('/input')
+ASSETS = ROOT / 'apps/resource-console'
+NEG = Path('/tmp/od14-facts-negatives')
+NAMES = ('delivery.html','delivery.css','delivery.js','delivery-snapshot.js','management-model.js','delivery-facts.js')
+CONTRACT = json.loads((ROOT / 'suite-contract.json').read_bytes())
+CASES = CONTRACT['browser_cases']
+IMAGES = CONTRACT['screenshots']
+STAGE = 'entry'
+
+
+def require(value, reason):
+    if not value:
+        raise AssertionError(reason)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def frozen(pin):
+    raw = (ROOT / 'input-manifest.json').read_bytes()
+    require(sha(raw) == pin, 'input_manifest_pin')
+    mapping = json.loads(raw)['sha256']
+    require(all(sha((ROOT / name).read_bytes()) == digest for name, digest in mapping.items()),
+            'input_bytes_changed')
+
+
+async def journey(result):
+    from playwright.async_api import async_playwright, expect
+
+    def stage(name):
+        global STAGE
+        require(name == CASES[len(result['passed'])], 'fixed_case_order')
+        STAGE = name
+        print(json.dumps(dict(format='v4-od14-facts-progress/1',stage=name)),flush=True)
+
+    def done():
+        require(not result['write_attempts'] and not result['unexpected_requests'] and not result['page_errors']
+                and result['download_count'] == result['popup_count'] == 0,
+                'page_errors_or_unexpected_effects')
+        result['passed'].append(STAGE)
+
+    async with async_playwright() as playwright:
+        browser = await playwright.chromium.launch(headless=True, chromium_sandbox=False, timeout=20000)
+        try:
+            result['browser_version'] = browser.version
+            require(browser.version == CONTRACT['chromium'], 'cached_chromium_version')
+            context = await browser.new_context(service_workers='block', accept_downloads=False,
+                viewport=dict(width=1440,height=960), locale='zh-CN', reduced_motion='reduce')
+            context.set_default_timeout(6500)
+            try:
+                page = await context.new_page()
+
+                # Allow only the reviewed page, its five siblings and exact equivalents
+                # in the two owned negative fixture trees. Only the same-page task fragment is activated.
+                allowed = {}
+                for folder in (ASSETS, NEG/'missing', NEG/'replaced'):
+                    for f in NAMES:
+                        kind = {'html':'document','css':'stylesheet','js':'script'}[f.split('.')[-1]]
+                        allowed[(folder/f).as_uri()] = kind
+                def safe(q):
+                    return (q.url.rsplit('/',1)[0]==current and q.method=='GET' and q.url.split('#',1)[0] in allowed
+                            and allowed[q.url.split('#',1)[0]]==q.resource_type)
+                async def only_assets(route):
+                    if safe(route.request):
+                        await route.continue_()
+                    else:
+                        await route.abort()
+                def request(q):
+                    if not safe(q):
+                        result['unexpected_requests'].append(dict(method=q.method,type=q.resource_type,
+                                                                  scheme=q.url.split(':',1)[0][:32]))
+                    if q.method!='GET':
+                        result['write_attempts'].append(q.method)
+                await context.route('**/*',only_assets)
+                context.on('request',request)
+                context.on('page', lambda _: result.__setitem__('popup_count', result['popup_count'] + 1))
+                page.on('download', lambda _: result.__setitem__('download_count', result['download_count'] + 1))
+                page.on('pageerror', lambda exc: result['page_errors'].append(str(exc)[:768]))
+                page.on('websocket', lambda _: result['unexpected_requests'].append('websocket'))
+                loc = page.locator
+                cdp = await context.new_cdp_session(page)
+                await cdp.send('DOMStorage.enable')
+                for event in ('domStorageItemAdded','domStorageItemRemoved','domStorageItemUpdated','domStorageItemsCleared'):
+                    cdp.on('DOMStorage.'+event,lambda _,tag=event:result['write_attempts'].append(tag))
+                async def readonly():
+                    require(page.url==current+'/delivery.html' or (current==ASSETS.as_uri()
+                            and page.url==current+'/delivery.html#tasks'),'unexpected_navigation')
+                    await expect(loc('form,button,textarea,input:not(#gaps-only[type=checkbox]),[contenteditable=true],[download],iframe,object')).to_have_count(0)
+                    require(not result['write_attempts'], 'unexpected_write')
+                    require(await page.evaluate("()=>!localStorage.length&&!sessionStorage.length"),'nonempty_storage')
+                    require(not await context.cookies(),'cookie_present')
+                current = None
+                async def load(folder):
+                    nonlocal current
+                    current=folder.as_uri()
+                    target=(folder/'delivery.html').as_uri()
+                    await page.goto(target,wait_until='load')
+                    require(page.url==target,'only_frozen_page')
+
+                async def identity(label):
+                    observed = await page.evaluate("""() => {
+                        const s=globalThis.V4_DELIVERY_SNAPSHOT
+                        return {model:typeof globalThis.V4Management?.parseLedger==='function',
+                                revision:s?.metadata?.revision??null, loaded:typeof s!=='undefined',
+                                consistent:!s||s.metadata.sourceUrl.includes('/'+s.metadata.revision+'/')}
+                    }""")
+                    revision={'missing':None,'replaced':'a'*40,'original':CONTRACT['ledger_revision']}[label]
+                    require(observed==dict(model=True,revision=revision,loaded=revision is not None,consistent=True),
+                            'wrong_fixture_'+label)
+                    result['revision_checks'].append(label)
+
+                async def fit(label):
+                    geometry = await asyncio.wait_for(page.evaluate("""async () => {
+                      await document.fonts.ready
+                      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+                      return {width:innerWidth, height:innerHeight, scroll:document.documentElement.scrollWidth,
+                              body:document.body.scrollWidth, visibleText:document.body.innerText.trim().length,
+                              dialogs:[...document.querySelectorAll('dialog[open]')].map(el=>{
+                                const r=el.getBoundingClientRect()
+                                return {left:r.left, right:r.right, scroll:el.scrollWidth, client:el.clientWidth}
+                              })}
+                    }"""), timeout=8)
+                    result['geometry'][label]=geometry
+                    require(geometry['visibleText']>=24, 'empty_screen_' + label)
+                    require(max(geometry['body'],geometry['scroll'])<=geometry['width']+1,
+                            'horizontal_overflow_' + label)
+                    require(all(d['left']>=-1 and d['right']<=geometry['width']+1 and d['scroll']<=d['client']+1
+                                for d in geometry['dialogs']), 'dialog_overflow_' + label)
+
+                async def capture(label):
+                    await fit(label)
+                    g = result['geometry'][label]
+                    require([g['width'],g['height']] == IMAGES[label], 'viewport_' + label)
+                    raw = await page.screenshot(type='jpeg',quality=74,animations='disabled',full_page=False)
+                    require(512<=len(raw)<=(350000 if g['width']==1440 else 150000), 'bounded_screenshot')
+                    result['screenshots'][label]=dict(viewport=IMAGES[label],bytes=len(raw),sha256=sha(raw),
+                                                      jpeg_base64=base64.b64encode(raw).decode('ascii'))
+
+                stage('fixed_ledger_identity_and_local_links')
+                await load(ASSETS)
+                await expect(loc('#content')).to_be_visible()
+                await expect(loc('#error')).to_be_hidden()
+                await expect(loc('#source code')).to_have_text(CONTRACT['ledger_revision'])
+                await expect(loc('#source time')).to_have_attribute('datetime',CONTRACT['observed_at'])
+                await expect(loc('#source time')).to_have_text('观察于 '+CONTRACT['observed_at'][:16].replace('T',' ')+' UTC')
+                await identity('original')
+                result['ledger_revision']=CONTRACT['ledger_revision']
+                await expect(loc('#focus a.primary')).to_have_attribute('href','#tasks')
+                await expect(loc('#focus a[href="../../docs/v4/prototype/team.html"]')).to_be_visible()
+                await expect(loc('footer')).to_contain_text('Lite Alpha 尚未验收')
+                await expect(loc('#filter')).to_have_value('open')
+                await expect(loc('#list details[data-task]')).to_have_count(5)
+                await expect(loc('#blocked details[data-task]')).to_have_count(4)
+                await expect(loc('#content #facts details')).to_have_count(1)
+                await expect(loc('#focus')).to_contain_text('Owner 尚未签认')
+                await expect(loc('#inspection')).to_contain_text('attention16 全部 NOT_RUN')
+                await expect(loc('#content #facts .facts-grid dd')).to_have_count(4)
+                stats=await loc('#content #facts .facts-grid dd').evaluate_all("els=>els.map(el=>el.firstChild.nodeValue)")
+                require(stats==['4 项','未知','未知','未知'],'missing_runtime_is_unknown')
+                result['ledger_stats']=stats
+                await readonly()
+                await capture('desktop')
+                done()
+
+                stage('facts_and_readonly_owner_followup')
+                async def toggle(detail):
+                    summary=detail.locator(':scope > summary')
+                    prior=await detail.evaluate('e=>e.open')
+                    await summary.focus()
+                    await expect(summary).to_be_focused()
+                    await page.keyboard.press('Enter')
+                    require(await detail.evaluate('e=>e.open')!=prior,'keyboard_detail')
+                async def reveal(detail):
+                    if not await detail.evaluate('e=>e.open'):
+                        await toggle(detail)
+                async def align(element):
+                    await element.evaluate("el=>el.scrollIntoView({block:'start',behavior:'instant'})")
+                facts=loc('#content #facts')
+                focus=facts.locator('details')
+                await reveal(focus)
+                for token in ('显示 4 / 4','未决操作记录 · 未知','仅统计记录条数，内容和结果未核实','只读核对','不重试'):
+                    await expect(facts).to_contain_text(token,use_inner_text=True)
+                result['facts_excerpt']=(await facts.inner_text())[:1400]
+                await align(facts)
+                await capture('facts')
+                await expect(facts.locator('details li')).to_have_count(4)
+                await toggle(focus)
+                await loc('#focus a.primary').focus()
+                await page.keyboard.press('Enter')
+                await expect(page).to_have_url((ASSETS/'delivery.html').as_uri()+'#tasks')
+                await expect(loc('#inspection aside.handoff')).to_have_count(3)
+                async def criteria(numbers):
+                    shown=loc('#inspection details[data-criterion]:visible')
+                    await expect(shown).to_have_count(len(numbers))
+                    actual=await shown.evaluate_all("els=>els.map(el=>Number(el.dataset.criterion))")
+                    require(actual==numbers,'criterion_order')
+                    result['visible_criteria'].append(actual)
+                await criteria(list(range(1,9)))
+                await loc('#gaps-only').focus()
+                await page.keyboard.press('Space')
+                await criteria([1,2,3])
+                await page.keyboard.press('Space')
+                await criteria(list(range(1,9)))
+                team=loc('#inspection details[data-criterion="8"]')
+                await reveal(team)
+                await expect(team).to_contain_text('模拟',use_inner_text=True)
+                await expect(team).to_contain_text(CONTRACT['team']['subject'],use_inner_text=True)
+                await expect(team).to_contain_text(CONTRACT['team']['original'],use_inner_text=True)
+                for cls in ('artifact','verdict'):
+                    await expect(team.locator('.'+cls)).to_have_attribute('href',CONTRACT['team'][cls])
+                result['team_reviewed']=True
+                await toggle(team)
+                await readonly()
+                done()
+
+                stage('next_actions_and_all_filters')
+                for section,expected_count in (('#blocked',4),('#list',5)):
+                    rows=loc(section+' details[data-task]')
+                    await expect(rows).to_have_count(expected_count)
+                    seen=[]
+                    for pos in range(expected_count):
+                        row=rows.nth(pos)
+                        key=await row.get_attribute('data-task')
+                        require(key in CONTRACT['task_ids'][section] and key not in seen,'wrong_task')
+                        await reveal(row)
+                        await expect(row.locator('.impact')).to_be_visible()
+                        await expect(row.locator('.next-owner')).to_be_visible()
+                        await expect(row.locator('.next-owner')).to_contain_text('Project Lead')
+                        require(bool((await row.locator('.impact').inner_text()).strip()),'missing_impact')
+                        if section=='#list':
+                            links=row.locator('ul li a')
+                            total=CONTRACT['ref_counts'][key]
+                            await expect(links).to_have_count(min(4,total))
+                            require(await links.all_text_contents()==CONTRACT['last_refs'][key],'unexpected_reference_tail')
+                            await expect(row).to_contain_text('证据引用 · 显示 '+str(min(total,4))+' / '+str(total))
+                            if total>4:
+                                await expect(row).to_contain_text('已截断')
+                                await expect(row.locator(':scope > a')).to_have_attribute('href',CONTRACT['source_url'])
+                            if key=='wp303-native-first-delivery':
+                                for token in ('退出 255','只读核对','不重试'):
+                                    await expect(row).to_contain_text(token,use_inner_text=True)
+                                await align(row)
+                                await capture('followup')
+                        await toggle(row)
+                        seen.append(key)
+                    result['checked_task_ids'][section]=sorted(seen)
+                for name,n in [('blocked',4),('done',27),('all',32),('open',5)]:
+                    await loc('#filter').select_option(name)
+                    await expect(loc('#list details')).to_have_count(n)
+                    result['filters'][name]=await loc('#list details').count()
+                await readonly()
+                done()
+
+                stage('narrow_actual_facts_and_owner')
+                await page.set_viewport_size(dict(width=390,height=844))
+                await load(ASSETS)
+                await expect(loc('#content')).to_be_visible()
+                await page.evaluate('()=>window.scrollTo(0,0)')
+                await capture('mobile')
+                await page.set_viewport_size(dict(width=320,height=760))
+                await fit('narrow')
+                await reveal(focus)
+                await align(facts)
+                await capture('facts-narrow')
+                row=loc('#list details[data-task="wp303-native-first-delivery"]')
+                await reveal(row)
+                await align(row)
+                await capture('followup-narrow')
+                await readonly()
+                done()
+
+                stage('absent_and_replaced_snapshot_refused')
+                await page.set_viewport_size(dict(width=390,height=844))
+                for failure in ('missing','replaced'):
+                    await load(NEG/failure)
+                    await identity(failure)
+                    if failure=='replaced':
+                        changed=await page.evaluate("""async () => {
+                            const bytes=new TextEncoder().encode(JSON.stringify(globalThis.V4_DELIVERY_SNAPSHOT))
+                            const digest=await crypto.subtle.digest('SHA-256', bytes)
+                            return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')
+                        }""")
+                        require(changed!=CONTRACT['snapshot_sha256'],'replacement_must_differ')
+                    await fit(failure)
+                    await expect(loc('#error')).to_be_visible()
+                    await expect(loc('#error')).to_contain_text('无法核实工作包快照')
+                    await expect(loc('#content')).to_be_hidden()
+                    await expect(loc('#facts:visible, #focus a:visible, #inspection:visible, aside.handoff:visible, #list details:visible, #blocked details:visible')).to_have_count(0)
+                    await readonly()
+                    result['refusals'].append(failure)
+                await capture('refused')
+                await cdp.detach()
+                done()
+
+            except BaseException:
+                try:
+                    result['failure_context'] = await asyncio.wait_for(page.evaluate('''() => ({
+                      active:document.activeElement?.id?.slice(0,100), viewport:[innerWidth,innerHeight],
+                      visible:document.body.innerText.slice(0,1300)})'''),timeout=2)
+                except Exception:
+                    result['failure_context']='unavailable'
+                raise
+            finally:
+                await context.close()
+                result['real_context_closed']=True
+
+            stage('six_sanitized_module_cases_in_blank_document')
+            isolated=await browser.new_context(offline=True,service_workers='block',accept_downloads=False,
+                                               locale='zh-CN',reduced_motion='reduce')
+            isolated.set_default_timeout(6500)
+            try:
+                fixture=await isolated.new_page()
+                async def no_request(route):
+                    await route.abort()
+                isolated.on('request',lambda _:result['unexpected_requests'].append('fixture_request'))
+                isolated.on('page',lambda _:result.__setitem__('popup_count',result['popup_count']+1))
+                fixture.on('download',lambda _:result.__setitem__('download_count',result['download_count']+1))
+                fixture.on('websocket',lambda _:result['unexpected_requests'].append('fixture_socket'))
+                fixture.on('pageerror',lambda err:result['page_errors'].append(str(err)[:512]))
+                await isolated.route('**/*',no_request)
+                async def require_blank():
+                    require(fixture.url=='about:blank' and await fixture.evaluate('''()=>
+                        !('V4_DELIVERY_SNAPSHOT' in globalThis)&&!('V4Management' in globalThis)
+                        && !document.getElementById('content') && !document.body.children.length'''),
+                        'fixture_not_isolated')
+                    require(not await isolated.cookies(),'unexpected_fixture_cookie')
+                await require_blank()
+                source=(ASSETS/'delivery-facts.js').read_bytes()
+                require(sha(source)==result['facts_sha256'],'fixture_source_changed')
+                loaded=await fixture.add_script_tag(content=source.decode('utf-8'))
+                require(sha((await loaded.text_content()).encode('utf-8'))==result['facts_sha256'],'fixture_module_bytes')
+                await require_blank()
+                result['fixture_origin']=fixture.url
+                result['fixture_observations']=[]
+                for group in CONTRACT['sanitized_cases']:
+                    seen=[]
+                    for sample in group['samples']:
+                        result['last_sanitized_sample']=sample['name']
+                        evidence=await asyncio.wait_for(fixture.evaluate(r"""sample=>{
+                            const api=window.V4DeliveryFacts;
+                            const data=sample.input;
+                            if(sample.inherited) Object.setPrototypeOf(data,sample.inherited);
+                            if(sample.worker_inherited) Object.setPrototypeOf(data.worker,sample.worker_inherited);
+                            const facts=api.project(data);
+                            const host=document.createElement('section');
+                            document.body.append(host);
+                            try {
+                                api.render(host,facts);
+                                for(const detail of host.querySelectorAll('details')) detail.open=true;
+                                const text=host.innerText.replace(/\s+/g,' ').trim();
+                                const all=JSON.stringify(facts)+' '+host.outerHTML+' '+host.textContent;
+                                const privateTokens=['PRIVATE_TEST','SECRET_TEST','DIAG_TEST','private-',
+                                  'INTENT_TEST','RECON_TEST','OP_TEST','CREDENTIAL_TEST','PAYLOAD_TEST','credential_ref'];
+                                if(privateTokens.some(v=>all.includes(v))) return {error:'unredacted_sample'};
+                                if(host.querySelector('script,form,iframe,input,button,[contenteditable=true]'))
+                                    return {error:'unexpected_control'};
+                                const keys=Object.keys(sample.expected).sort();
+                                const valid=JSON.stringify(Object.keys(facts).sort())===JSON.stringify(keys)
+                                  && keys.every(k=>JSON.stringify(facts[k])===JSON.stringify(sample.expected[k]));
+                                if(!valid) return {error:'projection_mismatch',fields:keys.filter(k=>
+                                    JSON.stringify(facts[k])!==JSON.stringify(sample.expected[k]))};
+                                if(!text.length||text.length>3200) return {error:'render_length'};
+                                return {facts,text};
+                            } finally {host.remove();}
+                        }""",sample),timeout=6)
+                        require('error' not in evidence, 'sanitized_projection_'+sample['name']+'_'+str(evidence.get('error',''))+'_'+str(evidence.get('fields',[])))
+                        require(all(t in evidence['text'] for t in sample['includes']), 'sanitized_text_'+sample['name'])
+                        require(not any(t in evidence['text'] for t in sample.get('excludes',[])), 'sanitized_forbidden_text_'+sample['name'])
+                        seen.append(dict(name=sample['name'],**evidence))
+                    result['fixture_observations'].append(dict(case=group['case'],seen=seen))
+                    result['sanitized_cases'].append(group['case'])
+                await require_blank()
+                done()
+            finally:
+                await isolated.close()
+                result['fixture_context_closed']=True
+        finally:
+            await browser.close()
+            result['browser_closed']=True
+
+
+def negative_trees():
+    for failure in ('missing','replaced'):
+        folder=NEG/failure
+        folder.mkdir()
+        for name in NAMES:
+            raw=(ASSETS/name).read_bytes()
+            if name=='delivery-snapshot.js':
+                if failure=='missing':
+                    continue
+                revision=CONTRACT['ledger_revision'].encode()
+                require(raw.count(revision)==2,'snapshot_revision_and_link')
+                raw=raw.replace(revision,b'a'*40)
+                require(raw!=(ASSETS/name).read_bytes(),'negative_distinct')
+            with (folder/name).open('xb') as stream:
+                stream.write(raw)
+
+
+def main():
+    require(len(sys.argv)==2 and re.fullmatch('[0-9a-f]{64}',sys.argv[1]), 'fixed_manifest_pin')
+    pin = sys.argv[1]
+    require(os.getpid()==1 and os.getuid()==65534 and sys.platform=='linux', 'admitted_container_entry')
+    frozen(pin)
+    result = dict(format='v4-od14-facts-result/1', expected=CASES, passed=[], geometry={}, screenshots={},
+        assets_sha256={(ASSETS/n).relative_to(ROOT).as_posix():sha((ASSETS/n).read_bytes()) for n in NAMES},
+        sanitized_cases=[],attention_execution='NOT_RUN',team_reviewed=False,real_context_closed=False,
+        fixture_context_closed=False,facts_sha256=sha((ASSETS/'delivery-facts.js').read_bytes()),
+        checked_task_ids={},visible_criteria=[],filters={},revision_checks=[],refusals=[],write_attempts=[],negative_cleanup=False, browser_closed=False, success=False, cleanup_confirmed=False,
+        input_hashes_unchanged=False, remaining_children_gone=False, provider_live=False, engineering_accepted=False,
+        original_host_volume_accessed=False, host_service_started=False, chromium_inner_sandbox_enabled=False,
+        unexpected_requests=[], page_errors=[], download_count=0, popup_count=0)
+    try:
+        NEG.mkdir(exist_ok=False)
+        try:
+            negative_trees()
+            asyncio.run(journey(result))
+        finally:
+            shutil.rmtree(NEG)
+            result['negative_cleanup']=not NEG.exists()
+        require(result['passed']==CASES and set(result['screenshots'])==set(IMAGES), 'incomplete_browser_cases')
+    except BaseException as error:
+        result.update(error_type=type(error).__name__,failure_stage=STAGE,
+                      bounded_error_message=str(error)[:4096],
+                      trace_frames=[dict(file=Path(f.filename).name,line=f.lineno,function=f.name)
+                                    for f in traceback.extract_tb(error.__traceback__)[-16:]])
+    finally:
+        deadline=time.monotonic()+3
+        while time.monotonic()<deadline:
+            try:
+                while os.waitpid(-1,os.WNOHANG)[0]:
+                    pass
+            except ChildProcessError:
+                pass
+            children=sorted(x.name for x in Path('/proc').iterdir() if x.name.isdecimal() and x.name!='1')
+            if not children:
+                break
+            time.sleep(.05)
+        result['remaining_children_gone']=not children
+        result['cleanup_confirmed']=result['browser_closed'] and result['negative_cleanup'] and not children
+        frozen(pin)
+        result['input_hashes_unchanged']=True
+        result['success']=(result['passed']==CASES and result['cleanup_confirmed']
+                           and not result['write_attempts'] and not result['unexpected_requests'] and not result['page_errors']
+                           and result['download_count']==result['popup_count']==0 and 'error_type' not in result)
+    raw=json.dumps(result,ensure_ascii=False,sort_keys=True,separators=(',',':'))
+    require(len(raw.encode())<=3*1024*1024, 'bounded_result')
+    print(raw,flush=True)
+    if not result['success']:
+        raise SystemExit(2)
+
+
+if __name__=='__main__':
+    main()
