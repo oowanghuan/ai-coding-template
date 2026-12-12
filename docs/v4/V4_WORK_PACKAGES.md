@@ -4,7 +4,17 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
-### 当前交付（2026-12-12 22:35 新加坡时间）
+### 当前交付（2026-12-12 23:11 新加坡时间）
+
+[前端三项](evidence/od14-resume-20261212/criteria-front-criterion.jpg) · [A/B 拆解](evidence/od14-resume-20261212/criteria-breakdown.jpg) · [首单四项](evidence/od14-resume-20261212/criteria-native-dependency.jpg) · [操作步骤](../../apps/resource-console/README.md#从进展核对原验收条件) · [非作者结论](evidence/od14-resume-20261212/criteria-review.json)
+
+在[交付工作台](../../apps/resource-console/delivery.html)选前端或真实 Worker 首单，从进展查看原验收条件、后来验证的范围及下一位责任人需要的证据。
+返回时保留任务、筛选和展开状态。前端进展选摘已补入 A/B 拆解。实际 A 缺少验收证明，B 不能据此启动。首单仍受阻。
+
+Project Lead 下一步从真实项目摘要追溯阻塞详情，核对缺失、错误类型、空列表和有记录四种状态，保留原 Store 验收缺口。
+基于已有投影与任务导航，预计下次有效续做后 30 分钟内提供源码或核验检查点（新加坡时间，受会话与额度影响，独立复核另计）。
+
+### 上版进展卡（2026-12-12 22:35 新加坡时间）
 
 [交付计划](evidence/od14-resume-20261212/progress-plan-cues.jpg) · [前端进展](evidence/od14-resume-20261212/progress-front-summary.jpg) · [受阻首单](evidence/od14-resume-20261212/progress-native-blocked.jpg) · [走查步骤](../../apps/resource-console/README.md) · [非作者结论](evidence/od14-resume-20261212/progress-review.json)
 
@@ -4739,6 +4749,25 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
 验证进展原件丢失和替换、原账本丢失、期限后历史仍可读。未访问外链。320px 来源标题的焦点框紧贴任务编号，下一版增加间距并复查。未确认真实执行人、资源、费用、交期或签认。
 原四个受阻任务、五项整体 BLOCK、旧 Store 缺口、attention16 全 NOT_RUN 和团队模拟边界保留。无 Lite、S15 或 #15 放行。
 
+## 16.147 2026-12-12　WP-303 进展选摘和原条款对照
+
+新加坡时间 [22:55 自然轮询](evidence/od14-resume-20261212/criteria-advisor.json)读取 349 条评论，三条评审均于 22:55:44 实际收件。
+[23:10 自然复查](evidence/od14-resume-20261212/criteria-followup.json)仍是原三条收件时间，工作分支 b7aa1c7 的 Ready Set 仅本项。待评审回执及授权来源对账，未激活新续做。
+三项均为原版静态限定 GO，未覆盖本轮改动。
+
+| 原请求 → Advisor | 受审 SHA | 处理 |
+|---|---|---|
+| 7652773097 → [7653492385](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7653492385) | `78271b004dbf258143e50fc4dbb7e029cf1da203` | 仅试排两项与返回。冻结清单和来源说明口径已核清，不重测旧项。 |
+| 7653157050 → [7653494478](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7653494478) | `0cbaffee41657d11dc6c53795b618d6e1550e511` | 仅分派前核对、返回与修改。无直接前置仍需核实原 Ubuntu 身份、旧写者、安装、Store 和 8d9e，禁止重放。 |
+| 7653395218 → [7653496494](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7653496494) | `b7aa1c7cc688c5d29dfbfd209452e8630af413f4` | 仅两项历史进展与返回。采纳选摘遗漏意见，按 §16.145 补入走查样例、产出及非作者原件。 |
+
+实现 `686c22f157eb80785b2002285c2634a8570823ec`。[历史记录](evidence/od14-resume-20261212/criteria-sources.json)保留两次观察时刻。
+前端原三项缺证对照后续修订，首单四项分别核对独立 Gate、S12、证据来源与依赖恢复。本地 24 项不证明真实 500ms 表现或 Ubuntu 交付。
+[首包作者失败](evidence/od14-resume-20261212/criteria-r1-review.json)退出 2 已清理，独立未运行。空白页诊断支持截图改变样式的解释，原差异仍未确定。
+同源码修订检查包，[两轮各 39 项预检、7 组 Chromium、43 次布局、17 次选择、7 次返回](evidence/od14-resume-20261212/criteria-checks.json)通过，9 对图和原始浏览器输出一致。
+[非作者限定通过](evidence/od14-resume-20261212/criteria-review.json)。320px 进展来源间距为 10px。新条款原件焦点框仍贴编号，与阻塞详情一起修订。
+原四个受阻任务、前端五项整体 BLOCK、Store 缺口、旧 attention16 全部 NOT_RUN、团队模拟边界不变。没有 Owner 新签认或 Lite、S15、#15 放行。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4995,7 +5024,7 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "OD-14 WP-303 next: connect actual progress to the delivery inspection and the next decision in one path. From the real front-end progress view let the Owner open the original unmet acceptance criteria, see what the later correction proves and what it leaves unverified, and return to the same task and plan. Use the original record and later independent evidence separately. For the native first delivery show the corresponding original unmet conditions, local scope and minimum evidence before reconsideration, never infer Ubuntu success. Keep historical verdicts, responsibility, proposed next action, Advisor scope and Owner decision distinct. Separate the focused progress sources heading from the task ID and check spacing at 320px. No new simulation or repetitive forms. Verify fixed sources independently and walk the actual paths and return in isolated Chromium. No real acceptance, return, registration, dispatch, execution, runtime service, provider, storage, downloads, website, historical attention16 or writes. Preserve observation times, original gaps, team simulation and Lite.",
+      "next_action": "OD-14 WP-303 next: close the new design verification gap for blocked-record details, cases 11 to 14 in the existing return mapping. From the real project summary let the Owner open a recorded blocker, see its task, reason, exact checkpoint or unknown, and next responsible action, then return to the same context. Reuse the read-only projection and existing navigation. Keep total and displayed counts consistent, missing and malformed unknown, empty distinct from no blockers, unrecognized payloads hidden. Verify all four states and a missing checkpoint separately on sanitized isolated fixtures. Reconcile the historical Store.inspect evidence and six newer data checks without rerunning them or claiming this covers import, clear or the original Store. Give the clause-evidence heading the same spacing as progress sources and check desktop and 320px. Require exact non-author review and isolated Chromium. No new form, import, actual Store, historical attention16, service, provider, registration, dispatch, storage, downloads, site or writes. Preserve original sources, observations, simulation, gaps and Lite.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -5006,10 +5035,10 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
         "OD-14 prototype: inspect goal, criteria, A and dependent B, assignment and delivery. Returning A must keep B waiting. Verify the revised version before writeback. Show B as eligible for planning without inheriting authority. Label simulations and snapshot operations and retain non-author browser results.",
         "OD-14 organization walkthrough: one goal, scope, cap and criteria through feature map and customer trial to a shared board and Gantt. Independent return of A blocks B while C progresses. Owner compares version, work and evidence, returns or accepts. Replan with unknowns and no inherited authority. Keep Lite unchanged."
       ],
-      "updated_at": "2026-12-12T14:35:08.427841+00:00",
+      "updated_at": "2026-12-12T15:11:57.438718+00:00",
       "progress": {
-        "checkpoint": "b9b65c71dea7558b2fac9a82f0403d8c6e97ac98",
-        "milestone": "The project plan and selected work package now open version-bound evidence of actual progress. The front-end return, correction, independent checks and later proposal inspection are distinct from the local native checks and unresolved Ubuntu delivery. No assignment, live access or project acceptance.",
+        "checkpoint": "686c22f157eb80785b2002285c2634a8570823ec",
+        "milestone": "The two progress views now compare the original unmet criteria with later evidence and return to the same task. A/B breakdown restored to the historical selection. Original Store and native delivery remain unverified, no A acceptance or B authority.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -5044,7 +5073,8 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
           "docs/v4/evidence/od14-resume-20261212/impact-review.json",
           "docs/v4/evidence/od14-resume-20261212/breakdown-review.json",
           "docs/v4/evidence/od14-resume-20261212/assignment-review.json",
-          "docs/v4/evidence/od14-resume-20261212/progress-review.json"
+          "docs/v4/evidence/od14-resume-20261212/progress-review.json",
+          "docs/v4/evidence/od14-resume-20261212/criteria-review.json"
         ]
       },
       "blocked_reason": ""
@@ -5764,7 +5794,7 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "218fb8e3365643b6bd076e3da377ae22080e1a0d3b8edac61e3ddfefac55922a",
+    "task_basis_sha256": "dea36c0b94d1d22600ed07ae80660dda4a64ec79516a5da3ac6cdc8841708654",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5870,7 +5900,8 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
       "docs/v4/evidence/od14-resume-20261212/impact-review.json",
       "docs/v4/evidence/od14-resume-20261212/breakdown-review.json",
       "docs/v4/evidence/od14-resume-20261212/assignment-review.json",
-      "docs/v4/evidence/od14-resume-20261212/progress-review.json"
+      "docs/v4/evidence/od14-resume-20261212/progress-review.json",
+      "docs/v4/evidence/od14-resume-20261212/criteria-review.json"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -6042,13 +6073,14 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
           "docs/v4/evidence/od14-resume-20261212/impact-review.json",
           "docs/v4/evidence/od14-resume-20261212/breakdown-review.json",
           "docs/v4/evidence/od14-resume-20261212/assignment-review.json",
-          "docs/v4/evidence/od14-resume-20261212/progress-review.json"
+          "docs/v4/evidence/od14-resume-20261212/progress-review.json",
+          "docs/v4/evidence/od14-resume-20261212/criteria-review.json"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Connect progress to the original inspection and next decision for both tasks. Distinguish verified corrections from missing Store, native execution and independent delivery evidence.",
+        "minimum_unblock": "Trace the actual blocked records from the summary, verify the four detail states in isolation, and reconcile what historical Store evidence still leaves open.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Verify the selected criteria, exact historical scope and return to the same work package and plan in an independent browser walk. No real decision or grant.",
+          "condition": "Check counts, hidden payloads, missing checkpoint handling and return to the same source in independent exact-source and browser review. Keep original Store and native conditions open.",
           "not_before": null
         },
         "task_ids": [

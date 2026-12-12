@@ -1,9 +1,9 @@
 # V4 本地资源池页面
 
-2026-12-12 的 [OD-14 只读交付页](delivery.html)使用同一检出的十五份已核验文件。
+2026-12-12 的 [OD-14 只读交付页](delivery.html)使用同一检出的十六份已核验文件。
 保留 `delivery.html`、`delivery.css`、`delivery.js`、`delivery-preview.js`、`delivery-facts.js`、
 `delivery-snapshot.js`、`delivery-current.js`、`delivery-impact.js`、`delivery-breakdown.js`、
-`delivery-assignment.js`、`delivery-progress-records.js`、`delivery-progress.js`、
+`delivery-assignment.js`、`delivery-progress-records.js`、`delivery-progress.js`、`delivery-inspection.js`、
 `management-model.js`、`management-proposal.js` 和 `management-reconcile.js` 的原路径。
 使用隔离浏览器及已核验的文件包，旧托管服务已过期。数据摘要只检查固定内容，无法认证任意替换的脚本。
 原工作包与[分版证据](../../docs/v4/evidence/od14-resume-20261212/requirement-events.json)
@@ -12,7 +12,7 @@
 ## 从交付计划直接看进度
 
 1. 选「交付工作台行为」再点「前端交付与验收」。上方进展卡直接列出分派前核对的独立结果、未验收的原标准和下一位负责人。
-   展开「追溯源码退回、修订与独立验证」。逐条查看初稿退回、修订、两版影响走查以及后来分派前核对的证据。
+   展开「追溯源码退回、修订、A/B 拆解与独立验证」。这份选摘截至 0cbaffe，依次展示退回、修订、影响走查、拆解和分派前核对。
 2. 点「返回交付计划」，选「双供应商原生交付」下的「真实 Worker 首单」。核对本地通过的 24 项与实际未解除的阻塞。
    展开「核对本地验证范围与未解除的阻塞」查看原件。未连接 Ubuntu，未知操作不能重试。
 3. 从工作包列表选择同一任务也能直接看进度。切换列表筛选仍保留选中项，返回时恢复原筛选与焦点。
@@ -21,6 +21,18 @@
 [这两项进度的原件与完整版本](../../docs/v4/evidence/od14-resume-20261212/progress-sources.json)固定于
 `0cbaffee41657d11dc6c53795b618d6e1550e511` 及其引用的以前版本。原计划保持原观察时间，超过建议预览期仍可看历史记录。
 [独立走查](../../docs/v4/evidence/od14-resume-20261212/progress-review.json)核对页面与链接目标，未访问外链。
+
+## 从进展核对原验收条件
+
+1. 选「前端交付与验收」，点「核对原验收缺证的 3 项」。逐项查看原文、当时结论、后续修订能证明什么和仍缺的材料。
+   展开所选条款的原件，核对原受审版本及历史报告。原五项整体未通过，未重新运行旧 16 项测试。
+2. 在「独立检查 · A/B 拆解」查看 A 的版本差异清单、B 的复核意见摘要和非作者报告。
+   这两项是走查样例。建议顺序通过了走查，真实 A 的验收和 B 的执行授权仍未知。
+   三条 Advisor 回复分别对应原版拆解、分派前核对和历史进展。Owner 设计签认单列。
+3. 选「返回进展」回到原入口，再返回交付计划。选「真实 Worker 首单」的「核对首单的 4 项原条件」。
+   对照真实任务与独立 Gate、S12 用户路径、证据来源和依赖恢复。首单仍受阻，原操作结果未明时不得重试。
+
+[条款与原始版本](../../docs/v4/evidence/od14-resume-20261212/criteria-sources.json) · [三次评审对应关系](../../docs/v4/evidence/od14-resume-20261212/criteria-advisor.json) · [独立走查](../../docs/v4/evidence/od14-resume-20261212/criteria-review.json)
 
 ## 另行查看需求版本和试填计划建议
 

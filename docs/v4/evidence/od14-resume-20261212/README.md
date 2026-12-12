@@ -497,3 +497,32 @@ r2 作者与非作者各通过 39 项预检、7 组 Chromium、16 处布局。�
 [自然轮询](progress-pulse.json)记录同一工作包的持续推进，未证明两项依赖交付或额度耗尽恢复。
 无实时执行、真实认领或签认。原五项整体 BLOCK、旧 Store 缺口、旧 16 项未测、Lite 和 #15 范围不变。
 已知排版问题见 [320px 来源截图](progress-narrow-sources.jpg)。展开标题的焦点框紧贴第一行任务编号，后继需增加间距。
+
+## 从两项进展核对原验收条件
+
+[走查入口与顺序](../../../../apps/resource-console/README.md#从进展核对原验收条件) · [本轮非作者结论](criteria-review.json) · [原记录与准确版本](criteria-sources.json)
+
+| 从交付计划出发 | 需要核实的差别 |
+|---|---|
+| [前端选摘与拆解](criteria-breakdown.jpg) | 选摘截至 §16.145 的 0cbaffe，依次为初审退回、源码修订、影响走查、A/B 拆解及分派前核对。保留各自的报告时刻。 |
+| [前端三项](criteria-front-criterion.jpg) · [原件范围](criteria-evidence-scope.jpg) | 选中条款后核对原文、历史独立结论、后续证据、仍缺材料和建议责任动作。原五项整体未验收。 |
+| [手机端](criteria-mobile-front.jpg) · [三项 Advisor 限定结论](criteria-mobile-advisor.jpg) | [原走查样例](breakdown-contract.json)给出 A 的版本差异清单和 B 的复核意见摘要。[非作者报告](breakdown-review.json)验证建议顺序。缺少真实 A 的通过证据，不能据此启动 B。 |
+| [真实 Worker 首单](criteria-native-dependency.jpg) | 返回进展及原计划，改选首单。四项分别核对真实任务与 Gate、S12、来源隔离及依赖恢复。本地 24 项检查没有证明 500ms 停止或原 Ubuntu 交付。 |
+| [320px 进展来源](criteria-narrow-sources.jpg) · [前端](criteria-narrow-front.jpg) · [首单](criteria-narrow-native.jpg) | 两次进展来源测距均为 10px。新条款原件标题的焦点框仍紧贴任务编号，下一版增加间距。长原文和标识需要纵向滚动。 |
+
+[三次请求、回复与收件](criteria-advisor.json) · [自然复查](criteria-followup.json)。
+新加坡时间 22:55 收到三条评审，23:10 复查时仍是原收件时间。两轮调度均优先处理意见。
+这两次观察没有产生新续做，未证明 #15 的无人值守依赖交付。原计划和对照版仍沿用 20:57:33.183 和 21:26:59.073 的观察时间（2026-12-12，新加坡时间）。
+
+实现 `686c22f157eb80785b2002285c2634a8570823ec`。[16 份冻结产品文件](criteria-source-manifest.json)在两包间字节一致。
+[首包输入](criteria-r1-input-manifest.json) · [原检查](criteria-r1-harness.py.txt) · [失败复核](criteria-r1-review.json)。
+作者轮通过第一组，第二组进入面板时全局清单不一致，条款核对 0 项。退出 2，已停止和清理，独立轮未执行。
+
+[修订包源码复核](criteria-source-review.json) · [输入](criteria-input-manifest.json) · [同一检查约定](criteria-contract.json) · [走查逻辑](criteria-harness.py.txt) · [双轮结果](criteria-checks.json)。
+加载产品前在空白页各测两次截图。两轮默认设置都给复选框留下空样式属性，保留光标时属性保持缺失。
+首包没有分项差异，具体成因仍未知。修订包在 9 次截图前后分别核对原验收区完整标记、摘要、样式属性、筛选值与可见序号，均与初始值一致。
+
+作者与非作者各 39 项预检、7 组 Chromium、43 次布局、12 次进入、17 次选择及 7 次返回。断开或替换进展记录时移除对应结果，
+失去原计划时清空详情。独立副本内模拟过期后仅查历史。链接核对目标，未访问外链。两轮原始浏览器输出与 9 对截图字节一致，
+各 20 步原始流摘要已核，两轮退出 0，确认停止和清理。非特权只读容器禁网，无宿主挂载或凭证，Chromium 内层沙盒关闭。
+旧 attention16 仍为 NOT_RUN。没有触及实际 Store、原站点、真实执行、额度或签认。原验收、Lite、S15 与 #15 均未放行。
