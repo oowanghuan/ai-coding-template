@@ -1,8 +1,9 @@
 # V4 本地资源池页面
 
-2026-12-12 的 [OD-14 只读交付页](delivery.html)使用同一检出的八份已核验文件。
+2026-12-12 的 [OD-14 只读交付页](delivery.html)使用同一检出的十一份已核验文件。
 保留 `delivery.html`、`delivery.css`、`delivery.js`、`delivery-preview.js`、`delivery-facts.js`、
-`delivery-snapshot.js`、`management-model.js` 和 `management-proposal.js` 的原路径。
+`delivery-snapshot.js`、`delivery-current.js`、`delivery-impact.js`、`management-model.js`、
+`management-proposal.js` 和 `management-reconcile.js` 的原路径。
 使用隔离浏览器及已核验的文件包，旧托管服务已过期。数据摘要只检查固定内容，无法认证任意替换的脚本。
 原工作包与[分版证据](../../docs/v4/evidence/od14-resume-20261212/requirement-events.json)
 固定于 `b772ac53328d175486ff0c9da8f7bb6122fed9cd`。实际执行人、交期、投入、费用与 Owner 签认未知。
@@ -14,10 +15,16 @@
    「Project Lead 核对，Reviewer 独立检查」和「从新版切回旧版，仅展示旧版的证据和结论」。
    选「对照原计划」，展开原安排和标准。修改输入或类型会清掉旧对照。取消、换任务或切换证据版本会清掉整份草案。
    不要输入敏感信息。没有提交、导出、分派或写回。标准能否实测由人判断。
-3. 生成时按原采集时间核对 24 小时期限，截止 2026-12-13 20:57:33.183（新加坡时间）。
-   过期后仍可查历史与[本版实测](../../docs/v4/evidence/od14-resume-20261212/preview-review.json)，无法再生成建议。
+3. 选「核对新版影响」。建议仍对应原计划，对照版是 `1b3c16e7b14dc74b137c45874defd31b97f9e5f0`，
+   观察于 2026-12-12 21:26:59.073（新加坡时间）。先看建议影响和下一位核对人，再展开两版原件。
+   「前端交付与验收」的证据引用从 29 条增至 30 条。切回原建议可以继续编辑，输入值和原版本保持不变。
+   「真实 Worker 首单」的记录没有变化。两个相关缺口中只有「交付工作台行为」有更新。
+   在「局部完成」下找「准备质量检查样例的准入材料」，可看到明确的前置和下游。
+   [本版核对记录](../../docs/v4/evidence/od14-resume-20261212/impact-review.json)只适用于固定版本。
+4. 生成时按原采集时间核对 24 小时期限，截止 2026-12-13 20:57:33.183（新加坡时间）。
+   过期后仍可查历史与[原提案实测](../../docs/v4/evidence/od14-resume-20261212/preview-review.json)，无法再生成建议。
    已打开的对照不会在到期瞬间自动关闭。刷新页面不会延长期限。
-4. 「返回交付计划」恢复入口。切到「双供应商原生交付」，核对「真实 Worker 首单」、两个验收缺口及 52 条原账本证据引用。
+5. 「返回交付计划」恢复入口。切到「双供应商原生交付」，核对「真实 Worker 首单」、两个验收缺口及 52 条原账本证据引用。
    共用缺口不增加工作依赖。「工作包明细」保留自己的列表筛选，可以通过中文标题或 ID 找到前置任务。
 
 见[目标与计划走查](../../docs/v4/evidence/od14-resume-20261212/goal-plan-review.json)、[原任务导航](../../docs/v4/evidence/od14-resume-20261212/navigation-review.json)和[数据核对](../../docs/v4/evidence/od14-resume-20261212/facts-review.json)。

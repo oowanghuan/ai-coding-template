@@ -4,7 +4,19 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
-### 当前交付（2026-12-12 21:08 新加坡时间）
+### 当前交付（2026-12-12 21:35 新加坡时间）
+
+[交付工作台](../../apps/resource-console/delivery.html) · [操作步骤](../../apps/resource-console/README.md) · [任务变化](evidence/od14-resume-20261212/impact-task-change.jpg) · [仅账本推进](evidence/od14-resume-20261212/impact-ledger-only.jpg) · [依赖与缺口](evidence/od14-resume-20261212/impact-mobile-relations.jpg) · [非作者结论](evidence/od14-resume-20261212/impact-review.json)
+
+从「前端交付与验收」预览计划建议，选择「核对新版影响」。前端新增一份证据。首单仍受阻，两版责任和标准均未变化。
+返回原建议可继续编辑。两份固定快照保留各自采集时间。原建议生成期限仍为 2026-12-13 20:57:33.183（新加坡时间）。
+较新版只用于比较，不移交执行权或更新项目。
+
+Project Lead 下一步将影响核对接到工作拆解预览，区分可并行和有明确前置的交付，对齐产物、责任建议与独立检查。
+一并处理无依赖时的桌面留白、原定下一步标题断行和窄屏原件过长。基于原有建议、两版对照和任务入口，
+预计下一次有效续做后 30 分钟内提供源码检查点（新加坡时间，取决于会话和额度，独立复核另计）。
+
+### 上版计划建议（2026-12-12 21:08 新加坡时间）
 
 [交付工作台](../../apps/resource-console/delivery.html) · [走查步骤](../../apps/resource-console/README.md) · [计划对照](evidence/od14-resume-20261212/preview-comparison.jpg) · [三份成果](evidence/od14-resume-20261212/preview-requirement.jpg) · [手机](evidence/od14-resume-20261212/preview-mobile-version.jpg) · [非作者结论](evidence/od14-resume-20261212/preview-review.json)
 
@@ -4628,6 +4640,22 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
 期限只在生成时检查，已有对照不会定时撤销。保留四个受阻任务、原五项整体 BLOCK、旧 Store 与 attention16 全 NOT_RUN。
 同项增量不计 #15 真实依赖交付。无真实执行方绑定、Owner 设计验收、Lite 或 S15 放行。
 
+## 16.143 2026-12-12　WP-303 原建议与新版影响
+
+[21:25 自然轮询](evidence/od14-resume-20261212/impact-pulse.json)读取 340 条评论，无新待处理意见。
+线程忙时已排队，未显式启动。21:25:35 原模型确认收件（新加坡时间）。此前 21:10 线程活跃，未重复入队。
+[两版原件](evidence/od14-resume-20261212/impact-sources.json)按原观察时间对照
+`b772ac53328d175486ff0c9da8f7bb6122fed9cd` 和 `1b3c16e7b14dc74b137c45874defd31b97f9e5f0`。
+前端任务的进度、下一步与记录时间变化。另 31 项任务原字段不变，只有工作台缺口的原记录变化。
+建议仍绑定原来源，返回保留输入与焦点。直接依赖与共用缺口分别列出。
+
+[初审退回](evidence/od14-resume-20261212/impact-initial-review.json)对应 `84d62a2c4622c6f4f178546b5a44e539028abbf1`，
+未执行。修订 `ed75cdfd9d88a891db671355f7d9f279ad53698f` 按原缺口行比较，排除证据网址中提交号变化导致的误报。
+[源码复核](evidence/od14-resume-20261212/impact-source-review.json) · [双轮证据](evidence/od14-resume-20261212/impact-checks.json) · [独立结论](evidence/od14-resume-20261212/impact-review.json)。
+每轮 39 项预检、7 组 Chromium、14 处布局。9 对图与浏览器原始输出一致。
+角色变化、暂停与过期仅用独立模型样本验证。真实页面的关键冲突分支未触发。未发生分派、授权变更或计划写回。
+保留原五项整体 BLOCK、旧 Store 缺证、attention16 全 NOT_RUN 及四个受阻任务。无 Owner 设计签认或 Lite、S15 放行。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4884,7 +4912,7 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "OD-14 WP-303 next: from the proposal show Project Lead what the proposed change would affect, using the actual selected work package. Compare it with a later verified ledger revision in memory, reusing the existing reconciliation model where appropriate. Show original, current and suggested values, distinguish changed task or authority from ledger advancement and shared acceptance gaps from real dependencies. State what needs independent checks and a decision before planning. Keep the business result visible before technical records, and let the Owner return without losing context. Preserve unknown assignment and history. Do not reset observation times, silently rebase a suggestion or use synthetic results as real. Require exact non-author source and isolated Chromium review. No registration, execution, download, storage, historical attention16, provider, site or writes. Keep simulation separate, Lite and original unmet gaps unchanged.",
+      "next_action": "OD-14 WP-303 next: let the Owner turn a reviewed change idea into a proposed work breakdown in memory from the impact view. Show the business goal, affected user and expected outcome before the plan. Link the original task and evidence to proposed deliverables with explicit outputs, proposed roles, independently testable criteria and review evidence needed. Make the difference between parallel work and a proposed dependency visible, keep dependencies separate from shared gaps, and state what is still unknown or needs a decision. Keep edits reversible and the original plan, versions, observations and return context intact. Prevent carrying a plan across invalid or changed inputs. Tighten empty relationship columns, the next action heading wrap and long mobile records. Require non-author exact source and isolated Chromium checks. No registration, dispatch, execution, downloads, storage, historical attention16, provider, site or writes. Keep simulation separate, Lite and original gaps unchanged.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4895,10 +4923,10 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
         "OD-14 prototype: inspect goal, criteria, A and dependent B, assignment and delivery. Returning A must keep B waiting. Verify the revised version before writeback. Show B as eligible for planning without inheriting authority. Label simulations and snapshot operations and retain non-author browser results.",
         "OD-14 organization walkthrough: one goal, scope, cap and criteria through feature map and customer trial to a shared board and Gantt. Independent return of A blocks B while C progresses. Owner compares version, work and evidence, returns or accepts. Replan with unknowns and no inherited authority. Keep Lite unchanged."
       ],
-      "updated_at": "2026-12-12T13:08:51.690865+00:00",
+      "updated_at": "2026-12-12T13:35:48.139717+00:00",
       "progress": {
-        "checkpoint": "d861bae5bd9860c874a18f8d6e90529b82c0ec8a",
-        "milestone": "An in-memory proposal compares a selected frozen task with suggested contribution, responsibility and one more criterion. Three histories keep their own sources, runs, requests and decisions. The reviewed browser walks leave the plan unchanged. No registration, assignment, acceptance or takeover.",
+        "checkpoint": "ed75cdfd9d88a891db671355f7d9f279ad53698f",
+        "milestone": "The proposed change remains bound to its earlier task. A verified later ledger shows changed work, stable tasks, actual dependencies, shared gaps and review needs. Two isolated Chromium walks agreed. Critical conflict and expiry examples exercised only the separate models. No live decision or plan write.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -4929,7 +4957,8 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
           "docs/v4/evidence/od14-resume-20261212/goal-plan-review.json",
           "docs/v4/evidence/od14-resume-20261212/goal-events.json",
           "docs/v4/evidence/od14-resume-20261212/trace-review.json",
-          "docs/v4/evidence/od14-resume-20261212/preview-review.json"
+          "docs/v4/evidence/od14-resume-20261212/preview-review.json",
+          "docs/v4/evidence/od14-resume-20261212/impact-review.json"
         ]
       },
       "blocked_reason": ""
@@ -5649,7 +5678,7 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "dd4d200e91078229e914b599a66be5a70274db0e515b18c24752cb38d642ccc9",
+    "task_basis_sha256": "b144d50ae2f03c0b34387451abb77420e245f56939f32098853509dfc7d84c6c",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5751,7 +5780,8 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
       "docs/v4/evidence/od14-resume-20261212/goal-plan-review.json",
       "docs/v4/evidence/od14-resume-20261212/goal-events.json",
       "docs/v4/evidence/od14-resume-20261212/trace-review.json",
-      "docs/v4/evidence/od14-resume-20261212/preview-review.json"
+      "docs/v4/evidence/od14-resume-20261212/preview-review.json",
+      "docs/v4/evidence/od14-resume-20261212/impact-review.json"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -5919,13 +5949,14 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
           "docs/v4/evidence/od14-resume-20261212/goal-plan-review.json",
           "docs/v4/evidence/od14-resume-20261212/goal-events.json",
           "docs/v4/evidence/od14-resume-20261212/trace-review.json",
-          "docs/v4/evidence/od14-resume-20261212/preview-review.json"
+          "docs/v4/evidence/od14-resume-20261212/preview-review.json",
+          "docs/v4/evidence/od14-resume-20261212/impact-review.json"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Make the impact and review path for a proposed change visible when the project advances. Bind the comparison to two verified versions. Keep the original criterion gaps and the real Store boundary explicit.",
+        "minimum_unblock": "Let the Owner evaluate a proposed work breakdown from the change impact. Connect each suggested output to a testable condition, review evidence and a proposed role. Preserve the original unmet acceptance and Store gaps.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Independently check exact-source comparison, revision conflicts, unchanged inputs and return context. Keep the original observation time. No approval or operational write.",
+          "condition": "Check reversible planning, independently review explicit dependencies versus parallel work and verify the return path and compact layout at the exact version. No new assignment or authority.",
           "not_before": null
         },
         "task_ids": [

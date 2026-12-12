@@ -1,0 +1,609 @@
+"""Only the fixed outer container may load this offline Chromium walkthrough.
+
+Check two fixed ledger excerpts and the influence of proposed revisions.
+Offline model fixtures have a separate browser context without project snapshots.
+"""
+import asyncio
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import sys
+import time
+import traceback
+
+ROOT = Path('/input')
+ASSETS = ROOT / 'apps/resource-console'
+NEG = Path('/tmp/od14-impact-negatives')
+NAMES = ('delivery.html','delivery.css','delivery.js','delivery-snapshot.js','management-model.js','delivery-facts.js','management-proposal.js','delivery-preview.js','delivery-current.js','delivery-impact.js','management-reconcile.js')
+CONTRACT = json.loads((ROOT / 'suite-contract.json').read_bytes())
+CASES = CONTRACT['browser_cases']
+IMAGES = CONTRACT['screenshots']
+STAGE = 'entry'
+
+
+def require(value, reason):
+    if not value:
+        raise AssertionError(reason)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def frozen(pin):
+    raw = (ROOT / 'input-manifest.json').read_bytes()
+    require(sha(raw) == pin, 'input_manifest_pin')
+    mapping = json.loads(raw)['sha256']
+    require(all(sha((ROOT / name).read_bytes()) == digest for name, digest in mapping.items()),
+            'input_bytes_changed')
+
+
+async def journey(result):
+    from playwright.async_api import async_playwright, expect
+
+    def stage(name):
+        global STAGE
+        require(name == CASES[len(result['passed'])], 'fixed_case_order')
+        STAGE = name
+        print(json.dumps(dict(format='v4-od14-impact-progress/1',stage=name)),flush=True)
+
+    def done():
+        require(not result['write_attempts'] and not result['unexpected_requests'] and not result['page_errors']
+                and result['download_count'] == result['popup_count'] == 0,
+                'page_errors_or_unexpected_effects')
+        result['passed'].append(STAGE)
+
+    async with async_playwright() as playwright:
+        browser = await playwright.chromium.launch(headless=True, chromium_sandbox=False, timeout=20000)
+        try:
+            result['browser_version'] = browser.version
+            require(browser.version == CONTRACT['chromium'], 'cached_chromium_version')
+            context = await browser.new_context(service_workers='block', accept_downloads=False,
+                viewport=dict(width=1440,height=960), locale='zh-CN', reduced_motion='reduce')
+            context.set_default_timeout(6500)
+            try:
+                page = await context.new_page()
+
+                # Allow only the reviewed page, its ten siblings and exact equivalents
+                # in four owned negative fixture trees. Links are never activated.
+                allowed = {}
+                for folder in (ASSETS, NEG/'missing', NEG/'replaced', NEG/'lost', NEG/'swapped'):
+                    for f in NAMES:
+                        kind = {'html':'document','css':'stylesheet','js':'script'}[f.split('.')[-1]]
+                        allowed[(folder/f).as_uri()] = kind
+                def safe(q):
+                    return (q.url.rsplit('/',1)[0]==current and q.method=='GET' and q.url.split('#',1)[0] in allowed
+                            and allowed[q.url.split('#',1)[0]]==q.resource_type)
+                async def only_assets(route):
+                    if safe(route.request):
+                        await route.continue_()
+                    else:
+                        await route.abort()
+                def request(q):
+                    if not safe(q):
+                        result['unexpected_requests'].append(dict(method=q.method,type=q.resource_type,
+                                                                  scheme=q.url.split(':',1)[0][:32]))
+                    if q.method!='GET':
+                        result['write_attempts'].append(q.method)
+                await context.route('**/*',only_assets)
+                context.on('request',request)
+                context.on('page', lambda _: result.__setitem__('popup_count', result['popup_count'] + 1))
+                page.on('download', lambda _: result.__setitem__('download_count', result['download_count'] + 1))
+                page.on('pageerror', lambda exc: result['page_errors'].append(str(exc)[:768]))
+                page.on('websocket', lambda _: result['unexpected_requests'].append('websocket'))
+                loc = page.locator
+                cdp = await context.new_cdp_session(page)
+                await cdp.send('DOMStorage.enable')
+                for event in ('domStorageItemAdded','domStorageItemRemoved','domStorageItemUpdated','domStorageItemsCleared'):
+                    cdp.on('DOMStorage.'+event,lambda _,tag=event:result['write_attempts'].append(tag))
+                async def readonly():
+                    require(page.url==current+'/delivery.html','unexpected_navigation')
+                    await expect(loc('button:not(.open-work):not(.dependency):not(#work-back):not(#work-close):not(#work-reveal):not(#selection button):not(#gap-pick button[data-gap]):not(#revision-open):not(#revision-preview):not(#impact-open):not(#impact-back):not(#revision-cancel):not(#requirement button[data-version])')).to_have_count(0)
+                    await expect(loc('form,select:not(#revision-kind):not(#filter),textarea:not(#contribution):not(#suggestion):not(#criterion),input:not(#gaps-only[type=checkbox]),[contenteditable=true],[download],iframe,object')).to_have_count(0)
+                    require(not result['write_attempts'], 'unexpected_write')
+                    require(await page.evaluate("()=>!localStorage.length&&!sessionStorage.length"),'nonempty_storage')
+                    require(not await context.cookies(),'cookie_present')
+                current = None
+                def observe_navigation(frame):
+                    if frame!=page.main_frame or frame.url!=current+'/delivery.html':
+                        result['links_visited']=True
+                        result['unexpected_requests'].append('unexpected_navigation')
+                page.on('framenavigated',observe_navigation)
+                async def load(folder):
+                    nonlocal current
+                    current=folder.as_uri()
+                    target=(folder/'delivery.html').as_uri()
+                    await page.goto(target,wait_until='load')
+                    require(page.url==target,'only_frozen_page')
+
+                async def fit(label):
+                    geometry = await asyncio.wait_for(page.evaluate("""async () => {
+                      await document.fonts.ready
+                      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+                      return {width:innerWidth, height:innerHeight, scroll:document.documentElement.scrollWidth,
+                              body:document.body.scrollWidth, visibleText:document.body.innerText.trim().length,
+                              dialogs:[...document.querySelectorAll('dialog[open]')].map(el=>{
+                                const r=el.getBoundingClientRect()
+                                return {left:r.left, right:r.right, scroll:el.scrollWidth, client:el.clientWidth}
+                              })}
+                    }"""), timeout=8)
+                    result['geometry'][label]=geometry
+                    require(geometry['visibleText']>=24, 'empty_screen_' + label)
+                    require(max(geometry['body'],geometry['scroll'])<=geometry['width']+1,
+                            'horizontal_overflow_' + label)
+                    require(all(d['left']>=-1 and d['right']<=geometry['width']+1 and d['scroll']<=d['client']+1
+                                for d in geometry['dialogs']), 'dialog_overflow_' + label)
+
+                async def capture(label):
+                    await fit(label)
+                    g = result['geometry'][label]
+                    require([g['width'],g['height']] == IMAGES[label], 'viewport_' + label)
+                    raw = await page.screenshot(type='jpeg',quality=74,animations='disabled',full_page=False)
+                    require(512<=len(raw)<=(340000 if g['width']==1440 else 145000), 'bounded_screenshot')
+                    require(sum(i['bytes'] for i in result['screenshots'].values())+len(raw)<=2130000,'aggregate_limit')
+                    result['screenshots'][label]=dict(viewport=IMAGES[label],bytes=len(raw),sha256=sha(raw),
+                                                      jpeg_base64=base64.b64encode(raw).decode('ascii'))
+
+                work=loc('#work')
+                front,other,completed=[CONTRACT['keys'][k] for k in ('console','native','completed')]
+                chip=loc('#gap-pick button[data-gap="console-behavior"]')
+                opened=loc('#revision-open')
+                output=loc('#revision-result')
+                panel=loc('#revision-panel')
+                trigger=loc('#impact-open')
+                impact=loc('#revision-impact')
+                records=loc('#impact-records')
+                fields=['contribution','suggestion','criterion']
+                marks=['为 <vip> 核对建议影响','由原负责人协调 & 独立核查','切换版本后重新核实原建议']
+                def entry(task):
+                    return loc(f'#list article[data-task="{task}"] > button.open-work')
+                async def keypress(node):
+                    result['last_action']=await node.evaluate("e=>e.id||e.textContent.trim().slice(0,55)")
+                    await expect(node).to_be_visible()
+                    await node.focus()
+                    await expect(node).to_be_focused()
+                    await page.keyboard.press('Enter')
+                async def align(node):
+                    await node.evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+                async def source_pair(expect_current=True):
+                    observed=await page.evaluate("""async () => {
+                        async function read(obj){
+                            if(!obj) return null
+                            const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(obj)))
+                            return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')
+                        }
+                        return [await read(globalThis.V4_DELIVERY_SNAPSHOT),await read(globalThis.V4_DELIVERY_CURRENT)]
+                    }""")
+                    require(observed[0]==CONTRACT['snapshot_sha256'],'source_mutated')
+                    if expect_current:
+                        require(observed[1]==CONTRACT['current_sha256'],'later_mutated')
+                    await readonly()
+                    return observed[1]
+                async def select(task):
+                    await keypress(entry(task))
+                    await expect(work).to_have_attribute('data-task',task)
+                    await expect(loc('#work-title')).to_be_focused()
+                    await expect(loc('#work .task-id')).to_have_text(task)
+                    await expect(loc('#work .acceptance li')).to_have_text(CONTRACT['records'][task]['versions'][0]['criteria'])
+                    await expect(panel).to_be_hidden()
+                    await expect(impact).to_be_hidden()
+                async def compose(task):
+                    await keypress(opened)
+                    await expect(loc('#revision-kind')).to_be_focused()
+                    await loc('#revision-kind').select_option(CONTRACT['records'][task]['kind'])
+                    for key,value in zip(fields,marks):
+                        await expect(loc('#'+key)).to_have_value('')
+                        await loc('#'+key).fill(value)
+                    await keypress(loc('#revision-preview'))
+                    await expect(output).to_be_visible()
+                    await expect(output).to_be_focused()
+                    await expect(output.locator(':scope > .preview-grid strong')).to_have_text(marks)
+                    await expect(output.locator(':scope > code')).to_contain_text(task)
+                    await expect(output.locator(':scope > code')).to_contain_text(CONTRACT['ledger_revision'])
+                    await expect(output.locator(':scope > details li')).to_have_text(CONTRACT['records'][task]['versions'][0]['criteria'])
+                    await expect(trigger).to_be_visible()
+                    await expect(impact).to_be_hidden()
+                    await readonly()
+                async def retained():
+                    await expect(output).to_be_visible()
+                    await expect(output.locator(':scope > .preview-grid strong')).to_have_text(marks)
+                    for name,mark in zip(fields,marks):
+                        await expect(loc('#'+name)).to_have_value(mark)
+                    await expect(trigger).to_be_visible()
+                async def empty(label):
+                    await expect(impact).to_be_hidden()
+                    await expect(records).to_have_count(0)
+                    await expect(loc('#impact-values,#impact-relations,#impact-summary,#impact-gate')).to_have_count(0)
+                    if await impact.count():
+                        await expect(impact).to_be_empty()
+                    result['cleared'].append(label)
+                async def reset(label):
+                    await empty(label)
+                    await expect(output).to_be_empty()
+                    await expect(output).to_be_hidden()
+                    await expect(panel).to_be_hidden()
+                    for name in fields:
+                        await expect(loc('#'+name)).to_have_value('')
+                    await readonly()
+                async def back():
+                    await keypress(loc('#impact-back'))
+                    await expect(trigger).to_be_focused()
+                    await empty('back')
+                    await retained()
+                    await source_pair()
+                async def compare(task,inspect=False):
+                    await keypress(trigger)
+                    await expect(impact).to_be_visible()
+                    await expect(impact).to_be_focused()
+                    await expect(trigger).to_have_attribute('aria-expanded','true')
+                    spec=CONTRACT['records'][task]
+                    await expect(impact).to_have_attribute('data-outcome','source_advanced')
+                    await expect(impact).to_have_attribute('data-change',spec['change'])
+                    await retained()
+                    await expect(impact.locator('vip,form,iframe,textarea,input,script,[download]')).to_have_count(0)
+                    summary=loc('#impact-summary')
+                    heading='任务记录已更新' if spec['change']=='task' else '账本已推进，任务记录未变'
+                    for token in (heading,'未迁移','未知','责任、原标准、依赖和授权条件保持原样'):
+                        await expect(summary).to_contain_text(token,use_inner_text=True)
+                    if task==front:
+                        for token in ('下一步','记录时间','成果与证据'):
+                            await expect(summary).to_contain_text(token,use_inner_text=True)
+                    if task==other:
+                        await expect(summary).to_contain_text('受阻状态保留',use_inner_text=True)
+                    if inspect:
+                        cells=loc('#impact-values > div')
+                        await expect(cells).to_have_count(3)
+                        for index,v in enumerate(spec['versions']):
+                            for token in ('责任 · '+v['owner'],'验收标准 · '+str(len(v['criteria']))+' 项','证据引用 · '+str(v['refs'])+' 条'):
+                                await expect(cells.nth(index)).to_contain_text(token,use_inner_text=True)
+                        for token in marks+['原建议 · 未登记']:
+                            await expect(cells.nth(2)).to_contain_text(token,use_inner_text=True)
+                        for name in ('before','after','shared'):
+                            group=loc('#impact-'+name)
+                            require(await group.locator('code').all_inner_texts()==spec[name],'wrong_'+name+'_'+task)
+                            if not spec[name]:
+                                await expect(group).to_contain_text('无登记',use_inner_text=True)
+                        badges=[]
+                        cells=loc('#impact-shared > div[data-gap]')
+                        await expect(cells).to_have_count(len(spec['gap_rows']))
+                        for n,gap in enumerate(spec['gap_rows']):
+                            cell=cells.nth(n)
+                            await expect(cell).to_have_attribute('data-gap',gap['id'])
+                            require(await cell.locator('code').all_inner_texts()==gap['codes'],'gap_peers_'+gap['id'])
+                            words=await cell.inner_text()
+                            count=words.count('缺口记录有更新')
+                            require(count==int(gap['updated']),'wrong_gap_update_'+gap['id'])
+                            if count:
+                                badges.append(gap['id'])
+                        require((await loc('#impact-shared').inner_text()).count('缺口记录有更新')==1,'wrong_gap_update_count')
+                        result.setdefault('gap_updates',[]).append([task,badges])
+                        await expect(loc('#impact-relations')).to_contain_text('不增加依赖或改变排期',use_inner_text=True)
+                        wording={'new':'单独验收','defect':'复现步骤和修订证据','scope':'Owner 裁定'}
+                        for token in ('Project Lead','独立检查','Owner','不派单',wording[spec['kind']]):
+                            await expect(loc('#impact-gate')).to_contain_text(token,use_inner_text=True)
+                        await expect(records).to_be_visible()
+                        require(not await records.evaluate('e=>e.open'),'records_must_start_closed')
+                        await keypress(records.locator('summary'))
+                        await expect(records.locator(':scope > code').first).to_contain_text(task,use_inner_text=True)
+                        pair=records.locator('.work-columns > div')
+                        await expect(pair).to_have_count(2)
+                        for index,v in enumerate(spec['versions']):
+                            cell=pair.nth(index)
+                            await expect(cell.locator('a')).to_have_count(2)
+                            await expect(cell.locator('a').nth(0)).to_have_attribute('href',v['href'])
+                            await expect(cell.locator('a').nth(1)).to_have_attribute('href',v['last'])
+                            await expect(cell.locator('a').nth(1)).to_contain_text(v['last_path'])
+                            await expect(cell.locator('a[rel=noreferrer]')).to_have_count(2)
+                            for token in (v['revision'],v['observed'],v['updated'],v['checkpoint'],v['milestone'],v['action'],v['blocked']):
+                                if token:
+                                    await expect(cell).to_contain_text(token,use_inner_text=True)
+                            await expect(cell.locator('ol li')).to_have_text(v['criteria'],use_inner_text=True)
+                        result.setdefault('verified_records',[]).append(task)
+                    await source_pair()
+                    result['comparisons'].append([task,spec['change']])
+                async def unavailable(label):
+                    await expect(impact).to_be_visible()
+                    await expect(impact).to_be_focused()
+                    await expect(impact).to_have_attribute('data-outcome','unverifiable')
+                    await expect(impact).to_have_attribute('data-change','unknown')
+                    await expect(impact).to_contain_text('无法核对',use_inner_text=True)
+                    await expect(impact).to_contain_text('原建议',use_inner_text=True)
+                    await expect(impact).not_to_contain_text(CONTRACT['current_revision'])
+                    await expect(impact.locator('#impact-records,#impact-relations,#impact-values,#impact-summary,#impact-gate')).to_have_count(0)
+                    await retained()
+                    await source_pair(False)
+                    result['refusals'].append(label)
+                stage('front_task_change_and_evidence')
+                await load(ASSETS)
+                await expect(loc('#content')).to_be_visible()
+                await expect(loc('#error')).to_be_hidden()
+                await source_pair()
+                await expect(loc('#source code')).to_have_text(CONTRACT['ledger_revision'])
+                actual=await page.evaluate("()=>[V4_DELIVERY_SNAPSHOT.metadata.revision,V4_DELIVERY_CURRENT.metadata.revision]")
+                require(actual==[CONTRACT['ledger_revision'],CONTRACT['current_revision']],'unexpected_versions')
+                result['ledger_revision'],result['current_revision']=actual
+                await keypress(chip)
+                await select(front)
+                await compose(front)
+                await compare(front,True)
+                await align(impact)
+                await capture('task-change')
+                await align(records)
+                await capture('two-sources')
+                await back()
+                await expect(trigger).to_have_attribute('aria-expanded','false')
+                done()
+
+                stage('draft_changes_and_revision_discard')
+                await compare(front)
+                await loc('#criterion').fill('重新核对证据版本')
+                await empty('input')
+                await expect(output).to_be_hidden()
+                await expect(output).to_be_empty()
+                await loc('#criterion').fill(marks[2])
+                await keypress(loc('#revision-preview'))
+                await compare(front)
+                await keypress(loc('#requirement button[data-version=prior]'))
+                await expect(loc('#version-result')).to_have_attribute('data-version','prior')
+                await reset('version')
+                await compose(front)
+                await compare(front)
+                previous=await panel.element_handle()
+                await select(other)
+                require(await previous.evaluate("""e=>!e.isConnected && e.hidden && !e.querySelector('#revision-result').childNodes.length &&
+                         [...e.querySelectorAll('textarea')].every(f=>f.value==='')"""),'stale_draft_on_task_switch')
+                await previous.dispose()
+                await reset('task')
+                done()
+
+                stage('unchanged_task_and_explicit_dependencies')
+                await compose(other)
+                await compare(other,True)
+                await align(impact)
+                await capture('ledger-only')
+                await keypress(loc('#revision-cancel'))
+                await expect(opened).to_be_focused()
+                await reset('cancel')
+                await keypress(loc('#work-close'))
+                await expect(entry(other)).to_be_focused()
+                await loc('#filter').select_option('done')
+                await select(completed)
+                await compose(completed)
+                await compare(completed,True)
+                await align(impact)
+                await capture('dependencies')
+                done()
+
+                stage('narrow_views_and_focus')
+                await page.set_viewport_size(dict(width=390,height=844))
+                await align(loc('#impact-relations'))
+                await capture('mobile-relations')
+                await back()
+                await expect(loc('#filter')).to_have_value('done')
+                await keypress(loc('#work-close'))
+                await expect(entry(completed)).to_be_focused()
+                await expect(loc('#filter')).to_have_value('done')
+                await loc('#filter').select_option('open')
+                await select(front)
+                await compose(front)
+                await compare(front,True)
+                await align(impact)
+                await capture('mobile-summary')
+                await page.set_viewport_size(dict(width=320,height=760))
+                await align(records)
+                await capture('narrow-records')
+                await back()
+                await fit('narrow-draft')
+                await keypress(loc('#work-close'))
+                await expect(entry(front)).to_be_focused()
+                await source_pair()
+                result['unchanged']=True
+                done()
+
+                stage('missing_and_substituted_later_ledger')
+                await page.set_viewport_size(dict(width=390,height=844))
+                for failure in ('missing','replaced'):
+                    await load(NEG/failure)
+                    await expect(loc('#content')).to_be_visible()
+                    digest=await source_pair(False)
+                    if failure=='missing':
+                        require(digest is None,'fixture_should_be_missing')
+                    else:
+                        require(digest and digest!=CONTRACT['current_sha256'],'fixture_should_be_replaced')
+                        require(await page.evaluate("()=>V4_DELIVERY_CURRENT.metadata.revision==='a'.repeat(40)"),'replacement_revision')
+                    await select(front)
+                    await compose(front)
+                    await keypress(trigger)
+                    await unavailable(failure)
+                    await fit(failure)
+                await align(impact)
+                await capture('refused')
+                done()
+
+                stage('later_substitution_and_original_loss')
+                for failure in ('swapped','lost'):
+                    await load(NEG/failure)
+                    await expect(loc('#content')).to_be_visible()
+                    await select(front)
+                    await compose(front)
+                    await compare(front)
+                    await trigger.focus()
+                    await expect(trigger).to_be_focused()
+                    await expect(records).to_be_visible()
+                    old_work=await work.element_handle()
+                    old_panel=await panel.element_handle()
+                    require(await page.evaluate("""failure=>{
+                      if (failure==='lost') {
+                        delete globalThis.V4_DELIVERY_SNAPSHOT
+                        return !('V4_DELIVERY_SNAPSHOT' in globalThis)
+                      }
+                      const old=globalThis.V4_DELIVERY_CURRENT
+                      globalThis.V4_DELIVERY_CURRENT={...old,metadata:{...old.metadata,revision:'b'.repeat(40),
+                        sourceUrl:old.metadata.sourceUrl.replace(old.metadata.revision,'b'.repeat(40))}}
+                      return globalThis.V4_DELIVERY_CURRENT.metadata.revision==='b'.repeat(40)
+                    }""",failure),'failed_runtime_mutation')
+                    await page.keyboard.press('Enter')
+                    if failure=='swapped':
+                        await unavailable(failure)
+                    else:
+                        await expect(loc('#error')).to_be_focused()
+                        await expect(loc('#error')).to_contain_text('无法核实工作包快照')
+                        await expect(loc('#content')).to_be_hidden()
+                        await expect(loc('#content')).to_be_empty()
+                        await expect(loc('#revision-impact,#revision-panel,#revision-result,#impact-records,#work')).to_have_count(0)
+                        require(await old_work.evaluate("e=>e.hidden&&!e.hasAttribute('data-task')&&!e.childNodes.length"),'original_work_not_cleared')
+                        require(await old_panel.evaluate("""e=>!e.isConnected && e.hidden && !e.querySelector('#revision-result').childNodes.length &&
+                           [...e.querySelectorAll('textarea')].every(f=>f.value==='')"""),'lost_original_draft_retained')
+                        result['refusals'].append(failure)
+                    await old_panel.dispose()
+                    await old_work.dispose()
+                    await readonly()
+                    await fit(failure)
+                await capture('lost-original')
+
+                await cdp.detach()
+                done()
+
+            except BaseException:
+                try:
+                    result['failure_context'] = await asyncio.wait_for(page.evaluate('''() => ({
+                      active:document.activeElement?.id?.slice(0,100), viewport:[innerWidth,innerHeight],
+                      visible:document.body.innerText.slice(0,1300)})'''),timeout=2)
+                except Exception:
+                    result['failure_context']='unavailable'
+                raise
+            finally:
+                await context.close()
+                result['real_context_closed']=True
+
+            stage('isolated_model_conflicts_and_expiry')
+            require(result['real_context_closed'],'real_context_must_close_first')
+            isolated=await browser.new_context(service_workers='block',accept_downloads=False)
+            try:
+                isolated.set_default_timeout(6500)
+                sandbox=await isolated.new_page()
+                async def reject(route):
+                    await route.abort()
+                await isolated.route('**/*',reject)
+                isolated.on('request',lambda _:result['unexpected_requests'].append('model_request'))
+                isolated.on('page',lambda _:result.__setitem__('popup_count',result['popup_count']+1))
+                sandbox.on('download',lambda _:result.__setitem__('download_count',result['download_count']+1))
+                sandbox.on('pageerror',lambda exc:result['page_errors'].append(str(exc)[:768]))
+                sandbox.on('websocket',lambda _:result['unexpected_requests'].append('model_socket'))
+                require(sandbox.url=='about:blank','model_blank_page')
+                for name in ('management-model.js','management-proposal.js','management-reconcile.js'):
+                    data=(ASSETS/name).read_bytes()
+                    result['fixture_input_hashes'][(ASSETS/name).relative_to(ROOT).as_posix()]=sha(data)
+                    await sandbox.add_script_tag(content=data.decode('utf-8'))
+                observed=await sandbox.evaluate("""samples=>{
+                    if (document.body.childNodes.length || 'V4_DELIVERY_SNAPSHOT' in globalThis || 'V4_DELIVERY_CURRENT' in globalThis)
+                      throw new Error('project_context_present')
+                    const originalSnapshot=samples.original,
+                          data={taskId:'sample-0',goalContribution:'Sample goal',responsibilitySuggestion:'Sample review',acceptanceAdditions:['Sample condition']},
+                          proposal=V4ManagementProposal.createDraft(originalSnapshot,data),
+                          original=JSON.stringify([proposal,samples])
+                    const noAuthority={readOnly:true,status:'preview_only',submissionStatus:'not_submitted',registered:false,assigned:false,
+                                       accepted:false,executionAuthorized:false,authorityWritten:false,providerLive:false}
+                    return ['role','pause','expired'].map(label=>{
+                        const currentSnapshot=label==='expired'?originalSnapshot:samples[label]
+                        const now=label==='expired'?'2025-01-02T00:00:01Z':'2025-01-01T00:02:00Z'
+                        const report=V4ManagementReconcile.preview(proposal,{originalSnapshot,currentSnapshot,now})
+                        if (JSON.stringify([proposal,samples])!==original||Object.entries(noAuthority).some(([k,v])=>report[k]!==v)
+                            ||report.reasonCodes.length!==1||report.taskId!=='sample-0'||document.body.childNodes.length)
+                          throw new Error('fixture_mismatch_or_write')
+                        if (label==='expired'&&(report.proposedChanges!==null||report.drafts.markdown!==null||report.drafts.issue3!==null))
+                          throw new Error('stale_advice')
+                        const critical=Object.fromEntries(report.differences.filter(row=>row.critical).map(row=>[row.field,[row.before,row.current]]))
+                        return {label,outcome:report.outcome,code:report.reasonCodes[0],critical}
+                    })
+                }""",CONTRACT['samples'])
+                result['fixtures']=observed
+                require(observed==CONTRACT['fixtures'],'wrong_fixture_conflict')
+                require(sandbox.url=='about:blank' and not await isolated.cookies(),'model_not_isolated')
+            finally:
+                await isolated.close()
+                result['isolated_models_closed']=True
+            done()
+
+        finally:
+            await browser.close()
+            result['browser_closed']=True
+
+
+def negative_trees():
+    for failure in ('missing','replaced','lost','swapped'):
+        folder=NEG/failure
+        folder.mkdir()
+        for name in NAMES:
+            raw=(ASSETS/name).read_bytes()
+            if name=='delivery-current.js':
+                if failure=='missing':
+                    continue
+                if failure=='replaced':
+                    revision=CONTRACT['current_revision'].encode()
+                    require(raw.count(revision)==2,'snapshot_revision_and_link')
+                    raw=raw.replace(revision,b'a'*40)
+                    require(raw!=(ASSETS/name).read_bytes(),'negative_distinct')
+            with (folder/name).open('xb') as stream:
+                stream.write(raw)
+
+
+def main():
+    require(len(sys.argv)==2 and re.fullmatch('[0-9a-f]{64}',sys.argv[1]), 'fixed_manifest_pin')
+    pin = sys.argv[1]
+    require(os.getpid()==1 and os.getuid()==65534 and sys.platform=='linux', 'admitted_container_entry')
+    frozen(pin)
+    result = dict(format='v4-od14-impact-result/1', expected=CASES, passed=[], geometry={}, screenshots={},
+        assets_sha256={(ASSETS/n).relative_to(ROOT).as_posix():sha((ASSETS/n).read_bytes()) for n in NAMES},
+        attention_execution='NOT_RUN', real_context_closed=False, links_visited=False,
+        comparisons=[], cleared=[], refusals=[], unchanged=False, isolated_models_closed=False,
+        fixtures=[],fixture_input_hashes={},write_attempts=[],negative_cleanup=False, browser_closed=False, success=False, cleanup_confirmed=False,
+        input_hashes_unchanged=False, remaining_children_gone=False, provider_live=False, engineering_accepted=False,
+        original_host_volume_accessed=False, host_service_started=False, chromium_inner_sandbox_enabled=False,
+        unexpected_requests=[], page_errors=[], download_count=0, popup_count=0)
+    try:
+        NEG.mkdir(exist_ok=False)
+        try:
+            negative_trees()
+            asyncio.run(journey(result))
+        finally:
+            shutil.rmtree(NEG)
+            result['negative_cleanup']=not NEG.exists()
+        require(result['passed']==CASES and set(result['screenshots'])==set(IMAGES), 'incomplete_browser_cases')
+    except BaseException as error:
+        result.update(error_type=type(error).__name__,failure_stage=STAGE,
+                      bounded_error_message=str(error)[:4096],
+                      trace_frames=[dict(file=Path(f.filename).name,line=f.lineno,function=f.name)
+                                    for f in traceback.extract_tb(error.__traceback__)[-16:]])
+    finally:
+        deadline=time.monotonic()+3
+        while time.monotonic()<deadline:
+            try:
+                while os.waitpid(-1,os.WNOHANG)[0]:
+                    pass
+            except ChildProcessError:
+                pass
+            children=sorted(x.name for x in Path('/proc').iterdir() if x.name.isdecimal() and x.name!='1')
+            if not children:
+                break
+            time.sleep(.05)
+        result['remaining_children_gone']=not children
+        result['cleanup_confirmed']=result['browser_closed'] and result['negative_cleanup'] and not children
+        frozen(pin)
+        result['input_hashes_unchanged']=True
+        result['success']=(result['passed']==CASES and result['cleanup_confirmed']
+                           and not result['write_attempts'] and not result['unexpected_requests'] and not result['page_errors']
+                           and result['download_count']==result['popup_count']==0 and 'error_type' not in result)
+    raw=json.dumps(result,ensure_ascii=False,sort_keys=True,separators=(',',':'))
+    require(len(raw.encode())<=3*1024*1024, 'bounded_result')
+    print(raw,flush=True)
+    if not result['success']:
+        raise SystemExit(2)
+
+
+if __name__=='__main__':
+    main()
