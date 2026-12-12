@@ -8,26 +8,26 @@
   const encoded = JSON.stringify(snapshot);
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(encoded));
   const actual = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
-  if (actual !== 'eb3b7ae190f7419f72601a1b96d97b5b184d16974d29bea622e536fbe98596eb') return;
+  if (actual !== 'd23e64959163ae8c2559294334bb1f2a1bc7c1bb0c53f1102cdb32c21ee4681d') return;
   const {ledgerText, metadata} = JSON.parse(encoded);
   const model = V4Management.parseLedger(ledgerText, {...metadata, now:new Date().toISOString()});
   if (!model.valid || !model.readOnly || model.executionAuthorized || model.goal.assessment !== 'incomplete') return;
   const facts = V4DeliveryFacts.fromLedger(model);
   V4DeliveryFacts.render(byId('facts'),facts);
 
-  const summaries = {
-    'wp303-console-attention':['前端交付与验收','核对本版原型，分开真实项目与模拟操作。'],
-    'issue15-natural-delivery':['无人干预的连续交付','原 31 项已离线通过。仍需自然空闲唤醒、连续交付和实际额度恢复证据。'],
-    'wp302-stopped-observer':['停止旧写者','需验证所有写者已停止，才可进行真实接管。'],
-    'wp303-native-first-delivery':['真实 Worker 首单','旧站已退出 255，窗口已过。先查原节点与未决操作。'],
-    'wp303-linux-quality-prepare-case-runtime':['Linux 质量检查','核对原失败和纳秒时间戳，不能重试旧操作。']
-  };
+  const titles = new Map([
+    ['wp303-console-attention','前端交付与验收'],
+    ['issue15-natural-delivery','无人干预的连续交付'],
+    ['wp302-stopped-observer','停止旧写者'],
+    ['wp303-native-first-delivery','真实 Worker 首单'],
+    ['wp303-linux-quality-prepare-case-runtime','Linux 质量检查']
+  ]);
   const labels = {ready:'当时可推进',blocked:'受阻',done:'局部完成',unknown:'当前状态待核'};
   // Plain-language impact and follow-up for the pinned ledger slice above.
   const followup = {
     'wp303-console-attention':[
       '只读页面可继续修订。原三条缺证，不能据此验收真实交付。',
-      '核对六类数据判断，按修订版检查缺失和冲突提示，再独立复核。'],
+      '六类脱敏样本已核对。沿受阻工作包检查依赖、版本和证据，再独立复核。'],
     'issue15-natural-delivery':[
       '同一任务的增量无法证明两项真实依赖任务能连续交付。',
       '核对自然轮询、独立验收和后继记录。真实额度恢复需另取证，不主动耗尽额度。'],
@@ -47,49 +47,207 @@
     parent.append(node);
     return node;
   };
-  function row(parent,task,compact) {
-    const [title,description] = summaries[task.id] || [task.id,task.progress.milestone];
-    const details = add(parent,'details');
-    details.dataset.task = task.id;
-    const summary = add(details,'summary',title);
-    add(summary,'small',[task.wpId, task.owner, labels[task.status]].join(' · '));
+  const button = (parent,text,onClick) => {
+    const control = add(parent,'button',text);
+    control.type = 'button';
+    control.addEventListener('click',onClick);
+    return control;
+  };
+  const title = task => titles.get(task.id) || task.id;
+  const namedGap = new Map([
+    ['goal-task-loop','连续交付与自动续做'],
+    ['sealed-recovery','执行中断后的安全恢复'],
+    ['native-lite-delivery','双供应商原生交付'],
+    ['console-behavior','交付工作台行为']
+  ]);
+
+  // Identity is the task id within this exact ledger, never its WP number or checkpoint.
+  const tasks = new Map(model.tasks.map(t => [t.id,t]));
+  const work = byId('work');
+  const filter = byId('filter');
+  const trail = [];
+  let origin = null;
+  function clearWork() {
+    work.hidden = true;
+    work.replaceChildren();
+    delete work.dataset.task;
+    trail.length = 0;
+    origin = null;
+  }
+  function currentSource() {
+    // A different bundle needs a fresh integrity check. Never reuse its predecessor's view.
+    try {
+      if (globalThis.V4_DELIVERY_SNAPSHOT === snapshot && JSON.stringify(snapshot) === encoded) return true;
+    } catch { /* Treat unreadable data as unavailable. */ }
+    clearWork();
+    byId('content').hidden = true;
+    byId('content').replaceChildren();
+    byId('error').hidden = false;
+    byId('error').focus();
+    return false;
+  }
+  function matches(task) {
+    return filter.value === 'all' || (filter.value === 'open' ? task.status !== 'done' : task.status === filter.value);
+  }
+  function row(parent,task) {
+    const item = add(parent,'article');
+    item.dataset.task = task.id;
+    const open = button(item,undefined,() => {
+      if (!currentSource()) return;
+      clearWork();
+      origin = {parent,id:task.id,filter:filter.value};
+      showTask(task);
+    });
+    open.className = 'open-work';
+    open.setAttribute('aria-controls','work');
+    add(open,'small',[task.wpId,task.owner,labels[task.status]].join(' · '));
+    add(open,'b',title(task));
+    if (followup[task.id]) add(open,'span',followup[task.id][0]).className = 'impact';
+  }
+  function focusWork() {
+    if (!currentSource()) return;
+    byId('work-title').focus({preventScroll:true});
+    work.scrollIntoView({block:'start'});
+  }
+  function syncSelection() {
+    const task = tasks.get(work.dataset.task);
+    const note = byId('selection');
+    note.replaceChildren();
+    for (const control of document.querySelectorAll('.open-work')) {
+      if (control.parentElement.dataset.task === task?.id) control.setAttribute('aria-current','true');
+      else control.removeAttribute('aria-current');
+    }
+    if (!task) return;
+    const outside = !matches(task);
+    const message = outside ? '当前筛选未包含此项，仍保留详情。' : '已在当前列表中标记。';
+    byId('work-scope').textContent = message;
+    byId('work-reveal').hidden = !outside;
+    button(note,'↑ '+title(task),focusWork);
+    add(note,'span',message);
+  }
+  function closeWork() {
+    if (!currentSource()) return;
+    const start = origin;
+    clearWork();
+    filter.value = start.filter;
+    render();
+    const row = Array.from(start.parent.children).find(el => el.dataset.task === start.id);
+    (row?.querySelector('button') || start.parent.closest('section')).focus();
+  }
+  function evidenceList(parent,task) {
+    const area = add(parent,'div');
+    area.className = 'evidence';
+    const total = task.evidence.length;
+    add(area,'h3','工作包证据 · '+total+' 条引用');
+    add(area,'p',total ? '按原账本顺序列出。文件链接固定到账本版本，无法打开时按缺证处理。' : '未登记证据，验收结果未知。');
+    let previous;
+    if (total>4) {
+      previous = add(area,'details');
+      add(previous,'summary','另有 '+(total-4)+' 条较早引用，展开查看');
+    }
+    task.evidence.forEach((ref,i) => {
+      const a = add(i<total-4 ? previous : area,'a',ref.label);
+      a.href = ref.href;
+      a.rel = 'noreferrer';
+    });
+  }
+  function showTask(task) {
+    work.replaceChildren();
+    work.dataset.task = task.id;
+    const nav = add(work,'div');
+    nav.className = 'line';
+    const parent = trail[trail.length-1];
+    if (parent) {
+      button(nav,'← 返回 '+title(parent.task),() => {
+        if (!currentSource()) return;
+        trail.pop();
+        filter.value = parent.filter;
+        render();
+        showTask(parent.task);
+      }).id = 'work-back';
+    }
+    button(nav,origin.parent.id==='blocked'?'返回受阻交付':'返回工作包列表',closeWork).id = 'work-close';
+    add(work,'strong','工程资源池 / Lite Alpha · '+task.wpId+' · '+labels[task.status]);
+    const heading = add(work,'h2',title(task));
+    heading.id = 'work-title';
+    heading.tabIndex = -1;
+    add(work,'code',task.id).className = 'task-id';
+    add(work,'span').id = 'work-scope';
+    button(work,'在全部任务中显示',() => {
+      if (!currentSource()) return;
+      filter.value = 'all';
+      render();
+      byId('list').querySelector('[aria-current=true]').focus();
+    }).id = 'work-reveal';
+
+    const columns = add(work,'div');
+    columns.className = 'work-columns';
+    const plan = add(columns,'div');
+    const proof = add(columns,'div');
     const next = followup[task.id];
+    const action = add(plan,'div');
+    action.className = 'next-owner';
+    add(action,'b',(task.owner || '责任角色未知')+' · '+(task.status==='done'?'原任务记录':'下一步')).className = 'responsible';
     if (next) {
-      add(summary,'span',next[0]).className = 'impact';
-      add(details,'p',(task.owner || '责任角色未知')+'　·　'+next[1]).className = 'next-owner';
+      add(action,'p',next[0]);
+      add(action,'div',next[1]);
+    } else add(action,'p',task.nextAction || '未知');
+    add(plan,'h3','前置任务');
+    if (!task.dependencies.length) add(plan,'p','未登记直接依赖。仍须核对受阻原因及验收条件。');
+    for (const dep of task.dependencies) {
+      const target = tasks.get(dep.id);
+      if (!target) {
+        add(plan,'p','依赖记录缺失，状态未知。');
+        continue;
+      }
+      const go = button(plan,title(target)+' · '+labels[dep.status]+' →',() => {
+        if (!currentSource()) return;
+        trail.push({task,filter:filter.value});
+        showTask(target);
+      });
+      go.className = 'dependency';
+      go.dataset.id = dep.id;
     }
-    add(details,'p',description);
-    add(details,'b','原检查点 · 未决操作数量未知');
-    add(details,'code',task.progress.checkpoint);
-    add(details,'p','先只读核对原记录和回执，结果未知时不重试。');
-    if (task.blockedReason) {
-      add(details,'b','阻塞记录');
-      add(details,'p',task.blockedReason);
+    add(plan,'h3','关联的验收缺口');
+    const gaps = model.gaps.filter(gap => gap.taskIds.includes(task.id));
+    if (!gaps.length) add(plan,'p','未登记关联缺口，无法据此判定通过。');
+    for (const gap of gaps) {
+      const area = add(plan,'details');
+      area.dataset.id = gap.id;
+      area.className = 'gap';
+      const summary = add(area,'summary',namedGap.get(gap.id) || gap.id);
+      add(summary,'small',gap.criterion);
+      add(area,'b',(gap.owner || '责任角色未知')+' · 最小解除动作');
+      add(area,'p',gap.minimumUnblock || '未知').lang = 'en';
+      add(area,'b','下次复查条件');
+      add(area,'p',gap.nextCheck?.condition || '未知').lang = 'en';
+      if (gap.nextCheck?.notBefore) add(area,'time',gap.nextCheck.notBefore);
     }
-    add(details,'b','原账本中的下一步');
-    add(details,'p',task.nextAction);
-    if (compact) return;
-    add(details,'b','验收标准');
-    const criteria = add(details,'ul');
+    const record = add(plan,'details');
+    add(record,'summary','原始记录与下一步');
+    if (task.blockedReason) add(record,'p',task.blockedReason).lang = 'en';
+    add(record,'p',task.progress.milestone).lang = 'en';
+    const sourceAction = add(record,'p',task.nextAction || '未知');
+    sourceAction.className = 'next-action';
+    sourceAction.lang = 'en';
+
+    add(proof,'h3','任务检查点');
+    const sha = task.progress.checkpoint;
+    add(proof,'code',typeof sha==='string' && /^[0-9a-f]{40}$/.test(sha) ? sha : '未知').className = 'checkpoint';
+    add(proof,'p','未决操作记录数未知。先只读核对原检查点、日志及回执，未核清前不重试。');
+    add(proof,'h3','验收标准 · '+task.acceptance.length+' 项');
+    const criteria = add(proof,'ol');
+    criteria.className = 'acceptance';
+    criteria.lang = 'en';
     task.acceptance.forEach(line => add(criteria,'li',line));
-    add(details,'b','该版本的进展记录');
-    add(details,'p',task.progress.milestone);
-    if (task.dependencies.length) add(details,'p','依赖　'+task.dependencies.map(d => d.id).join('、'));
-    const links = task.evidence.slice(-4);
-    const clipped = links.length < task.evidence.length;
-    add(details,'b','证据引用 · 显示 '+links.length+' / '+task.evidence.length+
-      (clipped?'（仅列末尾四条，已截断）':''));
-    const refs = add(details,'ul');
-    for (const ref of links) {
-      const link = add(add(refs,'li'),'a',ref.label);
-      link.href = ref.href;
-      link.rel = 'noreferrer';
-    }
-    if (clipped) {
-      const all = add(details,'a','到原账本核对全部引用 ↗');
-      all.href = model.provenance.sourceUrl;
-      all.rel = 'noreferrer';
-    }
+    if (task.id==='wp303-console-attention') add(proof,'a','核对前端逐项结论与退回说明 ↓').href = '#inspection';
+    evidenceList(proof,task);
+    const ledger = add(work,'a','查看原账本 · '+metadata.revision);
+    ledger.href = model.provenance.sourceUrl;
+    ledger.rel = 'noreferrer';
+    work.hidden = false;
+    syncSelection();
+    focusWork();
   }
   // This ordered mapping only applies to the exact ledger bytes checked above.
   // Keep the reviewed subject distinct from the commit containing its report.
@@ -253,6 +411,7 @@
     return details;
   });
   function filterInspection() {
+    if (!currentSource()) return;
     const gaps = byId('gaps-only').checked;
     entries.forEach((entry,index) => { entry.hidden = gaps && index >= 3; });
     byId('inspection-count').textContent = gaps ? '显示原验收缺证的 3 项。其他项目仍有范围限制。' : '显示原验收 5 项与 OD-14 新增 3 项。';
@@ -263,19 +422,21 @@
   add(source,'b',model.provenance.freshness === 'stale' ? '快照已过期 · 仅可查历史' : '固定快照 · 无实时连接');
   add(source,'time','观察于 '+metadata.observedAt.slice(0,16).replace('T',' ')+' UTC').dateTime = metadata.observedAt;
   add(source,'code',metadata.revision);
-  const filter = byId('filter');
   const rows = model.tasks.slice().sort((a,b) => Number(b.declaredStatus==='ready')-Number(a.declaredStatus==='ready'));
   function render() {
-    const visible = rows.filter(t => filter.value === 'all' ||
-      (filter.value === 'open' ? t.status !== 'done' : t.status === filter.value));
+    if (!currentSource()) return;
+    const visible = rows.filter(matches);
     const list = byId('list');
     list.replaceChildren();
     byId('count').textContent = '显示 '+visible.length+' 条，原任务片段共 '+rows.length+' 条。';
-    visible.forEach(t => row(list,t,false));
+    visible.forEach(t => row(list,t));
+    syncSelection();
   }
   filter.addEventListener('change',render);
   render();
-  rows.filter(t => t.status === 'blocked').forEach(t => row(byId('blocked'),t,true));
+  rows.filter(t => t.status === 'blocked').forEach(t => row(byId('blocked'),t));
+  window.addEventListener('pageshow',currentSource);
+  if (!currentSource()) return;
   byId('error').hidden = true;
   byId('content').hidden = false;
 })().catch(() => {

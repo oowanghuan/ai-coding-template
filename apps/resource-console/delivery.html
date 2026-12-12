@@ -15,7 +15,7 @@
 <header><div><b>V4　交付工作台</b><span>原项目 · 只读快照</span></div></header>
 <main>
   <noscript>需要启用 JavaScript 才能核对随包快照。</noscript>
-  <p id="error" role="alert">无法核实工作包快照。请检查同一版本的交付文件。</p>
+  <p id="error" tabindex="-1" role="alert">无法核实工作包快照。请检查同一版本的交付文件。</p>
   <div id="content" hidden>
     <div id="source"></div>
     <section id="focus">
@@ -23,7 +23,8 @@
         <strong>WP-303　/　多供应商工程资源池</strong>
         <h1>原型已走查，真实首单仍受阻</h1>
         <p>该版账本中，前端可独立推进。原节点状态和操作结果尚未核清，无法确认真实执行条件。</p>
-        <div class="paths"><a class="primary" href="#tasks">查看责任与下一步 ↓</a>
+        <div class="paths"><a class="primary" href="#blocked">从受阻交付开始 ↓</a>
+          <a href="#tasks">查看工作包</a>
           <a href="#inspection">核对验收与退回说明</a></div>
       </div>
       <div class="result">
@@ -38,6 +39,7 @@
       <p>这是固定版本的工作包账本。未提供运行现场的数据保留为未知，不能据此判断当前可用性。</p>
       <div id="facts"></div>
     </section>
+    <section id="work" hidden aria-labelledby="work-title"></section>
     <div class="columns">
       <section id="tasks" tabindex="-1">
         <div class="line"><h2>工作包明细</h2><label>显示
@@ -46,16 +48,18 @@
             <option value="done">局部完成</option><option value="all">全部</option>
           </select></label>
         </div>
-        <p id="count" aria-live="polite"></p><div id="list"></div>
+        <p id="count" aria-live="polite"></p>
+        <div id="selection" aria-live="polite"></div>
+        <div id="list"></div>
       </section>
-      <section id="blocked"><h2>哪些交付受到影响？</h2><p>按原账本列出受阻工作，不随明细筛选变化。展开核对责任和复查条件。</p></section>
+      <section id="blocked" tabindex="-1"><h2>哪些交付受到影响？</h2><p>选择交付，查看对应工作包的依赖、检查点与验收缺口。此处保留全部受阻项。</p></section>
     </div>
     <section id="inspection" tabindex="-1" aria-labelledby="inspection-title">
       <div class="line">
-        <h2 id="inspection-title">交付物与验收标准</h2>
+        <h2 id="inspection-title">前端交付与验收标准</h2>
         <label><input type="checkbox" id="gaps-only"> 仅看原验收缺证项</label>
       </div>
-      <p>展开核对送审版本、标准原文和非作者结论。原 attention16 全部 NOT_RUN。原件链接依赖同版文件，打开失败时证据不可用。</p>
+      <p>仅对应 WP-303 前端交付与验收。原 attention16 全部 NOT_RUN。原件链接依赖同版文件，打开失败时证据不可用。</p>
       <div id="criteria"></div>
       <p id="inspection-count" role="status"></p>
       <div class="next"><b>验收依据 · 独立记录</b>

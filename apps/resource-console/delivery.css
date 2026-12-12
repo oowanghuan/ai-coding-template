@@ -23,7 +23,6 @@ select { font:inherit; background:white; padding:7px; border:1px solid #c4cce3; 
 details { border-top:1px solid #e4e8f1; padding:12px 0 }
 summary { padding:6px 0; font-weight:600; cursor:pointer }
 summary small { font-weight:400; display:block; color:#546481; padding-left:16px }
-#blocked summary { color:#894805 }
 details p,li { font-size:14px }
 li { margin-bottom:6px }
 ul { padding-left:20px }
@@ -78,7 +77,7 @@ ul { padding-left:20px }
 
 /* Work-package impact and observed facts share the original read-only page. */
 #conditions,.columns { margin-bottom:22px }
-#tasks { scroll-margin:12px }
+#tasks,#blocked,#work { scroll-margin:12px }
 .paths { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px }
 .result h2 { color:#233363 }
 .facts-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:16px 0 }
@@ -88,12 +87,11 @@ ul { padding-left:20px }
 .facts-grid dd { margin:3px 0 0; font-size:22px; font-weight:650 }
 .facts-grid small { display:block; font-size:13px; font-weight:400; color:#53627c }
 #facts details { padding-bottom:0 }
-#facts summary { color:#3644bf }
+#facts summary { color:#3644bf; margin-bottom:10px }
 #facts ul { display:flex; flex-wrap:wrap; list-style:none; padding:0; gap:6px }
 #facts li { padding:4px 9px; border:1px solid #dde2ef; border-radius:6px }
-.impact { display:block; margin:4px 0 0 16px; font-size:14px; font-weight:400; color:#344260 }
+.impact { display:block; margin-top:4px; font-size:14px; font-weight:400; color:#344260 }
 .next-owner { padding:13px 16px; background:#eef1ff; color:#263789; border-radius:8px }
-#list code,#blocked code { display:block; margin-top:4px; font-size:13px }
 #criteria .mapping summary { margin-bottom:6px }
 @media(max-width:960px) {
   .facts-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
@@ -102,4 +100,41 @@ ul { padding-left:20px }
   .facts-grid div { padding:9px }
   .facts-grid dd { font-size:18px }
   .facts-grid dt,.facts-grid small { font-size:13px }
+}
+
+/* One selected work package, independent of the list filter. */
+button { cursor:pointer; color:#3644bf; font:inherit; text-align:left; overflow-wrap:anywhere;
+  background:white; border:1px solid #d9def1; border-radius:9px; padding:9px 12px; max-width:100% }
+button:hover { border-color:#7985ed; background:#f4f6ff }
+article + article { margin-top:10px }
+.open-work { display:block; width:100%; padding:13px 42px 13px 16px; position:relative }
+.open-work::after { content:'→'; position:absolute; top:15px; right:14px; font-size:18px }
+.open-work small { display:block; color:#53627c; font-size:13px }
+.open-work b { display:block; margin-top:3px }
+#blocked .open-work { background:#fffaf3; color:#814011; border-color:#efe2cf }
+#blocked .open-work:hover { border-color:#d59c66 }
+#blocked .open-work[aria-current],.open-work[aria-current] { background:#f1f3ff; border-color:#404edb; box-shadow:inset 4px 0 #404edb }
+#selection:not(:empty) { margin:0 0 16px; display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; font-size:14px }
+#work { margin-bottom:22px; border-top:4px solid #404edb }
+#work .line { margin-bottom:16px }
+#work-close { margin-left:auto }
+#work h2 { margin:4px 0; width:fit-content; font-size:22px }
+#work h3 { margin:16px 0 8px; font-size:16px }
+#work button,#work a { font-size:14px }
+#work-scope { margin-right:10px; font-size:14px; color:#53627c }
+#work .task-id,#work .checkpoint { display:block; margin:4px 0 8px; font-size:13px }
+#work .checkpoint { background:#f4f6fb; border-radius:8px; padding:10px }
+.work-columns { margin:18px 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px }
+.work-columns > div + div { border-left:1px solid #dde2ef; padding-left:26px }
+#work .work-columns h3:first-child { margin-top:0 }
+.work-columns p,.work-columns li { font-size:14px; color:#364260 }
+.work-columns details { padding:8px 0 }
+.work-columns summary { color:#3644bf; margin-bottom:6px }
+.dependency { display:block; width:100%; margin-bottom:10px }
+.acceptance { padding-left:22px; margin:8px 0 }
+.evidence a { display:block; margin:0; padding:6px 0 }
+@media(max-width:840px) {
+  .work-columns { grid-template-columns:minmax(0,1fr); gap:12px }
+  .work-columns > div + div { border:0; padding:0 }
+  #work-close { margin-left:0 }
 }
