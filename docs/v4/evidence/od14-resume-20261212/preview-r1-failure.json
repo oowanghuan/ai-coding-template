@@ -1,0 +1,45 @@
+{
+  "implementation": "d861bae5bd9860c874a18f8d6e90529b82c0ec8a",
+  "slot": "r1 author",
+  "started_at": "2026-12-12T13:04:25.608165+00:00",
+  "finished_at": "2026-12-12T13:04:36.928351+00:00",
+  "journal_sha256": "a6e43cff5f0208600156b0d6174ac5546badfc4327956ded9f007a5e82f05467",
+  "stdout_sha256": "edfe4e47932da225c6da918bd2f3686e7944b78a02f864bf953b3930d07ab7be",
+  "source_review_sha256": "755c4c63e84840adee2ce6402bfa44f7bfab5f8e58e0db4781b1a25c3df1d253",
+  "approval_sha256": "4b45f9f96a647938f9a242bc4cd1e4237f2321cc8856776e3994ff84e073dbf2",
+  "controller_sha256": "60340339f949906672dd236d9a2b36928f306fa79df30d9bc03f9ea1ff164f72",
+  "inputs_sha256": "e5cc9503a4c946f401e7ce45bfc47816225009ef1c3be402025fc9633733b8b7",
+  "harness_sha256": "5b006afe26f7c1aa898108446e145c4bf346750a95de10b21f36fdb49e46e52d",
+  "preflight": 39,
+  "passed": [
+    "fixed_source_historical_and_current_links",
+    "version_scoped_history_and_evidence",
+    "reject_and_compare_without_registration",
+    "mobile_order_and_narrow_preview"
+  ],
+  "failure_stage": "refuse_changed_binding_during_preview",
+  "last_action": "revision-preview",
+  "focus": "error",
+  "observation": "Locator expected to be focused\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_focused\" locator(\"#revision-preview\") with timeout 5000ms\n  - waiting for locator(\"#revision-preview\")\n\nAria snapshot:\n- banner: V4 交付工作台 原项目 · 只读快照\n- main:\n  - alert: 无法核实工作包快照。请检查同一版本的交付文件。",
+  "failure_context": {
+    "active": "error",
+    "viewport": [
+      390,
+      844
+    ],
+    "visible": "V4　交付工作台\n原项目 · 只读快照\n\n无法核实工作包快照。请检查同一版本的交付文件。"
+  },
+  "exit_code": 2,
+  "stopped_and_removed": true,
+  "independent": "NOT_RUN",
+  "diagnosis": "Focusing the preview control after source removal blurred the edited textarea. A change handler rejected the missing source and removed that control before the focus assertion. The intended Enter path was not reached. Retain all refusal assertions and set focus before source removal.",
+  "screenshots": {
+    "comparison": "90b97e85d1018ae21cbc353d30a190e65db6ab6ef9776a2d1d83d66146dc139b",
+    "desktop": "4ed6176d69d5654274f958d23ad932bc225dd89c062abe49c95d7362038baa22",
+    "implementation": "6657b034d68c35e8d3fd23dae3122001c5b7abb2e207fb0c661c58ae2c242d39",
+    "mobile-decisions": "bb3c5545aef9dd510141beef92de726d559d66220b09dffbd026fa07f236b0ad",
+    "mobile-version": "1162fae940adbed0c7013cd26d193e3bfe1faf4e32a9e335d821b8a1a2d2687d",
+    "narrow-preview": "06559dc578f72c15352b9b44386b4b2188cc82433472860b77c944ce19ee0f4d",
+    "requirement": "5f5ec6b375ffe95a1621b972e510428c01f5d41857608bbeee57acd8a1efcd9e"
+  }
+}
