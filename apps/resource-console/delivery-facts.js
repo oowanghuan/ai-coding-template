@@ -81,7 +81,7 @@
     stat('账本受阻记录',number(facts.blockerCount),'仅限该版已登记的工作包');
     stat('项目运行暂停',tri(facts.paused,'已暂停','记录为未暂停'),'与本批次调度开关分开核对');
     stat('项目预算',facts.budget==='exhausted'?'已耗尽':facts.budget==='available'?'记录为可用':'未知','不从续做次数推算费用');
-    stat('检查点未决操作',number(facts.unknownCount),'提交版本无法证明操作结果');
+    stat('检查点未决操作记录',number(facts.unknownCount),'提交版本无法证明操作结果');
     const panel = add(container,'details');
     add(panel,'summary','查看资源冲突、记录范围和复查办法');
     const counts = facts.blockerCount===null ? '阻塞数量未知' :
@@ -103,7 +103,8 @@
     const message = facts.conflict===true ? '可用标记与准入记录冲突，先核对原始状态。' :
       facts.conflict===false ? '所列三项未发现矛盾，不能据此执行。' : '可用性冲突尚无法判定。';
     add(panel,'p',message+' 此页不派单。');
-    add(panel,'b','未决操作 · '+number(facts.unknownCount));
+    add(panel,'b','未决操作记录 · '+number(facts.unknownCount));
+    add(panel,'p','仅统计记录条数，内容和结果未核实。空列表不能证明所有操作均已结束。');
     add(panel,'p','Project Lead 先只读核对原检查点、操作日志和回执。未核清前不重试，不展示操作内容。');
   }
 
