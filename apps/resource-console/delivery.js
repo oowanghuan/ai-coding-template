@@ -8,16 +8,16 @@
   const encoded = JSON.stringify(snapshot);
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(encoded));
   const actual = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
-  if (actual !== '47140b04f3065a3ea72cc2c3b3b50bb8650c0d158300607d5be325a79b51fc09') return;
+  if (actual !== 'f63070f1ae705e6385953a78e709ae7e6d706694eb630f1cab09eb2e6eca9079') return;
   const {ledgerText, metadata} = JSON.parse(encoded);
   const model = V4Management.parseLedger(ledgerText, {...metadata, now:new Date().toISOString()});
   if (!model.valid || !model.readOnly || model.executionAuthorized || model.goal.assessment !== 'incomplete') return;
 
   const summaries = {
     'wp303-console-attention':['前端交付与验收','核对本版原型，分开真实项目与模拟操作。'],
-    'issue15-natural-delivery':['无人干预的连续交付','仍需自然空闲唤醒、连续交付和实际额度恢复证据。'],
+    'issue15-natural-delivery':['无人干预的连续交付','原 31 项已离线通过。仍需自然空闲唤醒、连续交付和实际额度恢复证据。'],
     'wp302-stopped-observer':['停止旧写者','需验证所有写者已停止，才可进行真实接管。'],
-    'wp303-native-first-delivery':['真实 Worker 首单','先查原节点与未决操作，不重放过期请求。'],
+    'wp303-native-first-delivery':['真实 Worker 首单','旧站已退出 255，窗口已过。先查原节点与未决操作。'],
     'wp303-linux-quality-prepare-case-runtime':['Linux 质量检查','核对原失败和纳秒时间戳，不能重试旧操作。']
   };
   const labels = {ready:'当时可推进',blocked:'受阻',done:'局部完成',unknown:'当前状态待核'};
@@ -43,7 +43,7 @@
     add(details,'b','验收标准');
     const criteria = add(details,'ul');
     task.acceptance.forEach(line => add(criteria,'li',line));
-    add(details,'b','当前记录');
+    add(details,'b','该版本的进展记录');
     add(details,'p',task.progress.milestone);
     add(details,'code',task.progress.checkpoint);
     if (task.dependencies.length) add(details,'p','依赖　'+task.dependencies.map(d => d.id).join('、'));
