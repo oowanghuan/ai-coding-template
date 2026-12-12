@@ -203,7 +203,7 @@ const screens={
  revision:()=>flow('修订工作包 A',card('独立检查意见',`<div class="notice alert">${clean(d.reason)}</div>
  ${diff(d.version>=2)}
  <label for="changes">修订后的补充内容</label><textarea id="changes" rows="4" maxlength="400">${clean(d.changes)}</textarea>
- ${actions(btn('resubmit','重新提交检查 '+icon('arrow'))}`)),
+ ${actions(btn('resubmit','重新提交检查 '+icon('arrow')))}`)),
  result:()=>flow('验收结果已回写',card('A　'+clean(d.goal),item('check','模拟验收通过 · '+version(),'周宁已核对修订 · 本地槽位已释放',tag('已写回','good'),'mint')+diff(true)+`<p>仅更新当前演示计划。实际用量和成本未知，没有合入或发布。</p>`+actions(btn('next','查看后继 B '+icon('arrow'))))),
  successor:()=>flow('推进下一步',card('B　更新发布说明',`<p>前置工作包 A 已验收。下一步由 Lead 指定责任人，核对发布说明的文件范围和执行额度。</p>${item('file','验收要求','引用 A 的${version()}，保留旧版内容，列出安装结果。')}${item('clock','尚未分派','未继承 A 的执行授权')}${actions(link('work','返回计划')+link('resources','查看资源'))}`)),
  resources:()=>heading('人员与资源')+`<div class="grid"><div class="stack">${card('本地文档组　·　共享额度',`<p>两个 Agent 共用 1 个槽位，剩余 ${d.stage>=2&&d.stage<6?0:1} 个。实际用量未知。</p>`+['文档助手','校对助手'].map((name,i)=>item('resources',name,'本地 0'+(i+1),d.stage>=2&&d.stage<6?(name===d.worker?tag('已占用'):tag('等待额度','gray')):tag('可用','good'))).join(''))}
