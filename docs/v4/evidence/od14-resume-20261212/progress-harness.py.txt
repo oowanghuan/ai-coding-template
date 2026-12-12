@@ -1,0 +1,562 @@
+"""Only the fixed outer container may load this offline Chromium walkthrough.
+
+Inspect fixed evidence directly from the work plan. No proposal is needed for history.
+Separate tmpfs copies isolate binding changes and time-based refusals.
+"""
+import asyncio
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import sys
+import time
+import traceback
+
+ROOT = Path('/input')
+ASSETS = ROOT / 'apps/resource-console'
+NEG = Path('/tmp/od14-progress-negatives')
+NAMES = ('delivery.html','delivery.css','delivery.js','delivery-snapshot.js','management-model.js','delivery-facts.js','management-proposal.js','delivery-preview.js','delivery-current.js','delivery-impact.js','management-reconcile.js','delivery-breakdown.js','delivery-assignment.js','delivery-progress.js','delivery-progress-records.js')
+CONTRACT = json.loads((ROOT / 'suite-contract.json').read_bytes())
+CASES = CONTRACT['browser_cases']
+IMAGES = CONTRACT['screenshots']
+STAGE = 'entry'
+
+
+def require(value, reason):
+    if not value:
+        raise AssertionError(reason)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def frozen(pin):
+    raw = (ROOT / 'input-manifest.json').read_bytes()
+    require(sha(raw) == pin, 'input_manifest_pin')
+    mapping = json.loads(raw)['sha256']
+    require(all(sha((ROOT / name).read_bytes()) == digest for name, digest in mapping.items()),
+            'input_bytes_changed')
+
+
+async def journey(result):
+    from playwright.async_api import async_playwright, expect
+
+    def stage(name):
+        global STAGE
+        require(name == CASES[len(result['passed'])], 'fixed_case_order')
+        STAGE = name
+        print(json.dumps(dict(format='v4-od14-progress-stage/1',stage=name)),flush=True)
+
+    def done():
+        require(not result['write_attempts'] and not result['unexpected_requests'] and not result['page_errors']
+                and result['download_count'] == result['popup_count'] == 0,
+                'page_errors_or_unexpected_effects')
+        result['passed'].append(STAGE)
+
+    async with async_playwright() as playwright:
+        browser = await playwright.chromium.launch(headless=True, chromium_sandbox=False, timeout=20000)
+        try:
+            result['browser_version'] = browser.version
+            require(browser.version == CONTRACT['chromium'], 'cached_chromium_version')
+            context = await browser.new_context(service_workers='block', accept_downloads=False,
+                viewport=dict(width=1440,height=960), locale='zh-CN', reduced_motion='reduce')
+            context.set_default_timeout(6500)
+            try:
+                page = await context.new_page()
+
+                # Allow only the reviewed page, its fourteen siblings and exact equivalents
+                # in four owned negative fixture trees. Links are never activated.
+                allowed = {}
+                for folder in (ASSETS, NEG/'absent', NEG/'expired', NEG/'lost', NEG/'swapped'):
+                    for f in NAMES:
+                        kind = {'html':'document','css':'stylesheet','js':'script'}[f.split('.')[-1]]
+                        allowed[(folder/f).as_uri()] = kind
+                def safe(q):
+                    return (q.url.rsplit('/',1)[0]==current and q.method=='GET' and q.url.split('#',1)[0] in allowed
+                            and allowed[q.url.split('#',1)[0]]==q.resource_type)
+                async def only_assets(route):
+                    if safe(route.request):
+                        await route.continue_()
+                    else:
+                        await route.abort()
+                def request(q):
+                    if not safe(q):
+                        result['unexpected_requests'].append(dict(method=q.method,type=q.resource_type,
+                                                                  scheme=q.url.split(':',1)[0][:32]))
+                    if q.method!='GET':
+                        result['write_attempts'].append(q.method)
+                await context.route('**/*',only_assets)
+                context.on('request',request)
+                context.on('page', lambda _: result.__setitem__('popup_count', result['popup_count'] + 1))
+                page.on('download', lambda _: result.__setitem__('download_count', result['download_count'] + 1))
+                page.on('pageerror', lambda exc: result['page_errors'].append(str(exc)[:768]))
+                page.on('websocket', lambda _: result['unexpected_requests'].append('websocket'))
+                loc = page.locator
+                cdp = await context.new_cdp_session(page)
+                await cdp.send('DOMStorage.enable')
+                for event in ('domStorageItemAdded','domStorageItemRemoved','domStorageItemUpdated','domStorageItemsCleared'):
+                    cdp.on('DOMStorage.'+event,lambda _,tag=event:result['write_attempts'].append(tag))
+                async def readonly():
+                    require(page.url==current+'/delivery.html','unexpected_navigation')
+                    await expect(loc('button:not(.open-work):not(.dependency):not(#work-back):not(#work-close):not(#work-reveal):not(#selection button):not(#gap-pick button[data-gap]):not(#revision-open):not(#revision-preview):not(#impact-open):not(#split-open):not(#split-next):not(#split-preview):not(#split-edit):not(#split-undo):not(#split-cancel):not(#assign-a):not(#assign-b):not(#assign-back):not(#assign-edit):not(#impact-back):not(#revision-cancel):not(#requirement button[data-version])')).to_have_count(0)
+                    await expect(loc('form,select:not(#revision-kind):not(#split-relation):not(#filter),textarea:not(#contribution):not(#suggestion):not(#criterion):not(#split-user):not(#split-a-output):not(#split-a-role):not(#split-a-check):not(#split-a-proof):not(#split-b-output):not(#split-b-role):not(#split-b-check):not(#split-b-proof),input:not(#gaps-only[type=checkbox]),[contenteditable=true],[download],iframe,object')).to_have_count(0)
+                    require(not result['write_attempts'], 'unexpected_write')
+                    require(await page.evaluate("()=>!localStorage.length&&!sessionStorage.length"),'nonempty_storage')
+                    require(not await context.cookies(),'cookie_present')
+                current = None
+                def observe_navigation(frame):
+                    if frame!=page.main_frame or frame.url!=current+'/delivery.html':
+                        result['links_visited']=True
+                        result['unexpected_requests'].append('unexpected_navigation')
+                page.on('framenavigated',observe_navigation)
+                async def load(folder):
+                    nonlocal current
+                    current=folder.as_uri()
+                    target=(folder/'delivery.html').as_uri()
+                    await page.goto(target,wait_until='load')
+                    require(page.url==target,'only_frozen_page')
+
+                async def fit(label):
+                    geometry = await asyncio.wait_for(page.evaluate("""async () => {
+                      await document.fonts.ready
+                      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+                      return {width:innerWidth, height:innerHeight, scroll:document.documentElement.scrollWidth,
+                              body:document.body.scrollWidth, visibleText:document.body.innerText.trim().length,
+                              dialogs:[...document.querySelectorAll('dialog[open]')].map(el=>{
+                                const r=el.getBoundingClientRect()
+                                return {left:r.left, right:r.right, scroll:el.scrollWidth, client:el.clientWidth}
+                              })}
+                    }"""), timeout=8)
+                    result['geometry'][label]=geometry
+                    require(geometry['visibleText']>=24, 'empty_screen_' + label)
+                    require(max(geometry['body'],geometry['scroll'])<=geometry['width']+1,
+                            'horizontal_overflow_' + label)
+                    require(all(d['left']>=-1 and d['right']<=geometry['width']+1 and d['scroll']<=d['client']+1
+                                for d in geometry['dialogs']), 'dialog_overflow_' + label)
+
+                async def capture(label):
+                    await fit(label)
+                    g = result['geometry'][label]
+                    require([g['width'],g['height']] == IMAGES[label], 'viewport_' + label)
+                    raw = await page.screenshot(type='jpeg',quality=74,animations='disabled',full_page=False)
+                    require(512<=len(raw)<=(340000 if g['width']==1440 else 145000), 'bounded_screenshot')
+                    require(sum(i['bytes'] for i in result['screenshots'].values())+len(raw)<=2130000,'aggregate_limit')
+                    result['screenshots'][label]=dict(viewport=IMAGES[label],bytes=len(raw),sha256=sha(raw),
+                                                      jpeg_base64=base64.b64encode(raw).decode('ascii'))
+
+                work=loc('#work')
+                async def keypress(node):
+                    result['last_action']=await node.evaluate("e=>e.id||e.textContent.trim().slice(0,55)")
+                    await expect(node).to_be_visible()
+                    await node.focus()
+                    await expect(node).to_be_focused()
+                    await page.keyboard.press('Enter')
+                async def align(node):
+                    await node.evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+                async def source_pair(expect_current=True):
+                    observed=await page.evaluate("""async () => {
+                        async function read(obj){
+                            if(!obj) return null
+                            const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(obj)))
+                            return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')
+                        }
+                        return [await read(globalThis.V4_DELIVERY_SNAPSHOT),await read(globalThis.V4_DELIVERY_CURRENT)]
+                    }""")
+                    require(observed[0]==CONTRACT['snapshot_sha256'],'source_mutated')
+                    if expect_current:
+                        require(observed[1]==CONTRACT['current_sha256'],'later_mutated')
+                    await readonly()
+                    return observed[1]
+                front,native=(CONTRACT['keys'][k] for k in ('console','native'))
+                select=loc('#filter')
+                progress=loc('#progress')
+                history=loc('#progress-log')
+                sources=loc('#progress-sources')
+                def row(task):
+                    return loc(f'#decisions article[data-task="{task}"] > button.open-work')
+                def gap(name):
+                    return loc(f'#gap-pick button[data-gap="{name}"]')
+                async def digest():
+                    observed=await page.evaluate("""async ()=>{
+                        const value=globalThis.V4_DELIVERY_PROGRESS
+                        if (value===undefined) return null
+                        const bytes=new TextEncoder().encode(JSON.stringify(value))
+                        const hash=await crypto.subtle.digest('SHA-256',bytes)
+                        return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')
+                    }""")
+                    return observed
+                async def intact():
+                    await source_pair()
+                    require(await digest()==CONTRACT['progress_sha256'],'wrong_progress_object')
+                    require(not await loc('#progress button,#progress form,#progress [download],#progress input,#progress textarea,#progress select').count(),'unexpected_control')
+                async def open_page(folder):
+                    await load(folder)
+                    await expect(loc('#content')).to_be_visible()
+                    await expect(loc('#error')).to_be_hidden()
+                    await expect(loc('#source code')).to_have_text(CONTRACT['ledger_revision'])
+                    await expect(select).to_have_value('open')
+                    await expect(gap('all')).to_have_attribute('aria-pressed','true')
+                    await expect(progress).to_have_count(0)
+                    await expect(work).to_be_hidden()
+                    await intact()
+                async def plan_filter(name):
+                    await keypress(gap(name))
+                    await expect(gap(name)).to_have_attribute('aria-pressed','true')
+                    await expect(loc('#gap-pick [aria-pressed=true]')).to_have_count(1)
+                    ids=await loc('#decisions article[data-task]').evaluate_all("nodes=>nodes.map(e=>e.dataset.task)")
+                    require(ids==CONTRACT['groups'][name],'wrong_decisions_'+name)
+                    await readonly()
+                async def cues():
+                    await expect(loc('#decisions .progress-cue:visible')).to_have_count(2)
+                    for task in (front,native):
+                        cue=row(task).locator('.progress-cue')
+                        await expect(cue).to_be_visible()
+                        await expect(cue).to_contain_text(CONTRACT['reports'][task]['cue'],use_inner_text=True)
+                    for task in CONTRACT['other_tasks']:
+                        await expect(row(task).locator('.progress-cue')).to_have_count(0)
+                async def selected(task):
+                    await expect(work).to_be_visible()
+                    await expect(work).to_have_attribute('data-task',task)
+                    await expect(work.locator('.task-id')).to_have_text(task)
+                    await expect(loc('#revision-panel')).to_be_hidden()
+                    await expect(loc('#revision-result')).to_be_empty()
+                    await expect(loc('#revision-open')).to_be_visible()
+                    require(await work.evaluate('e=>[...e.querySelectorAll("textarea")].every(t=>t.value==="")'),'unexpected_draft')
+                    await expect(row(task)).to_have_attribute('aria-current','true')
+                    await intact()
+                async def enter(task):
+                    await keypress(row(task))
+                    await expect(loc('#work-title')).to_be_focused()
+                    await selected(task)
+                    if task not in (front,native):
+                        await expect(progress).to_have_count(0)
+                        await expect(loc('#progress-log,#progress-sources,.progress-step')).to_have_count(0)
+                        result['other_tasks'].append(task)
+                        return
+                    spec=CONTRACT['reports'][task]
+                    await expect(progress).to_be_visible()
+                    await expect(progress).to_have_attribute('data-task',task)
+                    await expect(progress).to_have_attribute('data-state',spec['state'])
+                    for part in ('outcome','gap','next','limits'):
+                        block=loc('#progress-'+part)
+                        await expect(block).to_be_visible()
+                        for token in spec[part]:
+                            await expect(block).to_contain_text(token,use_inner_text=True)
+                    await evidence_links(loc('#progress-outcome'),[spec['latest']],'latest')
+                    for block in (history,sources):
+                        await expect(block).to_be_visible()
+                        require(await block.evaluate('d=>d.tagName==="DETAILS"&&!d.open'),'expected_collapsed_details')
+                    await expect(progress.locator('.progress-step:visible')).to_have_count(0)
+                    await fit('panel-'+str(len(result['seen'])))
+                    layout=await progress.evaluate("""node=>{
+                        const revision=node.closest('#work').querySelector('.revision')
+                        const box=node.getBoundingClientRect(),other=revision.getBoundingClientRect()
+                        const gap=node.querySelector('#progress-gap').getBoundingClientRect()
+                        const next=node.querySelector('#progress-next').getBoundingClientRect()
+                        return {before:!!(node.compareDocumentPosition(revision)&Node.DOCUMENT_POSITION_FOLLOWING),
+                          responsive:innerWidth>800?(gap.right<=next.left+1 && Math.abs(gap.top-next.top)<2):gap.bottom<=next.top+1,
+                          stacked:box.bottom<=other.top+1,width:innerWidth,height:Math.ceil(box.height),
+                          inside:box.left>=-1&&box.right<=innerWidth+1&&node.scrollWidth<=node.clientWidth+1}
+                    }""")
+                    require(layout['responsive'] and layout['before'] and layout['stacked'] and layout['inside'],'bad_summary_order')
+                    result.setdefault('layouts',[]).append(layout)
+                    result['seen'].append([task,spec['state']])
+                async def evidence_links(block,expected,label):
+                    links=block.locator('a')
+                    actual=await links.evaluate_all("nodes=>nodes.map(n=>n.getAttribute('href'))")
+                    require(actual==expected,'wrong_links_'+label)
+                    await expect(block.locator('a:visible')).to_have_count(len(expected))
+                    await expect(block.locator('a[rel=noreferrer]')).to_have_count(len(expected))
+                    await expect(block.locator('a[download]')).to_have_count(0)
+                async def log(task):
+                    await keypress(history.locator(':scope > summary'))
+                    spec=CONTRACT['reports'][task]
+                    lines=history.locator('.progress-step[data-step]')
+                    await expect(lines).to_have_count(len(spec['steps']))
+                    for n,wanted in enumerate(spec['steps']):
+                        line=lines.nth(n)
+                        await expect(line).to_have_attribute('data-step',wanted['step'])
+                        await expect(line).to_be_visible()
+                        for token in wanted['tokens']:
+                            await expect(line).to_contain_text(token,use_inner_text=True)
+                        if 'time' in wanted:
+                            await expect(line.locator('time')).to_have_attribute('datetime',wanted['time'])
+                        await evidence_links(line,wanted['links'],wanted['step'])
+                    await fit('history-'+str(len(result['history'])))
+                    await intact()
+                    result['history'].append(task)
+                async def provenance(task):
+                    await keypress(sources.locator(':scope > summary'))
+                    for token in CONTRACT['source_tokens']+CONTRACT['reports'][task]['provenance']:
+                        await expect(sources).to_contain_text(token,use_inner_text=True)
+                    require(await sources.locator('time').evaluate_all("nodes=>nodes.map(n=>n.dateTime)")==CONTRACT['observations'],'wrong_dates')
+                    await evidence_links(sources,CONTRACT['source_links'],'sources')
+                    await fit('sources-'+str(len(result['sources'])))
+                    await intact()
+                    result['sources'].append(task)
+                async def close(task,mode,name):
+                    await keypress(loc('#work-close'))
+                    await expect(work).to_be_hidden()
+                    await expect(work).to_be_empty()
+                    await expect(progress).to_have_count(0)
+                    await expect(select).to_have_value(mode)
+                    await expect(gap(name)).to_have_attribute('aria-pressed','true')
+                    await expect(row(task)).to_be_focused()
+                    await expect(loc('button.open-work[aria-current=true]')).to_have_count(0)
+                    result['returned'].append([task,mode,name])
+                    await intact()
+                stage('direct_progress_and_revision_history')
+                await open_page(ASSETS)
+                result['ledger_revision'],result['current_revision']=await page.evaluate("()=>[V4_DELIVERY_SNAPSHOT.metadata.revision,V4_DELIVERY_CURRENT.metadata.revision]")
+                result['progress_sha256']=await digest()
+                await cues()
+                await plan_filter('console-behavior')
+                await cues()
+                await align(loc('#decisions'))
+                await capture('plan-cues')
+                await enter(front)
+                await align(work)
+                await capture('front-summary')
+                await log(front)
+                await align(history)
+                await capture('front-history')
+                await provenance(front)
+                done()
+
+                stage('independent_filters_and_cue_focus')
+                await select.select_option('done')
+                await expect(loc('#work-scope')).to_contain_text('当前筛选未包含此项')
+                await plan_filter('native-lite-delivery')
+                await expect(row(front)).to_have_count(0)
+                await expect(progress).to_have_attribute('data-task',front)
+                await expect(progress).to_have_attribute('data-state','verified')
+                await expect(history.locator('.progress-step:visible')).to_have_count(4)
+                await close(front,'open','console-behavior')
+                await enter(front)
+                await close(front,'open','console-behavior')
+                await select.select_option('blocked')
+                await plan_filter('native-lite-delivery')
+                await enter(native)
+                await log(native)
+                await align(progress)
+                await capture('native-blocked')
+                await provenance(native)
+                await plan_filter('all')
+                await select.select_option('all')
+                await selected(native)
+                await close(native,'blocked','native-lite-delivery')
+                done()
+
+                stage('switch_without_reusing_other_history')
+                await select.select_option('open')
+                await plan_filter('all')
+                await enter(front)
+                await enter(native)
+                await expect(loc('#progress-log [data-step=return],#progress-log [data-step=latest]')).to_have_count(0)
+                for task in CONTRACT['other_tasks']:
+                    await enter(task)
+                await enter(front)
+                await expect(loc('#progress-log [data-step=local],#progress-log [data-step=unresolved]')).to_have_count(0)
+                await close(front,'open','all')
+                done()
+
+                stage('mobile_scope_and_long_references')
+                await page.set_viewport_size(dict(width=390,height=844))
+                await cues()
+                await enter(front)
+                await align(progress)
+                await capture('mobile-front')
+                await log(front)
+                await align(history)
+                await capture('mobile-history')
+                await page.set_viewport_size(dict(width=320,height=760))
+                await provenance(front)
+                await align(sources)
+                await capture('narrow-sources')
+                await close(front,'open','all')
+                await enter(native)
+                await align(progress)
+                await capture('narrow-native')
+                await log(native)
+                await align(history)
+                await capture('narrow-blockers')
+                await provenance(native)
+                await close(native,'open','all')
+                result['unchanged']=True
+                done()
+
+                async def lose(failure,task):
+                    await open_page(NEG/failure)
+                    await enter(task)
+                    summary=history.locator(':scope > summary')
+                    await summary.focus()
+                    await expect(summary).to_be_focused()
+                    result['last_action']='invalidate-'+failure
+                    require(await page.evaluate("""failure=>{
+                        if (failure==='lost') {
+                            delete globalThis.V4_DELIVERY_SNAPSHOT
+                            return !('V4_DELIVERY_SNAPSHOT' in globalThis)
+                        }
+                        if (failure==='absent') {
+                            delete globalThis.V4_DELIVERY_PROGRESS
+                            return !('V4_DELIVERY_PROGRESS' in globalThis)
+                        }
+                        const old=globalThis.V4_DELIVERY_PROGRESS
+                        globalThis.V4_DELIVERY_PROGRESS={...old,subject:{...old.subject,revision:'b'.repeat(40)}}
+                        return globalThis.V4_DELIVERY_PROGRESS.subject.revision==='b'.repeat(40)
+                    }""",failure),'source_change_not_applied')
+                    await page.keyboard.press('Enter')
+                    if failure=='lost':
+                        await expect(loc('#error')).to_be_focused()
+                        await expect(loc('#content')).to_be_empty()
+                        await expect(loc('#content')).to_be_hidden()
+                        await expect(loc('#work,#progress,#progress-log,.progress-cue')).to_have_count(0)
+                    else:
+                        await expect(progress).to_have_attribute('data-state','unavailable')
+                        await expect(progress).to_contain_text('无法核实')
+                        await expect(progress.locator('a,.progress-step,#progress-log,#progress-sources,#progress-outcome,#progress-next')).to_have_count(0)
+                        for t in (front,native):
+                            cue=row(t).locator('.progress-cue')
+                            await expect(cue).to_contain_text('无法核实',use_inner_text=True)
+                            await expect(cue).not_to_contain_text(CONTRACT['reports'][t]['cue'])
+                        await expect(work).to_have_attribute('data-task',task)
+                        await expect(loc('#content')).to_be_visible()
+                        await source_pair()
+                        require(await digest()!=CONTRACT['progress_sha256'],'fixture_still_valid')
+                    await readonly()
+                    await fit(failure)
+                    result['refusals'].append(failure)
+
+                stage('history_removed_or_substituted')
+                await page.set_viewport_size(dict(width=390,height=844))
+                await lose('absent',front)
+                await lose('swapped',native)
+                done()
+
+                stage('lost_original_removes_work')
+                await lose('lost',front)
+                done()
+
+                stage('expired_history_only')
+                # Only this last disposable copy sees the advanced clock before load.
+                await page.add_init_script(script="""(()=>{
+                    const RealDate=Date
+                    const projected=RealDate.parse('"""+CONTRACT['current_observed']+"""')+86400001
+                    globalThis.Date=class extends RealDate {
+                        constructor(...args){super(...(args.length?args:[projected]))}
+                        static now(){return projected}
+                    }
+                })()""")
+                await open_page(NEG/'expired')
+                ages=await page.evaluate("()=>[V4_DELIVERY_SNAPSHOT,V4_DELIVERY_CURRENT].map(s=>Date.now()-Date.parse(s.metadata.observedAt))")
+                require(ages[0]>ages[1]==86400001,'clock_bound')
+                result['ages_ms']=ages
+                await expect(loc('#source')).to_contain_text('已过期',use_inner_text=True)
+                await cues()
+                await enter(front)
+                await log(front)
+                await provenance(front)
+                await keypress(loc('#revision-open'))
+                await loc('#revision-kind').select_option('new')
+                for name,value in (('contribution','核对历史来源'),('suggestion','由原责任方核对'),('criterion','来源失效后禁止提出新建议')):
+                    await loc('#'+name).fill(value)
+                await keypress(loc('#revision-preview'))
+                await expect(loc('#revision-error')).to_contain_text('已过期',use_inner_text=True)
+                await expect(loc('#revision-result')).to_be_hidden()
+                await expect(loc('#revision-result')).to_be_empty()
+                await expect(progress).to_have_attribute('data-state','verified')
+                await expect(history.locator('.progress-step:visible')).to_have_count(4)
+                await enter(native)
+                await log(native)
+                await provenance(native)
+                await intact()
+                result['expired']=True
+                await cdp.detach()
+                done()
+
+            except BaseException:
+                try:
+                    result['failure_context'] = await asyncio.wait_for(page.evaluate('''() => ({
+                      active:document.activeElement?.id?.slice(0,100), viewport:[innerWidth,innerHeight],
+                      visible:document.body.innerText.slice(0,1300)})'''),timeout=2)
+                except Exception:
+                    result['failure_context']='unavailable'
+                raise
+            finally:
+                await context.close()
+                result['real_context_closed']=True
+
+        finally:
+            await browser.close()
+            result['browser_closed']=True
+
+
+def negative_trees():
+    for failure in ('absent','expired','lost','swapped'):
+        folder=NEG/failure
+        folder.mkdir()
+        for name in NAMES:
+            raw=(ASSETS/name).read_bytes()
+            with (folder/name).open('xb') as stream:
+                stream.write(raw)
+
+
+def main():
+    require(len(sys.argv)==2 and re.fullmatch('[0-9a-f]{64}',sys.argv[1]), 'fixed_manifest_pin')
+    pin = sys.argv[1]
+    require(os.getpid()==1 and os.getuid()==65534 and sys.platform=='linux', 'admitted_container_entry')
+    frozen(pin)
+    result = dict(format='v4-od14-progress-result/1', expected=CASES, passed=[], geometry={}, screenshots={},
+        assets_sha256={(ASSETS/n).relative_to(ROOT).as_posix():sha((ASSETS/n).read_bytes()) for n in NAMES},
+        attention_execution='NOT_RUN', real_context_closed=False, links_visited=False,
+        seen=[],history=[],sources=[],other_tasks=[],returned=[],refusals=[],unchanged=False,
+        expired=False,write_attempts=[],negative_cleanup=False, browser_closed=False, success=False, cleanup_confirmed=False,
+        input_hashes_unchanged=False, remaining_children_gone=False, provider_live=False, engineering_accepted=False,
+        original_host_volume_accessed=False, host_service_started=False, chromium_inner_sandbox_enabled=False,
+        unexpected_requests=[], page_errors=[], download_count=0, popup_count=0)
+    try:
+        NEG.mkdir(exist_ok=False)
+        try:
+            negative_trees()
+            asyncio.run(journey(result))
+        finally:
+            shutil.rmtree(NEG)
+            result['negative_cleanup']=not NEG.exists()
+        require(result['passed']==CASES and set(result['screenshots'])==set(IMAGES), 'incomplete_browser_cases')
+    except BaseException as error:
+        result.update(error_type=type(error).__name__,failure_stage=STAGE,
+                      bounded_error_message=str(error)[:4096],
+                      trace_frames=[dict(file=Path(f.filename).name,line=f.lineno,function=f.name)
+                                    for f in traceback.extract_tb(error.__traceback__)[-16:]])
+    finally:
+        deadline=time.monotonic()+3
+        while time.monotonic()<deadline:
+            try:
+                while os.waitpid(-1,os.WNOHANG)[0]:
+                    pass
+            except ChildProcessError:
+                pass
+            children=sorted(x.name for x in Path('/proc').iterdir() if x.name.isdecimal() and x.name!='1')
+            if not children:
+                break
+            time.sleep(.05)
+        result['remaining_children_gone']=not children
+        result['cleanup_confirmed']=result['browser_closed'] and result['negative_cleanup'] and not children
+        frozen(pin)
+        result['input_hashes_unchanged']=True
+        result['success']=(result['passed']==CASES and result['cleanup_confirmed']
+                           and not result['write_attempts'] and not result['unexpected_requests'] and not result['page_errors']
+                           and result['download_count']==result['popup_count']==0 and 'error_type' not in result)
+    raw=json.dumps(result,ensure_ascii=False,sort_keys=True,separators=(',',':'))
+    require(len(raw.encode())<=3*1024*1024, 'bounded_result')
+    print(raw,flush=True)
+    if not result['success']:
+        raise SystemExit(2)
+
+
+if __name__=='__main__':
+    main()

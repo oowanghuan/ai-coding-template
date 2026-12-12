@@ -4,7 +4,18 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
-### 当前交付（2026-12-12 22:18 新加坡时间）
+### 当前交付（2026-12-12 22:35 新加坡时间）
+
+[交付计划](evidence/od14-resume-20261212/progress-plan-cues.jpg) · [前端进展](evidence/od14-resume-20261212/progress-front-summary.jpg) · [受阻首单](evidence/od14-resume-20261212/progress-native-blocked.jpg) · [走查步骤](../../apps/resource-console/README.md) · [非作者结论](evidence/od14-resume-20261212/progress-review.json)
+
+从[交付工作台](../../apps/resource-console/delivery.html)选「前端交付与验收」或「真实 Worker 首单」，直接查看最近的核实结果、原件和剩余缺口。
+前端保留初稿退回、修订及独立复核。首单本地 24 项检查通过，原 Ubuntu 及未知操作仍待核。
+历史记录按准确版本显示，不需要填写建议。真实人员、交期、费用和 Owner 签认未知。
+
+Project Lead 下一步从进展直达原始验收条款，逐项对照后续证据的适用范围和仍需核实的条件，再返回原任务。
+基于现有进展卡与原交付检查，预计下次有效续做后 30 分钟内提供源码检查点（新加坡时间，受会话与额度影响，独立复核另计）。
+
+### 上版分派前核对（2026-12-12 22:18 新加坡时间）
 
 [操作步骤](../../apps/resource-console/README.md) · [前端任务](evidence/od14-resume-20261212/assignment-front-a.jpg) · [受阻首单](evidence/od14-resume-20261212/assignment-blocked-b.jpg) · [窄屏证据](evidence/od14-resume-20261212/assignment-narrow-impact.jpg) · [非作者结论](evidence/od14-resume-20261212/assignment-review.json)
 
@@ -4712,6 +4723,22 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
 只核对临时建议与历史事实。保留四个受阻任务、原五项整体 BLOCK、旧 Store 缺证、attention16 全 NOT_RUN 及团队模拟边界。
 无真实资源可用性证明或 Owner 设计签认，无 Lite、S15 或 #15 放行。
 
+## 16.146 2026-12-12　WP-303 从项目计划核对真实进展
+
+[22:25 自然轮询](evidence/od14-resume-20261212/progress-pulse.json)读 345 条评论，无待办评审，计算出原前端工作包。
+线程忙时入队，未另行启动。22:25:38 收件（新加坡时间）。本次继续同一任务，不代表 #15 的两项依赖交付或额度恢复。
+
+实现 `b9b65c71dea7558b2fac9a82f0403d8c6e97ac98` 从交付计划或工作包列表直接显示结果、变化、缺口、责任人与原件。
+[版本映射](evidence/od14-resume-20261212/progress-sources.json)核对 11 个不同版本原件。保留原计划和两次观察时间，
+后续进展依据 `0cbaffee41657d11dc6c53795b618d6e1550e511`。过期仍可看历史，不能据此创建新建议。
+前端保留源码初审退回未执行、缺口误报修订及独立验证，单列后来分派前核对的只读结论。
+真实首单原检查点与 24 项本地规则验证分开。500ms 要求和原节点对账未完成，未知操作不重放。
+
+[源码核对](evidence/od14-resume-20261212/progress-source-review.json) · [双轮记录](evidence/od14-resume-20261212/progress-checks.json) · [独立结论](evidence/od14-resume-20261212/progress-review.json)。
+两轮各 39 项预检、7 组隔离 Chromium、37 次布局测量、6 次返回定位。9 对截图与原始浏览器输出字节一致。
+验证进展原件丢失和替换、原账本丢失、期限后历史仍可读。未访问外链。320px 来源标题的焦点框紧贴任务编号，下一版增加间距并复查。未确认真实执行人、资源、费用、交期或签认。
+原四个受阻任务、五项整体 BLOCK、旧 Store 缺口、attention16 全 NOT_RUN 和团队模拟边界保留。无 Lite、S15 或 #15 放行。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4968,7 +4995,7 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "OD-14 WP-303 next: make actual execution progress visible directly from the project plan and selected work package without entering a suggestion. Give the Owner one compact progress view with the last verified outcome, what changed, exact evidence, open acceptance gap and next responsible action. Trace the real front-end source return, correction and independent verification from existing records, contrasted with the blocked native first delivery where local checks do not prove Ubuntu execution. Preserve the selected task and return context, distinguish recorded observations from live claims, proposed work and simulation. Keep absent costs, resource bindings, dates and signatures unknown. Use reviewed fixed public evidence and preserve original observation times. Non-author exact source and isolated Chromium walkthrough on both tasks required. No registration, dispatch, execution, service, provider, persistence, download, website, historical attention16 or writes. Keep simulation, original gaps and Lite boundaries intact.",
+      "next_action": "OD-14 WP-303 next: connect actual progress to the delivery inspection and the next decision in one path. From the real front-end progress view let the Owner open the original unmet acceptance criteria, see what the later correction proves and what it leaves unverified, and return to the same task and plan. Use the original record and later independent evidence separately. For the native first delivery show the corresponding original unmet conditions, local scope and minimum evidence before reconsideration, never infer Ubuntu success. Keep historical verdicts, responsibility, proposed next action, Advisor scope and Owner decision distinct. Separate the focused progress sources heading from the task ID and check spacing at 320px. No new simulation or repetitive forms. Verify fixed sources independently and walk the actual paths and return in isolated Chromium. No real acceptance, return, registration, dispatch, execution, runtime service, provider, storage, downloads, website, historical attention16 or writes. Preserve observation times, original gaps, team simulation and Lite.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4979,10 +5006,10 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
         "OD-14 prototype: inspect goal, criteria, A and dependent B, assignment and delivery. Returning A must keep B waiting. Verify the revised version before writeback. Show B as eligible for planning without inheriting authority. Label simulations and snapshot operations and retain non-author browser results.",
         "OD-14 organization walkthrough: one goal, scope, cap and criteria through feature map and customer trial to a shared board and Gantt. Independent return of A blocks B while C progresses. Owner compares version, work and evidence, returns or accepts. Replan with unknowns and no inherited authority. Keep Lite unchanged."
       ],
-      "updated_at": "2026-12-12T14:18:04.630558+00:00",
+      "updated_at": "2026-12-12T14:35:08.427841+00:00",
       "progress": {
-        "checkpoint": "fe819378ce555c90304668b984e1aa3025753ad6",
-        "milestone": "Check either proposed output against the actual task role, gaps, prerequisites and missing evidence before assignment. Two independent roles walked the front-end task and the blocked native first delivery in isolated Chromium. No actual assignment, resource verification, live execution, authority or project acceptance.",
+        "checkpoint": "b9b65c71dea7558b2fac9a82f0403d8c6e97ac98",
+        "milestone": "The project plan and selected work package now open version-bound evidence of actual progress. The front-end return, correction, independent checks and later proposal inspection are distinct from the local native checks and unresolved Ubuntu delivery. No assignment, live access or project acceptance.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -5016,7 +5043,8 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
           "docs/v4/evidence/od14-resume-20261212/preview-review.json",
           "docs/v4/evidence/od14-resume-20261212/impact-review.json",
           "docs/v4/evidence/od14-resume-20261212/breakdown-review.json",
-          "docs/v4/evidence/od14-resume-20261212/assignment-review.json"
+          "docs/v4/evidence/od14-resume-20261212/assignment-review.json",
+          "docs/v4/evidence/od14-resume-20261212/progress-review.json"
         ]
       },
       "blocked_reason": ""
@@ -5736,7 +5764,7 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "6e68bca942420468fc66b0ee09ea5a5a9d8511fdc450fd0d2a99551d0b95a03a",
+    "task_basis_sha256": "218fb8e3365643b6bd076e3da377ae22080e1a0d3b8edac61e3ddfefac55922a",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5841,7 +5869,8 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
       "docs/v4/evidence/od14-resume-20261212/preview-review.json",
       "docs/v4/evidence/od14-resume-20261212/impact-review.json",
       "docs/v4/evidence/od14-resume-20261212/breakdown-review.json",
-      "docs/v4/evidence/od14-resume-20261212/assignment-review.json"
+      "docs/v4/evidence/od14-resume-20261212/assignment-review.json",
+      "docs/v4/evidence/od14-resume-20261212/progress-review.json"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -6012,13 +6041,14 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
           "docs/v4/evidence/od14-resume-20261212/preview-review.json",
           "docs/v4/evidence/od14-resume-20261212/impact-review.json",
           "docs/v4/evidence/od14-resume-20261212/breakdown-review.json",
-          "docs/v4/evidence/od14-resume-20261212/assignment-review.json"
+          "docs/v4/evidence/od14-resume-20261212/assignment-review.json",
+          "docs/v4/evidence/od14-resume-20261212/progress-review.json"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Connect the real project plan to a compact view of progress and remaining acceptance gaps. Reconcile evidence of a return, correction and independent review with the still-blocked native delivery. Preserve original Store gaps.",
+        "minimum_unblock": "Connect progress to the original inspection and next decision for both tasks. Distinguish verified corrections from missing Store, native execution and independent delivery evidence.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Independently verify exact published versions and walk both real tasks from the plan without drafting a suggestion. No live state or authority inferred.",
+          "condition": "Verify the selected criteria, exact historical scope and return to the same work package and plan in an independent browser walk. No real decision or grant.",
           "not_before": null
         },
         "task_ids": [

@@ -1,0 +1,773 @@
+{
+  "runs": {
+    "author": {
+      "role": "author",
+      "started_at": "2026-12-12T14:33:26.649203+00:00",
+      "finished_at": "2026-12-12T14:33:34.690526+00:00",
+      "controller_sha256": "f12c9c4ae019d0b582f9c292ad10b1c20cdcc3db08c954dc787c2760fc27c4e9",
+      "manifest_sha256": "8c93d37cbd950f8103b96f6c65c16a7188864afe7b8ef5fb7f64f6bf2e0d64be",
+      "preexecution_review_sha256": "e5427a55833d034286e9e10851999fbac68201fed363e10a799d66b0267b0a6e",
+      "source_commit": "b9b65c71dea7558b2fac9a82f0403d8c6e97ac98",
+      "state": "tests_observed",
+      "tests_passed": true,
+      "container_attach_exit_code": 0,
+      "cleanup_confirmed": true,
+      "stopped_observed": true,
+      "candidate_host_imported": false,
+      "journal_sha256": "cc28d365776bb0add152a10d81e3523e8adbbb514f1707b59b2d881c1e5ea699",
+      "stdout_sha256": "6542a2bdf2e502f88e8dafa6b57ba376b5b602f326051990878a07224f3a5527",
+      "preflight": 39,
+      "screenshots": {
+        "front-history": {
+          "bytes": 114112,
+          "sha256": "488dd98e47c342e7587762c7cbf39bc0338197fe99d2a59523dcca9ff0894d76",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "front-summary": {
+          "bytes": 97631,
+          "sha256": "10261793370e7ce82d59fe0c7cfaf545c63661103d3738226d229ea915e6c6d5",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "mobile-front": {
+          "bytes": 46829,
+          "sha256": "92046c5cd62ca7c41a41952015fd325518095506e3f10c9d384245b69fb84119",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "mobile-history": {
+          "bytes": 48590,
+          "sha256": "91526e81b04b6a183505851140bc7ef9e8b48100daafcb09503100a7a256fd3f",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "narrow-blockers": {
+          "bytes": 36652,
+          "sha256": "bbdae17f2d542fde83b315d6715cc3d37c577552fe0d552761309258af1c5489",
+          "viewport": [
+            320,
+            760
+          ]
+        },
+        "narrow-native": {
+          "bytes": 40331,
+          "sha256": "861f6793e645edf2aae7f7f9ab16d69135d28b0ef30e89d9993653919688ee49",
+          "viewport": [
+            320,
+            760
+          ]
+        },
+        "narrow-sources": {
+          "bytes": 37402,
+          "sha256": "ce0d555b163cbb397d87c36c64934b310b33fc03eca4c96cdabdb6384cf16b28",
+          "viewport": [
+            320,
+            760
+          ]
+        },
+        "native-blocked": {
+          "bytes": 120517,
+          "sha256": "4fed98c32b61e8135529e2515397ac59d47a7d4ccb6badcad1374d21c9ae868a",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "plan-cues": {
+          "bytes": 93337,
+          "sha256": "5e095588609006c1d2cac89fcfab5cfc5701bf772fc95e3ff275ce3098250331",
+          "viewport": [
+            1440,
+            960
+          ]
+        }
+      }
+    },
+    "independent": {
+      "role": "independent",
+      "started_at": "2026-12-12T14:33:53.886431+00:00",
+      "finished_at": "2026-12-12T14:33:59.256484+00:00",
+      "controller_sha256": "f12c9c4ae019d0b582f9c292ad10b1c20cdcc3db08c954dc787c2760fc27c4e9",
+      "manifest_sha256": "8c93d37cbd950f8103b96f6c65c16a7188864afe7b8ef5fb7f64f6bf2e0d64be",
+      "preexecution_review_sha256": "e5427a55833d034286e9e10851999fbac68201fed363e10a799d66b0267b0a6e",
+      "source_commit": "b9b65c71dea7558b2fac9a82f0403d8c6e97ac98",
+      "state": "tests_observed",
+      "tests_passed": true,
+      "container_attach_exit_code": 0,
+      "cleanup_confirmed": true,
+      "stopped_observed": true,
+      "candidate_host_imported": false,
+      "journal_sha256": "c15438c6a0915d16a6cf20de00af00d66a9dcd3efb0933182573f4bf44fdb4a9",
+      "stdout_sha256": "6542a2bdf2e502f88e8dafa6b57ba376b5b602f326051990878a07224f3a5527",
+      "preflight": 39,
+      "screenshots": {
+        "front-history": {
+          "bytes": 114112,
+          "sha256": "488dd98e47c342e7587762c7cbf39bc0338197fe99d2a59523dcca9ff0894d76",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "front-summary": {
+          "bytes": 97631,
+          "sha256": "10261793370e7ce82d59fe0c7cfaf545c63661103d3738226d229ea915e6c6d5",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "mobile-front": {
+          "bytes": 46829,
+          "sha256": "92046c5cd62ca7c41a41952015fd325518095506e3f10c9d384245b69fb84119",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "mobile-history": {
+          "bytes": 48590,
+          "sha256": "91526e81b04b6a183505851140bc7ef9e8b48100daafcb09503100a7a256fd3f",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "narrow-blockers": {
+          "bytes": 36652,
+          "sha256": "bbdae17f2d542fde83b315d6715cc3d37c577552fe0d552761309258af1c5489",
+          "viewport": [
+            320,
+            760
+          ]
+        },
+        "narrow-native": {
+          "bytes": 40331,
+          "sha256": "861f6793e645edf2aae7f7f9ab16d69135d28b0ef30e89d9993653919688ee49",
+          "viewport": [
+            320,
+            760
+          ]
+        },
+        "narrow-sources": {
+          "bytes": 37402,
+          "sha256": "ce0d555b163cbb397d87c36c64934b310b33fc03eca4c96cdabdb6384cf16b28",
+          "viewport": [
+            320,
+            760
+          ]
+        },
+        "native-blocked": {
+          "bytes": 120517,
+          "sha256": "4fed98c32b61e8135529e2515397ac59d47a7d4ccb6badcad1374d21c9ae868a",
+          "viewport": [
+            1440,
+            960
+          ]
+        },
+        "plan-cues": {
+          "bytes": 93337,
+          "sha256": "5e095588609006c1d2cac89fcfab5cfc5701bf772fc95e3ff275ce3098250331",
+          "viewport": [
+            1440,
+            960
+          ]
+        }
+      }
+    }
+  },
+  "shared_observations_except_images": {
+    "ages_ms": [
+      88165891,
+      86400001
+    ],
+    "assets_sha256": {
+      "apps/resource-console/delivery-assignment.js": "56cbcdb4b9efbae2664062869cd3454a9bf08cf70fd0f8fcc0dcbee7756c860b",
+      "apps/resource-console/delivery-breakdown.js": "ccb76f2b21fb01aac805d308d548dac757e067324577d66fe1c032bdd593e8c2",
+      "apps/resource-console/delivery-current.js": "3cc5643437f9728b54a1a80f75114853b6cddbc4ba6769c77ad28239a664cfec",
+      "apps/resource-console/delivery-facts.js": "d326e554414278a8716c8ec6bb103a2ba6332aa78056706eadcb9765e4266764",
+      "apps/resource-console/delivery-impact.js": "b8bc2131fe7354f575acee4abf33d9d622153e9e6a138c93e247b0c0cf169905",
+      "apps/resource-console/delivery-preview.js": "f01fbff2648928d962427ad61b9665c242b3e6f05b129a1408892909b2d8df9f",
+      "apps/resource-console/delivery-progress-records.js": "a6994a9d2caf463d4d89f7e6f52e8678104d866d7cecd8c760b508e0e80ed696",
+      "apps/resource-console/delivery-progress.js": "22b089e38daf4c97db26ff4e6766f9d9c76b1d572cac3c4d798179d0c00ff552",
+      "apps/resource-console/delivery-snapshot.js": "42d55e63a9e5bd65134271608796cd1806a45add601d4fbb7dad723fad4fbd71",
+      "apps/resource-console/delivery.css": "2c0943e8da0d9aceec5cad59b25644a06366bd7323acbc4ed873e08e4ef38c56",
+      "apps/resource-console/delivery.html": "823a611f2205c1f7366944d32314ecd175379a33428ec2ff4e469a8d845520d6",
+      "apps/resource-console/delivery.js": "8ef8f1808e7b754f3aea3a3fba8469764e8311da8f418f2cb3c0ec35950b5ea3",
+      "apps/resource-console/management-model.js": "8331e3d2bf60613b9b2ec9ef0f219c016c4b26d982d4650af77e148d3096f20a",
+      "apps/resource-console/management-proposal.js": "23c5e5f280c268edb69b7fd3ab84fa7417dba6b8fd2130ef2bd38125dee08797",
+      "apps/resource-console/management-reconcile.js": "69cb3bf0e50c2d26a1be12e4494d725057e1aa10475c37f1066cc7bffb39185b"
+    },
+    "attention_execution": "NOT_RUN",
+    "browser_closed": true,
+    "browser_version": "156.0.8078.4",
+    "chromium_inner_sandbox_enabled": false,
+    "cleanup_confirmed": true,
+    "current_revision": "1b3c16e7b14dc74b137c45874defd31b97f9e5f0",
+    "download_count": 0,
+    "engineering_accepted": false,
+    "expected": [
+      "direct_progress_and_revision_history",
+      "independent_filters_and_cue_focus",
+      "switch_without_reusing_other_history",
+      "mobile_scope_and_long_references",
+      "history_removed_or_substituted",
+      "lost_original_removes_work",
+      "expired_history_only"
+    ],
+    "expired": true,
+    "format": "v4-od14-progress-result/1",
+    "geometry": {
+      "absent": {
+        "body": 390,
+        "dialogs": [],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 4964,
+        "width": 390
+      },
+      "front-history": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 5709,
+        "width": 1440
+      },
+      "front-summary": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 5045,
+        "width": 1440
+      },
+      "history-0": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 5709,
+        "width": 1440
+      },
+      "history-1": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 3489,
+        "width": 1440
+      },
+      "history-2": {
+        "body": 390,
+        "dialogs": [],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 5852,
+        "width": 390
+      },
+      "history-3": {
+        "body": 320,
+        "dialogs": [],
+        "height": 760,
+        "scroll": 320,
+        "visibleText": 3925,
+        "width": 320
+      },
+      "history-4": {
+        "body": 390,
+        "dialogs": [],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 5856,
+        "width": 390
+      },
+      "history-5": {
+        "body": 390,
+        "dialogs": [],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 3928,
+        "width": 390
+      },
+      "lost": {
+        "body": 390,
+        "dialogs": [],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 44,
+        "width": 390
+      },
+      "mobile-front": {
+        "body": 390,
+        "dialogs": [],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 5181,
+        "width": 390
+      },
+      "mobile-history": {
+        "body": 390,
+        "dialogs": [],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 5852,
+        "width": 390
+      },
+      "narrow-blockers": {
+        "body": 320,
+        "dialogs": [],
+        "height": 760,
+        "scroll": 320,
+        "visibleText": 3925,
+        "width": 320
+      },
+      "narrow-native": {
+        "body": 320,
+        "dialogs": [],
+        "height": 760,
+        "scroll": 320,
+        "visibleText": 3735,
+        "width": 320
+      },
+      "narrow-sources": {
+        "body": 320,
+        "dialogs": [],
+        "height": 760,
+        "scroll": 320,
+        "visibleText": 6214,
+        "width": 320
+      },
+      "native-blocked": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 3489,
+        "width": 1440
+      },
+      "panel-0": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 5045,
+        "width": 1440
+      },
+      "panel-1": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 5045,
+        "width": 1440
+      },
+      "panel-10": {
+        "body": 390,
+        "dialogs": [],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 5181,
+        "width": 390
+      },
+      "panel-11": {
+        "body": 390,
+        "dialogs": [],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 5185,
+        "width": 390
+      },
+      "panel-12": {
+        "body": 390,
+        "dialogs": [],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 3738,
+        "width": 390
+      },
+      "panel-2": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 3301,
+        "width": 1440
+      },
+      "panel-3": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 5181,
+        "width": 1440
+      },
+      "panel-4": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 3735,
+        "width": 1440
+      },
+      "panel-5": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 5181,
+        "width": 1440
+      },
+      "panel-6": {
+        "body": 390,
+        "dialogs": [],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 5181,
+        "width": 390
+      },
+      "panel-7": {
+        "body": 320,
+        "dialogs": [],
+        "height": 760,
+        "scroll": 320,
+        "visibleText": 3735,
+        "width": 320
+      },
+      "panel-8": {
+        "body": 390,
+        "dialogs": [],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 5181,
+        "width": 390
+      },
+      "panel-9": {
+        "body": 390,
+        "dialogs": [],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 3735,
+        "width": 390
+      },
+      "plan-cues": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 2098,
+        "width": 1440
+      },
+      "sources-0": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 6071,
+        "width": 1440
+      },
+      "sources-1": {
+        "body": 1440,
+        "dialogs": [],
+        "height": 960,
+        "scroll": 1440,
+        "visibleText": 3855,
+        "width": 1440
+      },
+      "sources-2": {
+        "body": 320,
+        "dialogs": [],
+        "height": 760,
+        "scroll": 320,
+        "visibleText": 6214,
+        "width": 320
+      },
+      "sources-3": {
+        "body": 320,
+        "dialogs": [],
+        "height": 760,
+        "scroll": 320,
+        "visibleText": 4291,
+        "width": 320
+      },
+      "sources-4": {
+        "body": 390,
+        "dialogs": [],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 6218,
+        "width": 390
+      },
+      "sources-5": {
+        "body": 390,
+        "dialogs": [],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 4294,
+        "width": 390
+      },
+      "swapped": {
+        "body": 390,
+        "dialogs": [],
+        "height": 844,
+        "scroll": 390,
+        "visibleText": 3500,
+        "width": 390
+      }
+    },
+    "history": [
+      "wp303-console-attention",
+      "wp303-native-first-delivery",
+      "wp303-console-attention",
+      "wp303-native-first-delivery",
+      "wp303-console-attention",
+      "wp303-native-first-delivery"
+    ],
+    "host_service_started": false,
+    "input_hashes_unchanged": true,
+    "last_action": "查看计划观察时间和进展来源",
+    "layouts": [
+      {
+        "before": true,
+        "height": 322,
+        "inside": true,
+        "responsive": true,
+        "stacked": true,
+        "width": 1440
+      },
+      {
+        "before": true,
+        "height": 322,
+        "inside": true,
+        "responsive": true,
+        "stacked": true,
+        "width": 1440
+      },
+      {
+        "before": true,
+        "height": 345,
+        "inside": true,
+        "responsive": true,
+        "stacked": true,
+        "width": 1440
+      },
+      {
+        "before": true,
+        "height": 322,
+        "inside": true,
+        "responsive": true,
+        "stacked": true,
+        "width": 1440
+      },
+      {
+        "before": true,
+        "height": 345,
+        "inside": true,
+        "responsive": true,
+        "stacked": true,
+        "width": 1440
+      },
+      {
+        "before": true,
+        "height": 322,
+        "inside": true,
+        "responsive": true,
+        "stacked": true,
+        "width": 1440
+      },
+      {
+        "before": true,
+        "height": 524,
+        "inside": true,
+        "responsive": true,
+        "stacked": true,
+        "width": 390
+      },
+      {
+        "before": true,
+        "height": 646,
+        "inside": true,
+        "responsive": true,
+        "stacked": true,
+        "width": 320
+      },
+      {
+        "before": true,
+        "height": 524,
+        "inside": true,
+        "responsive": true,
+        "stacked": true,
+        "width": 390
+      },
+      {
+        "before": true,
+        "height": 524,
+        "inside": true,
+        "responsive": true,
+        "stacked": true,
+        "width": 390
+      },
+      {
+        "before": true,
+        "height": 524,
+        "inside": true,
+        "responsive": true,
+        "stacked": true,
+        "width": 390
+      },
+      {
+        "before": true,
+        "height": 524,
+        "inside": true,
+        "responsive": true,
+        "stacked": true,
+        "width": 390
+      },
+      {
+        "before": true,
+        "height": 524,
+        "inside": true,
+        "responsive": true,
+        "stacked": true,
+        "width": 390
+      }
+    ],
+    "ledger_revision": "b772ac53328d175486ff0c9da8f7bb6122fed9cd",
+    "links_visited": false,
+    "negative_cleanup": true,
+    "original_host_volume_accessed": false,
+    "other_tasks": [
+      "issue15-natural-delivery",
+      "wp302-stopped-observer",
+      "wp303-linux-quality-prepare-case-runtime"
+    ],
+    "page_errors": [],
+    "passed": [
+      "direct_progress_and_revision_history",
+      "independent_filters_and_cue_focus",
+      "switch_without_reusing_other_history",
+      "mobile_scope_and_long_references",
+      "history_removed_or_substituted",
+      "lost_original_removes_work",
+      "expired_history_only"
+    ],
+    "popup_count": 0,
+    "progress_sha256": "dc24914f173cf063da0f61ea435553def99c8a0db9ba6650f6392ea85904ead3",
+    "provider_live": false,
+    "real_context_closed": true,
+    "refusals": [
+      "absent",
+      "swapped",
+      "lost"
+    ],
+    "remaining_children_gone": true,
+    "returned": [
+      [
+        "wp303-console-attention",
+        "open",
+        "console-behavior"
+      ],
+      [
+        "wp303-console-attention",
+        "open",
+        "console-behavior"
+      ],
+      [
+        "wp303-native-first-delivery",
+        "blocked",
+        "native-lite-delivery"
+      ],
+      [
+        "wp303-console-attention",
+        "open",
+        "all"
+      ],
+      [
+        "wp303-console-attention",
+        "open",
+        "all"
+      ],
+      [
+        "wp303-native-first-delivery",
+        "open",
+        "all"
+      ]
+    ],
+    "seen": [
+      [
+        "wp303-console-attention",
+        "verified"
+      ],
+      [
+        "wp303-console-attention",
+        "verified"
+      ],
+      [
+        "wp303-native-first-delivery",
+        "blocked"
+      ],
+      [
+        "wp303-console-attention",
+        "verified"
+      ],
+      [
+        "wp303-native-first-delivery",
+        "blocked"
+      ],
+      [
+        "wp303-console-attention",
+        "verified"
+      ],
+      [
+        "wp303-console-attention",
+        "verified"
+      ],
+      [
+        "wp303-native-first-delivery",
+        "blocked"
+      ],
+      [
+        "wp303-console-attention",
+        "verified"
+      ],
+      [
+        "wp303-native-first-delivery",
+        "blocked"
+      ],
+      [
+        "wp303-console-attention",
+        "verified"
+      ],
+      [
+        "wp303-console-attention",
+        "verified"
+      ],
+      [
+        "wp303-native-first-delivery",
+        "blocked"
+      ]
+    ],
+    "sources": [
+      "wp303-console-attention",
+      "wp303-native-first-delivery",
+      "wp303-console-attention",
+      "wp303-native-first-delivery",
+      "wp303-console-attention",
+      "wp303-native-first-delivery"
+    ],
+    "success": true,
+    "unchanged": true,
+    "unexpected_requests": [],
+    "write_attempts": []
+  },
+  "nonidentical_images": []
+}

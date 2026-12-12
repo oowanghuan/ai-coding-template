@@ -462,3 +462,38 @@ r2 作者与非作者各通过 39 项预检、7 组 Chromium、16 处布局。�
 
 无真实认领、派工、远端探测、资源检测、授权变动或项目写回。没有执行旧 attention16。
 原五项整体 BLOCK、旧 Store 缺口、团队模拟、Owner 签认、Lite、S15 与 #15 验收边界均保留。
+
+## 从真实任务查看交付进展
+
+[走查步骤](../../../../apps/resource-console/README.md) · [证据映射](progress-sources.json) · [非作者结论](progress-review.json)
+
+从[交付计划](progress-plan-cues.jpg)或工作包列表选任务。进展卡在建议表单之前，先给结果、验收缺口和下一步。
+进入详情不需要输入或模拟。每项的证据仅限对应任务和原始版本。
+
+| 选中项 | 记录与限制 |
+|---|---|
+| [前端交付与验收](progress-front-summary.jpg) | 最近一项为分派前核对，`fe819378ce555c90304668b984e1aa3025753ad6`。两轮各 7 组、32 次布局测量，没有真实认领或派工 |
+| [退回与修订](progress-front-history.jpg) | [初稿](impact-initial-review.json) `84d62a2c4622c6f4f178546b5a44e539028abbf1` 将引用版本变化误判为缺口更新。REVISE，未执行 |
+| [修订验证](progress-mobile-history.jpg) | [修订](impact-source-review.json) `ed75cdfd9d88a891db671355f7d9f279ad53698f` 按缺口 ID 对照原始记录。[独立报告](impact-review.json)限两版影响和返回，各 7 组、14 处布局 |
+| [实际首单](progress-native-blocked.jpg) · [窄屏阻塞](progress-narrow-blockers.jpg) | `7bd975bfcb3c6955c5a88e8369d8074d08a8f87c` 记录 [24 项本地规则验证](../guardian-canary-sender-validation-20261208/RESULT.json)。两轮各 24 项通过，未运行真实守护进程或连接 Ubuntu。保留 500ms 失败和过期操作的未知效果 |
+| [窄屏首单](progress-narrow-native.jpg) · [来源](progress-narrow-sources.jpg) | 原首单检查点 `a05b71f8fd3ed4aea01f6d2dad49fb9e66fe9925` 属于更早的本地监听器修订。它不能证明首单真实执行 |
+
+原计划 `b772ac53328d175486ff0c9da8f7bb6122fed9cd` 和对照版 `1b3c16e7b14dc74b137c45874defd31b97f9e5f0`
+分别观察于 2026-12-12 20:57:33.183 与 21:26:59.073（新加坡时间）。
+后续证据取自 `0cbaffee41657d11dc6c53795b618d6e1550e511` 与可追溯原件，进展记录固定且有独立摘要。
+四份前端报告保留 UTC 评审时间，不推定实际开工、交期或当前运行状态。没有更新两次观察或延长期限。
+前端引用 29、30、33 条，原 8 条验收保持不变。首单均为 52 条引用和 4 条标准。
+
+[冻结原件](progress-source-manifest.json) · [源码复核](progress-source-review.json) · [输入](progress-input-manifest.json) · [检查约定](progress-contract.json) · [走查逻辑](progress-harness.py.txt) · [双轮记录](progress-checks.json)
+
+本轮实现 `b9b65c71dea7558b2fac9a82f0403d8c6e97ac98`。[手机进展](progress-mobile-front.jpg)与桌面使用同一来源。
+两轮各 39 项预检、7 组 Chromium、37 次布局测量。各观察 13 次进展卡，展开 6 次历史和 6 次来源，核对 6 次返回。
+另选 3 个未完成任务，确认没有继承上述进展。核对准确链接目标，不访问外链。
+两轮原始浏览器输出与 9 对截图字节一致，各 20 步日志均核过摘要，退出 0、观察停止并确认清理。
+使用禁网、只读、非特权容器，无宿主挂载与凭证。Chromium 内层沙盒关闭。
+
+在隔离副本内移除或替换进展记录，交互时清除历史结论，仍保留原计划。原计划来源丢失时关闭全部详情。
+将独立副本时间调至第二次观察后 24 小时零 1 毫秒，历史仍可查，创建提案被拒。没有改变任何实际时钟或授权。
+[自然轮询](progress-pulse.json)记录同一工作包的持续推进，未证明两项依赖交付或额度耗尽恢复。
+无实时执行、真实认领或签认。原五项整体 BLOCK、旧 Store 缺口、旧 16 项未测、Lite 和 #15 范围不变。
+已知排版问题见 [320px 来源截图](progress-narrow-sources.jpg)。展开标题的焦点框紧贴第一行任务编号，后继需增加间距。

@@ -1,12 +1,28 @@
 # V4 本地资源池页面
 
-2026-12-12 的 [OD-14 只读交付页](delivery.html)使用同一检出的十三份已核验文件。
+2026-12-12 的 [OD-14 只读交付页](delivery.html)使用同一检出的十五份已核验文件。
 保留 `delivery.html`、`delivery.css`、`delivery.js`、`delivery-preview.js`、`delivery-facts.js`、
 `delivery-snapshot.js`、`delivery-current.js`、`delivery-impact.js`、`delivery-breakdown.js`、
-`delivery-assignment.js`、`management-model.js`、`management-proposal.js` 和 `management-reconcile.js` 的原路径。
+`delivery-assignment.js`、`delivery-progress-records.js`、`delivery-progress.js`、
+`management-model.js`、`management-proposal.js` 和 `management-reconcile.js` 的原路径。
 使用隔离浏览器及已核验的文件包，旧托管服务已过期。数据摘要只检查固定内容，无法认证任意替换的脚本。
 原工作包与[分版证据](../../docs/v4/evidence/od14-resume-20261212/requirement-events.json)
 固定于 `b772ac53328d175486ff0c9da8f7bb6122fed9cd`。实际执行人、交期、投入、费用与 Owner 签认未知。
+
+## 从交付计划直接看进度
+
+1. 选「交付工作台行为」再点「前端交付与验收」。上方进展卡直接列出分派前核对的独立结果、未验收的原标准和下一位负责人。
+   展开「追溯源码退回、修订与独立验证」。逐条查看初稿退回、修订、两版影响走查以及后来分派前核对的证据。
+2. 点「返回交付计划」，选「双供应商原生交付」下的「真实 Worker 首单」。核对本地通过的 24 项与实际未解除的阻塞。
+   展开「核对本地验证范围与未解除的阻塞」查看原件。未连接 Ubuntu，未知操作不能重试。
+3. 从工作包列表选择同一任务也能直接看进度。切换列表筛选仍保留选中项，返回时恢复原筛选与焦点。
+   只有以上两项整理了这组进展。两版观察、后续报告和任务检查点见「查看计划观察时间和进展来源」。
+
+[这两项进度的原件与完整版本](../../docs/v4/evidence/od14-resume-20261212/progress-sources.json)固定于
+`0cbaffee41657d11dc6c53795b618d6e1550e511` 及其引用的以前版本。原计划保持原观察时间，超过建议预览期仍可看历史记录。
+[独立走查](../../docs/v4/evidence/od14-resume-20261212/progress-review.json)核对页面与链接目标，未访问外链。
+
+## 另行查看需求版本和试填计划建议
 
 1. 从「查看交付计划」进入「交付工作台行为」，打开「前端交付与验收」。核对「资源反查」与「原版演练」的差异。
    旧版说明 A 两次退回时 B 等待，新版比较单机离线和共享额度。没有真实接管。「另项 · 项目计划」对应同包的另一份成果。
