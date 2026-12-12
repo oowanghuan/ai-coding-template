@@ -4,7 +4,21 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
-### 当前交付（2026-12-12 18:31 新加坡时间）
+### 当前交付（2026-12-12 18:51 新加坡时间）
+
+[试用团队协作原型](prototype/team.html) · [走查步骤](prototype/TEAM.md) · [功能地图](evidence/od14-resume-20261212/team-map.jpg) · [看板与甘特](evidence/od14-resume-20261212/team-returned.jpg) · [Owner 版本对照](evidence/od14-resume-20261212/team-owner.jpg) · [非作者结论](evidence/od14-resume-20261212/team-review.json)
+
+用一个门店自提目标走完全程。试用预约后展开实施计划，分别认领 A 和 C。退回 A 时让 C 先交付，
+查看 B 如何等待。Owner 可检查差异并再退一次。修订版重新签认后，另行安排 B。
+这是可离线走查的虚构团队，显示模拟投入与条件交期。真实工期、费用和签认均未据此确定。
+GitHub 可直接看图，走查使用同版单文件。另见[真实项目快照](../../apps/resource-console/delivery.html)。
+
+本轮按 7650072478 先补上同一目标跨视图走查和独立验收节点。下一步由 Project Lead
+回到原工作包，把六类数据判断落实为实际任务受阻的原因、影响和下一责任动作，不将演示数据混入真实快照。
+基于现成投影、场景映射和隔离走查条件，预计在下次可用续做启动后 30 分钟内提交源码检查点
+（新加坡时间，依赖会话和额度可用）。独立执行另行核实。
+
+### 上版退回说明（2026-12-12 18:31 新加坡时间）
 
 [查看退回说明](../../apps/resource-console/delivery.html#inspection) · [第一项实图](evidence/od14-resume-20261212/return-handoff.jpg) · [手机](evidence/od14-resume-20261212/return-handoff-narrow.jpg) · [逐项取舍](evidence/od14-resume-20261212/return-mapping.json) · [独立结果](evidence/od14-resume-20261212/return-review.json)
 
@@ -4410,6 +4424,23 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
 原三项缺证未关闭，原 attention16 及替代回归均未执行。下一步由 Lead 在原 WP 内落实第一项数据修订。
 原任务片段一个可推进项、四项阻塞、二十七项局部完成。同一任务增量不能证明 #15 所需的两项依赖交付。
 
+## 16.135 2026-12-12：团队协作走查与三次限定结论
+
+18:40 新加坡时间原调度读取 326 条评论。[7650061126](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7650061126)
+的三份结论已逐一核对原请求、提交和两轮输入文件。下表只记录对应范围的限定 GO。
+
+| 请求 | 受审提交 | 范围 |
+|---|---|---|
+| [7649403873](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7649403873) | `b106e5c197a8f09a1a1bde049e76b651a5da96eb` | 固定只读页及两条时效更正 |
+| [7649608096](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7649608096) | `fc5dd1a64b9ac245360ecd5e083de2eb79b618c9` | 七条原标准与证据索引，未跨页执行 |
+| [7649994926](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7649994926) | `a5b59375537b8bad3d8b37368a031e446eafefcc` | 三份未发送的说明与设计取舍 |
+
+[7650072478](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7650072478) 指出原下一步只有字段检查，
+不能解释整支团队交期。按 OD-14 在原任务增加组织走查标准，交付
+`5f0307a7184ef8fddde9bcc9c22ab83ccb6da660`。[完整走查与限制](evidence/od14-resume-20261212/README.md#同一门店目标的跨团队走查)。
+两轮各 7 组 Chromium 通过。原五条整项 BLOCK、历史 attention16 NOT_RUN 和真实数据缺口继续保留。
+未新增 Lite 输入或确认，模拟团队不能证明 #15 的两项真实依赖交付。原片段一个可推进、四个阻塞、二十七个局部完成。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4666,7 +4697,7 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "OD-14 WP-303 next: implement the first correction from the read-only return. In the real work-package view show what prevents moving the delivery forward and which facts are unknown. Reuse the existing projection; preserve missing vs zero and conflicting availability, suppress private payloads, distinguish total from shown counts and expose safe follow-up for unknown checkpoints. Verify the six newly mapped data requirements with reviewed sanitized fixtures under A01 and an independent browser walk at the exact version. Keep actual data distinct from examples. No historical attention16 run, credentialed service, live provider, dispatch, storage, website or writes. Preserve unmet original acceptance gaps.",
+      "next_action": "OD-14 WP-303 next: implement the first correction from the read-only return. In the real work-package view show what prevents moving the delivery forward and which facts are unknown. Reuse the existing projection; preserve missing vs zero and conflicting availability, suppress private payloads, distinguish total from shown counts and expose safe follow-up for unknown checkpoints. Verify the six newly mapped data requirements with reviewed sanitized fixtures under A01 and an independent browser walk at the exact version. Keep actual data distinct from examples. No historical attention16 run, credentialed service, live provider, dispatch, storage, website or writes. Preserve unmet original acceptance gaps. Surface the impact and next responsible action in context on the real project view. Keep the organizational simulation separate. Then reconnect the result to the end-to-end management journey, preserving the reviewed team prototype and original Lite boundaries.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4674,12 +4705,13 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
         "Accurately sourced V4 goal-to-task/responsibility/acceptance/evidence/next-action view; no synthetic Store or task-count percentage presented as project completion",
         "Explicit missing/stale/conflict handling and original authority preserved; readonly view does not imply management write-loop or Alpha acceptance",
         "OD-14: from the original overview, identify the new usable result, exact artifact, minimal steps, expected observations, independent conclusion, unknown cost and next responsible checkpoint.",
-        "OD-14 prototype: inspect goal, criteria, A and dependent B, assignment and delivery. Returning A must keep B waiting. Verify the revised version before writeback. Show B as eligible for planning without inheriting authority. Label simulations and snapshot operations and retain non-author browser results."
+        "OD-14 prototype: inspect goal, criteria, A and dependent B, assignment and delivery. Returning A must keep B waiting. Verify the revised version before writeback. Show B as eligible for planning without inheriting authority. Label simulations and snapshot operations and retain non-author browser results.",
+        "OD-14 organization walkthrough: one goal, scope, cap and criteria through feature map and customer trial to a shared board and Gantt. Independent return of A blocks B while C progresses. Owner compares version, work and evidence, returns or accepts. Replan with unknowns and no inherited authority. Keep Lite unchanged."
       ],
-      "updated_at": "2026-12-12T10:31:10.771543+00:00",
+      "updated_at": "2026-12-12T10:51:04.244154+00:00",
       "progress": {
-        "checkpoint": "5e0c622ef9b7ad16afe5d52b98f9f7fef3a044f4",
-        "milestone": "Three unsent handoffs with exact affected version and next evidence. Mapped six projection and ten interaction cases by design relevance. Two isolated UI checks passed. Historical attention16 NOT_RUN; no actual return, assignment or full acceptance.",
+        "checkpoint": "5f0307a7184ef8fddde9bcc9c22ab83ccb6da660",
+        "milestone": "A single business goal across feature map, customer trial, board, Gantt, two returns, Owner review and rescheduling. Same 22 transitions observed by author and independent reviewer. Offline simulation only; data corrections and real flow still open.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -4703,7 +4735,8 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
           "docs/v4/evidence/od14-resume-20261212/README.md",
           "docs/v4/evidence/od14-resume-20261212/project-review.json",
           "docs/v4/evidence/od14-resume-20261212/inspection-review.json",
-          "docs/v4/evidence/od14-resume-20261212/return-review.json"
+          "docs/v4/evidence/od14-resume-20261212/return-review.json",
+          "docs/v4/evidence/od14-resume-20261212/team-review.json"
         ]
       },
       "blocked_reason": ""
@@ -5423,7 +5456,7 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "8f3cc5a8f189657d5bf97f4994cdd36852e837957faf171a42f36ed417ce3cd2",
+    "task_basis_sha256": "13f1138d08d67e4fb1423665f30f14e175cc81911dbf263d54116a7db40ea744",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5518,7 +5551,8 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
       "docs/v4/evidence/od14-resume-20261212/README.md",
       "docs/v4/evidence/od14-resume-20261212/project-review.json",
       "docs/v4/evidence/od14-resume-20261212/inspection-review.json",
-      "docs/v4/evidence/od14-resume-20261212/return-review.json"
+      "docs/v4/evidence/od14-resume-20261212/return-review.json",
+      "docs/v4/evidence/od14-resume-20261212/team-review.json"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -5679,7 +5713,8 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
           "docs/v4/evidence/od14-resume-20261212/README.md",
           "docs/v4/evidence/od14-resume-20261212/project-review.json",
           "docs/v4/evidence/od14-resume-20261212/inspection-review.json",
-          "docs/v4/evidence/od14-resume-20261212/return-review.json"
+          "docs/v4/evidence/od14-resume-20261212/return-review.json",
+          "docs/v4/evidence/od14-resume-20261212/team-review.json"
         ],
         "owner_role": "Project Lead",
         "minimum_unblock": "Implement the first missing-data correction on the real delivery path. Verify scope, disclosure limits and unknown facts against mapped data requirements without inferring live status.",
