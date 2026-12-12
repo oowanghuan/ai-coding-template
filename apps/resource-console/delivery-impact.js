@@ -67,18 +67,27 @@
     panel.tabIndex = -1;
     panel.setAttribute('role','region');
     panel.setAttribute('aria-label','新版影响与复核安排');
+    let discardPlan;
+    function clearPanel() {
+      discardPlan?.();
+      discardPlan = undefined;
+      panel.replaceChildren();
+    }
+
+    function latest() {
+      try { return assess(original,draft,later); } catch { return null; }
+    }
 
     function compare() {
       if (!open.isConnected || !active()) return;
-      panel.replaceChildren();
-      let changeSet;
-      try { changeSet = assess(original,draft,later); } catch { changeSet = null; }
+      clearPanel();
+      const changeSet = latest();
       panel.dataset.outcome = changeSet?.outcome || 'unverifiable';
       panel.dataset.change = changeSet?.change || 'unknown';
       const back = button(panel,'← 返回原建议',() => {
         if (!back.isConnected || !active()) return;
         panel.hidden = true;
-        panel.replaceChildren();
+        clearPanel();
         delete panel.dataset.outcome;
         delete panel.dataset.change;
         open.setAttribute('aria-expanded','false');
@@ -127,6 +136,19 @@
         };
         add(gate,'p','Project Lead 对照新版和现有阻塞，'+guidance[kind]);
         add(gate,'p','独立检查人按准确版本核对成果和补充标准。改变范围或授权需另由 Owner 决定。本页不派单。');
+        if (change!=='critical' && global.V4DeliveryBreakdown) {
+          // Re-check the draft, both original authorities and the frozen pair on each transition.
+          function valid() {
+            if (!active()) return false;
+            const fresh = latest();
+            if (fresh && fresh.change===change && fresh.task.id===id &&
+                fresh.view.provenance.revision===view.provenance.revision) return true;
+            compare();
+            return false;
+          }
+          discardPlan = V4DeliveryBreakdown.mount({panel,base,task,title:taskTitle(task),draft,kind,
+            before:model.provenance,after:view.provenance,valid,add,button});
+        }
         records(view,task,critical);
       }
       panel.hidden = false;
@@ -175,6 +197,7 @@
       const shared = group('shared','共用验收缺口');
       const inputs = view.tasks.filter(t => task.dependencies.some(d => d.id===t.id));
       const outputs = view.tasks.filter(t => t.dependencies.some(d => d.id===task.id));
+      if (!inputs.length && !outputs.length) list.classList.add('no-edges');
       for (const [cell,items] of [[before,inputs],[after,outputs]]) {
         if (!items.length) add(cell,'p','无登记');
         items.forEach(t => show(cell,t));
@@ -216,22 +239,26 @@
         add(cell,'code','观察时间 · '+ref.observedAt);
         add(cell,'code','更新记录 · '+t.updatedAt);
         add(cell,'code','检查点 · '+(t.progress.checkpoint || '未知'));
-        add(cell,'p',t.progress.milestone).lang = 'en';
         const evidence = t.evidence[t.evidence.length-1];
         if (evidence) {
           const anchor = add(cell,'a','末条证据 · '+evidence.label+' ↗');
           anchor.href = evidence.href;
           anchor.rel = 'noreferrer';
         }
-        if (t.blockedReason) add(cell,'p',t.blockedReason).lang = 'en';
-        add(cell,'b','原定下一步');
-        add(cell,'p',t.nextAction || '未知').lang = 'en';
-        add(cell,'b','验收标准');
-        const criteria = add(cell,'ol');
+        const text = add(cell,'details');
+        text.className = 'record-text';
+        add(text,'summary',label+' · 进度、下一步及 '+t.acceptance.length+' 项标准');
+        add(text,'p',t.progress.milestone).lang = 'en';
+        if (t.blockedReason) add(text,'p',t.blockedReason).lang = 'en';
+        add(text,'b','原定下一步').className = 'next-heading';
+        add(text,'p',t.nextAction || '未知').lang = 'en';
+        add(text,'b','验收标准');
+        const criteria = add(text,'ol');
         criteria.lang = 'en';
         t.acceptance.forEach(line => add(criteria,'li',line));
       }
     }
+    return clearPanel;
   }
 
   global.V4DeliveryImpact = Object.freeze({capture,attach});

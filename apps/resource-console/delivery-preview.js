@@ -71,8 +71,11 @@
     result.id = 'revision-result';
     result.tabIndex = -1;
     result.hidden = true;
+    let disposeImpact;
 
     function invalidate() {
+      disposeImpact?.();
+      disposeImpact = undefined;
       result.hidden = true;
       result.replaceChildren();
       error.textContent = '';
@@ -86,8 +89,9 @@
       open.hidden = false;
       open.setAttribute('aria-expanded','false');
     }
-    function edit() {
-      if (active()) invalidate();
+    function edit(event) {
+      // Nested breakdown fields edit a separate, provisional plan.
+      if ([kind,goal,role,check].includes(event.target) && active()) invalidate();
     }
     panel.addEventListener('input',edit);
     panel.addEventListener('change',edit);
@@ -142,8 +146,22 @@
       pair('责任分工',(original.ownerRole || '未知')+' · 执行人未知',proposed.responsibilitySuggestion);
       pair('验收条件','保留原 '+original.acceptance.length+' 项',proposed.acceptanceAdditions[0]);
       if (global.V4DeliveryImpact) {
-        V4DeliveryImpact.attach({result,draft,kind:kind.value,original:{ledgerText,metadata},
-          model,taskTitle,namedGap,later,active,add,button});
+        const originalKind = kind.value;
+        function validDraft() {
+          if (!active()) return false;
+          const age = Date.now()-Date.parse(metadata.observedAt);
+          const stale = !Number.isFinite(age) || age<0 || age>86400000;
+          if (!stale && kind.value===originalKind && goal.value.trim()===proposed.goalContribution &&
+              role.value.trim()===proposed.responsibilitySuggestion &&
+              check.value.trim()===proposed.acceptanceAdditions[0]) return true;
+          invalidate();
+          error.textContent = stale ? '原快照已过期或时间不可核实，无法继续拆解。' : '原建议已变化，请重新对照。';
+          error.tabIndex = -1;
+          error.focus();
+          return false;
+        }
+        disposeImpact = V4DeliveryImpact.attach({result,draft,kind:originalKind,original:{ledgerText,metadata},
+          model,taskTitle,namedGap,later,active:validDraft,add,button});
       } else {
         add(result,'p','无法核对新版影响。原建议仅供查看。');
       }
