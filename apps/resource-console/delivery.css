@@ -222,6 +222,27 @@ button:hover { border-color:#7985ed; background:#f4f6ff }
 #revision-result .preview-grid > div { background:white; border:1px solid #dde2ef }
 #revision-result strong { display:block; white-space:pre-wrap }
 #revision-result p:last-child { margin-bottom:0 }
+#impact-open { margin-bottom:12px; font-weight:600; border-color:#a8b6d7 }
+#revision-impact { background:white; border:1px solid #cad4ee; padding:18px;
+  border-radius:12px; scroll-margin:12px; margin-bottom:16px }
+#impact-back { padding:5px 10px; margin-bottom:12px }
+#impact-summary,#impact-gate { padding:14px 16px; background:#edf1ff; color:#243573; border-radius:8px }
+#impact-summary p,#impact-gate p { margin:5px 0; color:inherit }
+#impact-summary div { margin-top:5px; font-size:13px }
+#revision-impact[data-change=critical] #impact-summary { color:#7d3b0b; background:#fff1dc }
+#revision-result #impact-values > div:last-child { color:#164b41; border-color:#badfd8; background:#eaf8f5 }
+#impact-values p { color:inherit; white-space:pre-wrap }
+#impact-relations { margin:18px 0 }
+#impact-relations p { color:#354663 }
+#impact-relations .preview-grid { margin:10px 0 }
+#impact-relations .preview-grid p { margin:8px 0 2px }
+#impact-relations .preview-grid code { font-size:12px; margin:0 }
+#impact-shared span { font-size:12px; color:#764312; background:#fff1dc; padding:2px 6px; border-radius:6px }
+#impact-gate { background:#f4f6fb; color:#354566 }
+#impact-records { margin-top:12px }
+#impact-records .work-columns { gap:14px }
+#impact-records ol { padding-left:20px }
+#impact-records .work-columns p,#impact-records li { font-size:13px }
 #execution,#revision-result details { padding:10px 0 0 }
 #execution summary,#revision-result summary { color:#3345bd }
 #execution a { padding:4px 0; max-width:100% }
@@ -240,4 +261,6 @@ button:hover { border-color:#7985ed; background:#f4f6ff }
   .version-switch { gap:6px }
   .version-switch button { width:100% }
   .preview-grid > div,.observed { padding:10px 12px }
+  #revision-impact { padding:12px; margin-left:-10px; margin-right:-10px }
+  #impact-summary,#impact-gate { padding:10px }
 }

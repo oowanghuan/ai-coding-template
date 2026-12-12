@@ -8,7 +8,8 @@
     ['scope', ['范围变更', '说明拟改动的边界。由 Owner 裁定后才能调整约定。']]
   ]);
 
-  function mount({work,task,title,metadata,ledgerText,requirements,add,button,currentSource}) {
+  function mount({work,task,title,metadata,ledgerText,requirements,add,button,currentSource,
+                  later,model,taskTitle,namedGap}) {
     const area = add(work,'div');
     area.className = 'revision';
     const active = () => area.isConnected && work.dataset.task===task.id && currentSource();
@@ -24,7 +25,7 @@
     open.id = 'revision-open';
     open.setAttribute('aria-controls','revision-panel');
     open.setAttribute('aria-expanded','false');
-    add(bar,'span','只在本页对照。不会保存、分派或修改原计划。');
+    add(bar,'span','以原计划为基准，可对照新版。只在本页预览，未保存或分派。');
     const panel = add(area,'div');
     panel.id = 'revision-panel';
     panel.hidden = true;
@@ -140,6 +141,12 @@
       pair('目标贡献','未单列，具体贡献未知',proposed.goalContribution);
       pair('责任分工',(original.ownerRole || '未知')+' · 执行人未知',proposed.responsibilitySuggestion);
       pair('验收条件','保留原 '+original.acceptance.length+' 项',proposed.acceptanceAdditions[0]);
+      if (global.V4DeliveryImpact) {
+        V4DeliveryImpact.attach({result,draft,kind:kind.value,original:{ledgerText,metadata},
+          model,taskTitle,namedGap,later,active,add,button});
+      } else {
+        add(result,'p','无法核对新版影响。原建议仅供查看。');
+      }
       const scope = add(result,'details');
       add(scope,'summary','展开原任务安排和全部验收标准');
       add(scope,'p',original.nextAction || '原任务安排未知').lang = 'en';

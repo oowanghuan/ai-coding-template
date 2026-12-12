@@ -13,6 +13,8 @@
   const {ledgerText, metadata, requirements} = JSON.parse(encoded);
   const model = V4Management.parseLedger(ledgerText, {...metadata, now:new Date().toISOString()});
   if (!model.valid || !model.readOnly || model.executionAuthorized || model.goal.assessment !== 'incomplete') return;
+  // The original ledger remains usable even if the later comparison source is missing.
+  const later = await globalThis.V4DeliveryImpact?.capture(metadata);
   const facts = V4DeliveryFacts.fromLedger(model);
   V4DeliveryFacts.render(byId('facts'),facts);
 
@@ -217,7 +219,7 @@
 
     discardDraft = V4DeliveryPreview.mount({
       work, task, title:title(task), metadata, ledgerText, requirements,
-      add, button, currentSource
+      add, button, currentSource, later, model, taskTitle:title, namedGap
     });
 
     const columns = add(work,'div');
