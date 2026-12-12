@@ -1,0 +1,238 @@
+{
+  "implementation": {
+    "revision": "5e0c622ef9b7ad16afe5d52b98f9f7fef3a044f4",
+    "file": "apps/resource-console/delivery.js",
+    "sha256": "8aa2a119c891963de83fdfd7ecbe3b80946cf236e2616566725af4d93867a6ae"
+  },
+  "original_assertions": {
+    "revision": "6aa1242390647e38234489030a286eac87f91c53",
+    "file": "tests/console/attention_checks.js",
+    "sha256": "2e7965788e8b33b3feaf83044d5e67884a8f2c8bfdea7b80c5228f1105756cea"
+  },
+  "suite": {
+    "revision": "ec7b58230f99a8b1f12a764fb1db3b6d8ab460f6",
+    "file": "docs/v4/evidence/attention-validation-preparation-20261209/package/inputs/suite-contract.json",
+    "sha256": "4ae52dd917cd69f2157b47dd1feeaf50d6ed91707d24572809ce367852ef7740"
+  },
+  "gap_report": {
+    "revision": "663dabfffb5590bed9b8512835408dc03230a608",
+    "file": "docs/v4/evidence/console-acceptance-reconciliation-20261209/INDEPENDENT-REVIEW.json",
+    "sha256": "58c07d79d2dad9211bce8d754ef7d2b1786c6677f33654bbb22698c63ece8a1a"
+  },
+  "affected_submission": "6aa1242390647e38234489030a286eac87f91c53",
+  "coordinator": "Project Lead",
+  "assigned_implementer": null,
+  "correction_version": null,
+  "expected_completion": null,
+  "scope": "Design relevance for the fixed read-only page. Retain the requirement, replace the interaction, or defer until the missing feature exists. No original checks selected or run. No actual return.",
+  "cases": [
+    {
+      "number": 1,
+      "original": "missing fields retain unknown instead of clear states",
+      "group": "projection",
+      "criteria": [
+        1,
+        3
+      ],
+      "decision": "retain",
+      "name": "字段缺失",
+      "reason": "暂停、预算、一致性、阻塞和未决操作缺失时应显示未知，不能推断为零或已解除。",
+      "original_execution": "NOT_RUN"
+    },
+    {
+      "number": 2,
+      "original": "malformed source values remain unknown",
+      "group": "projection",
+      "criteria": [
+        1,
+        3
+      ],
+      "decision": "retain",
+      "name": "类型异常",
+      "reason": "类型错误和缺失一样不能证明安全。暂停、一致性和未决操作不做真假值转换。",
+      "original_execution": "NOT_RUN"
+    },
+    {
+      "number": 3,
+      "original": "object blockers keep explicit unknown without expanding private keys",
+      "group": "projection",
+      "criteria": [
+        1,
+        3
+      ],
+      "decision": "retain",
+      "name": "对象型阻塞",
+      "reason": "只呈现可核实的数量和未知提示。不得展开私有字段、凭据引用或原始诊断。",
+      "original_execution": "NOT_RUN"
+    },
+    {
+      "number": 4,
+      "original": "available status does not suppress contradictory resource records",
+      "group": "projection",
+      "criteria": [
+        1,
+        3
+      ],
+      "decision": "retain",
+      "name": "资源记录矛盾",
+      "reason": "可用标记不能抵消认证、授权或额度冲突。并列展示事实，不据此派单。",
+      "original_execution": "NOT_RUN"
+    },
+    {
+      "number": 5,
+      "original": "empty records are observations and nested lists are bounded",
+      "group": "projection",
+      "criteria": [
+        1,
+        3
+      ],
+      "decision": "replace",
+      "name": "长列表与总数",
+      "reason": "旧样例的 80 条记录、两类各限 20 条和关注列表限 50 条属于旧视图。新列表需分别标明总数、展示数与截断，空记录也不证明已解除。",
+      "original_execution": "NOT_RUN"
+    },
+    {
+      "number": 6,
+      "original": "checkpoint object payload stays hidden while count survives",
+      "group": "projection",
+      "criteria": [
+        1,
+        3
+      ],
+      "decision": "retain",
+      "name": "检查点未决操作",
+      "reason": "只展示可靠的数量。隐藏操作意图和对账内容，不能据此重试。",
+      "original_execution": "NOT_RUN"
+    },
+    {
+      "number": 7,
+      "original": "direct project and task attention facts appear after import",
+      "group": "interaction",
+      "criteria": [
+        2,
+        3
+      ],
+      "decision": "replace",
+      "name": "导入后显示问题",
+      "reason": "改查固定来源加载后的项目与任务摘要。预算、暂停和一致性必须有来源，仅露出安全的阻塞原因。",
+      "original_execution": "NOT_RUN"
+    },
+    {
+      "number": 8,
+      "original": "attention task and checkpoint entries open existing details",
+      "group": "interaction",
+      "criteria": [
+        2,
+        3
+      ],
+      "decision": "replace",
+      "name": "任务与检查点直达",
+      "reason": "改由工作包展开定位关联详情，核对版本和标识。未提供的检查点应标未知，不能跳到其他记录。",
+      "original_execution": "NOT_RUN"
+    },
+    {
+      "number": 9,
+      "original": "failed import retains attention alongside previous snapshot",
+      "group": "interaction",
+      "criteria": [
+        2,
+        3
+      ],
+      "decision": "inapplicable",
+      "name": "导入失败",
+      "reason": "本页无文件导入。以后开放导入时，失败应提示原因并保留上一次已核实快照。",
+      "original_execution": "NOT_RUN"
+    },
+    {
+      "number": 10,
+      "original": "replacement closes stale detail and exposes unknowns",
+      "group": "interaction",
+      "criteria": [
+        2,
+        3
+      ],
+      "decision": "replace",
+      "name": "更换版本",
+      "reason": "本页不在原位换包。改查打开缺失或被替换的快照时拒绝显示，不能沿用旧详情或授权。",
+      "original_execution": "NOT_RUN"
+    },
+    {
+      "number": 11,
+      "original": "full blocker detail remains consistent for missing",
+      "group": "interaction",
+      "criteria": [
+        2,
+        3
+      ],
+      "decision": "retain",
+      "name": "阻塞字段缺失",
+      "reason": "摘要和详情都应标为未知，不能显示零项。",
+      "original_execution": "NOT_RUN"
+    },
+    {
+      "number": 12,
+      "original": "full blocker detail remains consistent for wrong-type",
+      "group": "interaction",
+      "criteria": [
+        2,
+        3
+      ],
+      "decision": "retain",
+      "name": "阻塞字段类型错误",
+      "reason": "对象不能当成空列表。摘要和详情都应保留未知。",
+      "original_execution": "NOT_RUN"
+    },
+    {
+      "number": 13,
+      "original": "full blocker detail remains consistent for empty",
+      "group": "interaction",
+      "criteria": [
+        2,
+        3
+      ],
+      "decision": "retain",
+      "name": "阻塞列表为空",
+      "reason": "两处均应显示无记录，并说明没有记录不能证明无阻塞。",
+      "original_execution": "NOT_RUN"
+    },
+    {
+      "number": 14,
+      "original": "full blocker detail remains consistent for present",
+      "group": "interaction",
+      "criteria": [
+        2,
+        3
+      ],
+      "decision": "retain",
+      "name": "存在阻塞记录",
+      "reason": "摘要数量应与详情一致。详情只展示允许显示的原因，便于核对修订。",
+      "original_execution": "NOT_RUN"
+    },
+    {
+      "number": 15,
+      "original": "clear removes all attention facts and empty view does not grant",
+      "group": "interaction",
+      "criteria": [
+        2,
+        3
+      ],
+      "decision": "inapplicable",
+      "name": "清空工作区",
+      "reason": "固定快照没有清空入口。以后支持清空时，需同时移除旧摘要与详情，空态不得授予执行权。",
+      "original_execution": "NOT_RUN"
+    },
+    {
+      "number": 16,
+      "original": "demo is explicitly synthetic and old worker counts are retained",
+      "group": "interaction",
+      "criteria": [
+        2,
+        3
+      ],
+      "decision": "replace",
+      "name": "演示与真实来源",
+      "reason": "旧演示的 3 项关注和 1 个可用资源仅适用于原样例。改查模拟标识可见，模拟计数不进入真实工作包。",
+      "original_execution": "NOT_RUN"
+    }
+  ]
+}
