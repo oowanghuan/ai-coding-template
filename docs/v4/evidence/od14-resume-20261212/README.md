@@ -42,3 +42,27 @@ r3 修正一字符，语法检查通过。r3 作者六组浏览器步骤成功�
 无宿主挂载、非特权只读隔离容器运行。Chromium 内层沙盒停用，隔离依赖外层容器。
 原始命令、完整输入、stdout、stderr、各操作与清理记录保存在既有私有证据目录。
 未将候选装入带凭证的原轮询，未发布或合入。两项交付共享现有资源，单项真实用量和费用未知。
+
+## 后继自然观察与时效更正
+
+[17:40 的原轮询结果](successor.json)读到 320 条，已包含 [7649270878](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7649270878)。
+旧意见不再选中，未链接与无法分类队列均为空，绑定会话活跃，没有重复排队。本轮读取缓存与当前授权均匹配，Ready Set 仍有前端一项。
+此后前台读到 [7649316516](https://github.com/oowanghuan/ai-coding-template/issues/3#issuecomment-7649316516)，未为前台读取写 ACK。
+原型走查和对账候选的限定 GO 留在 083f091。管理页使用新账本，历史 31 项已离线通过及网站退出 255 均已在原字段校正。
+
+[真实只读入口](../../../../apps/resource-console/delivery.html)使用 `ef2536c9a8bc88744208e1cbdaae5bcfa54b73ab`
+原始工作包片段，浏览器侧比对固定数据对象摘要后交给既有 management-model.js。
+先看本轮交付和准确来源，再按未完成、受阻、局部完成、全部切换。应分别列出 5、4、27、32 项。
+展开受阻记录可查具体原因及下一步。验证包与配套原型的链接按仓库相对路径组织。
+此页独立于历史服务、未连接 Ubuntu，不认证被替换的可执行脚本，不能用作实际准入或当前额度证明。
+
+### 真实账本只读走查
+
+[桌面](project-desktop.jpg) · [手机](project-mobile.jpg) · [320px](project-narrow.jpg) · [错误状态](project-refused.jpg) · [两轮记录](project-checks.json) · [独立结果](project-review.json)
+
+页面为 `53bc38a5b7d76a4640fe489f3582dddc349ca9f2` 的 delivery.html、delivery.css、
+delivery-snapshot.js、delivery.js 和原 management-model.js。首个 ef191b9 快照因时效修订未运行。
+新包由外部固定控制器调用，沿用上文 Chromium 容器边界。两次各 39 项预检和 4 组交互检查通过，
+覆盖准确来源和两个本地链接、键盘与筛选、窄屏展开、缺失及更换版本时拒绝。
+两项更正文案均已展开实查，未观察到网络、存储写入、弹窗或下载。两个原始操作均已清理。
+只检查本地链接地址，未通过浏览器跳转到另一执行域。原型走查单独取证。

@@ -4,7 +4,18 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
-### 本版可走查的交付（2026-12-12 17:36 新加坡时间）
+### 当前交付（2026-12-12 17:45 新加坡时间）
+
+[打开真实只读交付页](../../apps/resource-console/delivery.html) · [桌面截图](evidence/od14-resume-20261212/project-desktop.jpg) · [手机截图](evidence/od14-resume-20261212/project-mobile.jpg) · [非作者结论](evidence/od14-resume-20261212/project-review.json)
+
+从上一版的独立模拟原型，新增实际 V4 工作包、责任、验收和解阻记录的固定投影。
+查看页首版本 ef2536c，切换筛选，展开原生首单检查旧站退出 255。页面不执行派单。
+原型另行打开。入口依赖本地同版文件，GitHub 可直接看截图。单项用量未知。
+原定 18:15 源码检查点已提前交付。下一步由 Lead 接入真实成果的逐条标准、证据与独立结论对照；
+依据已验证的只读解析与原始回执，计划在下次可用续做启动后 30 分钟内给出源码检查点（新加坡时间，触发依赖实际会话和额度）。
+原标准未覆盖的范围保持未知或待验，不能将检查链接当作验收通过。
+
+### 上版模拟交付（2026-12-12 17:36 新加坡时间）
 
 从 1634d35 的恢复记录到本版，新增可操作的**离线模拟原型**。
 [打开交互文件](prototype/index.html) · [走查步骤](prototype/README.md) · [桌面截图](evidence/od14-resume-20261212/desktop-home.jpg) · [移动截图](evidence/od14-resume-20261212/mobile-home.jpg) · [独立评审](evidence/od14-resume-20261212/ui-review.json)。
@@ -4347,6 +4358,14 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
 新加坡 17:40 自然周期对账 320 条、待处理 0、任务仍选出前端，活跃线程未重复入队。
 该周期在本条意见出现前，不作为首次无人干预启动。意见经前台读入，未补写通知 ACK。
 
+## 16.132 2026-12-12：OD-14 首个实际工作包只读视图
+
+实现 `53bc38a5b7d76a4640fe489f3582dddc349ca9f2`。固定来源 ef2536c，
+复用原 management-model 与原项目路径。[四组浏览器结果与限制](evidence/od14-resume-20261212/README.md)。
+非作者独立运行通过，验证 7649316516 两项更正。网络、真实授权、跨页面执行、本人签认和旧五条验收未据此通过。
+原 32 项保持 27 局部完成、4 阻塞、1 进行中。下一项在原前端任务内推进逐项交付检查。
+原站及旧槽保持停用。原轮询继续，无新增费用、权限、部署、合入或发布。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4603,7 +4622,7 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "Implement the first real read-only OD-14 project journey using the existing management snapshot projection, clear source/version and artifact links, separated from simulation. Consolidate duplicate entry and narrow navigation. Require independent review and exact offline browser tests before any execution. Keep attention16 NOT_RUN, expired site and unknown operations untouched.",
+      "next_action": "OD-14 next: add a version-bound delivery inspection to the read-only V4 workspace. For the actual OD14 submission, show each acceptance criterion with the original artifact, independent conclusion, limitations and remaining gap. Distinguish historical verdict, owner decision, and unavailable evidence. Use original records only. No write authority, no new PMO, no registry, provider or expired website. Require exact non-author review and isolated Chromium validation.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4613,10 +4632,10 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
         "OD-14: from the original overview, identify the new usable result, exact artifact, minimal steps, expected observations, independent conclusion, unknown cost and next responsible checkpoint.",
         "OD-14 prototype: inspect goal, criteria, A and dependent B, assignment and delivery. Returning A must keep B waiting. Verify the revised version before writeback. Show B as eligible for planning without inheriting authority. Label simulations and snapshot operations and retain non-author browser results."
       ],
-      "updated_at": "2026-12-12T09:36:46.080368+00:00",
+      "updated_at": "2026-12-12T09:45:10.573504+00:00",
       "progress": {
-        "checkpoint": "60da56b649c42d81d098e3c821ffb9ffc491a8b5",
-        "milestone": "OD-14 offline interaction delivered. Independent six-group Chromium review passed. R2 render failure and R3 outer exit 2 retained. No live acceptance.",
+        "checkpoint": "53bc38a5b7d76a4640fe489f3582dddc349ca9f2",
+        "milestone": "Dated read-only V4 delivery page and separate synthetic journey available. Four new Chromium groups and 39 preflight checks passed in both runs. Full acceptance and live work remain pending.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -4637,7 +4656,8 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
           "docs/v4/evidence/attention-validation-preparation-20261209/README.md",
           "docs/v4/PROJECT_LEAD_HANDOFF_20261209.md",
           "docs/v4/prototype/README.md",
-          "docs/v4/evidence/od14-resume-20261212/README.md"
+          "docs/v4/evidence/od14-resume-20261212/README.md",
+          "docs/v4/evidence/od14-resume-20261212/project-review.json"
         ]
       },
       "blocked_reason": ""
@@ -5357,7 +5377,7 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "2c3cfdd7f4a63b8a5cb627474a4a6a8a5bebfc7473f9d75a867c1b4b34277c65",
+    "task_basis_sha256": "94056614348df1c99170753d1dba2e6713a544690189ff8418f4b64fddc69bdf",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5449,7 +5469,8 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
       "docs/v4/evidence/console-acceptance-reconciliation-20261209/README.md",
       "docs/v4/evidence/attention-validation-preparation-20261209/README.md",
       "docs/v4/PROJECT_LEAD_HANDOFF_20261209.md",
-      "docs/v4/evidence/od14-resume-20261212/README.md"
+      "docs/v4/evidence/od14-resume-20261212/README.md",
+      "docs/v4/evidence/od14-resume-20261212/project-review.json"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -5607,13 +5628,14 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
           "docs/v4/evidence/console-acceptance-reconciliation-20261209/README.md",
           "docs/v4/evidence/attention-validation-preparation-20261209/README.md",
           "docs/v4/PROJECT_LEAD_HANDOFF_20261209.md",
-          "docs/v4/evidence/od14-resume-20261212/README.md"
+          "docs/v4/evidence/od14-resume-20261212/README.md",
+          "docs/v4/evidence/od14-resume-20261212/project-review.json"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Separate the existing versioned management projection from the simulated journey. Require actual independent browser and edge verification.",
+        "minimum_unblock": "Link each real criterion to a submitted version, evidence and scoped independent result. Explicitly keep missing evidence and the original attention16 acceptance gaps open.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "First read-only integration source and exact independent review. Existing attention16 remains NOT_RUN.",
+          "condition": "Criterion-level result projection reviewed on the original records; no reuse of simulated verdicts.",
           "not_before": null
         },
         "task_ids": [

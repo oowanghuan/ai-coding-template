@@ -1,6 +1,13 @@
 # V4 Project Lead 跨机器交接
 
-**当前恢复入口：2026-12-09 [同会话重启交接与完整前端重构要求](PROJECT_LEAD_HANDOFF_20261209.md)。**
+**2026-12-12 已恢复。** 先查[工作包 §0 和 §16 后续增量](V4_WORK_PACKAGES.md)、
+[本机恢复记录](evidence/od14-resume-20261212/README.md)和 [Issue #3](https://github.com/oowanghuan/ai-coding-template/issues/3)。
+Owner 已解除重启暂停。新会话在确认旧线程卸载后于原锁内接管，原轮询、通知、OD-10 续做已启用。
+17:25 新加坡时间自然投递并实际收到新意见，17:40 再次读取且无重复投递。再次中断须重新核对原生身份和在途操作。
+原网站已过期。当前可查看[只读交付页](../../apps/resource-console/delivery.html)与[独立的模拟流程](prototype/README.md)。
+旧 attention16 未运行，#15 目标对账修订仅离线验证。勿用后面的历史暂停状态覆盖新记录。
+
+**历史入口：2026-12-09 [同会话重启交接与完整前端重构要求](PROJECT_LEAD_HANDOFF_20261209.md)。**
 Owner要求当前工作收尾、完整前端功能/UI重构并重启后resume。原轮询已卸载，
 续做和通知开关暂时关闭；历史绑定/授权/预算保留。本页以下为旧日期快照，
 不要用其“最新”字样覆盖上述接续文档和后来的Issue/工作包事件。
