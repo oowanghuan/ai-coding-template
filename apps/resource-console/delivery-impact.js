@@ -41,7 +41,17 @@
     const changed = report.differences.filter(d => d.field.startsWith('task.'));
     const critical = report.differences.filter(d => d.critical);
     const change = critical.length || report.outcome==='conflict' ? 'critical' : changed.length ? 'task' : 'ledger';
-    return {change,view,task,changed,critical,outcome:report.outcome};
+    // Compare original ledger rows, never projected evidence URLs. Every blob
+    // link gets a new revision even when its gap and evidence paths are unchanged.
+    const goals = report.differences.find(d => d.field==='plan.goal_review');
+    const changedGaps = new Set();
+    if (goals) {
+      const before = new Map(goals.before.gaps.map(g => [g.id,JSON.stringify(g)]));
+      for (const row of goals.current.gaps) {
+        if (before.get(row.id)!==JSON.stringify(row)) changedGaps.add(row.id);
+      }
+    }
+    return {change,view,task,changed,critical,changedGaps,outcome:report.outcome};
   }
 
   function attach({result,draft,kind,original,model,taskTitle,namedGap,later,active,add,button}) {
@@ -106,7 +116,7 @@
         if (task.blockedReason) add(summary,'b','受阻状态保留，先核对解除条件。');
         add(summary,'div','建议未迁移，执行人、投入、成本和交期未知。两版均为历史快照。');
         renderValues(task);
-        renderRelations(task,view);
+        renderRelations(task,view,changeSet.changedGaps);
         const gate = add(panel,'div');
         gate.id = 'impact-gate';
         add(gate,'b','进入计划前，谁来核对？');
@@ -144,7 +154,7 @@
       add(proposed,'p','补充标准 · '+draft.proposed.acceptanceAdditions[0]);
     }
 
-    function renderRelations(task,view) {
+    function renderRelations(task,view,changedGaps) {
       const area = add(panel,'div');
       area.id = 'impact-relations';
       add(area,'b','新版中，哪些工作可能受影响？');
@@ -172,13 +182,14 @@
       const gaps = view.gaps.filter(g => g.taskIds.includes(task.id));
       if (!gaps.length) add(shared,'p','无登记');
       for (const gap of gaps) {
-        const previous = model.gaps.find(g => g.id===gap.id);
-        add(shared,'p',namedGap.get(gap.id) || gap.id);
-        add(shared,'code',gap.id);
-        if (JSON.stringify(gap)!==JSON.stringify(previous)) add(shared,'span','缺口记录有更新');
+        const group = add(shared,'div');
+        group.dataset.gap = gap.id;
+        add(group,'p',namedGap.get(gap.id) || gap.id);
+        add(group,'code',gap.id);
+        if (changedGaps.has(gap.id)) add(group,'span','缺口记录有更新');
         const peers = view.tasks.filter(t => t.id!==id && t.declaredStatus!=='done' && gap.taskIds.includes(t.id));
-        if (!peers.length) add(shared,'p','无其他未完成项');
-        peers.forEach(t => show(shared,t));
+        if (!peers.length) add(group,'p','无其他未完成项');
+        peers.forEach(t => show(group,t));
       }
       add(area,'p',(outputs.length ? '逐项检查下游交付是否需要重新验收。' : '未登记直接下游，仍须核对验收影响。')+
         '共用缺口只列其他未完成项，不增加依赖或改变排期。');
