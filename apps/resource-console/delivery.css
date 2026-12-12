@@ -199,6 +199,40 @@ button:hover { border-color:#7985ed; background:#f4f6ff }
   #plan .line a { font-size:14px }
 }
 
+/* Outcomes and their historical evidence precede any draft controls. */
+.progress-cue { display:block; font-weight:600; color:#3345bd }
+#progress { margin-top:14px; font-size:14px; border:1px solid #d7dfeb; border-radius:12px; overflow:hidden }
+#progress-outcome { display:flex; justify-content:space-between; align-items:center; gap:12px;
+  color:#114d41; background:#ebf8f3; padding:16px 20px }
+#progress[data-state=blocked] #progress-outcome { color:#754109; background:#fff4df }
+#progress[data-state=unavailable] { padding:14px; color:#733b13; background:#fff4df }
+#progress-outcome b { font-size:13px; font-weight:550 }
+#work #progress-outcome h3 { margin:3px 0; font-size:19px }
+#progress-outcome a { padding:8px 12px; margin:0; flex:none; color:inherit; text-decoration:none;
+  background:white; border:1px solid #d6dfe4; border-radius:8px; font-weight:600 }
+#progress-outcome a:hover { text-decoration:underline }
+.progress-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; padding:16px 20px 0 }
+.progress-columns > div + div { padding-left:20px; border-left:1px solid #dce4ee }
+.progress-columns b { display:block; color:#32458a; margin-bottom:4px }
+#progress-limits { margin:12px 20px; font-size:13px }
+#progress details { margin:0 20px; padding:5px 0 }
+#progress summary { color:#3547bb }
+.progress-step { position:relative; padding:8px 0 12px 18px; margin-left:5px; border-left:2px solid #d4dcf7 }
+.progress-step::before { content:""; position:absolute; left:-6px; top:14px; width:10px; height:10px;
+  background:#4c5ec7; border-radius:50% }
+.progress-step[data-step=return]::before,.progress-step[data-step=unresolved]::before { background:#b06519 }
+#progress details code,#progress time { display:block; font:13px/1.6 ui-monospace,monospace; color:#53627c }
+#progress details a { max-width:100%; margin:4px 12px 4px 0 }
+#progress-sources time { margin-bottom:8px }
+@media(max-width:800px) {
+  #progress-outcome { flex-direction:column; align-items:flex-start; gap:8px; padding:12px 14px }
+  .progress-columns { grid-template-columns:minmax(0,1fr); gap:12px; padding:12px 14px 0 }
+  .progress-columns > div + div { padding:0; border:none }
+  #progress-limits,#progress details { margin-left:14px; margin-right:14px }
+  #progress summary { padding:9px 0 }
+  #progress details a { margin-right:0; display:block; padding:6px 0 }
+}
+
 /* A temporary comparison and a separate history of the selected package. */
 .revision { margin:16px 0 }
 .revision-bar,.revision-kind,.version-switch { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px }

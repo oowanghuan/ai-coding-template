@@ -15,6 +15,8 @@
   if (!model.valid || !model.readOnly || model.executionAuthorized || model.goal.assessment !== 'incomplete') return;
   // The original ledger remains usable even if the later comparison source is missing.
   const later = await globalThis.V4DeliveryImpact?.capture(metadata);
+  // A later evidence record can explain events without advancing the original plan.
+  const progress = await globalThis.V4DeliveryProgress?.capture(metadata);
   const facts = V4DeliveryFacts.fromLedger(model);
   V4DeliveryFacts.render(byId('facts'),facts);
 
@@ -110,7 +112,10 @@
   function currentSource() {
     // A different bundle needs a fresh integrity check. Never reuse its predecessor's view.
     try {
-      if (globalThis.V4_DELIVERY_SNAPSHOT === snapshot && JSON.stringify(snapshot) === encoded) return true;
+      if (globalThis.V4_DELIVERY_SNAPSHOT === snapshot && JSON.stringify(snapshot) === encoded) {
+        progress?.check();
+        return true;
+      }
     } catch { /* Treat unreadable data as unavailable. */ }
     clearWork();
     byId('content').hidden = true;
@@ -204,7 +209,7 @@
       }).id = 'work-back';
     }
     button(nav,origin.parent===decisions?'返回交付计划':'返回工作包列表',closeWork).id = 'work-close';
-    add(work,'strong','工程资源池 / Lite Alpha · '+task.wpId+' · '+labels[task.status]);
+    add(work,'strong','原计划 / Lite Alpha · '+task.wpId+' · '+labels[task.status]);
     const heading = add(work,'h2',title(task));
     heading.id = 'work-title';
     heading.tabIndex = -1;
@@ -217,6 +222,7 @@
       byId('list').querySelector('[aria-current=true]').focus();
     }).id = 'work-reveal';
 
+    progress?.show({work,task,add,currentSource});
     discardDraft = V4DeliveryPreview.mount({
       work, task, title:title(task), metadata, ledgerText, requirements,
       add, button, currentSource, later, model, taskTitle:title, namedGap
@@ -229,7 +235,7 @@
     const next = followup[task.id];
     const action = add(plan,'div');
     action.className = 'next-owner';
-    add(action,'b',(task.owner || '责任角色未知')+' · '+(task.status==='done'?'原任务记录':'下一步')).className = 'responsible';
+    add(action,'b',(task.owner || '责任角色未知')+' · '+(task.status==='done'?'原任务记录':'原计划下一步')).className = 'responsible';
     if (next) {
       add(action,'p',next[0]);
       add(action,'div',next[1]);
@@ -273,7 +279,7 @@
     sourceAction.className = 'next-action';
     sourceAction.lang = 'en';
 
-    add(proof,'h3','任务检查点');
+    add(proof,'h3','原计划检查点');
     const sha = task.progress.checkpoint;
     add(proof,'code',typeof sha==='string' && /^[0-9a-f]{40}$/.test(sha) ? sha : '未知').className = 'checkpoint';
     add(proof,'p','未决操作记录数未知。先只读核对原检查点、日志及回执，未核清前不重试。');
@@ -520,7 +526,7 @@
     const next = add(open,'span');
     next.className = 'plan-next';
     add(next,'strong',task.owner || '责任角色未知').className = 'checker';
-    add(next,'span',check);
+    if (!progress?.cue(next,task,add)) add(next,'span',check);
     const links = add(open,'span');
     links.className = 'relations';
     const deps = task.dependencies.map(d => title(tasks.get(d.id))+'（'+labels[d.status]+'）');
@@ -530,6 +536,7 @@
   }
 
   function renderPlan(choice) {
+    progress?.check();
     selectedGap = choice;
     const gap = model.gaps.find(g => g.id===choice);
     const visible = gap ? pending.filter(t => gap.taskIds.includes(t.id)) : pending;
