@@ -1,10 +1,9 @@
 # V4 本地资源池页面
 
-2026-12-12 的 [OD-14 只读交付页](delivery.html)使用同一检出的十二份已核验文件。
+2026-12-12 的 [OD-14 只读交付页](delivery.html)使用同一检出的十三份已核验文件。
 保留 `delivery.html`、`delivery.css`、`delivery.js`、`delivery-preview.js`、`delivery-facts.js`、
 `delivery-snapshot.js`、`delivery-current.js`、`delivery-impact.js`、`delivery-breakdown.js`、
-`management-model.js`、
-`management-proposal.js` 和 `management-reconcile.js` 的原路径。
+`delivery-assignment.js`、`management-model.js`、`management-proposal.js` 和 `management-reconcile.js` 的原路径。
 使用隔离浏览器及已核验的文件包，旧托管服务已过期。数据摘要只检查固定内容，无法认证任意替换的脚本。
 原工作包与[分版证据](../../docs/v4/evidence/od14-resume-20261212/requirement-events.json)
 固定于 `b772ac53328d175486ff0c9da8f7bb6122fed9cd`。实际执行人、交期、投入、费用与 Owner 签认未知。
@@ -31,10 +30,16 @@
    试用「修改拆解」看另一种安排，只有能分别交验并核实资源不冲突才适合并行。
    「撤销编辑」恢复上次预览。「取消拆解」清空两项并保留原建议和影响对照。
    返回原建议或改变上游输入会清空拆解。示例没有派单，实际人员、费用、交期及资源均未知。
-5. 生成建议和继续拆解时按原采集时间核对 24 小时期限，截止 2026-12-13 20:57:33.183（新加坡时间）。
+5. 点 A 或 B 卡片内的「核对分派条件」。对照账本责任角色、建议角色和实际认领人，再看独立检查需要的条件与原件。
+   两张卡都可以返回原位。「修改拆解」可把并行改成 B 等待 A。重新预览，检查 B 要求的 A 版本和独立结论。
+   随后修改 B 的建议角色，点「撤销编辑」，应恢复上次预览的角色和顺序。
+   回到「真实 Worker 首单」重做一份临时建议。即使没有直接前置，A 和 B 仍保留首单受阻。
+   展开「核对任务、两版检查点与原始证据」，两版末条都指向原隔离验证。当前 Ubuntu 可达性、旧操作结果和实际认领仍未知。
+   [双任务核对证据](../../docs/v4/evidence/od14-resume-20261212/assignment-sources.json)可直接对照两版账本。
+6. 生成建议、拆解和核对分派时按原采集时间核对 24 小时期限，截止 2026-12-13 20:57:33.183（新加坡时间）。
    过期后仍可查历史与[原提案实测](../../docs/v4/evidence/od14-resume-20261212/preview-review.json)，无法再生成建议。
    已打开的对照不会在到期瞬间自动关闭。刷新页面不会延长期限。
-6. 「返回交付计划」恢复入口。切到「双供应商原生交付」，核对「真实 Worker 首单」、两个验收缺口及 52 条原账本证据引用。
+7. 「返回交付计划」恢复入口。切到「双供应商原生交付」，核对「真实 Worker 首单」、两个验收缺口及 52 条原账本证据引用。
    共用缺口不增加工作依赖。「工作包明细」保留自己的列表筛选，可以通过中文标题或 ID 找到前置任务。
 
 见[目标与计划走查](../../docs/v4/evidence/od14-resume-20261212/goal-plan-review.json)、[原任务导航](../../docs/v4/evidence/od14-resume-20261212/navigation-review.json)和[数据核对](../../docs/v4/evidence/od14-resume-20261212/facts-review.json)。

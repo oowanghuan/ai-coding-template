@@ -426,3 +426,39 @@ r2 作者与非作者各通过 39 项预检、7 组 Chromium、16 处布局。�
 本次没有判断填写内容是否真正可测或是否可以并行。真实首单没有登记直接前置，仍因 Ubuntu 原节点与旧操作待对账而受阻。
 拆解本轮只在真实前端任务走查。未登记、写回、执行或验收项目交付。团队演练单列。
 原五项整体 BLOCK、旧 Store 缺口、attention16 全 NOT_RUN、Lite 和 #15 边界保留。
+
+## 分派前缺哪些证据
+
+[走查步骤](../../../../apps/resource-console/README.md) · [两项任务原件](assignment-sources.json) · [非作者结论](assignment-review.json)
+
+在影响核对后试排两项交付，从 A 或 B 进入分派条件。建议角色和条件由走查人填写。
+原责任来自任务账本，实际认领人与独立检查人未知。均没有登记直接前置，原授权引用均为 OD-09，未登记期限。
+这些事实都不能确认新交付的授权、额度或设备可用性。
+
+| 选中任务和操作 | 可核实的结果 |
+|---|---|
+| [前端交付与验收 A](assignment-front-a.jpg) | 原任务就绪。A 和 B 均需核实。并行时要排除输入和共享额度冲突 |
+| [修改 B 的角色和顺序](assignment-front-revised.jpg) | 新建议要求 A 的准确版本和独立通过记录。返回聚焦原项，修改可撤销 |
+| [真实 Worker 首单 B](assignment-blocked-b.jpg) · [手机 A](assignment-mobile-native.jpg) | A、B 均受阻。双供应商原生交付和交付工作台行为属于共用验收缺口 |
+| [首单原件](assignment-blocked-evidence.jpg) · [缺证说明](assignment-narrow-needs.jpg) | 核对原 Ubuntu 身份、当前可达性、旧写者、安装、Store 和过期 8d9e 操作效果。当前结果未知，不重放 |
+| [影响](assignment-narrow-impact.jpg) · [拆解](assignment-narrow-basis.jpg) · [分派核对](assignment-narrow-records.jpg) | 320px 长路径可折行，扩展名和外链箭头保持同一行，首单英文原文仍需纵向滚动 |
+
+[准确源码清单](assignment-source-manifest.json) · [源码检查](assignment-source-review.json) · [隔离输入](assignment-input-manifest.json) · [检查约定](assignment-contract.json) · [走查逻辑](assignment-harness.py.txt) · [双轮记录](assignment-checks.json)
+
+实现 `fe819378ce555c90304668b984e1aa3025753ad6`。沿用 `b772ac53328d175486ff0c9da8f7bb6122fed9cd`
+和 `1b3c16e7b14dc74b137c45874defd31b97f9e5f0` 的原始摘录。两次观察分别为 2026-12-12 20:57:33.183 和 21:26:59.073（新加坡时间）。
+前端证据从 29 条增至 30 条，保留 8 条标准。首单仍有 52 条引用和 4 条标准。两版末条均是本地隔离验证。
+前端的新增需求和首单的缺陷是走查人选用的示例分类。没有确认新增真实需求或实际缺陷。
+
+作者和非作者各通过 39 项预检、7 组 Chromium、32 次布局测量，含 13 次打开条件面板、5 次返回定位、6 组原件各 4 个链接。
+核对目标、折行与箭头位置，未访问外链。四次异常均先打开 B，再替换新版、丢失原版或模拟仅原版及两版均过期。
+模拟只在隔离页面副本内进行。交互时重验，闲置页面不会自动关闭。
+两轮的 9 对截图及浏览器原始输出摘要一致，各 20 步日志对过摘要，退出 0、观察停止并清理。
+只读非特权容器禁网，无宿主挂载与凭证。Chromium 内层沙盒关闭。
+
+[自然轮询](assignment-pulse.json)于 21:55 因持久冷却期延后，22:10 已入队（新加坡时间）。
+两次均读 344 条评论并计算就绪项。排队时有其他队列项优先，22:10:43 收件。
+这只证明该次续做，不证明独立空闲启动、额度恢复或两项真实依赖交付。
+
+无真实认领、派工、远端探测、资源检测、授权变动或项目写回。没有执行旧 attention16。
+原五项整体 BLOCK、旧 Store 缺口、团队模拟、Owner 签认、Lite、S15 与 #15 验收边界均保留。

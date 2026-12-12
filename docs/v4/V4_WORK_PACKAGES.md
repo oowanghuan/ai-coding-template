@@ -4,7 +4,18 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
-### 当前交付（2026-12-12 21:51 新加坡时间）
+### 当前交付（2026-12-12 22:18 新加坡时间）
+
+[操作步骤](../../apps/resource-console/README.md) · [前端任务](evidence/od14-resume-20261212/assignment-front-a.jpg) · [受阻首单](evidence/od14-resume-20261212/assignment-blocked-b.jpg) · [窄屏证据](evidence/od14-resume-20261212/assignment-narrow-impact.jpg) · [非作者结论](evidence/od14-resume-20261212/assignment-review.json)
+
+在[交付工作台](../../apps/resource-console/delivery.html)试排两项交付后，分别核对 A、B 的分派条件。
+前端任务的原始就绪记录不能给新建议授权。真实 Worker 首单没有登记直接前置，仍须核对原 Ubuntu 和旧操作结果。
+输入仅存于当前页面。原始观察后 24 小时到期，截止 2026-12-13 20:57:33.183（新加坡时间）。实际人员、资源与授权仍待确认。
+
+Project Lead 下一步让 Owner 从计划直接查看两项真实工作的进度、已有独立结论和剩余验收缺口，无需先填写建议。
+依据已核实的任务、前端初审退回和修订证据，预计下一次有效续做后 30 分钟内提供源码检查点（新加坡时间，取决于会话和额度，独立复核另计）。
+
+### 上版工作拆解（2026-12-12 21:51 新加坡时间）
 
 [交付工作台](../../apps/resource-console/delivery.html) · [操作步骤](../../apps/resource-console/README.md) · [并行建议](evidence/od14-resume-20261212/breakdown-parallel.jpg) · [B 等待 A](evidence/od14-resume-20261212/breakdown-dependent.jpg) · [非作者结论](evidence/od14-resume-20261212/breakdown-review.json)
 
@@ -4685,6 +4696,22 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
 内容是否可测、资源能否并行需人工确认。未产生真实任务、授权或执行结果。
 保留原五项整体 BLOCK、旧 Store 缺口、原 attention16 全 NOT_RUN 与四个受阻任务。没有 Owner 签认、Lite、S15 或 #15 放行。
 
+## 16.145 2026-12-12　WP-303 分派前的责任与缺证核对
+
+[原定时轮询](evidence/od14-resume-20261212/assignment-pulse.json)在 21:55 和 22:10（新加坡时间）均读 344 条评论并计算就绪项。
+前次因冷却期延后，本次有其他队列项优先，原模型在 22:10:43 确认收到入队消息。单次收件不能证明无人依赖交付或额度恢复。
+
+实现 `fe819378ce555c90304668b984e1aa3025753ad6` 保留[两版真实工作包](evidence/od14-resume-20261212/assignment-sources.json)。
+从试排的 A 或 B 查看原责任、建议角色、认领和独立复核缺证。可返回原位、改顺序、撤销或取消。
+前端原任务就绪，两项建议仍需核实。首单没有登记直接前置，仍欠原 Ubuntu、旧写者、安装、Store 及过期 8d9e 结果核对。
+两类共用缺口不新增依赖。未探测远端、重放操作或分派。
+
+[准确源码检查](evidence/od14-resume-20261212/assignment-source-review.json) · [双轮记录](evidence/od14-resume-20261212/assignment-checks.json) · [非作者结论](evidence/od14-resume-20261212/assignment-review.json)。
+每轮 39 项预检、7 组隔离 Chromium、32 次布局测量。切换任务、取消及四种失效已核对。六组链接按原版本核对，未访问外链。
+320px 长路径可折行，箭头与尾缀同排。原英文阻塞记录仍需滚动。原始观察时间不变，交互时重验。
+只核对临时建议与历史事实。保留四个受阻任务、原五项整体 BLOCK、旧 Store 缺证、attention16 全 NOT_RUN 及团队模拟边界。
+无真实资源可用性证明或 Owner 设计签认，无 Lite、S15 或 #15 放行。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4941,7 +4968,7 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "OD-14 WP-303 next: from either proposed deliverable let Project Lead check what is missing before it could be assigned. Compare suggested responsibility with the actual task owner, independent inspection needs, explicit prerequisites, shared acceptance gaps and unresolved resource or authority facts. Show who must check what and the minimum evidence to request. Use the original native first delivery as a counterexample: no registered direct prerequisite does not resolve the Ubuntu and unknown-operation blocker. Preserve true unknowns. Keep the outbound arrow with the evidence link and check long paths at 320px. Keep returning and editing reversible and reject stale or changed sources. Check the exact source and independently walk both actual tasks in isolated Chromium. In-memory only. No real assignment, permissions, dispatch, execution, storage, service, provider, website, download, historical attention16 or writes. Keep simulation separate, original gaps and Lite unchanged.",
+      "next_action": "OD-14 WP-303 next: make actual execution progress visible directly from the project plan and selected work package without entering a suggestion. Give the Owner one compact progress view with the last verified outcome, what changed, exact evidence, open acceptance gap and next responsible action. Trace the real front-end source return, correction and independent verification from existing records, contrasted with the blocked native first delivery where local checks do not prove Ubuntu execution. Preserve the selected task and return context, distinguish recorded observations from live claims, proposed work and simulation. Keep absent costs, resource bindings, dates and signatures unknown. Use reviewed fixed public evidence and preserve original observation times. Non-author exact source and isolated Chromium walkthrough on both tasks required. No registration, dispatch, execution, service, provider, persistence, download, website, historical attention16 or writes. Keep simulation, original gaps and Lite boundaries intact.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4952,10 +4979,10 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
         "OD-14 prototype: inspect goal, criteria, A and dependent B, assignment and delivery. Returning A must keep B waiting. Verify the revised version before writeback. Show B as eligible for planning without inheriting authority. Label simulations and snapshot operations and retain non-author browser results.",
         "OD-14 organization walkthrough: one goal, scope, cap and criteria through feature map and customer trial to a shared board and Gantt. Independent return of A blocks B while C progresses. Owner compares version, work and evidence, returns or accepts. Replan with unknowns and no inherited authority. Keep Lite unchanged."
       ],
-      "updated_at": "2026-12-12T13:51:43.365860+00:00",
+      "updated_at": "2026-12-12T14:18:04.630558+00:00",
       "progress": {
-        "checkpoint": "fa469912830da16930e816c299b5a72b9e87d5d4",
-        "milestone": "On the original front-end task, propose two independently checkable outputs after impact comparison. Review parallel or conditional ordering, reverse edits and check both sources. Two isolated Chromium walks. No assignments, authority, registration or project acceptance. Prior source manifests reconciled.",
+        "checkpoint": "fe819378ce555c90304668b984e1aa3025753ad6",
+        "milestone": "Check either proposed output against the actual task role, gaps, prerequisites and missing evidence before assignment. Two independent roles walked the front-end task and the blocked native first delivery in isolated Chromium. No actual assignment, resource verification, live execution, authority or project acceptance.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -4988,7 +5015,8 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
           "docs/v4/evidence/od14-resume-20261212/trace-review.json",
           "docs/v4/evidence/od14-resume-20261212/preview-review.json",
           "docs/v4/evidence/od14-resume-20261212/impact-review.json",
-          "docs/v4/evidence/od14-resume-20261212/breakdown-review.json"
+          "docs/v4/evidence/od14-resume-20261212/breakdown-review.json",
+          "docs/v4/evidence/od14-resume-20261212/assignment-review.json"
         ]
       },
       "blocked_reason": ""
@@ -5708,7 +5736,7 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "43a60f843a511ea635ac6cae8702d1dd6ac67588aacec08a231e7db09e94aa33",
+    "task_basis_sha256": "6e68bca942420468fc66b0ee09ea5a5a9d8511fdc450fd0d2a99551d0b95a03a",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5812,7 +5840,8 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
       "docs/v4/evidence/od14-resume-20261212/trace-review.json",
       "docs/v4/evidence/od14-resume-20261212/preview-review.json",
       "docs/v4/evidence/od14-resume-20261212/impact-review.json",
-      "docs/v4/evidence/od14-resume-20261212/breakdown-review.json"
+      "docs/v4/evidence/od14-resume-20261212/breakdown-review.json",
+      "docs/v4/evidence/od14-resume-20261212/assignment-review.json"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -5982,13 +6011,14 @@ Project Lead 在原计划建议预览中先呈现来源、受影响用户、通�
           "docs/v4/evidence/od14-resume-20261212/trace-review.json",
           "docs/v4/evidence/od14-resume-20261212/preview-review.json",
           "docs/v4/evidence/od14-resume-20261212/impact-review.json",
-          "docs/v4/evidence/od14-resume-20261212/breakdown-review.json"
+          "docs/v4/evidence/od14-resume-20261212/breakdown-review.json",
+          "docs/v4/evidence/od14-resume-20261212/assignment-review.json"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Before assignment, expose missing responsibility, resources, prerequisites and authority evidence on the selected proposed output. Keep the original Store and acceptance gaps.",
+        "minimum_unblock": "Connect the real project plan to a compact view of progress and remaining acceptance gaps. Reconcile evidence of a return, correction and independent review with the still-blocked native delivery. Preserve original Store gaps.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "Independently check a proposed output and the still-blocked native first delivery without inferring eligibility from an empty direct dependency list. No actual assignment.",
+          "condition": "Independently verify exact published versions and walk both real tasks from the plan without drafting a suggestion. No live state or authority inferred.",
           "not_before": null
         },
         "task_ids": [
