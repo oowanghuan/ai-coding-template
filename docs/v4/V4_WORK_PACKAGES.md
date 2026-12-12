@@ -4,7 +4,20 @@
 
 ## 0. 交付目标、关键路径与当前动作
 
-### 当前交付（2026-12-12 19:35 新加坡时间）
+### 当前交付（2026-12-12 19:49 新加坡时间）
+
+[项目目标与计划](../../apps/resource-console/delivery.html) · [看首屏](evidence/od14-resume-20261212/goal-desktop.jpg) · [共用缺口](evidence/od14-resume-20261212/goal-shared-gap.jpg) · [前置任务标题](evidence/od14-resume-20261212/goal-done-list.jpg) · [独立结果](evidence/od14-resume-20261212/goal-plan-review.json)
+
+从「交付工作台行为」查看可推进的前端工作和两项受阻交付。切到「双供应商原生交付」，
+同一个真实 Worker 首单仍在。打开它，核对 Project Lead 的复查动作、原版本与证据，再返回原筛选。
+四个缺口关联五项未完成工作，共用缺口不新增依赖。具体人员分派、交期、投入、费用未知。
+手机上演练入口在实际计划之前，桌面标题「协作」跨行，下一次调整。
+
+下一步由 Project Lead 接入原任务计划建议的只读预览，逐项对照现有记录、目标贡献、责任建议与验收补充。
+依据既有提案组件与本轮任务导航，预计在下次有效续做启动后 30 分钟内提交源码检查点
+（新加坡时间，取决于会话与额度可用性）。独立检查另计。
+
+### 上版工作包导航（2026-12-12 19:35 新加坡时间）
 
 [从受阻交付开始](../../apps/resource-console/delivery.html#blocked) · [首单与验收缺口](evidence/od14-resume-20261212/navigation-native.jpg) · [前置任务](evidence/od14-resume-20261212/navigation-dependency.jpg) · [窄屏](evidence/od14-resume-20261212/navigation-narrow-dependency.jpg) · [独立结论](evidence/od14-resume-20261212/navigation-review.json)
 
@@ -4494,6 +4507,20 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
 仅为 7、8、10、16 的新路径提供限定证据。单项检查点缺失未经浏览器实测，旧 attention16 全 NOT_RUN。
 无真实操作或授权变化。四项受阻仍在，本项可继续。同项增量不计入 #15 连续依赖交付。
 
+## 16.138 2026-12-12：WP-303 从项目目标查看交付计划
+
+[19:40 原定时任务](evidence/od14-resume-20261212/goal-pulse.json)（新加坡时间）读取 329 条评论，计算出同一可推进项。
+入队后线程忙，未主动启动。19:40:41 模型实际确认收件。原账本 `8cd58591987d217234f10259c587cddee2c01561`，
+修订版 `ad8bac8d2c7e7a8d7e6c0de4d0a7429db7b86578`。首版经非作者检查后改正锚点文案，未执行。
+[来源及关联](evidence/od14-resume-20261212/goal-sources.json)区分原纲领、阶段验收、任务依赖、共用缺口及编辑标题。
+四项受阻交付均无登记直接下游，仍影响验收。复查角色不等于具体执行分派。
+
+[修订版复核](evidence/od14-resume-20261212/goal-source-review.json) · [双轮记录](evidence/od14-resume-20261212/goal-checks.json) · [独立结论](evidence/od14-resume-20261212/goal-plan-review.json)。
+两轮各 39 项预检、7 组 Chromium 检查、15 处布局、7 次计划回焦，另逐一核实 27 条局部完成任务的中文标题与原 ID。
+9 对截图和原始输出相同。链接只核对目标，未激活锚点或访问外链。仅限只读页面。
+旧 attention16 未运行，旧 Store 与阻塞数组四态仍缺证，模拟与实际分开。无真实派单、签认、回写或 Lite/S15 通过。
+本项可继续，四项既有阻塞保留，未用同项增量证明 #15 两项依赖交付。
+
 <!-- v4-continuation-ready:v1 -->
 ```json
 {
@@ -4750,7 +4777,7 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
       "authorization_ref": "OD-09",
       "authorization_expires_at": null,
       "depends_on": [],
-      "next_action": "OD-14 WP-303 next: let the Owner start at the actual project goal and see the delivery plan across teams. Use the original goal review and stage evidence to show what can continue, what depends on a blocked delivery and who checks next. Connect those decisions to the exact tasks and return to the original context. Distinguish explicit dependencies from shared acceptance gaps. Give completed prerequisites clear business titles while retaining their IDs. Keep dates, effort, costs and assignment unknown where absent. Independently review exact sources and walk the real path in isolated Chromium. Keep the reviewed team simulation and Lite separate. No historical attention16, runtime service, provider, dispatch, storage, website or writes. Original acceptance gaps remain.",
+      "next_action": "OD-14 WP-303 next: from the real goal and a selected work package let an Owner preview a proposed plan revision in memory. Reuse the original proposal model where appropriate. Compare the recorded scope, responsibility and acceptance with a proposed goal contribution, responsibility suggestion and extra testable criterion. Keep absent facts unknown. Bind the preview to the exact version and task. Invalidate on changes, cancel or task switch. Preserve the original plan and return path. Address the mobile ordering of simulation versus actual work and the desktop headline wrap. Require exact non-author review and isolated Chromium walk. No registration, downloads, storage, dispatch, runtime, provider, website, historical attention16 or writes. Keep team simulation separate, Lite and original acceptance gaps unchanged.",
       "acceptance": [
         "Conservative snapshot facts and unknown handling, no credentials/payload or execution grants",
         "Actual Store.inspect projection and affected import/clear/detail flows under existing A01",
@@ -4761,10 +4788,10 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
         "OD-14 prototype: inspect goal, criteria, A and dependent B, assignment and delivery. Returning A must keep B waiting. Verify the revised version before writeback. Show B as eligible for planning without inheriting authority. Label simulations and snapshot operations and retain non-author browser results.",
         "OD-14 organization walkthrough: one goal, scope, cap and criteria through feature map and customer trial to a shared board and Gantt. Independent return of A blocks B while C progresses. Owner compares version, work and evidence, returns or accepts. Replan with unknowns and no inherited authority. Keep Lite unchanged."
       ],
-      "updated_at": "2026-12-12T11:35:29.215521+00:00",
+      "updated_at": "2026-12-12T11:49:38.036648+00:00",
       "progress": {
-        "checkpoint": "bbdaf39d1874f8e7014a89ebe846fd99667dc66d",
-        "milestone": "Four blocked deliveries open pinned task details with dependencies, evidence, gaps and next owner. Two isolated Chromium walks each checked 26 detail states and restored entry focus and filters eight times. Source and independent result reviews scoped to navigation. Original attention16 NOT_RUN. No live state or full acceptance.",
+        "checkpoint": "ad8bac8d2c7e7a8d7e6c0de4d0a7429db7b86578",
+        "milestone": "The actual project goal and stage lead to five unfinished deliveries across four overlapping acceptance gaps. Both isolated walks verified plan context and 27 completed task titles. No dates, cost, assignment or live readiness inferred. Original attention16 NOT_RUN and real acceptance gaps preserved.",
         "evidence_refs": [
           "docs/v4/evidence/console-attention-20261204/README.md",
           "docs/v4/evidence/m5-preflight-20261204/README.md",
@@ -4791,7 +4818,8 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
           "docs/v4/evidence/od14-resume-20261212/return-review.json",
           "docs/v4/evidence/od14-resume-20261212/team-review.json",
           "docs/v4/evidence/od14-resume-20261212/facts-review.json",
-          "docs/v4/evidence/od14-resume-20261212/navigation-review.json"
+          "docs/v4/evidence/od14-resume-20261212/navigation-review.json",
+          "docs/v4/evidence/od14-resume-20261212/goal-plan-review.json"
         ]
       },
       "blocked_reason": ""
@@ -5511,7 +5539,7 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
   "goal_review": {
     "version": 1,
     "acceptance_ref": "docs/v4/V4_ACCEPTANCE_PLAN.md",
-    "task_basis_sha256": "61d863f840a3707ff3e69c6533926a847ca623f71a8e857b423154e34137b35f",
+    "task_basis_sha256": "c496c32ec08955199d4a4e2ad236be26ca06ca8f39897d60b00a4312d7c08e72",
     "assessment": "incomplete",
     "evidence_refs": [
       "docs/v4/V4_WORK_PACKAGES.md#1657-2026-12-05目标对账与阻塞解除",
@@ -5609,7 +5637,8 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
       "docs/v4/evidence/od14-resume-20261212/return-review.json",
       "docs/v4/evidence/od14-resume-20261212/team-review.json",
       "docs/v4/evidence/od14-resume-20261212/facts-review.json",
-      "docs/v4/evidence/od14-resume-20261212/navigation-review.json"
+      "docs/v4/evidence/od14-resume-20261212/navigation-review.json",
+      "docs/v4/evidence/od14-resume-20261212/goal-plan-review.json"
     ],
     "alternatives_ref": "docs/v4/V4_WORK_PACKAGES.md#1664-2026-12-05继续推进-m5-外层隔离的最小修复",
     "gaps": [
@@ -5773,13 +5802,14 @@ Lead 负责以下动作，独立 Reviewer 核新版本。历史通过项不重�
           "docs/v4/evidence/od14-resume-20261212/return-review.json",
           "docs/v4/evidence/od14-resume-20261212/team-review.json",
           "docs/v4/evidence/od14-resume-20261212/facts-review.json",
-          "docs/v4/evidence/od14-resume-20261212/navigation-review.json"
+          "docs/v4/evidence/od14-resume-20261212/navigation-review.json",
+          "docs/v4/evidence/od14-resume-20261212/goal-plan-review.json"
         ],
         "owner_role": "Project Lead",
-        "minimum_unblock": "Show the real goal, delivery plan, next owner and dependency impact using original task links. Keep shared gaps distinct from dependencies. Preserve unmet original Store and array-state checks.",
+        "minimum_unblock": "Give the Owner a reversible plan preview for the selected task. Compare original and proposed criteria, goal contribution and ownership without changing the ledger. Retain missing information and previous technical gaps.",
         "owner_decision_required": false,
         "next_check": {
-          "condition": "An independently reviewed pinned walk shows where a goal can progress, follows an affected task to its evidence and returns without inventing dates, resources, acceptance or authority.",
+          "condition": "Review and walk the same version from the goal to a proposed revision, through change, cancellation or task switch and back. Verify that the original progress, authority and acceptance stay intact.",
           "not_before": null
         },
         "task_ids": [
