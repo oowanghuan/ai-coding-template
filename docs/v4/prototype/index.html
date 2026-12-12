@@ -138,7 +138,7 @@ const art=`<svg class="art" aria-hidden="true" viewBox="0 0 360 230" fill="none"
 <script>
 const initial=()=>({stage:0,goal:'让新用户完成首次安装',scope:'docs/quickstart.md',criteria:'说明首次运行步骤和预期结果，保留原许可说明。',lead:'林悦',worker:'文档助手',reason:'请补充首次运行后的预期结果，便于读者核对。',changes:'完成后，终端显示「初始化完成」，项目目录中出现配置文件。',history:[]});
 let d=initial(),view='home';
-const version=()=>d.version>2?'第 '+d.version+' 版':'第二版';
+const version=()=>d.version>2?'第 '+d.version+' 版':d.version===1?'第一版':'第二版';
 const status=['待规划','待分派','执行中','待检查','已退回','待复核','已验收'];
 const routes=['entry','plan','execute','review','revision','review','result'];
 const statusTag=()=>tag(status[d.stage],d.stage===6?'good':d.stage===4?'warn':'');
@@ -150,7 +150,7 @@ const actions=body=>'<div class="actions">'+body+'</div>';
 const home=()=>`<div id="home">${heading('项目总览',d.stage?btn('resume','继续查看 A '+icon('arrow')):btn('new',icon('plus')+'新建目标'))}
 <section class="hero card"><div><span class="kicker">本期目标　/　文档体验</span>
 <h2>让新用户独立完成首次安装</h2>
-<p>${['从安装引导开始，验收后再更新发布说明。先定义交付物和不能改动的内容。','计划已拆成两个工作包。先为 A 指定责任人和执行资源。','A 已认领并生成模拟改动，检查后可送审。','A 已交付第一版。请核对实际改动和验收标准。','A 需要修订。独立检查提出了意见，B 仍在等待。','A 已重新送检。请对照上次意见检查第二版。','A 的验收结果已写回演示计划。现在可以安排发布说明。'][d.stage]}</p>
+<p>${['从安装引导开始，验收后再更新发布说明。先定义交付物和不能改动的内容。','计划已拆成两个工作包。先为 A 指定责任人和执行资源。','A 已认领并生成模拟改动，检查后可送审。','A 已交付第一版。请核对实际改动和验收标准。','A 需要修订。独立检查提出了意见，B 仍在等待。','A 已重新送检。请对照上次意见检查'+version()+'。','A 的验收结果已写回演示计划。现在可以安排发布说明。'][d.stage]}</p>
 ${actions(btn('focusTask',['拟定工作包','安排责任与资源','查看执行','检查交付','处理退回','复核修订','查看验收回执'][d.stage]+' '+icon('arrow')))}</div>${art}</section>
 <div class="grid"><div class="stack">
 <section class="card"><div class="bar"><h2>${d.stage?'本期工作包':'建议拆解'}</h2>${link('work','查看计划')}</div>${a()}${b()}</section>
@@ -165,9 +165,9 @@ const flow=(title,content,side=card('工作包依赖',a()+b()))=>`${heading(titl
 }).join('')}</div>
 <div class="grid"><div class="stack">${content}</div><div class="stack">${side}${trail()}</div></div>`;
 function entry(){
- return flow('拟定工作目标',card('交付要求',`<p>以安装引导为例，修改下列三项即可预览拆解。</p>
+ return flow('拟定工作目标',card('交付要求',`<p>本期目标是让新用户独立完成首次安装。编辑以下三项，预览本期工作包 A 及后继 B。</p>
 <form id="draft">
-<label for="goal">想达到什么结果？</label><input required id="goal" maxlength="80" value="${clean(d.goal)}">
+<label for="goal">工作包 A 要达到什么结果？</label><input required id="goal" maxlength="80" value="${clean(d.goal)}">
 <label for="scope">允许改动的文件</label><input required id="scope" maxlength="140" value="${clean(d.scope)}">
 <small>本演示只支持 docs 目录中的单个 Markdown 文件。</small>
 <label for="criteria">如何验收？哪些内容必须保留？</label><textarea required rows="4" maxlength="400" id="criteria">${clean(d.criteria)}</textarea>
@@ -273,7 +273,7 @@ document.addEventListener('click',e=>{
  case 'reject':
   if(!required('#reason'))return;
   d.reason=$('#reason').value.trim();
-  advance(4,'A 已退回',d.reason);break;
+  advance(4,'A '+version()+'已退回',d.reason);break;
  case 'resubmit':
   if(!required('#changes'))return;
   if(d.version>=2&&d.changes===$('#changes').value.trim()){
